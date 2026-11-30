@@ -3,7 +3,7 @@
 
 Kition Showcase: sample files for every kit, built with the kits' own commands and rendered by their own engines.
 
-[Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)
+[Showcase](https://kition.ai/showcase) · [Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)
 
 Each sample is a `showcase.yaml`: a list of the kit's own engine commands, and checks on what they must produce. `tools/build.mjs` runs them through the kit, which saves the document and renders its thumbnail itself, so the gallery shows exactly what Kition draws.
 
