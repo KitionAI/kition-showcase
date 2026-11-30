@@ -1,0 +1,9 @@
+/showcase/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/showcase/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/showcase/*
+  X-Content-Type-Options: nosniff
+/showcase/embed/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
