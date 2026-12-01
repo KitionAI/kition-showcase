@@ -1,17 +1,17 @@
 format: 1
-id: slide/seed-pitch-deck
-title: Seed Round Pitch Deck
-summary: A seven-slide investor deck for a leak-detection startup, from cover and problem to market size, traction, team and the ask.
+id: slide/seed-pitch-slides
+title: Seed Round Pitch Slides
+summary: Seven investor slides for a leak-detection startup, from cover and problem to market size, traction, team and the ask.
 category: Pitch Decks
 tags: [pitch-deck, multi-slide, chart, shapes, connectors, theme-fonts]
 features: [slide.slides.manage, slide.shapes.edit, slide.charts.edit, slide.design.themes, slide.transitions.set]
 featured: true
 description: |
-  A complete seed deck built slide by slide: a gradient cover, three problem statistics on cards,
+  A complete set of seed-round slides built one by one: a gradient cover, three problem statistics on cards,
   a three-step solution joined by connectors, concentric TAM/SAM/SOM circles, a traction chart,
-  a team row and the ask with a use-of-funds doughnut. The chart colours come from the deck's own
+  a team row and the ask with a use-of-funds doughnut. The chart colours come from the file's own
   colour scheme, and every slide has speaker notes and a fade transition.
-document: { name: seed-pitch-deck.pptx, width: 960, height: 540 }
+document: { name: seed-pitch-slides.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
   - { command: theme.colors, params: { colors: { dk2: "#0b1f3a", lt2: "#f5efe6", accent1: "#14b8a6", accent2: "#0b1f3a", accent3: "#f97316", accent4: "#38bdf8", accent5: "#94a3b8", accent6: "#a78bfa" } } }

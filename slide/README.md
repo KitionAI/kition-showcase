@@ -380,10 +380,10 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <code>pitch-deck</code> <code>matrix</code> <code>shapes</code> <code>freeform</code> <code>glow</code>
 </td>
 <td width="33%" valign="top">
-<a href="seed-pitch-deck/"><img src="seed-pitch-deck/thumb.png" alt="Seed Round Pitch Deck" width="100%"></a><br>
+<a href="seed-pitch-slides/"><img src="seed-pitch-slides/thumb.png" alt="Seed Round Pitch Slides" width="100%"></a><br>
 <sub>Slide</sub><br>
-<b><a href="seed-pitch-deck/">Seed Round Pitch Deck</a></b><br>
-<sub>A seven-slide investor deck for a leak-detection startup, from cover and problem to market size, traction, team and the ask.</sub><br>
+<b><a href="seed-pitch-slides/">Seed Round Pitch Slides</a></b><br>
+<sub>Seven investor slides for a leak-detection startup, from cover and problem to market size, traction, team and the ask.</sub><br>
 <sub><i>7 slides; 960 × 540 pt</i></sub><br>
 <code>pitch-deck</code> <code>multi-slide</code> <code>chart</code> <code>shapes</code> <code>connectors</code> <code>theme-fonts</code>
 </td>

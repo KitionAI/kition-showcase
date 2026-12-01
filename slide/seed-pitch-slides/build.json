@@ -1,5 +1,5 @@
 {
-  "id": "slide/seed-pitch-deck",
+  "id": "slide/seed-pitch-slides",
   "kit": {
     "repo": "kition-slide",
     "dirty": false
@@ -11,9 +11,9 @@
   "stats": "7 slides; 960 × 540 pt",
   "commands": 256,
   "document": {
-    "name": "seed-pitch-deck.pptx",
-    "bytes": 50572,
-    "sha256": "0b10677148e593daa3b35c2046e313c4ea2ce47c6b1e247cb21664e7d179bd9b"
+    "name": "seed-pitch-slides.pptx",
+    "bytes": 56259,
+    "sha256": "cfe51b5fbaab17b6da06826bd47d2b8c9a5fae92944639e8f5dc98f8a041985f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 301
+  "built_ms": 349
 }
