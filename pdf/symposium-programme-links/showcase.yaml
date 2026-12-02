@@ -12,11 +12,11 @@ description: |
 document: { name: symposium-programme-links.pdf, width: 612, height: 792 }
 steps:
   - { command: page.insertBlank, params: { at: 2 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [0, 0, 612, 160], color: "#17324d", fill: "#17324d", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [470, -60, 680, 150], color: "#e4572e", fill: "#e4572e", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [520, 40, 640, 160], color: "#f3a712", fill: "#f3a712", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [72, 586], to: [540, 586], color: "#d5dce3", width: 1 } }
-  - { command: comment.add, params: { page: 2, type: rectangle, rect: [0, 0, 612, 12], color: "#17324d", fill: "#17324d", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [0, 0, 612, 160], color: "#17324d", fill: "#17324d", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [470, -60, 680, 150], color: "#e4572e", fill: "#e4572e", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [520, 40, 640, 160], color: "#f3a712", fill: "#f3a712", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 586], to: [540, 586], color: "#d5dce3", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "2" }, type: rectangle, rect: [0, 0, 612, 12], color: "#17324d", fill: "#17324d", width: 0 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 46], width: 400, text: "COOLER STREETS SYMPOSIUM", size: 11, bold: true, color: "#f3a712" } }
   - { command: page.addText, params: { page: 1, at: [72, 66], width: 400, text: "Heat, Shade and the City", size: 30, bold: true, color: "#ffffff" } }

@@ -168,7 +168,7 @@ export default {
     'kition-motion agent/guide.md (camera.move 4 presets, light.*, transition.iris/morphRect/zoomThrough, workflow, export never overwrites)',
     'kition-motion docs/writing-format.md (678 commands; value lists for layer.newShape kinds, track mattes, text selectors)',
     'kition-motion crates/engine/expr/Cargo.toml (boa runtime with thisComp, thisLayer, wiggle, loopOut, valueAtTime)',
-    'kition-motion bindings/wasm/src/lib.rs (render_movie from a copy, export mp4 only, file.exportMovie)',
+    'kition-motion bindings/wasm/src/lib.rs (render_movie from a copy, file.export with format mp4)',
     'kition-motion crates/formats/export/src/encode.rs (H.264 MP4 + AAC)',
     'kition-motion bindings/wasm/src/check.rs (check catalogue: 7 structural codes, 9 design advice codes, fixes)',
     'kition-motion cases/motion.agent.draft/title-solid/case.yaml (draft leaves the file unchanged)',

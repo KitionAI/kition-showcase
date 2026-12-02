@@ -4,7 +4,7 @@ title: Painted Lavender Postcard
 summary: A vector landscape turned into a gouache-style postcard by three smart filters on one smart object.
 category: Filters & Textures
 tags: [smart-filters, smart-objects, filters, illustration, print]
-features: [photo.filter.smart, photo.layer.smart-objects, photo.filter.gallery, photo.path.shapes]
+features: [photo.filter.editable, photo.layer.object-layers, photo.filter.gallery, photo.path.shapes]
 description: |
   The scene starts as clean shapes: a sky gradient, a sun, rolling hills, converging rows of
   lavender and a lone tree, plus a soft wash of rendered clouds over the sky in Soft Light. All of it is
@@ -50,7 +50,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.setProps, params: { layer: $wash.layer, blend: Soft Light, opacity: 0.6 } }
   - { command: select.allLayers }
-  - { command: layer.smartObjects.convertToSmartObject, as: painting }
+  - { command: layer.objectLayers.convertToObjectLayer, as: painting }
   - { command: layer.renameLayer, params: { layer: $painting.layer, name: Painting } }
   - { command: filter.gallery.spatter, params: { sprayRadius: 10, smoothness: 8 } }
   - { command: filter.gallery.fresco, params: { brushSize: 3, brushDetail: 7, texture: 1 } }

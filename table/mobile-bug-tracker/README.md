@@ -132,7 +132,9 @@ as Markdown.
     title: Triage board
     type: kanban
     config:
-      group_field_name: status
+      groups:
+        - field_name: status
+          direction: asc
   as: board
 - command: tableView.add
   params:
@@ -185,8 +187,9 @@ as Markdown.
         2. Switch to another app for a minute
         3. Come back: the progress bar is frozen
   as: upd
-- command: file.exportMarkdown
+- command: file.export
   params:
+    format: md
     tableId: $t_bugs.result.id
   as: md
 - command: record.list

@@ -13,7 +13,7 @@ A documentary explainer dims and desaturates the frame and keeps one feathered c
 |---|---|
 | Document | [spotlight-mask-callout.kfilm](spotlight-mask-callout.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 15.0 s; 3 video clips; 3 effects |
-| Features | `film.effects.basics`, `film.color.lumetri`, `film.graphics.text-basics` |
+| Features | `film.effects.basics`, `film.color.grade`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 13 commands in 24 ms |
 
 ## About
@@ -58,17 +58,17 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     clips:
       - $dimmed.clips.0
-    effect: lumetri
+    effect: color
 - command: effect.setParam
   params:
     clip: $dimmed.clips.0
-    effect: lumetri
+    effect: color
     param: exposure
     value: -1.5
 - command: effect.setParam
   params:
     clip: $dimmed.clips.0
-    effect: lumetri
+    effect: color
     param: saturation
     value: 30
 - command: timeline.place

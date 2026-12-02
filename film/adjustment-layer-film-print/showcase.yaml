@@ -4,7 +4,7 @@ title: Adjustment Layer Film Print
 summary: One adjustment layer gives three different shots the same faded film-print grade and vignette in a triptych.
 category: Effects & Color
 tags: [color, lumetri, adjustment-layer, grading, split-screen, demo-footage]
-features: [film.color.lumetri, film.effects.basics, film.file.new-items, film.graphics.text-basics]
+features: [film.color.grade, film.effects.basics, film.file.new-items, film.graphics.text-basics]
 description: |
   Three shots (sea, dunes, forest) are cropped to their middle thirds and set side by side on
   V1–V3 with Motion position. Above them an
@@ -31,7 +31,7 @@ steps:
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: position, value: [1600, 540] } }
   - { command: item.newAdjustmentLayer, params: { seconds: 10 }, as: adjustment }
   - { command: timeline.place, params: { item: $adjustment.item, track: V4, seconds: 0 }, as: layer }
-  - { command: lumetri.applyPreset, params: { name: Faded Print, clips: [$layer.clips.0] } }
+  - { command: color.applyPreset, params: { name: Faded Print, clips: [$layer.clips.0] } }
   - { command: effect.apply, params: { clips: [$layer.clips.0], effect: vignette } }
   - { command: effect.setParam, params: { clip: $layer.clips.0, effect: vignette, param: amount, value: -55 } }
   - { command: graphics.newText, params: { text: SUMMER REEL, position: [960, 1000], size: 64, seconds: 10, track: 4, time: 0 }, as: title }

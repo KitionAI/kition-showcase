@@ -18,7 +18,7 @@ An outdoor interview's sound tagged as Dialogue and cleaned with Essential Sound
 
 The forest clip's sound stands in for an interview recorded on a trail. It is tagged Dialogue,
 given the built-in Clean Up Noisy Dialogue preset, then tuned: noise reduction at 6, hum removal
-at 50 Hz and the Warm Voice EQ. essentialSound.autoMatch measures the clip's loudness and sets
+at 50 Hz and the Warm Voice EQ. audioMixing.autoMatch measures the clip's loudness and sets
 its gain so it reads −16 LUFS, the usual podcast and web target. Essential Sound turns these
 settings into real effects on the clip: high-pass, DeNoise, DeHummer, Dynamics and Parametric
 EQ. The panel on screen lists the chain.
@@ -54,17 +54,17 @@ EQ. The panel on screen lists the chain.
     audioTrack: A1
     seconds: 0
   as: interview
-- command: essentialSound.setType
+- command: audioMixing.setType
   params:
     clips:
       - $interview.clips.1
     type: dialogue
-- command: essentialSound.applyPreset
+- command: audioMixing.applyPreset
   params:
     clips:
       - $interview.clips.1
     preset: Clean Up Noisy Dialogue
-- command: essentialSound.set
+- command: audioMixing.set
   params:
     clips:
       - $interview.clips.1
@@ -75,13 +75,13 @@ EQ. The panel on screen lists the chain.
       repair.humHz: 50
       clarity.eq.on: true
       clarity.eqPreset: Warm Voice
-- command: essentialSound.autoMatch
+- command: audioMixing.autoMatch
   params:
     clips:
       - $interview.clips.1
     target: -16
   as: loudness
-- command: essentialSound.inspect
+- command: audioMixing.inspect
   params:
     clips:
       - $interview.clips.1

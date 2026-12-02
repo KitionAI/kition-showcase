@@ -59,7 +59,7 @@ steps:
   - { command: task.toggle, params: { line: $before.tasks.0.line, done: true }, as: first }
   - { command: task.toggle, params: { line: $before.tasks.3.line, done: true }, as: second }
   - { command: property.set, params: { key: status, value: reviewed } }
-  - { command: comment.add, params: { quote: "Older data is dropped on launch.", body: "Should we keep the last viewed day so the app is never empty offline?", author: Noor }, as: thread }
+  - { command: comment.add, params: { anchor: { quote: "Older data is dropped on launch." }, body: "Should we keep the last viewed day so the app is never empty offline?", author: Noor }, as: thread }
 thumbnail: { area: [0, 0, 816, 1056] }
 expected:
   - actual: inspect

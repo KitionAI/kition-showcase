@@ -30,7 +30,7 @@ steps:
   - { command: format.spacing, params: { ids: [$arch.id], pt: 3 } }
   - { command: format.bold, params: { ids: [$arch.id] } }
   - { command: format.color, params: { ids: [$arch.id], color: "#ffe3d3" } }
-  - { command: insert.wordArt, params: { text: Thank you, style: 3 }, as: thanks }
+  - { command: artText.insert, params: { text: Thank you, style: 3 }, as: thanks }
   - { command: shape.setBounds, params: { ids: [$thanks.id], x: 130, y: 180, w: 700, h: 140 } }
   - { command: format.fontName, params: { ids: [$thanks.id], family: Bricolage Grotesque } }
   - { command: format.fontSize, params: { ids: [$thanks.id], size: 110 } }

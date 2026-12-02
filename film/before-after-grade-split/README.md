@@ -13,7 +13,7 @@ A split-screen comparison of an aurora shot, ungraded on the left and colour-gra
 |---|---|
 | Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (21 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 16.0 s; 3 video clips; 5 effects |
-| Features | `film.color.lumetri`, `film.effects.basics`, `film.graphics.text-basics` |
+| Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 17 commands in 30 ms |
 
 ## About
@@ -66,35 +66,35 @@ the halves: the usual way to show a client what the grade does.
   params:
     clips:
       - $after.clips.0
-    effect: lumetri
+    effect: color
 - command: effect.setParam
   params:
     clip: $after.clips.0
-    effect: lumetri
+    effect: color
     param: exposure
     value: 0.6
 - command: effect.setParam
   params:
     clip: $after.clips.0
-    effect: lumetri
+    effect: color
     param: contrast
     value: 30
 - command: effect.setParam
   params:
     clip: $after.clips.0
-    effect: lumetri
+    effect: color
     param: blacks
     value: -20
 - command: effect.setParam
   params:
     clip: $after.clips.0
-    effect: lumetri
+    effect: color
     param: saturation
     value: 150
 - command: effect.setParam
   params:
     clip: $after.clips.0
-    effect: lumetri
+    effect: color
     param: vibrance
     value: 30
 - command: effect.apply

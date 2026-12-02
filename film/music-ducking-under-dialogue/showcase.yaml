@@ -8,7 +8,7 @@ features: [film.audio.basics, film.audio.mixing, film.effects.keyframes, film.gr
 featured: true
 description: |
   Two short clips on A1 stand in for interview answers (2–5 s and 8–11 s) and are tagged
-  Dialogue with essentialSound.setType. audio.bed then lays the Ambient Score under the whole
+  Dialogue with audioMixing.setType. audio.bed then lays the Ambient Score under the whole
   picture on A2 at −9.4 dB with fades at both ends, marks it as Music and generates ducking
   against dialogue: eight Volume keyframes that pull the music down 15 dB around each answer.
   The picture is a diagram of exactly that mix over the blurred city, with a moving playhead.
@@ -23,7 +23,7 @@ steps:
   - { command: effect.setParam, params: { clip: $city.clips.0, effect: brightness_contrast, param: brightness, value: -30 } }
   - { command: timeline.place, params: { item: 9, track: A1, seconds: 2, duration: 762048000000, video: false }, as: answer1 }
   - { command: timeline.place, params: { item: 9, track: A1, seconds: 8, duration: 762048000000, video: false }, as: answer2 }
-  - { command: essentialSound.setType, params: { clips: [$answer1.clips.0, $answer2.clips.0], type: dialogue }, as: tagged }
+  - { command: audioMixing.setType, params: { clips: [$answer1.clips.0, $answer2.clips.0], type: dialogue }, as: tagged }
   - { command: audio.bed, params: { item: 11, duck: { against: dialogue, reduceDb: -15 } }, as: bed }
   # The diagram: time runs from x 200 (0 s) to x 1720 (14 s); the music line is a path in frame pixels.
   - { command: graphics.newText, params: { text: MUSIC DUCKING, position: [200, 220], size: 72, seconds: 14, track: 1, time: 0 }, as: diagram }

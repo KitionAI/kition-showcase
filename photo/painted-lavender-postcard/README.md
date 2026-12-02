@@ -11,7 +11,7 @@ A vector landscape turned into a gouache-style postcard by three smart filters o
 |---|---|
 | Document | [painted-lavender-postcard.psd](painted-lavender-postcard.psd) (15.5 MB) |
 | Contents | 1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 smart object; 1 styled layer |
-| Features | `photo.filter.smart`, `photo.layer.smart-objects`, `photo.filter.gallery`, `photo.path.shapes` |
+| Features | `photo.filter.editable`, `photo.layer.object-layers`, `photo.filter.gallery`, `photo.path.shapes` |
 | Built by | `kition-photo`: 47 commands in 2767 ms |
 
 ## About
@@ -487,7 +487,7 @@ and a caption make it a postcard.
     blend: Soft Light
     opacity: 0.6
 - command: select.allLayers
-- command: layer.smartObjects.convertToSmartObject
+- command: layer.objectLayers.convertToObjectLayer
   as: painting
 - command: layer.renameLayer
   params:

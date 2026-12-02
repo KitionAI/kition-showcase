@@ -4,7 +4,7 @@ title: Spotlight Mask Callout
 summary: A documentary explainer dims and desaturates the frame and keeps one feathered circle at full colour to point at the sun.
 category: Effects & Color
 tags: [masks, spotlight, lumetri, callout, demo-footage]
-features: [film.effects.basics, film.color.lumetri, film.graphics.text-basics]
+features: [film.effects.basics, film.color.grade, film.graphics.text-basics]
 description: |
   The dunes are on V1 and V2. The V1 copy is graded down (Lumetri exposure −1.5, saturation 30 %),
   and the V2 copy keeps the original picture but only inside an elliptical Opacity mask with an
@@ -15,9 +15,9 @@ prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Explainer, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
   - { command: timeline.place, params: { item: 8, track: V1, seconds: 0, audio: false }, as: dimmed }
-  - { command: effect.apply, params: { clips: [$dimmed.clips.0], effect: lumetri } }
-  - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: lumetri, param: exposure, value: -1.5 } }
-  - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: lumetri, param: saturation, value: 30 } }
+  - { command: effect.apply, params: { clips: [$dimmed.clips.0], effect: color } }
+  - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: color, param: exposure, value: -1.5 } }
+  - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: color, param: saturation, value: 30 } }
   - { command: timeline.place, params: { item: 8, track: V2, seconds: 0, audio: false }, as: lit }
   - { command: mask.add, params: { clip: $lit.clips.0, shape: ellipse, center: [1380, 330], size: [560, 460] }, as: spot }
   - { command: mask.set, params: { clip: $lit.clips.0, mask: 0, feather: 80, name: Spotlight } }

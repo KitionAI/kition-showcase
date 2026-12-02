@@ -241,7 +241,9 @@ does not offer, and one row has no owner although the field is required.
     title: By sentiment
     type: kanban
     config:
-      group_field_name: sentiment
+      groups:
+        - field_name: sentiment
+          direction: asc
   as: mood
 - command: record.list
   params:

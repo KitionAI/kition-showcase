@@ -152,9 +152,8 @@ catalogue with every command's parameters:
 
 ### PDF, Note, HTML, Board, Table, CAD, Vector, Layout, Design, Motion and Scene
 
-- Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`
-  (HTML: `../kition-html/target/release/examples/showcase`). HTML has five commands: build the page
-  with `file.setSource { source }`.
+- Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`.
+  Build an HTML page with `file.setSource { source }`.
 - `fonts:` works for every kit but CAD and Scene, which draw only their bundled fonts and refuse a
   sample that names `fonts:`. A sample's `fonts:` replace its kit's defaults: PDF gets Arimo, Tinos,
   Cousine and Droid Sans Fallback; Photo gets Inter's variable font (its built-in Inter has no

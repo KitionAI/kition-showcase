@@ -366,7 +366,9 @@ dashboard counts open and won deals.
     title: Pipeline board
     type: kanban
     config:
-      group_field_name: stage
+      groups:
+        - field_name: stage
+          direction: asc
   as: board
 - command: tableView.add
   params:

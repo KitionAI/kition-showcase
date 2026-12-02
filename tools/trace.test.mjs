@@ -122,12 +122,12 @@ test("kinds: command names by the rule table, beats by majority", () => {
   assert.equal(commandKind("shape.move"), "move");
   assert.equal(commandKind("text.insert"), "text");
   assert.equal(commandKind("style.set"), "style");
-  assert.equal(commandKind("shape.rect"), "create");
-  assert.equal(commandKind("slide.add"), "create");
+  assert.equal(commandKind("shape.rectangle"), "create");
+  assert.equal(commandKind("slide.new"), "create");
   assert.equal(commandKind("select.set"), "select");
-  assert.equal(commandKind("document.setProperties"), "modify");
+  assert.equal(commandKind("file.properties"), "modify");
   assert.equal(beatKind(["text.insert", "text.insert", "style.set"]), "text");
-  assert.equal(beatKind(["shape.rect", "style.set"]), "style"); // a tie goes to the earlier rule
+  assert.equal(beatKind(["shape.rectangle", "style.set"]), "style"); // a tie goes to the earlier rule
   assert.equal(beatKind([]), "modify");
 });
 
@@ -144,11 +144,11 @@ steps:
   - { command: text.insert, params: { text: Hi } }
   - command: style.set
     params:
-      bold: true
+      { style: Normal, chr: { bold: true } }
 
   # Body: three paragraphs, each styled.
   - { command: text.insert, params: { text: "# not a comment" } }
-  - { command: paragraph.style }
+  - { command: paragraph.style, params: { style: Normal } }
 expected:
   - actual: inspect
 `;

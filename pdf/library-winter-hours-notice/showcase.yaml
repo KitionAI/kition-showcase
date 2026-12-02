@@ -13,11 +13,11 @@ description: |
 document: { name: library-winter-hours-notice.pdf, width: 612, height: 792 }
 steps:
   - { command: file.setBackground, params: { color: "#fffdf7" } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [0, 0, 612, 230], color: "#123c69", fill: "#123c69", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 300, 540, 342], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 384, 540, 426], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 468, 540, 510], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 590, 540, 662], color: "#f4b942", fill: "#fdf1d6", width: 2 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [0, 0, 612, 230], color: "#123c69", fill: "#123c69", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 300, 540, 342], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 384, 540, 426], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 468, 540, 510], color: "#e8eef5", fill: "#e8eef5", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 590, 540, 662], color: "#f4b942", fill: "#fdf1d6", width: 2 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 60], width: 468, text: "SALTMARSH BRANCH LIBRARY", size: 14, bold: true, color: "#f4b942" } }
   - { command: page.addText, params: { page: 1, at: [72, 86], width: 468, text: "Winter opening hours", size: 40, bold: true, color: "#ffffff" } }
@@ -42,7 +42,7 @@ steps:
   - { command: accessibility.fix, params: { rule: title, value: "Saltmarsh Branch Library: winter opening hours" }, as: title }
   - { command: accessibility.fix, params: { rule: primary-language, value: en-GB }, as: language }
   - { command: accessibility.check, params: { categories: [document] }, as: after }
-  - { command: file.getInfo, as: info }
+  - { command: file.properties, as: info }
 expected:
   - actual: inspect
     values:

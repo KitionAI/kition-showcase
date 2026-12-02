@@ -15,9 +15,9 @@ prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Starting Soon, width: 1920, height: 1080, fps: 30, video: 3, audio: 1 } }
   - { command: timeline.place, params: { item: 10, track: V1, seconds: 0, audio: false }, as: neon }
-  - { command: effect.apply, params: { clips: [$neon.clips.0], effect: lumetri } }
-  - { command: effect.setParam, params: { clip: $neon.clips.0, effect: lumetri, param: exposure, value: -2.2 } }
-  - { command: effect.setParam, params: { clip: $neon.clips.0, effect: lumetri, param: saturation, value: 85 } }
+  - { command: effect.apply, params: { clips: [$neon.clips.0], effect: color } }
+  - { command: effect.setParam, params: { clip: $neon.clips.0, effect: color, param: exposure, value: -2.2 } }
+  - { command: effect.setParam, params: { clip: $neon.clips.0, effect: color, param: saturation, value: 85 } }
   - { command: effect.apply, params: { clips: [$neon.clips.0], effect: vr_digital_glitch } }
   - { command: effect.setParam, params: { clip: $neon.clips.0, effect: vr_digital_glitch, param: amplitude, value: 60 } }
   - { command: graphics.newText, params: { text: STARTING SOON, position: [960, 580], size: 180, seconds: 10, track: 1, time: 0 }, as: title }

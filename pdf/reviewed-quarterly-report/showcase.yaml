@@ -14,11 +14,11 @@ description: |
 document: { name: reviewed-quarterly-report.pdf, width: 612, height: 792 }
 steps:
   # The report itself: a title block, two paragraphs and a small results table.
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 330, 540, 352], color: "#2f4858", fill: "#2f4858", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 374, 540, 396], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 418, 540, 440], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [72, 462], to: [540, 462], color: "#2f4858", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [72, 112], to: [540, 112], color: "#2f4858", width: 2 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 330, 540, 352], color: "#2f4858", fill: "#2f4858", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 374, 540, 396], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 418, 540, 440], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 462], to: [540, 462], color: "#2f4858", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 112], to: [540, 112], color: "#2f4858", width: 2 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 64], width: 400, text: "Q3 Operations Report", size: 22, bold: true, color: "#2f4858" } }
   - { command: page.addText, params: { page: 1, at: [72, 92], width: 400, text: "Northgate Bike Share  ·  Prepared for the board, October 2026", size: 10, color: "#6c7a83" } }
@@ -57,17 +57,17 @@ steps:
   - { command: page.addText, params: { page: 1, at: [420, 424], width: 110, text: "58,700", size: 10, align: right, bold: true } }
   - { command: page.addText, params: { page: 1, at: [72, 478], width: 468, text: "Figures are unaudited. Costs are in thousands of credits.", size: 8.5, italic: true, color: "#6c7a83" } }
   # The review.
-  - { command: comment.add, params: { page: 1, type: highlight, find: "twelve new docking stations", color: yellow, author: Ines Faro } }
-  - { command: comment.add, params: { page: 1, type: highlight, find: "brake recall in August", color: "#ffb3c1", author: Tomas Bekele } }
-  - { command: comment.add, params: { page: 1, type: replace, find: "slightly", contents: "by 6 percent", color: blue, author: Ines Faro } }
-  - { command: comment.add, params: { page: 1, type: squiggly, find: "next issue", color: green, author: Tomas Bekele } }
-  - { command: comment.add, params: { page: 1, type: note, at: [548, 146], contents: "Name the stations or link the map in the appendix.", author: Ines Faro, color: yellow }, as: note1 }
-  - { command: comment.reply, params: { id: $note1.comment.id, text: "Map added as appendix B.", author: Tomas Bekele } }
-  - { command: comment.setStatus, params: { id: $note1.comment.id, status: completed, author: Ines Faro } }
-  - { command: comment.add, params: { page: 1, type: note, at: [548, 206], contents: "Say how many days the recall cost in total, not per bike.", author: Tomas Bekele, color: "#ff8fa3" } }
-  - { command: comment.add, params: { page: 1, type: cloud, points: [[478, 424], [534, 424], [534, 436], [478, 436]], color: red, width: 1.5, author: Tomas Bekele } }
-  - { command: comment.add, params: { page: 1, type: callout, rect: [300, 500, 440, 544], to: [478, 440], knee: [462, 522], contents: "42% up on Q2: split the recall from routine work.", color: red, fontSize: 9.5, author: Tomas Bekele } }
-  - { command: comment.add, params: { page: 1, type: stamp, at: [150, 536], stamp: preliminary results, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: highlight, find: "twelve new docking stations", color: yellow, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: highlight, find: "brake recall in August", color: "#ffb3c1", author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: replace, find: "slightly", body: "by 6 percent", color: blue, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: squiggly, find: "next issue", color: green, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 146 } }, type: note, body: "Name the stations or link the map in the appendix.", author: Ines Faro, color: yellow }, as: note1 }
+  - { command: comment.reply, params: { id: $note1.comment.id, body: "Map added as appendix B.", author: Tomas Bekele } }
+  - { command: comment.resolve, params: { id: $note1.comment.id, resolved: true, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 206 } }, type: note, body: "Say how many days the recall cost in total, not per bike.", author: Tomas Bekele, color: "#ff8fa3" } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: cloud, points: [[478, 424], [534, 424], [534, 436], [478, 436]], color: red, width: 1.5, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: callout, rect: [300, 500, 440, 544], to: [478, 440], knee: [462, 522], body: "42% up on Q2: split the recall from routine work.", color: red, fontSize: 9.5, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 150, y: 536 } }, type: stamp, stamp: preliminary results, author: Ines Faro } }
   - { command: comment.list, params: { page: 1 }, as: comments }
 thumbnail: { area: [40, 40, 612, 580] }
 expected:

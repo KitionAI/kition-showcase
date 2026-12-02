@@ -290,7 +290,9 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
     title: Production board
     type: kanban
     config:
-      group_field_name: status
+      groups:
+        - field_name: status
+          direction: asc
   as: board
 - command: tableView.add
   params:

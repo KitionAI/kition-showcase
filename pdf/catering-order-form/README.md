@@ -39,7 +39,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
 ```yaml
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 0
@@ -51,7 +52,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 64
@@ -63,7 +65,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 64
@@ -75,7 +78,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 64
@@ -87,7 +91,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 64
@@ -99,7 +104,8 @@ button, its caption white on the bakery's brown, resets the five quantities.
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 330

@@ -100,7 +100,7 @@ export default {
     },
     {
       ask: 'Replace "Acme Ltd" with "Acme Group" everywhere and turn on track changes first so I can review it.',
-      does: 'Turns on `change.track`, then runs `edit.replaceAll` and reports how many places changed.',
+      does: 'Turns on `change.track`, then runs `edit.replace` with `all: true` and reports how many places changed.',
     },
     {
       ask: 'Switch the page to A4 landscape with 2 cm margins and add page numbers at the bottom centre.',

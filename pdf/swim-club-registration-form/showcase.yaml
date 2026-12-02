@@ -14,12 +14,12 @@ description: |
 document: { name: swim-club-registration-form.pdf, width: 612, height: 792 }
 steps:
   # Header band and section rules, drawn as comments and merged into the page.
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [0, 0, 612, 104], color: "#0b4f6c", fill: "#0b4f6c", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [0, 104, 612, 110], color: "#f2a541", fill: "#f2a541", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [54, 156], to: [558, 156], color: "#0b4f6c", width: 0.75 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [54, 330], to: [558, 330], color: "#0b4f6c", width: 0.75 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [54, 506], to: [558, 506], color: "#0b4f6c", width: 0.75 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [54, 610], to: [558, 610], color: "#0b4f6c", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [0, 0, 612, 104], color: "#0b4f6c", fill: "#0b4f6c", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [0, 104, 612, 110], color: "#f2a541", fill: "#f2a541", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [54, 156], to: [558, 156], color: "#0b4f6c", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [54, 330], to: [558, 330], color: "#0b4f6c", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [54, 506], to: [558, 506], color: "#0b4f6c", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [54, 610], to: [558, 610], color: "#0b4f6c", width: 0.75 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [54, 30], width: 400, text: Harbourside Swim Club, size: 24, bold: true, color: "#ffffff" } }
   - { command: page.addText, params: { page: 1, at: [54, 64], width: 400, text: "Membership registration  ·  2027 season", size: 12, color: "#cfe6f0" } }

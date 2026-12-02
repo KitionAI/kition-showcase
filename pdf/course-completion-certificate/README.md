@@ -39,7 +39,8 @@ signature added with Fill & Sign.
     color: "#fbf7ee"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 24
@@ -50,7 +51,8 @@ signature added with Fill & Sign.
     width: 6
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 38
@@ -61,7 +63,8 @@ signature added with Fill & Sign.
     width: 1.5
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 356
@@ -73,7 +76,8 @@ signature added with Fill & Sign.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 196
@@ -85,7 +89,8 @@ signature added with Fill & Sign.
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 110
@@ -97,7 +102,8 @@ signature added with Fill & Sign.
     width: 0.75
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 482
@@ -109,7 +115,8 @@ signature added with Fill & Sign.
     width: 0.75
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: polygon
     points:
       - - 372
@@ -125,7 +132,8 @@ signature added with Fill & Sign.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: polygon
     points:
       - - 420
@@ -141,7 +149,8 @@ signature added with Fill & Sign.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 356
@@ -153,7 +162,8 @@ signature added with Fill & Sign.
     width: 2
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 366

@@ -58,11 +58,11 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     clips:
       - $sky.clips.0
-    effect: lumetri
+    effect: color
 - command: effect.setParam
   params:
     clip: $sky.clips.0
-    effect: lumetri
+    effect: color
     param: exposure
     value: -0.8
 - command: timeline.place

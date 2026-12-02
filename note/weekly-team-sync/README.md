@@ -99,7 +99,8 @@ callouts and the open comment thread.
     value: reviewed
 - command: comment.add
   params:
-    quote: Older data is dropped on launch.
+    anchor:
+      quote: Older data is dropped on launch.
     body: Should we keep the last viewed day so the app is never empty offline?
     author: Noor
   as: thread

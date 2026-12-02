@@ -40,7 +40,8 @@ Every session on the programme page is covered by a link that goes to the abstra
     at: 2
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 0
@@ -52,7 +53,8 @@ Every session on the programme page is covered by a link that goes to the abstra
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 470
@@ -64,7 +66,8 @@ Every session on the programme page is covered by a link that goes to the abstra
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 520
@@ -76,7 +79,8 @@ Every session on the programme page is covered by a link that goes to the abstra
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 72
@@ -88,7 +92,8 @@ Every session on the programme page is covered by a link that goes to the abstra
     width: 1
 - command: comment.add
   params:
-    page: 2
+    anchor:
+      page: "2"
     type: rectangle
     rect:
       - 0

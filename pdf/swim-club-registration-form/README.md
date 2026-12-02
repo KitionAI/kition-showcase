@@ -38,7 +38,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
 ```yaml
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 0
@@ -50,7 +51,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 0
@@ -62,7 +64,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 54
@@ -74,7 +77,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     width: 0.75
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 54
@@ -86,7 +90,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     width: 0.75
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 54
@@ -98,7 +103,8 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     width: 0.75
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 54

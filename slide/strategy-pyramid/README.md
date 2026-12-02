@@ -16,7 +16,7 @@ A four-level strategy pyramid from purpose down to initiatives, built as a Smart
 
 ## About
 
-One `insert.smartArt` call makes the pyramid; `shape.setBounds` scales the whole group into the
+One `smartGraphic.insert` call makes the pyramid; `shape.setBounds` scales the whole group into the
 left half of the slide, and its four levels take accents 1 to 4 of a custom indigo scheme, from
 darkest at the top to lightest at the base. The levels' labels are set in bold Lora through the
 child shape ids that `shape.inspect` reports. Each level has its explanation alongside.
@@ -81,7 +81,7 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
     ids:
       - $title.id
     color: "#1e1b4b"
-- command: insert.smartArt
+- command: smartGraphic.insert
   params:
     kind: pyramid
     items:

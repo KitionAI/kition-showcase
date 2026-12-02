@@ -82,8 +82,8 @@ steps:
       align: justify
       text: "This is the whole agreement between the parties. Changes are valid only in writing and signed by both. Signed copies exchanged electronically count as originals."
   - { command: page.addText, params: { page: 2, at: [72, 262], width: 468, text: Signed by the parties, size: 12, bold: true, color: "#1c2b39" } }
-  - { command: comment.add, params: { page: 2, type: rectangle, rect: [72, 284, 300, 470], color: "#c9d2db", fill: "#f6f8fa", width: 1 } }
-  - { command: comment.add, params: { page: 2, type: rectangle, rect: [312, 284, 540, 470], color: "#c9d2db", fill: "#f6f8fa", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "2" }, type: rectangle, rect: [72, 284, 300, 470], color: "#c9d2db", fill: "#f6f8fa", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "2" }, type: rectangle, rect: [312, 284, 540, 470], color: "#c9d2db", fill: "#f6f8fa", width: 1 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 2, at: [86, 298], width: 200, text: THE CLIENT, size: 9, bold: true, color: "#6b7785" } }
   - { command: page.addText, params: { page: 2, at: [326, 298], width: 200, text: THE DESIGNER, size: 9, bold: true, color: "#6b7785" } }

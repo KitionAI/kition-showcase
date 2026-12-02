@@ -117,7 +117,7 @@ export default {
     },
     {
       ask: 'Remove the sign in the top-left corner.',
-      does: 'Selects the area with `select.rect` and fills it from the surrounding pixels with `edit.contentAwareFill`.',
+      does: 'Selects the area with `select.rect` and fills it from the surrounding pixels with `edit.smartFill`.',
     },
     {
       ask: 'Check this PSD for problems before I send it to the printer.',

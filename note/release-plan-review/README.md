@@ -19,7 +19,7 @@ A release plan under review, with comment threads anchored to quoted text, repli
 Comments live beside the note, anchored to the text they talk about. `comment.add` starts
 three threads (on a quote, on a heading and on a date), `comment.reply` answers two of them and
 `comment.resolve` closes the settled one. Acting on the review, `section.move` and
-`heading.setLevel` make Risks a subsection of the Plan and `section.replace` rewrites its body. `comment.threads` reads
+`heading.setLevel` make Risks a subsection of the Plan and `section.replace` rewrites its body. `comment.list` reads
 the threads back with the text each is anchored to.
 
 ## Checks
@@ -67,39 +67,40 @@ the threads back with the text each is anchored to.
       - [ ] Support team trained on deposits
 - command: comment.add
   params:
-    quote: Two weeks of beta with the twelve pilot marinas.
+    anchor:
+      quote: Two weeks of beta with the twelve pilot marinas.
     body: Two weeks is tight if the deposit certification slips. Can we say two to three?
     author: Aleksander
     created: 2026-11-09T10:12:00Z
   as: beta
 - command: comment.add
   params:
-    heading:
-      - Harbourmaster 3.0 Release Plan
-      - Scope
+    anchor:
+      quote: "## Scope"
     body: Is the tide widget really in? It was cut from 2.9 for battery use.
     author: Wen
     created: 2026-11-09T10:40:00Z
   as: scope
 - command: comment.add
   params:
-    quote: 2 March 2027
+    anchor:
+      quote: 2 March 2027
     body: Marketing needs the date fixed by the end of January.
     author: Tomasz
     created: 2026-11-09T11:05:00Z
   as: date
 - command: comment.reply
   params:
-    thread: $scope.thread
+    id: $scope.thread
     body: "Yes: the battery fix landed in October. Measured at under 1% a day."
     author: Priya
     created: 2026-11-09T12:00:00Z
 - command: comment.resolve
   params:
-    thread: $scope.thread
+    id: $scope.thread
 - command: comment.reply
   params:
-    thread: $beta.thread
+    id: $beta.thread
     body: Agreed. I'll make it two to three weeks and move the candidate date with it.
     author: Priya
     created: 2026-11-09T12:05:00Z
@@ -127,7 +128,7 @@ the threads back with the text each is anchored to.
     markdown: |
       > [!WARNING] Deposit certification
       > The payments provider certifies the deposit flow on its own schedule. If it is not done by 9 February, deposits ship turned off and follow in 3.0.1.
-- command: comment.threads
+- command: comment.list
   as: threads
 - command: outline.read
   as: outline

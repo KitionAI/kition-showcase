@@ -17,7 +17,7 @@ A team wiki page for new starters whose contents list links to headings in the s
 ## About
 
 The contents list links to each section with same-note anchors (`[[#First day]]`). After the
-last edit the "Laptop and accounts" heading was renamed with `text.findReplace`, but the
+last edit the "Laptop and accounts" heading was renamed with `edit.replace`, but the
 contents link still points at the old name: the kit's check reports `note.broken-anchor` on
 that line, and `link.list` marks the link's state. A sample about the problem, so the code is
 listed under `diagnostics`.
@@ -70,10 +70,11 @@ listed under `diagnostics`.
       - Week 1: shadow a project review
       - Week 2: pair on a small brief
       - Week 4: present one thing you would change about how we work
-- command: text.findReplace
+- command: edit.replace
   params:
-    find: "## Laptop and accounts"
-    replace: "## Equipment and accounts"
+    text: "## Laptop and accounts"
+    replacement: "## Equipment and accounts"
+    all: true
 - command: link.list
   params:
     kinds:

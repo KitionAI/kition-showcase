@@ -13,12 +13,12 @@ description: |
   button, its caption white on the bakery's brown, resets the five quantities.
 document: { name: catering-order-form.pdf, width: 612, height: 792 }
 steps:
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [0, 0, 612, 12], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [64, 222, 548, 244], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [64, 272, 548, 300], color: "#f7efe9", fill: "#f7efe9", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [64, 328, 548, 356], color: "#f7efe9", fill: "#f7efe9", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [64, 394], to: [548, 394], color: "#8c4a2f", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [330, 470, 548, 498], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [0, 0, 612, 12], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [64, 222, 548, 244], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [64, 272, 548, 300], color: "#f7efe9", fill: "#f7efe9", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [64, 328, 548, 356], color: "#f7efe9", fill: "#f7efe9", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [64, 394], to: [548, 394], color: "#8c4a2f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [330, 470, 548, 498], color: "#8c4a2f", fill: "#8c4a2f", width: 0 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 48], width: 300, text: Crumb & Hearth, size: 28, bold: true, font: times, color: "#8c4a2f" } }
   - { command: page.addText, params: { page: 1, at: [72, 84], width: 300, text: "Bakery and events catering\n7 Tannery Lane, Westholm", size: 10, color: "#6b5a50" } }

@@ -231,7 +231,8 @@ the client's signature field is still empty. The thumbnail shows the signature p
     color: "#1c2b39"
 - command: comment.add
   params:
-    page: 2
+    anchor:
+      page: "2"
     type: rectangle
     rect:
       - 72
@@ -243,7 +244,8 @@ the client's signature field is still empty. The thumbnail shows the signature p
     width: 1
 - command: comment.add
   params:
-    page: 2
+    anchor:
+      page: "2"
     type: rectangle
     rect:
       - 312

@@ -131,13 +131,13 @@ export default {
     },
     {
       ask: 'Which clients have not been contacted this month? Give me the list as Markdown.',
-      does: 'Reads records with `record.list` through a filtered view and answers with `file.exportMarkdown`.',
+      does: 'Reads records with `record.list` through a filtered view and exports the table with `file.export` and format `md`.',
     },
   ],
   agentChecks: [
     '`table_check` reports 9 kinds of problem: broken links and lookups, formula errors, formulas naming missing fields, values a field type cannot show, select values that are not options, empty required fields, duplicate primary values, and dashboards on missing tables.',
     'Most findings come with a fix the agent can run as its next step, such as adding a missing select option or turning "five" into 5.',
-    '`table_inspect` and `table.preview.render` draw a PNG preview of the table, a field or the exact cell a finding points at.',
+    '`table_inspect` and `file.render` draw a PNG preview of the table, a field or the exact cell a finding points at.',
     'Edits go straight into the file; there are no drafts. An agent\'s steps undo separately from yours.',
   ],
   switchingFrom: [

@@ -57,17 +57,17 @@ so the title snaps into focus.
   params:
     clips:
       - $neon.clips.0
-    effect: lumetri
+    effect: color
 - command: effect.setParam
   params:
     clip: $neon.clips.0
-    effect: lumetri
+    effect: color
     param: exposure
     value: -2.2
 - command: effect.setParam
   params:
     clip: $neon.clips.0
-    effect: lumetri
+    effect: color
     param: saturation
     value: 85
 - command: effect.apply

@@ -44,7 +44,8 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     color: "#fffdf7"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 0
@@ -56,7 +57,8 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -68,7 +70,8 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -80,7 +83,8 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -92,7 +96,8 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -334,7 +339,7 @@ remaining failures are the tagging rules: content added with `page.addText` is n
     categories:
       - document
   as: after
-- command: file.getInfo
+- command: file.properties
   as: info
 ```
 

@@ -11,7 +11,7 @@ A workshop sign whose letters show a wood texture through a clipping mask; the w
 |---|---|
 | Document | [wood-grain-type-clipping.psd](wood-grain-type-clipping.psd) (6.0 MB) |
 | Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 smart object; 1 styled layer |
-| Features | `photo.layer.mask-basics`, `photo.filter.smart`, `photo.layer.smart-objects`, `photo.layer.style-basics` |
+| Features | `photo.layer.mask-basics`, `photo.filter.editable`, `photo.layer.object-layers`, `photo.layer.style-basics` |
 | Built by | `kition-photo`: 17 commands in 1094 ms |
 
 ## About
@@ -112,7 +112,7 @@ the letters out of the dark wall. Edit the text and the wood follows.
     foreground: "#5b3518"
     background: "#c8915a"
 - command: edit.deselectAll
-- command: layer.smartObjects.convertToSmartObject
+- command: layer.objectLayers.convertToObjectLayer
   params:
     layer: $wood.layer
   as: woodSo

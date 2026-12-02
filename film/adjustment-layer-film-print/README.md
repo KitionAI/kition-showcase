@@ -13,7 +13,7 @@ One adjustment layer gives three different shots the same faded film-print grade
 |---|---|
 | Document | [adjustment-layer-film-print.kfilm](adjustment-layer-film-print.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 6 effects |
-| Features | `film.color.lumetri`, `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
+| Features | `film.color.grade`, `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 22 commands in 17 ms |
 
 ## About
@@ -152,7 +152,7 @@ one look and one place to change it; the title on V5 sits above the layer and st
     track: V4
     seconds: 0
   as: layer
-- command: lumetri.applyPreset
+- command: color.applyPreset
   params:
     name: Faded Print
     clips:

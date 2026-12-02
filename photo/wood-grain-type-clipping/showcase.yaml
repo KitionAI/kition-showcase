@@ -4,7 +4,7 @@ title: Wood Grain Type Clipping
 summary: A workshop sign whose letters show a wood texture through a clipping mask; the wood is a smart object with editable smart filters.
 category: Masks & Compositing
 tags: [clipping-mask, smart-filters, smart-objects, type, textures]
-features: [photo.layer.mask-basics, photo.filter.smart, photo.layer.smart-objects, photo.layer.style-basics]
+features: [photo.layer.mask-basics, photo.filter.editable, photo.layer.object-layers, photo.layer.style-basics]
 description: |
   The wood is rendered Fibers in two browns, converted to a smart object so that a Wave, a Motion
   Blur and a touch of Noise stay editable as smart filters. Clipped to the heavy headline below it,
@@ -23,7 +23,7 @@ steps:
   - { command: select.rect, params: { x: 220, y: 300, width: 1160, height: 300 } }
   - { command: filter.render.fibers, params: { variance: 24, strength: 10, seed: 3, foreground: "#5b3518", background: "#c8915a" } }
   - { command: edit.deselectAll }
-  - { command: layer.smartObjects.convertToSmartObject, params: { layer: $wood.layer }, as: woodSo }
+  - { command: layer.objectLayers.convertToObjectLayer, params: { layer: $wood.layer }, as: woodSo }
   - { command: filter.distort.wave, params: { generators: 3, wavelengthMin: 200, wavelengthMax: 420, amplitudeMin: 8, amplitudeMax: 22, type: sine, seed: 7 } }
   - { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } }
   - { command: filter.noise.addNoise, params: { amount: 3, distribution: gaussian, monochromatic: true, seed: 5 } }

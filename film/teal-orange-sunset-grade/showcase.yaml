@@ -4,7 +4,7 @@ title: Teal & Orange Sunset Grade
 summary: A sunset at sea graded with Lumetri Color into a cinematic teal-and-orange look, framed in a 2.39:1 letterbox.
 category: Effects & Color
 tags: [color, lumetri, grading, letterbox, demo-footage]
-features: [film.color.lumetri, film.effects.basics, film.graphics.text-basics]
+features: [film.color.grade, film.effects.basics, film.graphics.text-basics]
 featured: true
 description: |
   One Lumetri Color effect does the whole grade: the built-in Teal & Orange creative look, a
@@ -16,11 +16,11 @@ prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Sunset Grade, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
   - { command: timeline.place, params: { item: 5, track: V1, seconds: 0, audio: false }, as: shot }
-  - { command: effect.apply, params: { clips: [$shot.clips.0], effect: lumetri } }
-  - { command: lumetri.setLook, params: { clip: $shot.clips.0, lut: "builtin:look-teal-orange" } }
-  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: lumetri, param: contrast, value: 15 } }
-  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: lumetri, param: vibrance, value: 15 } }
-  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: lumetri, param: wheel_shadows, value: [-0.4, 0.2] } }
+  - { command: effect.apply, params: { clips: [$shot.clips.0], effect: color } }
+  - { command: color.setLook, params: { clip: $shot.clips.0, lut: "builtin:look-teal-orange" } }
+  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: color, param: contrast, value: 15 } }
+  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: color, param: vibrance, value: 15 } }
+  - { command: effect.setParam, params: { clip: $shot.clips.0, effect: color, param: wheel_shadows, value: [-0.4, 0.2] } }
   - { command: graphics.newRectangle, params: { position: [960, 70], size: [1920, 140], seconds: 18, track: 1, time: 0 }, as: bars }
   - { command: graphics.set, params: { clip: $bars.clip, props: { fill_color: "#000000" } } }
   - { command: graphics.newRectangle, params: { clip: $bars.clip, position: [960, 1010], size: [1920, 140] } }

@@ -19,7 +19,7 @@ A music bed that dips 15 dB whenever an interview answer plays, written by Essen
 ## About
 
 Two short clips on A1 stand in for interview answers (2–5 s and 8–11 s) and are tagged
-Dialogue with essentialSound.setType. audio.bed then lays the Ambient Score under the whole
+Dialogue with audioMixing.setType. audio.bed then lays the Ambient Score under the whole
 picture on A2 at −9.4 dB with fades at both ends, marks it as Music and generates ducking
 against dialogue: eight Volume keyframes that pull the music down 15 dB around each answer.
 The picture is a diagram of exactly that mix over the blurred city, with a moving playhead.
@@ -96,7 +96,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
     duration: 762048000000
     video: false
   as: answer2
-- command: essentialSound.setType
+- command: audioMixing.setType
   params:
     clips:
       - $answer1.clips.0

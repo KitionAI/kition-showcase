@@ -11,14 +11,14 @@ The same desert shot four times in a 2×2 grid, each with a different built-in c
 |---|---|
 | Document | [creative-look-lut-grid.kfilm](creative-look-lut-grid.kfilm) (32 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 8 effects |
-| Features | `film.color.lumetri`, `film.effects.basics`, `film.graphics.text-basics` |
+| Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 29 commands in 28 ms |
 
 ## About
 
 A look test a colourist sends before grading a whole film. Four copies of the dunes are
 scaled to just under 50 % and moved into the quadrants; each gets a Lumetri Color effect whose
-Creative Look is one of the kit's built-in LUTs (lumetri.setLook with a builtin: id): Warm
+Creative Look is one of the kit's built-in LUTs (color.setLook with a builtin: id): Warm
 Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels.
 
 ## Checks
@@ -74,8 +74,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     clips:
       - $q1.clips.0
-    effect: lumetri
-- command: lumetri.setLook
+    effect: color
+- command: color.setLook
   params:
     clip: $q1.clips.0
     lut: builtin:look-warm-film
@@ -105,8 +105,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     clips:
       - $q2.clips.0
-    effect: lumetri
-- command: lumetri.setLook
+    effect: color
+- command: color.setLook
   params:
     clip: $q2.clips.0
     lut: builtin:look-cool-blue
@@ -136,8 +136,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     clips:
       - $q3.clips.0
-    effect: lumetri
-- command: lumetri.setLook
+    effect: color
+- command: color.setLook
   params:
     clip: $q3.clips.0
     lut: builtin:look-bleach-bypass
@@ -167,8 +167,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     clips:
       - $q4.clips.0
-    effect: lumetri
-- command: lumetri.setLook
+    effect: color
+- command: color.setLook
   params:
     clip: $q4.clips.0
     lut: builtin:look-night

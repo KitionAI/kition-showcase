@@ -107,7 +107,7 @@ export default {
     },
     {
       ask: 'Rename "Q3" to "Q4" everywhere in this note.',
-      does: 'Runs `text.findReplace` over the note and leaves every other byte as it was.',
+      does: 'Runs `edit.replace` with `all: true` over the note and leaves every other byte as it was.',
     },
     {
       ask: 'Fix whatever is wrong with this note.',

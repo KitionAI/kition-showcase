@@ -131,7 +131,7 @@ export default {
     'The slide show does not play transitions or animations yet. They are kept in the file and play in PowerPoint.',
     'Legacy .ppt, macro-enabled .pptm, .odp and password-protected files do not open.',
     'Saved .pptx files are tested in code, but not yet across a large set of real-world files reopened in PowerPoint.',
-    'Waterfall, funnel, treemap, sunburst, histogram and box charts cannot be edited. There is no printing and no video export.',
+    'Waterfall, funnel, treemap, sunburst, histogram and box charts cannot be edited. Video export is unavailable.',
   ],
   faq: [
     {
@@ -160,13 +160,13 @@ export default {
     },
   ],
   sources: [
-    'kition-slide kit.json exports (pdf, png, jpg through file.exportBytes), agent.export; crates/engine/engine/src/cmd/file.rs (file.exportBytes, base64)',
+    'kition-slide kit.json exports (pdf, png, jpg, txt through file.export), agent.export; crates/engine/engine/src/cmd/file.rs (file.export without path returns base64 data for a single file)',
     'kition-slide web/src/ribbon/FileTab.tsx, web/src/ExportDialog.tsx, web/src/exporting.ts (File tab Export: PDF, PNG/JPEG current or all slides at 1-3x, written through the host)',
     'kition-slide cases/slide.file.export/export-bytes/case.yaml; web/tests/flow.mjs',
     'kition-slide kit.json (formats kslide+pptx role edit, version 0.6.10, headless kition-slide)',
     'kition-slide README.md, features.yaml (255 commands, feature status)',
-    'kition-slide bindings/wasm/src/files.rs (file.save/saveAs kslide|pptx; file.export pdf|png|jpg|pptx|kslide|txt|md)',
-    'kition-slide crates/engine/engine/src/cmd/file.rs (file.export params: pdf layout slides|notes|handouts, perPage 1-9)',
+    'kition-slide bindings/wasm/src/files.rs (file.save/saveAs kslide|pptx; file.export pdf|png|jpg|txt)',
+    'kition-slide crates/engine/engine/src/cmd/file.rs (file.export params: pdf layout slides|notes|handouts, perPage 1, 2, 3, 4, 6 or 9)',
     'kition-slide crates/formats/pdf/src/lib.rs (raster slide artwork + text layer, links, bookmarks)',
     'kition-slide crates/engine/model/src/anim.rs (48 transitions excl. none; 61 visual animation effects + 3 media actions)',
     'kition-slide crates/engine/model/src/theme.rs (8 built-in themes); crates/engine/engine/src/cmd/design.rs',

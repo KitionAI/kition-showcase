@@ -40,7 +40,8 @@ checks confirm that a name can no longer be found in the page text.
 ```yaml
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -52,7 +53,8 @@ checks confirm that a name can no longer be found in the page text.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 72

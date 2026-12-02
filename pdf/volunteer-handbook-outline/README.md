@@ -120,7 +120,8 @@ the bookmarks panel showing. The thumbnail is the cover.
     color: "#1f4d3a"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 300
@@ -132,7 +133,8 @@ the bookmarks panel showing. The thumbnail is the cover.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 400
@@ -144,7 +146,8 @@ the bookmarks panel showing. The thumbnail is the cover.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 470
@@ -156,7 +159,8 @@ the bookmarks panel showing. The thumbnail is the cover.
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -168,7 +172,8 @@ the bookmarks panel showing. The thumbnail is the cover.
     width: 0
 - command: comment.add
   params:
-    page: 2
+    anchor:
+      page: "2"
     type: line
     from:
       - 72

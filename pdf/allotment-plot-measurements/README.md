@@ -43,7 +43,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     color: "#fbfaf5"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 106
@@ -55,7 +56,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 2
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 106
@@ -67,7 +69,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 126
@@ -79,7 +82,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 276
@@ -91,7 +95,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 126
@@ -103,7 +108,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 426
@@ -115,7 +121,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 300
@@ -127,7 +134,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 440
@@ -139,7 +147,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: oval
     rect:
       - 450
@@ -151,7 +160,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -162,7 +172,8 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 380

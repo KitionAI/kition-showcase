@@ -15,8 +15,8 @@ prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Night Shift Ident, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
   - { command: timeline.place, params: { item: 6, track: V1, seconds: 0, duration: 3048192000000, audio: false }, as: sky }
-  - { command: effect.apply, params: { clips: [$sky.clips.0], effect: lumetri } }
-  - { command: effect.setParam, params: { clip: $sky.clips.0, effect: lumetri, param: exposure, value: -0.8 } }
+  - { command: effect.apply, params: { clips: [$sky.clips.0], effect: color } }
+  - { command: effect.setParam, params: { clip: $sky.clips.0, effect: color, param: exposure, value: -0.8 } }
   - { command: timeline.place, params: { item: 11, track: A1, seconds: 0, duration: 3048192000000, video: false }, as: theme }
   - { command: clip.audioGain, params: { clips: [$theme.clips.0], mode: set, db: -3 } }
   - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -40, seconds: 0 } }

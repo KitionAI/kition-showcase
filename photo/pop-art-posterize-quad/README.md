@@ -11,7 +11,7 @@ A bonsai study repeated four times as smart objects, posterized and recolored pe
 |---|---|
 | Document | [pop-art-posterize-quad.psd](pop-art-posterize-quad.psd) (5.0 MB) |
 | Contents | 1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 smart objects; 5 masks |
-| Features | `photo.layer.adjustment`, `photo.layer.smart-objects`, `photo.layer.mask-basics` |
+| Features | `photo.layer.adjustment`, `photo.layer.object-layers`, `photo.layer.mask-basics` |
 | Built by | `kition-photo`: 36 commands in 803 ms |
 
 ## About
@@ -124,7 +124,7 @@ three-ink palette, screen-print style.
     size: 0.36
     seed: 6
 - command: select.allLayers
-- command: layer.smartObjects.convertToSmartObject
+- command: layer.objectLayers.convertToObjectLayer
   as: motif
 - command: layer.renameLayer
   params:

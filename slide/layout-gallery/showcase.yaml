@@ -154,7 +154,7 @@ steps:
   - { command: text.set, params: { id: $s9.shapes.0.id, text: "Picture with Caption" } }
   - { command: text.set, params: { id: $s9.shapes.2.id, text: "A picture fills the right side; this caption explains what to look at." } }
   - { command: format.bold, params: { ids: ["$s9.shapes.0.id"], on: true } }
-  - { command: file.exportBytes, params: { format: "png", slide: 0, scale: 1 }, as: png }
+  - { command: file.export, params: { format: "png", pages: "1", scale: 1 }, as: png }
   - { command: edit.delete, params: { ids: ["$s9.shapes.1.id"] } }
   - { command: image.insert, params: { data: $png.data, name: "overview.png", rect: [412, 133, 488, 274.5] }, as: pic }
   - { command: slide.new, params: { layout: "Title and Vertical Text" } }

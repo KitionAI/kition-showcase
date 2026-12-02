@@ -285,7 +285,9 @@ count, from which a formula estimates the read time. A long-text brief is shown 
     title: Workflow
     type: kanban
     config:
-      group_field_name: status
+      groups:
+        - field_name: status
+          direction: asc
   as: flow
 - command: tableView.add
   params:

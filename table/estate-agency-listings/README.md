@@ -302,7 +302,9 @@ they hold, with rollups for the count, the total and the highest asking price.
     title: Available
     type: kanban
     config:
-      group_field_name: area
+      groups:
+        - field_name: area
+          direction: asc
   as: avail
 - command: tableView.setFilterTree
   params:

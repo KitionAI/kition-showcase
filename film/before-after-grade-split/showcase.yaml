@@ -4,7 +4,7 @@ title: Before & After Grade Split
 summary: A split-screen comparison of an aurora shot, ungraded on the left and colour-graded on the right, with a divider and labels.
 category: Effects & Color
 tags: [color, lumetri, grading, split-screen, crop, demo-footage]
-features: [film.color.lumetri, film.effects.basics, film.graphics.text-basics]
+features: [film.color.grade, film.effects.basics, film.graphics.text-basics]
 description: |
   The same aurora clip sits on V1 and V2. The copy on V2 carries the grade (Lumetri Color: more
   exposure, contrast and saturation, deeper blacks) and a Crop effect that removes its left half,
@@ -16,12 +16,12 @@ steps:
   - { command: sequence.new, params: { name: Grade Comparison, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
   - { command: timeline.place, params: { item: 6, track: V1, seconds: 0, audio: false }, as: before }
   - { command: timeline.place, params: { item: 6, track: V2, seconds: 0, audio: false }, as: after }
-  - { command: effect.apply, params: { clips: [$after.clips.0], effect: lumetri } }
-  - { command: effect.setParam, params: { clip: $after.clips.0, effect: lumetri, param: exposure, value: 0.6 } }
-  - { command: effect.setParam, params: { clip: $after.clips.0, effect: lumetri, param: contrast, value: 30 } }
-  - { command: effect.setParam, params: { clip: $after.clips.0, effect: lumetri, param: blacks, value: -20 } }
-  - { command: effect.setParam, params: { clip: $after.clips.0, effect: lumetri, param: saturation, value: 150 } }
-  - { command: effect.setParam, params: { clip: $after.clips.0, effect: lumetri, param: vibrance, value: 30 } }
+  - { command: effect.apply, params: { clips: [$after.clips.0], effect: color } }
+  - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: exposure, value: 0.6 } }
+  - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: contrast, value: 30 } }
+  - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: blacks, value: -20 } }
+  - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: saturation, value: 150 } }
+  - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: vibrance, value: 30 } }
   - { command: effect.apply, params: { clips: [$after.clips.0], effect: crop } }
   - { command: effect.setParam, params: { clip: $after.clips.0, effect: crop, param: left, value: 50 } }
   - { command: graphics.newRectangle, params: { position: [960, 540], size: [6, 1080], seconds: 16, track: 2, time: 0 }, as: labels }

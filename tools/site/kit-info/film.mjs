@@ -158,7 +158,7 @@ export default {
     },
   ],
   sources: [
-    'kition-film kit.json (formats, creates, exports mp4 via file.exportMedia, imports mp4/mov/webm project-from-clip, menus, headless program kition-film)',
+    'kition-film kit.json (formats, creates, exports mp4 via file.export, imports mp4/mov/webm project-from-clip, menus, headless program kition-film)',
     'kition-film README.md and docs/gaps.md (677 commands, P0 features, playhead not saved, interchange partial)',
     'kition-film docs/target-app-parity.md (feature status, Premiere Pro 2026 target)',
     'kition-film crates/engine/project/src/vtransition.rs test premiere_26_transition_tree (84 video transitions in 10 folders + 21 legacy)',
@@ -169,7 +169,7 @@ export default {
     'kition-film crates/formats/export/src/lib.rs (Format::H264 = MP4 H.264 + AAC; quality → constant quality)',
     'kition-film crates/media/media/src/lib.rs STILL/AUDIO/VIDEO_EXTENSIONS; crates/media/codecs/src/video.rs (H.264, HEVC, VP9, AV1, ProRes, APV, DNxHR, MPEG-2 decoders)',
     'kition-film web/src/tools/catalog.ts (17 tools: Selection, Track Select, Ripple, Rolling, Rate Stretch, Remix, Razor, Slip, Slide, Pen, Rectangle, Ellipse, Hand, Zoom, Type, Vertical Type)',
-    'kition-film bindings/wasm/src/descriptions.rs (command names: timeline.place, timeline.placeMany, sequence.closeGap, item.newColorMatte, audio.detectBeats, transition.beatCut, audio.bed, caption.add, caption.setStyle, clip.sceneEditDetection, essentialSound.generateDucking, mixer.*, masks.*, lumetri.*, multicam.*)',
+    'kition-film bindings/wasm/src/descriptions.rs (command names: timeline.place, timeline.placeMany, sequence.closeGap, item.newColorMatte, audio.detectBeats, transition.beatCut, audio.bed, caption.add, caption.setStyle, clip.sceneEditDetection, audioMixing.generateDucking, mixer.*, mask.*, color.*, multicam.*)',
     'kition-film agent/checks.json and agent/guide.md (check codes and fixes, promo workflow commands)',
     'kition-film cases/film.agent.draft/red-matte/case.yaml (draft leaves the file unchanged)',
     'kition-film docs/captions.md (caption track style, burn-in); CHANGELOG.md Unreleased (karaoke captions, Chinese wrapping in burn-in, audio.bed, beat detection)',

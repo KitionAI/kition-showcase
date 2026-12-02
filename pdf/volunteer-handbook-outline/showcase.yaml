@@ -28,11 +28,11 @@ steps:
   - { command: page.addText, params: { page: 1, at: [72, 700], width: 468, text: "Edition 4  ·  Spring 2027", size: 10, color: "#b9d8c2" } }
   # Contents, each line a link to its page.
   - { command: page.addText, params: { page: 2, at: [72, 80], width: 468, text: Contents, size: 26, bold: true, color: "#1f4d3a" } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [300, -120, 720, 300], color: "#255c45", fill: "#255c45", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [400, 20, 620, 240], color: "#3f8a66", fill: "#3f8a66", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [470, 90, 550, 170], color: "#e8b04b", fill: "#e8b04b", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 282, 120, 286], color: "#e8b04b", fill: "#e8b04b", width: 0 } }
-  - { command: comment.add, params: { page: 2, type: line, from: [72, 122], to: [540, 122], color: "#1f4d3a", width: 1.5 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [300, -120, 720, 300], color: "#255c45", fill: "#255c45", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [400, 20, 620, 240], color: "#3f8a66", fill: "#3f8a66", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [470, 90, 550, 170], color: "#e8b04b", fill: "#e8b04b", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 282, 120, 286], color: "#e8b04b", fill: "#e8b04b", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "2" }, type: line, from: [72, 122], to: [540, 122], color: "#1f4d3a", width: 1.5 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 2, at: [72, 146], width: 400, text: "1   Welcome to the garden", size: 13, bold: true, color: "#1f4d3a" } }
   - { command: page.addText, params: { page: 2, at: [480, 146], width: 60, text: "1", size: 13, bold: true, color: "#1f4d3a", align: right } }

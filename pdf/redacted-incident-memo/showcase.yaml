@@ -12,8 +12,8 @@ description: |
   checks confirm that a name can no longer be found in the page text.
 document: { name: redacted-incident-memo.pdf, width: 612, height: 792 }
 steps:
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 72, 540, 76], color: "#7a1f2b", fill: "#7a1f2b", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [72, 214], to: [540, 214], color: "#9aa0a6", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 72, 540, 76], color: "#7a1f2b", fill: "#7a1f2b", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 214], to: [540, 214], color: "#9aa0a6", width: 0.75 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 90], width: 300, text: "Ashcombe District Council", size: 11, bold: true, color: "#7a1f2b" } }
   - { command: page.addText, params: { page: 1, at: [340, 90], width: 200, text: "Released under records request RR-2026-0418", size: 8.5, color: "#6b7280", align: right } }

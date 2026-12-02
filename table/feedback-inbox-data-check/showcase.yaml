@@ -17,7 +17,7 @@ steps:
   - {"command": "tableView.add", "params": {"tableId": "$t_feedback.result.id", "title": "Needs a reply", "type": "grid"}, "as": "open"}
   - {"command": "tableView.setFilterTree", "params": {"tableId": "$t_feedback.result.id", "viewId": "$open.result.id", "tree": {"conjunction": "and", "children": [{"condition": {"field_id": "$t_feedback.result.fields.7.id", "operator": "eq", "value": false}}]}}}
   - {"command": "tableView.setSorts", "params": {"tableId": "$t_feedback.result.id", "viewId": "$open.result.id", "items": [{"field_id": "$t_feedback.result.fields.5.id", "direction": "asc"}]}}
-  - {"command": "tableView.add", "params": {"tableId": "$t_feedback.result.id", "title": "By sentiment", "type": "kanban", "config": {"group_field_name": "sentiment"}}, "as": "mood"}
+  - {"command": "tableView.add", "params": {"tableId": "$t_feedback.result.id", "title": "By sentiment", "type": "kanban", "config": {"groups": [{"field_name": "sentiment", "direction": "asc"}]}}, "as": "mood"}
   - {"command": "record.list", "params": {"tableId": "$t_feedback.result.id", "limit": 100}, "as": "f"}
 thumbnail: { steps: [{"command": "preview.show", "params": {}, "as": "shown"}], area: [0, 0, 1100, 688] }
 expected:

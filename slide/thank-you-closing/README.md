@@ -147,7 +147,7 @@ footer gives the room three things to do next.
     ids:
       - $arch.id
     color: "#ffe3d3"
-- command: insert.wordArt
+- command: artText.insert
   params:
     text: Thank you
     style: 3

@@ -14,17 +14,17 @@ document: { name: allotment-plot-measurements.pdf, width: 612, height: 792 }
 steps:
   - { command: file.setBackground, params: { color: "#fbfaf5" } }
   # The plot.
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [106, 160, 506, 460], color: "#4a5a3f", fill: "#eef3e2", width: 2 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [106, 290, 506, 312], color: "#d9c7a3", fill: "#e8dcc2", width: 0 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [126, 180, 256, 280], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [276, 180, 406, 280], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [126, 322, 256, 442], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [426, 180, 490, 240], color: "#7a5230", fill: "#b98a5e", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [300, 340, 410, 430], color: "#3d7ea6", fill: "#9cc9e3", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [440, 360, 490, 410], color: "#4f7a33", fill: "#7fae5a", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: oval, rect: [450, 320, 480, 350], color: "#4f7a33", fill: "#7fae5a", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: rectangle, rect: [72, 548, 540, 650], color: "#4a5a3f", width: 1 } }
-  - { command: comment.add, params: { page: 1, type: line, from: [380, 548], to: [380, 650], color: "#4a5a3f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [106, 160, 506, 460], color: "#4a5a3f", fill: "#eef3e2", width: 2 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [106, 290, 506, 312], color: "#d9c7a3", fill: "#e8dcc2", width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [126, 180, 256, 280], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [276, 180, 406, 280], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [126, 322, 256, 442], color: "#6b8f3e", fill: "#a9c47f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [426, 180, 490, 240], color: "#7a5230", fill: "#b98a5e", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [300, 340, 410, 430], color: "#3d7ea6", fill: "#9cc9e3", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [440, 360, 490, 410], color: "#4f7a33", fill: "#7fae5a", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: oval, rect: [450, 320, 480, 350], color: "#4f7a33", fill: "#7fae5a", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 548, 540, 650], color: "#4a5a3f", width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [380, 548], to: [380, 650], color: "#4a5a3f", width: 1 } }
   - { command: file.flatten, params: { comments: true } }
   - { command: page.addText, params: { page: 1, at: [72, 70], width: 468, text: "Plot 14, Linden Road Allotments", size: 22, bold: true, color: "#2f3b28" } }
   - { command: page.addText, params: { page: 1, at: [72, 100], width: 468, text: "Survey for the plot transfer  ·  measured from the site plan", size: 10.5, color: "#6b7563" } }

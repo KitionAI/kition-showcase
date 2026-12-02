@@ -1097,10 +1097,10 @@ overview that the kit rendered itself.
     ids:
       - $s9.shapes.0.id
     on: true
-- command: file.exportBytes
+- command: file.export
   params:
     format: png
-    slide: 0
+    pages: "1"
     scale: 1
   as: png
 - command: edit.delete

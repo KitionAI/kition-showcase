@@ -4,7 +4,7 @@ title: Pop Art Posterize Quad
 summary: A bonsai study repeated four times as smart objects, posterized and recolored per panel with masked Gradient Map layers.
 category: Adjustments & Color
 tags: [adjustment-layers, posterize, gradient-map, smart-objects, masks]
-features: [photo.layer.adjustment, photo.layer.smart-objects, photo.layer.mask-basics]
+features: [photo.layer.adjustment, photo.layer.object-layers, photo.layer.mask-basics]
 description: |
   The motif is painted once in the top-left panel: a radial glow, a striped sun, a rendered bonsai
   and its pot. Converted to a smart object, it is duplicated and moved into the other three panels. One Posterize layer flattens the tones into bands,
@@ -19,7 +19,7 @@ steps:
   - { command: layer.new.layer, params: { name: Bonsai }, as: bonsai }
   - { command: filter.render.tree, params: { baseTreeType: 20, x: 0.25, y: 0.395, size: 0.36, seed: 6 } }
   - { command: select.allLayers }
-  - { command: layer.smartObjects.convertToSmartObject, as: motif }
+  - { command: layer.objectLayers.convertToObjectLayer, as: motif }
   - { command: layer.renameLayer, params: { layer: $motif.layer, name: Motif TL } }
   - { command: layer.duplicate, params: { layer: $motif.layer, name: Motif TR }, as: tr }
   - { command: edit.transform, params: { layer: $tr.layer, matrix: [1, 0, 0, 1, 700, 0] } }

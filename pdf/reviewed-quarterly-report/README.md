@@ -36,7 +36,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
 ```yaml
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -48,7 +49,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -60,7 +62,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: rectangle
     rect:
       - 72
@@ -72,7 +75,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     width: 0
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 72
@@ -84,7 +88,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     width: 1
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: line
     from:
       - 72
@@ -325,67 +330,74 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     color: "#6c7a83"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: highlight
     find: twelve new docking stations
     color: yellow
     author: Ines Faro
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: highlight
     find: brake recall in August
     color: "#ffb3c1"
     author: Tomas Bekele
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: replace
     find: slightly
-    contents: by 6 percent
+    body: by 6 percent
     color: blue
     author: Ines Faro
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: squiggly
     find: next issue
     color: green
     author: Tomas Bekele
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
+      point:
+        x: 548
+        y: 146
     type: note
-    at:
-      - 548
-      - 146
-    contents: Name the stations or link the map in the appendix.
+    body: Name the stations or link the map in the appendix.
     author: Ines Faro
     color: yellow
   as: note1
 - command: comment.reply
   params:
     id: $note1.comment.id
-    text: Map added as appendix B.
+    body: Map added as appendix B.
     author: Tomas Bekele
-- command: comment.setStatus
+- command: comment.resolve
   params:
     id: $note1.comment.id
-    status: completed
+    resolved: true
     author: Ines Faro
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
+      point:
+        x: 548
+        y: 206
     type: note
-    at:
-      - 548
-      - 206
-    contents: Say how many days the recall cost in total, not per bike.
+    body: Say how many days the recall cost in total, not per bike.
     author: Tomas Bekele
     color: "#ff8fa3"
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: cloud
     points:
       - - 478
@@ -401,7 +413,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     author: Tomas Bekele
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
     type: callout
     rect:
       - 300
@@ -414,17 +427,18 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
     knee:
       - 462
       - 522
-    contents: "42% up on Q2: split the recall from routine work."
+    body: "42% up on Q2: split the recall from routine work."
     color: red
     fontSize: 9.5
     author: Tomas Bekele
 - command: comment.add
   params:
-    page: 1
+    anchor:
+      page: "1"
+      point:
+        x: 150
+        y: 536
     type: stamp
-    at:
-      - 150
-      - 536
     stamp: preliminary results
     author: Ines Faro
 - command: comment.list
