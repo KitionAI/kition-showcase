@@ -17,7 +17,7 @@ steps:
   - { command: gradient.fill.add, params: { from: [800, 420], to: [800, 1100], style: radial, stops: [[0, "#000000"], [1, "#000000"]], transparency: [[0, 0], [1, 70]] }, as: vignette }
   - { command: layer.renameLayer, params: { layer: $vignette.layer, name: Vignette } }
   - { command: text.add, params: { x: 800, y: 560, text: TIMBER, font: Bricolage Grotesque, size: 330, weight: 800, tracking: 10, color: "#000000", align: center, name: Headline }, as: word }
-  - { command: layer.layerStyle.bevelEmboss, params: { layer: $word.layer, style: innerBevel, depth: 120, size: 10, soften: 2, angle: 120, altitude: 35 } }
+  - { command: layer.layerStyle.bevelEmboss, params: { layer: $word.layer, style: inner, depth: 120, size: 10, soften: 2, angle: 120, altitude: 35 } }
   - { command: layer.layerStyle.dropShadow, params: { layer: $word.layer, add: true, color: "#000000", opacity: 70, distance: 14, size: 26, angle: 120 } }
   - { command: layer.new.layer, params: { name: Oak Grain }, as: wood }
   - { command: select.rect, params: { x: 220, y: 300, width: 1160, height: 300 } }

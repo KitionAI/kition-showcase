@@ -79,7 +79,7 @@ the letters out of the dark wall. Edit the text and the wood follows.
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $word.layer
-    style: innerBevel
+    style: inner
     depth: 120
     size: 10
     soften: 2
