@@ -7,6 +7,14 @@ import { formatStars, GITHUB_STARS_FALLBACK, GITHUB_STARS_URL, starsLabel } from
 import { stepLines } from "../trace-core.mjs";
 
 const GITHUB = "https://github.com/KitionAI/kition-showcase";
+// The kits that run in the browser on developer.kition.ai/playground (its LIVE_KITS), and the largest
+// document it opens. Their samples are on the kits origin (tools/export.mjs, --max-document-mb 20).
+export const PLAYGROUND_KITS = new Set(["sheet", "slide", "doc", "photo", "note"]);
+const PLAYGROUND_MAX_BYTES = 20 * 1024 * 1024;
+/** The playground link that opens a sample and starts its editor, or null for a kit that does not run there. */
+export const playgroundUrl = (s) => PLAYGROUND_KITS.has(s.kit) && (s.documentBytes ?? 0) <= PLAYGROUND_MAX_BYTES
+  ? `https://developer.kition.ai/playground?kit=${encodeURIComponent(s.kit)}&sample=${encodeURIComponent(s.slug)}`
+  : null;
 // Where the replay effect setting is kept (site.js reads the same key).
 export const FX_KEY = "kition:stage-skin";
 
@@ -496,6 +504,10 @@ export function sampleMain(ctx, s, { prev, next, related }) {
   const download = s.documentUrl
     ? `<a class="btn btn-primary btn-glow dl" href="${esc(s.documentUrl)}" download><span>Download ${esc(ext)}</span><span class="arr" aria-hidden="true">&darr;</span></a><p class="dl-meta">${esc(s.documentName)} &middot; ${kb(s.documentBytes)} &middot; opens in Kition</p>`
     : `<p class="dl-meta">Documents were left out of this build. <a class="em" href="${GITHUB}/tree/main/${esc(s.kit)}/${esc(s.slug)}" rel="noopener">Get it on GitHub</a>.</p>`;
+  const play = playgroundUrl(s);
+  const playground = play
+    ? `<a class="btn btn-ghost dl dl-play" href="${esc(play)}"><span>Open in Playground</span><span class="arr" aria-hidden="true">&rarr;</span></a><p class="dl-meta">Edit it in the real ${esc(kit.title)} editor in your browser, on developer.kition.ai</p>`
+    : "";
   const navCard = (x, label, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.path)}" style="${kitStyle(kit)}" rel="${cls ? "next" : "prev"}"><span class="label">${label}</span><b>${esc(x.title)}</b></a>`;
   return `<article class="wrap detail" id="detail">
 ${crumbs([["Showcase", u.home], [kit.title, kit.path], [s.title, null]])}
@@ -504,7 +516,7 @@ ${crumbs([["Showcase", u.home], [kit.title, kit.path], [s.title, null]])}
 <div class="dgrid">${s.replayUrl ? `<div class="vcol" style="${kitStyle(kit)}"><div class="vbar" id="vbar"></div>` : ""}<div class="view" id="view" style="${kitStyle(kit)}"${s.previewUrl ? ` data-preview="${esc(s.previewUrl)}" data-thumb="${esc(s.thumbUrl)}"` : ""}${s.replayUrl ? ` data-replay="${esc(s.replayUrl)}"` : ""}>`
     + (s.previewUrl ? `<button type="button" class="badge playbtn" id="playbtn" aria-pressed="false">Play preview</button>` : "")
     + `<img src="${esc(s.thumbUrl)}" width="${w}" height="${h}" style="--r:${(w / h).toFixed(4)};--w:${Math.round(Math.max(w, 640) * 1.25)}px" fetchpriority="high" decoding="async" alt="${esc(s.alt)}"></div>${s.replayUrl ? `<div class="vdock" id="vdock"></div></div>` : ""}
-<aside class="spec" id="spec" style="${kitStyle(kit)}" aria-label="About this sample">${spec}<div id="dl">${download}</div></aside></div>
+<aside class="spec" id="spec" style="${kitStyle(kit)}" aria-label="About this sample">${spec}<div id="dl">${download}${playground}</div></aside></div>
 ${s.description ? `<p class="desc">${esc(s.description)}</p>` : ""}
 ${s.previewUrl ? `<p class="desc preview-note">Animated sample: <a class="em" href="${esc(s.previewUrl)}">watch the preview</a> (WebP animation).</p>` : ""}
 <section class="sec" aria-labelledby="steps-h"><div class="sec-head"><h2 class="d" id="steps-h">Steps</h2><span class="label">${plural(s.built.commands, "command")}${s.prelude ? ` &middot; after the <code>${esc(s.prelude)}</code> prelude` : ""}</span></div>

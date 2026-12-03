@@ -6,7 +6,7 @@ import {
   kitInfoTitle, kitLd, kitTitle,
   KIT_REEL, newest, pickHero, rankReplays, sampleDescription, sampleLd, sampleTitle, sitemap, sitemapEntry, urls,
 } from "./site/lib.mjs";
-import { embedPage, header, kitInfoMain, kitMain, shell } from "./site/pages.mjs";
+import { embedPage, header, kitInfoMain, kitMain, PLAYGROUND_KITS, playgroundUrl, shell } from "./site/pages.mjs";
 import { COMMANDS_AS_OF, KIT_INFO } from "./site/kit-info/index.mjs";
 import { KITS } from "./kits.mjs";
 import { formatStars, GITHUB_STARS_FALLBACK, githubStarsAtBuild } from "./site/github.mjs";
@@ -361,4 +361,14 @@ test("headers: only the embeds may be framed, and only by kition.ai itself", asy
   const rules = Object.fromEntries(text.split(/\n(?=\S)/).map((block) => { const [path, ...lines] = block.trim().split("\n"); return [path, lines.map((l) => l.trim())]; }));
   assert.deepEqual(rules["/showcase/embed/*"], ["Content-Security-Policy: frame-ancestors 'self'", "X-Frame-Options: SAMEORIGIN"]);
   assert.ok(!Object.entries(rules).some(([path, lines]) => path !== "/showcase/embed/*" && lines.some((l) => /frame/i.test(l))));
+});
+
+test("playground links: only the kits that run in the browser, and documents up to 20 MB", () => {
+  assert.deepEqual([...PLAYGROUND_KITS].sort(), ["doc", "note", "photo", "sheet", "slide"]);
+  assert.equal(
+    playgroundUrl({ kit: "sheet", slug: "break-even-analysis", documentBytes: 8388 }),
+    "https://developer.kition.ai/playground?kit=sheet&sample=break-even-analysis",
+  );
+  assert.equal(playgroundUrl({ kit: "cad", slug: "floor-plan", documentBytes: 1000 }), null);
+  assert.equal(playgroundUrl({ kit: "photo", slug: "huge", documentBytes: 21 * 1024 * 1024 }), null);
 });
