@@ -86,6 +86,7 @@ export const SITE_NAV = [
   ["Showcase", null],
   ["Kition One", "https://one.kition.ai/"],
   ["Developers", "https://developer.kition.ai/"],
+  ["Agents", "https://developer.kition.ai/agents"],
   ["KHP", "https://kition.ai/khp"],
   ["Pricing", "https://kition.ai/pricing"],
   ["Universe", "https://universe.kition.ai/"],

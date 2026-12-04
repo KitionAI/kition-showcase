@@ -139,7 +139,7 @@ test("header: kition.ai's nav with Showcase lit on every page", () => {
   const nav = (html) => [...html.match(/<nav class="hd-nav"[^]*?<\/nav>/)[0].matchAll(/<a class="([^"]+)" href="([^"]+)"([^>]*)>([^<]+)</g)];
   const home = nav(header(ctx, "home"));
   // No "Kits": a kit's page is here (its Cases and Info tabs).
-  assert.deepEqual(home.map((m) => m[4]), ["Showcase", "Kition One", "Developers", "KHP", "Pricing", "Universe"]);
+  assert.deepEqual(home.map((m) => m[4]), ["Showcase", "Kition One", "Developers", "Agents", "KHP", "Pricing", "Universe"]);
   assert.deepEqual(home[0].slice(1, 4), ["hd-link on", "/showcase", ` aria-current="page"`]);
   for (const page of ["kit", "kit-info", "sample", "404"]) {
     const item = nav(header(ctx, page))[0];
