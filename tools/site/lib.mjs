@@ -233,3 +233,44 @@ export const MIME = {
   ".md": "text/markdown",
   ".dxf": "image/vnd.dxf",
 };
+
+// The files copied next to a sample's page, by name, from its folder: the thumbnail, the animated
+// preview when it has one, its showcase.yaml (the steps and checks, byte for byte) and, with
+// `documents`, the document. `sample` is a loaded sample (tools/samples.mjs) with its build.
+export function sampleFiles(sample, { documents = true } = {}) {
+  return [
+    "thumb.png",
+    ...(sample.preview ? ["preview.webp"] : []),
+    "showcase.yaml",
+    ...(documents ? [sample.build.document.name] : []),
+  ];
+}
+
+export const COMMAND_REFERENCE_URL = "https://developer.kition.ai/docs/kits";
+
+// The site's /llms.txt (llms.txt convention: H1, summary, sections of links with notes). `kits`:
+// { id, title, count, path, infoPath } in the site's order; `samples`: { kit, title, summary, path,
+// yamlUrl }; `totals`: { samples, kits }. Every URL is absolute.
+export function llmsTxt({ u, kits, samples, totals }) {
+  const line = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
+  const out = [
+    `# ${SITE_NAME}`,
+    "",
+    `> ${fmt(totals.samples)} sample documents made by ${totals.kits} Kition kits. Each sample is a list of the kit's own commands, the same command ids an AI agent calls, and the document the kit saved from them.`,
+    "",
+    `Every sample has a page and its \`showcase.yaml\`, the file the sample is built from. Its \`steps\` are the kit's commands in order, each \`{ command, params }\`; the commands and their parameters are in the [kit command reference](${COMMAND_REFERENCE_URL}). A step saved with \`as: name\` can be referred to in a later parameter as \`$name.path\` (a value in that step's result). The other fields: \`format\` (1), \`id\` (\`<kit>/<slug>\`), \`title\`, \`summary\`, \`category\`, \`tags\`, \`features\` (ids from the kit's feature list), \`featured\`, \`description\`, \`document\` (file name and size), \`fonts\`, \`prelude\` (steps the showcase defines for the kit, such as demo footage), \`thumbnail\` and \`preview\` (what the pictures show), \`expected\` (checks on the finished document: its inspection, the steps' results or the build report), \`diagnostics\` (the codes the kit's own check must report; none for a clean sample) and \`since\` (the date it was added).`,
+    "",
+    `- [${SITE_NAME}](${u.abs(u.home)}): every sample, by kit`,
+    `- [Sitemap](${u.abs(u.asset("sitemap.xml"))})`,
+    "",
+  ];
+  for (const kit of kits) {
+    const own = samples.filter((s) => s.kit === kit.id);
+    out.push(`## ${kit.title} (${plural(own.length, "sample")})`, "");
+    out.push(`- [${kit.title} samples](${u.abs(kit.path)}): the kit's samples, by category`);
+    out.push(`- [${kit.title} kit](${u.abs(kit.infoPath)}): what the kit is, its file formats and its commands`);
+    for (const s of own) out.push(`- [${line(s.title)}](${u.abs(s.path)}): ${line(s.summary)} Steps: [showcase.yaml](${u.abs(s.yamlUrl)})`);
+    out.push("");
+  }
+  return out.join("\n");
+}

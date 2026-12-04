@@ -4,9 +4,13 @@ import test from "node:test";
 import {
   DESCRIPTION_MAX, clip, esc, hashName, homeDescription, homeLd, homeTitle, jsonLdScript, kitDescription, kitInfoDescription, kitInfoLd,
   kitInfoTitle, kitLd, kitTitle,
-  KIT_REEL, newest, pickHero, rankReplays, sampleDescription, sampleLd, sampleTitle, sitemap, sitemapEntry, urls,
+  KIT_REEL, llmsTxt, newest, pickHero, rankReplays, sampleDescription, sampleFiles, sampleLd, sampleTitle, sitemap, sitemapEntry, urls,
 } from "./site/lib.mjs";
-import { embedPage, header, kitInfoMain, kitMain, PLAYGROUND_KITS, playgroundUrl, shell } from "./site/pages.mjs";
+import { embedPage, header, kitInfoMain, kitMain, PLAYGROUND_KITS, playgroundUrl, sampleMain, shell } from "./site/pages.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { loadSamples } from "./samples.mjs";
 import { COMMANDS_AS_OF, KIT_INFO } from "./site/kit-info/index.mjs";
 import { KITS } from "./kits.mjs";
 import { formatStars, GITHUB_STARS_FALLBACK, githubStarsAtBuild } from "./site/github.mjs";
@@ -371,4 +375,76 @@ test("playground links: only the kits that run in the browser, and documents up 
   );
   assert.equal(playgroundUrl({ kit: "cad", slug: "floor-plan", documentBytes: 1000 }), null);
   assert.equal(playgroundUrl({ kit: "photo", slug: "huge", documentBytes: 21 * 1024 * 1024 }), null);
+});
+
+test("sampleFiles: thumbnail, preview when animated, showcase.yaml always, the document only with documents", () => {
+  const still = { preview: undefined, build: { document: { name: "cv.docx" } } };
+  assert.deepEqual(sampleFiles(still), ["thumb.png", "showcase.yaml", "cv.docx"]);
+  assert.deepEqual(sampleFiles(still, { documents: false }), ["thumb.png", "showcase.yaml"]);
+  const animated = { preview: { from: 0, to: 3 }, build: { document: { name: "a.kfilm" } } };
+  assert.deepEqual(sampleFiles(animated), ["thumb.png", "preview.webp", "showcase.yaml", "a.kfilm"]);
+});
+
+test("sampleFiles: a real sample's showcase.yaml is copied byte for byte", () => {
+  const real = loadSamples(["doc/"]).find((s) => s.build);
+  assert.ok(real, "a built doc sample");
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "showcase-files-"));
+  try {
+    for (const name of sampleFiles(real, { documents: false })) fs.copyFileSync(path.join(real.dir, name), path.join(out, name));
+    assert.ok(fs.readFileSync(path.join(out, "showcase.yaml")).equals(fs.readFileSync(path.join(real.dir, "showcase.yaml"))));
+    assert.equal(fs.readFileSync(path.join(out, "showcase.yaml"), "utf8"), real.source);
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+// A sample page's view, as tools/site.mjs makes it, with only what sampleMain reads.
+function sampleView(u, extra = {}) {
+  const s = { kit: "doc", slug: "academic-cv" };
+  return {
+    ...s, id: "doc/academic-cv", title: "Academic CV", summary: "A two-page CV.", description: "", category: "Resumes", tags: ["cv"], features: ["doc.styles"],
+    featured: false, stats: "2 pages", ext: ".docx", documentName: "academic-cv.docx", documentBytes: 20480, documentUrl: u.file(s, "academic-cv.docx"),
+    yamlUrl: u.file(s, "showcase.yaml"), yamlBytes: 3072, path: u.sample(s), thumbUrl: u.file(s, "thumb.png"), thumbSize: [640, 480], previewUrl: null, replayUrl: null,
+    alt: "Academic CV", built: { repo: "KitionAI/kition-doc", commands: 12, ms: 40 }, prelude: null, steps: "steps:\n  - { command: text.insert, params: { text: Hi } }",
+    expected: [], diagnostics: [], commands: 12, ...extra,
+  };
+}
+
+test("sample page: a Download steps (YAML) link beside the document download, with or without documents", () => {
+  const u = urls();
+  const kit = { id: "doc", title: "Doc", color: "#6b9bff", path: u.kit("doc") };
+  const ctx = { u, kitById: { doc: kit } };
+  for (const extra of [{}, { documentUrl: null }]) {
+    const s = sampleView(u, extra);
+    const html = sampleMain(ctx, s, { prev: s, next: s, related: [] });
+    const dl = html.match(/<div id="dl">([\s\S]*?)<\/div><\/aside>/)[1];
+    assert.match(dl, /<a class="btn btn-ghost dl dl-play dl-yaml" href="\/showcase\/doc\/academic-cv\/showcase\.yaml" download="showcase\.yaml"><span>Download steps \(YAML\)<\/span>/);
+    assert.match(dl, /showcase\.yaml &middot; 3 KB &middot; the kit commands that build this sample, and its checks/);
+    assert.doesNotMatch(html, /kition run/);
+    // The code bar keeps only its Copy button.
+    assert.doesNotMatch(html.match(/<div class="code-bar">[\s\S]*?<\/div>/)[0], /showcase\.yaml"/);
+  }
+});
+
+test("llms.txt: counts computed, a section per kit, absolute page and showcase.yaml URLs", () => {
+  const u = urls();
+  const kits = [
+    { id: "motion", title: "Motion", path: u.kit("motion"), infoPath: u.kitInfo("motion") },
+    { id: "doc", title: "Doc", path: u.kit("doc"), infoPath: u.kitInfo("doc") },
+  ];
+  const mk = (kit, slug, title) => ({ kit, slug, title, summary: `${title}  summary.`, path: u.sample({ kit, slug }), yamlUrl: u.file({ kit, slug }, "showcase.yaml") });
+  const samples = [mk("motion", "neon-sign", "Neon Sign"), mk("doc", "academic-cv", "Academic CV"), mk("doc", "invoice", "Invoice")];
+  const text = llmsTxt({ u, kits, samples, totals: { samples: samples.length, kits: kits.length } });
+  assert.match(text, /^# Kition Showcase\n\n> 3 sample documents made by 2 Kition kits\./);
+  assert.ok(text.includes("(https://developer.kition.ai/docs/kits)"));
+  assert.ok(text.includes("(https://kition.ai/showcase/sitemap.xml)"));
+  for (const field of ["format", "id", "title", "summary", "category", "tags", "features", "featured", "description", "document", "fonts", "prelude", "steps", "thumbnail", "preview", "expected", "diagnostics", "since"]) assert.ok(text.includes(`\`${field}\``), field);
+  assert.ok(text.indexOf("## Motion (1 sample)") < text.indexOf("## Doc (2 samples)"));
+  assert.ok(text.includes("- [Doc kit](https://kition.ai/showcase/doc/info)"));
+  assert.ok(text.includes("- [Academic CV](https://kition.ai/showcase/doc/academic-cv): Academic CV summary. Steps: [showcase.yaml](https://kition.ai/showcase/doc/academic-cv/showcase.yaml)"));
+  assert.doesNotMatch(text, /kition run|coming soon/i);
+  // It follows the base and origin.
+  const local = urls({ base: "/", origin: "http://localhost:4173" });
+  const kitsLocal = [{ id: "doc", title: "Doc", path: local.kit("doc"), infoPath: local.kitInfo("doc") }];
+  assert.ok(llmsTxt({ u: local, kits: kitsLocal, samples: [], totals: { samples: 0, kits: 1 } }).includes("(http://localhost:4173/sitemap.xml)"));
 });

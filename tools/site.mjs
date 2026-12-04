@@ -6,10 +6,10 @@
 //   <base>/<kit>/info         <kit>/info/index.html what the kit is (its Info tab, tools/site/kit-info/)
 //   <base>/<kit>/<slug>       <kit>/<slug>/index.html  one sample: picture, spec, steps, checks
 //   <base>/embed/<kit>        embed/<kit>/index.html   the kit's stage alone, for a same-origin iframe
-//   404.html, sitemap.xml, assets/ (hashed CSS and JS, icons, share images), fonts/
+//   404.html, sitemap.xml, llms.txt, assets/ (hashed CSS and JS, icons, share images), fonts/
 //
 // Page URLs carry no trailing slash; every link is root-relative under the base. Each sample's
-// thumbnail, preview and document sit next to its page. Every page is complete without
+// thumbnail, preview, document and showcase.yaml sit next to its page. Every page is complete without
 // JavaScript; tools/site/site.js adds search, filters, the hero animation and previews. The
 // templates are in tools/site/pages.mjs, the pure helpers in tools/site/lib.mjs.
 //
@@ -29,7 +29,7 @@ import { loadSamples } from "./samples.mjs";
 import {
   HERO_CALLS, KIT_REEL, MIME, extOf, hashName, homeDescription, homeLd, homeTitle, kitDescription, kitInfoDescription, kitInfoLd,
   kitInfoTitle, kitLd, kitTitle, newest,
-  pickHero, pngSize, rankReplays, sampleDescription, sampleLd, sampleTitle, sitemap, urls,
+  llmsTxt, pickHero, pngSize, rankReplays, sampleDescription, sampleFiles, sampleLd, sampleTitle, sitemap, urls,
 } from "./site/lib.mjs";
 import { TRACE_FORMAT } from "./trace-core.mjs";
 import { embedPage, homeMain, kitInfoMain, kitMain, notFoundMain, sampleMain, shell } from "./site/pages.mjs";
@@ -141,6 +141,9 @@ function view(sample, kit) {
     documentName: sample.build.document.name,
     documentBytes: sample.build.document.bytes,
     documentUrl: DOCUMENTS ? u.file(sample, sample.build.document.name) : null,
+    // The sample's showcase.yaml, copied next to its page (its steps and checks).
+    yamlUrl: u.file(sample, "showcase.yaml"),
+    yamlBytes: Buffer.byteLength(sample.source),
     path: u.sample(sample),
     thumbUrl: u.file(sample, "thumb.png"),
     thumbSize: pngSize(path.join(sample.dir, "thumb.png")),
@@ -247,12 +250,10 @@ async function main() {
     kit.og = fs.existsSync(file) ? ogImage(file, `${kit.title} samples in the Kition Showcase`) : homeOg;
   }
 
-  // The samples' own files, next to their pages.
+  // The samples' own files (lib.mjs sampleFiles), next to their pages.
   for (const s of samples) {
     const dir = path.join(OUT, s.kit, s.slug);
-    copy(path.join(s.raw.dir, "thumb.png"), path.join(dir, "thumb.png"));
-    if (s.previewUrl) copy(path.join(s.raw.dir, "preview.webp"), path.join(dir, "preview.webp"));
-    if (DOCUMENTS) copy(path.join(s.raw.dir, s.documentName), path.join(dir, s.documentName));
+    for (const name of sampleFiles(s.raw, { documents: DOCUMENTS })) copy(path.join(s.raw.dir, name), path.join(dir, name));
     if (s.replayUrl) fs.cpSync(path.join(TRACES, s.kit, s.slug), path.join(dir, "replay"), { recursive: true });
   }
 
@@ -332,6 +333,9 @@ async function main() {
     ...samples.map((s) => ({ loc: u.abs(s.path), lastmod: s.since, images: [{ loc: u.abs(s.thumbUrl), title: s.title }] })),
   ];
   write(path.join(OUT, "sitemap.xml"), sitemap(entries));
+
+  // llms.txt: every sample with its page and its showcase.yaml, by kit (lib.mjs llmsTxt).
+  write(path.join(OUT, "llms.txt"), llmsTxt({ u, kits, samples, totals }));
 
   const bytes = fs.statSync(path.join(OUT, "index.html")).size;
   console.log(`site: ${pages.length} pages (${samples.length} samples, ${totals.replays} with a replay, ${kits.length} kits) under ${u.home} in ${path.relative(process.cwd(), OUT) || "."}; home page ${Math.round(bytes / 1024)} KB${DOCUMENTS ? "" : " (no documents)"}`);
