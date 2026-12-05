@@ -12,8 +12,8 @@
   "commands": 61,
   "document": {
     "name": "solar-output-bar-chart.kmotion",
-    "bytes": 829361,
-    "sha256": "85ec70878a83beb03adf85285b602ef2d21e80dcb14b57380b4f02e127386509"
+    "bytes": 33962,
+    "sha256": "b9d94c72f0e823ea71b8714250abf9609263d5a4eb161969a99468590e37b97d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -28,6 +28,87 @@
     "frames": 35,
     "bytes": 30276
   },
-  "diagnostics": [],
-  "built_ms": 20
+  "diagnostics": [
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:828"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:789"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:680"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:641"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:532"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:493"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:384"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:345"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:232"
+      }
+    },
+    {
+      "code": "motion.dense-text",
+      "message": "10 text layers appear together. Split the copy over multiple beats.",
+      "severity": "info",
+      "target": {
+        "path": "comp:1/layer:169"
+      }
+    }
+  ],
+  "built_ms": 93
 }

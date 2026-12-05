@@ -11,10 +11,10 @@ Four quarterly bars grow from the baseline with a small overshoot while their nu
 
 | | |
 |---|---|
-| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (810 KB) |
+| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (33 KB) |
 | Contents | 6 s at 30 fps; 16 layers; 12 animated layers |
 | Features | `motion.layer.basics`, `motion.keys.basics`, `motion.keys.properties`, `motion.text.animate`, `motion.shape.paths`, `motion.layer.styles` |
-| Built by | `kition-motion`: 61 commands in 20 ms |
+| Built by | `kition-motion`: 61 commands in 93 ms |
 
 ## About
 
