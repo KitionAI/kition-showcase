@@ -9,10 +9,10 @@ A dark-theme mobile settings screen of grouped lists, built from a Toggle compon
 
 | | |
 |---|---|
-| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (64 KB) |
+| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (7 KB) |
 | Contents | 1 page; 56 layers; 588 × 844 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.text.format` |
-| Built by | `kition-design`: 58 commands in 31 ms |
+| Built by | `kition-design`: 58 commands in 109 ms |
 
 ## About
 

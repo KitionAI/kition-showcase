@@ -9,10 +9,10 @@ A 1440 px marketing page — navigation, hero with a product mock, a customer st
 
 | | |
 |---|---|
-| Document | [saas-landing-page.kdesign](saas-landing-page.kdesign) (101 KB) |
+| Document | [saas-landing-page.kdesign](saas-landing-page.kdesign) (11 KB) |
 | Contents | 1 page; 73 layers; 1440 × 1435 design |
 | Features | `design.layout.auto`, `design.layout.auto-row`, `design.object.frames-shapes-text`, `design.text.format`, `design.paint.fill-stroke`, `design.paint.effects` |
-| Built by | `kition-design`: 77 commands in 59 ms |
+| Built by | `kition-design`: 77 commands in 54 ms |
 
 ## About
 

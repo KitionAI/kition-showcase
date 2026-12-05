@@ -12,8 +12,8 @@
   "commands": 57,
   "document": {
     "name": "text-field-states.kdesign",
-    "bytes": 60947,
-    "sha256": "46ca9ba21beeb5df6adce9d3c835a1d1e6db12d87aa6d773ebc9f2d64e22367e"
+    "bytes": 7034,
+    "sha256": "3c7b9d7957f183a48fbda45f3621310ccba89bd9fe56db6c87e1a77b2f65242a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       448
     ],
-    "sha256": "3a0cb925d6127b03e2eb0d4fc59de47dd00cd3d0cfd558e71a05996b4faf6bee"
+    "sha256": "6473bcdaa7ec9557c006dbf6af885f1877e6626185a734edaaf2f1416b72ae9b"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 21
 }

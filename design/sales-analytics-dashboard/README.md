@@ -9,10 +9,10 @@ A 1440 × 900 desktop dashboard — sidebar navigation, KPI cards that share the
 
 | | |
 |---|---|
-| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (104 KB) |
+| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (17 KB) |
 | Contents | 1 page; 134 layers; 1440 × 900 design |
 | Features | `design.layout.auto`, `design.layout.auto-row`, `design.object.frames-shapes-text`, `design.shape.primitives`, `design.paint.fill-stroke`, `design.text.format` |
-| Built by | `kition-design`: 139 commands in 136 ms |
+| Built by | `kition-design`: 139 commands in 160 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 37,
   "document": {
     "name": "plant-care-login.kdesign",
-    "bytes": 44805,
-    "sha256": "8b9fe539c6375d925ebeb42b1cc3fd317aa4ccf8ab5fd9811562fd5708fd1c8f"
+    "bytes": 5273,
+    "sha256": "734f34a090f4f8e48a15223e0e41d07f767b6cab640f47526ce2e8d5bb8b2b9c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       296,
       640
     ],
-    "sha256": "0eebbcdd98a38ade45c7443605a0f9918844e7cccb6128d2e971bf8242bc750e"
+    "sha256": "69032b4f9a27bebefcf990a067a99ce39dade1ac7e431475a79af733998636ea"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 13
+  "built_ms": 18
 }

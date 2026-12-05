@@ -9,10 +9,10 @@ A three-screen onboarding carousel wired as a prototype — Next buttons push to
 
 | | |
 |---|---|
-| Document | [habit-app-onboarding-flow.kdesign](habit-app-onboarding-flow.kdesign) (57 KB) |
+| Document | [habit-app-onboarding-flow.kdesign](habit-app-onboarding-flow.kdesign) (7 KB) |
 | Contents | 1 page; 55 layers; 1330 × 844 design |
 | Features | `design.proto.interactions`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.shape.primitives`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 64 commands in 21 ms |
+| Built by | `kition-design`: 64 commands in 18 ms |
 
 ## About
 

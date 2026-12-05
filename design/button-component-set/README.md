@@ -9,10 +9,10 @@ A button component set with nine variants — Primary, Secondary and Ghost acros
 
 | | |
 |---|---|
-| Document | [button-component-set.kdesign](button-component-set.kdesign) (56 KB) |
+| Document | [button-component-set.kdesign](button-component-set.kdesign) (7 KB) |
 | Contents | 1 page; 51 layers; 1060 × 470 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.layout.auto`, `design.text.format`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 60 commands in 23 ms |
+| Built by | `kition-design`: 60 commands in 100 ms |
 
 ## About
 

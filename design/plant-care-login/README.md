@@ -9,10 +9,10 @@ A mobile sign-in screen built entirely with nested auto layout — fill-width in
 
 | | |
 |---|---|
-| Document | [plant-care-login.kdesign](plant-care-login.kdesign) (44 KB) |
+| Document | [plant-care-login.kdesign](plant-care-login.kdesign) (5 KB) |
 | Contents | 1 page; 32 layers; 390 × 844 design |
 | Features | `design.layout.auto`, `design.object.frames-shapes-text`, `design.text.format`, `design.paint.fill-stroke`, `design.paint.effects` |
-| Built by | `kition-design`: 37 commands in 13 ms |
+| Built by | `kition-design`: 37 commands in 18 ms |
 
 ## About
 

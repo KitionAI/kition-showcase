@@ -9,10 +9,10 @@ Three smartwatch screens for a running app — activity rings from arc ellipses,
 
 | | |
 |---|---|
-| Document | [running-watch-app.kdesign](running-watch-app.kdesign) (41 KB) |
+| Document | [running-watch-app.kdesign](running-watch-app.kdesign) (5 KB) |
 | Contents | 1 page; 30 layers; 860 × 420 design |
 | Features | `design.shape.primitives`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.paint.fill-stroke`, `design.text.format` |
-| Built by | `kition-design`: 34 commands in 11 ms |
+| Built by | `kition-design`: 34 commands in 13 ms |
 
 ## About
 

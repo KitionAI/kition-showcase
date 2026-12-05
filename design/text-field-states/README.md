@@ -9,10 +9,10 @@ A text-field component set with Default, Focused, Error and Disabled variants, a
 
 | | |
 |---|---|
-| Document | [text-field-states.kdesign](text-field-states.kdesign) (60 KB) |
+| Document | [text-field-states.kdesign](text-field-states.kdesign) (7 KB) |
 | Contents | 1 page; 48 layers; 1000 × 700 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.component.button-instances`, `design.layout.auto`, `design.text.format`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 57 commands in 15 ms |
+| Built by | `kition-design`: 57 commands in 21 ms |
 
 ## About
 

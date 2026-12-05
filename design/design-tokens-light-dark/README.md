@@ -9,10 +9,10 @@ A design-system tokens page — colour variables with Light and Dark modes bound
 
 | | |
 |---|---|
-| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (71 KB) |
+| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (9 KB) |
 | Contents | 1 page; 60 layers; 1200 × 690 design |
 | Features | `design.variable.manage`, `design.variable.bound`, `design.style.manage`, `design.text.format`, `design.layout.auto` |
-| Built by | `kition-design`: 110 commands in 34 ms |
+| Built by | `kition-design`: 110 commands in 37 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A mobile checkout — cart lines with steppers, a promo field, a totals block wi
 
 | | |
 |---|---|
-| Document | [coffee-checkout-screen.kdesign](coffee-checkout-screen.kdesign) (66 KB) |
+| Document | [coffee-checkout-screen.kdesign](coffee-checkout-screen.kdesign) (9 KB) |
 | Contents | 1 page; 67 layers; 390 × 844 design |
 | Features | `design.layout.auto`, `design.vector.boolean`, `design.object.frames-shapes-text`, `design.paint.fill-stroke`, `design.paint.effects`, `design.text.format` |
-| Built by | `kition-design`: 71 commands in 39 ms |
+| Built by | `kition-design`: 71 commands in 113 ms |
 
 ## About
 

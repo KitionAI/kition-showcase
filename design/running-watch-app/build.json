@@ -12,8 +12,8 @@
   "commands": 34,
   "document": {
     "name": "running-watch-app.kdesign",
-    "bytes": 42119,
-    "sha256": "f4753c50265b97aaf2c7dc00e4e520cb473b60521991bb7f28bccd2b6ed2ab66"
+    "bytes": 4799,
+    "sha256": "d00c37b111cef216a10968c000df16d42aec4e49c490457680d5d0bd18ea76ac"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       313
     ],
-    "sha256": "9b46ef98b9a1dfe76576c1592575d90c9f4a9c647e550e8666572be9ea4551ff"
+    "sha256": "83a82c241bff75f2343aa7d1d145455002c41ecf2ab2bf036683f4c18ba5874b"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 11
+  "built_ms": 13
 }
