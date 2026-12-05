@@ -1,17 +1,17 @@
 format: 1
 id: photo/glassmorphism-weather-widget
 title: Glassmorphism Weather Widget
-summary: A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, low fill opacity and a hairline stroke.
+summary: A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, a smoky tint and a hairline stroke.
 category: Layer Styles
 tags: [layer-styles, glass, blur, ui, clipping-mask]
 features: [photo.layer.styles, photo.layer.masks, photo.filter.blur, photo.layer.basics]
 featured: true
 description: |
   The blobs are three ellipses merged into one pixel layer and blurred. The glass is a rounded
-  rectangle with a copy of the blobs clipped to it and blurred further (the frost), a white tint
-  at low fill opacity, and a Stroke and Drop Shadow layer style. The weather content on top is
-  type and simple shapes; the big temperature is Inter Light (weight 300) from the Inter variable
-  font.
+  rectangle with a copy of the blobs clipped to it and blurred further (the frost), a deep indigo
+  tint that keeps the type readable over the bright blobs, and a Stroke and Drop Shadow layer
+  style. The weather content on top is type and simple shapes; the big temperature is Inter Light
+  (weight 300) from the Inter variable font.
 document: { name: glassmorphism-weather-widget.psd, width: 1200, height: 900 }
 fonts: [inter/Inter-Variable.ttf]
 steps:
@@ -26,7 +26,7 @@ steps:
   - { command: layer.setProps, params: { name: Blobs } }
   - { command: filter.blur.gaussianBlur, params: { radius: 70 } }
   - { command: shape.add, params: { kind: roundedRect, rect: [300, 190, 600, 520], radii: 36, fill: "#ffffff", name: Glass }, as: glass }
-  - { command: layer.setProps, params: { layer: $glass.layer, fill: 0.14 } }
+  - { command: layer.setProps, params: { layer: $glass.layer, fill: 0.7 } }
   - { command: layer.layerStyle.stroke, params: { layer: $glass.layer, size: 2, position: inside, color: "#ffffff", opacity: 45 } }
   - { command: layer.layerStyle.dropShadow, params: { layer: $glass.layer, color: "#0b0820", opacity: 45, distance: 24, size: 60, angle: 100 } }
   - { command: layer.duplicate, params: { layer: $merged.layer, name: Frost }, as: frost }
@@ -34,8 +34,8 @@ steps:
   - { command: layer.select, params: { layer: $frost.layer } }
   - { command: layer.setProps, params: { clipped: true } }
   - { command: filter.blur.gaussianBlur, params: { radius: 40 } }
-  - { command: layer.newFillLayer.solidColor, params: { color: "#ffffff" }, as: tint }
-  - { command: layer.setProps, params: { layer: $tint.layer, name: Frost Tint, opacity: 0.16, clipped: true } }
+  - { command: layer.newFillLayer.solidColor, params: { color: "#1b1f4b" }, as: tint }
+  - { command: layer.setProps, params: { layer: $tint.layer, name: Frost Tint, opacity: 0.6, clipped: true } }
   - { command: text.add, params: { x: 350, y: 270, text: Port Alder, font: Inter, size: 34, weight: 600, color: "#ffffff", name: City } }
   - { command: text.add, params: { x: 350, y: 306, text: "Tuesday · Partly cloudy", font: Inter, size: 20, color: "#e4ddff", name: Conditions } }
   - { command: shape.add, params: { kind: ellipse, rect: [720, 236, 110, 110], fill: "#ffd25e", name: Sun }, as: sun }
@@ -67,9 +67,9 @@ expected:
   - actual: inspect
     values:
       layers: { any: { name: Blobs, kind: Pixel } }
-      layers.-4: { name: Glass, kind: Shape, shape: { kind: roundedRect, fill: "#ffffff" }, fill: { approx: 0.14, tol: 0.01 }, effects: { items: { count: 2 } } }
+      layers.-4: { name: Glass, kind: Shape, shape: { kind: roundedRect, fill: "#ffffff" }, fill: { approx: 0.7, tol: 0.01 }, effects: { items: { count: 2 } } }
       layers.-5: { name: Frost, kind: Pixel, clipped: true }
-      layers.-6: { name: Frost Tint, kind: Fill, clipped: true, fillContent: "#ffffff" }
+      layers.-6: { name: Frost Tint, kind: Fill, clipped: true, fillContent: "#1b1f4b" }
   - actual: results
     values:
       tempInfo.runs.0.style: { font_family: Inter, weight: 300 }

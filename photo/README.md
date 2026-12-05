@@ -143,7 +143,7 @@ Layered images: shapes, type, adjustment and fill layers, styles, masks, filters
 <a href="glassmorphism-weather-widget/"><img src="glassmorphism-weather-widget/thumb.png" alt="Glassmorphism Weather Widget" width="100%"></a><br>
 <sub>Photo</sub><br>
 <b><a href="glassmorphism-weather-widget/">Glassmorphism Weather Widget</a></b><br>
-<sub>A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, low fill opacity and a hairline stroke.</sub><br>
+<sub>A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, a smoky tint and a hairline stroke.</sub><br>
 <sub><i>1200 × 900 px; 28 layers; 14 type layers; 9 shape layers; 2 fill layers; 2 styled layers; 2 masks</i></sub><br>
 <code>layer-styles</code> <code>glass</code> <code>blur</code> <code>ui</code> <code>clipping-mask</code>
 </td>

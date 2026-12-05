@@ -9,10 +9,10 @@ An admit-one conference ticket with notched edges, a dashed perforation, a tear-
 
 | | |
 |---|---|
-| Document | [conference-ticket.psd](conference-ticket.psd) (830 KB) |
+| Document | [conference-ticket.psd](conference-ticket.psd) (800 KB) |
 | Contents | 1500 × 600 px; 26 layers; 17 type layers; 4 shape layers; 1 fill layer; 3 groups; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.layer.style-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 59 commands in 105 ms |
+| Built by | `kition-photo`: 59 commands in 132 ms |
 
 ## About
 
@@ -28,7 +28,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
 - `inspect.layers.1`: `{"name":"Perforation","kind":"Shape","shape":{"fill":null,"stroke":{"fill":"#c9bfae","width":3,"dashes":[3,2.5]}}}`
 - `inspect.layers.2`: `{"name":"Details","kind":"Group","children":{"count":10}}`
 - `inspect.layers.3`: `{"name":"Date","kind":"Group","children":{"count":4}}`
-- `inspect.layers.4`: `{"name":"Date Block","clipped":true,"shape":{"fill":{"gradient":{"stops":[[0,"#ff7a59"],[1,"#b8326e"]]}}}}`
+- `inspect.layers.4`: `{"name":"Date Block","clipped":true,"shape":{"fill":{"gradient":{"stops":[[0,"#d4483b"],[1,"#b8326e"]]}}}}`
 - `inspect.layers.5`: `{"name":"Ticket","kind":"Shape","shape":{"fill":"#fff8ee"},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
 - `inspect.layers.6`: `{"name":"Backdrop","kind":"Fill","fillContent":{"gradient":{"style":"radial"}}}`
 - `results.bars`: `{"name":"Barcode","path":{"subpaths":{"count":28}}}`
@@ -103,7 +103,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
       gradient:
         stops:
           - - 0
-            - "#ff7a59"
+            - "#d4483b"
           - - 1
             - "#b8326e"
         angle: -60

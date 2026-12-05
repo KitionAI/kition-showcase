@@ -12,8 +12,8 @@
   "commands": 48,
   "document": {
     "name": "glassmorphism-weather-widget.psd",
-    "bytes": 3741997,
-    "sha256": "7c2c680959071b38f876ca68ef1e345c848a098209deeb97f022f09ef44b73a1"
+    "bytes": 3601413,
+    "sha256": "1217a811ea648cf48e0b82083d823fd52a23c87a5f085e4408e7300e1964a319"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       480
     ],
-    "sha256": "9244531c9d214292861be22701ab26cb7806733c87bf831067d94fd9d95c6cc6"
+    "sha256": "9aab98cd2c5a879815d986f9597e86ef3afef9e9df8abc988d68c2bf3941b086"
   },
   "preview": null,
   "diagnostics": [
@@ -39,120 +39,7 @@
       "target": {
         "path": "layer:7"
       }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 10
-        }
-      },
-      "message": "Type layer \"City\" has local contrast of 2.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:10"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 11
-        }
-      },
-      "message": "Type layer \"Conditions\" has local contrast of 2.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:11"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 14
-        }
-      },
-      "message": "Type layer \"Temperature\" has local contrast of 2.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:14"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "message": "Type layer \"High Low\" has local contrast of 2.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:15"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 20
-        }
-      },
-      "message": "Type layer \"Day 4\" has local contrast of 3.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:20"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 21
-        }
-      },
-      "message": "Type layer \"Day 5\" has local contrast of 2.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:21"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 30
-        }
-      },
-      "message": "Type layer \"Temp 4\" has local contrast of 3.7:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:30"
-      }
-    },
-    {
-      "code": "photo.text-low-contrast",
-      "fix": {
-        "command": "text.setStyle",
-        "params": {
-          "color": "#000000",
-          "layer": 31
-        }
-      },
-      "message": "Type layer \"Temp 5\" has local contrast of 2.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
-      "severity": "warning",
-      "target": {
-        "path": "layer:31"
-      }
     }
   ],
-  "built_ms": 319
+  "built_ms": 308
 }

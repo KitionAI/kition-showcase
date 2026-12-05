@@ -19,7 +19,7 @@ steps:
   - { command: shape.add, params: { kind: ellipse, rect: [1052, 32, 56, 56], addTo: $ticket.layer, op: subtract } }
   - { command: shape.add, params: { kind: ellipse, rect: [1052, 512, 56, 56], addTo: $ticket.layer, op: subtract } }
   - { command: layer.layerStyle.dropShadow, params: { layer: $ticket.layer, color: "#000000", opacity: 55, distance: 16, size: 36, angle: 90 } }
-  - { command: shape.add, params: { kind: rect, rect: [50, 60, 300, 480], fill: { gradient: { stops: [[0, "#ff7a59"], [1, "#b8326e"]], angle: -60 } }, name: Date Block }, as: block }
+  - { command: shape.add, params: { kind: rect, rect: [50, 60, 300, 480], fill: { gradient: { stops: [[0, "#d4483b"], [1, "#b8326e"]], angle: -60 } }, name: Date Block }, as: block }
   - { command: layer.addClippingMask, params: { layer: $block.layer } }
   - { command: layer.new.group, params: { name: Date }, as: dategroup }
   - { command: text.add, params: { x: 200, y: 140, text: ADMIT ONE, font: Inter, weight: 700, size: 20, tracking: 450, color: "#ffffff", align: center, name: Admit }, as: d1 }
@@ -80,7 +80,7 @@ expected:
       layers.1: { name: Perforation, kind: Shape, shape: { fill: null, stroke: { fill: "#c9bfae", width: 3, dashes: [3, 2.5] } } }
       layers.2: { name: Details, kind: Group, children: { count: 10 } }
       layers.3: { name: Date, kind: Group, children: { count: 4 } }
-      layers.4: { name: Date Block, clipped: true, shape: { fill: { gradient: { stops: [[0, "#ff7a59"], [1, "#b8326e"]] } } } }
+      layers.4: { name: Date Block, clipped: true, shape: { fill: { gradient: { stops: [[0, "#d4483b"], [1, "#b8326e"]] } } } }
       layers.5: { name: Ticket, kind: Shape, shape: { fill: "#fff8ee" }, effects: { items: { any: { key: dropShadow } } } }
       layers.6: { name: Backdrop, kind: Fill, fillContent: { gradient: { style: radial } } }
   - actual: results

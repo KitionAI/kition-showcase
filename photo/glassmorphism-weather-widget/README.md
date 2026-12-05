@@ -3,31 +3,31 @@
 
 [Photo](../README.md) › [Layer Styles](../README.md#layer-styles) · `layer-styles` `glass` `blur` `ui` `clipping-mask`
 
-A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, low fill opacity and a hairline stroke.
+A frosted-glass weather card over blurred colour blobs, made with a clipped blur copy, a smoky tint and a hairline stroke.
 
 ![Glassmorphism Weather Widget](thumb.png)
 
 | | |
 |---|---|
-| Document | [glassmorphism-weather-widget.psd](glassmorphism-weather-widget.psd) (3.6 MB) |
+| Document | [glassmorphism-weather-widget.psd](glassmorphism-weather-widget.psd) (3.4 MB) |
 | Contents | 1200 × 900 px; 28 layers; 14 type layers; 9 shape layers; 2 fill layers; 2 styled layers; 2 masks |
 | Features | `photo.layer.styles`, `photo.layer.masks`, `photo.filter.blur`, `photo.layer.basics` |
-| Built by | `kition-photo`: 48 commands in 319 ms |
+| Built by | `kition-photo`: 48 commands in 308 ms |
 
 ## About
 
 The blobs are three ellipses merged into one pixel layer and blurred. The glass is a rounded
-rectangle with a copy of the blobs clipped to it and blurred further (the frost), a white tint
-at low fill opacity, and a Stroke and Drop Shadow layer style. The weather content on top is
-type and simple shapes; the big temperature is Inter Light (weight 300) from the Inter variable
-font.
+rectangle with a copy of the blobs clipped to it and blurred further (the frost), a deep indigo
+tint that keeps the type readable over the bright blobs, and a Stroke and Drop Shadow layer
+style. The weather content on top is type and simple shapes; the big temperature is Inter Light
+(weight 300) from the Inter variable font.
 
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Blobs","kind":"Pixel"}}`
-- `inspect.layers.-4`: `{"name":"Glass","kind":"Shape","shape":{"kind":"roundedRect","fill":"#ffffff"},"fill":{"approx":0.14,"tol":0.01},"effects":{"items":{"count":2}}}`
+- `inspect.layers.-4`: `{"name":"Glass","kind":"Shape","shape":{"kind":"roundedRect","fill":"#ffffff"},"fill":{"approx":0.7,"tol":0.01},"effects":{"items":{"count":2}}}`
 - `inspect.layers.-5`: `{"name":"Frost","kind":"Pixel","clipped":true}`
-- `inspect.layers.-6`: `{"name":"Frost Tint","kind":"Fill","clipped":true,"fillContent":"#ffffff"}`
+- `inspect.layers.-6`: `{"name":"Frost Tint","kind":"Fill","clipped":true,"fillContent":"#1b1f4b"}`
 - `results.tempInfo.runs.0.style`: `{"font_family":"Inter","weight":300}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -111,7 +111,7 @@ font.
 - command: layer.setProps
   params:
     layer: $glass.layer
-    fill: 0.14
+    fill: 0.7
 - command: layer.layerStyle.stroke
   params:
     layer: $glass.layer
@@ -148,13 +148,13 @@ font.
     radius: 40
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#ffffff"
+    color: "#1b1f4b"
   as: tint
 - command: layer.setProps
   params:
     layer: $tint.layer
     name: Frost Tint
-    opacity: 0.16
+    opacity: 0.6
     clipped: true
 - command: text.add
   params:
