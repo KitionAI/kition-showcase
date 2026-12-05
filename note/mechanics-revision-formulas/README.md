@@ -12,7 +12,7 @@ A revision sheet of mechanics formulas set as display and inline LaTeX math, wit
 | Document | [mechanics-revision-formulas.md](mechanics-revision-formulas.md) (1 KB) |
 | Contents | 1 page; 134 words; 6 headings; 1 table |
 | Features | `note.code-diagrams`, `note.text.edit`, `note.tables`, `note.format` |
-| Built by | `kition-note`: 5 commands in 8 ms |
+| Built by | `kition-note`: 5 commands in 27 ms |
 
 ## About
 
