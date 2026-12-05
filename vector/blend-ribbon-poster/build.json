@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    800,
+    1016,
     1100
   ],
   "stats": "1 artboard; 3 layers; 13 objects",
   "commands": 33,
   "document": {
     "name": "blend-ribbon-poster.kvector",
-    "bytes": 14664,
-    "sha256": "76b35ec38cd2cb3821aef97ea65298734c36298cd1fcbed38c3efedb94ac7a4f"
+    "bytes": 43157,
+    "sha256": "5fea9483da16a5092df11a2412efb67aae430d0d19d2f0df54aac32bece07b99"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 49
+  "built_ms": 71
 }

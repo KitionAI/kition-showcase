@@ -9,10 +9,10 @@ A flat landscape illustration — layered mountains, a low sun and pines mirrore
 
 | | |
 |---|---|
-| Document | [alpine-lake-sunrise.kvector](alpine-lake-sunrise.kvector) (23 KB) |
+| Document | [alpine-lake-sunrise.kvector](alpine-lake-sunrise.kvector) (97 KB) |
 | Contents | 1 artboard; 5 layers; 27 objects |
 | Features | `vector.shape.primitives`, `vector.path.edit`, `vector.paint.fill-stroke`, `vector.layer.panel`, `vector.object.transform`, `vector.paint.transparency` |
-| Built by | `kition-vector`: 54 commands in 11 ms |
+| Built by | `kition-vector`: 54 commands in 67 ms |
 
 ## About
 

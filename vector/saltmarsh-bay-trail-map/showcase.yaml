@@ -97,6 +97,8 @@ steps:
   - { command: text.add, params: { x: 136, y: 766, text: Walking trail, size: 16, font: Inter, color: "#2d3a6b" } }
   - { command: text.add, params: { x: 136, y: 798, text: Road, size: 16, font: Inter, color: "#2d3a6b" } }
   - { command: edit.deselectAll, params: {} }
+# The artboard. The runner measures `area` from the pasteboard's corner (the inspection's `origin`), not the artboard's.
+thumbnail: { area: [72, 72, 1200, 850] }
 expected:
   - actual: inspect
     values:

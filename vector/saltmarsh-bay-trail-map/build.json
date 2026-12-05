@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1200,
-    850
+    1344,
+    994
   ],
   "stats": "1 artboard; 4 layers; 37 objects",
   "commands": 80,
   "document": {
     "name": "saltmarsh-bay-trail-map.kvector",
-    "bytes": 31153,
-    "sha256": "272c5840bc5e20c6b3b50d05e59465684763a1bd7a4715096c4b2486ef1b0b98"
+    "bytes": 108384,
+    "sha256": "e52ce943b2600fb3912c54a8d86a4c0b72167b4132f2c551e75abcb3036e735b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 25
+  "built_ms": 78
 }

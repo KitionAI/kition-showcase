@@ -71,6 +71,8 @@ steps:
   - { command: object.move, params: { dx: 50, dy: 25, copy: true } }
   - { command: object.scale, params: { sx: 75 } }
   - { command: edit.deselectAll, params: {} }
+# The artboard. The runner measures `area` from the pasteboard's corner (the inspection's `origin`), not the artboard's.
+thumbnail: { area: [0, 0, 1200, 800] }
 expected:
   - actual: inspect
     values:

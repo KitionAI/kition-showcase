@@ -9,10 +9,10 @@ A design-meetup poster whose flowing ribbon is a 48-step blend between two strok
 
 | | |
 |---|---|
-| Document | [blend-ribbon-poster.kvector](blend-ribbon-poster.kvector) (14 KB) |
+| Document | [blend-ribbon-poster.kvector](blend-ribbon-poster.kvector) (42 KB) |
 | Contents | 1 artboard; 3 layers; 13 objects |
 | Features | `vector.object.blend`, `vector.paint.stroke`, `vector.path.edit`, `vector.text.edit`, `vector.shape.primitives` |
-| Built by | `kition-vector`: 33 commands in 49 ms |
+| Built by | `kition-vector`: 33 commands in 71 ms |
 
 ## About
 

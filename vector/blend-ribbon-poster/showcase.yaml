@@ -45,6 +45,8 @@ steps:
   - { command: text.add, params: { x: 740, y: 1044, text: The Foundry Loft, size: 20, font: Inter, color: "#c9c3ff" }, as: venue }
   - { command: text.setStyle, params: { id: $venue.id, justify: right } }
   - { command: edit.deselectAll, params: {} }
+# The artboard. The runner measures `area` from the pasteboard's corner (the inspection's `origin`), not the artboard's.
+thumbnail: { area: [72, 0, 800, 1100] }
 expected:
   - actual: inspect
     values:

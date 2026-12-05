@@ -9,10 +9,10 @@ An illustrated walking map — curvature-tool coastline and parks, roads with tw
 
 | | |
 |---|---|
-| Document | [saltmarsh-bay-trail-map.kvector](saltmarsh-bay-trail-map.kvector) (30 KB) |
+| Document | [saltmarsh-bay-trail-map.kvector](saltmarsh-bay-trail-map.kvector) (106 KB) |
 | Contents | 1 artboard; 4 layers; 37 objects |
 | Features | `vector.symbol.manage`, `vector.paint.appearance`, `vector.paint.stroke`, `vector.path.edit`, `vector.shape.primitives`, `vector.text.edit` |
-| Built by | `kition-vector`: 80 commands in 25 ms |
+| Built by | `kition-vector`: 80 commands in 78 ms |
 
 ## About
 
