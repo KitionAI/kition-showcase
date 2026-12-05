@@ -11,10 +11,10 @@ A split-screen comparison of an aurora shot, ungraded on the left and colour-gra
 
 | | |
 |---|---|
-| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (21 KB) |
+| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (13 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 16.0 s; 3 video clips; 5 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 17 commands in 30 ms |
+| Built by | `kition-film`: 17 commands in 19 ms |
 
 ## About
 
@@ -26,9 +26,9 @@ the halves: the usual way to show a client what the grade does.
 ## Checks
 
 - `inspect.sequence.video.0.items.0.item`: `6`
-- `inspect.sequence.video.0.items.0.effects`: `{"none":{"effect":"lumetri"}}`
+- `inspect.sequence.video.0.items.0.effects`: `{"none":{"effect":"color"}}`
 - `inspect.sequence.video.1.items.0.item`: `6`
-- `inspect.sequence.video.1.items.0.effects.0.effect`: `"lumetri"`
+- `inspect.sequence.video.1.items.0.effects.0.effect`: `"color"`
 - `inspect.sequence.video.1.items.0.effects.0.params`: `{"exposure":{"value":0.6},"contrast":{"value":30},"blacks":{"value":-20},"saturation":{"value":150},"vibrance":{"value":30}}`
 - `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"crop","params":{"left":{"value":50}}}`
 - `inspect.sequence.video.2.items.0.effects`: `{"count":6}`

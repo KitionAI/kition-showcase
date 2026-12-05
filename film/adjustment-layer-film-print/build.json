@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "adjustment-layer-film-print.kfilm",
-    "bytes": 20952,
-    "sha256": "1ceea186fa56d573e80a2ee6820e53b341b52a85cc2ab5ae3f9ce350a0236f53"
+    "bytes": 12710,
+    "sha256": "f69fd861b4dc2fe37efd7073b1ca6b11034275a17ac00411ba2a848be68eaf6c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 50168
   },
   "diagnostics": [],
-  "built_ms": 17
+  "built_ms": 18
 }

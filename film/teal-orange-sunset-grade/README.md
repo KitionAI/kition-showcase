@@ -11,10 +11,10 @@ A sunset at sea graded with Lumetri Color into a cinematic teal-and-orange look,
 
 | | |
 |---|---|
-| Document | [teal-orange-sunset-grade.kfilm](teal-orange-sunset-grade.kfilm) (20 KB) |
+| Document | [teal-orange-sunset-grade.kfilm](teal-orange-sunset-grade.kfilm) (13 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 18.0 s; 3 video clips; 4 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 13 commands in 138 ms |
+| Built by | `kition-film`: 13 commands in 17 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
 
 ## Checks
 
-- `inspect.sequence.video.0.items.0.effects.0.effect`: `"lumetri"`
+- `inspect.sequence.video.0.items.0.effects.0.effect`: `"color"`
 - `inspect.sequence.video.0.items.0.effects.0.params.look_lut.value`: `{"contains":"look-teal-orange"}`
 - `inspect.sequence.video.0.items.0.effects.0.params`: `{"contrast":{"value":15},"vibrance":{"value":15},"wheel_shadows":{"value":[-0.4,0.2]}}`
 - `inspect.sequence.video.1.items.0.effects`: `{"count":5}`

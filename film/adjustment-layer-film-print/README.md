@@ -11,10 +11,10 @@ One adjustment layer gives three different shots the same faded film-print grade
 
 | | |
 |---|---|
-| Document | [adjustment-layer-film-print.kfilm](adjustment-layer-film-print.kfilm) (20 KB) |
+| Document | [adjustment-layer-film-print.kfilm](adjustment-layer-film-print.kfilm) (12 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 6 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 22 commands in 17 ms |
+| Built by | `kition-film`: 22 commands in 18 ms |
 
 ## About
 
@@ -32,9 +32,9 @@ one look and one place to change it; the title on V5 sits above the layer and st
 - `inspect.sequence.video.2.items.0.effects.0`: `{"effect":"crop","params":{"left":{"value":33.33},"right":{"value":33.33}}}`
 - `inspect.sequence.video.2.items.0.effects.1.params.position.value`: `[1600,540]`
 - `inspect.sequence.video.3.items`: `{"count":1}`
-- `inspect.sequence.video.3.items.0.effects.0.effect`: `"lumetri"`
+- `inspect.sequence.video.3.items.0.effects.0.effect`: `"color"`
 - `inspect.sequence.video.3.items.0.effects.1`: `{"effect":"vignette","params":{"amount":{"value":-55}}}`
-- `inspect.sequence.video.0.items.0.effects`: `{"none":{"effect":"lumetri"}}`
+- `inspect.sequence.video.0.items.0.effects`: `{"none":{"effect":"color"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 

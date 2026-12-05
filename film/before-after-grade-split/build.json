@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "before-after-grade-split.kfilm",
-    "bytes": 21211,
-    "sha256": "41a19baf9c7245350db849d29e0e94f2df09261c7414f00367d6ec2c3900a4c4"
+    "bytes": 13171,
+    "sha256": "b02926e228dd9d2169b9eca06ba85b9dd7d367163d6dca4e559a318201598a42"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 54438
   },
   "diagnostics": [],
-  "built_ms": 30
+  "built_ms": 19
 }
