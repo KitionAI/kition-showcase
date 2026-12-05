@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1698,
-    2038
+    1763,
+    1941
   ],
   "stats": "1 sheet; used range A1:M28",
   "commands": 46,
   "document": {
     "name": "sumifs-regional-sales.xlsx",
-    "bytes": 9263,
-    "sha256": "f60520cf5d69d03a48089437f14cb4826de318c7123e81094855934ca1fbb440"
+    "bytes": 16062,
+    "sha256": "1823fb47c9c1f8d226d6c7cb388fb6503315c3ff34219e30d3d4a98c30ec8003"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       427
     ],
-    "sha256": "165327ecf9fb7492dd4774c0e0d8383398823caf4f12e334fa2f332cc41deb69"
+    "sha256": "856c6a8292a78e1e147c5677ea43dd5dd9c3d50ae49dee8352e29fd61d5aa4d6"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 20
+  "built_ms": 19
 }

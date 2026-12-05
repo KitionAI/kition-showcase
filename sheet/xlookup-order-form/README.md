@@ -9,10 +9,10 @@ An order form that fills in item names, categories, prices and volume discounts 
 
 | | |
 |---|---|
-| Document | [xlookup-order-form.xlsx](xlookup-order-form.xlsx) (7 KB) |
+| Document | [xlookup-order-form.xlsx](xlookup-order-form.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:L21 |
 | Features | `sheet.formulas.functions`, `sheet.format.conditional`, `sheet.data.tools`, `sheet.format.number` |
-| Built by | `kition-sheet`: 60 commands in 20 ms |
+| Built by | `kition-sheet`: 60 commands in 29 ms |
 
 ## About
 

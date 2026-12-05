@@ -9,10 +9,10 @@ A stock list formatted as a structured table, with calculated columns, a total r
 
 | | |
 |---|---|
-| Document | [warehouse-inventory-table.xlsx](warehouse-inventory-table.xlsx) (7 KB) |
+| Document | [warehouse-inventory-table.xlsx](warehouse-inventory-table.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:H19 |
 | Features | `sheet.tables.design`, `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.view.window` |
-| Built by | `kition-sheet`: 31 commands in 13 ms |
+| Built by | `kition-sheet`: 31 commands in 16 ms |
 
 ## About
 

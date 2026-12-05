@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1610,
-    2038
+    1680,
+    1941
   ],
   "stats": "1 sheet; used range A1:L28",
   "commands": 52,
   "document": {
     "name": "exam-score-statistics.xlsx",
-    "bytes": 10069,
-    "sha256": "8c55c9e9b0fe167c1deb7d02928a632efa41035e6c207c1f707c552fc1c7cbfe"
+    "bytes": 16351,
+    "sha256": "418dd858b4407beb017972de8dd5787f9abd853798170c46a8e299edfd2d239d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       354
     ],
-    "sha256": "13ea3ad1c1ce27601dfac2660712a4367cdb1faa4364ce6a5ac2a7e36a2c433a"
+    "sha256": "d0d448ea93f6169222ec12ba58e72d1afc96f3d26e53f327f8981b05d0aa1f68"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 32
 }

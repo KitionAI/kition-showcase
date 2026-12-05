@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1698,
-    2091
+    1768,
+    2006
   ],
   "stats": "1 sheet; used range A1:L17",
   "commands": 42,
   "document": {
     "name": "team-skills-matrix.xlsx",
-    "bytes": 6171,
-    "sha256": "19aeeff3b5d3645ce7ec9e286804acb3c41a11c56a9e5c59f17608c2e20dd901"
+    "bytes": 11738,
+    "sha256": "d0aaff913dd8f19af928f9080874a58dda1139c398e608ced04eded448230b24"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       339
     ],
-    "sha256": "cd37ddc2536c86e45af6731feda59b1f0622698cbc2c87b7f9d5549d167d6f96"
+    "sha256": "2d99c0a1b4119e5d66295c25a28ae3fdec79a6f456d80a1a1cf3533f618fb500"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 43
+  "built_ms": 30
 }

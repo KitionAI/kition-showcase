@@ -9,10 +9,10 @@ A bakery's year of cash in and cash out, month by month, with running balances, 
 
 | | |
 |---|---|
-| Document | [cash-flow-forecast.xlsx](cash-flow-forecast.xlsx) (8 KB) |
+| Document | [cash-flow-forecast.xlsx](cash-flow-forecast.xlsx) (15 KB) |
 | Contents | 1 sheet; used range A1:N25 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.format.conditional`, `sheet.view.window` |
-| Built by | `kition-sheet`: 48 commands in 43 ms |
+| Built by | `kition-sheet`: 48 commands in 77 ms |
 
 ## About
 
@@ -428,7 +428,7 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: column.setWidth
   params:
     cols: B:M
-    width: 50
+    width: 54
 - command: column.setWidth
   params:
     cols: N:N

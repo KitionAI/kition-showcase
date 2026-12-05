@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1788,
-    1691
+    1878,
+    1610
   ],
   "stats": "1 sheet; used range A1:H33",
   "commands": 41,
   "document": {
     "name": "filtered-sales-orders.xlsx",
-    "bytes": 6990,
-    "sha256": "7ff804e328e6c49e0ece541cd0a18027eb48decee7c2d58c0f76b1b952d6ee1a"
+    "bytes": 14361,
+    "sha256": "e01ac6cf528b26ac08e408fad6ce020c3c9c42bd9fe9952b6128712dd9f6ddb7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       357
     ],
-    "sha256": "56529b89a170b019bf0e86af9fd772c0f489ee9dbd0d3a53ff40ce13c79d8f2c"
+    "sha256": "3c9caf31949a4608243c97eb3a864be7a1f14e88ec06e26ed2059b0c5a9bfe96"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 52
+  "built_ms": 24
 }

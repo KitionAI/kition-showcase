@@ -9,10 +9,10 @@ Five-point agreement answers for eight survey statements, shown as a 100% stacke
 
 | | |
 |---|---|
-| Document | [survey-likert-stacked-bar.xlsx](survey-likert-stacked-bar.xlsx) (8 KB) |
+| Document | [survey-likert-stacked-bar.xlsx](survey-likert-stacked-bar.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:H12 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.format.conditional`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 30 commands in 37 ms |
+| Built by | `kition-sheet`: 30 commands in 16 ms |
 
 ## About
 

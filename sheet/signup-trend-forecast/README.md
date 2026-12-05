@@ -9,10 +9,10 @@ Twenty weeks of trial sign-ups as columns with a linear trendline, the fit worke
 
 | | |
 |---|---|
-| Document | [signup-trend-forecast.xlsx](signup-trend-forecast.xlsx) (9 KB) |
+| Document | [signup-trend-forecast.xlsx](signup-trend-forecast.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:F24 |
 | Features | `sheet.charts.design`, `sheet.formulas.functions`, `sheet.format.number` |
-| Built by | `kition-sheet`: 38 commands in 11 ms |
+| Built by | `kition-sheet`: 38 commands in 19 ms |
 
 ## About
 

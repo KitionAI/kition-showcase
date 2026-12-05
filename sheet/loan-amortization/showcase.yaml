@@ -61,7 +61,7 @@ steps:
   - { command: format.borders, params: { range: "A10:H69", preset: insideHorizontal, color: "#e5e7eb" } }
   - { command: conditionalFormat.apply, params: { range: "A10:H69", rule: { type: expression, formula: "=MOD($A10,12)=0", style: { fill: { fg: { Rgb: 15660025 }, pattern: Solid } } } } }
   - { command: column.setWidth, params: { cols: "A:A", width: 92 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 78 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 88 } }
   - { command: column.setWidth, params: { cols: "C:C", width: 80 } }
   - { command: column.setWidth, params: { cols: "D:D", width: 96 } }
   - { command: column.setWidth, params: { cols: "E:H", width: 80 } }
@@ -80,5 +80,5 @@ expected:
       first.values.0: [1, 46402, 28500, { approx: 562.9904925, tol: 0.000001 }, { approx: 163.875, tol: 0.000001 }, { approx: 399.1154925, tol: 0.000001 }, { approx: 28100.8845075, tol: 0.000001 }, { approx: 163.875, tol: 0.000001 }]
       last.values.0: [60, 48197, { approx: 559.7718047, tol: 0.000001 }, { approx: 562.9904925, tol: 0.000001 }, { approx: 3.2186879, tol: 0.000001 }, { approx: 559.7718047, tol: 0.000001 }, { approx: 0, tol: 0.000001 }, { approx: 5279.4295522, tol: 0.0001 }]
 diagnostics: []
-thumbnail: { area: [0, 0, 1155, 560] }
+thumbnail: { area: [0, 0, 1165, 560] }
 since: "2026-11-09"

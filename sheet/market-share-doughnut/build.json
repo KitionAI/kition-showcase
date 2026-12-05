@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1746,
-    2053
+    1846,
+    1961
   ],
   "stats": "1 sheet; used range A1:E10",
   "commands": 40,
   "document": {
     "name": "market-share-doughnut.xlsx",
-    "bytes": 7559,
-    "sha256": "0fbdfd670ffce2b5478ce35ac95016686423d903beef513c12648225624f7930"
+    "bytes": 10205,
+    "sha256": "2782ed0a8000995b05f9a4321684914a8ac06d87d4400a0e9ef9a00acacfd2d6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       240
     ],
-    "sha256": "bc1890877693969b656e7399101adea199775ef6621ff73b0276b728c63c9364"
+    "sha256": "6599d96df2e67c1fef7727172e68d1ec703511df560b14a0c8d9c9742ffdcaa3"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 9
+  "built_ms": 19
 }

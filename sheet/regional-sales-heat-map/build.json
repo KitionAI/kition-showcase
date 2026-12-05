@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1510,
-    2053
+    1570,
+    1966
   ],
   "stats": "1 sheet; used range A1:N17",
   "commands": 41,
   "document": {
     "name": "regional-sales-heat-map.xlsx",
-    "bytes": 7001,
-    "sha256": "a20bd5c4084c9d0581e2946da9655bdf52a4252b39aa91f47ee94c04e78dbd76"
+    "bytes": 13197,
+    "sha256": "2d556c4eae662c6bd6d6607eac6ece1252dcf5dcf3b2654ad79e31093d37f425"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       318
     ],
-    "sha256": "e950b86fa752bdee0fb88f0388565b63ae391dca4cca60c9222b309e3e7332cc"
+    "sha256": "94be43bc59df0eaf01baa6c4c84cfd549b888e0299dfa2ca5e8ebedaeece68e8"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 86
+  "built_ms": 26
 }

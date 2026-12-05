@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1374,
-    2029
+    1404,
+    1943
   ],
   "stats": "1 sheet; used range A1:AJ18",
   "commands": 85,
   "document": {
     "name": "website-relaunch-gantt.xlsx",
-    "bytes": 7935,
-    "sha256": "c65895e44e4768feca42d251cff2b92ecacadc07615394a23fe6254e06072aee"
+    "bytes": 22038,
+    "sha256": "b90cc71ca0c561ad92ac0862cf2c601e3d18e2a27689ad63a18c5e5ded637d1a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       256
     ],
-    "sha256": "a171288d01760fb3e5daeb44efde29f825ec0fa9ff13e2fb689f1a3b361afa35"
+    "sha256": "c58d4e694f460f5d16a2e9773b53070bc6b0fcd9f9bdca6d25fff69e4b5d7134"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 110
+  "built_ms": 75
 }

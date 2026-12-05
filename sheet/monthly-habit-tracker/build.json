@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1236,
-    2037
+    1266,
+    1946
   ],
   "stats": "1 sheet; used range A1:AG13",
   "commands": 41,
   "document": {
     "name": "monthly-habit-tracker.xlsx",
-    "bytes": 7053,
-    "sha256": "bfa100c0bb5a915f9b824916c5f19820898413c3ee99a36efb00391e1af6121e"
+    "bytes": 16587,
+    "sha256": "66455646a019d038ebfd5b71bd7aa7c9b08b6ae6ad2a66df9c04a33f54582e70"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       243
     ],
-    "sha256": "bb80741930eed052cdabb01f7e458441d278c48f74094e20cd3c68c9f83629d2"
+    "sha256": "29e98b6184e9433e9a64fa4aa6e4244d7ee4376a1982df24205ffeea0e289eac"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 113
+  "built_ms": 114
 }

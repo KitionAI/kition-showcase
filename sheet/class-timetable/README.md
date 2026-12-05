@@ -9,10 +9,10 @@ A secondary-school week with double lessons as merged cells, merged break rows a
 
 | | |
 |---|---|
-| Document | [class-timetable.xlsx](class-timetable.xlsx) (7 KB) |
+| Document | [class-timetable.xlsx](class-timetable.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:J12 |
 | Features | `sheet.format.alignment`, `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.font` |
-| Built by | `kition-sheet`: 75 commands in 71 ms |
+| Built by | `kition-sheet`: 75 commands in 43 ms |
 
 ## About
 

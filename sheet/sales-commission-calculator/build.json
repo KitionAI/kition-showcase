@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1738,
-    2038
+    1803,
+    1941
   ],
   "stats": "1 sheet; used range A1:M13",
   "commands": 59,
   "document": {
     "name": "sales-commission-calculator.xlsx",
-    "bytes": 7294,
-    "sha256": "cbbe943373f9d8bdb06e5b677ab5884622744506f699ee339b3c8e264eba634e"
+    "bytes": 11777,
+    "sha256": "5af682dfffef0aee9d7f3de8550147e638b050117ceb60e4ea8cae6924343eb4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       217
     ],
-    "sha256": "5ce52eadec7e1bdf0077a96e9daaec252b20f0e83ca957f75ad1ff643bf01cf3"
+    "sha256": "f3decaa3e207362e804eb94fb12af1e17670739bd64d9dd2ba806d927caaa043"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 32
+  "built_ms": 31
 }

@@ -9,10 +9,10 @@ A waterfall chart that walks operating profit from last year to this year throug
 
 | | |
 |---|---|
-| Document | [profit-bridge-waterfall.xlsx](profit-bridge-waterfall.xlsx) (9 KB) |
+| Document | [profit-bridge-waterfall.xlsx](profit-bridge-waterfall.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:B16 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 34 commands in 7 ms |
+| Built by | `kition-sheet`: 34 commands in 15 ms |
 
 ## About
 

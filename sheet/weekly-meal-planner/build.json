@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    2018,
-    2129
+    2108,
+    2036
   ],
   "stats": "1 sheet; used range A1:H18",
   "commands": 50,
   "document": {
     "name": "weekly-meal-planner.xlsx",
-    "bytes": 6296,
-    "sha256": "273a921c33720300296f7947364d675b095ef3d6888cf925ead660aaa9c0ad79"
+    "bytes": 10278,
+    "sha256": "0992a280e4a146581b98cb43e50b7cda2a1a9d6240460a206e826cfccf297aec"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       368
     ],
-    "sha256": "20640632d6a98121c9bf63478f4084ed56e15634a65ca5962d64ba16f4b4fda2"
+    "sha256": "b10625e731459ef8ce5df6d4a2732a810eee95311a78d8a4f62ec87236beb151"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 31
+  "built_ms": 40
 }

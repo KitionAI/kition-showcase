@@ -9,10 +9,10 @@ A PivotTable that turns a quarter's order list into sales by region and product,
 
 | | |
 |---|---|
-| Document | [orders-pivot-summary.xlsx](orders-pivot-summary.xlsx) (11 KB) |
+| Document | [orders-pivot-summary.xlsx](orders-pivot-summary.xlsx) (19 KB) |
 | Contents | 2 sheets; used range A1:H9 |
 | Features | `sheet.pivot.tables`, `sheet.sheets.manage`, `sheet.format.number` |
-| Built by | `kition-sheet`: 24 commands in 28 ms |
+| Built by | `kition-sheet`: 24 commands in 23 ms |
 
 ## About
 

@@ -5,25 +5,25 @@
     "dirty": false
   },
   "size": [
-    1838,
-    2038
+    1947,
+    1941
   ],
   "stats": "1 sheet; used range A1:I17",
   "commands": 51,
   "document": {
     "name": "weekly-timesheet.xlsx",
-    "bytes": 6162,
-    "sha256": "e83636073bac9613aea52abd703fdb1c1bf96f5c7c6ff985f298e659e80eac7d"
+    "bytes": 10449,
+    "sha256": "e7d9241fe00666d3cfea7fb3e9670249b20864ebf19cb3580708a048935f7cbe"
   },
   "thumbnail": {
     "file": "thumb.png",
     "size": [
       640,
-      299
+      290
     ],
-    "sha256": "1c79f3363346febacf1f33d04bdc6cc01f8d15ee30fa466d2e1620a93f3e1858"
+    "sha256": "09671a143e2effb41fe6d0bdf8769f592b243765015b6fb817c2c2fca3fafab7"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 79
+  "built_ms": 34
 }

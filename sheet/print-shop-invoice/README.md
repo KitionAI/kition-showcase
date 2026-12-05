@@ -9,10 +9,10 @@ A ready-to-send invoice with line discounts, rounded sales tax, a deposit and th
 
 | | |
 |---|---|
-| Document | [print-shop-invoice.xlsx](print-shop-invoice.xlsx) (6 KB) |
+| Document | [print-shop-invoice.xlsx](print-shop-invoice.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:F24 |
 | Features | `sheet.format.font`, `sheet.format.number`, `sheet.format.alignment`, `sheet.view.window`, `sheet.page.setup` |
-| Built by | `kition-sheet`: 60 commands in 15 ms |
+| Built by | `kition-sheet`: 60 commands in 38 ms |
 
 ## About
 

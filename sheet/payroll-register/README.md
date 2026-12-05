@@ -9,10 +9,10 @@ A fortnight's payroll for a small bistro, from hours and rates through overtime,
 
 | | |
 |---|---|
-| Document | [payroll-register.xlsx](payroll-register.xlsx) (7 KB) |
+| Document | [payroll-register.xlsx](payroll-register.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L14 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.format.conditional`, `sheet.view.window` |
-| Built by | `kition-sheet`: 50 commands in 39 ms |
+| Built by | `kition-sheet`: 50 commands in 34 ms |
 
 ## About
 

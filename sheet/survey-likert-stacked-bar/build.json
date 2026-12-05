@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1808,
-    2049
+    1898,
+    1959
   ],
   "stats": "1 sheet; used range A1:H12",
   "commands": 30,
   "document": {
     "name": "survey-likert-stacked-bar.xlsx",
-    "bytes": 8354,
-    "sha256": "2cd6be3b6dfef73eb01cdcea1385125239f5569d833f3e6b0daf56615fd75947"
+    "bytes": 11885,
+    "sha256": "18420dcaa580697f184df26e8f11163c58c334fd3977790b434247f3d1018859"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       558
     ],
-    "sha256": "5af32b2c085437071c49cfdf4f4ce5afea90217a68baae4a57d02f1369f9dbf6"
+    "sha256": "b39018fddb3ecf3504c26d3b4c638916efb221e6ba9a02f9141ec3be123f23f1"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 37
+  "built_ms": 16
 }

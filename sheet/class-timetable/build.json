@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1862,
-    2117
+    1942,
+    2027
   ],
   "stats": "1 sheet; used range A1:J12",
   "commands": 75,
   "document": {
     "name": "class-timetable.xlsx",
-    "bytes": 6961,
-    "sha256": "5a4507ae1d0e66839f44f6a8cc5f7ad3a2353dcf9d4694f93cabe1efc6223f18"
+    "bytes": 10774,
+    "sha256": "a10cd26865d6c7497e86cfb171ac4bcea92d08e8929d75eb54002c3a6f4dccc9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       247
     ],
-    "sha256": "4201f434e840dd4b234dc620cdeb4beaa0aa4a5b50fd314f65190ab1d00eaf46"
+    "sha256": "3845d218697cccf51f68af836249553638bee25b934c1e4f5c3efd2168b3f593"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 71
+  "built_ms": 43
 }

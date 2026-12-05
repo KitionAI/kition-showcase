@@ -9,10 +9,10 @@ A messy contact import tidied with TRIM, PROPER, TEXTBEFORE, TEXTAFTER, TEXTJOIN
 
 | | |
 |---|---|
-| Document | [text-cleanup-functions.xlsx](text-cleanup-functions.xlsx) (7 KB) |
+| Document | [text-cleanup-functions.xlsx](text-cleanup-functions.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:H17 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.conditional`, `sheet.format.font` |
-| Built by | `kition-sheet`: 40 commands in 24 ms |
+| Built by | `kition-sheet`: 40 commands in 32 ms |
 
 ## About
 

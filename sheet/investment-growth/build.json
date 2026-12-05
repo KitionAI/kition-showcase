@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1876,
-    2043
+    1976,
+    1949
   ],
   "stats": "1 sheet; used range A1:F36",
   "commands": 39,
   "document": {
     "name": "investment-growth.xlsx",
-    "bytes": 11065,
-    "sha256": "c8c7ca593f22499b10b50a1d51f1fdf046e54325a446fe6891797e896277ad6f"
+    "bytes": 17432,
+    "sha256": "04c16ed29339bb60b0027eb7b52d7519f3738669f9dfadf937b596fc5671a9d8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       317
     ],
-    "sha256": "ef8d528de0dfd301680f39cea850e9dc5043ffeb0b67de8bf4b5b5706d3db819"
+    "sha256": "c4121ef898c0f6fde089e52df24ebaf33b7445a5ccbce8d326e2ee326e904252"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 79
+  "built_ms": 25
 }

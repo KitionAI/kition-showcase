@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1772,
-    2038
+    1842,
+    1941
   ],
   "stats": "1 sheet; used range A1:L14",
   "commands": 50,
   "document": {
     "name": "payroll-register.xlsx",
-    "bytes": 6710,
-    "sha256": "66ae4eed29a82bf740f871b1711ed5387ffcf20d45d705af273e11c0179c96cf"
+    "bytes": 11380,
+    "sha256": "9b79c3dec33fe1f3789f078d005e425c06abdfed6c0733e7d6500a6aa1c91ae2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       245
     ],
-    "sha256": "0da63afdef034d0bb11d347c032b1a1bc89ba5c72ceba5af4c327e9fb6705fa0"
+    "sha256": "116c5fb2418d4bff90d533499aa99f43717e344ebfa1144c2c36f455c02d1bb1"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 39
+  "built_ms": 34
 }

@@ -12,7 +12,7 @@ A triage sheet with dropdown lists for severity, status and owner, number and da
 | Document | [bug-triage-validation.xlsx](bug-triage-validation.xlsx) (13 KB) |
 | Contents | 2 sheets; used range A1:G20 |
 | Features | `sheet.data.tools`, `sheet.review.comments`, `sheet.format.conditional`, `sheet.sheets.manage` |
-| Built by | `kition-sheet`: 52 commands in 23 ms |
+| Built by | `kition-sheet`: 52 commands in 73 ms |
 
 ## About
 
@@ -342,7 +342,7 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
 - command: column.setWidth
   params:
     cols: F:G
-    width: 76
+    width: 82
 - command: row.setHeight
   params:
     rows: 1:1

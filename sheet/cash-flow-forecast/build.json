@@ -5,25 +5,25 @@
     "dirty": false
   },
   "size": [
-    1626,
-    2038
+    1734,
+    1941
   ],
   "stats": "1 sheet; used range A1:N25",
   "commands": 48,
   "document": {
     "name": "cash-flow-forecast.xlsx",
-    "bytes": 7822,
-    "sha256": "f6a1e28ac760b40731bd1a37ad7f57036a02b8f8973bb77023463c97cd42bc41"
+    "bytes": 15278,
+    "sha256": "5d4439cd0737fc7b7e2d7d7a0baa72a5220b90e3bb752f8b4cc6352acf86c4f1"
   },
   "thumbnail": {
     "file": "thumb.png",
     "size": [
       640,
-      412
+      390
     ],
-    "sha256": "194bd98e5f38955ef6c9c562fde0a0a1c28b50b65f3969fa264c358d55b012c2"
+    "sha256": "8f8e04b33e67e68f3ee491ebb6cef35d4975e69386f46b95571d66395ccdb9fb"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 43
+  "built_ms": 77
 }

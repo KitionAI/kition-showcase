@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    2016,
-    2039
+    2116,
+    1941
   ],
   "stats": "1 sheet; used range A1:F24",
   "commands": 60,
   "document": {
     "name": "print-shop-invoice.xlsx",
-    "bytes": 6258,
-    "sha256": "b4ed1ee64693519fda6be9a0caad4cb407416a99d5d33500004e20e4f2f11994"
+    "bytes": 9978,
+    "sha256": "6b465332cfb5668493bc198f9d9243bac98b413e79c35f3fc01feadc5c58f864"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       429
     ],
-    "sha256": "2d9245b735eab97b117ee5a93db4c214eef79538886b40b9b82768680ff866e5"
+    "sha256": "9765e8171b4f96facf9dbfe86130302bc7b412d0bc4cd50e404c18496ea0cac5"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 38
 }

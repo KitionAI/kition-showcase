@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1916,
-    2038
+    2026,
+    1941
   ],
   "stats": "1 sheet; used range A1:D20",
   "commands": 36,
   "document": {
     "name": "mortgage-comparison.xlsx",
-    "bytes": 8162,
-    "sha256": "226aa568e5d5b5cb21f084a7722fa408466a23a301ff44e925869bf49702fef3"
+    "bytes": 11543,
+    "sha256": "dc5a8a460f4736728c287531727e342fc78b3995b4f92022bb35902d6f19e6b1"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       333
     ],
-    "sha256": "f8cbcbab1b517c6df7eb988a2f22366f7b42e0bb521bf3f68c37f8d9af56248f"
+    "sha256": "72c6b4f9c31e1c25f4f3881391fb5e95113c832d93ddaa9dcf84c68f92b3a1db"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 25
+  "built_ms": 18
 }

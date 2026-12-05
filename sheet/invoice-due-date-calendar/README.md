@@ -9,10 +9,10 @@ Due dates that skip weekends and office holidays with WORKDAY, business days wit
 
 | | |
 |---|---|
-| Document | [invoice-due-date-calendar.xlsx](invoice-due-date-calendar.xlsx) (7 KB) |
+| Document | [invoice-due-date-calendar.xlsx](invoice-due-date-calendar.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:M19 |
 | Features | `sheet.formulas.functions`, `sheet.formulas.names`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 57 commands in 35 ms |
+| Built by | `kition-sheet`: 57 commands in 39 ms |
 
 ## About
 

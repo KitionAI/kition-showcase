@@ -9,10 +9,10 @@ Twelve training sessions for 24 swimmers, with frozen names and dates, letter co
 
 | | |
 |---|---|
-| Document | [swim-club-attendance.xlsx](swim-club-attendance.xlsx) (8 KB) |
+| Document | [swim-club-attendance.xlsx](swim-club-attendance.xlsx) (20 KB) |
 | Contents | 1 sheet; used range A1:Q30 |
 | Features | `sheet.view.window`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 43 commands in 150 ms |
+| Built by | `kition-sheet`: 43 commands in 176 ms |
 
 ## About
 
@@ -701,7 +701,7 @@ session under a colour scale.
 - command: column.setWidth
   params:
     cols: C:N
-    width: 38
+    width: 42
 - command: column.setWidth
   params:
     cols: O:P

@@ -9,10 +9,10 @@ A seven-week project plan whose Gantt bars, progress fill and status-date column
 
 | | |
 |---|---|
-| Document | [website-relaunch-gantt.xlsx](website-relaunch-gantt.xlsx) (8 KB) |
+| Document | [website-relaunch-gantt.xlsx](website-relaunch-gantt.xlsx) (22 KB) |
 | Contents | 1 sheet; used range A1:AJ18 |
 | Features | `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 85 commands in 110 ms |
+| Built by | `kition-sheet`: 85 commands in 75 ms |
 
 ## About
 

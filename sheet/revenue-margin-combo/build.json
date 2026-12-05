@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1706,
-    2029
+    1811,
+    1930
   ],
   "stats": "1 sheet; used range A1:D17",
   "commands": 29,
   "document": {
     "name": "revenue-margin-combo.xlsx",
-    "bytes": 8072,
-    "sha256": "a0668fbe39bfb4753165170de3ecae43511dfa5c53e72ce49cc466c54752534d"
+    "bytes": 11299,
+    "sha256": "d5f8659f35e1a74fbe2d0344fca29601da0b4745c7512b68110ddfbfd6bae281"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       256
     ],
-    "sha256": "62d3fd47b7d1da7faae2f65f4b17bd1dd5bd1d260aa93e06ecb6fdcd22e02932"
+    "sha256": "41913148a7eaeec5d08f0999c5befbf4c005ea6e686c1ee3bf216f8120c7c3d7"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 8
+  "built_ms": 15
 }

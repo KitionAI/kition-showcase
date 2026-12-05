@@ -9,10 +9,10 @@ Two capital projects compared on NPV, IRR, MIRR, profitability index and payback
 
 | | |
 |---|---|
-| Document | [project-appraisal-npv-irr.xlsx](project-appraisal-npv-irr.xlsx) (9 KB) |
+| Document | [project-appraisal-npv-irr.xlsx](project-appraisal-npv-irr.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:H20 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 44 commands in 50 ms |
+| Built by | `kition-sheet`: 44 commands in 36 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A quarter's deal log rolled up by region and product with SUMIFS, COUNTIFS, AVER
 
 | | |
 |---|---|
-| Document | [sumifs-regional-sales.xlsx](sumifs-regional-sales.xlsx) (9 KB) |
+| Document | [sumifs-regional-sales.xlsx](sumifs-regional-sales.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:M28 |
 | Features | `sheet.formulas.functions`, `sheet.tables.design`, `sheet.charts.design`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 46 commands in 20 ms |
+| Built by | `kition-sheet`: 46 commands in 19 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A month of expense claims sorted by department, with automatic subtotal rows, a 
 
 | | |
 |---|---|
-| Document | [department-expense-subtotals.xlsx](department-expense-subtotals.xlsx) (5 KB) |
+| Document | [department-expense-subtotals.xlsx](department-expense-subtotals.xlsx) (9 KB) |
 | Contents | 1 sheet; used range A1:E20 |
 | Features | `sheet.data.tools`, `sheet.data.sort-filter`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 32 commands in 13 ms |
+| Built by | `kition-sheet`: 32 commands in 21 ms |
 
 ## About
 

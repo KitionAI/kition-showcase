@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1776,
-    2038
+    1841,
+    1941
   ],
   "stats": "1 sheet; used range A1:M19",
   "commands": 57,
   "document": {
     "name": "invoice-due-date-calendar.xlsx",
-    "bytes": 7461,
-    "sha256": "9306007182a153ea2d9b73eb3b3d9ce771e946121cc1ac35a10f0e8741423a79"
+    "bytes": 12076,
+    "sha256": "601e482d7365d3c68e72438fef9a59656435f179fe5b7e362f26e22b57dd4fcd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       254
     ],
-    "sha256": "ab8b0801d9717367465ae68a98f7315cb22ffcda896322919343b29fc4e42834"
+    "sha256": "e9da060614cd1bd960e0406ba8e2cdf9d78e837a3f9fe0b71cff0902ab17e0f0"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 35
+  "built_ms": 39
 }

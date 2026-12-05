@@ -9,10 +9,10 @@ How many coffee drippers a small pottery has to sell each month to cover its cos
 
 | | |
 |---|---|
-| Document | [break-even-analysis.xlsx](break-even-analysis.xlsx) (8 KB) |
+| Document | [break-even-analysis.xlsx](break-even-analysis.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:F20 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 44 commands in 11 ms |
+| Built by | `kition-sheet`: 44 commands in 70 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A November habit grid where a 1 becomes a dot through a number format, with comp
 
 | | |
 |---|---|
-| Document | [monthly-habit-tracker.xlsx](monthly-habit-tracker.xlsx) (7 KB) |
+| Document | [monthly-habit-tracker.xlsx](monthly-habit-tracker.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:AG13 |
 | Features | `sheet.format.number`, `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 41 commands in 113 ms |
+| Built by | `kition-sheet`: 41 commands in 114 ms |
 
 ## About
 
@@ -51,7 +51,7 @@ darker header.
         - 20
 - command: cell.merge
   params:
-    range: B3:E3
+    range: B3:H3
 - command: range.setValues
   params:
     range: A4

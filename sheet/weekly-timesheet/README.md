@@ -9,10 +9,10 @@ Clock-in and clock-out times turned into daily hours, daily overtime past eight 
 
 | | |
 |---|---|
-| Document | [weekly-timesheet.xlsx](weekly-timesheet.xlsx) (6 KB) |
+| Document | [weekly-timesheet.xlsx](weekly-timesheet.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:I17 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 51 commands in 79 ms |
+| Built by | `kition-sheet`: 51 commands in 34 ms |
 
 ## About
 
@@ -310,7 +310,7 @@ signature block is ready for printing.
 - command: column.setWidth
   params:
     cols: C:F
-    width: 74
+    width: 80
 - command: column.setWidth
   params:
     cols: G:I

@@ -9,10 +9,10 @@ A class's test scores described with AVERAGE, MEDIAN, MODE, STDEV, QUARTILE and 
 
 | | |
 |---|---|
-| Document | [exam-score-statistics.xlsx](exam-score-statistics.xlsx) (10 KB) |
+| Document | [exam-score-statistics.xlsx](exam-score-statistics.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:L28 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 52 commands in 19 ms |
+| Built by | `kition-sheet`: 52 commands in 32 ms |
 
 ## About
 

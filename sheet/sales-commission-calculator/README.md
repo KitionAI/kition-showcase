@@ -9,10 +9,10 @@ Quarterly payouts for eight reps with tiered marginal commission from a named LA
 
 | | |
 |---|---|
-| Document | [sales-commission-calculator.xlsx](sales-commission-calculator.xlsx) (7 KB) |
+| Document | [sales-commission-calculator.xlsx](sales-commission-calculator.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:M13 |
 | Features | `sheet.formulas.functions`, `sheet.formulas.names`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 59 commands in 32 ms |
+| Built by | `kition-sheet`: 59 commands in 31 ms |
 
 ## About
 

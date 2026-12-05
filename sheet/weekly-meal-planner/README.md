@@ -9,10 +9,10 @@ A seven-day meal grid with wrapped text, merged cells for batch-cooked meals and
 
 | | |
 |---|---|
-| Document | [weekly-meal-planner.xlsx](weekly-meal-planner.xlsx) (6 KB) |
+| Document | [weekly-meal-planner.xlsx](weekly-meal-planner.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:H18 |
 | Features | `sheet.format.alignment`, `sheet.format.font`, `sheet.formulas.functions`, `sheet.format.number` |
-| Built by | `kition-sheet`: 50 commands in 31 ms |
+| Built by | `kition-sheet`: 50 commands in 40 ms |
 
 ## About
 

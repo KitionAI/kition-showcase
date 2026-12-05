@@ -9,10 +9,10 @@ A quarter's order list sorted by region and amount, with an AutoFilter that keep
 
 | | |
 |---|---|
-| Document | [filtered-sales-orders.xlsx](filtered-sales-orders.xlsx) (7 KB) |
+| Document | [filtered-sales-orders.xlsx](filtered-sales-orders.xlsx) (14 KB) |
 | Contents | 1 sheet; used range A1:H33 |
 | Features | `sheet.data.sort-filter`, `sheet.formulas.functions`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 41 commands in 52 ms |
+| Built by | `kition-sheet`: 41 commands in 24 ms |
 
 ## About
 

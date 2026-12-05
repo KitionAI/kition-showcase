@@ -9,10 +9,10 @@ Twenty-five years of monthly saving projected with FV, split into money paid in 
 
 | | |
 |---|---|
-| Document | [investment-growth.xlsx](investment-growth.xlsx) (11 KB) |
+| Document | [investment-growth.xlsx](investment-growth.xlsx) (17 KB) |
 | Contents | 1 sheet; used range A1:F36 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design` |
-| Built by | `kition-sheet`: 39 commands in 79 ms |
+| Built by | `kition-sheet`: 39 commands in 25 ms |
 
 ## About
 

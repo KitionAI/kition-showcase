@@ -9,10 +9,10 @@ Unit sales of five coffee brands turned into shares, a change-in-points column a
 
 | | |
 |---|---|
-| Document | [market-share-doughnut.xlsx](market-share-doughnut.xlsx) (7 KB) |
+| Document | [market-share-doughnut.xlsx](market-share-doughnut.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:E10 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 40 commands in 9 ms |
+| Built by | `kition-sheet`: 40 commands in 19 ms |
 
 ## About
 

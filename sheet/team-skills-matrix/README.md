@@ -9,10 +9,10 @@ An engineering team's skills grid with angled column headers, dot ratings from a
 
 | | |
 |---|---|
-| Document | [team-skills-matrix.xlsx](team-skills-matrix.xlsx) (6 KB) |
+| Document | [team-skills-matrix.xlsx](team-skills-matrix.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L17 |
 | Features | `sheet.format.alignment`, `sheet.format.number`, `sheet.format.conditional`, `sheet.format.font` |
-| Built by | `kition-sheet`: 42 commands in 43 ms |
+| Built by | `kition-sheet`: 42 commands in 30 ms |
 
 ## About
 

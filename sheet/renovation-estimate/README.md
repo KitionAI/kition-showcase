@@ -9,10 +9,10 @@ A contractor's bathroom quote with labour and materials, optional extras switche
 
 | | |
 |---|---|
-| Document | [renovation-estimate.xlsx](renovation-estimate.xlsx) (6 KB) |
+| Document | [renovation-estimate.xlsx](renovation-estimate.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:F26 |
 | Features | `sheet.formulas.functions`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.format.number`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 71 commands in 29 ms |
+| Built by | `kition-sheet`: 71 commands in 48 ms |
 
 ## About
 

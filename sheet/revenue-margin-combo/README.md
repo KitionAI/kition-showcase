@@ -9,10 +9,10 @@ Monthly revenue and gross profit as columns with gross margin as a line on a sec
 
 | | |
 |---|---|
-| Document | [revenue-margin-combo.xlsx](revenue-margin-combo.xlsx) (8 KB) |
+| Document | [revenue-margin-combo.xlsx](revenue-margin-combo.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:D17 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 29 commands in 8 ms |
+| Built by | `kition-sheet`: 29 commands in 15 ms |
 
 ## About
 

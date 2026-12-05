@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1828,
-    2038
+    1933,
+    1941
   ],
   "stats": "1 sheet; used range A1:E12",
   "commands": 18,
   "document": {
     "name": "household-budget.xlsx",
-    "bytes": 8023,
-    "sha256": "e5f4b5f4aba858e5f43e3e5144f282ce41b1bef1b2d481e4c67bc94779d5a3bc"
+    "bytes": 11196,
+    "sha256": "51a03564a56512706202304bac6a5bf3967e8d1b8adfe42c3f5a511460ee6916"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       266
     ],
-    "sha256": "2e8235564fb04bd200e21df23490da09bd8f226b4682bf9e0eba1263372f9930"
+    "sha256": "75feee9d7e4f0ceab854bbef2f411a76e15701252638b6e5112f316d9e0dfcce"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 44
+  "built_ms": 14
 }

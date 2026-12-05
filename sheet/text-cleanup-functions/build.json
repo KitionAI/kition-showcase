@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    2052,
-    2489
+    2142,
+    1941
   ],
   "stats": "1 sheet; used range A1:H17",
   "commands": 40,
   "document": {
     "name": "text-cleanup-functions.xlsx",
-    "bytes": 7125,
-    "sha256": "290b01cc29b265230aa4bd498c9be9ec1629b7afa1f310d6de9cbb77ae53b68c"
+    "bytes": 11052,
+    "sha256": "ff79a072c692022bd777e92025e11e226e2da452dfca1a07ec68ef512822dd1d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       253
     ],
-    "sha256": "09f79fd67577f73ee9ceae6134148f2bc77077e8e216eee7dd6666dd87c0fba8"
+    "sha256": "b66f6603e28d227846a4e4a4dec4eae2364c93cf6d90c9d093e878e7be3544f3"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 24
+  "built_ms": 32
 }

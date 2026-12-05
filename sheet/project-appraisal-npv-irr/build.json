@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1902,
-    2038
+    1992,
+    1941
   ],
   "stats": "1 sheet; used range A1:H20",
   "commands": 44,
   "document": {
     "name": "project-appraisal-npv-irr.xlsx",
-    "bytes": 8954,
-    "sha256": "c6890a09e856a778500abcfa97cbc5b50a9595fcabdb943296bb8e76145861f7"
+    "bytes": 12696,
+    "sha256": "8183b83d823878762a5354ddefe7cc995afd9983eb5d45159e59454a78be861e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       377
     ],
-    "sha256": "f7722702caf85c5abf90ea22150ffa62f227f103487a44a0658ece6c3fa0ac53"
+    "sha256": "245372f367912351366528a08a2ba1c74937d562b9b76a8429cc552e419be316"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 50
+  "built_ms": 36
 }

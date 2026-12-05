@@ -110,7 +110,7 @@ steps:
   - { command: column.setWidth, params: { cols: "F:F", width: 18 } }
   - { command: column.setWidth, params: { cols: "G:G", width: 104 } }
   - { command: column.setWidth, params: { cols: "H:H", width: 128 } }
-  - { command: column.setWidth, params: { cols: "I:I", width: 150 } }
+  - { command: column.setWidth, params: { cols: "I:I", width: 172 } }
   - { command: row.setHeight, params: { rows: "1:1", height: 30 } }
   - { command: row.setHeight, params: { rows: "4:15", height: 20 } }
   - { command: format.alignMiddle, params: { range: "A4:I15" } }
@@ -131,5 +131,5 @@ expected:
       shown.values.9: ["▲ 8.4%", "▼ 3.1%", "–"]
       dates.values: [["2026-11-09"], ["Monday, November 9, 2026"], ["9 Nov 26"], ["2:30 PM"], ["2026-11-09 14:30"], ["37:30"], ["02134"], ["(555) 014-2876"], ["INV-004127"], ["Qty: 24 pcs"], [""]]
 diagnostics: []
-thumbnail: { area: [0, 0, 1010, 350] }
+thumbnail: { area: [0, 0, 1032, 350] }
 since: "2026-11-09"

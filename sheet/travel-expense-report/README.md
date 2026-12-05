@@ -9,10 +9,10 @@ A conference trip's receipts in two currencies, converted, split into company-pa
 
 | | |
 |---|---|
-| Document | [travel-expense-report.xlsx](travel-expense-report.xlsx) (6 KB) |
+| Document | [travel-expense-report.xlsx](travel-expense-report.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L16 |
 | Features | `sheet.formulas.functions`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 56 commands in 34 ms |
+| Built by | `kition-sheet`: 56 commands in 29 ms |
 
 ## About
 

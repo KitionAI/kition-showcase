@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1932,
-    2053
+    2022,
+    1966
   ],
   "stats": "1 sheet; used range A1:H15",
   "commands": 56,
   "document": {
     "name": "support-kpi-scorecard.xlsx",
-    "bytes": 6500,
-    "sha256": "320b90eeba2e3a15dc8c774ee03651d886ed9d68bc8e98543f6d4d2a9bafa474"
+    "bytes": 10451,
+    "sha256": "d5d72b3b0e69db942f5e376a6d004cdf99a2309cbc2d2d4b6b7c9669356a0327"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       297
     ],
-    "sha256": "a7aced8e7c0dc0fd0a706fcaf73f023e14a8acfa3454dd904218dd57ebd2145c"
+    "sha256": "0c35124b802d4dfafd7d691c4aebb5acf94af4a3721269d833a6d2012f16b741"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 21
+  "built_ms": 32
 }

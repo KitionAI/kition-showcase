@@ -47,7 +47,7 @@ steps:
   - { command: format.borders, params: { range: "A30:Q30", preset: top, color: "#075985", style: medium } }
   - { command: column.setWidth, params: { cols: "A:A", width: 108 } }
   - { command: column.setWidth, params: { cols: "B:B", width: 78 } }
-  - { command: column.setWidth, params: { cols: "C:N", width: 38 } }
+  - { command: column.setWidth, params: { cols: "C:N", width: 42 } }
   - { command: column.setWidth, params: { cols: "O:P", width: 58 } }
   - { command: column.setWidth, params: { cols: "Q:Q", width: 46 } }
   - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
@@ -68,5 +68,5 @@ expected:
       totals.values.0: [237, 36, { approx: 0.870139, tol: 0.0001 }]
       below: 4
 diagnostics: []
-thumbnail: { area: [0, 0, 880, 470] }
+thumbnail: { area: [0, 0, 928, 470] }
 since: "2026-11-09"

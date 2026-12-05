@@ -66,7 +66,7 @@ steps:
   - { command: column.setWidth, params: { cols: "A:A", width: 64 } }
   - { command: column.setWidth, params: { cols: "B:B", width: 230 } }
   - { command: column.setWidth, params: { cols: "C:E", width: 78 } }
-  - { command: column.setWidth, params: { cols: "F:G", width: 76 } }
+  - { command: column.setWidth, params: { cols: "F:G", width: 82 } }
   - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
   - { command: row.setHeight, params: { rows: "4:12", height: 21 } }
   - { command: format.alignMiddle, params: { range: "A4:G12" } }
@@ -93,5 +93,5 @@ expected:
       doc.sheets.0.comments: 2
       thread.comment: { author: Dana, threaded: true, replies: [[Bilal, "Yes: the app closes and unsaved work is lost."]] }
 diagnostics: []
-thumbnail: { area: [0, 0, 760, 290] }
+thumbnail: { area: [0, 0, 772, 290] }
 since: "2026-11-09"

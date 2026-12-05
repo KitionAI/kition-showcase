@@ -9,10 +9,10 @@ Twelve months of sales for ten regions, shaded by a three-colour scale so the pe
 
 | | |
 |---|---|
-| Document | [regional-sales-heat-map.xlsx](regional-sales-heat-map.xlsx) (7 KB) |
+| Document | [regional-sales-heat-map.xlsx](regional-sales-heat-map.xlsx) (13 KB) |
 | Contents | 1 sheet; used range A1:N17 |
 | Features | `sheet.format.conditional`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 41 commands in 86 ms |
+| Built by | `kition-sheet`: 41 commands in 26 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A monthly customer-support scorecard with attainment data bars, coloured trend a
 
 | | |
 |---|---|
-| Document | [support-kpi-scorecard.xlsx](support-kpi-scorecard.xlsx) (6 KB) |
+| Document | [support-kpi-scorecard.xlsx](support-kpi-scorecard.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:H15 |
 | Features | `sheet.format.conditional`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 56 commands in 21 ms |
+| Built by | `kition-sheet`: 56 commands in 32 ms |
 
 ## About
 

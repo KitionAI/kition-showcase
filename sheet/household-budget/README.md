@@ -9,10 +9,10 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
 
 | | |
 |---|---|
-| Document | [household-budget.xlsx](household-budget.xlsx) (8 KB) |
+| Document | [household-budget.xlsx](household-budget.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:E12 |
 | Features | `sheet.cells.entry`, `sheet.format.number`, `sheet.format.font` |
-| Built by | `kition-sheet`: 18 commands in 44 ms |
+| Built by | `kition-sheet`: 18 commands in 14 ms |
 
 ## Checks
 

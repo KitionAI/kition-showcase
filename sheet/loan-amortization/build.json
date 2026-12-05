@@ -5,25 +5,25 @@
     "dirty": false
   },
   "size": [
-    1864,
-    2048
+    1964,
+    1952
   ],
   "stats": "1 sheet; used range A1:H69",
   "commands": 45,
   "document": {
     "name": "loan-amortization.xlsx",
-    "bytes": 16040,
-    "sha256": "648347619037e65a1ece3e447c8b1a78bf738f6e024f43715f7199b03560b50d"
+    "bytes": 29937,
+    "sha256": "bb8f6dcf604afee21b3d8e09bd1beea5453cd628d8686fa5c2aa233f81467fac"
   },
   "thumbnail": {
     "file": "thumb.png",
     "size": [
       640,
-      310
+      308
     ],
-    "sha256": "adbbedafef33946dd3ef3024dd1d9310d32fc85df18bfc230525e70933b538bc"
+    "sha256": "0f47f4b183de4ed4f48341d857a12a349b5ef2afa2f2861595b223d55a37c590"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 197
+  "built_ms": 115
 }

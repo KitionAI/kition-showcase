@@ -90,7 +90,7 @@ steps:
   - { command: format.italic, params: { range: "A15:A17" } }
   - { command: column.setWidth, params: { cols: "A:A", width: 118 } }
   - { command: column.setWidth, params: { cols: "B:B", width: 92 } }
-  - { command: column.setWidth, params: { cols: "C:F", width: 74 } }
+  - { command: column.setWidth, params: { cols: "C:F", width: 80 } }
   - { command: column.setWidth, params: { cols: "G:I", width: 66 } }
   - { command: sheet.read, params: { range: "A6:B12" }, as: days }
   - { command: sheet.read, params: { range: "G6:I13" }, as: hours }
@@ -102,5 +102,5 @@ expected:
       hours.values: [[8.25, 8, 0.25], [8.75, 8, 0.75], [8, 8, 0], [9, 8, 1], [7, 7, 0], [4, 4, 0], [0, 0, 0], [45, 43, 2]]
       pay.values: [[1032], [72], [1104]]
 diagnostics: []
-thumbnail: { area: [0, 0, 840, 392] }
+thumbnail: { area: [0, 0, 864, 392] }
 since: "2026-11-09"

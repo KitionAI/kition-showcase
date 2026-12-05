@@ -9,10 +9,10 @@ Three spilling summaries of a conference sign-up list, built with UNIQUE, SORT, 
 
 | | |
 |---|---|
-| Document | [dynamic-array-registrations.xlsx](dynamic-array-registrations.xlsx) (7 KB) |
+| Document | [dynamic-array-registrations.xlsx](dynamic-array-registrations.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:I23 |
 | Features | `sheet.formulas.functions`, `sheet.tables.design`, `sheet.format.number`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 50 commands in 38 ms |
+| Built by | `kition-sheet`: 50 commands in 20 ms |
 
 ## About
 

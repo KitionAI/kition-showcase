@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1816,
-    2038
+    1886,
+    1941
   ],
   "stats": "1 sheet; used range A1:L21",
   "commands": 60,
   "document": {
     "name": "xlookup-order-form.xlsx",
-    "bytes": 7291,
-    "sha256": "bc86cfeb4a8182b1e898ea27065349752abc43e166a6e3e1bf68b7aa8b6df21e"
+    "bytes": 11804,
+    "sha256": "2aa9a7c3197e0a588265469b632855caf5af90cff761eff4720d530ba4234f4b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       311
     ],
-    "sha256": "cf2c198424996c3b05f5de8077626e2f8a4e0b835fc135fdb6578c101ae48a63"
+    "sha256": "2f24ea4ecb6a5edcbf359367655ab31f31cf94fe226d082aec12d1de3e7ea506"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 20
+  "built_ms": 29
 }

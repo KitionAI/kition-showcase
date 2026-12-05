@@ -5,25 +5,25 @@
     "dirty": false
   },
   "size": [
-    2093,
-    2031
+    2200,
+    1944
   ],
   "stats": "1 sheet; used range A1:I15",
   "commands": 73,
   "document": {
     "name": "number-format-gallery.xlsx",
-    "bytes": 6548,
-    "sha256": "6a39903e987d790bf615c399bf1bd959928151c8319c56bb635712c05d3d6c0d"
+    "bytes": 10751,
+    "sha256": "7adaaa9481ccd4967c8fcc3054231fa5a1e3b6522509af15784eee904e967166"
   },
   "thumbnail": {
     "file": "thumb.png",
     "size": [
       640,
-      222
+      217
     ],
-    "sha256": "d27d64d4401013ffd8408bcd92ea1bbc2a95810bdeba17c90e15c42fca936400"
+    "sha256": "f4ca268e63fee96940b3d97ac7e6050f9a2f1a47d87371ef1419301b2cc99536"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 263
 }

@@ -9,10 +9,10 @@ Three ways to finance the same house side by side, from the monthly bill to the 
 
 | | |
 |---|---|
-| Document | [mortgage-comparison.xlsx](mortgage-comparison.xlsx) (8 KB) |
+| Document | [mortgage-comparison.xlsx](mortgage-comparison.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:D20 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 36 commands in 25 ms |
+| Built by | `kition-sheet`: 36 commands in 18 ms |
 
 ## About
 

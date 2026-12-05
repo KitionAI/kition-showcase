@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1876,
-    2038
+    1946,
+    1941
   ],
   "stats": "1 sheet; used range A1:L16",
   "commands": 56,
   "document": {
     "name": "travel-expense-report.xlsx",
-    "bytes": 6465,
-    "sha256": "6b09efb6eb6b050c2841a3cdba3ae3f13720628bc4267b115133dbc2c6169183"
+    "bytes": 11005,
+    "sha256": "63348a54f11e5588983af052ba8f5b5215bcdedaa70ff6e95fc1ad59a69ac4e7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       238
     ],
-    "sha256": "541b113d56c6d96ed5899154d44d48196d876eb6a092b54ab6167de4954aea88"
+    "sha256": "b773581dd02a828e3e661adbd8e3c2a1307a7915f05e944d20b5ef493349450c"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 34
+  "built_ms": 29
 }

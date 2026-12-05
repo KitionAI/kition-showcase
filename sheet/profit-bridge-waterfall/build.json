@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1738,
-    2039
+    1853,
+    1950
   ],
   "stats": "1 sheet; used range A1:B16",
   "commands": 34,
   "document": {
     "name": "profit-bridge-waterfall.xlsx",
-    "bytes": 8814,
-    "sha256": "d0d69f9ed1b8924554197767b733f973a7a79662e97428c24b98a8970e66df3d"
+    "bytes": 11258,
+    "sha256": "2809fe6ec1f849834439f26f183356137b8c4d540344fde548e3032ab616e99c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       264
     ],
-    "sha256": "667a17e0c8fbea0319d05f6c6c0761ce337b3784ce3d35ab3995fb98079ec55d"
+    "sha256": "daf8338844967c238aac0aca4423f75d8733002f214391bee0ff66cc7c7028d8"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 7
+  "built_ms": 15
 }

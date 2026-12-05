@@ -83,7 +83,7 @@ steps:
   - { command: format.alignRight, params: { range: "B22:B25" } }
   - { command: format.bold, params: { range: "B23:B25" } }
   - { command: column.setWidth, params: { cols: "A:A", width: 150 } }
-  - { command: column.setWidth, params: { cols: "B:M", width: 50 } }
+  - { command: column.setWidth, params: { cols: "B:M", width: 54 } }
   - { command: column.setWidth, params: { cols: "N:N", width: 62 } }
   - { command: view.freezePanes, params: { cell: B5 } }
   - { command: sheet.read, params: { range: "B13:M13" }, as: ingredients }
@@ -100,5 +100,5 @@ expected:
     values:
       used: "A1:N25"
 diagnostics: []
-thumbnail: { area: [0, 0, 870, 560] }
+thumbnail: { area: [0, 0, 918, 560] }
 since: "2026-11-09"

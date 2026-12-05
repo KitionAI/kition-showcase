@@ -9,10 +9,10 @@ A five-year car loan paid off month by month, with PMT, IPMT and PPMT splitting 
 
 | | |
 |---|---|
-| Document | [loan-amortization.xlsx](loan-amortization.xlsx) (16 KB) |
+| Document | [loan-amortization.xlsx](loan-amortization.xlsx) (29 KB) |
 | Contents | 1 sheet; used range A1:H69 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design`, `sheet.view.window` |
-| Built by | `kition-sheet`: 45 commands in 197 ms |
+| Built by | `kition-sheet`: 45 commands in 115 ms |
 
 ## About
 
@@ -216,7 +216,7 @@ interest share shrinking as the balance falls.
 - command: column.setWidth
   params:
     cols: B:B
-    width: 78
+    width: 88
 - command: column.setWidth
   params:
     cols: C:C

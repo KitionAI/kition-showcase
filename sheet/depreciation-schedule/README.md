@@ -9,10 +9,10 @@ One machine depreciated four ways, with SLN, SYD, DDB and VDB side by side and t
 
 | | |
 |---|---|
-| Document | [depreciation-schedule.xlsx](depreciation-schedule.xlsx) (9 KB) |
+| Document | [depreciation-schedule.xlsx](depreciation-schedule.xlsx) (13 KB) |
 | Contents | 1 sheet; used range A1:H19 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design` |
-| Built by | `kition-sheet`: 40 commands in 16 ms |
+| Built by | `kition-sheet`: 40 commands in 30 ms |
 
 ## About
 

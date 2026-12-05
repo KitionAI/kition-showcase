@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1742,
-    2050
+    1822,
+    1959
   ],
   "stats": "1 sheet; used range A1:J12",
   "commands": 50,
   "document": {
     "name": "mortgage-rate-sensitivity.xlsx",
-    "bytes": 6234,
-    "sha256": "5c9840dedbd083a555aaea78cd3349dd675f4e07ee98cf54e887bf25c1fcebc1"
+    "bytes": 9549,
+    "sha256": "de65e57cac063773bf157854f0d227f98db4e311fe82cb2f9a3114741bd1b861"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       218
     ],
-    "sha256": "5877279e46205e8faa3f0fd41611fea9e7bc6dd9c1cf800495576a9e6b2dc4bc"
+    "sha256": "117025f2976ec7d3bff053b2ac3193e466997fa7b438c5837ca6f2f88e0398de"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 12
+  "built_ms": 35
 }

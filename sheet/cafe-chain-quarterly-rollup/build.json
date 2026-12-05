@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1798,
-    2041
+    1893,
+    1954
   ],
   "stats": "4 sheets; used range A1:F15",
   "commands": 96,
   "document": {
     "name": "cafe-chain-quarterly-rollup.xlsx",
-    "bytes": 11108,
-    "sha256": "6066de905b867b9a6dbffad600bfa38ed8988d24643bc713c134eb31a965efd0"
+    "bytes": 18246,
+    "sha256": "0dd68c5f6e8a2f39d4926b5bcf92df6ef93681e1c0380821f50cd746e7b1ab20"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       220
     ],
-    "sha256": "ffdea0587e2bf936ba906cda65315b9568eff2b54bed22acbc63c2192b42846e"
+    "sha256": "553d6d7a235052ee6c17aeb3bb2b97c519043ae1bbfe2d209c7e327d530ba996"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 145
+  "built_ms": 96
 }

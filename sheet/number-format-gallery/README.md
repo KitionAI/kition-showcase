@@ -9,10 +9,10 @@ A reference card that shows the same numbers, dates and codes through a dozen bu
 
 | | |
 |---|---|
-| Document | [number-format-gallery.xlsx](number-format-gallery.xlsx) (6 KB) |
+| Document | [number-format-gallery.xlsx](number-format-gallery.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:I15 |
 | Features | `sheet.format.number`, `sheet.format.font`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 73 commands in 19 ms |
+| Built by | `kition-sheet`: 73 commands in 263 ms |
 
 ## About
 
@@ -396,7 +396,7 @@ their display does, which the checks confirm by reading both the values and the 
 - command: column.setWidth
   params:
     cols: I:I
-    width: 150
+    width: 172
 - command: row.setHeight
   params:
     rows: 1:1

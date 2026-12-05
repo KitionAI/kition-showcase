@@ -9,10 +9,10 @@ Three store sheets with coloured tabs feed a summary sheet through cross-sheet a
 
 | | |
 |---|---|
-| Document | [cafe-chain-quarterly-rollup.xlsx](cafe-chain-quarterly-rollup.xlsx) (11 KB) |
+| Document | [cafe-chain-quarterly-rollup.xlsx](cafe-chain-quarterly-rollup.xlsx) (18 KB) |
 | Contents | 4 sheets; used range A1:F15 |
 | Features | `sheet.sheets.manage`, `sheet.formulas.functions`, `sheet.charts.design`, `sheet.format.number` |
-| Built by | `kition-sheet`: 96 commands in 145 ms |
+| Built by | `kition-sheet`: 96 commands in 96 ms |
 
 ## About
 

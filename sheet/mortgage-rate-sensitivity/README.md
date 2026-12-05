@@ -9,10 +9,10 @@ A two-variable data table of monthly payments for every loan size and interest r
 
 | | |
 |---|---|
-| Document | [mortgage-rate-sensitivity.xlsx](mortgage-rate-sensitivity.xlsx) (6 KB) |
+| Document | [mortgage-rate-sensitivity.xlsx](mortgage-rate-sensitivity.xlsx) (9 KB) |
 | Contents | 1 sheet; used range A1:J12 |
 | Features | `sheet.data.what-if`, `sheet.formulas.functions`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 50 commands in 12 ms |
+| Built by | `kition-sheet`: 50 commands in 35 ms |
 
 ## About
 
