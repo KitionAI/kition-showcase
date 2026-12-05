@@ -9,10 +9,10 @@ A triage sheet with dropdown lists for severity, status and owner, number and da
 
 | | |
 |---|---|
-| Document | [bug-triage-validation.xlsx](bug-triage-validation.xlsx) (8 KB) |
+| Document | [bug-triage-validation.xlsx](bug-triage-validation.xlsx) (13 KB) |
 | Contents | 2 sheets; used range A1:G20 |
 | Features | `sheet.data.tools`, `sheet.review.comments`, `sheet.format.conditional`, `sheet.sheets.manage` |
-| Built by | `kition-sheet`: 52 commands in 46 ms |
+| Built by | `kition-sheet`: 52 commands in 23 ms |
 
 ## About
 
@@ -178,20 +178,20 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
     formula2: =DATE(2026,11,30)
     errorStyle: stop
     errorMessage: Due dates must fall in the November release window.
-- command: note.add
+- command: comment.addNote
   params:
     cell: F12
-    text: Imported from the old tracker; 60 h breaks the 40 h rule. Split into two tickets.
+    body: Imported from the old tracker; 60 h breaks the 40 h rule. Split into two tickets.
     author: Release lead
 - command: comment.add
   params:
     cell: C9
-    text: Is this really Critical? It only happens with an empty clipboard.
+    body: Is this really Critical? It only happens with an empty clipboard.
     author: Dana
 - command: comment.reply
   params:
     cell: C9
-    text: "Yes: the app closes and unsaved work is lost."
+    body: "Yes: the app closes and unsaved work is lost."
     author: Bilal
 - command: conditionalFormat.apply
   params:

@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1942,
-    2038
+    2037,
+    1948
   ],
   "stats": "2 sheets; used range A1:G20",
   "commands": 52,
   "document": {
     "name": "bug-triage-validation.xlsx",
-    "bytes": 8553,
-    "sha256": "5738f3da0c7bf7d50db86f997ffe410b8a19d33c95db5151bfb43af571e12dce"
+    "bytes": 13771,
+    "sha256": "987523a70f0a700d46d2346c54772d377dfcefc21c7af5a3318a5c56dbd2878e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       244
     ],
-    "sha256": "a18d33c635d4fc437706b12030e7e81cd842e4921b9addd70ba74901c4f038ca"
+    "sha256": "72d63b8f414a80a146bd84ec0736c4540e6ffa1b3f664f44edca93a17382222b"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 46
+  "built_ms": 23
 }

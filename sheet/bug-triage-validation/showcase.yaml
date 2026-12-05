@@ -37,9 +37,9 @@ steps:
   - { command: data.validation, params: { range: "E5:E20", type: list, formula1: "=Lists!$A$2:$A$6", errorStyle: warning, errorMessage: "That person is not on the team list." } }
   - { command: data.validation, params: { range: "F5:F20", type: decimal, operator: between, formula1: "0.5", formula2: "40", inputTitle: Estimate, inputMessage: "Hours, from 0.5 to 40. Split anything larger.", errorStyle: stop, errorTitle: Too large, errorMessage: "Estimates run from 0.5 to 40 hours." } }
   - { command: data.validation, params: { range: "G5:G20", type: date, operator: between, formula1: "=DATE(2026,11,2)", formula2: "=DATE(2026,11,30)", errorStyle: stop, errorMessage: "Due dates must fall in the November release window." } }
-  - { command: note.add, params: { cell: F12, text: "Imported from the old tracker; 60 h breaks the 40 h rule. Split into two tickets.", author: Release lead } }
-  - { command: comment.add, params: { cell: C9, text: "Is this really Critical? It only happens with an empty clipboard.", author: Dana } }
-  - { command: comment.reply, params: { cell: C9, text: "Yes: the app closes and unsaved work is lost.", author: Bilal } }
+  - { command: comment.addNote, params: { cell: F12, body: "Imported from the old tracker; 60 h breaks the 40 h rule. Split into two tickets.", author: Release lead } }
+  - { command: comment.add, params: { cell: C9, body: "Is this really Critical? It only happens with an empty clipboard.", author: Dana } }
+  - { command: comment.reply, params: { cell: C9, body: "Yes: the app closes and unsaved work is lost.", author: Bilal } }
   - { command: conditionalFormat.apply, params: { range: "C5:C20", rule: { type: expression, formula: "=C5=\"Critical\"", style: { font: { color: { Rgb: 16777215 }, bold: true }, fill: { fg: { Rgb: 12139568 }, pattern: Solid } } } } }
   - { command: conditionalFormat.apply, params: { range: "C5:C20", rule: { type: expression, formula: "=C5=\"High\"", preset: lightRedFillDarkRedText } } }
   - { command: conditionalFormat.apply, params: { range: "C5:C20", rule: { type: expression, formula: "=C5=\"Medium\"", preset: yellowFill } } }
