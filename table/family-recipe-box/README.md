@@ -9,10 +9,10 @@ Twelve recipes with cuisine, course, timings, heart ratings and diets, linked to
 
 | | |
 |---|---|
-| Document | [family-recipe-box.ktable](family-recipe-box.ktable) (252 KB) |
+| Document | [family-recipe-box.ktable](family-recipe-box.ktable) (212 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 16 commands in 51 ms |
+| Built by | `kition-table`: 16 commands in 91 ms |
 
 ## About
 

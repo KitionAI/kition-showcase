@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "family-recipe-box.ktable",
-    "bytes": 258048,
-    "sha256": "766575d88e10e850676d99b247d839f9b5e2522a04afc6a54bed00e8d560c03d"
+    "bytes": 217088,
+    "sha256": "9da8411c9caaa342d2c1c2d2ff528a84ff5285deb5d29edc8b7015f588693e7c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "f19598ab1458811c958027d90beff09796dceaa9b489dec1fd4bd2904e23c6e8"
+    "sha256": "ec7e2e2753fc87cf4919f363493d68cc2f7f762e43143232e4b3677c29dc0e7b"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 51
+  "built_ms": 91
 }

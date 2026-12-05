@@ -12,8 +12,8 @@
   "commands": 15,
   "document": {
     "name": "podcast-episode-planner.ktable",
-    "bytes": 237568,
-    "sha256": "919761ece52f69bf05ba58b898f820c69558516ec33a4df01094c80e1d129501"
+    "bytes": 212992,
+    "sha256": "eb0a5601b1bf72b5e80431364d867381e46985509f3a0c5072ea39736cdd2e71"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "9597b8099fa6d706afda9e61e55acff3ba340394624540c6feb5995f40f1b87f"
+    "sha256": "360b1f1c831460fe70e4e18d08c6777ccd34eb025571b960c6056410b14d152f"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 47
+  "built_ms": 102
 }

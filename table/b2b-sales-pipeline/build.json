@@ -12,8 +12,8 @@
   "commands": 20,
   "document": {
     "name": "b2b-sales-pipeline.ktable",
-    "bytes": 258048,
-    "sha256": "fcdc3551084296fc6595e74c5030961c40dd66b198a4738a485edbaec9d2dc02"
+    "bytes": 217088,
+    "sha256": "cbb29c038778d37d6e33f16f92afa8651e5b35ef82ed23dc1f25c66d95e09a6c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "82c18b2eba8841c91cf9c5d684f1b40981318fd198db16fb994acc0e4e791532"
+    "sha256": "0063a47099b70ad6c47c6ae769faaf229d24d9e203fca6331e7d28936fc7b02e"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 51
+  "built_ms": 113
 }

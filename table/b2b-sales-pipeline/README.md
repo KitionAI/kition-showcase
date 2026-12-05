@@ -9,10 +9,10 @@ Eighteen deals with stages, weighted values and owners, linked to eight companie
 
 | | |
 |---|---|
-| Document | [b2b-sales-pipeline.ktable](b2b-sales-pipeline.ktable) (252 KB) |
+| Document | [b2b-sales-pipeline.ktable](b2b-sales-pipeline.ktable) (212 KB) |
 | Contents | 2 tables; 1 dashboard |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views`, `table.dashboards` |
-| Built by | `kition-table`: 20 commands in 51 ms |
+| Built by | `kition-table`: 20 commands in 113 ms |
 
 ## About
 

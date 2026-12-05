@@ -38,6 +38,7 @@ expected:
       bugrecs.result.items.1.values: { impact: 4, points: 3, platform: [Android] }
       bugrecs.result.items.8.values.status: Won't fix
       imp.result.created: 14
-      md.result.content: { contains: "| Sync stops after the app is backgrounded | Critical |" }
+      # file.export answers the Markdown file's bytes in base64: this is the row's " Sync stops after the app is backgrounded | Critical |".
+      md.data: { contains: IFN5bmMgc3RvcHMgYWZ0ZXIgdGhlIGFwcCBpcyBiYWNrZ3JvdW5kZWQgfCBDcml0aWNhbCB8 }
 diagnostics: []
 since: "2026-11-09"

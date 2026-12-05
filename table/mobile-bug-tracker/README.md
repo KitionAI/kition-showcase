@@ -9,10 +9,10 @@ Fourteen bugs imported from CSV, with severity, status, component, platforms and
 
 | | |
 |---|---|
-| Document | [mobile-bug-tracker.ktable](mobile-bug-tracker.ktable) (228 KB) |
+| Document | [mobile-bug-tracker.ktable](mobile-bug-tracker.ktable) (208 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views`, `table.import-export` |
-| Built by | `kition-table`: 12 commands in 14 ms |
+| Built by | `kition-table`: 12 commands in 124 ms |
 
 ## About
 
@@ -31,7 +31,7 @@ as Markdown.
 - `results.bugrecs.result.items.1.values`: `{"impact":4,"points":3,"platform":["Android"]}`
 - `results.bugrecs.result.items.8.values.status`: `"Won't fix"`
 - `results.imp.result.created`: `14`
-- `results.md.result.content`: `{"contains":"| Sync stops after the app is backgrounded | Critical |"}`
+- `results.md.data`: `{"contains":"IFN5bmMgc3RvcHMgYWZ0ZXIgdGhlIGFwcCBpcyBiYWNrZ3JvdW5kZWQgfCBDcml0aWNhbCB8"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 

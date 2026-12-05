@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    2100,
-    808
+    2172,
+    836
   ],
   "stats": "1 table",
   "commands": 10,
   "document": {
     "name": "garden-brand-content-calendar.ktable",
-    "bytes": 233472,
-    "sha256": "698ce4afa029f8c84be7bc07c37c7f3d6dc931574c1faf249ef1fdf6f34873fc"
+    "bytes": 212992,
+    "sha256": "4e280d7b68ae9f7663e9bc74797e7e642208db35751499518cb5ff58382bac4d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "bb2cd94258fdbdf87e71fdb8a040e186948a52fe4f2064dcd14a2182eaa00b42"
+    "sha256": "d95e2c97fc446ad6d2d2666c5ab4d9db2b4f4ca19cdf45ff0238a7b3ee8ee743"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 42
+  "built_ms": 64
 }

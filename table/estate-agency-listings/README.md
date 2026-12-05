@@ -9,10 +9,10 @@ Fourteen homes for sale with size, asking price and a price-per-square-metre for
 
 | | |
 |---|---|
-| Document | [estate-agency-listings.ktable](estate-agency-listings.ktable) (232 KB) |
+| Document | [estate-agency-listings.ktable](estate-agency-listings.ktable) (208 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 18 commands in 43 ms |
+| Built by | `kition-table`: 18 commands in 97 ms |
 
 ## About
 

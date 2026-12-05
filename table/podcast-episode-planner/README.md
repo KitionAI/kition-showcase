@@ -9,10 +9,10 @@ Twelve episodes of an interview podcast from idea to published, with release dat
 
 | | |
 |---|---|
-| Document | [podcast-episode-planner.ktable](podcast-episode-planner.ktable) (232 KB) |
+| Document | [podcast-episode-planner.ktable](podcast-episode-planner.ktable) (208 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 15 commands in 47 ms |
+| Built by | `kition-table`: 15 commands in 102 ms |
 
 ## About
 

@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1700,
-    648
+    1772,
+    676
   ],
   "stats": "1 table",
   "commands": 8,
   "document": {
     "name": "feedback-inbox-data-check.ktable",
-    "bytes": 225280,
-    "sha256": "e1b4a1da68bd6e3c9c855df0c4ec51c6f1af9c5d2a0853362079fadf16fbbd52"
+    "bytes": 204800,
+    "sha256": "34e7aff8fe8bd6068f167fd547e7dee76ab41b9022f89aa8e03ea8a15728a6fa"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       400
     ],
-    "sha256": "ef43128c5d1845f50af74c81bb2dd952f894db85eca057b02959764758b7859e"
+    "sha256": "45ad138dc0773f4ffc71648b088a5c3d860da5ad605160e055bef6b718e63827"
   },
   "preview": null,
   "diagnostics": [
@@ -66,5 +66,5 @@
       }
     }
   ],
-  "built_ms": 39
+  "built_ms": 51
 }

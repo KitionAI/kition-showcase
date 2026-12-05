@@ -9,10 +9,10 @@ Twenty attendees with tickets, payment and check-in, linked to five sessions who
 
 | | |
 |---|---|
-| Document | [design-conference-registrations.ktable](design-conference-registrations.ktable) (260 KB) |
+| Document | [design-conference-registrations.ktable](design-conference-registrations.ktable) (220 KB) |
 | Contents | 2 tables; 1 dashboard |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views`, `table.dashboards` |
-| Built by | `kition-table`: 18 commands in 89 ms |
+| Built by | `kition-table`: 18 commands in 101 ms |
 
 ## About
 

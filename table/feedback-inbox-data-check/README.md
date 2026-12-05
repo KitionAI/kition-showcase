@@ -9,10 +9,10 @@ A customer feedback inbox where the kit's check finds a sentiment that is not on
 
 | | |
 |---|---|
-| Document | [feedback-inbox-data-check.ktable](feedback-inbox-data-check.ktable) (220 KB) |
+| Document | [feedback-inbox-data-check.ktable](feedback-inbox-data-check.ktable) (200 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views`, `table.agent.observe` |
-| Built by | `kition-table`: 8 commands in 39 ms |
+| Built by | `kition-table`: 8 commands in 51 ms |
 
 ## About
 

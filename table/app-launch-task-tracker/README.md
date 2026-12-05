@@ -9,10 +9,10 @@ Sixteen launch tasks with status, priority, assignees and due dates, rolled up i
 
 | | |
 |---|---|
-| Document | [app-launch-task-tracker.ktable](app-launch-task-tracker.ktable) (244 KB) |
+| Document | [app-launch-task-tracker.ktable](app-launch-task-tracker.ktable) (208 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 17 commands in 17 ms |
+| Built by | `kition-table`: 17 commands in 129 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "design-conference-registrations.ktable",
-    "bytes": 266240,
-    "sha256": "c0221f9905d61e7055d61bc11e83a4785551c01ac5d069ba3e2953de0640fb0e"
+    "bytes": 225280,
+    "sha256": "74c7c746fcaefb73ef01121336510929e475df9d434658a58f82b8042182da80"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       480
     ],
-    "sha256": "ae8bfc2c55220def9a6b64abf03ddff199b34729ca62b9977ca9d0ee1a1140fa"
+    "sha256": "8a76823e783efe7657427af9d476d5aaaab2415b9c0f35adeed085bbe5d790f8"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 89
+  "built_ms": 101
 }

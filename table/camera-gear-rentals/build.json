@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    1700,
-    808
+    1748,
+    1044
   ],
   "stats": "2 tables",
   "commands": 16,
   "document": {
     "name": "camera-gear-rentals.ktable",
-    "bytes": 241664,
-    "sha256": "caa07089c6c7b555c3c721bf6bcbf35ed5250abb9aa2b7f364a893cab6f1685c"
+    "bytes": 212992,
+    "sha256": "6dfe7c8c12ac568b6248e47fe5efed492c1eaf214bb191ed27109b5b93ad94bf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "71ebbc12372347770e84d6c32b41952656740c43c28a62b8519696d4492d544d"
+    "sha256": "1cba9a8043eb7dba711b764b3e48bb8c9e9ff78154b5a33d7b367ee98d27bcf6"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 32
+  "built_ms": 88
 }

@@ -9,10 +9,10 @@ Sixteen posts across blog, newsletter and social channels, with status, pillar, 
 
 | | |
 |---|---|
-| Document | [garden-brand-content-calendar.ktable](garden-brand-content-calendar.ktable) (228 KB) |
+| Document | [garden-brand-content-calendar.ktable](garden-brand-content-calendar.ktable) (208 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views` |
-| Built by | `kition-table`: 10 commands in 42 ms |
+| Built by | `kition-table`: 10 commands in 64 ms |
 
 ## About
 

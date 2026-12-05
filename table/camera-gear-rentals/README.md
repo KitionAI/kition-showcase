@@ -9,10 +9,10 @@ Sixteen items of film kit with daily rates, condition ratings and availability, 
 
 | | |
 |---|---|
-| Document | [camera-gear-rentals.ktable](camera-gear-rentals.ktable) (236 KB) |
+| Document | [camera-gear-rentals.ktable](camera-gear-rentals.ktable) (208 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 16 commands in 32 ms |
+| Built by | `kition-table`: 16 commands in 88 ms |
 
 ## About
 

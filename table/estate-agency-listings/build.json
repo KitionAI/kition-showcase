@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "estate-agency-listings.ktable",
-    "bytes": 237568,
-    "sha256": "5b4a1d69f9e0b264c388e80506a4d50fdd2c6ae6c2da1c0e8fe86120ac0d92d7"
+    "bytes": 212992,
+    "sha256": "76324ddc877ac0991c431eb243c10e3c623da3ebefe645ac7333f5536eea7a5c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "ceb2c70ae12ddbadc309dec5af2f7e4aff6a531fe10cfd4b9e174b97c0df65a8"
+    "sha256": "814e9ef574e99f50ea102d5adf1775a6fbb2afabc052b08653299d53051fe233"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 43
+  "built_ms": 97
 }

@@ -9,10 +9,10 @@ Eighteen workshop parts with stock levels, a shortfall formula and stock value, 
 
 | | |
 |---|---|
-| Document | [bike-shop-parts-inventory.ktable](bike-shop-parts-inventory.ktable) (236 KB) |
+| Document | [bike-shop-parts-inventory.ktable](bike-shop-parts-inventory.ktable) (208 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 15 commands in 56 ms |
+| Built by | `kition-table`: 15 commands in 89 ms |
 
 ## About
 

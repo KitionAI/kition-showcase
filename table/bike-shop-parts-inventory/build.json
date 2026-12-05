@@ -5,15 +5,15 @@
     "dirty": false
   },
   "size": [
-    2100,
-    1208
+    2148,
+    1524
   ],
   "stats": "2 tables",
   "commands": 15,
   "document": {
     "name": "bike-shop-parts-inventory.ktable",
-    "bytes": 241664,
-    "sha256": "c57b273888ca96735f08dd512c3574f2706a983971786b8a9f4cb95da7f0d37a"
+    "bytes": 212992,
+    "sha256": "399bbe8814abd0a13a50d22d6440b09714cf8fc518ca824b39c98767f6dc86b9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "6f8e21390d80dbf176543269eb3e45d0a8157fa367e26616d1e7fd0d620e0841"
+    "sha256": "26d83f861f09e5d76cc858703d737d4ab0747092b599e15bbea58dd560cd191a"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 56
+  "built_ms": 89
 }
