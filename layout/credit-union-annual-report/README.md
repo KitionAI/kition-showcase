@@ -9,10 +9,10 @@ A financial-highlights page with paragraph and character styles, key figures, a 
 
 | | |
 |---|---|
-| Document | [credit-union-annual-report.klayout](credit-union-annual-report.klayout) (70 KB) |
+| Document | [credit-union-annual-report.klayout](credit-union-annual-report.klayout) (13 KB) |
 | Contents | 1 page; 9 stories; 10 paragraph styles |
 | Features | `layout.type.styles`, `layout.table.edit`, `layout.table.cells`, `layout.notes.footnotes`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 100 commands in 279 ms |
+| Built by | `kition-layout`: 100 commands in 265 ms |
 
 ## About
 
@@ -30,7 +30,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
 - `inspect.paragraphStyles`: `{"contains":"Figure Label"}`
 - `inspect.characterStyles`: `{"contains":"Emphasis Figure"}`
 - `inspect.stories`: `{"all":{"overset":false}}`
-- `results.emph`: `{"count":4}`
+- `results.emph.matches`: `{"count":4}`
 - `results.notes`: `{"count":1,"all":{"text":{"matches":"^Dividends on savings"}}}`
 - `results.table`: `{"style":"Five Year","headerRows":1,"rows":{"count":6},"columns":{"count":5},"cells":{"count":30,"any":{"row":0,"style":"Head Cell","fill":"Harbour Blue","text":"Year"}}}`
 - `results.table.options.altRows`: `{"firstColor":"Mist","nextColor":"[Paper]"}`
@@ -290,7 +290,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     name: H1
 - command: edit.find
   params:
-    find: 18,400 households|£212 million|£1.9 million|1.8 per cent
+    text: 18,400 households|£212 million|£1.9 million|1.8 per cent
     grep: true
     story: $intro.story
     scope: story
@@ -298,40 +298,40 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
 - command: text.select
   params:
     story: $intro.story
-    anchor: $emph.0.start
-    focus: $emph.0.end
+    anchor: $emph.matches.0.start
+    focus: $emph.matches.0.end
 - command: style.character.apply
   params:
     name: Emphasis Figure
 - command: text.select
   params:
     story: $intro.story
-    anchor: $emph.1.start
-    focus: $emph.1.end
+    anchor: $emph.matches.1.start
+    focus: $emph.matches.1.end
 - command: style.character.apply
   params:
     name: Emphasis Figure
 - command: text.select
   params:
     story: $intro.story
-    anchor: $emph.2.start
-    focus: $emph.2.end
+    anchor: $emph.matches.2.start
+    focus: $emph.matches.2.end
 - command: style.character.apply
   params:
     name: Emphasis Figure
 - command: text.select
   params:
     story: $intro.story
-    anchor: $emph.3.start
-    focus: $emph.3.end
+    anchor: $emph.matches.3.start
+    focus: $emph.matches.3.end
 - command: style.character.apply
   params:
     name: Emphasis Figure
 - command: text.select
   params:
     story: $intro.story
-    anchor: $emph.2.end
-    focus: $emph.2.end
+    anchor: $emph.matches.2.end
+    focus: $emph.matches.2.end
 - command: footnote.insert
   params:
     text: Dividends on savings plus interest rebates on loans, before tax. Unaudited figures for illustration only.

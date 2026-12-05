@@ -9,10 +9,10 @@ A studio's letterhead with a business card front and back, three pages of differ
 
 | | |
 |---|---|
-| Document | [architect-stationery-set.klayout](architect-stationery-set.klayout) (46 KB) |
+| Document | [architect-stationery-set.klayout](architect-stationery-set.klayout) (8 KB) |
 | Contents | 3 pages; 6 stories; 10 paragraph styles |
 | Features | `layout.layout.pages`, `layout.type.styles`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.text.frames` |
-| Built by | `kition-layout`: 75 commands in 281 ms |
+| Built by | `kition-layout`: 75 commands in 189 ms |
 
 ## About
 
@@ -32,7 +32,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - `inspect.spreads.0.pages.2.bounds`: `[847,0,1099,144]`
 - `inspect.paragraphStyles`: `{"contains":"Card Wordmark"}`
 - `inspect.stories`: `{"count":6,"all":{"overset":false}}`
-- `results.recipient`: `{"count":1}`
+- `results.recipient.matches`: `{"count":1}`
 - `results.fonts`: `{"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -321,7 +321,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     name: Letter
 - command: edit.find
   params:
-    find: Ms Ada Whitlock\nKestle Village Hall Trust
+    text: Ms Ada Whitlock\nKestle Village Hall Trust
     grep: true
     story: $letter.story
     scope: story
@@ -329,8 +329,8 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: text.select
   params:
     story: $letter.story
-    anchor: $recipient.0.start
-    focus: $recipient.0.end
+    anchor: $recipient.matches.0.start
+    focus: $recipient.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Letter Tight

@@ -12,8 +12,8 @@
   "commands": 118,
   "document": {
     "name": "neighbourhood-newsletter-front.klayout",
-    "bytes": 55533,
-    "sha256": "a95b9d317a8ce60bdee0fd3a5715e52f4af21f7a0e249c7ee015c8ac7746f7e6"
+    "bytes": 10322,
+    "sha256": "fbb99dae2d119d1eb630ee98f209e25aef99487de03a37b200b700cec2cc9d6c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 187
+  "built_ms": 205
 }

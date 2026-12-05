@@ -9,10 +9,10 @@ A letter-size tri-fold brochure, outside and inside, laid out on a three-panel c
 
 | | |
 |---|---|
-| Document | [community-garden-trifold.klayout](community-garden-trifold.klayout) (77 KB) |
+| Document | [community-garden-trifold.klayout](community-garden-trifold.klayout) (13 KB) |
 | Contents | 2 pages; 7 stories; 10 paragraph styles |
 | Features | `layout.layout.pages-guides`, `layout.type.styles`, `layout.type.format`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.text.frames` |
-| Built by | `kition-layout`: 152 commands in 281 ms |
+| Built by | `kition-layout`: 152 commands in 532 ms |
 
 ## About
 
@@ -32,9 +32,9 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - `inspect.paragraphStyles`: `{"contains":"Leader Row"}`
 - `inspect.swatches`: `{"contains":"Meadow"}`
 - `inspect.stories`: `{"count":7,"all":{"overset":false}}`
-- `results.priceTabs`: `{"count":4}`
-- `results.backTabs`: `{"count":3}`
-- `results.months`: `{"count":5}`
+- `results.priceTabs.matches`: `{"count":4}`
+- `results.backTabs.matches`: `{"count":3}`
+- `results.months.matches`: `{"count":5}`
 - `results.flowers`: `{"created":2}`
 - `results.fonts`: `{"count":4,"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -323,15 +323,15 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     name: Cover Title
 - command: edit.find
   params:
-    find: Season 2026 · Join us
+    text: Season 2026 · Join us
     story: $cover.story
     scope: story
   as: join
 - command: text.select
   params:
     story: $cover.story
-    anchor: $join.0.start
-    focus: $join.0.end
+    anchor: $join.matches.0.start
+    focus: $join.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Cover Tag
@@ -377,7 +377,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     name: Panel Head
 - command: edit.find
   params:
-    find: ^(Vegetables|Orchard|Pollinator strip)$
+    text: ^(Vegetables|Orchard|Pollinator strip)$
     grep: true
     story: $flap.story
     scope: story
@@ -385,38 +385,38 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $flap.story
-    anchor: $flapLabels.0.start
-    focus: $flapLabels.0.end
+    anchor: $flapLabels.matches.0.start
+    focus: $flapLabels.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $flap.story
-    anchor: $flapLabels.1.start
-    focus: $flapLabels.1.end
+    anchor: $flapLabels.matches.1.start
+    focus: $flapLabels.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $flap.story
-    anchor: $flapLabels.2.start
-    focus: $flapLabels.2.end
+    anchor: $flapLabels.matches.2.start
+    focus: $flapLabels.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: edit.find
   params:
-    find: “I came
+    text: “I came
     story: $flap.story
     scope: story
   as: flapQuote
 - command: text.select
   params:
     story: $flap.story
-    anchor: $flapQuote.0.start
-    focus: $flapQuote.0.end
+    anchor: $flapQuote.matches.0.start
+    focus: $flapQuote.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Quote
@@ -525,7 +525,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     name: Panel Head
 - command: edit.find
   params:
-    find: ^(Open hours|Find us)$
+    text: ^(Open hours|Find us)$
     grep: true
     story: $back.story
     scope: story
@@ -533,22 +533,22 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $back.story
-    anchor: $backLabels.0.start
-    focus: $backLabels.0.end
+    anchor: $backLabels.matches.0.start
+    focus: $backLabels.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $back.story
-    anchor: $backLabels.1.start
-    focus: $backLabels.1.end
+    anchor: $backLabels.matches.1.start
+    focus: $backLabels.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: edit.find
   params:
-    find: \t
+    text: \t
     grep: true
     story: $back.story
     scope: story
@@ -556,8 +556,8 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $back.story
-    anchor: $backTabs.0.start
-    focus: $backTabs.2.end
+    anchor: $backTabs.matches.0.start
+    focus: $backTabs.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Leader Row
@@ -762,7 +762,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     name: Panel Head
 - command: edit.find
   params:
-    find: ^(Per year, per household|Bursaries)$
+    text: ^(Per year, per household|Bursaries)$
     grep: true
     story: $members.story
     scope: story
@@ -770,37 +770,37 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $members.story
-    anchor: $memberLabels.0.start
-    focus: $memberLabels.0.end
+    anchor: $memberLabels.matches.0.start
+    focus: $memberLabels.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $members.story
-    anchor: $memberLabels.1.start
-    focus: $memberLabels.1.end
+    anchor: $memberLabels.matches.1.start
+    focus: $memberLabels.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: edit.find
   params:
-    find: Every member
+    text: Every member
     story: $members.story
     scope: story
   as: afterPrices
 - command: text.select
   params:
     story: $members.story
-    anchor: $afterPrices.0.start
-    focus: $afterPrices.0.end
+    anchor: $afterPrices.matches.0.start
+    focus: $afterPrices.matches.0.end
 - command: text.para
   params:
     attrs:
       spaceBefore: 10
 - command: edit.find
   params:
-    find: \t
+    text: \t
     grep: true
     story: $members.story
     scope: story
@@ -808,8 +808,8 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $members.story
-    anchor: $priceTabs.0.start
-    focus: $priceTabs.3.end
+    anchor: $priceTabs.matches.0.start
+    focus: $priceTabs.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Leader Row
@@ -859,7 +859,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     name: Panel Head
 - command: edit.find
   params:
-    find: ^(March|April|June|September|November)$
+    text: ^(March|April|June|September|November)$
     grep: true
     story: $calendar.story
     scope: story
@@ -867,54 +867,54 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $months.0.start
-    focus: $months.0.end
+    anchor: $months.matches.0.start
+    focus: $months.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $months.1.start
-    focus: $months.1.end
+    anchor: $months.matches.1.start
+    focus: $months.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $months.2.start
-    focus: $months.2.end
+    anchor: $months.matches.2.start
+    focus: $months.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $months.3.start
-    focus: $months.3.end
+    anchor: $months.matches.3.start
+    focus: $months.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $months.4.start
-    focus: $months.4.end
+    anchor: $months.matches.4.start
+    focus: $months.matches.4.end
 - command: style.paragraph.apply
   params:
     name: Label
 - command: edit.find
   params:
-    find: “Nothing
+    text: “Nothing
     story: $calendar.story
     scope: story
   as: calQuote
 - command: text.select
   params:
     story: $calendar.story
-    anchor: $calQuote.0.start
-    focus: $calQuote.0.end
+    anchor: $calQuote.matches.0.start
+    focus: $calQuote.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Quote

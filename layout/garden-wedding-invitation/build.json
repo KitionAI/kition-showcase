@@ -12,8 +12,8 @@
   "commands": 46,
   "document": {
     "name": "garden-wedding-invitation.klayout",
-    "bytes": 31972,
-    "sha256": "609db6d8362dafab7d98f53d7c6ffa2e4766c88ac83da168b1dc3fd996ae373f"
+    "bytes": 6688,
+    "sha256": "1b2af8fc1dc7eeb471dc98a38da03e8b9caf9bbea66ac49890d770f8bf263c2a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 281
+  "built_ms": 166
 }

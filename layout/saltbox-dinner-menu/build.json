@@ -12,8 +12,8 @@
   "commands": 73,
   "document": {
     "name": "saltbox-dinner-menu.klayout",
-    "bytes": 29702,
-    "sha256": "16adaccff6651cccc4419dd6539a3daa0b0dbe2a6536b4a436295a9127bf7aea"
+    "bytes": 6584,
+    "sha256": "6cfd1b5e1d6ef4c5ca45fab9b0d3c431d02ec5bb76b60e167da34a247ad4adcf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 126
+  "built_ms": 102
 }

@@ -9,10 +9,10 @@ An A3 typographic poster built on a six-column, eight-row guide grid — a cropp
 
 | | |
 |---|---|
-| Document | [swiss-grid-lecture-poster.klayout](swiss-grid-lecture-poster.klayout) (38 KB) |
+| Document | [swiss-grid-lecture-poster.klayout](swiss-grid-lecture-poster.klayout) (8 KB) |
 | Contents | 1 page; 4 stories; 4 paragraph styles |
 | Features | `layout.layout.pages-guides`, `layout.transform.objects`, `layout.text.frames`, `layout.type.format`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 51 commands in 58 ms |
+| Built by | `kition-layout`: 51 commands in 98 ms |
 
 ## About
 
@@ -32,7 +32,7 @@ Balance Columns is stored but not yet composed.
 - `inspect.stories`: `{"count":4,"all":{"overset":false}}`
 - `results.guides`: `{"count":24}`
 - `results.sideInfo`: `{"rotation":90,"x":80,"y":520}`
-- `results.dates`: `{"count":6}`
+- `results.dates.matches`: `{"count":6}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -282,7 +282,7 @@ Balance Columns is stored but not yet composed.
     name: Lecture
 - command: edit.find
   params:
-    find: ^[0-9]{2} [A-Za-z]+$
+    text: ^[0-9]{2} [A-Za-z]+$
     grep: true
     story: $lectures.story
     scope: story
@@ -290,48 +290,48 @@ Balance Columns is stored but not yet composed.
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.0.start
-    focus: $dates.0.end
+    anchor: $dates.matches.0.start
+    focus: $dates.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Date
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.1.start
-    focus: $dates.1.end
+    anchor: $dates.matches.1.start
+    focus: $dates.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Date
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.2.start
-    focus: $dates.2.end
+    anchor: $dates.matches.2.start
+    focus: $dates.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Date
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.3.start
-    focus: $dates.3.end
+    anchor: $dates.matches.3.start
+    focus: $dates.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Date
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.4.start
-    focus: $dates.4.end
+    anchor: $dates.matches.4.start
+    focus: $dates.matches.4.end
 - command: style.paragraph.apply
   params:
     name: Date
 - command: text.select
   params:
     story: $lectures.story
-    anchor: $dates.5.start
-    focus: $dates.5.end
+    anchor: $dates.matches.5.start
+    focus: $dates.matches.5.end
 - command: style.paragraph.apply
   params:
     name: Date

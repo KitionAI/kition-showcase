@@ -9,10 +9,10 @@ A trade-paperback novel — cover, frontispiece and a chapter that autoflows acr
 
 | | |
 |---|---|
-| Document | [lantern-keeper-novel.klayout](lantern-keeper-novel.klayout) (65 KB) |
+| Document | [lantern-keeper-novel.klayout](lantern-keeper-novel.klayout) (11 KB) |
 | Contents | 5 pages; 8 stories; 8 paragraph styles |
 | Features | `layout.layout.pages`, `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages-guides`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 96 commands in 201 ms |
+| Built by | `kition-layout`: 96 commands in 281 ms |
 
 ## About
 
@@ -436,15 +436,15 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
       fill: Fog
 - command: edit.find
   params:
-    find: Elin Varga
+    text: Elin Varga
     story: $coverText.story
     scope: story
   as: author
 - command: text.select
   params:
     story: $coverText.story
-    anchor: $author.0.start
-    focus: $author.0.end
+    anchor: $author.matches.0.start
+    focus: $author.matches.0.end
 - command: text.para
   params:
     attrs:

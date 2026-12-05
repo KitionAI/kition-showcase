@@ -12,8 +12,8 @@
   "commands": 152,
   "document": {
     "name": "community-garden-trifold.klayout",
-    "bytes": 78376,
-    "sha256": "4cc2fd3cfc2cdda049e852b6847949bd0f156c2f052adc6d7015dd69e0585d38"
+    "bytes": 13465,
+    "sha256": "b071c9f18540ea8f6a114b1d92181bbcefc76a63293e2c4b69a7847f55120425"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       495
     ],
-    "sha256": "24f38ea80b150566ffe84544d90e14397d7813cb026d4ad1514902acaa47b692"
+    "sha256": "5c9ed5a2e05b94fdf742d3c76535648e5a0ee632fd796c2823e801a5bc005e92"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 281
+  "built_ms": 532
 }

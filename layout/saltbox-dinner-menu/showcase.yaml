@@ -39,47 +39,47 @@ steps:
   - { command: story.get, params: { frame: $menu.id }, as: menuText }
   - { command: text.select, params: { story: $menu.story, anchor: 0, focus: $menuText.length } }
   - { command: style.paragraph.apply, params: { name: Dish Note } }
-  - { command: edit.find, params: { find: "\\t", grep: true, story: $menu.story, scope: story }, as: prices }
-  - { command: edit.find, params: { find: "^(To start|From the sea|From the land|On the side|To finish)$", grep: true, story: $menu.story, scope: story }, as: sections }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.0.start, focus: $prices.0.end } }
+  - { command: edit.find, params: { text: "\\t", grep: true, story: $menu.story, scope: story }, as: prices }
+  - { command: edit.find, params: { text: "^(To start|From the sea|From the land|On the side|To finish)$", grep: true, story: $menu.story, scope: story }, as: sections }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.0.start, focus: $prices.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.1.start, focus: $prices.1.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.1.start, focus: $prices.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.2.start, focus: $prices.2.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.2.start, focus: $prices.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.3.start, focus: $prices.3.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.3.start, focus: $prices.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.4.start, focus: $prices.4.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.4.start, focus: $prices.matches.4.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.5.start, focus: $prices.5.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.5.start, focus: $prices.matches.5.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.6.start, focus: $prices.6.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.6.start, focus: $prices.matches.6.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.7.start, focus: $prices.7.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.7.start, focus: $prices.matches.7.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.8.start, focus: $prices.8.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.8.start, focus: $prices.matches.8.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.9.start, focus: $prices.9.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.9.start, focus: $prices.matches.9.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.10.start, focus: $prices.10.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.10.start, focus: $prices.matches.10.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.11.start, focus: $prices.11.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.11.start, focus: $prices.matches.11.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.12.start, focus: $prices.12.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.12.start, focus: $prices.matches.12.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.13.start, focus: $prices.13.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.13.start, focus: $prices.matches.13.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $prices.14.start, focus: $prices.14.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $prices.matches.14.start, focus: $prices.matches.14.end } }
   - { command: style.paragraph.apply, params: { name: Dish } }
-  - { command: text.select, params: { story: $menu.story, anchor: $sections.0.start, focus: $sections.0.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.0.start, focus: $sections.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
-  - { command: text.select, params: { story: $menu.story, anchor: $sections.1.start, focus: $sections.1.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.1.start, focus: $sections.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
-  - { command: text.select, params: { story: $menu.story, anchor: $sections.2.start, focus: $sections.2.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.2.start, focus: $sections.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
-  - { command: text.select, params: { story: $menu.story, anchor: $sections.3.start, focus: $sections.3.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.3.start, focus: $sections.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
-  - { command: text.select, params: { story: $menu.story, anchor: $sections.4.start, focus: $sections.4.end } }
+  - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.4.start, focus: $sections.matches.4.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { rect: [48, 760, 547, 800], text: "Please tell us about any allergies before you order. Fish comes from day boats landing at the quay; the menu changes when the boats do." }, as: footer }
@@ -99,8 +99,8 @@ expected:
       stories: { count: 3, all: { overset: false } }
   - actual: results
     values:
-      prices: { count: 15 }
-      sections: { count: 5 }
+      prices.matches: { count: 15 }
+      sections.matches: { count: 5 }
       fonts: { all: { missing: false, styleMissing: false } }
 diagnostics: []
 since: "2026-11-09"

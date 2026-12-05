@@ -12,8 +12,8 @@
   "commands": 100,
   "document": {
     "name": "credit-union-annual-report.klayout",
-    "bytes": 71882,
-    "sha256": "77cb825b2e73c60bdfac64726b57eec55420b0ef3065e884e9c88cfd445334cb"
+    "bytes": 12884,
+    "sha256": "2f6e20d79b6b2381008d9b5fd2c2d9ecf2e0134f96fad563b3ff8dde8c018a81"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "5d987385d1b5f349c669617d6405c496821cffe171e9301f8e47f92ec23ed3ad"
+    "sha256": "c11966075b7c66bc94c0c5dc5ddea46d1d96aaf345fefb23826ef51c9add2fd5"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 279
+  "built_ms": 265
 }

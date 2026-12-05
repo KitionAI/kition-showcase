@@ -9,10 +9,10 @@ A night-market poster with type set on a curved path, a garland of lanterns step
 
 | | |
 |---|---|
-| Document | [riverside-night-market-poster.klayout](riverside-night-market-poster.klayout) (40 KB) |
+| Document | [riverside-night-market-poster.klayout](riverside-night-market-poster.klayout) (8 KB) |
 | Contents | 1 page; 3 stories; 5 paragraph styles |
 | Features | `layout.object.paths`, `layout.type.format`, `layout.object.fill-stroke`, `layout.object.effects`, `layout.color.swatches`, `layout.transform.objects` |
-| Built by | `kition-layout`: 56 commands in 138 ms |
+| Built by | `kition-layout`: 56 commands in 153 ms |
 
 ## About
 

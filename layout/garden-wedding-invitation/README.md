@@ -9,10 +9,10 @@ A 5 × 7 in wedding invitation — centred serif type, an inset border with fanc
 
 | | |
 |---|---|
-| Document | [garden-wedding-invitation.klayout](garden-wedding-invitation.klayout) (31 KB) |
+| Document | [garden-wedding-invitation.klayout](garden-wedding-invitation.klayout) (7 KB) |
 | Contents | 1 page; 1 story; 6 paragraph styles |
 | Features | `layout.object.options`, `layout.type.styles`, `layout.transform.objects`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 46 commands in 281 ms |
+| Built by | `kition-layout`: 46 commands in 166 ms |
 
 ## About
 
@@ -31,8 +31,8 @@ details found by GREP).
 - `inspect.swatchColors`: `{"any":{"name":"Ivory","color":{"matches":"^#f"}}}`
 - `inspect.paragraphStyles`: `{"contains":"Names"}`
 - `inspect.stories`: `{"count":1,"all":{"overset":false,"paragraphs":9}}`
-- `results.names`: `{"count":2}`
-- `results.details`: `{"count":3}`
+- `results.names.matches`: `{"count":2}`
+- `results.details.matches`: `{"count":3}`
 - `results.fonts`: `{"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -306,7 +306,7 @@ details found by GREP).
     name: Invite Small
 - command: edit.find
   params:
-    find: ^(Maya Okafor|Daniel Reyes)$
+    text: ^(Maya Okafor|Daniel Reyes)$
     grep: true
     story: $invite.story
     scope: story
@@ -314,14 +314,14 @@ details found by GREP).
 - command: text.select
   params:
     story: $invite.story
-    anchor: $names.0.start
-    focus: $names.1.end
+    anchor: $names.matches.0.start
+    focus: $names.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Names
 - command: edit.find
   params:
-    find: ^&$
+    text: ^&$
     grep: true
     story: $invite.story
     scope: story
@@ -329,14 +329,14 @@ details found by GREP).
 - command: text.select
   params:
     story: $invite.story
-    anchor: $amp.0.start
-    focus: $amp.0.end
+    anchor: $amp.matches.0.start
+    focus: $amp.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Ampersand
 - command: edit.find
   params:
-    find: ^Saturday.*$|^at three.*$|^The Walled.*$
+    text: ^Saturday.*$|^at three.*$|^The Walled.*$
     grep: true
     story: $invite.story
     scope: story
@@ -344,16 +344,16 @@ details found by GREP).
 - command: text.select
   params:
     story: $invite.story
-    anchor: $details.0.start
-    focus: $details.2.end
+    anchor: $details.matches.0.start
+    focus: $details.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Details
 - command: text.select
   params:
     story: $invite.story
-    anchor: $details.1.start
-    focus: $details.2.end
+    anchor: $details.matches.1.start
+    focus: $details.matches.2.end
 - command: text.para
   params:
     attrs:

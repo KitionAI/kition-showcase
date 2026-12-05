@@ -12,8 +12,8 @@
   "commands": 75,
   "document": {
     "name": "architect-stationery-set.klayout",
-    "bytes": 47063,
-    "sha256": "abbd0cd0dd7986f40c59f73e25d974535c3e7d649ed87b60d3a5be99faa42cb1"
+    "bytes": 8164,
+    "sha256": "ac112f205e9134fb32f4907fae8cf2f7a9064bd8a3ea896eef2b47ae3873613f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       490
     ],
-    "sha256": "456bd2262d577839dc1e893be2727c8052b636b47aac2d0e822a847705bd50e2"
+    "sha256": "5d367858c4c5c812715a611a6bcf5d51a609558e3218811dcb42df62a629ff46"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 281
+  "built_ms": 189
 }

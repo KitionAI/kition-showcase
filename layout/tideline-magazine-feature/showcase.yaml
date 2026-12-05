@@ -101,11 +101,11 @@ steps:
   - { command: style.paragraph.apply, params: { name: Body Opener } }
   - { command: text.select, params: { story: $body.story, anchor: 0, focus: 18 } }
   - { command: style.character.apply, params: { name: Lead In } }
-  - { command: edit.find, params: { find: Learning to wait, scope: story, story: $body.story }, as: cross1 }
-  - { command: text.select, params: { story: $body.story, anchor: $cross1.0.start, focus: $cross1.0.end } }
+  - { command: edit.find, params: { text: Learning to wait, scope: story, story: $body.story }, as: cross1 }
+  - { command: text.select, params: { story: $body.story, anchor: $cross1.matches.0.start, focus: $cross1.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Crosshead } }
-  - { command: edit.find, params: { find: A different harbour, scope: story, story: $body.story }, as: cross2 }
-  - { command: text.select, params: { story: $body.story, anchor: $cross2.0.start, focus: $cross2.0.end } }
+  - { command: edit.find, params: { text: A different harbour, scope: story, story: $body.story }, as: cross2 }
+  - { command: text.select, params: { story: $body.story, anchor: $cross2.matches.0.start, focus: $cross2.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Crosshead } }
   - { command: text.exitToFrame, params: {} }
   - { command: object.textFrameOptions, params: { ids: [$threaded.frame], columns: 2, gutter: 14 } }
@@ -122,14 +122,14 @@ steps:
   - { command: style.paragraph.apply, params: { name: Fact Label } }
   - { command: text.select, params: { story: $facts.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Kicker } }
-  - { command: edit.find, params: { find: "^[0-9][0-9 a-z]*$", grep: true, scope: story, story: $facts.story }, as: figures }
-  - { command: text.select, params: { story: $facts.story, anchor: $figures.0.start, focus: $figures.0.end } }
+  - { command: edit.find, params: { text: "^[0-9][0-9 a-z]*$", grep: true, scope: story, story: $facts.story }, as: figures }
+  - { command: text.select, params: { story: $facts.story, anchor: $figures.matches.0.start, focus: $figures.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Fact Figure } }
-  - { command: text.select, params: { story: $facts.story, anchor: $figures.1.start, focus: $figures.1.end } }
+  - { command: text.select, params: { story: $facts.story, anchor: $figures.matches.1.start, focus: $figures.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Fact Figure } }
-  - { command: text.select, params: { story: $facts.story, anchor: $figures.2.start, focus: $figures.2.end } }
+  - { command: text.select, params: { story: $facts.story, anchor: $figures.matches.2.start, focus: $figures.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Fact Figure } }
-  - { command: text.select, params: { story: $facts.story, anchor: $figures.3.start, focus: $figures.3.end } }
+  - { command: text.select, params: { story: $facts.story, anchor: $figures.matches.3.start, focus: $figures.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Fact Figure } }
   - { command: text.exitToFrame, params: {} }
   - { command: story.get, params: { frame: $body.id }, as: bodyAfter }
@@ -149,8 +149,8 @@ expected:
   - actual: results
     values:
       threaded: { frames: { count: 2 }, overset: false, pagesAdded: 0 }
-      cross1: { count: 1 }
-      figures: { count: 4 }
+      cross1.matches: { count: 1 }
+      figures.matches: { count: 4 }
       fonts: { count: 7, all: { missing: false, styleMissing: false } }
 diagnostics: []
 since: "2026-11-09"

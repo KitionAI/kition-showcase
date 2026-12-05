@@ -78,8 +78,8 @@ steps:
   - { command: text.select, params: { story: $coverText.story, anchor: 19, focus: 37 } }
   - { command: text.para, params: { attrs: { align: center, spaceAfter: 60 } } }
   - { command: text.char, params: { attrs: { fontFamily: Caladea, fontStyle: Italic, size: 14, fill: Fog } } }
-  - { command: edit.find, params: { find: Elin Varga, story: $coverText.story, scope: story }, as: author }
-  - { command: text.select, params: { story: $coverText.story, anchor: $author.0.start, focus: $author.0.end } }
+  - { command: edit.find, params: { text: Elin Varga, story: $coverText.story, scope: story }, as: author }
+  - { command: text.select, params: { story: $coverText.story, anchor: $author.matches.0.start, focus: $author.matches.0.end } }
   - { command: text.para, params: { attrs: { align: center } } }
   - { command: text.char, params: { attrs: { fontFamily: Inter, fontStyle: SemiBold, size: 10, tracking: 400, capitalization: allCaps, fill: Lamplight } } }
   - { command: text.exitToFrame, params: {} }

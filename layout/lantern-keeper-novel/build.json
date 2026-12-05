@@ -12,8 +12,8 @@
   "commands": 96,
   "document": {
     "name": "lantern-keeper-novel.klayout",
-    "bytes": 66951,
-    "sha256": "cd712591d52136c83295a58f7a88faccd6ac70e61a1042c4573525f5772927c1"
+    "bytes": 11733,
+    "sha256": "d4b251f3e4a2c4c1ecc93200afd31ca24f6d364afd52fd86372b0ba8d8a769e5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       495
     ],
-    "sha256": "3177339aa06cc4a735def096ae2a0c473b0667672793ea6b29392c4af47bb42f"
+    "sha256": "4e4a16434eaefbfca50c55359ee938e75f92363b0af04135d83f722866ba454f"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 201
+  "built_ms": 281
 }

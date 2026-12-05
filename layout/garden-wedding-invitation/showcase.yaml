@@ -47,16 +47,16 @@ steps:
   - { command: story.get, params: { frame: $invite.id }, as: inviteText }
   - { command: text.select, params: { story: $invite.story, anchor: 0, focus: $inviteText.length } }
   - { command: style.paragraph.apply, params: { name: Invite Small } }
-  - { command: edit.find, params: { find: "^(Maya Okafor|Daniel Reyes)$", grep: true, story: $invite.story, scope: story }, as: names }
-  - { command: text.select, params: { story: $invite.story, anchor: $names.0.start, focus: $names.1.end } }
+  - { command: edit.find, params: { text: "^(Maya Okafor|Daniel Reyes)$", grep: true, story: $invite.story, scope: story }, as: names }
+  - { command: text.select, params: { story: $invite.story, anchor: $names.matches.0.start, focus: $names.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Names } }
-  - { command: edit.find, params: { find: "^&$", grep: true, story: $invite.story, scope: story }, as: amp }
-  - { command: text.select, params: { story: $invite.story, anchor: $amp.0.start, focus: $amp.0.end } }
+  - { command: edit.find, params: { text: "^&$", grep: true, story: $invite.story, scope: story }, as: amp }
+  - { command: text.select, params: { story: $invite.story, anchor: $amp.matches.0.start, focus: $amp.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Ampersand } }
-  - { command: edit.find, params: { find: "^Saturday.*$|^at three.*$|^The Walled.*$", grep: true, story: $invite.story, scope: story }, as: details }
-  - { command: text.select, params: { story: $invite.story, anchor: $details.0.start, focus: $details.2.end } }
+  - { command: edit.find, params: { text: "^Saturday.*$|^at three.*$|^The Walled.*$", grep: true, story: $invite.story, scope: story }, as: details }
+  - { command: text.select, params: { story: $invite.story, anchor: $details.matches.0.start, focus: $details.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Details } }
-  - { command: text.select, params: { story: $invite.story, anchor: $details.1.start, focus: $details.2.end } }
+  - { command: text.select, params: { story: $invite.story, anchor: $details.matches.1.start, focus: $details.matches.2.end } }
   - { command: text.para, params: { attrs: { spaceBefore: 0 } } }
   - { command: text.exitToFrame, params: {} }
   - { command: object.textFrameOptions, params: { ids: [$invite.id], verticalJustification: center } }
@@ -74,8 +74,8 @@ expected:
       stories: { count: 1, all: { overset: false, paragraphs: 9 } }
   - actual: results
     values:
-      names: { count: 2 }
-      details: { count: 3 }
+      names.matches: { count: 2 }
+      details.matches: { count: 3 }
       fonts: { all: { missing: false, styleMissing: false } }
 diagnostics: []
 since: "2026-11-09"

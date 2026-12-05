@@ -51,8 +51,8 @@ steps:
   - { command: style.paragraph.apply, params: { name: Cover Copy } }
   - { command: text.select, params: { story: $cover.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Cover Title } }
-  - { command: edit.find, params: { find: "Season 2026 · Join us", story: $cover.story, scope: story }, as: join }
-  - { command: text.select, params: { story: $cover.story, anchor: $join.0.start, focus: $join.0.end } }
+  - { command: edit.find, params: { text: "Season 2026 · Join us", story: $cover.story, scope: story }, as: join }
+  - { command: text.select, params: { story: $cover.story, anchor: $join.matches.0.start, focus: $join.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Cover Tag } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 0, rect: [27, 36, 237, 576], text: "What grows here\nVegetables\nForty raised beds of beans, kale, squash and the tomatoes everyone argues about.\nOrchard\nTwelve heritage apple trees, two pears and a quince nobody planted on purpose.\nPollinator strip\nA hundred metres of native wildflowers for the bees, which outnumber the members.\n“I came for a bed of potatoes and stayed for the people who grow next to me.”" }, as: flap }
@@ -61,15 +61,15 @@ steps:
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $flap.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Panel Head } }
-  - { command: edit.find, params: { find: "^(Vegetables|Orchard|Pollinator strip)$", grep: true, story: $flap.story, scope: story }, as: flapLabels }
-  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.0.start, focus: $flapLabels.0.end } }
+  - { command: edit.find, params: { text: "^(Vegetables|Orchard|Pollinator strip)$", grep: true, story: $flap.story, scope: story }, as: flapLabels }
+  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.matches.0.start, focus: $flapLabels.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.1.start, focus: $flapLabels.1.end } }
+  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.matches.1.start, focus: $flapLabels.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.2.start, focus: $flapLabels.2.end } }
+  - { command: text.select, params: { story: $flap.story, anchor: $flapLabels.matches.2.start, focus: $flapLabels.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: edit.find, params: { find: "“I came", story: $flap.story, scope: story }, as: flapQuote }
-  - { command: text.select, params: { story: $flap.story, anchor: $flapQuote.0.start, focus: $flapQuote.0.end } }
+  - { command: edit.find, params: { text: "“I came", story: $flap.story, scope: story }, as: flapQuote }
+  - { command: text.select, params: { story: $flap.story, anchor: $flapQuote.matches.0.start, focus: $flapQuote.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Quote } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [40, 470, 100, 530], content: graphic }, as: f1 }
@@ -86,13 +86,13 @@ steps:
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $back.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Panel Head } }
-  - { command: edit.find, params: { find: "^(Open hours|Find us)$", grep: true, story: $back.story, scope: story }, as: backLabels }
-  - { command: text.select, params: { story: $back.story, anchor: $backLabels.0.start, focus: $backLabels.0.end } }
+  - { command: edit.find, params: { text: "^(Open hours|Find us)$", grep: true, story: $back.story, scope: story }, as: backLabels }
+  - { command: text.select, params: { story: $back.story, anchor: $backLabels.matches.0.start, focus: $backLabels.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $back.story, anchor: $backLabels.1.start, focus: $backLabels.1.end } }
+  - { command: text.select, params: { story: $back.story, anchor: $backLabels.matches.1.start, focus: $backLabels.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: edit.find, params: { find: "\\t", grep: true, story: $back.story, scope: story }, as: backTabs }
-  - { command: text.select, params: { story: $back.story, anchor: $backTabs.0.start, focus: $backTabs.2.end } }
+  - { command: edit.find, params: { text: "\\t", grep: true, story: $back.story, scope: story }, as: backTabs }
+  - { command: text.select, params: { story: $back.story, anchor: $backTabs.matches.0.start, focus: $backTabs.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Leader Row } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 0, rect: [291, 360, 501, 576], content: graphic }, as: map }
@@ -126,16 +126,16 @@ steps:
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $members.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Panel Head } }
-  - { command: edit.find, params: { find: "^(Per year, per household|Bursaries)$", grep: true, story: $members.story, scope: story }, as: memberLabels }
-  - { command: text.select, params: { story: $members.story, anchor: $memberLabels.0.start, focus: $memberLabels.0.end } }
+  - { command: edit.find, params: { text: "^(Per year, per household|Bursaries)$", grep: true, story: $members.story, scope: story }, as: memberLabels }
+  - { command: text.select, params: { story: $members.story, anchor: $memberLabels.matches.0.start, focus: $memberLabels.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $members.story, anchor: $memberLabels.1.start, focus: $memberLabels.1.end } }
+  - { command: text.select, params: { story: $members.story, anchor: $memberLabels.matches.1.start, focus: $memberLabels.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: edit.find, params: { find: "Every member", story: $members.story, scope: story }, as: afterPrices }
-  - { command: text.select, params: { story: $members.story, anchor: $afterPrices.0.start, focus: $afterPrices.0.end } }
+  - { command: edit.find, params: { text: "Every member", story: $members.story, scope: story }, as: afterPrices }
+  - { command: text.select, params: { story: $members.story, anchor: $afterPrices.matches.0.start, focus: $afterPrices.matches.0.end } }
   - { command: text.para, params: { attrs: { spaceBefore: 10 } } }
-  - { command: edit.find, params: { find: "\\t", grep: true, story: $members.story, scope: story }, as: priceTabs }
-  - { command: text.select, params: { story: $members.story, anchor: $priceTabs.0.start, focus: $priceTabs.3.end } }
+  - { command: edit.find, params: { text: "\\t", grep: true, story: $members.story, scope: story }, as: priceTabs }
+  - { command: text.select, params: { story: $members.story, anchor: $priceTabs.matches.0.start, focus: $priceTabs.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Leader Row } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 1, rect: [555, 54, 765, 500], text: "Season calendar\nMarch\nSeed swap and bed allocation\nApril\nPotato day — bring a bucket\nJune\nMidsummer supper in the orchard\nSeptember\nApple pressing and jam stall\nNovember\nBulb planting and the AGM\n“Nothing grows on a schedule, but the suppers do.”" }, as: calendar }
@@ -144,19 +144,19 @@ steps:
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $calendar.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Panel Head } }
-  - { command: edit.find, params: { find: "^(March|April|June|September|November)$", grep: true, story: $calendar.story, scope: story }, as: months }
-  - { command: text.select, params: { story: $calendar.story, anchor: $months.0.start, focus: $months.0.end } }
+  - { command: edit.find, params: { text: "^(March|April|June|September|November)$", grep: true, story: $calendar.story, scope: story }, as: months }
+  - { command: text.select, params: { story: $calendar.story, anchor: $months.matches.0.start, focus: $months.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $calendar.story, anchor: $months.1.start, focus: $months.1.end } }
+  - { command: text.select, params: { story: $calendar.story, anchor: $months.matches.1.start, focus: $months.matches.1.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $calendar.story, anchor: $months.2.start, focus: $months.2.end } }
+  - { command: text.select, params: { story: $calendar.story, anchor: $months.matches.2.start, focus: $months.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $calendar.story, anchor: $months.3.start, focus: $months.3.end } }
+  - { command: text.select, params: { story: $calendar.story, anchor: $months.matches.3.start, focus: $months.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: text.select, params: { story: $calendar.story, anchor: $months.4.start, focus: $months.4.end } }
+  - { command: text.select, params: { story: $calendar.story, anchor: $months.matches.4.start, focus: $months.matches.4.end } }
   - { command: style.paragraph.apply, params: { name: Label } }
-  - { command: edit.find, params: { find: "“Nothing", story: $calendar.story, scope: story }, as: calQuote }
-  - { command: text.select, params: { story: $calendar.story, anchor: $calQuote.0.start, focus: $calQuote.0.end } }
+  - { command: edit.find, params: { text: "“Nothing", story: $calendar.story, scope: story }, as: calQuote }
+  - { command: text.select, params: { story: $calendar.story, anchor: $calQuote.matches.0.start, focus: $calQuote.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Quote } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 1, shape: ellipse, rect: [36, 541, 86, 591], content: graphic }, as: g1 }
@@ -185,9 +185,9 @@ expected:
       stories: { count: 7, all: { overset: false } }
   - actual: results
     values:
-      priceTabs: { count: 4 }
-      backTabs: { count: 3 }
-      months: { count: 5 }
+      priceTabs.matches: { count: 4 }
+      backTabs.matches: { count: 3 }
+      months.matches: { count: 5 }
       flowers: { created: 2 }
       fonts: { count: 4, all: { missing: false, styleMissing: false } }
 diagnostics: []

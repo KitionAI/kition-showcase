@@ -12,8 +12,8 @@
   "commands": 56,
   "document": {
     "name": "riverside-night-market-poster.klayout",
-    "bytes": 40976,
-    "sha256": "0f553c64cab5cc68553bdfd5ea222df085be07c8273ce9efbb11e8e9d5d6f2ed"
+    "bytes": 7844,
+    "sha256": "eb5215f8ac92b6915b7832895cfe61fbd4f7a080e8abc821cd5a245aadea6c87"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 138
+  "built_ms": 153
 }

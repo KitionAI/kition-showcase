@@ -9,10 +9,10 @@ A three-page magazine — cover and a feature spread whose story threads from on
 
 | | |
 |---|---|
-| Document | [tideline-magazine-feature.klayout](tideline-magazine-feature.klayout) (89 KB) |
+| Document | [tideline-magazine-feature.klayout](tideline-magazine-feature.klayout) (15 KB) |
 | Contents | 3 pages; 9 stories; 16 paragraph styles |
 | Features | `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages`, `layout.object.fill-stroke`, `layout.object.options`, `layout.color.swatches` |
-| Built by | `kition-layout`: 114 commands in 140 ms |
+| Built by | `kition-layout`: 114 commands in 239 ms |
 
 ## About
 
@@ -35,8 +35,8 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - `inspect.swatches`: `{"contains":"Deep Sea"}`
 - `inspect.stories`: `{"count":9,"all":{"overset":false},"any":{"frames":{"count":2},"paragraphs":12}}`
 - `results.threaded`: `{"frames":{"count":2},"overset":false,"pagesAdded":0}`
-- `results.cross1`: `{"count":1}`
-- `results.figures`: `{"count":4}`
+- `results.cross1.matches`: `{"count":1}`
+- `results.figures.matches`: `{"count":4}`
 - `results.fonts`: `{"count":7,"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -690,29 +690,29 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     name: Lead In
 - command: edit.find
   params:
-    find: Learning to wait
+    text: Learning to wait
     scope: story
     story: $body.story
   as: cross1
 - command: text.select
   params:
     story: $body.story
-    anchor: $cross1.0.start
-    focus: $cross1.0.end
+    anchor: $cross1.matches.0.start
+    focus: $cross1.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Crosshead
 - command: edit.find
   params:
-    find: A different harbour
+    text: A different harbour
     scope: story
     story: $body.story
   as: cross2
 - command: text.select
   params:
     story: $body.story
-    anchor: $cross2.0.start
-    focus: $cross2.0.end
+    anchor: $cross2.matches.0.start
+    focus: $cross2.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Crosshead
@@ -805,7 +805,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     name: Kicker
 - command: edit.find
   params:
-    find: ^[0-9][0-9 a-z]*$
+    text: ^[0-9][0-9 a-z]*$
     grep: true
     scope: story
     story: $facts.story
@@ -813,32 +813,32 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: text.select
   params:
     story: $facts.story
-    anchor: $figures.0.start
-    focus: $figures.0.end
+    anchor: $figures.matches.0.start
+    focus: $figures.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Fact Figure
 - command: text.select
   params:
     story: $facts.story
-    anchor: $figures.1.start
-    focus: $figures.1.end
+    anchor: $figures.matches.1.start
+    focus: $figures.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Fact Figure
 - command: text.select
   params:
     story: $facts.story
-    anchor: $figures.2.start
-    focus: $figures.2.end
+    anchor: $figures.matches.2.start
+    focus: $figures.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Fact Figure
 - command: text.select
   params:
     story: $facts.story
-    anchor: $figures.3.start
-    focus: $figures.3.end
+    anchor: $figures.matches.3.start
+    focus: $figures.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Fact Figure

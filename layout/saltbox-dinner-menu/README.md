@@ -9,10 +9,10 @@ A two-column restaurant menu in one story — section heads, dishes with right-t
 
 | | |
 |---|---|
-| Document | [saltbox-dinner-menu.klayout](saltbox-dinner-menu.klayout) (29 KB) |
+| Document | [saltbox-dinner-menu.klayout](saltbox-dinner-menu.klayout) (6 KB) |
 | Contents | 1 page; 3 stories; 5 paragraph styles |
 | Features | `layout.type.styles`, `layout.type.format`, `layout.text.frames`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 73 commands in 126 ms |
+| Built by | `kition-layout`: 73 commands in 102 ms |
 
 ## About
 
@@ -30,8 +30,8 @@ background is an Oyster CMYK swatch.
 - `inspect.spreads.0.items`: `{"any":{"kind":"<text frame>","columns":2,"columnRule":true}}`
 - `inspect.paragraphStyles`: `{"contains":"Dish Note"}`
 - `inspect.stories`: `{"count":3,"all":{"overset":false}}`
-- `results.prices`: `{"count":15}`
-- `results.sections`: `{"count":5}`
+- `results.prices.matches`: `{"count":15}`
+- `results.sections.matches`: `{"count":5}`
 - `results.fonts`: `{"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -259,14 +259,14 @@ background is an Oyster CMYK swatch.
     name: Dish Note
 - command: edit.find
   params:
-    find: \t
+    text: \t
     grep: true
     story: $menu.story
     scope: story
   as: prices
 - command: edit.find
   params:
-    find: ^(To start|From the sea|From the land|On the side|To finish)$
+    text: ^(To start|From the sea|From the land|On the side|To finish)$
     grep: true
     story: $menu.story
     scope: story
@@ -274,160 +274,160 @@ background is an Oyster CMYK swatch.
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.0.start
-    focus: $prices.0.end
+    anchor: $prices.matches.0.start
+    focus: $prices.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.1.start
-    focus: $prices.1.end
+    anchor: $prices.matches.1.start
+    focus: $prices.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.2.start
-    focus: $prices.2.end
+    anchor: $prices.matches.2.start
+    focus: $prices.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.3.start
-    focus: $prices.3.end
+    anchor: $prices.matches.3.start
+    focus: $prices.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.4.start
-    focus: $prices.4.end
+    anchor: $prices.matches.4.start
+    focus: $prices.matches.4.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.5.start
-    focus: $prices.5.end
+    anchor: $prices.matches.5.start
+    focus: $prices.matches.5.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.6.start
-    focus: $prices.6.end
+    anchor: $prices.matches.6.start
+    focus: $prices.matches.6.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.7.start
-    focus: $prices.7.end
+    anchor: $prices.matches.7.start
+    focus: $prices.matches.7.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.8.start
-    focus: $prices.8.end
+    anchor: $prices.matches.8.start
+    focus: $prices.matches.8.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.9.start
-    focus: $prices.9.end
+    anchor: $prices.matches.9.start
+    focus: $prices.matches.9.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.10.start
-    focus: $prices.10.end
+    anchor: $prices.matches.10.start
+    focus: $prices.matches.10.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.11.start
-    focus: $prices.11.end
+    anchor: $prices.matches.11.start
+    focus: $prices.matches.11.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.12.start
-    focus: $prices.12.end
+    anchor: $prices.matches.12.start
+    focus: $prices.matches.12.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.13.start
-    focus: $prices.13.end
+    anchor: $prices.matches.13.start
+    focus: $prices.matches.13.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $prices.14.start
-    focus: $prices.14.end
+    anchor: $prices.matches.14.start
+    focus: $prices.matches.14.end
 - command: style.paragraph.apply
   params:
     name: Dish
 - command: text.select
   params:
     story: $menu.story
-    anchor: $sections.0.start
-    focus: $sections.0.end
+    anchor: $sections.matches.0.start
+    focus: $sections.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Section
 - command: text.select
   params:
     story: $menu.story
-    anchor: $sections.1.start
-    focus: $sections.1.end
+    anchor: $sections.matches.1.start
+    focus: $sections.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Section
 - command: text.select
   params:
     story: $menu.story
-    anchor: $sections.2.start
-    focus: $sections.2.end
+    anchor: $sections.matches.2.start
+    focus: $sections.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Section
 - command: text.select
   params:
     story: $menu.story
-    anchor: $sections.3.start
-    focus: $sections.3.end
+    anchor: $sections.matches.3.start
+    focus: $sections.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Section
 - command: text.select
   params:
     story: $menu.story
-    anchor: $sections.4.start
-    focus: $sections.4.end
+    anchor: $sections.matches.4.start
+    focus: $sections.matches.4.end
 - command: style.paragraph.apply
   params:
     name: Section

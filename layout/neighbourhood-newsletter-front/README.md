@@ -9,10 +9,10 @@ A community newsletter front page — masthead, a lead story in three columns fl
 
 | | |
 |---|---|
-| Document | [neighbourhood-newsletter-front.klayout](neighbourhood-newsletter-front.klayout) (54 KB) |
+| Document | [neighbourhood-newsletter-front.klayout](neighbourhood-newsletter-front.klayout) (10 KB) |
 | Contents | 1 page; 8 stories; 11 paragraph styles |
 | Features | `layout.object.options`, `layout.text.frames`, `layout.type.styles`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.layout.pages-guides` |
-| Built by | `kition-layout`: 118 commands in 187 ms |
+| Built by | `kition-layout`: 118 commands in 205 ms |
 
 ## About
 
@@ -30,8 +30,8 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - `inspect.paragraphStyles`: `{"contains":"Standfirst"}`
 - `inspect.stories`: `{"count":8,"all":{"overset":false}}`
 - `results.wrap`: `{"changed":1}`
-- `results.dates`: `{"count":6}`
-- `results.briefHeads`: `{"count":3}`
+- `results.dates.matches`: `{"count":6}`
+- `results.briefHeads.matches`: `{"count":3}`
 - `results.fonts`: `{"all":{"missing":false,"styleMissing":false}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -302,15 +302,15 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     name: Headline
 - command: edit.find
   params:
-    find: After eighteen
+    text: After eighteen
     story: $lead.story
     scope: story
   as: standfirst
 - command: text.select
   params:
     story: $lead.story
-    anchor: $standfirst.0.start
-    focus: $standfirst.0.end
+    anchor: $standfirst.matches.0.start
+    focus: $standfirst.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Standfirst
@@ -535,7 +535,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     name: Diary Item
 - command: edit.find
   params:
-    find: ^(Bridge works|New bakery|Lost and found)$
+    text: ^(Bridge works|New bakery|Lost and found)$
     grep: true
     story: $brief.story
     scope: story
@@ -543,24 +543,24 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - command: text.select
   params:
     story: $brief.story
-    anchor: $briefHeads.0.start
-    focus: $briefHeads.0.end
+    anchor: $briefHeads.matches.0.start
+    focus: $briefHeads.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Brief Head
 - command: text.select
   params:
     story: $brief.story
-    anchor: $briefHeads.1.start
-    focus: $briefHeads.1.end
+    anchor: $briefHeads.matches.1.start
+    focus: $briefHeads.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Brief Head
 - command: text.select
   params:
     story: $brief.story
-    anchor: $briefHeads.2.start
-    focus: $briefHeads.2.end
+    anchor: $briefHeads.matches.2.start
+    focus: $briefHeads.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Brief Head
@@ -630,7 +630,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     name: Diary Head
 - command: edit.find
   params:
-    find: ^(Sat|Sun|Tue|Wed) [0-9]+ [A-Z][a-z]+$
+    text: ^(Sat|Sun|Tue|Wed) [0-9]+ [A-Z][a-z]+$
     grep: true
     story: $diary.story
     scope: story
@@ -638,62 +638,62 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.0.start
-    focus: $dates.0.end
+    anchor: $dates.matches.0.start
+    focus: $dates.matches.0.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.1.start
-    focus: $dates.1.end
+    anchor: $dates.matches.1.start
+    focus: $dates.matches.1.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.2.start
-    focus: $dates.2.end
+    anchor: $dates.matches.2.start
+    focus: $dates.matches.2.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.3.start
-    focus: $dates.3.end
+    anchor: $dates.matches.3.start
+    focus: $dates.matches.3.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.4.start
-    focus: $dates.4.end
+    anchor: $dates.matches.4.start
+    focus: $dates.matches.4.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: text.select
   params:
     story: $diary.story
-    anchor: $dates.5.start
-    focus: $dates.5.end
+    anchor: $dates.matches.5.start
+    focus: $dates.matches.5.end
 - command: style.paragraph.apply
   params:
     name: Diary Date
 - command: edit.find
   params:
-    find: Got news
+    text: Got news
     story: $diary.story
     scope: story
   as: gotNews
 - command: text.select
   params:
     story: $diary.story
-    anchor: $gotNews.0.start
-    focus: $gotNews.0.end
+    anchor: $gotNews.matches.0.start
+    focus: $gotNews.matches.0.end
 - command: text.para
   params:
     attrs:

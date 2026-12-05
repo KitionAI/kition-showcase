@@ -54,8 +54,8 @@ steps:
   - { command: story.get, params: { frame: $letter.id }, as: letterText }
   - { command: text.select, params: { story: $letter.story, anchor: 0, focus: $letterText.length } }
   - { command: style.paragraph.apply, params: { name: Letter } }
-  - { command: edit.find, params: { find: "Ms Ada Whitlock\\nKestle Village Hall Trust", grep: true, story: $letter.story, scope: story }, as: recipient }
-  - { command: text.select, params: { story: $letter.story, anchor: $recipient.0.start, focus: $recipient.0.end } }
+  - { command: edit.find, params: { text: "Ms Ada Whitlock\\nKestle Village Hall Trust", grep: true, story: $letter.story, scope: story }, as: recipient }
+  - { command: text.select, params: { story: $letter.story, anchor: $recipient.matches.0.start, focus: $recipient.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Letter Tight } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { spread: 0, rect: [-9, 790, 595, 851], content: graphic }, as: foot }
@@ -106,7 +106,7 @@ expected:
       stories: { count: 6, all: { overset: false } }
   - actual: results
     values:
-      recipient: { count: 1 }
+      recipient.matches: { count: 1 }
       fonts: { all: { missing: false, styleMissing: false } }
 diagnostics: []
 since: "2026-11-09"

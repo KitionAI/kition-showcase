@@ -47,16 +47,16 @@ steps:
   - { command: style.paragraph.apply, params: { name: Section } }
   - { command: text.select, params: { story: $intro.story, anchor: 22, focus: 23 } }
   - { command: style.paragraph.apply, params: { name: H1 } }
-  - { command: edit.find, params: { find: "18,400 households|£212 million|£1.9 million|1.8 per cent", grep: true, story: $intro.story, scope: story }, as: emph }
-  - { command: text.select, params: { story: $intro.story, anchor: $emph.0.start, focus: $emph.0.end } }
+  - { command: edit.find, params: { text: "18,400 households|£212 million|£1.9 million|1.8 per cent", grep: true, story: $intro.story, scope: story }, as: emph }
+  - { command: text.select, params: { story: $intro.story, anchor: $emph.matches.0.start, focus: $emph.matches.0.end } }
   - { command: style.character.apply, params: { name: Emphasis Figure } }
-  - { command: text.select, params: { story: $intro.story, anchor: $emph.1.start, focus: $emph.1.end } }
+  - { command: text.select, params: { story: $intro.story, anchor: $emph.matches.1.start, focus: $emph.matches.1.end } }
   - { command: style.character.apply, params: { name: Emphasis Figure } }
-  - { command: text.select, params: { story: $intro.story, anchor: $emph.2.start, focus: $emph.2.end } }
+  - { command: text.select, params: { story: $intro.story, anchor: $emph.matches.2.start, focus: $emph.matches.2.end } }
   - { command: style.character.apply, params: { name: Emphasis Figure } }
-  - { command: text.select, params: { story: $intro.story, anchor: $emph.3.start, focus: $emph.3.end } }
+  - { command: text.select, params: { story: $intro.story, anchor: $emph.matches.3.start, focus: $emph.matches.3.end } }
   - { command: style.character.apply, params: { name: Emphasis Figure } }
-  - { command: text.select, params: { story: $intro.story, anchor: $emph.2.end, focus: $emph.2.end } }
+  - { command: text.select, params: { story: $intro.story, anchor: $emph.matches.2.end, focus: $emph.matches.2.end } }
   - { command: footnote.insert, params: { text: "Dividends on savings plus interest rebates on loans, before tax. Unaudited figures for illustration only." } }
   - { command: text.exitToFrame, params: {} }
   - { command: frame.add, params: { rect: [54, 314, 558, 386], content: graphic }, as: figBand }
@@ -126,7 +126,7 @@ expected:
       stories: { all: { overset: false } }
   - actual: results
     values:
-      emph: { count: 4 }
+      emph.matches: { count: 4 }
       notes: { count: 1, all: { text: { matches: "^Dividends on savings" } } }
       table: { style: Five Year, headerRows: 1, rows: { count: 6 }, columns: { count: 5 }, cells: { count: 30, any: { row: 0, style: Head Cell, fill: Harbour Blue, text: Year } } }
       table.options.altRows: { firstColor: Mist, nextColor: "[Paper]" }
