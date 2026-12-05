@@ -9,10 +9,10 @@ A swim-lane flowchart of a grocery app's checkout, with decision diamonds, Yes a
 
 | | |
 |---|---|
-| Document | [checkout-user-journey.kboard](checkout-user-journey.kboard) (11 KB) |
+| Document | [checkout-user-journey.kboard](checkout-user-journey.kboard) (3 KB) |
 | Contents | 1 page; 28 elements |
 | Features | `board.elements`, `board.connectors`, `board.frames` |
-| Built by | `kition-board`: 15 commands in 2 ms |
+| Built by | `kition-board`: 15 commands in 21 ms |
 
 ## About
 
