@@ -9,10 +9,10 @@ A pear galette recipe card where typed 1/2 and 3/4 become true fractions with th
 
 | | |
 |---|---|
-| Document | [recipe-card-fractions.psd](recipe-card-fractions.psd) (935 KB) |
+| Document | [recipe-card-fractions.psd](recipe-card-fractions.psd) (940 KB) |
 | Contents | 1200 × 900 px; 22 layers; 8 type layers; 12 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.type.features`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 28 commands in 343 ms |
+| Built by | `kition-photo`: 28 commands in 96 ms |
 
 ## About
 
@@ -178,7 +178,7 @@ of shapes with a soft drop shadow.
     font: Lora
     size: 22
     italic: true
-    color: "#8a5a3a"
+    color: "#66422b"
     align: center
     name: Yield
 - command: text.add
@@ -190,7 +190,7 @@ of shapes with a soft drop shadow.
     size: 14
     weight: 600
     tracking: 250
-    color: "#b5643a"
+    color: "#864a2b"
     name: Eyebrow
 - command: text.add
   params:
@@ -223,7 +223,7 @@ of shapes with a soft drop shadow.
     size: 13
     weight: 700
     tracking: 250
-    color: "#8a7560"
+    color: "#665747"
     name: Ingredients Label
 - command: text.add
   params:
@@ -263,7 +263,7 @@ of shapes with a soft drop shadow.
     size: 13
     weight: 700
     tracking: 250
-    color: "#8a7560"
+    color: "#665747"
     name: Method Label
 - command: text.add
   params:
@@ -313,7 +313,7 @@ of shapes with a soft drop shadow.
     font: Lora
     size: 17
     leading: 25
-    color: "#6b4f3a"
+    color: "#5c4432"
     name: Note
     text: "Baker’s note: swap 1/2 of the pears for sliced figs in late summer, and add 1/4 tsp cardamom to the sugar."
   as: note
@@ -328,7 +328,7 @@ of shapes with a soft drop shadow.
       - 0
       - 13
     weight: 700
-    color: "#b5643a"
+    color: "#864a2b"
 - command: text.info
   params:
     layer: $ingredients.layer

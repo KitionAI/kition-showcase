@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "wedding-invitation.psd",
-    "bytes": 1050772,
-    "sha256": "9d0595183408215901e41112d778307dd24bc8f9690ebe08909434d22e0b5302"
+    "bytes": 1051037,
+    "sha256": "5923bae7e30676286d59e60e9041e12986e62ac3d3efe46d3086f981f32581c4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,40 @@
       457,
       640
     ],
-    "sha256": "fc3767f32f7e1abf7a14a75333c53b0206ce5aace5b38ec2cd41012e498eea2b"
+    "sha256": "a0a629779e2aa455ce16d67c3a2d74fbee4de7f41e99c4b0261284dffaf6f576"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 325
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Ampersand\" has local contrast of 2.5:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 22
+        }
+      },
+      "message": "Type layer \"Reception\" has local contrast of 3.3:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:22"
+      }
+    }
+  ],
+  "built_ms": 79
 }

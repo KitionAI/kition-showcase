@@ -12,7 +12,7 @@ A 4:1 profile header for a product designer, with screen-blended circles, a dot 
 | Document | [linkedin-profile-banner.psd](linkedin-profile-banner.psd) (394 KB) |
 | Contents | 1584 × 396 px; 16 layers; 4 type layers; 8 shape layers; 1 fill layer; 2 groups; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.basics`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 37 commands in 140 ms |
+| Built by | `kition-photo`: 37 commands in 47 ms |
 
 ## About
 

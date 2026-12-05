@@ -34,8 +34,8 @@ expected:
   - actual: inspect
     values:
       layers: { count: 6 }
-      layers.2: { name: Oak Grain, kind: Smart Object, clipped: true, smartFiltersEnabled: true, smartFilters: { count: 3, any: { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } } } }
-      layers.2.smartFilters.0: { command: filter.distort.wave }
+      layers.2: { name: Oak Grain, kind: Object, clipped: true, editableFiltersEnabled: true, editableFilters: { count: 3, any: { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } } } }
+      layers.2.editableFilters.0: { command: filter.distort.wave }
       layers.3: { name: Headline, kind: Type, clipped: false, text: { text: TIMBER }, effects: { items: { count: 2, any: { kind: Bevel & Emboss } } } }
 diagnostics: []
 since: "2026-11-09"

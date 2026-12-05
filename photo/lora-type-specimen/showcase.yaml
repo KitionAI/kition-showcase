@@ -20,20 +20,20 @@ steps:
   - { command: text.add, params: { x: 60, y: 700, text: Lora, font: Lora, size: 64, weight: 700, color: "#f4efe6", name: Family Name } }
   - { command: text.add, params: { x: 60, y: 752, text: "Contemporary serif · variable wght 400–700", font: Inter, size: 15, color: "#aab4c8", name: Family Notes } }
   - { command: shape.add, params: { kind: line, from: [60, 800], to: [380, 800], weight: 2, fill: "#e9c46a", name: Accent Rule } }
-  - { command: text.add, params: { x: 500, y: 92, text: WEIGHTS, font: Inter, size: 14, weight: 700, tracking: 250, color: "#8a7f6c", name: Weights Label } }
+  - { command: text.add, params: { x: 500, y: 92, text: WEIGHTS, font: Inter, size: 14, weight: 700, tracking: 250, color: "#585145", name: Weights Label } }
   - { command: text.add, params: { x: 500, y: 150, text: "Regular 400 — Quiet harbour light", font: Lora, size: 34, weight: 400, color: "#1f2a44", name: Weight 400 } }
   - { command: text.add, params: { x: 500, y: 200, text: "Medium 500 — Quiet harbour light", font: Lora, size: 34, weight: 500, color: "#1f2a44", name: Weight 500 } }
   - { command: text.add, params: { x: 500, y: 250, text: "SemiBold 600 — Quiet harbour light", font: Lora, size: 34, weight: 600, color: "#1f2a44", name: Weight 600 } }
   - { command: text.add, params: { x: 500, y: 300, text: "Bold 700 — Quiet harbour light", font: Lora, size: 34, weight: 700, color: "#1f2a44", name: Weight 700 }, as: bold }
   - { command: shape.add, params: { kind: line, from: [500, 340], to: [1140, 340], weight: 1, fill: "#cfc6b4", name: Divider 1 } }
-  - { command: text.add, params: { x: 500, y: 384, text: WATERFALL, font: Inter, size: 14, weight: 700, tracking: 250, color: "#8a7f6c", name: Waterfall Label } }
+  - { command: text.add, params: { x: 500, y: 384, text: WATERFALL, font: Inter, size: 14, weight: 700, tracking: 250, color: "#585145", name: Waterfall Label } }
   - { command: text.add, params: { x: 500, y: 460, text: Rivers bend, font: Lora, size: 72, color: "#1f2a44", name: Size 72 } }
   - { command: text.add, params: { x: 500, y: 520, text: Rivers bend toward the sea, font: Lora, size: 44, color: "#1f2a44", name: Size 44 } }
   - { command: text.add, params: { x: 500, y: 562, text: Rivers bend toward the sea in the slow autumn, font: Lora, size: 26, color: "#1f2a44", name: Size 26 } }
   - { command: text.add, params: { x: 500, y: 592, text: Rivers bend toward the sea in the slow autumn light of the northern coast, font: Lora, size: 18, color: "#1f2a44", name: Size 18 } }
   - { command: text.add, params: { x: 500, y: 618, text: "Rivers bend toward the sea in the slow autumn light of the northern coast, past the mills", font: Lora, size: 14, color: "#1f2a44", name: Size 14 } }
   - { command: shape.add, params: { kind: line, from: [500, 650], to: [1140, 650], weight: 1, fill: "#cfc6b4", name: Divider 2 } }
-  - { command: text.add, params: { x: 500, y: 694, text: CHARACTER SET, font: Inter, size: 14, weight: 700, tracking: 250, color: "#8a7f6c", name: Charset Label } }
+  - { command: text.add, params: { x: 500, y: 694, text: CHARACTER SET, font: Inter, size: 14, weight: 700, tracking: 250, color: "#585145", name: Charset Label } }
   - { command: text.add, params: { x: 500, y: 712, box: [500, 712, 640, 150], text: "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 & ! ? @ # % ( ) [ ] { } “ ” ‘ ’ — – · … fi fl ß æ œ ç é ñ ü", font: Lora, size: 26, leading: 38, color: "#1f2a44", name: Character Set }, as: charset }
   - { command: text.info, params: { layer: $bold.layer }, as: boldInfo }
   - { command: text.info, params: { layer: $charset.layer }, as: charsetInfo }

@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "variable-font-axes-poster.psd",
-    "bytes": 587644,
-    "sha256": "f909e88c8f79bfdea31473633b70d715d2ec79e246a11660e12d8e248aaa75af"
+    "bytes": 587951,
+    "sha256": "01545f4b8c1d9a8fed3286ead8210a1c0087a09d37c03c5c987e099385253130"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,40 @@
       480,
       640
     ],
-    "sha256": "9542b9d6a6c95fc8dce2e50889ceea49e5fd50445939a7ce6f59df39ade49271"
+    "sha256": "ff42d310a13a1666d64a86fb42b9c8242b6b547f0bf52d8b384c5c814deba827"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 84
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#ffffff",
+          "layer": 16
+        }
+      },
+      "message": "Type layer \"SHIFT wght 700\" has local contrast of 3.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#ffffff",
+          "layer": 18
+        }
+      },
+      "message": "Type layer \"SHIFT wght 800\" has local contrast of 3.5:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:18"
+      }
+    }
+  ],
+  "built_ms": 49
 }

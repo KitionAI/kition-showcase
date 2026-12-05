@@ -12,8 +12,8 @@
   "commands": 56,
   "document": {
     "name": "saas-pricing-table.psd",
-    "bytes": 1115400,
-    "sha256": "dc8e5cd212476c45aaba8278903060f8909a8d839ef80c2d7ec6109f878d2982"
+    "bytes": 1115765,
+    "sha256": "c3e096a0a52bf628f1cb9902e9ad6f65eb1f0dca327f855ec578bb1e054c02c2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,130 @@
       640,
       400
     ],
-    "sha256": "902a8d464ad560b0fa67819c566f0d45d0ab10494cba635f9b59cc6678edf322"
+    "sha256": "c29bd2b01319393b453db672b6da456c5e391fdd201f1fcb218f5fe820d44f9e"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 327
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 7,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Toggle Thumb\" forms a visible rectangular backdrop behind \"Toggle Monthly\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 6,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Billing Toggle\" forms a visible rectangular backdrop behind \"Toggle Yearly\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:6"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 10,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Starter Card\" forms a visible rectangular backdrop behind \"Starter Name\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:10"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 20,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Starter Button\" forms a visible rectangular backdrop behind \"Starter Button Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:20"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 24,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Popular Badge\" forms a visible rectangular backdrop behind \"Popular Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:24"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 35,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Studio Button\" forms a visible rectangular backdrop behind \"Studio Button Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:35"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 37,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Team Card\" forms a visible rectangular backdrop behind \"Team Name\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:37"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 48,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Team Button\" forms a visible rectangular backdrop behind \"Team Button Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:48"
+      }
+    }
+  ],
+  "built_ms": 98
 }

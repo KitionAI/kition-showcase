@@ -12,7 +12,7 @@ A round packaging badge whose top and bottom lines are live type bent with arc w
 | Document | [coffee-roaster-arc-badge.psd](coffee-roaster-arc-badge.psd) (817 KB) |
 | Contents | 1000 × 1000 px; 14 layers; 5 type layers; 7 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.type.text`, `photo.path.shapes`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 18 commands in 189 ms |
+| Built by | `kition-photo`: 18 commands in 65 ms |
 
 ## About
 
@@ -223,7 +223,7 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     size: 18
     weight: 600
     tracking: 200
-    color: "#8a6a4f"
+    color: "#664e3a"
     align: center
     name: Weight
 - command: text.info

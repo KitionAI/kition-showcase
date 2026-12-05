@@ -29,7 +29,7 @@ steps:
   - { command: layer.new.group, params: { name: Wording }, as: words }
   - { command: layer.moveTo, params: { layer: $words.layer, target: $frame.layer, position: above } }
   - { command: text.add, params: { x: 707, y: 210, text: CERTIFICATE, font: Lora, weight: 600, size: 80, tracking: 250, color: "#1c2b4a", align: center, name: Title }, as: w1 }
-  - { command: text.add, params: { x: 707, y: 262, text: OF ACHIEVEMENT, font: Inter, weight: 600, size: 24, tracking: 700, color: "#b8923f", align: center, name: Subtitle }, as: w2 }
+  - { command: text.add, params: { x: 707, y: 262, text: OF ACHIEVEMENT, font: Inter, weight: 600, size: 24, tracking: 700, color: "#9e7e36", align: center, name: Subtitle }, as: w2 }
   - { command: text.add, params: { x: 707, y: 362, text: This certificate is proudly presented to, font: Lora, italic: true, size: 30, color: "#4a4f5c", align: center, name: Presented }, as: w3 }
   - { command: text.add, params: { x: 707, y: 478, text: Jordan Ellery, font: Lora, italic: true, weight: 600, size: 96, color: "#1c2b4a", align: center, name: Recipient }, as: w4 }
   - { command: shape.add, params: { kind: line, from: [407, 510], to: [1007, 510], weight: 1.5, fill: "#b8923f", name: Name Rule }, as: w5 }

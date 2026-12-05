@@ -12,7 +12,7 @@ One riverside skyline shown twice, through a warming 85 filter on the left and a
 | Document | [photo-filter-warm-cool.psd](photo-filter-warm-cool.psd) (6.4 MB) |
 | Contents | 1600 × 1000 px; 13 layers; 2 type layers; 4 shape layers; 2 adjustment layers; 2 fill layers; 3 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.select.make` |
-| Built by | `kition-photo`: 60 commands in 1861 ms |
+| Built by | `kition-photo`: 60 commands in 760 ms |
 
 ## About
 

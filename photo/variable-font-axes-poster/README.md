@@ -12,7 +12,7 @@ A design-week poster that steps one word through the weight and width axes of a 
 | Document | [variable-font-axes-poster.psd](variable-font-axes-poster.psd) (574 KB) |
 | Contents | 900 × 1200 px; 22 layers; 18 type layers; 2 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.features`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 84 ms |
+| Built by | `kition-photo`: 23 commands in 49 ms |
 
 ## About
 
@@ -234,7 +234,7 @@ as a caption. The colours walk from peach to plum down the stack.
       wght: 800
       wdth: 100
       opsz: 96
-    color: "#7a2e8e"
+    color: "#a347bf"
     name: SHIFT wght 800
   as: w800
 - command: text.add

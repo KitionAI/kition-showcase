@@ -12,8 +12,8 @@
   "commands": 10,
   "document": {
     "name": "autumn-sale-poster.psd",
-    "bytes": 579883,
-    "sha256": "f09ae50d51268baab300b89f4eae31cf50aee1713c2ef07a0f1bfbbcb973b343"
+    "bytes": 579987,
+    "sha256": "f4719bafdb17670799ffa15272c10468d1963adb0ba044dfe28bf6b35c361623"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,37 @@
     "sha256": "ae1c00fabb7a7ae8afc0cd60a6f086944cc8da416934a48cab9cc297a78b67d6"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 44
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 3,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Card\" forms a visible rectangular backdrop behind \"Headline\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 7
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 4.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    }
+  ],
+  "built_ms": 199
 }

@@ -12,7 +12,7 @@ A design-system sheet of four button variants in five interaction states, with t
 | Document | [button-states-component-sheet.psd](button-states-component-sheet.psd) (785 KB) |
 | Contents | 1400 × 920 px; 58 layers; 33 type layers; 23 shape layers; 1 fill layer; 12 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 69 commands in 203 ms |
+| Built by | `kition-photo`: 69 commands in 89 ms |
 
 ## About
 
@@ -68,7 +68,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     font: Inter
     size: 15
     weight: 600
-    color: "#3446d4"
+    color: "#2838bb"
     align: center
     name: Version
 - command: text.add
@@ -78,7 +78,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     text: Variants × states. Radius 12, height 52, label 17/600. Effects are layer styles.
     font: Inter
     size: 17
-    color: "#5b6075"
+    color: "#4e5365"
     name: Spec Line
 - command: shape.add
   params:
@@ -109,7 +109,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     size: 15
     weight: 600
     tracking: 50
-    color: "#8a8fa3"
+    color: "#54596b"
     align: center
     name: Column Default
 - command: text.add
@@ -121,7 +121,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     size: 15
     weight: 600
     tracking: 50
-    color: "#8a8fa3"
+    color: "#54596b"
     align: center
     name: Column Hover
 - command: text.add
@@ -133,7 +133,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     size: 15
     weight: 600
     tracking: 50
-    color: "#8a8fa3"
+    color: "#54596b"
     align: center
     name: Column Pressed
 - command: text.add
@@ -145,7 +145,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     size: 15
     weight: 600
     tracking: 50
-    color: "#8a8fa3"
+    color: "#54596b"
     align: center
     name: Column Focused
 - command: text.add
@@ -157,7 +157,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     size: 15
     weight: 600
     tracking: 50
-    color: "#8a8fa3"
+    color: "#54596b"
     align: center
     name: Column Disabled
 - command: shape.add
@@ -512,7 +512,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     font: Inter
     size: 17
     weight: 600
-    color: "#3446d4"
+    color: "#2838bb"
     align: center
     name: Ghost Default Label
 - command: shape.add
@@ -535,7 +535,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     font: Inter
     size: 17
     weight: 600
-    color: "#3446d4"
+    color: "#2838bb"
     align: center
     name: Ghost Hover Label
 - command: shape.add
@@ -566,7 +566,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     font: Inter
     size: 17
     weight: 600
-    color: "#3446d4"
+    color: "#2838bb"
     align: center
     name: Ghost Pressed Label
 - command: shape.add
@@ -595,7 +595,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     font: Inter
     size: 17
     weight: 600
-    color: "#3446d4"
+    color: "#2838bb"
     align: center
     name: Ghost Focused Label
 - command: shape.add
@@ -775,7 +775,7 @@ Every button is a rounded-rectangle shape with a centred type layer.
     text: "Hover: Drop Shadow · Pressed: Inner Shadow · Focused: 4 px outside Stroke · Disabled: neutral fill, muted label"
     font: Inter
     size: 15
-    color: "#8a8fa3"
+    color: "#54596b"
     name: Legend
 ```
 

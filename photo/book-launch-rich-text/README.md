@@ -9,10 +9,10 @@ A bookshop invitation whose whole message is one text layer with bold, italic, c
 
 | | |
 |---|---|
-| Document | [book-launch-rich-text.psd](book-launch-rich-text.psd) (805 KB) |
+| Document | [book-launch-rich-text.psd](book-launch-rich-text.psd) (806 KB) |
 | Contents | 1200 × 900 px; 14 layers; 4 type layers; 8 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.path.shapes` |
-| Built by | `kition-photo`: 25 commands in 604 ms |
+| Built by | `kition-photo`: 25 commands in 159 ms |
 
 ## About
 

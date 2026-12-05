@@ -12,7 +12,7 @@ A kraft-paper coffee loyalty card with ten stamp spots, four already stamped and
 | Document | [cafe-loyalty-card.psd](cafe-loyalty-card.psd) (3.7 MB) |
 | Contents | 1050 × 600 px; 14 layers; 6 type layers; 4 shape layers; 1 fill layer; 1 group; 2 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.filter.stylize`, `photo.filter.noise-sharpen`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 26 commands in 746 ms |
+| Built by | `kition-photo`: 26 commands in 178 ms |
 
 ## About
 
@@ -86,7 +86,7 @@ look.
     weight: 600
     size: 18
     tracking: 450
-    color: "#7a2e1c"
+    color: "#5a2215"
     name: Brand Line
 - command: text.add
   params:
@@ -107,7 +107,7 @@ look.
     font: Inter
     size: 20
     tracking: 100
-    color: "#5a3a24"
+    color: "#422b1b"
     align: right
     name: Card Number
 - command: text.add

@@ -15,7 +15,7 @@ document: { name: die-cut-sticker-sheet.psd, width: 1200, height: 900 }
 fonts: [bricolage-grotesque/BricolageGrotesque-Variable.ttf, noto-color-emoji/Noto-COLRv1.ttf]
 steps:
   - { command: layer.newFillLayer.solidColor, params: { color: "#d8eee3" }, as: backing }
-  - { command: shape.add, params: { kind: roundedRect, rect: [110, 110, 380, 220], radii: 70, fill: "#ff7a5c", name: Bubble Sticker }, as: bubble }
+  - { command: shape.add, params: { kind: roundedRect, rect: [110, 110, 380, 220], radii: 70, fill: "#d94f30", name: Bubble Sticker }, as: bubble }
   - { command: shape.add, params: { kind: path, addTo: $bubble.layer, op: combine, path: { subpaths: [ { knots: [[190, 300], [250, 300], [160, 380]] } ] } } }
   - { command: layer.layerStyle.stroke, params: { layer: $bubble.layer, size: 14, position: outside, color: "#ffffff" } }
   - { command: layer.layerStyle.dropShadow, params: { layer: $bubble.layer, color: "#2f5a46", opacity: 30, distance: 10, size: 18, angle: 110, add: true } }

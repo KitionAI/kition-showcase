@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "long-shadow-flat-icons.psd",
-    "bytes": 417438,
-    "sha256": "f6273572f1e021ea834418d25b6d9b8dfa2e83f06b28fddb5b893e68abc02462"
+    "bytes": 417723,
+    "sha256": "d98d91ce26506dd2979e7cdeed05426edf6ce8bf96bbcc0342817de428f6920c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,40 @@
       640,
       283
     ],
-    "sha256": "ce6286f7977964bddc5fcfe5cb59092eb6d812a18d3e696a83e698d19833caac"
+    "sha256": "867b7b2cc31df87cdd57cd85e1b4f3159c3b93a1b758ba046adcf22d9b82b0a8"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 176
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 11,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Calendar Glyph\" forms a visible rectangular backdrop behind \"Calendar Date\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:11"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 13
+        }
+      },
+      "message": "Type layer \"Calendar Date\" has local contrast of 2.6:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:13"
+      }
+    }
+  ],
+  "built_ms": 58
 }

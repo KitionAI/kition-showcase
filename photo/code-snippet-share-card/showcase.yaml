@@ -24,7 +24,7 @@ steps:
   - { command: text.add, params: { x: 700, y: 149, text: "src/net/retry.rs", font: JetBrains Mono, size: 17, color: "#8a91b4", align: center, name: File Name } }
   - { command: text.add, params: { x: 222, y: 250, text: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16", font: JetBrains Mono, size: 22, leading: 38, color: "#4a5072", align: right, name: Line Numbers } }
   - { command: text.add, params: { x: 262, y: 250, text: "// Retry a flaky request with exponential backoff.\nfn fetch_with_retry(url: &str, tries: u32) -> Result<String, Error> {\n    let mut delay = Duration::from_millis(200);\n    for attempt in 1..=tries {\n        match http::get(url) {\n            Ok(body) => return Ok(body),\n            Err(err) if attempt < tries => {\n                log::warn!(\"attempt {attempt} failed: {err}\");\n                sleep(delay);\n                delay *= 2;\n            }\n            Err(err) => return Err(err),\n        }\n    }\n    unreachable!()\n}", font: JetBrains Mono, size: 22, leading: 38, color: "#d6deeb", name: Code }, as: code }
-  - { command: text.setStyle, params: { layer: $code.layer, range: [0, 50], color: "#6b7394" } }
+  - { command: text.setStyle, params: { layer: $code.layer, range: [0, 50], color: "#8b93b8" } }
   - { command: text.setStyle, params: { layer: $code.layer, range: [51, 53], color: "#c792ea" } }
   - { command: text.setStyle, params: { layer: $code.layer, range: [54, 70], color: "#82aaff" } }
   - { command: text.setStyle, params: { layer: $code.layer, range: [77, 80], color: "#ffcb6b" } }

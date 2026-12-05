@@ -12,7 +12,7 @@ An outdoor film festival poster with a gold film reel, crossing spotlight beams,
 | Document | [film-festival-poster.psd](film-festival-poster.psd) (8.2 MB) |
 | Contents | 1000 × 1400 px; 13 layers; 6 type layers; 4 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.layer.basics`, `photo.filter.noise-sharpen`, `photo.type.point-text` |
-| Built by | `kition-photo`: 74 commands in 2173 ms |
+| Built by | `kition-photo`: 74 commands in 470 ms |
 
 ## About
 

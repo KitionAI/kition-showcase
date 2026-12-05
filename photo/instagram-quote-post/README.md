@@ -12,7 +12,7 @@ A square quote card with soft blurred colour blobs, oversized quotation marks an
 | Document | [instagram-quote-post.psd](instagram-quote-post.psd) (1.6 MB) |
 | Contents | 1080 × 1080 px; 8 layers; 4 type layers; 1 shape layer; 1 fill layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.point-text`, `photo.filter.blur`, `photo.select.make`, `photo.layer.adjustment` |
-| Built by | `kition-photo`: 19 commands in 672 ms |
+| Built by | `kition-photo`: 19 commands in 136 ms |
 
 ## About
 
@@ -130,7 +130,7 @@ and the giant quotation mark is a faded Lora glyph behind it.
     range:
       - 48
       - 53
-    color: "#e0663c"
+    color: "#c4502a"
 - command: shape.add
   params:
     kind: line

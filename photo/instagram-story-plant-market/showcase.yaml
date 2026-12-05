@@ -29,7 +29,7 @@ steps:
   - { command: shape.add, params: { kind: roundedRect, rect: [330, 990, 240, 44], radii: 10, fill: "#b25732", name: Pot Rim }, as: rim }
   - { command: layer.new.group, params: { name: Sticker }, as: sticker }
   - { command: layer.moveTo, params: { layer: $sticker.layer, target: $illo.layer, position: above } }
-  - { command: shape.add, params: { kind: star, rect: [600, 470, 210, 210], sides: 14, starRatio: 0.84, fill: "#ff7b54", name: Badge }, as: badge }
+  - { command: shape.add, params: { kind: star, rect: [600, 470, 210, 210], sides: 14, starRatio: 0.84, fill: "#d9542c", name: Badge }, as: badge }
   - { command: layer.layerStyle.dropShadow, params: { layer: $badge.layer, color: "#7a3418", opacity: 30, distance: 8, size: 14 } }
   - { command: text.add, params: { x: 705, y: 568, text: FREE, font: Bricolage Grotesque, weight: 800, size: 46, color: "#ffffff", align: center, name: Badge Line 1 }, as: b1 }
   - { command: text.add, params: { x: 705, y: 606, text: ENTRY, font: Inter, weight: 700, size: 24, tracking: 200, color: "#ffffff", align: center, name: Badge Line 2 }, as: b2 }

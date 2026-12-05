@@ -32,7 +32,7 @@ steps:
   - { command: layer.layerStyle.gradientOverlay, params: { layer: $orn.layer, from: "#9c7a3c", to: "#e2c98f", angle: 45, style: reflected } }
   - { command: layer.new.group, params: { name: Wording }, as: words }
   - { command: layer.moveTo, params: { layer: $words.layer, target: $orn.layer, position: above } }
-  - { command: text.add, params: { x: 500, y: 352, text: TOGETHER WITH THEIR FAMILIES, font: Inter, weight: 500, size: 19, tracking: 400, color: "#7d6a45", align: center, name: Opening }, as: w1 }
+  - { command: text.add, params: { x: 500, y: 352, text: TOGETHER WITH THEIR FAMILIES, font: Inter, weight: 500, size: 19, tracking: 400, color: "#6c5b3b", align: center, name: Opening }, as: w1 }
   - { command: text.add, params: { x: 500, y: 490, text: Amelia Rowe, font: Lora, italic: true, weight: 500, size: 104, color: "#3d3326", align: center, name: Name One }, as: w2 }
   - { command: text.add, params: { x: 500, y: 590, text: "&", font: Lora, italic: true, size: 80, color: "#b39557", align: center, name: Ampersand }, as: w3 }
   - { command: text.add, params: { x: 500, y: 700, text: Theodore Marsh, font: Lora, italic: true, weight: 500, size: 104, color: "#3d3326", align: center, name: Name Two }, as: w4 }

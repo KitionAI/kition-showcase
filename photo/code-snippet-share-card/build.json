@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "code-snippet-share-card.psd",
-    "bytes": 1267025,
-    "sha256": "70b6319ca0c2178e7d6a6f968fa70c23b454255fae5d97034e81d2041a80caef"
+    "bytes": 1267147,
+    "sha256": "3bb3189ad3b8422ab210851af46db0a7c09fd390143dd0a5fa9609b0674a0419"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,55 @@
       640,
       457
     ],
-    "sha256": "fba2bf87a64f78a31577bce1a460a7e7ba4e274262272e312a4e53ddce2e3b50"
+    "sha256": "3fba2e169c301ce5a8aabd1ec82f9cee8e829df3a41fcbe6878785896abed1e8"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 2551
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 4,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Title Bar\" forms a visible rectangular backdrop behind \"File Name\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:4"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 3,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Window\" forms a visible rectangular backdrop behind \"Line Numbers\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#ffffff",
+          "layer": 9
+        }
+      },
+      "message": "Type layer \"Line Numbers\" has local contrast of 2.1:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:9"
+      }
+    }
+  ],
+  "built_ms": 1183
 }

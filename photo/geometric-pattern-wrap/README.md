@@ -12,7 +12,7 @@ Four mid-century motifs drawn as shapes, saved with Define Pattern and repeated 
 | Document | [geometric-pattern-wrap.psd](geometric-pattern-wrap.psd) (784 KB) |
 | Contents | 1600 × 1000 px; 6 layers; 3 type layers; 1 shape layer; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.edit.define`, `photo.layer.solid-fill`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 257 ms |
+| Built by | `kition-photo`: 23 commands in 77 ms |
 
 ## About
 

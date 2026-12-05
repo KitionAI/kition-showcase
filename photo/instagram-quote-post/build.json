@@ -12,8 +12,8 @@
   "commands": 19,
   "document": {
     "name": "instagram-quote-post.psd",
-    "bytes": 1654024,
-    "sha256": "76667f51ab1863370b4f345c2c2ef81b81b79090657eee5759f9ab25be0b88c7"
+    "bytes": 1653143,
+    "sha256": "a9f26094bea35abc27ad2b794e5cf743599deac1bc4834ee94077df9898a03ee"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,48 @@
       640,
       640
     ],
-    "sha256": "d5e422cda4752cdd9f79819f9d0d8ef99927190d46f274ed63599785a0bc8ebe"
+    "sha256": "5af65bceeff57e8bff1108dff1f35be89e2dc5e86263d7fb1c3bd76409bd8ebd"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 672
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Quote Mark\" has local contrast of 1.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:4"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 5
+        }
+      },
+      "message": "Type layer \"Quote\" has local contrast of 3.5:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:5"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 8
+        }
+      },
+      "message": "Type layer \"Handle\" has local contrast of 3.3:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:8"
+      }
+    }
+  ],
+  "built_ms": 136
 }

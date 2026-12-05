@@ -12,7 +12,7 @@ A colorful farm landscape turned into a dramatic monochrome print with a Black &
 | Document | [black-white-red-filter.psd](black-white-red-filter.psd) (5.2 MB) |
 | Contents | 1500 × 1100 px; 14 layers; 2 type layers; 7 shape layers; 1 adjustment layer; 1 fill layer; 2 masks |
 | Features | `photo.layer.adjustment`, `photo.filter.blur`, `photo.path.shapes` |
-| Built by | `kition-photo`: 24 commands in 1406 ms |
+| Built by | `kition-photo`: 24 commands in 353 ms |
 
 ## About
 

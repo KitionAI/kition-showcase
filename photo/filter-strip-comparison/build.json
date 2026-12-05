@@ -12,8 +12,8 @@
   "commands": 54,
   "document": {
     "name": "filter-strip-comparison.psd",
-    "bytes": 3869872,
-    "sha256": "118ba7490c45091c6ec4a8fcfc9720293ad2a9e936e24abb26612b3a25bc62a3"
+    "bytes": 3869758,
+    "sha256": "df1161a49dc1f8cace248ea9c74db39eba3889cd61ffd5fc6f1a872cc10cdd99"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,118 @@
       640,
       395
     ],
-    "sha256": "31af3439b4c99e5d4221daa6ddad38a496d3ce2b5405ae2e75b3025bcbf5436c"
+    "sha256": "fc208046a087ed9c9282b186c6b7dfa50e806e6adac17e9b6217432c02e389a8"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 3464
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 23,
+          "move": [
+            0,
+            -19
+          ]
+        }
+      },
+      "message": "Type layer \"Original Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:23"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 25,
+          "move": [
+            0,
+            -23
+          ]
+        }
+      },
+      "message": "Type layer \"Gaussian Blur Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:25"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 27,
+          "move": [
+            0,
+            -23
+          ]
+        }
+      },
+      "message": "Type layer \"Mosaic Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:27"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 29,
+          "move": [
+            0,
+            -23
+          ]
+        }
+      },
+      "message": "Type layer \"Color Halftone Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:29"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 31,
+          "move": [
+            0,
+            -23
+          ]
+        }
+      },
+      "message": "Type layer \"Emboss Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:31"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 33,
+          "move": [
+            0,
+            -23
+          ]
+        }
+      },
+      "message": "Type layer \"Oil Paint Setting\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:33"
+      }
+    }
+  ],
+  "built_ms": 996
 }

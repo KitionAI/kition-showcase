@@ -9,10 +9,10 @@ A minimalist International Typographic Style poster with a red circle, a strict 
 
 | | |
 |---|---|
-| Document | [swiss-lecture-poster.psd](swiss-lecture-poster.psd) (544 KB) |
+| Document | [swiss-lecture-poster.psd](swiss-lecture-poster.psd) (545 KB) |
 | Contents | 1000 × 1400 px; 16 layers; 10 type layers; 3 shape layers; 1 fill layer; 1 group; 1 mask |
 | Features | `photo.layer.solid-fill`, `photo.path.shapes`, `photo.type.point-text`, `photo.layer.basics`, `photo.layer.manage` |
-| Built by | `kition-photo`: 17 commands in 87 ms |
+| Built by | `kition-photo`: 17 commands in 46 ms |
 
 ## About
 

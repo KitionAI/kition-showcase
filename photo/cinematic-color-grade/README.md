@@ -12,7 +12,7 @@ A dusk seascape graded like a film still with a stack of curves, color balance, 
 | Document | [cinematic-color-grade.psd](cinematic-color-grade.psd) (7.9 MB) |
 | Contents | 1600 × 900 px; 16 layers; 1 type layer; 5 shape layers; 4 adjustment layers; 2 fill layers; 1 styled layer; 5 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.adjustment-basics`, `photo.filter.blur` |
-| Built by | `kition-photo`: 37 commands in 1500 ms |
+| Built by | `kition-photo`: 37 commands in 497 ms |
 
 ## About
 

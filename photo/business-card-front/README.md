@@ -12,7 +12,7 @@ A landscape architect's business card with a teal monogram panel, clipped contou
 | Document | [business-card-front.psd](business-card-front.psd) (459 KB) |
 | Contents | 1050 × 600 px; 17 layers; 9 type layers; 5 shape layers; 1 fill layer; 1 group; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 26 commands in 262 ms |
+| Built by | `kition-photo`: 26 commands in 72 ms |
 
 ## About
 
@@ -192,7 +192,7 @@ group of type layers with small teal markers.
     text: Landscape Architect · Partner
     font: Inter
     size: 23
-    color: "#3f7d75"
+    color: "#366c65"
     name: Role
 - command: shape.add
   params:

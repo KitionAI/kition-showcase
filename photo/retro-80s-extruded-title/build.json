@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "retro-80s-extruded-title.psd",
-    "bytes": 1415227,
-    "sha256": "94d65313d41d9918fed47383da6064a7de6975e394ce4bafc9a2326346f33931"
+    "bytes": 1415491,
+    "sha256": "263cb7201f87ac26740b153045f53649ceaecdbd3fcfb03529f7d5f7d8fff3a0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,37 @@
     "sha256": "be10775c228f92785d668bd4df86e167f996db7805dbfba2537d82bf4d36f990"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 196
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 6
+        }
+      },
+      "message": "Type layer \"Headline\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:6"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 7,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Tagline Pill\" forms a visible rectangular backdrop behind \"Tagline\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    }
+  ],
+  "built_ms": 79
 }

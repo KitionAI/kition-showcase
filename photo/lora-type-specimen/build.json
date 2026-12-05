@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "lora-type-specimen.psd",
-    "bytes": 750490,
-    "sha256": "b3d042dbc351db7e97d5ed6052db71d5799c800b837904c567811f64ae3df484"
+    "bytes": 750746,
+    "sha256": "d186a753907078668bff2f7090077184fad6ab4a78afc9889fdbe30a2ed5bdfb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,28 @@
       640,
       480
     ],
-    "sha256": "92fc3395b86da329c7ba128351bd5ff1052f5737af2a3e331bf698178b1f6f91"
+    "sha256": "c6486b0ac86f518327d893e5694add39219f0fc3b70a346f5061b636fd6f20f2"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 186
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 5,
+          "move": [
+            12,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Display Glyph\" enters the 54 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:5"
+      }
+    }
+  ],
+  "built_ms": 64
 }

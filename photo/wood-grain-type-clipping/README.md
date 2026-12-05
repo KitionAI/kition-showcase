@@ -10,9 +10,9 @@ A workshop sign whose letters show a wood texture through a clipping mask; the w
 | | |
 |---|---|
 | Document | [wood-grain-type-clipping.psd](wood-grain-type-clipping.psd) (6.0 MB) |
-| Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 smart object; 1 styled layer |
+| Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 object layer; 1 styled layer |
 | Features | `photo.layer.mask-basics`, `photo.filter.editable`, `photo.layer.object-layers`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 17 commands in 1094 ms |
+| Built by | `kition-photo`: 17 commands in 438 ms |
 
 ## About
 
@@ -24,8 +24,8 @@ the letters out of the dark wall. Edit the text and the wood follows.
 ## Checks
 
 - `inspect.layers`: `{"count":6}`
-- `inspect.layers.2`: `{"name":"Oak Grain","kind":"Smart Object","clipped":true,"smartFiltersEnabled":true,"smartFilters":{"count":3,"any":{"command":"filter.blur.motionBlur","params":{"angle":90,"distance":18}}}}`
-- `inspect.layers.2.smartFilters.0`: `{"command":"filter.distort.wave"}`
+- `inspect.layers.2`: `{"name":"Oak Grain","kind":"Object","clipped":true,"editableFiltersEnabled":true,"editableFilters":{"count":3,"any":{"command":"filter.blur.motionBlur","params":{"angle":90,"distance":18}}}}`
+- `inspect.layers.2.editableFilters.0`: `{"command":"filter.distort.wave"}`
 - `inspect.layers.3`: `{"name":"Headline","kind":"Type","clipped":false,"text":{"text":"TIMBER"},"effects":{"items":{"count":2,"any":{"kind":"Bevel & Emboss"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance

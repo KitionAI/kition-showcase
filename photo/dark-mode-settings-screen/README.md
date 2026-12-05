@@ -12,7 +12,7 @@ A dark-theme phone settings screen at 375 × 812 pt (@2x), with grouped list car
 | Document | [dark-mode-settings-screen.psd](dark-mode-settings-screen.psd) (753 KB) |
 | Contents | 750 × 1624 px; 65 layers; 20 type layers; 43 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.point-text` |
-| Built by | `kition-photo`: 71 commands in 334 ms |
+| Built by | `kition-photo`: 71 commands in 82 ms |
 
 ## About
 

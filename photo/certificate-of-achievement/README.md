@@ -12,7 +12,7 @@ A formal landscape certificate with a navy frame, a guilloche rosette watermark,
 | Document | [certificate-of-achievement.psd](certificate-of-achievement.psd) (1.5 MB) |
 | Contents | 1414 × 1000 px; 26 layers; 10 type layers; 10 shape layers; 1 fill layer; 4 groups; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.type.point-text`, `photo.type.text`, `photo.layer.manage`, `photo.layer.basics` |
-| Built by | `kition-photo`: 36 commands in 386 ms |
+| Built by | `kition-photo`: 36 commands in 113 ms |
 
 ## About
 
@@ -1090,7 +1090,7 @@ and the citation is centred paragraph text.
     weight: 600
     size: 24
     tracking: 700
-    color: "#b8923f"
+    color: "#9e7e36"
     align: center
     name: Subtitle
   as: w2

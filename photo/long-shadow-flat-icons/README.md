@@ -12,7 +12,7 @@ Four flat app icons with fading 45° long shadows, each a Multiply shape with a 
 | Document | [long-shadow-flat-icons.psd](long-shadow-flat-icons.psd) (408 KB) |
 | Contents | 1400 × 620 px; 25 layers; 6 type layers; 17 shape layers; 1 fill layer; 4 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.masks`, `photo.layer.basics` |
-| Built by | `kition-photo`: 33 commands in 176 ms |
+| Built by | `kition-photo`: 33 commands in 58 ms |
 
 ## About
 

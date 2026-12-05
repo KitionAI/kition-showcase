@@ -12,8 +12,8 @@
   "commands": 26,
   "document": {
     "name": "cafe-loyalty-card.psd",
-    "bytes": 3885631,
-    "sha256": "6a5c3af3dcedd3be0db466a656d0a193cb293362213843c5247599f9f1fc7654"
+    "bytes": 3885755,
+    "sha256": "68cca841d5c570d000287d9c82d1fc1f1d84a8f3fda1383c971c5888cbd2b6c4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,28 @@
       640,
       366
     ],
-    "sha256": "38409344eb6ed3fa4eb3eacd6cfc561991d72a5a26f8b80b887cc25996bd23c2"
+    "sha256": "6e9b7d46aa5b25a4ad9842329e1f3375aed240e13016d7ff0f20eda55882c8b9"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 746
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 8,
+          "move": [
+            0,
+            -5
+          ]
+        }
+      },
+      "message": "Type layer \"Terms\" enters the 36 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:8"
+      }
+    }
+  ],
+  "built_ms": 178
 }

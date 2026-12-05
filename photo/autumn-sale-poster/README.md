@@ -12,7 +12,7 @@ A retail poster with a gradient fill layer, a shadowed card, a star badge and ty
 | Document | [autumn-sale-poster.psd](autumn-sale-poster.psd) (566 KB) |
 | Contents | 1200 × 800 px; 9 layers; 4 type layers; 3 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.paint.gradients`, `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.point-text` |
-| Built by | `kition-photo`: 10 commands in 44 ms |
+| Built by | `kition-photo`: 10 commands in 199 ms |
 
 ## About
 

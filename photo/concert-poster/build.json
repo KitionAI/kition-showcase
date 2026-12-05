@@ -12,8 +12,8 @@
   "commands": 40,
   "document": {
     "name": "concert-poster.psd",
-    "bytes": 6199643,
-    "sha256": "357acc442e3a9d70c4c83c31eec86ffa20586dd53243b4db85a08d53b8010e27"
+    "bytes": 6199526,
+    "sha256": "0173bc5f0355dbcb2e2c5db68d06400c0b416c664ca4da20d5edbfe7263c559b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       457,
       640
     ],
-    "sha256": "88e6ffdf9fd2042598b4220081789c5637d3a606b16ecbebc79815f4a7934004"
+    "sha256": "b9c3517113f3ae6f5e1e2b9e9ad3e1fe8cc5b978f7432e240410225e2b94e1f6"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 1289
+  "built_ms": 434
 }

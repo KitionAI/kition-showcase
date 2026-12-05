@@ -12,8 +12,8 @@
   "commands": 25,
   "document": {
     "name": "youtube-thumbnail.psd",
-    "bytes": 721248,
-    "sha256": "4264ea523ffa008719b7625d6c2decb79f4ea7de4eb0a99bffbbec5c04ccc0d7"
+    "bytes": 721512,
+    "sha256": "e7b6e7b1d860ec7af03d1f6f246354592011faca8ce95477f1a04218bd758ffb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,60 @@
     "sha256": "8e47cfd03c4d13ea5bc4045231643ad82559d51f547d11c0ed8fde7b6c9cf6bc"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 185
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Headline\" has local contrast of 4.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:13"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Hook\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 15,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Tag\" forms a visible rectangular backdrop behind \"Tag Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 16
+        }
+      },
+      "message": "Type layer \"Tag Label\" has local contrast of 4.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    }
+  ],
+  "built_ms": 130
 }

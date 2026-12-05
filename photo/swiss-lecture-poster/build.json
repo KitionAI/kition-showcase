@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "swiss-lecture-poster.psd",
-    "bytes": 557326,
-    "sha256": "106824fa1d43e20a1c084f5057503fe6fa48cd379327b62683cf6f772ce68b70"
+    "bytes": 557590,
+    "sha256": "f13adf90f5820bca2bdb9085fd0cad30930e72a7d7ec40b93baf03aa989e6b3f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,76 @@
     "sha256": "9ed958fb769d7985acde3fe7e319f004f66d3f3966a2658b3d6221e332acd424"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 87
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 12,
+          "move": [
+            0,
+            -13
+          ]
+        }
+      },
+      "message": "Type layer \"Time\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:12"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 14,
+          "move": [
+            0,
+            -13
+          ]
+        }
+      },
+      "message": "Type layer \"Address\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 15
+        }
+      },
+      "message": "Type layer \"Entry\" has local contrast of 3.3:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 16,
+          "move": [
+            0,
+            -18
+          ]
+        }
+      },
+      "message": "Type layer \"Booking\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    }
+  ],
+  "built_ms": 46
 }

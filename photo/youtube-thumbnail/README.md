@@ -9,10 +9,10 @@ A bold build-vlog thumbnail with outlined headline type, a rendered tree, a glow
 
 | | |
 |---|---|
-| Document | [youtube-thumbnail.psd](youtube-thumbnail.psd) (704 KB) |
+| Document | [youtube-thumbnail.psd](youtube-thumbnail.psd) (705 KB) |
 | Contents | 1280 × 720 px; 16 layers; 3 type layers; 9 shape layers; 1 fill layer; 1 group; 4 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.filter.stylize`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 25 commands in 185 ms |
+| Built by | `kition-photo`: 25 commands in 130 ms |
 
 ## About
 

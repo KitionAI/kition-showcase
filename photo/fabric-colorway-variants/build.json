@@ -12,8 +12,8 @@
   "commands": 34,
   "document": {
     "name": "fabric-colorway-variants.psd",
-    "bytes": 7513343,
-    "sha256": "42812f56e5a0cd91478e704908219bc071267a31f439da4b3fc013b2b755b43f"
+    "bytes": 7513610,
+    "sha256": "e26e96104bf7d750c5de81a91d4d4f59cd73f53b90b1782003133ec7ea1cecdc"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,25 @@
       640,
       400
     ],
-    "sha256": "3c60120f0b3b84bc80277ee0254193f1b5e362ae8fadde854f23df371046db98"
+    "sha256": "b677356e672b04c5b82dd62a659d7626f9ab506c05a906a03d670b2dde828a9d"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1349
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 3
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 3.5:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    }
+  ],
+  "built_ms": 455
 }

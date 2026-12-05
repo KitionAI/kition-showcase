@@ -12,7 +12,7 @@ A one-page specimen for a serif family, with a display glyph, a weight ladder, a
 | Document | [lora-type-specimen.psd](lora-type-specimen.psd) (733 KB) |
 | Contents | 1200 × 900 px; 23 layers; 17 type layers; 4 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.point-text`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 24 commands in 186 ms |
+| Built by | `kition-photo`: 24 commands in 64 ms |
 
 ## About
 
@@ -113,7 +113,7 @@ is paragraph text wrapping inside a box. Everything stays live type.
     size: 14
     weight: 700
     tracking: 250
-    color: "#8a7f6c"
+    color: "#585145"
     name: Weights Label
 - command: text.add
   params:
@@ -177,7 +177,7 @@ is paragraph text wrapping inside a box. Everything stays live type.
     size: 14
     weight: 700
     tracking: 250
-    color: "#8a7f6c"
+    color: "#585145"
     name: Waterfall Label
 - command: text.add
   params:
@@ -245,7 +245,7 @@ is paragraph text wrapping inside a box. Everything stays live type.
     size: 14
     weight: 700
     tracking: 250
-    color: "#8a7f6c"
+    color: "#585145"
     name: Charset Label
 - command: text.add
   params:

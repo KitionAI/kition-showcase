@@ -12,7 +12,7 @@ A glowing neon sign on a brick wall, built from type and stroked shapes with out
 | Document | [neon-noodle-bar-sign.psd](neon-noodle-bar-sign.psd) (1.8 MB) |
 | Contents | 1400 × 900 px; 8 layers; 2 type layers; 3 shape layers; 2 fill layers; 5 styled layers; 2 masks |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 18 commands in 147 ms |
+| Built by | `kition-photo`: 18 commands in 58 ms |
 
 ## About
 

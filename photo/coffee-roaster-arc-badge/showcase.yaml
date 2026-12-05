@@ -27,7 +27,7 @@ steps:
   - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 6, color: "#f2e6d3", cap: round }, name: Bean Crease, path: { subpaths: [ { closed: false, knots: [ { anchor: [500, 348], out: [478, 380] }, { anchor: [500, 402], in: [522, 380], out: [478, 424] }, { anchor: [500, 456], in: [522, 424] } ] } ] } } }
   - { command: text.add, params: { x: 500, y: 552, text: Ember No. 7, font: Lora, size: 54, weight: 700, color: "#2b1d16", align: center, name: Blend Name } }
   - { command: text.add, params: { x: 500, y: 598, text: "dark chocolate · fig · smoke", font: Lora, size: 24, italic: true, color: "#6b3e26", align: center, name: Notes } }
-  - { command: text.add, params: { x: 500, y: 650, text: "340 G  ·  WHOLE BEAN", font: Inter, size: 18, weight: 600, tracking: 200, color: "#8a6a4f", align: center, name: Weight } }
+  - { command: text.add, params: { x: 500, y: 650, text: "340 G  ·  WHOLE BEAN", font: Inter, size: 18, weight: 600, tracking: 200, color: "#664e3a", align: center, name: Weight } }
   - { command: text.info, params: { layer: $top.layer }, as: topInfo }
   - { command: text.info, params: { layer: $bottom.layer }, as: bottomInfo }
 expected:

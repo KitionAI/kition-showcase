@@ -12,8 +12,8 @@
   "commands": 19,
   "document": {
     "name": "black-friday-web-banner.psd",
-    "bytes": 4143857,
-    "sha256": "939b5476ce7871d2726d2ea0c0e811ef37cb23108b0db8a0fb85e4d62144b74f"
+    "bytes": 4144178,
+    "sha256": "8d980e73928da67a48c1815ef0467b628373b39b887c8e2a3dfe976ea952df1a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,40 @@
       640,
       200
     ],
-    "sha256": "7315eabdddcf7b31673b39dccc676b222bd668513d4d8ae2a183a5299f82a577"
+    "sha256": "263eff70732885b689c32a3d29dcb372c8d6b9db11dd27837459c1059a178b44"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 384
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 9
+        }
+      },
+      "message": "Type layer \"Headline\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:9"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 12,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Button Shape\" forms a visible rectangular backdrop behind \"Button Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:12"
+      }
+    }
+  ],
+  "built_ms": 132
 }

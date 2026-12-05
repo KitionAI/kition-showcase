@@ -12,7 +12,7 @@ A literary novel cover with a dusk sky, a glowing moon, layered ridges, silhouet
 | Document | [novel-book-cover.psd](novel-book-cover.psd) (1.3 MB) |
 | Contents | 1000 × 1500 px; 17 layers; 5 type layers; 7 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.styles`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 59 commands in 1390 ms |
+| Built by | `kition-photo`: 59 commands in 332 ms |
 
 ## About
 

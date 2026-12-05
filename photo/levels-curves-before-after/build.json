@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "levels-curves-before-after.psd",
-    "bytes": 3455661,
-    "sha256": "b64a387614074a269ca7169341ef552baa736026720bc345bce4e24f075d1f63"
+    "bytes": 3456871,
+    "sha256": "07eec1c70870ed8e6f706accb4a21f8f3b4ee564b8506dba191ec4600870d76f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,58 @@
       640,
       400
     ],
-    "sha256": "aee4da516849e5c7ce0695c50215cf3697837f7aead5a9ef2c4f02a75eac7cfc"
+    "sha256": "b8044f50ed1e6c6c3e955733c285c0867efb385f4b7783390fa2ac7c57cadc41"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 156
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 12,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Before Pill\" forms a visible rectangular backdrop behind \"Before Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:12"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 13,
+          "move": [
+            0,
+            1
+          ]
+        }
+      },
+      "message": "Type layer \"Before Label\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:13"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 14,
+          "visible": false
+        }
+      },
+      "message": "Layer \"After Pill\" forms a visible rectangular backdrop behind \"After Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    }
+  ],
+  "built_ms": 78
 }

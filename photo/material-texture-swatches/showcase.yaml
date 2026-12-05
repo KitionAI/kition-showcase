@@ -27,7 +27,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.addClippingMask, params: { layer: $walnut.layer } }
   - { command: text.add, params: { x: 70, y: 488, text: "Walnut", font: Inter, size: 26, weight: 700, color: "#24211d", name: Walnut Label } }
-  - { command: text.add, params: { x: 510, y: 488, text: "fibers, motion blur", font: Inter, size: 20, color: "#8a8378", align: right, name: Walnut Recipe } }
+  - { command: text.add, params: { x: 510, y: 488, text: "fibers, motion blur", font: Inter, size: 20, color: "#58534d", align: right, name: Walnut Recipe } }
   - { command: shape.add, params: { kind: roundedRect, rect: [580, 150, 440, 300], radii: 16, fill: "#000000", name: Carrara Marble Swatch }, as: marbleS }
   - { command: layer.layerStyle.dropShadow, params: { layer: $marbleS.layer, color: "#3a3128", opacity: 30, distance: 8, size: 18, angle: 90 } }
   - { command: layer.new.layer, params: { name: Carrara Marble }, as: marble }
@@ -43,7 +43,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.addClippingMask, params: { layer: $marble.layer } }
   - { command: text.add, params: { x: 580, y: 488, text: "Carrara Marble", font: Inter, size: 26, weight: 700, color: "#24211d", name: Carrara Marble Label } }
-  - { command: text.add, params: { x: 1020, y: 488, text: "difference clouds", font: Inter, size: 20, color: "#8a8378", align: right, name: Carrara Marble Recipe } }
+  - { command: text.add, params: { x: 1020, y: 488, text: "difference clouds", font: Inter, size: 20, color: "#58534d", align: right, name: Carrara Marble Recipe } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1090, 150, 440, 300], radii: 16, fill: "#000000", name: Kraft Paper Swatch }, as: kraftS }
   - { command: layer.layerStyle.dropShadow, params: { layer: $kraftS.layer, color: "#3a3128", opacity: 30, distance: 8, size: 18, angle: 90 } }
   - { command: layer.new.layer, params: { name: Kraft Paper }, as: kraft }
@@ -54,7 +54,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.addClippingMask, params: { layer: $kraft.layer } }
   - { command: text.add, params: { x: 1090, y: 488, text: "Kraft Paper", font: Inter, size: 26, weight: 700, color: "#24211d", name: Kraft Paper Label } }
-  - { command: text.add, params: { x: 1530, y: 488, text: "noise, texturizer", font: Inter, size: 20, color: "#8a8378", align: right, name: Kraft Paper Recipe } }
+  - { command: text.add, params: { x: 1530, y: 488, text: "noise, texturizer", font: Inter, size: 20, color: "#58534d", align: right, name: Kraft Paper Recipe } }
   - { command: shape.add, params: { kind: roundedRect, rect: [70, 540, 440, 300], radii: 16, fill: "#000000", name: Brushed Steel Swatch }, as: steelS }
   - { command: layer.layerStyle.dropShadow, params: { layer: $steelS.layer, color: "#3a3128", opacity: 30, distance: 8, size: 18, angle: 90 } }
   - { command: layer.new.layer, params: { name: Brushed Steel }, as: steel }
@@ -67,7 +67,7 @@ steps:
   - { command: gradient.fill.add, params: { from: [70, 540], to: [510, 840], stops: [[0, "#ffffff"], [0.5, "#3a3f45"], [1, "#ffffff"]], mode: soft-light, opacity: 80 }, as: sheen }
   - { command: layer.setProps, params: { layer: $sheen.layer, name: Steel Sheen, clipped: true } }
   - { command: text.add, params: { x: 70, y: 878, text: "Brushed Steel", font: Inter, size: 26, weight: 700, color: "#24211d", name: Brushed Steel Label } }
-  - { command: text.add, params: { x: 510, y: 878, text: "streaked noise", font: Inter, size: 20, color: "#8a8378", align: right, name: Brushed Steel Recipe } }
+  - { command: text.add, params: { x: 510, y: 878, text: "streaked noise", font: Inter, size: 20, color: "#58534d", align: right, name: Brushed Steel Recipe } }
   - { command: shape.add, params: { kind: roundedRect, rect: [580, 540, 440, 300], radii: 16, fill: "#000000", name: Concrete Swatch }, as: concreteS }
   - { command: layer.layerStyle.dropShadow, params: { layer: $concreteS.layer, color: "#3a3128", opacity: 30, distance: 8, size: 18, angle: 90 } }
   - { command: layer.new.layer, params: { name: Concrete }, as: concrete }
@@ -79,7 +79,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.addClippingMask, params: { layer: $concrete.layer } }
   - { command: text.add, params: { x: 580, y: 878, text: "Concrete", font: Inter, size: 26, weight: 700, color: "#24211d", name: Concrete Label } }
-  - { command: text.add, params: { x: 1020, y: 878, text: "clouds, noise, speckle grain", font: Inter, size: 20, color: "#8a8378", align: right, name: Concrete Recipe } }
+  - { command: text.add, params: { x: 1020, y: 878, text: "clouds, noise, speckle grain", font: Inter, size: 20, color: "#58534d", align: right, name: Concrete Recipe } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1090, 540, 440, 300], radii: 16, fill: "#000000", name: Cracked Leather Swatch }, as: leatherS }
   - { command: layer.layerStyle.dropShadow, params: { layer: $leatherS.layer, color: "#3a3128", opacity: 30, distance: 8, size: 18, angle: 90 } }
   - { command: layer.new.layer, params: { name: Cracked Leather }, as: leather }
@@ -90,7 +90,7 @@ steps:
   - { command: edit.deselectAll }
   - { command: layer.addClippingMask, params: { layer: $leather.layer } }
   - { command: text.add, params: { x: 1090, y: 878, text: "Cracked Leather", font: Inter, size: 26, weight: 700, color: "#24211d", name: Cracked Leather Label } }
-  - { command: text.add, params: { x: 1530, y: 878, text: "craquelure", font: Inter, size: 20, color: "#8a8378", align: right, name: Cracked Leather Recipe } }
+  - { command: text.add, params: { x: 1530, y: 878, text: "craquelure", font: Inter, size: 20, color: "#58534d", align: right, name: Cracked Leather Recipe } }
   - { command: file.sampleColor, params: { x: 290, y: 300, size: 31 }, as: walnutTone }
   - { command: file.sampleColor, params: { x: 1310, y: 690, size: 31 }, as: leatherTone }
 expected:

@@ -12,7 +12,7 @@ A retro night-concert poster with a striped gradient sun, smoky clouds, a lens f
 | Document | [concert-poster.psd](concert-poster.psd) (5.9 MB) |
 | Contents | 1000 × 1400 px; 18 layers; 6 type layers; 6 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.styles`, `photo.filter.stylize`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 40 commands in 1289 ms |
+| Built by | `kition-photo`: 40 commands in 434 ms |
 
 ## About
 

@@ -12,7 +12,7 @@ A set of four art prints, spring blossom to bare winter branches, each tree draw
 | Document | [four-seasons-tree-prints.psd](four-seasons-tree-prints.psd) (1.3 MB) |
 | Contents | 1600 × 900 px; 21 layers; 4 type layers; 12 shape layers; 4 styled layers |
 | Features | `photo.filter.stylize`, `photo.path.shapes`, `photo.paint.gradients`, `photo.type.point-text` |
-| Built by | `kition-photo`: 81 commands in 871 ms |
+| Built by | `kition-photo`: 81 commands in 196 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 60,
   "document": {
     "name": "mobile-app-login-screen.psd",
-    "bytes": 683691,
-    "sha256": "f3f4aa596014603a3ce079d248342d585f9ca1b70030f8692bf630ab4d400acb"
+    "bytes": 683946,
+    "sha256": "3a472eaabf24af5b0d064b09a4eca98b9dc60875925bd21037dc30d4e2faff18"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,160 @@
       296,
       640
     ],
-    "sha256": "d9f1984e3769ebb4ca37f3115105f80030a1a0f6beda168d3c702f442509b53b"
+    "sha256": "993d8dcc58c0a22f151733092edd9ee396889f60e63b760bbbf4d3e120d6428b"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 209
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 12
+        }
+      },
+      "message": "Type layer \"Subheading\" has local contrast of 3.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:12"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 14,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Email Field\" forms a visible rectangular backdrop behind \"Email Value\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 18,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Password Field\" forms a visible rectangular backdrop behind \"Password Dots\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:18"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 20
+        }
+      },
+      "message": "Type layer \"Show Toggle\" has local contrast of 3.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:20"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 21
+        }
+      },
+      "message": "Type layer \"Forgot Link\" has local contrast of 3.6:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 25
+        }
+      },
+      "message": "Type layer \"Button Label\" has local contrast of 3.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:25"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 29
+        }
+      },
+      "message": "Type layer \"Divider Text\" has local contrast of 3.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:29"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 30,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Passkey Button\" forms a visible rectangular backdrop behind \"Passkey Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:30"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 31,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Magic Link Button\" forms a visible rectangular backdrop behind \"Magic Link Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:31"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 37
+        }
+      },
+      "message": "Type layer \"Footer\" has local contrast of 3.7:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:37"
+      }
+    }
+  ],
+  "built_ms": 74
 }

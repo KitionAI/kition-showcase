@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "neon-noodle-bar-sign.psd",
-    "bytes": 1907725,
-    "sha256": "a2cf4fb37b80e1413fd0bbd17aa5f0de88bba7b66c917046b5a8a5f69fdbe3fe"
+    "bytes": 1907989,
+    "sha256": "bc024b0a594fd9091c78998d7f5f2ceb3c49abd34a902ac815d107c33c10cef5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,30 @@
     "sha256": "16ea580141437373f25b89c9c13b28f0d50f836b0c52dfe08ebe1c176a9b2740"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 147
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#ffffff",
+          "layer": 7
+        }
+      },
+      "message": "Type layer \"Neon Lettering\" has local contrast of 4.3:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Open Late\" has local contrast of 2.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:8"
+      }
+    }
+  ],
+  "built_ms": 58
 }

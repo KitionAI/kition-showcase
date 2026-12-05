@@ -13,20 +13,20 @@ description: |
 document: { name: saas-pricing-table.psd, width: 1600, height: 1000 }
 steps:
   - { command: layer.newFillLayer.solidColor, params: { color: "#f6f5fb" }, as: page }
-  - { command: text.add, params: { x: 800, y: 118, text: PRICING, font: Inter, size: 15, weight: 600, tracking: 300, color: "#6d4aff", align: center, name: Eyebrow } }
+  - { command: text.add, params: { x: 800, y: 118, text: PRICING, font: Inter, size: 15, weight: 600, tracking: 300, color: "#481cff", align: center, name: Eyebrow } }
   - { command: text.add, params: { x: 800, y: 182, text: Plans that grow with your studio, font: Inter, size: 50, weight: 600, color: "#15122b", align: center, name: Heading } }
-  - { command: text.add, params: { x: 800, y: 226, text: "Start free. Upgrade when your team does. Cancel any time.", font: Inter, size: 20, color: "#5d5a73", align: center, name: Subheading } }
+  - { command: text.add, params: { x: 800, y: 226, text: "Start free. Upgrade when your team does. Cancel any time.", font: Inter, size: 20, color: "#504d63", align: center, name: Subheading } }
   - { command: shape.add, params: { kind: roundedRect, rect: [660, 262, 280, 52], radii: 26, fill: "#e9e6f5", name: Billing Toggle } }
   - { command: shape.add, params: { kind: roundedRect, rect: [666, 268, 132, 40], radii: 20, fill: "#ffffff", name: Toggle Thumb }, as: thumb }
   - { command: layer.layerStyle.dropShadow, params: { layer: $thumb.layer, color: "#2b1d6b", opacity: 15, distance: 2, size: 6, angle: 90 } }
   - { command: text.add, params: { x: 732, y: 294, text: Monthly, font: Inter, size: 16, weight: 600, color: "#15122b", align: center, name: Toggle Monthly } }
-  - { command: text.add, params: { x: 868, y: 294, text: "Yearly −20%", font: Inter, size: 16, weight: 500, color: "#5d5a73", align: center, name: Toggle Yearly } }
+  - { command: text.add, params: { x: 868, y: 294, text: "Yearly −20%", font: Inter, size: 16, weight: 500, color: "#504d63", align: center, name: Toggle Yearly } }
   - { command: shape.add, params: { kind: roundedRect, rect: [170, 360, 380, 560], radii: 24, fill: "#ffffff", stroke: { width: 1, color: "#e4e0f2", align: inside }, name: "Starter Card" }, as: card0 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $card0.layer, color: "#2b1d6b", opacity: 8, distance: 8, size: 24, angle: 90 } }
   - { command: text.add, params: { x: 206, y: 424, text: "Starter", font: Inter, size: 24, weight: 600, color: "#15122b", name: "Starter Name" } }
-  - { command: text.add, params: { x: 206, y: 454, text: "For trying things out", font: Inter, size: 16, color: "#5d5a73", name: "Starter Blurb" } }
+  - { command: text.add, params: { x: 206, y: 454, text: "For trying things out", font: Inter, size: 16, color: "#504d63", name: "Starter Blurb" } }
   - { command: text.add, params: { x: 206, y: 538, text: "$$0 /month", font: Inter, size: 60, weight: 600, color: "#15122b", name: "Starter Price" }, as: price0 }
-  - { command: text.setStyle, params: { layer: $price0.layer, range: [2, 9], size: 18, weight: 500, color: "#5d5a73" } }
+  - { command: text.setStyle, params: { layer: $price0.layer, range: [2, 9], size: 18, weight: 500, color: "#504d63" } }
   - { command: shape.add, params: { kind: line, from: [206, 572], to: [514, 572], weight: 1, fill: "#ece9f5", name: "Starter Rule" } }
   - { command: text.add, params: { x: 240, y: 618, text: "1 project", font: Inter, size: 17, color: "#15122b", name: "Starter Feature 1" } }
   - { command: text.add, params: { x: 240, y: 662, text: "2 GB of storage", font: Inter, size: 17, color: "#15122b", name: "Starter Feature 2" } }
@@ -55,9 +55,9 @@ steps:
   - { command: shape.add, params: { kind: roundedRect, rect: [1050, 360, 380, 560], radii: 24, fill: "#ffffff", stroke: { width: 1, color: "#e4e0f2", align: inside }, name: "Team Card" }, as: card2 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $card2.layer, color: "#2b1d6b", opacity: 8, distance: 8, size: 24, angle: 90 } }
   - { command: text.add, params: { x: 1086, y: 424, text: "Team", font: Inter, size: 24, weight: 600, color: "#15122b", name: "Team Name" } }
-  - { command: text.add, params: { x: 1086, y: 454, text: "For teams who ship together", font: Inter, size: 16, color: "#5d5a73", name: "Team Blurb" } }
+  - { command: text.add, params: { x: 1086, y: 454, text: "For teams who ship together", font: Inter, size: 16, color: "#504d63", name: "Team Blurb" } }
   - { command: text.add, params: { x: 1086, y: 538, text: "$$59 /month", font: Inter, size: 60, weight: 600, color: "#15122b", name: "Team Price" }, as: price2 }
-  - { command: text.setStyle, params: { layer: $price2.layer, range: [3, 10], size: 18, weight: 500, color: "#5d5a73" } }
+  - { command: text.setStyle, params: { layer: $price2.layer, range: [3, 10], size: 18, weight: 500, color: "#504d63" } }
   - { command: shape.add, params: { kind: line, from: [1086, 572], to: [1394, 572], weight: 1, fill: "#ece9f5", name: "Team Rule" } }
   - { command: text.add, params: { x: 1120, y: 618, text: "Everything in Studio", font: Inter, size: 17, color: "#15122b", name: "Team Feature 1" } }
   - { command: text.add, params: { x: 1120, y: 662, text: "1 TB of shared storage", font: Inter, size: 17, color: "#15122b", name: "Team Feature 2" } }

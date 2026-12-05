@@ -12,8 +12,8 @@
   "commands": 47,
   "document": {
     "name": "moonlit-night-vignette.psd",
-    "bytes": 8031983,
-    "sha256": "63284b5cbbf268b8306c5c3a9afd96eba8b6f1913baf8dd1185d4b875c694fcc"
+    "bytes": 8032103,
+    "sha256": "07736c64193858ed651d0fde1f0671dab8f7610b876d45bc75bdc67999fc14ab"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       400
     ],
-    "sha256": "c20a6a48b7213bb51fcdc936f62c6476f8db72ed650b4380f857dc50220295ea"
+    "sha256": "01d0aab3d37658c6417f5105b18596afeea5d3cbde822a29f22c20af3d5ea358"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2985
+  "built_ms": 884
 }

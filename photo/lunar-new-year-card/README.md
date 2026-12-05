@@ -12,7 +12,7 @@ A red-and-gold Lunar New Year card with hanging lanterns, a diamond year panel, 
 | Document | [lunar-new-year-card.psd](lunar-new-year-card.psd) (1.7 MB) |
 | Contents | 1000 × 1400 px; 26 layers; 6 type layers; 14 shape layers; 1 fill layer; 3 groups; 5 styled layers; 1 mask |
 | Features | `photo.type.point-text`, `photo.type.features`, `photo.layer.styles`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.manage` |
-| Built by | `kition-photo`: 29 commands in 94 ms |
+| Built by | `kition-photo`: 29 commands in 74 ms |
 
 ## About
 

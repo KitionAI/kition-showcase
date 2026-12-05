@@ -15,15 +15,15 @@ steps:
   - { command: layer.newFillLayer.solidColor, params: { color: "#f3f4f7" }, as: page }
   - { command: text.add, params: { x: 80, y: 96, text: Button, font: Inter, size: 44, weight: 600, color: "#101322", name: Title } }
   - { command: shape.add, params: { kind: roundedRect, rect: [238, 62, 74, 32], radii: 16, fill: "#e3e7ff", name: Version Pill } }
-  - { command: text.add, params: { x: 275, y: 84, text: v2.3, font: Inter, size: 15, weight: 600, color: "#3446d4", align: center, name: Version } }
-  - { command: text.add, params: { x: 80, y: 134, text: "Variants × states. Radius 12, height 52, label 17/600. Effects are layer styles.", font: Inter, size: 17, color: "#5b6075", name: Spec Line } }
+  - { command: text.add, params: { x: 275, y: 84, text: v2.3, font: Inter, size: 15, weight: 600, color: "#2838bb", align: center, name: Version } }
+  - { command: text.add, params: { x: 80, y: 134, text: "Variants × states. Radius 12, height 52, label 17/600. Effects are layer styles.", font: Inter, size: 17, color: "#4e5365", name: Spec Line } }
   - { command: shape.add, params: { kind: roundedRect, rect: [60, 180, 1280, 640], radii: 20, fill: "#ffffff", name: Board }, as: board }
   - { command: layer.layerStyle.dropShadow, params: { layer: $board.layer, color: "#1a1f36", opacity: 8, distance: 4, size: 16, angle: 90 } }
-  - { command: text.add, params: { x: 390, y: 240, text: Default, font: Inter, size: 15, weight: 600, tracking: 50, color: "#8a8fa3", align: center, name: "Column Default" } }
-  - { command: text.add, params: { x: 595, y: 240, text: Hover, font: Inter, size: 15, weight: 600, tracking: 50, color: "#8a8fa3", align: center, name: "Column Hover" } }
-  - { command: text.add, params: { x: 800, y: 240, text: Pressed, font: Inter, size: 15, weight: 600, tracking: 50, color: "#8a8fa3", align: center, name: "Column Pressed" } }
-  - { command: text.add, params: { x: 1005, y: 240, text: Focused, font: Inter, size: 15, weight: 600, tracking: 50, color: "#8a8fa3", align: center, name: "Column Focused" } }
-  - { command: text.add, params: { x: 1210, y: 240, text: Disabled, font: Inter, size: 15, weight: 600, tracking: 50, color: "#8a8fa3", align: center, name: "Column Disabled" } }
+  - { command: text.add, params: { x: 390, y: 240, text: Default, font: Inter, size: 15, weight: 600, tracking: 50, color: "#54596b", align: center, name: "Column Default" } }
+  - { command: text.add, params: { x: 595, y: 240, text: Hover, font: Inter, size: 15, weight: 600, tracking: 50, color: "#54596b", align: center, name: "Column Hover" } }
+  - { command: text.add, params: { x: 800, y: 240, text: Pressed, font: Inter, size: 15, weight: 600, tracking: 50, color: "#54596b", align: center, name: "Column Pressed" } }
+  - { command: text.add, params: { x: 1005, y: 240, text: Focused, font: Inter, size: 15, weight: 600, tracking: 50, color: "#54596b", align: center, name: "Column Focused" } }
+  - { command: text.add, params: { x: 1210, y: 240, text: Disabled, font: Inter, size: 15, weight: 600, tracking: 50, color: "#54596b", align: center, name: "Column Disabled" } }
   - { command: shape.add, params: { kind: line, from: [100, 266], to: [1300, 266], weight: 1, fill: "#eceef3", name: Header Rule } }
   - { command: text.add, params: { x: 100, y: 343, text: Primary, font: Inter, size: 18, weight: 600, color: "#101322", name: "Row Primary" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [300, 310, 180, 52], radii: 12, fill: "#3446d4", name: "Primary Default" }, as: b00 }
@@ -55,15 +55,15 @@ steps:
   - { command: text.add, params: { x: 1210, y: 468, text: "Continue", font: Inter, size: 17, weight: 600, color: "#a3a8b8", align: center, name: "Secondary Disabled Label" } }
   - { command: text.add, params: { x: 100, y: 593, text: Ghost, font: Inter, size: 18, weight: 600, color: "#101322", name: "Row Ghost" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [300, 560, 180, 52], radii: 12, fill: "#ffffff", name: "Ghost Default" }, as: b20 }
-  - { command: text.add, params: { x: 390, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#3446d4", align: center, name: "Ghost Default Label" } }
+  - { command: text.add, params: { x: 390, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#2838bb", align: center, name: "Ghost Default Label" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [505, 560, 180, 52], radii: 12, fill: "#eef0ff", name: "Ghost Hover" }, as: b21 }
-  - { command: text.add, params: { x: 595, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#3446d4", align: center, name: "Ghost Hover Label" } }
+  - { command: text.add, params: { x: 595, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#2838bb", align: center, name: "Ghost Hover Label" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [710, 560, 180, 52], radii: 12, fill: "#e1e5ff", name: "Ghost Pressed" }, as: b22 }
   - { command: layer.layerStyle.innerShadow, params: { layer: $b22.layer, color: "#000000", opacity: 25, distance: 2, size: 6, angle: 90 } }
-  - { command: text.add, params: { x: 800, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#3446d4", align: center, name: "Ghost Pressed Label" } }
+  - { command: text.add, params: { x: 800, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#2838bb", align: center, name: "Ghost Pressed Label" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [915, 560, 180, 52], radii: 12, fill: "#ffffff", name: "Ghost Focused" }, as: b23 }
   - { command: layer.layerStyle.stroke, params: { layer: $b23.layer, size: 4, position: outside, color: "#9aa6ff" } }
-  - { command: text.add, params: { x: 1005, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#3446d4", align: center, name: "Ghost Focused Label" } }
+  - { command: text.add, params: { x: 1005, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#2838bb", align: center, name: "Ghost Focused Label" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1120, 560, 180, 52], radii: 12, fill: null, name: "Ghost Disabled" }, as: b24 }
   - { command: text.add, params: { x: 1210, y: 593, text: "Continue", font: Inter, size: 17, weight: 600, color: "#a3a8b8", align: center, name: "Ghost Disabled Label" } }
   - { command: text.add, params: { x: 100, y: 718, text: Destructive, font: Inter, size: 18, weight: 600, color: "#101322", name: "Row Destructive" } }
@@ -80,7 +80,7 @@ steps:
   - { command: text.add, params: { x: 1005, y: 718, text: "Delete", font: Inter, size: 17, weight: 600, color: "#ffffff", align: center, name: "Destructive Focused Label" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1120, 685, 180, 52], radii: 12, fill: "#eceef3", name: "Destructive Disabled" }, as: b34 }
   - { command: text.add, params: { x: 1210, y: 718, text: "Delete", font: Inter, size: 17, weight: 600, color: "#a3a8b8", align: center, name: "Destructive Disabled Label" } }
-  - { command: text.add, params: { x: 80, y: 870, text: "Hover: Drop Shadow · Pressed: Inner Shadow · Focused: 4 px outside Stroke · Disabled: neutral fill, muted label", font: Inter, size: 15, color: "#8a8fa3", name: Legend } }
+  - { command: text.add, params: { x: 80, y: 870, text: "Hover: Drop Shadow · Pressed: Inner Shadow · Focused: 4 px outside Stroke · Disabled: neutral fill, muted label", font: Inter, size: 15, color: "#54596b", name: Legend } }
 expected:
   - actual: inspect
     values:

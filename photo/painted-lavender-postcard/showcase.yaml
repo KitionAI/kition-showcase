@@ -66,10 +66,10 @@ expected:
   - actual: inspect
     values:
       layers: { count: 8 }
-      layers.6: { name: Painting, kind: Smart Object, smartFiltersEnabled: true, smartFilters: { count: 3 } }
-      layers.6.smartFilters.0: { command: filter.gallery.spatter, visible: true }
-      layers.6.smartFilters.1: { command: filter.gallery.fresco, params: { brushSize: 3 } }
-      layers.6.smartFilters.2: { command: filter.gallery.texturizer, params: { texture: canvas } }
+      layers.6: { name: Painting, kind: Object, editableFiltersEnabled: true, editableFilters: { count: 3 } }
+      layers.6.editableFilters.0: { command: filter.gallery.spatter, visible: true }
+      layers.6.editableFilters.1: { command: filter.gallery.fresco, params: { brushSize: 3 } }
+      layers.6.editableFilters.2: { command: filter.gallery.texturizer, params: { texture: canvas } }
       layers.4: { name: Stamp, kind: Shape, effects: { items: { any: { kind: Drop Shadow } } } }
       layers.0: { name: Place, kind: Type, text: { text: the Lavender Coast } }
 diagnostics: []

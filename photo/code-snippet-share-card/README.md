@@ -12,7 +12,7 @@ A syntax-highlighted Rust snippet in a dark editor window, set in JetBrains Mono
 | Document | [code-snippet-share-card.psd](code-snippet-share-card.psd) (1.2 MB) |
 | Contents | 1400 × 1000 px; 10 layers; 3 type layers; 5 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 44 commands in 2551 ms |
+| Built by | `kition-photo`: 44 commands in 1183 ms |
 
 ## About
 
@@ -185,7 +185,7 @@ shadow on a gradient fill layer.
     range:
       - 0
       - 50
-    color: "#6b7394"
+    color: "#8b93b8"
 - command: text.setStyle
   params:
     layer: $code.layer

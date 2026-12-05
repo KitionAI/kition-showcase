@@ -28,7 +28,7 @@ steps:
   - { command: text.add, params: { x: 540, y: 470, text: "“", font: Lora, weight: 700, size: 420, color: "#ffffff", align: center, name: Quote Mark }, as: mark }
   - { command: layer.setProps, params: { layer: $mark.layer, opacity: 0.7 } }
   - { command: text.add, params: { box: [140, 400, 800, 380], text: "You don’t have to see the whole staircase. Just begin with the first quiet step.", font: Lora, italic: true, size: 62, leading: 82, color: "#3b2a4a", align: center, name: Quote }, as: quote }
-  - { command: text.setStyle, params: { layer: $quote.layer, range: [48, 53], color: "#e0663c" } }
+  - { command: text.setStyle, params: { layer: $quote.layer, range: [48, 53], color: "#c4502a" } }
   - { command: shape.add, params: { kind: line, from: [500, 720], to: [580, 720], weight: 3, fill: "#e0663c", name: Divider } }
   - { command: text.add, params: { x: 540, y: 780, text: MORNING NOTES, font: Inter, weight: 700, size: 24, tracking: 400, color: "#3b2a4a", align: center, name: Series } }
   - { command: text.add, params: { x: 540, y: 1000, text: "@slowmornings.journal", font: Inter, weight: 500, size: 24, color: "#7a6a8a", align: center, name: Handle } }

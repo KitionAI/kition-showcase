@@ -12,7 +12,7 @@ A barbecue festival title set ablaze with the Flame render filter run along the 
 | Document | [fire-title-flames.psd](fire-title-flames.psd) (4.1 MB) |
 | Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.filter.stylize`, `photo.type.point-text`, `photo.layer.style-basics`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 24 commands in 1519 ms |
+| Built by | `kition-photo`: 24 commands in 440 ms |
 
 ## About
 

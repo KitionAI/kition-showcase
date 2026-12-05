@@ -12,7 +12,7 @@ A for-sale property flyer with an illustrated modern house hero, a price, a four
 | Document | [real-estate-flyer.psd](real-estate-flyer.psd) (1.8 MB) |
 | Contents | 1000 × 1300 px; 38 layers; 17 type layers; 16 shape layers; 3 groups; 1 styled layer |
 | Features | `photo.path.shapes`, `photo.filter.stylize`, `photo.select.make`, `photo.layer.manage`, `photo.type.point-text`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 49 commands in 772 ms |
+| Built by | `kition-photo`: 49 commands in 205 ms |
 
 ## About
 
@@ -294,7 +294,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     text: 27 Larkspur Avenue, Westbrook
     font: Inter
     size: 28
-    color: "#616e7c"
+    color: "#535f6b"
     name: Address
 - command: text.add
   params:
@@ -389,7 +389,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     weight: 600
     size: 17
     tracking: 250
-    color: "#616e7c"
+    color: "#535f6b"
     align: center
     name: Beds Label
   as: sp2
@@ -414,7 +414,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     weight: 600
     size: 17
     tracking: 250
-    color: "#616e7c"
+    color: "#535f6b"
     align: center
     name: Baths Label
   as: sp4
@@ -439,7 +439,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     weight: 600
     size: 17
     tracking: 250
-    color: "#616e7c"
+    color: "#535f6b"
     align: center
     name: Area Label
   as: sp6
@@ -464,7 +464,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     weight: 600
     size: 17
     tracking: 250
-    color: "#616e7c"
+    color: "#535f6b"
     align: center
     name: Lot Label
   as: sp8

@@ -12,8 +12,8 @@
   "commands": 78,
   "document": {
     "name": "material-texture-swatches.psd",
-    "bytes": 6842400,
-    "sha256": "394a4d2b7e1a4ca5bd3b632e7731d927fb9e981e2f0f1185f9caf00403ac53fe"
+    "bytes": 6842648,
+    "sha256": "6fcad74b611cb471554f060ed11dbd9dbfde56287065cff4c1d5eb76f22b087c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,43 @@
       640,
       400
     ],
-    "sha256": "856ab9a9090d7d62dadd0b6dd04f59f7cb04a50e983700911a66d477e21b40ae"
+    "sha256": "e6f56f953017fdad52a8437d03414467db69838086db910e0b7bb27b68861515"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1377
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 2,
+          "move": [
+            0,
+            2
+          ]
+        }
+      },
+      "message": "Type layer \"Title\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:2"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 3
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 3.3:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    }
+  ],
+  "built_ms": 425
 }

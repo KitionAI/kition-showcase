@@ -12,8 +12,8 @@
   "commands": 36,
   "document": {
     "name": "certificate-of-achievement.psd",
-    "bytes": 1619139,
-    "sha256": "5b556a9e09a02fc1cc237249dbfd9f3491ec448b4cf530b316d115239dcf2671"
+    "bytes": 1619462,
+    "sha256": "237b32df96367ade150445df480400f1d747f50dc25f05e6b9469e995768db5d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,40 @@
       640,
       453
     ],
-    "sha256": "b29c87f9e5c966ec80b48f893783abf9b93fe23c6cb8203dbc5b9cb73f2d6b50"
+    "sha256": "686ccf2b8c63fe2be819892d468471bcf5685c1a37220e353e0ccc72016fe4ee"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 386
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 10
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 3.1:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:10"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 26
+        }
+      },
+      "message": "Type layer \"Seal Year\" has local contrast of 3.7:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:26"
+      }
+    }
+  ],
+  "built_ms": 113
 }

@@ -12,7 +12,7 @@ A wide hero banner for a weekend sale, with a slanted gold panel, a gradient-fil
 | Document | [black-friday-web-banner.psd](black-friday-web-banner.psd) (4.0 MB) |
 | Contents | 1600 × 500 px; 13 layers; 6 type layers; 3 shape layers; 1 fill layer; 1 group; 3 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.type.point-text`, `photo.filter.noise-sharpen`, `photo.layer.manage` |
-| Built by | `kition-photo`: 19 commands in 384 ms |
+| Built by | `kition-photo`: 19 commands in 132 ms |
 
 ## About
 

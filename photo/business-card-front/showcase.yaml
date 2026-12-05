@@ -28,7 +28,7 @@ steps:
   - { command: text.add, params: { x: 190, y: 350, text: NORTHFIELD, font: Inter, weight: 600, size: 22, tracking: 500, color: "#ffffff", align: center, name: Studio } }
   - { command: text.add, params: { x: 190, y: 380, text: LANDSCAPE STUDIO, font: Inter, size: 14, tracking: 450, color: "#9fd3c9", align: center, name: Studio Line } }
   - { command: text.add, params: { x: 450, y: 190, text: Elin Hartwell, font: Lora, weight: 600, size: 58, color: "#12312f", name: Name } }
-  - { command: text.add, params: { x: 452, y: 236, text: Landscape Architect · Partner, font: Inter, size: 23, color: "#3f7d75", name: Role } }
+  - { command: text.add, params: { x: 452, y: 236, text: Landscape Architect · Partner, font: Inter, size: 23, color: "#366c65", name: Role } }
   - { command: shape.add, params: { kind: line, from: [452, 282], to: [532, 282], weight: 3, fill: "#1a6660", name: Rule } }
   - { command: layer.new.group, params: { name: Contact }, as: contact }
   - { command: shape.add, params: { kind: ellipse, rect: [452, 354, 10, 10], fill: "#1a6660", name: Markers }, as: markers }

@@ -8,12 +8,12 @@
     1500,
     1000
   ],
-  "stats": "1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 smart object; 1 styled layer",
+  "stats": "1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 object layer; 1 styled layer",
   "commands": 47,
   "document": {
     "name": "painted-lavender-postcard.psd",
-    "bytes": 16250293,
-    "sha256": "830b4451d0ffcc28381ad293d7d8426011116701ed6dde244c9e681c4b5c9c3a"
+    "bytes": 16250761,
+    "sha256": "5006787df9c2bd627c0ec0e2a81af98841f76b98fe50cddc9623fb0226802e69"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,22 @@
     "sha256": "f52fb437cbf96b42d36b6f576070adbec60fbb1634875a74f3f7cd6eb63e55c5"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 2767
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 13,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Stamp\" forms a visible rectangular backdrop behind \"Stamp Value\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:13"
+      }
+    }
+  ],
+  "built_ms": 846
 }

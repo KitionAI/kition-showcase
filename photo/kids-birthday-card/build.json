@@ -12,8 +12,8 @@
   "commands": 83,
   "document": {
     "name": "kids-birthday-card.psd",
-    "bytes": 1039968,
-    "sha256": "e625d9e2094d21be1e6b1f8f68a2e1e9c706febc23d7826a28c969794d1c7221"
+    "bytes": 1040220,
+    "sha256": "673227c165ba6bba477d8fe54fa22d9a1a1d2c6d3e11ca6c1d71d8201e4c73ad"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,66 @@
       457,
       640
     ],
-    "sha256": "e5db1723654f23bd6c46e6090d841d29186140ff7f04d7d27a1aaac167e2278a"
+    "sha256": "81db1701119e5efc62eece0d4d947c264636fd735c71c36914b2f43ffa7ee572"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1134
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 20
+        }
+      },
+      "message": "Type layer \"Badge Caption\" has local contrast of 3.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:20"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Age\" has local contrast of 1.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 22,
+          "move": [
+            -2,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Headline\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:22"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 22
+        }
+      },
+      "message": "Type layer \"Headline\" has local contrast of 2.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:22"
+      }
+    }
+  ],
+  "built_ms": 267
 }

@@ -12,7 +12,7 @@ One harbor scene cut into six bands, each run through a different filter, from G
 | Document | [filter-strip-comparison.psd](filter-strip-comparison.psd) (3.7 MB) |
 | Contents | 1620 × 1000 px; 15 layers; 12 type layers; 2 shape layers |
 | Features | `photo.filter.blur`, `photo.filter.stylize`, `photo.select.make`, `photo.layer.basics` |
-| Built by | `kition-photo`: 54 commands in 3464 ms |
+| Built by | `kition-photo`: 54 commands in 996 ms |
 
 ## About
 

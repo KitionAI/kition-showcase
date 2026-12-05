@@ -12,7 +12,7 @@ A sign-in screen for a fictional budgeting app at 375 × 812 pt (@2x), with fiel
 | Document | [mobile-app-login-screen.psd](mobile-app-login-screen.psd) (668 KB) |
 | Contents | 750 × 1624 px; 38 layers; 14 type layers; 16 shape layers; 1 fill layer; 6 groups; 3 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 60 commands in 209 ms |
+| Built by | `kition-photo`: 60 commands in 74 ms |
 
 ## About
 
@@ -469,7 +469,7 @@ grouped from selected layers, the other sections are made as groups and filled i
     text: or continue with
     font: Inter
     size: 24
-    color: "#8a8fab"
+    color: "#717799"
     align: center
     name: Divider Text
 - command: shape.add

@@ -12,7 +12,7 @@ A full moon over a pine ridge, with rendered stars and clouds, framed by a vigne
 | Document | [moonlit-night-vignette.psd](moonlit-night-vignette.psd) (7.7 MB) |
 | Contents | 1600 × 1000 px; 10 layers; 4 shape layers; 2 fill layers; 1 styled layer; 2 masks |
 | Features | `photo.layer.mask-basics`, `photo.layer.masks`, `photo.select.make`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 47 commands in 2985 ms |
+| Built by | `kition-photo`: 47 commands in 884 ms |
 
 ## About
 

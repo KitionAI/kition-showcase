@@ -12,8 +12,8 @@
   "commands": 66,
   "document": {
     "name": "bistro-menu.psd",
-    "bytes": 9157479,
-    "sha256": "c66bce16994f0fe46aa7d12bd390913e2ec52db77c6f74ad20a8f667d16dfbc2"
+    "bytes": 9157790,
+    "sha256": "84134a46a719655283127d391dbe3322943b95d0c02b77b50e8e8a6f4e828268"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,55 @@
       453,
       640
     ],
-    "sha256": "0842ebe63d3846283e96402ad4dcabd955ddca769433a5837fa2a4737a99d630"
+    "sha256": "629f3d103678ac75d5b11966b94d4fde405fe712417643a5f011a979fdf961c8"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 506
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Starters Heading\" has local contrast of 3.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 28
+        }
+      },
+      "message": "Type layer \"Mains Heading\" has local contrast of 3.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:28"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 42
+        }
+      },
+      "message": "Type layer \"Desserts Heading\" has local contrast of 3.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:42"
+      }
+    }
+  ],
+  "built_ms": 430
 }

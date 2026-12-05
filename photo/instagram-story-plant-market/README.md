@@ -9,10 +9,10 @@ A vertical story for a weekend plant market, with an arched window, a bezier-lea
 
 | | |
 |---|---|
-| Document | [instagram-story-plant-market.psd](instagram-story-plant-market.psd) (670 KB) |
+| Document | [instagram-story-plant-market.psd](instagram-story-plant-market.psd) (672 KB) |
 | Contents | 900 × 1600 px; 19 layers; 8 type layers; 7 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.layer.style-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 24 commands in 93 ms |
+| Built by | `kition-photo`: 24 commands in 78 ms |
 
 ## About
 
@@ -337,7 +337,7 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
       - 210
     sides: 14
     starRatio: 0.84
-    fill: "#ff7b54"
+    fill: "#d9542c"
     name: Badge
   as: badge
 - command: layer.layerStyle.dropShadow

@@ -12,7 +12,7 @@ A short poem set in Lora on a paragraph text box, with an ink-wash hill, a pale 
 | Document | [night-walk-poem-card.psd](night-walk-poem-card.psd) (590 KB) |
 | Contents | 900 × 1200 px; 11 layers; 4 type layers; 5 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.features`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 12 commands in 72 ms |
+| Built by | `kition-photo`: 12 commands in 69 ms |
 
 ## About
 
@@ -196,7 +196,7 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
     font: Inter
     size: 18
     tracking: 200
-    color: "#7a7166"
+    color: "#5a534c"
     orientation: vertical
     name: Signature
   as: signature

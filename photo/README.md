@@ -68,7 +68,7 @@ Layered images: shapes, type, adjustment and fill layers, styles, masks, filters
 <sub>Photo</sub><br>
 <b><a href="pop-art-posterize-quad/">Pop Art Posterize Quad</a></b><br>
 <sub>A bonsai study repeated four times as smart objects, posterized and recolored per panel with masked Gradient Map layers.</sub><br>
-<sub><i>1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 smart objects; 5 masks</i></sub><br>
+<sub><i>1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 object layers; 5 masks</i></sub><br>
 <code>adjustment-layers</code> <code>posterize</code> <code>gradient-map</code> <code>smart-objects</code> <code>masks</code>
 </td>
 <td width="33%"></td>
@@ -111,7 +111,7 @@ Layered images: shapes, type, adjustment and fill layers, styles, masks, filters
 <sub>Photo</sub><br>
 <b><a href="painted-lavender-postcard/">Painted Lavender Postcard</a></b><br>
 <sub>A vector landscape turned into a gouache-style postcard by three smart filters on one smart object.</sub><br>
-<sub><i>1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 smart object; 1 styled layer</i></sub><br>
+<sub><i>1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 object layer; 1 styled layer</i></sub><br>
 <code>smart-filters</code> <code>smart-objects</code> <code>filters</code> <code>illustration</code> <code>print</code>
 </td>
 <td width="33%"></td>
@@ -211,7 +211,7 @@ Layered images: shapes, type, adjustment and fill layers, styles, masks, filters
 <sub>Photo</sub><br>
 <b><a href="wood-grain-type-clipping/">Wood Grain Type Clipping</a></b><br>
 <sub>A workshop sign whose letters show a wood texture through a clipping mask; the wood is a smart object with editable smart filters.</sub><br>
-<sub><i>1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 smart object; 1 styled layer</i></sub><br>
+<sub><i>1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 object layer; 1 styled layer</i></sub><br>
 <code>clipping-mask</code> <code>smart-filters</code> <code>smart-objects</code> <code>type</code> <code>textures</code>
 </td>
 <td width="33%"></td>

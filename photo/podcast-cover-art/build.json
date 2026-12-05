@@ -12,8 +12,8 @@
   "commands": 43,
   "document": {
     "name": "podcast-cover-art.psd",
-    "bytes": 4773439,
-    "sha256": "8730fbc7f2fc7bcb51d754ec142ef117b5e0576b0de17e0f128018326642af27"
+    "bytes": 4773299,
+    "sha256": "830e402226a9de8a78ce328f51d76a4daff57692765e0eca55cad7b7c82edc4d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,58 @@
       640,
       640
     ],
-    "sha256": "051c1e9894ba9ef0b81992641b6ee215fb338f5a90ded86533735c87daf8bf76"
+    "sha256": "df982c1934c7ac58cf901305512b2dc32f63b8abb8b41c2068413d5dac6664fc"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 2232
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 7
+        }
+      },
+      "message": "Type layer \"Title Line 1\" has local contrast of 3.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 8,
+          "move": [
+            0,
+            -27
+          ]
+        }
+      },
+      "message": "Type layer \"Title Line 2\" enters the 84 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:8"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 9,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Episode Pill\" forms a visible rectangular backdrop behind \"Episode Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:9"
+      }
+    }
+  ],
+  "built_ms": 714
 }

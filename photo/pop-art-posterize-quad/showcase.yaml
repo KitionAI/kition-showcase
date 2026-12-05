@@ -51,12 +51,12 @@ steps:
 expected:
   - actual: inspect
     values:
-      layers: { count: 11, all: { kind: { oneOf: [Shape, Adjustment, Smart Object, Pixel] } } }
+      layers: { count: 11, all: { kind: { oneOf: [Shape, Adjustment, Object, Pixel] } } }
       layers.1: { name: Violet & Lemon, kind: Adjustment, adjustmentKind: gradientMap, hasMask: true }
       layers.4: { name: Magenta & Yellow, kind: Adjustment, adjustmentKind: gradientMap, adjustmentParams: { stops: [[0, "#1b1b3a"], [0.5, "#e6007e"], [1, "#ffe600"]] } }
       layers.5: { name: Posterize, kind: Adjustment, adjustmentKind: posterize, adjustmentParams: { levels: 5 } }
-      layers.6: { name: Motif TR, kind: Smart Object, bounds: [700, 0, 700, 700] }
-      layers.9: { name: Motif TL, kind: Smart Object, bounds: [0, 0, 700, 700] }
+      layers.6: { name: Motif TR, kind: Object, bounds: [700, 0, 700, 700] }
+      layers.9: { name: Motif TL, kind: Object, bounds: [0, 0, 700, 700] }
   - actual: results
     values:
       sunTL.0: { approx: 1, tol: 0.01 }

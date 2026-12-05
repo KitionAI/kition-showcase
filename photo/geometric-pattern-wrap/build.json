@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "geometric-pattern-wrap.psd",
-    "bytes": 803047,
-    "sha256": "1d54b27223d618ba94e089e6d73af01bd041cb10a1f1a17104bdd307812a9aea"
+    "bytes": 803311,
+    "sha256": "2c3577acf45f5a66da064c0997763cff86f55349044d130544801fba0a16d791"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,52 @@
     "sha256": "0dea9e514884144f4ae97772aef62a8c65658172eded6b9b6f64e9ff81f823fb"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 257
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 14,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Label Card\" forms a visible rectangular backdrop behind \"Collection\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 16
+        }
+      },
+      "message": "Type layer \"Sheet\" has local contrast of 3.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 17
+        }
+      },
+      "message": "Type layer \"Specs\" has local contrast of 3.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:17"
+      }
+    }
+  ],
+  "built_ms": 77
 }

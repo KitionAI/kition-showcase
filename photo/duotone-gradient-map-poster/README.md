@@ -12,7 +12,7 @@ A palm-and-sun scene mapped to a two-color indigo and coral duotone with a Gradi
 | Document | [duotone-gradient-map-poster.psd](duotone-gradient-map-poster.psd) (6.9 MB) |
 | Contents | 1100 × 1500 px; 16 layers; 4 type layers; 6 shape layers; 1 adjustment layer; 1 fill layer; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.type.point-text`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 28 commands in 1057 ms |
+| Built by | `kition-photo`: 28 commands in 409 ms |
 
 ## About
 

@@ -12,7 +12,7 @@ Square podcast artwork with a halftone-textured gradient, a dark disc, a gradien
 | Document | [podcast-cover-art.psd](podcast-cover-art.psd) (4.6 MB) |
 | Contents | 1400 × 1400 px; 10 layers; 4 type layers; 3 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.styles`, `photo.filter.stylize`, `photo.type.point-text` |
-| Built by | `kition-photo`: 43 commands in 2232 ms |
+| Built by | `kition-photo`: 43 commands in 714 ms |
 
 ## About
 

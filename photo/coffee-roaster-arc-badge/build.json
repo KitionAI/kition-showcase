@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "coffee-roaster-arc-badge.psd",
-    "bytes": 836316,
-    "sha256": "7be7e6caaad487bd10971d22f4e21ad5e70dcb73e6ab87bb3832166bd4afa309"
+    "bytes": 836571,
+    "sha256": "262dee68863da698c8b1fbc539093f9a0c17100f628230ecae49bc2040ee1224"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       640
     ],
-    "sha256": "35041ec19f133e840f6300be77f1cc76082b7a3593e4020e19bed72861b874fa"
+    "sha256": "1fbe92dfb0ac76903add0c8e887e1182a9b2399deba5d8114a7f9bc667c15e16"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 189
+  "built_ms": 65
 }

@@ -21,9 +21,9 @@ steps:
   - { command: layer.newFillLayer.solidColor, params: { color: "#d8bb92" }, as: tone }
   - { command: layer.setProps, params: { layer: $tone.layer, name: Tone, opacity: 0.55 } }
   - { command: text.add, params: { x: 70, y: 130, text: Little Ember, font: Lora, weight: 700, size: 62, color: "#3b2416", name: Brand } }
-  - { command: text.add, params: { x: 74, y: 170, text: COFFEE ROASTERS, font: Inter, weight: 600, size: 18, tracking: 450, color: "#7a2e1c", name: Brand Line } }
+  - { command: text.add, params: { x: 74, y: 170, text: COFFEE ROASTERS, font: Inter, weight: 600, size: 18, tracking: 450, color: "#5a2215", name: Brand Line } }
   - { command: text.add, params: { x: 980, y: 126, text: Loyalty card, font: Lora, italic: true, size: 34, color: "#3b2416", align: right, name: Card Type } }
-  - { command: text.add, params: { x: 980, y: 166, text: "Nº 0318", font: Inter, size: 20, tracking: 100, color: "#5a3a24", align: right, name: Card Number } }
+  - { command: text.add, params: { x: 980, y: 166, text: "Nº 0318", font: Inter, size: 20, tracking: 100, color: "#422b1b", align: right, name: Card Number } }
   - { command: text.add, params: { x: 525, y: 564, text: "Buy nine drinks and the tenth is on us  ·  stamps never expire", font: Inter, weight: 500, size: 21, color: "#3b2416", align: center, name: Terms } }
   - { command: layer.new.group, params: { name: Stamps }, as: stampgroup }
   - { command: shape.add, params: { kind: ellipse, rect: [838.0, 238.0, 124, 124], fill: null, stroke: { width: 3, color: "#5a3a24", dashes: [2, 1.5], cap: round }, name: Empty Stamps }, as: empties }

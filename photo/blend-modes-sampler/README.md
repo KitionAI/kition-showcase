@@ -12,7 +12,7 @@ The same gradient disc over the same texture in twelve blend modes, from Multipl
 | Document | [blend-modes-sampler.psd](blend-modes-sampler.psd) (7.0 MB) |
 | Contents | 1600 × 1200 px; 29 layers; 14 type layers; 13 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.layer.basics`, `photo.path.shapes`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 64 commands in 1823 ms |
+| Built by | `kition-photo`: 64 commands in 380 ms |
 
 ## About
 

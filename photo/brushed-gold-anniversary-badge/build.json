@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "brushed-gold-anniversary-badge.psd",
-    "bytes": 993182,
-    "sha256": "2afff2f6cb454d91ff20e5633d03c4d03d328783f892a86e88e076c46b31fd29"
+    "bytes": 993446,
+    "sha256": "6ab21382d6a640b711132d9b0d857ef918553c30e59c3ef7672ab22d3b836b27"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,23 @@
     "sha256": "5676cf33537899e66ff64de5d8ee7dcabb4f8c804843405d168e0a25a01eccb8"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 134
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Numerals\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:6"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "message": "Type layer \"Ribbon Text\" has local contrast of 3.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:9"
+      }
+    }
+  ],
+  "built_ms": 48
 }

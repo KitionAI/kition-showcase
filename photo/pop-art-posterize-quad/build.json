@@ -8,12 +8,12 @@
     1400,
     1400
   ],
-  "stats": "1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 smart objects; 5 masks",
+  "stats": "1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 object layers; 5 masks",
   "commands": 36,
   "document": {
     "name": "pop-art-posterize-quad.psd",
-    "bytes": 5243114,
-    "sha256": "56b0727135afad7dfbc1409ef5781b83e2a5c10682f70f437827fdf0e86492d6"
+    "bytes": 5243582,
+    "sha256": "611177e447fa59489d4fae847e897622cb7a815d4afd1f50a0fff04964e1b0c0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 803
+  "built_ms": 210
 }

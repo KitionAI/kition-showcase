@@ -12,7 +12,7 @@ A hazy desert scene corrected with Levels, Curves and Vibrance layers masked to 
 | Document | [levels-curves-before-after.psd](levels-curves-before-after.psd) (3.3 MB) |
 | Contents | 1600 × 1000 px; 15 layers; 2 type layers; 7 shape layers; 3 adjustment layers; 2 fill layers; 4 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.select.make` |
-| Built by | `kition-photo`: 23 commands in 156 ms |
+| Built by | `kition-photo`: 23 commands in 78 ms |
 
 ## About
 

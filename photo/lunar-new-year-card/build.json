@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "lunar-new-year-card.psd",
-    "bytes": 1758964,
-    "sha256": "d1970ecd7926cbd99789e168816b939f81e764c3aca1bf05f32a683dcca4e656"
+    "bytes": 1759068,
+    "sha256": "7526b9af653fcb044fa527678d02f0097eaf5f170c0af005cb69b33b30ac1ff5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,22 @@
     "sha256": "8b900c49147e7209196982342759534b6aa62db72a016664f5953679c6ac0b03"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 94
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 21
+        }
+      },
+      "message": "Type layer \"Year Numerals\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    }
+  ],
+  "built_ms": 74
 }

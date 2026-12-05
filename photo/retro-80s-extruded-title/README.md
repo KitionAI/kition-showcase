@@ -12,7 +12,7 @@ A synthwave title card whose 3D extrusion is five stacked Drop Shadows on one li
 | Document | [retro-80s-extruded-title.psd](retro-80s-extruded-title.psd) (1.3 MB) |
 | Contents | 1400 × 900 px; 8 layers; 2 type layers; 4 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.type.point-text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 22 commands in 196 ms |
+| Built by | `kition-photo`: 22 commands in 79 ms |
 
 ## About
 

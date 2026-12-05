@@ -12,8 +12,8 @@
   "commands": 25,
   "document": {
     "name": "book-launch-rich-text.psd",
-    "bytes": 824627,
-    "sha256": "41aa07d677b80695fe5569c66dd2b7b95c06b9e05f3a34f13f6b5c300c1da4fc"
+    "bytes": 824891,
+    "sha256": "9828e7f0798d9bd656f8136d654ba171f9b0330c26c7df777e41c74cc79cf8dd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,22 @@
     "sha256": "168b3725a5d2d79d28455ec0bdeeb74e84c18df48c25cc6a0c64cc878f21ed36"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 604
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Invitation\" has local contrast of 3.5:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    }
+  ],
+  "built_ms": 159
 }

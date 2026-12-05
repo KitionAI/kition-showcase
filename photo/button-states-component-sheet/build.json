@@ -12,8 +12,8 @@
   "commands": 69,
   "document": {
     "name": "button-states-component-sheet.psd",
-    "bytes": 803341,
-    "sha256": "3c91b65e442f4eae61d703aeba19e214f95686e57f987a256c7685a1365090d2"
+    "bytes": 803653,
+    "sha256": "77e6cff58e93c0b099bbfeed555ed2bda20feb08c4dc80020efb6207ad35ffd6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,343 @@
       640,
       421
     ],
-    "sha256": "3566581fcda86b25e32be557557047ceff2bdcecd1065bdc1ed8033a794cbae6"
+    "sha256": "28ba9f29007683195b84123ce1225580f4806331b00942ce501b38c685323e91"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 203
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 4,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Version Pill\" forms a visible rectangular backdrop behind \"Version\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:4"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 7,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Board\" forms a visible rectangular backdrop behind \"Column Default\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:7"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 15,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Primary Default\" forms a visible rectangular backdrop behind \"Primary Default Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 17,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Primary Hover\" forms a visible rectangular backdrop behind \"Primary Hover Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:17"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 19,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Primary Pressed\" forms a visible rectangular backdrop behind \"Primary Pressed Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:19"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 21,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Primary Focused\" forms a visible rectangular backdrop behind \"Primary Focused Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 23,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Primary Disabled\" forms a visible rectangular backdrop behind \"Primary Disabled Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:23"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 24
+        }
+      },
+      "message": "Type layer \"Primary Disabled Label\" has local contrast of 2.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:24"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 28,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Secondary Hover\" forms a visible rectangular backdrop behind \"Secondary Hover Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:28"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 30,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Secondary Pressed\" forms a visible rectangular backdrop behind \"Secondary Pressed Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:30"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 34,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Secondary Disabled\" forms a visible rectangular backdrop behind \"Secondary Disabled Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:34"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 35
+        }
+      },
+      "message": "Type layer \"Secondary Disabled Label\" has local contrast of 2.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:35"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 39,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Ghost Hover\" forms a visible rectangular backdrop behind \"Ghost Hover Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:39"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 41,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Ghost Pressed\" forms a visible rectangular backdrop behind \"Ghost Pressed Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:41"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 46
+        }
+      },
+      "message": "Type layer \"Ghost Disabled Label\" has local contrast of 2.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:46"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 48,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Destructive Default\" forms a visible rectangular backdrop behind \"Destructive Default Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:48"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 50,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Destructive Hover\" forms a visible rectangular backdrop behind \"Destructive Hover Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:50"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 52,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Destructive Pressed\" forms a visible rectangular backdrop behind \"Destructive Pressed Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:52"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 54,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Destructive Focused\" forms a visible rectangular backdrop behind \"Destructive Focused Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:54"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 56,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Destructive Disabled\" forms a visible rectangular backdrop behind \"Destructive Disabled Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:56"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 57
+        }
+      },
+      "message": "Type layer \"Destructive Disabled Label\" has local contrast of 2.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:57"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 58,
+          "move": [
+            0,
+            -10
+          ]
+        }
+      },
+      "message": "Type layer \"Legend\" enters the 56 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:58"
+      }
+    }
+  ],
+  "built_ms": 89
 }

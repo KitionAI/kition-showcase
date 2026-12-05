@@ -12,7 +12,7 @@ A printed dinner menu on fibre-textured paper, with serif headings, dotted price
 | Document | [bistro-menu.psd](bistro-menu.psd) (8.7 MB) |
 | Contents | 1000 × 1414 px; 51 layers; 31 type layers; 13 shape layers; 1 fill layer; 4 groups; 1 mask |
 | Features | `photo.type.point-text`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.manage`, `photo.layer.solid-fill` |
-| Built by | `kition-photo`: 66 commands in 506 ms |
+| Built by | `kition-photo`: 66 commands in 430 ms |
 
 ## About
 
@@ -118,7 +118,7 @@ Each course is its own group of names, leaders, prices and notes.
     weight: 500
     size: 18
     tracking: 400
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     align: center
     name: Tagline
   as: m2
@@ -168,7 +168,7 @@ Each course is its own group of names, leaders, prices and notes.
     font: Lora
     italic: true
     size: 28
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     align: center
     name: Season
   as: m6
@@ -251,7 +251,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: basil oil, toasted hazelnuts, sourdough crisp
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 1
   as: d1
 - command: text.add
@@ -311,7 +311,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: mint crème fraîche, lemon zest
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 2
   as: d2
 - command: text.add
@@ -371,7 +371,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: cornichons, shallot, quail egg yolk
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 3
   as: d3
 - command: layer.new.group
@@ -453,7 +453,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: smoked aubergine, pomegranate, flatbread
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 4
   as: d4
 - command: text.add
@@ -513,7 +513,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: fennel, saffron broth, aioli
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 5
   as: d5
 - command: text.add
@@ -573,7 +573,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: aged parmesan, thyme butter
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 6
   as: d6
 - command: layer.new.group
@@ -655,7 +655,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: blood orange, mascarpone
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 7
   as: d7
 - command: text.add
@@ -715,7 +715,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: sea salt, almond tuile
     font: Inter
     size: 19
-    color: "#7a6a4f"
+    color: "#5a4e3a"
     name: Note 8
   as: d8
 - command: text.add
@@ -725,7 +725,7 @@ Each course is its own group of names, leaders, prices and notes.
     text: Please tell your server about any allergies · A discretionary 12% service charge applies
     font: Inter
     size: 16
-    color: "#8c7d61"
+    color: "#594f3d"
     align: center
     name: Footer
   as: footer

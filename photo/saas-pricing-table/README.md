@@ -12,7 +12,7 @@ A three-tier pricing section for a web page, with a highlighted middle plan, a b
 | Document | [saas-pricing-table.psd](saas-pricing-table.psd) (1.1 MB) |
 | Contents | 1600 × 1000 px; 49 layers; 32 type layers; 15 shape layers; 1 fill layer; 4 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.styles`, `photo.type.point-text` |
-| Built by | `kition-photo`: 56 commands in 327 ms |
+| Built by | `kition-photo`: 56 commands in 98 ms |
 
 ## About
 
@@ -49,7 +49,7 @@ style, and each card's checkmarks are a single stroked path.
     size: 15
     weight: 600
     tracking: 300
-    color: "#6d4aff"
+    color: "#481cff"
     align: center
     name: Eyebrow
 - command: text.add
@@ -70,7 +70,7 @@ style, and each card's checkmarks are a single stroked path.
     text: Start free. Upgrade when your team does. Cancel any time.
     font: Inter
     size: 20
-    color: "#5d5a73"
+    color: "#504d63"
     align: center
     name: Subheading
 - command: shape.add
@@ -123,7 +123,7 @@ style, and each card's checkmarks are a single stroked path.
     font: Inter
     size: 16
     weight: 500
-    color: "#5d5a73"
+    color: "#504d63"
     align: center
     name: Toggle Yearly
 - command: shape.add
@@ -167,7 +167,7 @@ style, and each card's checkmarks are a single stroked path.
     text: For trying things out
     font: Inter
     size: 16
-    color: "#5d5a73"
+    color: "#504d63"
     name: Starter Blurb
 - command: text.add
   params:
@@ -188,7 +188,7 @@ style, and each card's checkmarks are a single stroked path.
       - 9
     size: 18
     weight: 500
-    color: "#5d5a73"
+    color: "#504d63"
 - command: shape.add
   params:
     kind: line
@@ -568,7 +568,7 @@ style, and each card's checkmarks are a single stroked path.
     text: For teams who ship together
     font: Inter
     size: 16
-    color: "#5d5a73"
+    color: "#504d63"
     name: Team Blurb
 - command: text.add
   params:
@@ -589,7 +589,7 @@ style, and each card's checkmarks are a single stroked path.
       - 10
     size: 18
     weight: 500
-    color: "#5d5a73"
+    color: "#504d63"
 - command: shape.add
   params:
     kind: line

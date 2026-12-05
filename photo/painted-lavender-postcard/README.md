@@ -10,9 +10,9 @@ A vector landscape turned into a gouache-style postcard by three smart filters o
 | | |
 |---|---|
 | Document | [painted-lavender-postcard.psd](painted-lavender-postcard.psd) (15.5 MB) |
-| Contents | 1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 smart object; 1 styled layer |
+| Contents | 1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 object layer; 1 styled layer |
 | Features | `photo.filter.editable`, `photo.layer.object-layers`, `photo.filter.gallery`, `photo.path.shapes` |
-| Built by | `kition-photo`: 47 commands in 2767 ms |
+| Built by | `kition-photo`: 47 commands in 846 ms |
 
 ## About
 
@@ -26,10 +26,10 @@ and a caption make it a postcard.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.6`: `{"name":"Painting","kind":"Smart Object","smartFiltersEnabled":true,"smartFilters":{"count":3}}`
-- `inspect.layers.6.smartFilters.0`: `{"command":"filter.gallery.spatter","visible":true}`
-- `inspect.layers.6.smartFilters.1`: `{"command":"filter.gallery.fresco","params":{"brushSize":3}}`
-- `inspect.layers.6.smartFilters.2`: `{"command":"filter.gallery.texturizer","params":{"texture":"canvas"}}`
+- `inspect.layers.6`: `{"name":"Painting","kind":"Object","editableFiltersEnabled":true,"editableFilters":{"count":3}}`
+- `inspect.layers.6.editableFilters.0`: `{"command":"filter.gallery.spatter","visible":true}`
+- `inspect.layers.6.editableFilters.1`: `{"command":"filter.gallery.fresco","params":{"brushSize":3}}`
+- `inspect.layers.6.editableFilters.2`: `{"command":"filter.gallery.texturizer","params":{"texture":"canvas"}}`
 - `inspect.layers.4`: `{"name":"Stamp","kind":"Shape","effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
 - `inspect.layers.0`: `{"name":"Place","kind":"Type","text":{"text":"the Lavender Coast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)

@@ -12,7 +12,7 @@ Twelve rounded-square app icons for a fictional suite, with gradient fills, soft
 | Document | [app-icon-grid.psd](app-icon-grid.psd) (789 KB) |
 | Contents | 1200 × 900 px; 55 layers; 14 type layers; 39 shape layers; 1 fill layer; 12 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.paint.gradients`, `photo.layer.style-basics`, `photo.layer.basics` |
-| Built by | `kition-photo`: 72 commands in 62 ms |
+| Built by | `kition-photo`: 72 commands in 284 ms |
 
 ## About
 

@@ -41,25 +41,25 @@ steps:
   - { command: text.add, params: { x: 314, y: 178, text: "Revenue", font: Inter, size: 16, weight: 500, color: "#52514e", name: "KPI Revenue Label" } }
   - { command: text.add, params: { x: 314, y: 228, text: "$$84.2k", font: Inter, size: 38, weight: 600, color: "#0b0b0b", name: "KPI Revenue Value" } }
   - { command: text.add, params: { x: 314, y: 260, text: "▲ 12.4%  vs last period", font: Inter, size: 14, weight: 500, color: "#52514e", name: "KPI Revenue Delta" }, as: kd0 }
-  - { command: text.setStyle, params: { layer: $kd0.layer, range: [0, 7], color: "#0ca30c", weight: 600 } }
+  - { command: text.setStyle, params: { layer: $kd0.layer, range: [0, 7], color: "#086b08", weight: 600 } }
   - { command: shape.add, params: { kind: roundedRect, rect: [610, 140, 300, 140], radii: 14, fill: "#fcfcfb", name: "KPI Orders" }, as: kpi1 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $kpi1.layer, color: "#1d2433", opacity: 8, distance: 2, size: 8, angle: 90 } }
   - { command: text.add, params: { x: 634, y: 178, text: "Orders", font: Inter, size: 16, weight: 500, color: "#52514e", name: "KPI Orders Label" } }
   - { command: text.add, params: { x: 634, y: 228, text: "1,284", font: Inter, size: 38, weight: 600, color: "#0b0b0b", name: "KPI Orders Value" } }
   - { command: text.add, params: { x: 634, y: 260, text: "▲ 6.1%  vs last period", font: Inter, size: 14, weight: 500, color: "#52514e", name: "KPI Orders Delta" }, as: kd1 }
-  - { command: text.setStyle, params: { layer: $kd1.layer, range: [0, 6], color: "#0ca30c", weight: 600 } }
+  - { command: text.setStyle, params: { layer: $kd1.layer, range: [0, 6], color: "#086b08", weight: 600 } }
   - { command: shape.add, params: { kind: roundedRect, rect: [930, 140, 300, 140], radii: 14, fill: "#fcfcfb", name: "KPI Avg. order" }, as: kpi2 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $kpi2.layer, color: "#1d2433", opacity: 8, distance: 2, size: 8, angle: 90 } }
   - { command: text.add, params: { x: 954, y: 178, text: "Avg. order", font: Inter, size: 16, weight: 500, color: "#52514e", name: "KPI Avg. order Label" } }
   - { command: text.add, params: { x: 954, y: 228, text: "$$65.60", font: Inter, size: 38, weight: 600, color: "#0b0b0b", name: "KPI Avg. order Value" } }
   - { command: text.add, params: { x: 954, y: 260, text: "▲ 5.9%  vs last period", font: Inter, size: 14, weight: 500, color: "#52514e", name: "KPI Avg. order Delta" }, as: kd2 }
-  - { command: text.setStyle, params: { layer: $kd2.layer, range: [0, 6], color: "#0ca30c", weight: 600 } }
+  - { command: text.setStyle, params: { layer: $kd2.layer, range: [0, 6], color: "#086b08", weight: 600 } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1250, 140, 300, 140], radii: 14, fill: "#fcfcfb", name: "KPI Refund rate" }, as: kpi3 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $kpi3.layer, color: "#1d2433", opacity: 8, distance: 2, size: 8, angle: 90 } }
   - { command: text.add, params: { x: 1274, y: 178, text: "Refund rate", font: Inter, size: 16, weight: 500, color: "#52514e", name: "KPI Refund rate Label" } }
   - { command: text.add, params: { x: 1274, y: 228, text: "1.8%", font: Inter, size: 38, weight: 600, color: "#0b0b0b", name: "KPI Refund rate Value" } }
   - { command: text.add, params: { x: 1274, y: 260, text: "▼ 0.4 pt  lower is better", font: Inter, size: 14, weight: 500, color: "#52514e", name: "KPI Refund rate Delta" }, as: kd3 }
-  - { command: text.setStyle, params: { layer: $kd3.layer, range: [0, 8], color: "#0ca30c", weight: 600 } }
+  - { command: text.setStyle, params: { layer: $kd3.layer, range: [0, 8], color: "#086b08", weight: 600 } }
   - { command: shape.add, params: { kind: roundedRect, rect: [290, 310, 900, 640], radii: 14, fill: "#fcfcfb", name: Revenue Card }, as: chartCard }
   - { command: layer.layerStyle.dropShadow, params: { layer: $chartCard.layer, color: "#1d2433", opacity: 8, distance: 2, size: 8, angle: 90 } }
   - { command: text.add, params: { x: 322, y: 356, text: Weekly revenue, font: Inter, size: 20, weight: 600, color: "#0b0b0b", name: Chart Title } }
@@ -68,20 +68,20 @@ steps:
   - { command: text.add, params: { x: 960, y: 356, text: This year, font: Inter, size: 14, color: "#52514e", name: Legend This Year } }
   - { command: shape.add, params: { kind: roundedRect, rect: [1050, 344, 12, 12], radii: 3, fill: "#eb6834", name: Legend Swatch Last Year } }
   - { command: text.add, params: { x: 1070, y: 356, text: Last year, font: Inter, size: 14, color: "#52514e", name: Legend Last Year } }
-  - { command: text.add, params: { x: 356, y: 885, text: "0", font: Inter, size: 13, color: "#898781", align: right, name: "Y Tick 0" } }
-  - { command: text.add, params: { x: 356, y: 738.333, text: "5", font: Inter, size: 13, color: "#898781", align: right, name: "Y Tick 5" } }
-  - { command: text.add, params: { x: 356, y: 591.667, text: "10", font: Inter, size: 13, color: "#898781", align: right, name: "Y Tick 10" } }
-  - { command: text.add, params: { x: 356, y: 445, text: "15", font: Inter, size: 13, color: "#898781", align: right, name: "Y Tick 15" } }
+  - { command: text.add, params: { x: 356, y: 885, text: "0", font: Inter, size: 13, color: "#575652", align: right, name: "Y Tick 0" } }
+  - { command: text.add, params: { x: 356, y: 738.333, text: "5", font: Inter, size: 13, color: "#575652", align: right, name: "Y Tick 5" } }
+  - { command: text.add, params: { x: 356, y: 591.667, text: "10", font: Inter, size: 13, color: "#575652", align: right, name: "Y Tick 10" } }
+  - { command: text.add, params: { x: 356, y: 445, text: "15", font: Inter, size: 13, color: "#575652", align: right, name: "Y Tick 15" } }
   - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 1, color: "#ecebe8" }, name: Gridlines, path: { subpaths: [{ closed: false, knots: [[370, 733.333], [1150, 733.333]] }, { closed: false, knots: [[370, 586.667], [1150, 586.667]] }, { closed: false, knots: [[370, 440], [1150, 440]] }] } } }
   - { command: shape.add, params: { kind: line, from: [370, 880], to: [1150, 880], weight: 1, fill: "#c9c8c3", name: Baseline } }
-  - { command: text.add, params: { x: 418.75, y: 906, text: "W1", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W1" } }
-  - { command: text.add, params: { x: 516.25, y: 906, text: "W2", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W2" } }
-  - { command: text.add, params: { x: 613.75, y: 906, text: "W3", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W3" } }
-  - { command: text.add, params: { x: 711.25, y: 906, text: "W4", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W4" } }
-  - { command: text.add, params: { x: 808.75, y: 906, text: "W5", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W5" } }
-  - { command: text.add, params: { x: 906.25, y: 906, text: "W6", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W6" } }
-  - { command: text.add, params: { x: 1003.75, y: 906, text: "W7", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W7" } }
-  - { command: text.add, params: { x: 1101.25, y: 906, text: "W8", font: Inter, size: 13, color: "#898781", align: center, name: "X Tick W8" } }
+  - { command: text.add, params: { x: 418.75, y: 906, text: "W1", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W1" } }
+  - { command: text.add, params: { x: 516.25, y: 906, text: "W2", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W2" } }
+  - { command: text.add, params: { x: 613.75, y: 906, text: "W3", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W3" } }
+  - { command: text.add, params: { x: 711.25, y: 906, text: "W4", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W4" } }
+  - { command: text.add, params: { x: 808.75, y: 906, text: "W5", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W5" } }
+  - { command: text.add, params: { x: 906.25, y: 906, text: "W6", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W6" } }
+  - { command: text.add, params: { x: 1003.75, y: 906, text: "W7", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W7" } }
+  - { command: text.add, params: { x: 1101.25, y: 906, text: "W8", font: Inter, size: 13, color: "#575652", align: center, name: "X Tick W8" } }
   - { command: shape.add, params: { kind: roundedRect, rect: [419.75, 668.8, 30, 211.2], radii: [4, 4, 0, 0], fill: "#eb6834", name: "Bars Last Year" }, as: BarsLastYear }
   - { command: shape.add, params: { kind: roundedRect, rect: [517.25, 648.267, 30, 231.733], radii: [4, 4, 0, 0], addTo: $BarsLastYear.layer, op: combine } }
   - { command: shape.add, params: { kind: roundedRect, rect: [614.75, 633.6, 30, 246.4], radii: [4, 4, 0, 0], addTo: $BarsLastYear.layer, op: combine } }

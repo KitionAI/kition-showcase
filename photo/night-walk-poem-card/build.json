@@ -12,8 +12,8 @@
   "commands": 12,
   "document": {
     "name": "night-walk-poem-card.psd",
-    "bytes": 604099,
-    "sha256": "1ea7784ae9a9cfc917fad8adcb278200756d0048295abb7b6b7a38e2ce37608b"
+    "bytes": 604217,
+    "sha256": "8d110d5026d13a6ee89490184737815190af90b79d7bc6072026b3767609d846"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,25 @@
       480,
       640
     ],
-    "sha256": "72ab693a8483123334b143bb3da4d2d33526481d9e52ac6a08e6b1b9c92baa96"
+    "sha256": "6ff06f1e92ea65841761febcf1fe231173fb4d8c78842400b18247ab127c433d"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 72
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 10,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Seal\" forms a visible rectangular backdrop behind \"Seal Text\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:10"
+      }
+    }
+  ],
+  "built_ms": 69
 }

@@ -12,8 +12,8 @@
   "commands": 72,
   "document": {
     "name": "app-icon-grid.psd",
-    "bytes": 808102,
-    "sha256": "97e1fbcd1a7ddd2296271bd9b68a38ed210506cddf6cca39f4f848823ad3ea77"
+    "bytes": 808366,
+    "sha256": "7cee2d59eed7a78b488d588a369cdad70ca5a81f7ff933f6af520b6f9b918145"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,37 @@
     "sha256": "8f43b0d26d2cd81b5c6d88c22b951349207b91dd0988f4e51abcb741e309cc07"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 62
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 30
+        }
+      },
+      "message": "Type layer \"Budget Glyph\" has local contrast of 2.9:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:30"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 40,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Planner Page\" forms a visible rectangular backdrop behind \"Planner Glyph\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:40"
+      }
+    }
+  ],
+  "built_ms": 284
 }

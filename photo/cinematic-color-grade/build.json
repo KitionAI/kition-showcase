@@ -12,8 +12,8 @@
   "commands": 37,
   "document": {
     "name": "cinematic-color-grade.psd",
-    "bytes": 8329736,
-    "sha256": "977cc0d44d2e30aa3a4ff5bebde7f31afb67f7d2e34123e30795e6a8eff7b2c2"
+    "bytes": 8330565,
+    "sha256": "100196f863d1654eef54f925bb9aa9a954c2c93d5782ea51ff888dfc1db10568"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,28 @@
       640,
       360
     ],
-    "sha256": "f2e8e75e6d49289656cd6617d095d94aee9364c40de3975b3345471aa9a6f2de"
+    "sha256": "63e55740d5194b6d90fdd16dab456d95a73631c19b0b76b4076c3480415d2587"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1500
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 16,
+          "move": [
+            0,
+            -7
+          ]
+        }
+      },
+      "message": "Type layer \"Title\" enters the 54 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    }
+  ],
+  "built_ms": 497
 }

@@ -12,8 +12,8 @@
   "commands": 112,
   "document": {
     "name": "sales-analytics-dashboard.psd",
-    "bytes": 1268675,
-    "sha256": "3c54259cded634e318bb6fb75746b20087527b5b793ab1712cba247cb0733f9e"
+    "bytes": 1268967,
+    "sha256": "6b951ffc8c3877fbfb9b5b497163cbf525373fd45c73cff5b3c8cb930a54543c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,166 @@
       640,
       400
     ],
-    "sha256": "a70ecc94f701af5f5a67c527494cbb3714f7d1340619808042fee2779cd6c543"
+    "sha256": "e75134c6e97914591fb89e2e3aa86cc2bcfe10f770f3dfce718a71450662ea82"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 744
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 5,
+          "move": [
+            0,
+            13
+          ]
+        }
+      },
+      "message": "Type layer \"Logo Word\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:5"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 6,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Nav Active\" forms a visible rectangular backdrop behind \"Nav Overview\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:6"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 19,
+          "move": [
+            0,
+            7
+          ]
+        }
+      },
+      "message": "Type layer \"Page Title\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:19"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 21,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Range Picker\" forms a visible rectangular backdrop behind \"Range Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 24,
+          "visible": false
+        }
+      },
+      "message": "Layer \"KPI Revenue\" forms a visible rectangular backdrop behind \"KPI Revenue Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:24"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 28,
+          "visible": false
+        }
+      },
+      "message": "Layer \"KPI Orders\" forms a visible rectangular backdrop behind \"KPI Orders Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:28"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 32,
+          "visible": false
+        }
+      },
+      "message": "Layer \"KPI Avg. order\" forms a visible rectangular backdrop behind \"KPI Avg. order Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:32"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 36,
+          "visible": false
+        }
+      },
+      "message": "Layer \"KPI Refund rate\" forms a visible rectangular backdrop behind \"KPI Refund rate Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:36"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 40,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Revenue Card\" forms a visible rectangular backdrop behind \"Chart Title\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:40"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 64,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Channels Card\" forms a visible rectangular backdrop behind \"Channels Title\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:64"
+      }
+    }
+  ],
+  "built_ms": 195
 }

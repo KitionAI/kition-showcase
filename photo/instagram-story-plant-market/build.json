@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "instagram-story-plant-market.psd",
-    "bytes": 685890,
-    "sha256": "52226d26391c7d400593a19aad9fff346359b5439f4985d67a4b396944b59eeb"
+    "bytes": 688227,
+    "sha256": "cfdeb698e5703c670a753b3afc36a0cda7738f3c608cf441a6a4a751de75de46"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,100 @@
       360,
       640
     ],
-    "sha256": "68166a69a955acaa92119ff2d17fcb6350a9c42973f8a98c0daec97ea4312824"
+    "sha256": "64f30c3a8847c092388e2148526a506cf3566e5892afceab4320d7a6c400cec2"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 93
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 3
+        }
+      },
+      "message": "Type layer \"When\" has local contrast of 4.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 4
+        }
+      },
+      "message": "Type layer \"Title Script\" has local contrast of 3.1:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:4"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Badge Line 1\" has local contrast of 4.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 15
+        }
+      },
+      "message": "Type layer \"Badge Line 2\" has local contrast of 4.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 17,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Button\" forms a visible rectangular backdrop behind \"Button Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:17"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 19
+        }
+      },
+      "message": "Type layer \"Handle\" has local contrast of 3.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:19"
+      }
+    }
+  ],
+  "built_ms": 78
 }

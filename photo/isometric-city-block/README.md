@@ -12,7 +12,7 @@ A tiny isometric town of towers, a cafe, a shop, trees and a road, every face a 
 | Document | [isometric-city-block.psd](isometric-city-block.psd) (5.2 MB) |
 | Contents | 1600 × 1000 px; 55 layers; 42 shape layers; 1 fill layer; 11 groups; 5 styled layers |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.layer.basics` |
-| Built by | `kition-photo`: 75 commands in 388 ms |
+| Built by | `kition-photo`: 75 commands in 94 ms |
 
 ## About
 

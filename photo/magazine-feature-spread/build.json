@@ -12,8 +12,8 @@
   "commands": 20,
   "document": {
     "name": "magazine-feature-spread.psd",
-    "bytes": 1014062,
-    "sha256": "063c1cef2fb004a7de4337d24e197e09ede2cad70483f804be20c10e9524fb7b"
+    "bytes": 1014492,
+    "sha256": "f795a4fb46b3f25263aad7f8e49b92229ca63ee39360f0da0b5142481ff12753"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,115 @@
       640,
       400
     ],
-    "sha256": "e2cb1ba7b291fcfb3687aef89593071aab7b7a0384bba16b5184d960ba88567e"
+    "sha256": "c4d1308d45c1fd03cdbb6d0bd388b0bf40605e3e38f17bc92d7aef0aaa695808"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 287
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 10,
+          "move": [
+            0,
+            -15
+          ]
+        }
+      },
+      "message": "Type layer \"Caption\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:10"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 11,
+          "move": [
+            -8,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Headline\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:11"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 15,
+          "move": [
+            -1,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Column 2\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 17
+        }
+      },
+      "message": "Type layer \"Pull Quote\" has local contrast of 3.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:17"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 18,
+          "move": [
+            0,
+            -15
+          ]
+        }
+      },
+      "message": "Type layer \"Folio\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:18"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 19,
+          "move": [
+            0,
+            -16
+          ]
+        }
+      },
+      "message": "Type layer \"Running Foot\" enters the 60 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:19"
+      }
+    }
+  ],
+  "built_ms": 109
 }

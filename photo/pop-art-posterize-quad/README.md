@@ -10,9 +10,9 @@ A bonsai study repeated four times as smart objects, posterized and recolored pe
 | | |
 |---|---|
 | Document | [pop-art-posterize-quad.psd](pop-art-posterize-quad.psd) (5.0 MB) |
-| Contents | 1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 smart objects; 5 masks |
+| Contents | 1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 object layers; 5 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.object-layers`, `photo.layer.mask-basics` |
-| Built by | `kition-photo`: 36 commands in 803 ms |
+| Built by | `kition-photo`: 36 commands in 210 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ three-ink palette, screen-print style.
 
 ## Checks
 
-- `inspect.layers`: `{"count":11,"all":{"kind":{"oneOf":["Shape","Adjustment","Smart Object","Pixel"]}}}`
+- `inspect.layers`: `{"count":11,"all":{"kind":{"oneOf":["Shape","Adjustment","Object","Pixel"]}}}`
 - `inspect.layers.1`: `{"name":"Violet & Lemon","kind":"Adjustment","adjustmentKind":"gradientMap","hasMask":true}`
 - `inspect.layers.4`: `{"name":"Magenta & Yellow","kind":"Adjustment","adjustmentKind":"gradientMap","adjustmentParams":{"stops":[[0,"#1b1b3a"],[0.5,"#e6007e"],[1,"#ffe600"]]}}`
 - `inspect.layers.5`: `{"name":"Posterize","kind":"Adjustment","adjustmentKind":"posterize","adjustmentParams":{"levels":5}}`
-- `inspect.layers.6`: `{"name":"Motif TR","kind":"Smart Object","bounds":[700,0,700,700]}`
-- `inspect.layers.9`: `{"name":"Motif TL","kind":"Smart Object","bounds":[0,0,700,700]}`
+- `inspect.layers.6`: `{"name":"Motif TR","kind":"Object","bounds":[700,0,700,700]}`
+- `inspect.layers.9`: `{"name":"Motif TL","kind":"Object","bounds":[0,0,700,700]}`
 - `results.sunTL.0`: `{"approx":1,"tol":0.01}`
 - `results.sunTL.1`: `{"approx":0.902,"tol":0.01}`
 - `results.sunTL.2`: `{"max":0.01}`

@@ -12,8 +12,8 @@
   "commands": 26,
   "document": {
     "name": "double-exposure-portrait.psd",
-    "bytes": 3423648,
-    "sha256": "e385715a252c29ba1f320f40f454e08fc95f5af114be54afbb1dacb46c6c1091"
+    "bytes": 3423868,
+    "sha256": "278bfe4e012a43df117d48c1c8444f4663c94085c730c587b74379310ac70896"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,25 @@
       503,
       640
     ],
-    "sha256": "c3b2bf1fdddefe461de270bb1c0f011556ea47122534b4cfd951acf6725a5e18"
+    "sha256": "dc736c4badf4e71f2ecd4ea6e2d0edffaf56b6d5345e000ef115da7a709a70d6"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 493
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 13
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 3.6:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:13"
+      }
+    }
+  ],
+  "built_ms": 172
 }

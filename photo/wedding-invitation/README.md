@@ -12,7 +12,7 @@ A formal ivory invitation in Lora with a gold double frame, corner diamonds and 
 | Document | [wedding-invitation.psd](wedding-invitation.psd) (1.0 MB) |
 | Contents | 1000 × 1400 px; 22 layers; 11 type layers; 7 shape layers; 1 fill layer; 2 groups; 1 styled layer; 1 mask |
 | Features | `photo.type.point-text`, `photo.path.shapes`, `photo.layer.styles`, `photo.layer.manage`, `photo.layer.solid-fill` |
-| Built by | `kition-photo`: 29 commands in 325 ms |
+| Built by | `kition-photo`: 29 commands in 79 ms |
 
 ## About
 
@@ -766,7 +766,7 @@ centred ampersand in gold.
     weight: 500
     size: 19
     tracking: 400
-    color: "#7d6a45"
+    color: "#6c5b3b"
     align: center
     name: Opening
   as: w1

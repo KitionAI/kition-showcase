@@ -12,7 +12,7 @@ A flat-style landscape of layered ridges, a glowing sun, drifting mist and a sti
 | Document | [mountain-sunset-illustration.psd](mountain-sunset-illustration.psd) (4.2 MB) |
 | Contents | 1600 × 1000 px; 16 layers; 12 shape layers; 3 fill layers; 1 styled layer |
 | Features | `photo.path.shapes`, `photo.paint.gradients`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 22 commands in 228 ms |
+| Built by | `kition-photo`: 22 commands in 91 ms |
 
 ## About
 

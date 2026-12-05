@@ -60,7 +60,7 @@ steps:
   - { command: layer.moveTo, params: { layer: $options.layer, target: $signIn.layer, position: above } }
   - { command: shape.add, params: { kind: line, from: [64, 1240], to: [250, 1240], weight: 2, fill: "#dfe2ef", name: Divider Left } }
   - { command: shape.add, params: { kind: line, from: [500, 1240], to: [686, 1240], weight: 2, fill: "#dfe2ef", name: Divider Right } }
-  - { command: text.add, params: { x: 375, y: 1249, text: or continue with, font: Inter, size: 24, color: "#8a8fab", align: center, name: Divider Text } }
+  - { command: text.add, params: { x: 375, y: 1249, text: or continue with, font: Inter, size: 24, color: "#717799", align: center, name: Divider Text } }
   - { command: shape.add, params: { kind: roundedRect, rect: [64, 1300, 298, 100], radii: 22, fill: "#ffffff", stroke: { width: 2, color: "#dfe2ef", align: inside }, name: Passkey Button } }
   - { command: shape.add, params: { kind: roundedRect, rect: [388, 1300, 298, 100], radii: 22, fill: "#ffffff", stroke: { width: 2, color: "#dfe2ef", align: inside }, name: Magic Link Button } }
   - { command: shape.add, params: { kind: ellipse, rect: [118, 1334, 28, 28], fill: null, stroke: { width: 4, color: "#11142d" }, name: Key Icon }, as: key }

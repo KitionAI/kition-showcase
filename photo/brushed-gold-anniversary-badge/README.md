@@ -12,7 +12,7 @@ A metal anniversary emblem whose gold comes entirely from stacked Gradient Overl
 | Document | [brushed-gold-anniversary-badge.psd](brushed-gold-anniversary-badge.psd) (970 KB) |
 | Contents | 1000 × 1000 px; 9 layers; 4 type layers; 3 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 134 ms |
+| Built by | `kition-photo`: 23 commands in 48 ms |
 
 ## About
 

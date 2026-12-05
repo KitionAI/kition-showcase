@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "mountain-sunset-illustration.psd",
-    "bytes": 4432378,
-    "sha256": "238025abf5958ce0944d6866899d5067e9e4de5c951a36116b5299523fc67220"
+    "bytes": 4432642,
+    "sha256": "a35631b7f4cb435ec5d3b1ad579174f44d6f01af407188c165b1a2d689a6e385"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 228
+  "built_ms": 91
 }

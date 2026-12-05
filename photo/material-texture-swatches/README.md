@@ -12,7 +12,7 @@ Six procedural materials (walnut, marble, kraft paper, brushed steel, concrete, 
 | Document | [material-texture-swatches.psd](material-texture-swatches.psd) (6.5 MB) |
 | Contents | 1600 × 1000 px; 28 layers; 14 type layers; 6 shape layers; 1 fill layer; 6 styled layers |
 | Features | `photo.filter.noise-sharpen`, `photo.filter.gallery`, `photo.filter.blur`, `photo.layer.mask-basics` |
-| Built by | `kition-photo`: 78 commands in 1377 ms |
+| Built by | `kition-photo`: 78 commands in 425 ms |
 
 ## About
 
@@ -129,7 +129,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: fibers, motion blur
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Walnut Recipe
 - command: shape.add
@@ -212,7 +212,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: difference clouds
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Carrara Marble Recipe
 - command: shape.add
@@ -282,7 +282,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: noise, texturizer
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Kraft Paper Recipe
 - command: shape.add
@@ -373,7 +373,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: streaked noise
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Brushed Steel Recipe
 - command: shape.add
@@ -445,7 +445,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: clouds, noise, speckle grain
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Concrete Recipe
 - command: shape.add
@@ -514,7 +514,7 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     text: craquelure
     font: Inter
     size: 20
-    color: "#8a8378"
+    color: "#58534d"
     align: right
     name: Cracked Leather Recipe
 - command: file.sampleColor

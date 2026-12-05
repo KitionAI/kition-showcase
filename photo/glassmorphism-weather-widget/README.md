@@ -12,7 +12,7 @@ A frosted-glass weather card over blurred colour blobs, made with a clipped blur
 | Document | [glassmorphism-weather-widget.psd](glassmorphism-weather-widget.psd) (3.6 MB) |
 | Contents | 1200 × 900 px; 28 layers; 14 type layers; 9 shape layers; 2 fill layers; 2 styled layers; 2 masks |
 | Features | `photo.layer.styles`, `photo.layer.masks`, `photo.filter.blur`, `photo.layer.basics` |
-| Built by | `kition-photo`: 48 commands in 1546 ms |
+| Built by | `kition-photo`: 48 commands in 319 ms |
 
 ## About
 

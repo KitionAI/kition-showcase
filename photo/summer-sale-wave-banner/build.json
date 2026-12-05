@@ -12,8 +12,8 @@
   "commands": 64,
   "document": {
     "name": "summer-sale-wave-banner.psd",
-    "bytes": 1473132,
-    "sha256": "985cba81a7e908866a9ea3e96a842a6414a663ef92446a40cc49ccf741f4ce14"
+    "bytes": 1473236,
+    "sha256": "e757fa1b40945cf3bb6605cedcda80532bcb23245308de8388e41dbb40cd6878"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,52 @@
     "sha256": "bb850465904ddf4cf87d851c9009abb1b2ecd585cb0c999e8153b512e01d829a"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 898
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 12
+        }
+      },
+      "message": "Type layer \"Kicker\" has local contrast of 3.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:12"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 14
+        }
+      },
+      "message": "Type layer \"Discount\" has local contrast of 4.2:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:14"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 15,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Online Pill\" forms a visible rectangular backdrop behind \"Online Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:15"
+      }
+    }
+  ],
+  "built_ms": 301
 }

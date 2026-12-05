@@ -12,8 +12,8 @@
   "commands": 59,
   "document": {
     "name": "novel-book-cover.psd",
-    "bytes": 1391385,
-    "sha256": "abc003f74d590efd8c9bde8da58f0188d4f26ed3c97fe4c9f0faadde79061daa"
+    "bytes": 1391649,
+    "sha256": "245169f99b17f355afc2581341e402adadcd65163985dd56ba009e5df2e66791"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       427,
       640
     ],
-    "sha256": "cd1994db552b3425b0a36ece9f9fbe13d5f685ab8d6744d1003f4e169c20f613"
+    "sha256": "4f7b2a9c84576716fad3ab7de17b4b5150387d2c9ba5ccb93fd6ed1c315425b8"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 1390
+  "built_ms": 332
 }

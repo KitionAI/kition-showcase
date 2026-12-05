@@ -12,7 +12,7 @@ One woven texture shown in four colorways, each made by a Hue/Saturation layer m
 | Document | [fabric-colorway-variants.psd](fabric-colorway-variants.psd) (7.2 MB) |
 | Contents | 1600 × 1000 px; 16 layers; 10 type layers; 1 shape layer; 3 adjustment layers; 1 styled layer; 3 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.filter.gallery` |
-| Built by | `kition-photo`: 34 commands in 1349 ms |
+| Built by | `kition-photo`: 34 commands in 455 ms |
 
 ## About
 
@@ -217,7 +217,7 @@ change a layer's hue to try another colorway without touching the texture.
     font: Inter
     size: 22
     tracking: 80
-    color: "#8a8279"
+    color: "#58534d"
     name: Code 1
 - command: text.add
   params:
@@ -236,7 +236,7 @@ change a layer's hue to try another colorway without touching the texture.
     font: Inter
     size: 22
     tracking: 80
-    color: "#8a8279"
+    color: "#58534d"
     name: Code 2
 - command: text.add
   params:
@@ -255,7 +255,7 @@ change a layer's hue to try another colorway without touching the texture.
     font: Inter
     size: 22
     tracking: 80
-    color: "#8a8279"
+    color: "#58534d"
     name: Code 3
 - command: text.add
   params:
@@ -274,7 +274,7 @@ change a layer's hue to try another colorway without touching the texture.
     font: Inter
     size: 22
     tracking: 80
-    color: "#8a8279"
+    color: "#58534d"
     name: Code 4
 - command: file.sampleColor
   params:

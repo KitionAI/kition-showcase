@@ -12,7 +12,7 @@ An admit-one conference ticket with notched edges, a dashed perforation, a tear-
 | Document | [conference-ticket.psd](conference-ticket.psd) (830 KB) |
 | Contents | 1500 × 600 px; 26 layers; 17 type layers; 4 shape layers; 1 fill layer; 3 groups; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.layer.style-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 59 commands in 303 ms |
+| Built by | `kition-photo`: 59 commands in 105 ms |
 
 ## About
 
@@ -220,7 +220,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     weight: 600
     size: 16
     tracking: 300
-    color: "#8a8296"
+    color: "#4b4753"
     name: Doors Label
   as: e4
 - command: text.add
@@ -243,7 +243,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     weight: 600
     size: 16
     tracking: 300
-    color: "#8a8296"
+    color: "#4b4753"
     name: Venue Label
   as: e6
 - command: text.add
@@ -266,7 +266,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     weight: 600
     size: 16
     tracking: 300
-    color: "#8a8296"
+    color: "#4b4753"
     name: Seat Label
   as: e8
 - command: text.add
@@ -287,7 +287,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     text: Non-transferable · Please bring this ticket to the entrance
     font: Inter
     size: 18
-    color: "#8a8296"
+    color: "#4b4753"
     name: Terms
   as: e10
 - command: shape.add
@@ -329,7 +329,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     weight: 600
     size: 16
     tracking: 300
-    color: "#8a8296"
+    color: "#4b4753"
     align: center
     name: Stub Label
   as: s1

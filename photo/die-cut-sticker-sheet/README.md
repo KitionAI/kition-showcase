@@ -9,10 +9,10 @@ A plant-shop sticker sheet where every sticker gets the same white die-cut borde
 
 | | |
 |---|---|
-| Document | [die-cut-sticker-sheet.psd](die-cut-sticker-sheet.psd) (515 KB) |
+| Document | [die-cut-sticker-sheet.psd](die-cut-sticker-sheet.psd) (521 KB) |
 | Contents | 1200 × 900 px; 13 layers; 5 type layers; 6 shape layers; 1 fill layer; 7 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 151 ms |
+| Built by | `kition-photo`: 23 commands in 62 ms |
 
 ## About
 
@@ -53,7 +53,7 @@ sheet.
       - 380
       - 220
     radii: 70
-    fill: "#ff7a5c"
+    fill: "#d94f30"
     name: Bubble Sticker
   as: bubble
 - command: shape.add

@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "fire-title-flames.psd",
-    "bytes": 4287885,
-    "sha256": "7ffb1a6c5f60e50321ac4ab6b5797aca2f7d91c697482791ebbad3a078bbf92d"
+    "bytes": 4288149,
+    "sha256": "d77ecc2b8e6cb9a66591a17432ef53bb79f99046ac7f43ce2cc85ecb6473bf93"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,22 @@
     "sha256": "f0cb8b59c23da0fcdc392755f330dff42be191f793bfb64407bafaa748109b36"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1519
+  "diagnostics": [
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 3
+        }
+      },
+      "message": "Type layer \"Headline\" has local contrast of 1.0:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    }
+  ],
+  "built_ms": 440
 }

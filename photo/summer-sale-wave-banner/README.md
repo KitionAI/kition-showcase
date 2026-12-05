@@ -12,7 +12,7 @@ A wide e-commerce banner with a red rising sun over a pattern of overlapping wav
 | Document | [summer-sale-wave-banner.psd](summer-sale-wave-banner.psd) (1.4 MB) |
 | Contents | 1500 × 600 px; 17 layers; 5 type layers; 9 shape layers; 1 fill layer; 1 group; 2 masks |
 | Features | `photo.path.shapes`, `photo.type.point-text`, `photo.type.styles`, `photo.layer.mask-basics`, `photo.layer.manage`, `photo.select.make` |
-| Built by | `kition-photo`: 64 commands in 898 ms |
+| Built by | `kition-photo`: 64 commands in 301 ms |
 
 ## About
 

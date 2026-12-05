@@ -12,8 +12,8 @@
   "commands": 28,
   "document": {
     "name": "recipe-card-fractions.psd",
-    "bytes": 957351,
-    "sha256": "58096c23b4169d4087685d5cab42a0e1aa208331c499505f39a68bc7a2f6f89c"
+    "bytes": 962156,
+    "sha256": "ecc8d647d456013150f277de27c7e83d78b28bb3f8a8f4e158213d19d1aca4b7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,55 @@
       640,
       480
     ],
-    "sha256": "074bc5f76fa9e550f75caa6cf751dc9b95bdf568924261995ec0d800765d5d7d"
+    "sha256": "58aa25bff968d2fc30877237b8db8d1e342c39b11874b778e0a66f76fc1e61f5"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 343
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 4,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Art Panel\" forms a visible rectangular backdrop behind \"Yield\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:4"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 3,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Card\" forms a visible rectangular backdrop behind \"Eyebrow\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:3"
+      }
+    },
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 21,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Note Box\" forms a visible rectangular backdrop behind \"Note\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:21"
+      }
+    }
+  ],
+  "built_ms": 96
 }

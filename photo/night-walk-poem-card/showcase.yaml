@@ -20,7 +20,7 @@ steps:
   - { command: shape.add, params: { kind: ellipse, rect: [140, 150, 120, 120], fill: "#d8cfbd", name: Moon } }
   - { command: text.add, params: { x: 140, y: 430, text: Walking Home, font: Lora, weight: 600, size: 64, color: "#2a2723", name: Title } }
   - { command: text.add, params: { x: 140, y: 476, box: [140, 476, 620, 300], size: 32, font: Lora, leading: 60, color: "#2a2723", name: Poem, text: "Wind moves through the bamboo hill,\nmoonlight rests on the stone bridge.\nFar off, someone is walking home;\none lamp in the window, still awake." }, as: poem }
-  - { command: text.add, params: { x: 770, y: 110, text: "WINTER 2026 · C. R.", font: Inter, size: 18, tracking: 200, color: "#7a7166", orientation: vertical, name: Signature }, as: signature }
+  - { command: text.add, params: { x: 770, y: 110, text: "WINTER 2026 · C. R.", font: Inter, size: 18, tracking: 200, color: "#5a534c", orientation: vertical, name: Signature }, as: signature }
   - { command: shape.add, params: { kind: roundedRect, rect: [742, 376, 56, 56], radii: 5, fill: "#b8322a", name: Seal }, as: seal }
   - { command: text.add, params: { x: 770, y: 413, text: CR, font: Lora, weight: 700, size: 24, color: "#f6e9e2", align: center, name: Seal Text } }
   - { command: text.info, params: { layer: $poem.layer }, as: poemInfo }

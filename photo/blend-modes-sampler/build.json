@@ -12,8 +12,8 @@
   "commands": 64,
   "document": {
     "name": "blend-modes-sampler.psd",
-    "bytes": 7366498,
-    "sha256": "591a7682e239756bf195fb96ed6ceefea44a4211bb5f7174d705c31f579aad2f"
+    "bytes": 7367002,
+    "sha256": "24d620ffac6f1b92968c8845ea8edebee22c62f93c5c5a55435682c55fb78737"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,115 @@
       640,
       480
     ],
-    "sha256": "5f080fabb09dd874fede22494a4d53646dd632c4e415cfaa806f22991c639f47"
+    "sha256": "a816480340ea9e15e93637c266a20c371914b16623db84929ed9c9e3dd0370c1"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 1823
+  "diagnostics": [
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 18,
+          "move": [
+            6,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Label Normal\" enters the 72 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:18"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 22,
+          "move": [
+            7,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Label Soft Light\" enters the 72 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:22"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 26,
+          "move": [
+            6,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Label Difference\" enters the 72 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:26"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 30,
+          "move": [
+            9,
+            19
+          ]
+        }
+      },
+      "message": "Type layer \"Title\" enters the 72 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:30"
+      }
+    },
+    {
+      "code": "photo.text-outside-safe-area",
+      "fix": {
+        "command": "text.edit",
+        "params": {
+          "layer": 31,
+          "move": [
+            -11,
+            0
+          ]
+        }
+      },
+      "message": "Type layer \"Subtitle\" enters the 72 px safe margin. Inset its lettering from the canvas edges.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:31"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 31
+        }
+      },
+      "message": "Type layer \"Subtitle\" has local contrast of 3.8:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:31"
+      }
+    }
+  ],
+  "built_ms": 380
 }

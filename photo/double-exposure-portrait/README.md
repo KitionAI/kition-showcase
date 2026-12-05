@@ -12,7 +12,7 @@ A forest at dusk seen through a profile silhouette, built from layers clipped to
 | Document | [double-exposure-portrait.psd](double-exposure-portrait.psd) (3.3 MB) |
 | Contents | 1100 × 1400 px; 13 layers; 2 type layers; 7 shape layers; 2 fill layers |
 | Features | `photo.layer.mask-basics`, `photo.path.shapes`, `photo.paint.gradients`, `photo.type.point-text` |
-| Built by | `kition-photo`: 26 commands in 493 ms |
+| Built by | `kition-photo`: 26 commands in 172 ms |
 
 ## About
 

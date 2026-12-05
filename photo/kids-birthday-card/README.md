@@ -12,7 +12,7 @@ A cheerful seventh-birthday card front with arched headline type, balloons, a bi
 | Document | [kids-birthday-card.psd](kids-birthday-card.psd) (1016 KB) |
 | Contents | 1000 × 1400 px; 23 layers; 4 type layers; 14 shape layers; 1 fill layer; 3 groups; 3 styled layers; 1 mask |
 | Features | `photo.type.text`, `photo.path.shapes`, `photo.layer.styles`, `photo.layer.style-basics`, `photo.layer.manage` |
-| Built by | `kition-photo`: 83 commands in 1134 ms |
+| Built by | `kition-photo`: 83 commands in 267 ms |
 
 ## About
 

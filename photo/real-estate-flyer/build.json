@@ -12,8 +12,8 @@
   "commands": 49,
   "document": {
     "name": "real-estate-flyer.psd",
-    "bytes": 1891819,
-    "sha256": "37fb7dde2956f0497eb5a25bb3f0a468296f484763ce39ef2e2b095a004b383c"
+    "bytes": 1892147,
+    "sha256": "c51e59aafb5615143f299bd3ada3ee1f493f8c958941414c5facd3db5400d03e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,70 @@
       492,
       640
     ],
-    "sha256": "5b7f0921d0b2b6c375cfcaa25daf5e60686b2ef1958359c410c89d33af0235fe"
+    "sha256": "2cff6ffea3b589224d021702eedbcbef542876e2123ca8ef5aac71a54b3d4789"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 772
+  "diagnostics": [
+    {
+      "code": "photo.hard-edged-scrim",
+      "fix": {
+        "command": "layer.setProps",
+        "params": {
+          "layer": 16,
+          "visible": false
+        }
+      },
+      "message": "Layer \"Sale Tag\" forms a visible rectangular backdrop behind \"Sale Label\". Widen its fade or replace it with a full-width gradient.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:16"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 17
+        }
+      },
+      "message": "Type layer \"Sale Label\" has local contrast of 3.7:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:17"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 20
+        }
+      },
+      "message": "Type layer \"Price\" has local contrast of 3.4:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:20"
+      }
+    },
+    {
+      "code": "photo.text-low-contrast",
+      "fix": {
+        "command": "text.setStyle",
+        "params": {
+          "color": "#000000",
+          "layer": 34
+        }
+      },
+      "message": "Type layer \"Initials\" has local contrast of 3.7:1 against its backdrop (target 4.5:1). Increase type opacity, change the text color or add a local scrim.",
+      "severity": "warning",
+      "target": {
+        "path": "layer:34"
+      }
+    }
+  ],
+  "built_ms": 205
 }

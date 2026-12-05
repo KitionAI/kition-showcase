@@ -39,13 +39,13 @@ steps:
   - { command: layer.setProps, params: { layer: $ochre.layer, name: Ochre, clipped: true } }
   - { command: edit.deselectAll }
   - { command: text.add, params: { x: 100, y: 850, text: Terracotta, font: Lora, size: 34, color: "#2d2a26", name: Name 1 } }
-  - { command: text.add, params: { x: 100, y: 890, text: "LN-01", font: Inter, size: 22, tracking: 80, color: "#8a8279", name: Code 1 } }
+  - { command: text.add, params: { x: 100, y: 890, text: "LN-01", font: Inter, size: 22, tracking: 80, color: "#58534d", name: Code 1 } }
   - { command: text.add, params: { x: 460, y: 850, text: Sage, font: Lora, size: 34, color: "#2d2a26", name: Name 2 } }
-  - { command: text.add, params: { x: 460, y: 890, text: "LN-02", font: Inter, size: 22, tracking: 80, color: "#8a8279", name: Code 2 } }
+  - { command: text.add, params: { x: 460, y: 890, text: "LN-02", font: Inter, size: 22, tracking: 80, color: "#58534d", name: Code 2 } }
   - { command: text.add, params: { x: 820, y: 850, text: Indigo, font: Lora, size: 34, color: "#2d2a26", name: Name 3 } }
-  - { command: text.add, params: { x: 820, y: 890, text: "LN-03", font: Inter, size: 22, tracking: 80, color: "#8a8279", name: Code 3 } }
+  - { command: text.add, params: { x: 820, y: 890, text: "LN-03", font: Inter, size: 22, tracking: 80, color: "#58534d", name: Code 3 } }
   - { command: text.add, params: { x: 1180, y: 850, text: Ochre, font: Lora, size: 34, color: "#2d2a26", name: Name 4 } }
-  - { command: text.add, params: { x: 1180, y: 890, text: "LN-04", font: Inter, size: 22, tracking: 80, color: "#8a8279", name: Code 4 } }
+  - { command: text.add, params: { x: 1180, y: 890, text: "LN-04", font: Inter, size: 22, tracking: 80, color: "#58534d", name: Code 4 } }
   - { command: file.sampleColor, params: { x: 260, y: 530, size: 31 }, as: terracotta }
   - { command: file.sampleColor, params: { x: 980, y: 530, size: 31 }, as: indigoSample }
 expected:

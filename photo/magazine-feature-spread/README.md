@@ -9,10 +9,10 @@ A travel feature with an illustrated opener, a serif headline and two justified,
 
 | | |
 |---|---|
-| Document | [magazine-feature-spread.psd](magazine-feature-spread.psd) (990 KB) |
+| Document | [magazine-feature-spread.psd](magazine-feature-spread.psd) (991 KB) |
 | Contents | 1600 × 1000 px; 19 layers; 9 type layers; 8 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.path.shapes` |
-| Built by | `kition-photo`: 20 commands in 287 ms |
+| Built by | `kition-photo`: 20 commands in 109 ms |
 
 ## About
 
@@ -206,7 +206,7 @@ illustration on the left page is made of gradient-filled shapes.
     font: Lora
     size: 22
     italic: true
-    color: "#8c5a63"
+    color: "#674249"
     name: Standfirst
 - command: shape.add
   params:
@@ -310,7 +310,7 @@ illustration on the left page is made of gradient-filled shapes.
     font: Inter
     size: 14
     weight: 600
-    color: "#8a8178"
+    color: "#4c4742"
     align: right
     name: Folio
 - command: text.add
@@ -322,7 +322,7 @@ illustration on the left page is made of gradient-filled shapes.
     size: 12
     weight: 500
     tracking: 200
-    color: "#8a8178"
+    color: "#4c4742"
     name: Running Foot
 - command: text.info
   params:

@@ -12,7 +12,7 @@ A store analytics dashboard with KPI tiles, a grouped weekly revenue chart and c
 | Document | [sales-analytics-dashboard.psd](sales-analytics-dashboard.psd) (1.2 MB) |
 | Contents | 1600 × 1000 px; 78 layers; 51 type layers; 25 shape layers; 1 fill layer; 6 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.type.point-text`, `photo.type.styles`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 112 commands in 744 ms |
+| Built by | `kition-photo`: 112 commands in 195 ms |
 
 ## About
 
@@ -351,7 +351,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 7
-    color: "#0ca30c"
+    color: "#086b08"
     weight: 600
 - command: shape.add
   params:
@@ -410,7 +410,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 6
-    color: "#0ca30c"
+    color: "#086b08"
     weight: 600
 - command: shape.add
   params:
@@ -469,7 +469,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 6
-    color: "#0ca30c"
+    color: "#086b08"
     weight: 600
 - command: shape.add
   params:
@@ -528,7 +528,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 8
-    color: "#0ca30c"
+    color: "#086b08"
     weight: 600
 - command: shape.add
   params:
@@ -616,7 +616,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: "0"
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: right
     name: Y Tick 0
 - command: text.add
@@ -626,7 +626,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: "5"
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: right
     name: Y Tick 5
 - command: text.add
@@ -636,7 +636,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: "10"
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: right
     name: Y Tick 10
 - command: text.add
@@ -646,7 +646,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: "15"
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: right
     name: Y Tick 15
 - command: shape.add
@@ -696,7 +696,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W1
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W1
 - command: text.add
@@ -706,7 +706,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W2
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W2
 - command: text.add
@@ -716,7 +716,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W3
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W3
 - command: text.add
@@ -726,7 +726,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W4
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W4
 - command: text.add
@@ -736,7 +736,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W5
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W5
 - command: text.add
@@ -746,7 +746,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W6
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W6
 - command: text.add
@@ -756,7 +756,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W7
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W7
 - command: text.add
@@ -766,7 +766,7 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     text: W8
     font: Inter
     size: 13
-    color: "#898781"
+    color: "#575652"
     align: center
     name: X Tick W8
 - command: shape.add
