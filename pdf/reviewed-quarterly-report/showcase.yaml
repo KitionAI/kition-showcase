@@ -76,6 +76,7 @@ expected:
       pages: { count: 1 }
   - actual: results
     values:
-      comments.comments: { count: 9, any: { type: Stamp } }
-      comments.comments.0: { type: Text, author: Ines Faro, status: Completed, replies: { count: 1 } }
+      comments.threads: { count: 9, any: { type: Stamp } }
+      comments.threads.0: { type: Text, reviewState: completed, comments: { count: 2 } }
+      comments.threads.0.comments.0.author: Ines Faro
 since: "2026-11-09"

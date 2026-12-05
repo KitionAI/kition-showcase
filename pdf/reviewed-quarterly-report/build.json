@@ -12,8 +12,8 @@
   "commands": 40,
   "document": {
     "name": "reviewed-quarterly-report.pdf",
-    "bytes": 270466,
-    "sha256": "6c8a6e152d30249f41ea0f3bfa3cabb018c66310558e98f111c855ef5fb92dd9"
+    "bytes": 270468,
+    "sha256": "f87c4dee4d4dbac1cae70ff1ad0a4ae0a99f43e4308a984e32615c70d16eca78"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 258
+  "built_ms": 174
 }

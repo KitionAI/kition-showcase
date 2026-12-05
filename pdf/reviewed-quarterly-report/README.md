@@ -12,7 +12,7 @@ A report page marked up by two reviewers with highlights, a strikeout and replac
 | Document | [reviewed-quarterly-report.pdf](reviewed-quarterly-report.pdf) (264 KB) |
 | Contents | 1 page |
 | Features | `pdf.comments`, `pdf.content`, `pdf.text` |
-| Built by | `kition-pdf`: 40 commands in 258 ms |
+| Built by | `kition-pdf`: 40 commands in 174 ms |
 
 ## About
 
@@ -24,8 +24,9 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
 ## Checks
 
 - `inspect.pages`: `{"count":1}`
-- `results.comments.comments`: `{"count":9,"any":{"type":"Stamp"}}`
-- `results.comments.comments.0`: `{"type":"Text","author":"Ines Faro","status":"Completed","replies":{"count":1}}`
+- `results.comments.threads`: `{"count":9,"any":{"type":"Stamp"}}`
+- `results.comments.threads.0`: `{"type":"Text","reviewState":"completed","comments":{"count":2}}`
+- `results.comments.threads.0.comments.0.author`: `"Ines Faro"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
