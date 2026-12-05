@@ -9,10 +9,10 @@ A three-team org chart with a director, department heads and their reports, join
 
 | | |
 |---|---|
-| Document | [design-studio-org-chart.kboard](design-studio-org-chart.kboard) (11 KB) |
+| Document | [design-studio-org-chart.kboard](design-studio-org-chart.kboard) (2 KB) |
 | Contents | 1 page; 27 elements |
 | Features | `board.elements`, `board.connectors` |
-| Built by | `kition-board`: 17 commands in 2 ms |
+| Built by | `kition-board`: 17 commands in 13 ms |
 
 ## About
 

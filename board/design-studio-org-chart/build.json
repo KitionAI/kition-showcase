@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "design-studio-org-chart.kboard",
-    "bytes": 11146,
-    "sha256": "0016d8ec5df08ec1a65f1ab413f6ac84261c38b9677510a9cf4ab7b67b8fd2a8"
+    "bytes": 2375,
+    "sha256": "39231d7a38a892cd723d7be40daa42cc1183e6f3062905e6bc306a7bbeafe580"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       377
     ],
-    "sha256": "1778e45da5fc81f8110135a00bc2fb65d262596e20511380c853c78c40276987"
+    "sha256": "47e20c11c9647a528f4ba021bf1f4dc231070f273c02c19aa79549ba2283dd63"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2
+  "built_ms": 13
 }

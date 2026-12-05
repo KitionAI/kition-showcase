@@ -9,10 +9,10 @@ A four-column sprint board with task cards, owners, story points and coloured te
 
 | | |
 |---|---|
-| Document | [sprint-kanban-board.kboard](sprint-kanban-board.kboard) (12 KB) |
+| Document | [sprint-kanban-board.kboard](sprint-kanban-board.kboard) (2 KB) |
 | Contents | 1 page; 32 elements |
 | Features | `board.elements`, `board.frames` |
-| Built by | `kition-board`: 6 commands in 2 ms |
+| Built by | `kition-board`: 6 commands in 12 ms |
 
 ## About
 
