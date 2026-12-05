@@ -9,7 +9,7 @@ A one-page membership form with shaded section bands, underscore tab-leader blan
 
 | | |
 |---|---|
-| Document | [registration-form.docx](registration-form.docx) (8 KB) |
+| Document | [registration-form.docx](registration-form.docx) (9 KB) |
 | Contents | 1 page; 174 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit` |
 | Built by | `kition-doc`: 217 commands in 72 ms |

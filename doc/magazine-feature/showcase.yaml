@@ -80,7 +80,7 @@ steps:
   - { command: format.alignRight }
   - { command: text.insert, params: { text: "■" } }
   # Pull quote in the second column
-  - { command: drawing.insert, params: { kind: textBox, frame: { x: 318, y: 440, w: 234, h: 96 }, placement: { page: 0 }, fill: "#FFFFFF", stroke: { none: true }, paragraphs: [ { align: center, runs: [ { text: "“Nobody has ever missed the boat. I have waited for all of them.”", italic: true, size: 16, font: Lora, color: "#B03A2E" } ] } ], body: { anchor: middle, insets: [8, 10, 8, 10] } }, as: quote }
+  - { command: drawing.insert, params: { kind: textBox, frame: { x: 318, y: 440, w: 234, h: 84 }, placement: { page: 0 }, fill: "#FFFFFF", stroke: { none: true }, paragraphs: [ { align: center, runs: [ { text: "“Nobody has ever missed the boat. I have waited for all of them.”", italic: true, size: 16, font: Lora, color: "#B03A2E" } ] } ], body: { anchor: middle, insets: [8, 10, 8, 10] } }, as: quote }
   - { command: header.close }
   # drawing.insert ignores placement.wrap, so the wrap is set on the selected object.
   - { command: select.objects, params: { index: 0 } }

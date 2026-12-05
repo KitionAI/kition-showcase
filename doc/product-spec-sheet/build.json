@@ -12,8 +12,8 @@
   "commands": 171,
   "document": {
     "name": "product-spec-sheet.docx",
-    "bytes": 9033,
-    "sha256": "bd2423ab81a988b3afb3d81ba8154cf9168009697aeb1cd3328a00bbd8e6ac1b"
+    "bytes": 10418,
+    "sha256": "bfcf64efa1a82ac2756682521ced91cc5f23fb14df8159643eae5e8d11ffdfee"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "5896cb8684a73381da449f32664ea79533f90b9ae2c78759dcdf34007dc825dc"
+    "sha256": "58ca02131c7881d23dd17924bb36dd186ceabff9754a3504d7654af34de2e55c"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 87
+  "built_ms": 83
 }

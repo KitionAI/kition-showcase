@@ -9,10 +9,10 @@ A two-page academic curriculum vitae in a serif face, with dated entries on hang
 
 | | |
 |---|---|
-| Document | [academic-cv.docx](academic-cv.docx) (10 KB) |
+| Document | [academic-cv.docx](academic-cv.docx) (11 KB) |
 | Contents | 2 pages; 485 words |
 | Features | `doc.text.typing`, `doc.styles.manage`, `doc.lists.bullets-numbering`, `doc.format.paragraph`, `doc.headers.footers` |
-| Built by | `kition-doc`: 161 commands in 71 ms |
+| Built by | `kition-doc`: 161 commands in 112 ms |
 
 ## About
 

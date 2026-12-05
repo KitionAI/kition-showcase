@@ -12,8 +12,8 @@
   "commands": 196,
   "document": {
     "name": "programme-status-report.docx",
-    "bytes": 10505,
-    "sha256": "5678491fa9fec727e923b4a1ada35c42b13747dde7f87276f8d7d367d5ce4ac0"
+    "bytes": 12016,
+    "sha256": "793d58447179a971f35b69646915302ec50c1b9d5033aade108485654a16c4c7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       495
     ],
-    "sha256": "16076ffc3abe98ce6ed7de97aae6d6027dbdc57c95bff09e5bfc197e62ea26bc"
+    "sha256": "681d4eb425c4b10cee2755dfc7f7a46462ab4389ec920f9ce25b648a5497b82f"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 75
+  "built_ms": 68
 }

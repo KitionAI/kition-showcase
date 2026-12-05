@@ -9,10 +9,10 @@ A one-page invoice with a table letterhead, right-aligned billing details, a cus
 
 | | |
 |---|---|
-| Document | [service-invoice.docx](service-invoice.docx) (9 KB) |
+| Document | [service-invoice.docx](service-invoice.docx) (10 KB) |
 | Contents | 1 page; 175 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 239 commands in 85 ms |
+| Built by | `kition-doc`: 239 commands in 76 ms |
 
 ## About
 

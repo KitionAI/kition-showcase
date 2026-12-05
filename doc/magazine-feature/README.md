@@ -9,10 +9,10 @@ A magazine feature page — oversized serif headline, italic standfirst and byli
 
 | | |
 |---|---|
-| Document | [magazine-feature.docx](magazine-feature.docx) (9 KB) |
+| Document | [magazine-feature.docx](magazine-feature.docx) (10 KB) |
 | Contents | 1 page; 557 words |
 | Features | `doc.format.paragraph`, `doc.layout.page-setup`, `doc.drawing.objects`, `doc.layout.float-position`, `doc.styles.manage` |
-| Built by | `kition-doc`: 68 commands in 69 ms |
+| Built by | `kition-doc`: 68 commands in 112 ms |
 
 ## About
 
@@ -288,7 +288,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
       x: 318
       y: 440
       w: 234
-      h: 96
+      h: 84
     placement:
       page: 0
     fill: "#FFFFFF"

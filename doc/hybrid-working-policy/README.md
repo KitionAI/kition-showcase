@@ -9,10 +9,10 @@ A two-page staff policy whose sections and clauses are numbered 1, 1.1 and 1.1.1
 
 | | |
 |---|---|
-| Document | [hybrid-working-policy.docx](hybrid-working-policy.docx) (10 KB) |
+| Document | [hybrid-working-policy.docx](hybrid-working-policy.docx) (11 KB) |
 | Contents | 2 pages; 405 words |
 | Features | `doc.lists.bullets-numbering`, `doc.styles.manage`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 115 commands in 45 ms |
+| Built by | `kition-doc`: 115 commands in 43 ms |
 
 ## About
 

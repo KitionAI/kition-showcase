@@ -12,8 +12,8 @@
   "commands": 129,
   "document": {
     "name": "trifold-travel-brochure.docx",
-    "bytes": 9288,
-    "sha256": "cc5ce8ca2fdfebdec9aa75b5b8aa45626b21894d84a0367ef91e2f21acdf4528"
+    "bytes": 10533,
+    "sha256": "09a9f31247c456d91691f389116c6ebe97f8bfaa83de463eae73abc060ac1112"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       495
     ],
-    "sha256": "10290ea36020ff030b288238c2937919d2119b5118b6d2b4f6629f78fcd00269"
+    "sha256": "40cb04d084cf7a54fda7ac84819c3f1961c00243a232e12810a423ec3c04ef59"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 60
+  "built_ms": 92
 }

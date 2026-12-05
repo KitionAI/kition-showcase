@@ -9,10 +9,10 @@ A first-year physics lab report on measuring g with a pendulum — header block,
 
 | | |
 |---|---|
-| Document | [pendulum-lab-report.docx](pendulum-lab-report.docx) (9 KB) |
+| Document | [pendulum-lab-report.docx](pendulum-lab-report.docx) (11 KB) |
 | Contents | 1 page; 319 words |
 | Features | `doc.equations.edit`, `doc.tables.edit`, `doc.references.notes-toc`, `doc.headers.footers`, `doc.styles.manage` |
-| Built by | `kition-doc`: 140 commands in 53 ms |
+| Built by | `kition-doc`: 140 commands in 49 ms |
 
 ## About
 

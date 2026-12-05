@@ -9,10 +9,10 @@ A one-page pre-handover checklist with merged, shaded group rows, tick-box colum
 
 | | |
 |---|---|
-| Document | [site-inspection-checklist.docx](site-inspection-checklist.docx) (9 KB) |
+| Document | [site-inspection-checklist.docx](site-inspection-checklist.docx) (11 KB) |
 | Contents | 1 page; 222 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 544 commands in 230 ms |
+| Built by | `kition-doc`: 544 commands in 180 ms |
 
 ## About
 

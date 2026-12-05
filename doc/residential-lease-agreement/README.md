@@ -9,10 +9,10 @@ A two-page tenancy agreement with a particulars table, two-level legal clause nu
 
 | | |
 |---|---|
-| Document | [residential-lease-agreement.docx](residential-lease-agreement.docx) (10 KB) |
+| Document | [residential-lease-agreement.docx](residential-lease-agreement.docx) (12 KB) |
 | Contents | 2 pages; 616 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 276 commands in 91 ms |
+| Built by | `kition-doc`: 276 commands in 97 ms |
 
 ## About
 

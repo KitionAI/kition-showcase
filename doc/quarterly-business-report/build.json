@@ -12,8 +12,8 @@
   "commands": 174,
   "document": {
     "name": "quarterly-business-report.docx",
-    "bytes": 14021,
-    "sha256": "f2bffbbbfc2456759fa2592f82fbcf3368c19a33ca4041acfd901e70d5d33c29"
+    "bytes": 15470,
+    "sha256": "be944fb1c07fe945b1dad23c1fdc276988aa3124a05da23d68b1a0e0646d1f99"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       495,
       640
     ],
-    "sha256": "3d592590bd9af3a89ec0a7e78d78dea1df349e43e06a1d24f10310c5ed68acd4"
+    "sha256": "9a0e4933705832c9a6304b170b9e25e55a7d3437d332c071d6f6223e36cd8720"
   },
   "preview": null,
   "diagnostics": [
@@ -38,5 +38,5 @@
       }
     }
   ],
-  "built_ms": 69
+  "built_ms": 64
 }

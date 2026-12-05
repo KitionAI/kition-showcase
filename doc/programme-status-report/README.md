@@ -9,10 +9,10 @@ A landscape status report whose wide table gives each workstream a red, amber or
 
 | | |
 |---|---|
-| Document | [programme-status-report.docx](programme-status-report.docx) (10 KB) |
+| Document | [programme-status-report.docx](programme-status-report.docx) (12 KB) |
 | Contents | 1 page; 277 words |
 | Features | `doc.layout.page-setup`, `doc.tables.edit`, `doc.format.character`, `doc.headers.footers` |
-| Built by | `kition-doc`: 196 commands in 75 ms |
+| Built by | `kition-doc`: 196 commands in 68 ms |
 
 ## About
 

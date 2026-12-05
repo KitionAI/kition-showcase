@@ -9,10 +9,10 @@ A conference paper with a full-width abstract over a two-column body, a numbered
 
 | | |
 |---|---|
-| Document | [kelp-research-paper.docx](kelp-research-paper.docx) (11 KB) |
+| Document | [kelp-research-paper.docx](kelp-research-paper.docx) (12 KB) |
 | Contents | 1 page; 628 words |
 | Features | `doc.layout.page-setup`, `doc.equations.edit`, `doc.references.notes-toc`, `doc.tables.edit`, `doc.lists.bullets-numbering`, `doc.styles.manage` |
-| Built by | `kition-doc`: 135 commands in 85 ms |
+| Built by | `kition-doc`: 135 commands in 83 ms |
 
 ## About
 

@@ -80,14 +80,14 @@ steps:
   - { command: text.insert, params: { text: "Groups are kept to twelve walkers. Prices are per person and include two nights' lodging, breakfasts, lunches, the boat crossing and luggage transfer." } }
   - { command: text.newParagraph }
   - { command: table.insert, params: { rows: 4, cols: 2, style: Normal Table }, as: prices }
+  - { command: text.insert, params: { text: "Departure" } }
+  - { command: text.tab }
+  - { command: text.insert, params: { text: "Price" } }
   - { command: table.selectRow }
   - { command: table.shading, params: { color: "0D5C63" } }
   - { command: format.color, params: { color: "FFFFFF" } }
   - { command: format.bold, params: { value: true } }
-  - { command: select.collapse }
-  - { command: text.insert, params: { text: "Departure" } }
-  - { command: text.tab }
-  - { command: text.insert, params: { text: "Price" } }
+  - { command: select.collapse, params: { end: true } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "April and May" } }
   - { command: text.tab }

@@ -12,8 +12,8 @@
   "commands": 544,
   "document": {
     "name": "site-inspection-checklist.docx",
-    "bytes": 9126,
-    "sha256": "ee23fceec4a0b685dfe5bee2994cde57734f7261052c0e40225f6894ab1815d2"
+    "bytes": 11191,
+    "sha256": "5ab2d65b980f0e59760ae9fc5ec5e31d2370c360452c36b12f2e0ebfbe6defcf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "99a7ab8035f9362101c4341daabfd9c6e6ffc6e97211413e912a2d2a006e9eb0"
+    "sha256": "9f55d6d336ab0fe480d842a427e7179d6bf69aec216ef92d453ee7d56e0786d4"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 230
+  "built_ms": 180
 }

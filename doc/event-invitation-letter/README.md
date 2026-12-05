@@ -9,10 +9,10 @@ A centred invitation letter inside a double page border, with a drop cap, an eve
 
 | | |
 |---|---|
-| Document | [event-invitation-letter.docx](event-invitation-letter.docx) (7 KB) |
+| Document | [event-invitation-letter.docx](event-invitation-letter.docx) (8 KB) |
 | Contents | 1 page; 217 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.design.page`, `doc.insert.objects`, `doc.layout.page-setup` |
-| Built by | `kition-doc`: 98 commands in 38 ms |
+| Built by | `kition-doc`: 98 commands in 35 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 98,
   "document": {
     "name": "event-invitation-letter.docx",
-    "bytes": 7557,
-    "sha256": "c9fd2e2594b693ead8e196ce36808d8538a63eaca1bb6ae5c3ee26bf2a854d48"
+    "bytes": 8646,
+    "sha256": "f3a5608c7c00b3d489829a967d76ec013a84ddf87e2c7b0248df0ec76f7b9b12"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "b90a321c409877b1812a67631fe5dc1bc0505f5888c8ae64052135011af0f5cb"
+    "sha256": "2c07f262e909bf4f62a4a081826471c257425b726a46e6710b7487ab0f67720f"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 38
+  "built_ms": 35
 }

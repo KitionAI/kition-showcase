@@ -9,10 +9,10 @@ The written record of an engineering team's post-incident review on A4 — a sha
 
 | | |
 |---|---|
-| Document | [incident-review-record.docx](incident-review-record.docx) (9 KB) |
+| Document | [incident-review-record.docx](incident-review-record.docx) (10 KB) |
 | Contents | 1 page; 283 words |
 | Features | `doc.tables.edit`, `doc.format.paragraph`, `doc.styles.manage`, `doc.headers.footers` |
-| Built by | `kition-doc`: 163 commands in 149 ms |
+| Built by | `kition-doc`: 163 commands in 54 ms |
 
 ## About
 

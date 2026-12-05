@@ -12,8 +12,8 @@
   "commands": 104,
   "document": {
     "name": "draft-watermark-policy.docx",
-    "bytes": 9663,
-    "sha256": "fc5028ac5c785a993e523aa7305a39545c94488894555a05f8a59cf741b852ac"
+    "bytes": 10918,
+    "sha256": "d728038552a7e43856a3f7d6f770af4861d80a4100cf2c1f81991b2ab1539035"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "bf516016d55201fbe09493367cf6045f0232567f5473666240006e6ef6b00583"
+    "sha256": "8215472ab7e30470e53e1b6561c8911959effa9a8fd4dc97c5df25f50924c459"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 48
+  "built_ms": 44
 }

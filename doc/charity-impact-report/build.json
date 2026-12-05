@@ -12,8 +12,8 @@
   "commands": 77,
   "document": {
     "name": "charity-impact-report.docx",
-    "bytes": 11044,
-    "sha256": "2b5ba9bbc20aeff2e196af93eedbef11dc0738303b2a6c41a79fcafb313ae2a2"
+    "bytes": 12106,
+    "sha256": "2f0b9af415dc820a2e766fe9b48b1fc80aa4b838382f3f82ca4b6a135b910b42"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       495,
       640
     ],
-    "sha256": "0d9fb93de736998095c8c20aee19ebec2e02e16771d828a31a83acad2715b49f"
+    "sha256": "9206f063bd8b8871d7f214df62d953e1089313e01910cf846ecbcfe38cb586f3"
   },
   "preview": null,
   "diagnostics": [
@@ -38,5 +38,5 @@
       }
     }
   ],
-  "built_ms": 40
+  "built_ms": 83
 }

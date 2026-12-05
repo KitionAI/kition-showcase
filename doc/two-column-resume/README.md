@@ -9,10 +9,10 @@ A one-page resume built on a borderless two-column table, with a shaded sidebar 
 
 | | |
 |---|---|
-| Document | [two-column-resume.docx](two-column-resume.docx) (9 KB) |
+| Document | [two-column-resume.docx](two-column-resume.docx) (10 KB) |
 | Contents | 1 page; 214 words |
 | Features | `doc.tables.edit`, `doc.styles.manage`, `doc.format.paragraph`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 141 commands in 82 ms |
+| Built by | `kition-doc`: 141 commands in 88 ms |
 
 ## About
 

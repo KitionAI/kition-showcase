@@ -9,10 +9,10 @@ A one-page annual impact summary with a drop-cap opening, a pull quote, headline
 
 | | |
 |---|---|
-| Document | [charity-impact-report.docx](charity-impact-report.docx) (11 KB) |
+| Document | [charity-impact-report.docx](charity-impact-report.docx) (12 KB) |
 | Contents | 1 page; 178 words |
 | Features | `doc.drawing.objects`, `doc.insert.objects`, `doc.format.paragraph`, `doc.tables.edit` |
-| Built by | `kition-doc`: 77 commands in 40 ms |
+| Built by | `kition-doc`: 77 commands in 83 ms |
 
 ## About
 

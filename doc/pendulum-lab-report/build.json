@@ -12,8 +12,8 @@
   "commands": 140,
   "document": {
     "name": "pendulum-lab-report.docx",
-    "bytes": 9679,
-    "sha256": "a916a5612278914bca70a77449190a51a78a4e5d68be012e0ae1a6c39381746d"
+    "bytes": 11041,
+    "sha256": "995d8201e1e9aad94fcd6f752c0a63c6475a6cac2b40692a9c6bc6f1147adb2a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "f6593887f7c88ed5f3018e816aaa04440cb75cb1e49e3f0958d5e457c1489fdb"
+    "sha256": "f855db41a8db0d4fe26b1fd4b6e83b28fe9fc995ad41ff0f14aa36b9bda094e5"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 53
+  "built_ms": 49
 }

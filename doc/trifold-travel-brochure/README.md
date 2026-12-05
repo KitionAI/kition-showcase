@@ -9,10 +9,10 @@ A landscape tri-fold brochure — three panels set as three columns with column 
 
 | | |
 |---|---|
-| Document | [trifold-travel-brochure.docx](trifold-travel-brochure.docx) (9 KB) |
+| Document | [trifold-travel-brochure.docx](trifold-travel-brochure.docx) (10 KB) |
 | Contents | 1 page; 283 words; 1 shape |
 | Features | `doc.layout.page-setup`, `doc.drawing.objects`, `doc.arrange.objects`, `doc.tables.edit`, `doc.styles.manage`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 129 commands in 60 ms |
+| Built by | `kition-doc`: 129 commands in 92 ms |
 
 ## About
 
@@ -243,6 +243,13 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
     cols: 2
     style: Normal Table
   as: prices
+- command: text.insert
+  params:
+    text: Departure
+- command: text.tab
+- command: text.insert
+  params:
+    text: Price
 - command: table.selectRow
 - command: table.shading
   params:
@@ -254,13 +261,8 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
   params:
     value: true
 - command: select.collapse
-- command: text.insert
   params:
-    text: Departure
-- command: text.tab
-- command: text.insert
-  params:
-    text: Price
+    end: true
 - command: text.tab
 - command: text.insert
   params:

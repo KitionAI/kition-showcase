@@ -9,10 +9,10 @@ A one-page community newsletter — a shaded masthead over three columns, a drop
 
 | | |
 |---|---|
-| Document | [neighbourhood-newsletter.docx](neighbourhood-newsletter.docx) (10 KB) |
+| Document | [neighbourhood-newsletter.docx](neighbourhood-newsletter.docx) (11 KB) |
 | Contents | 1 page; 556 words |
 | Features | `doc.layout.page-setup`, `doc.format.paragraph`, `doc.drawing.objects`, `doc.layout.float-position`, `doc.styles.manage` |
-| Built by | `kition-doc`: 121 commands in 76 ms |
+| Built by | `kition-doc`: 121 commands in 85 ms |
 
 ## About
 

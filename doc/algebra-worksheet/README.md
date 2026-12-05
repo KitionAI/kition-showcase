@@ -9,10 +9,10 @@ A printable algebra worksheet — name and date lines, a shaded formula box with
 
 | | |
 |---|---|
-| Document | [algebra-worksheet.docx](algebra-worksheet.docx) (9 KB) |
+| Document | [algebra-worksheet.docx](algebra-worksheet.docx) (10 KB) |
 | Contents | 1 page; 65 words |
 | Features | `doc.equations.edit`, `doc.lists.bullets-numbering`, `doc.layout.page-setup`, `doc.format.paragraph`, `doc.headers.footers` |
-| Built by | `kition-doc`: 100 commands in 166 ms |
+| Built by | `kition-doc`: 100 commands in 237 ms |
 
 ## About
 

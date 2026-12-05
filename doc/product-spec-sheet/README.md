@@ -9,10 +9,10 @@ A one-page technical data sheet with a two-column overview section and a specifi
 
 | | |
 |---|---|
-| Document | [product-spec-sheet.docx](product-spec-sheet.docx) (9 KB) |
+| Document | [product-spec-sheet.docx](product-spec-sheet.docx) (10 KB) |
 | Contents | 1 page; 294 words |
 | Features | `doc.layout.page-setup`, `doc.tables.edit`, `doc.lists.bullets-numbering`, `doc.format.character` |
-| Built by | `kition-doc`: 171 commands in 87 ms |
+| Built by | `kition-doc`: 171 commands in 83 ms |
 
 ## About
 

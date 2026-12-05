@@ -9,10 +9,10 @@ A policy draft stamped with a diagonal DRAFT watermark on every page, a status h
 
 | | |
 |---|---|
-| Document | [draft-watermark-policy.docx](draft-watermark-policy.docx) (9 KB) |
+| Document | [draft-watermark-policy.docx](draft-watermark-policy.docx) (11 KB) |
 | Contents | 1 page; 213 words |
 | Features | `doc.design.page`, `doc.lists.bullets-numbering`, `doc.headers.footers`, `doc.tables.edit`, `doc.styles.manage` |
-| Built by | `kition-doc`: 104 commands in 48 ms |
+| Built by | `kition-doc`: 104 commands in 44 ms |
 
 ## About
 

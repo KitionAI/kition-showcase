@@ -9,10 +9,10 @@ Minutes of a society's committee meeting, with a details table, numbered agenda 
 
 | | |
 |---|---|
-| Document | [meeting-minutes.docx](meeting-minutes.docx) (9 KB) |
+| Document | [meeting-minutes.docx](meeting-minutes.docx) (11 KB) |
 | Contents | 1 page; 284 words |
 | Features | `doc.text.typing`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit`, `doc.styles.manage`, `doc.headers.footers` |
-| Built by | `kition-doc`: 140 commands in 56 ms |
+| Built by | `kition-doc`: 140 commands in 45 ms |
 
 ## About
 

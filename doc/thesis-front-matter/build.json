@@ -12,8 +12,8 @@
   "commands": 163,
   "document": {
     "name": "thesis-front-matter.docx",
-    "bytes": 9456,
-    "sha256": "bb4719aa4be66af10520f8c6bca2e0b2f577492a27f68f73f9b575f6def6a2f1"
+    "bytes": 11009,
+    "sha256": "a7d9ec7a157c63f9513bf6d04d7bd17470b09c7592c1a2f85d1619ad538e7c18"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "3d92e3fba9c82b1918c7938cd873ccd93709a43a82dca2f1962b660345abcbd5"
+    "sha256": "2d422ee07a53971947b02f31f6198122e24d8ffbf4f9fcc715225a1b8e341ca5"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 82
+  "built_ms": 77
 }

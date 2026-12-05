@@ -12,8 +12,8 @@
   "commands": 53,
   "document": {
     "name": "project-kickoff-memo.docx",
-    "bytes": 7736,
-    "sha256": "d8faa36c2d600ddd3246b420cd10717fc15c05c7544e5ccb83113eb68d3e8664"
+    "bytes": 8890,
+    "sha256": "1e7c8669defff1ed08c00ad273cd8ff2d922d2f1fcffc0ce11eda0f2e6c31a42"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "5400563a6bb5601839a3aa81050ea70e34d406e1aed9bc59ab87103d5b80b680"
+    "sha256": "e4620c3f1746ceaa60bf93d6df10c12868e50eb610cf20db41e84fd1419f0e16"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 23
+  "built_ms": 21
 }

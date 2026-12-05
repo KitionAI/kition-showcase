@@ -9,10 +9,10 @@ A one-page internal memo with a title, built-in heading styles, a bulleted list 
 
 | | |
 |---|---|
-| Document | [project-kickoff-memo.docx](project-kickoff-memo.docx) (8 KB) |
+| Document | [project-kickoff-memo.docx](project-kickoff-memo.docx) (9 KB) |
 | Contents | 1 page; 106 words |
 | Features | `doc.text.typing`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit` |
-| Built by | `kition-doc`: 53 commands in 23 ms |
+| Built by | `kition-doc`: 53 commands in 21 ms |
 
 ## Checks
 

@@ -9,10 +9,10 @@ A master's thesis opening — a title page, front matter numbered i, ii, iii and
 
 | | |
 |---|---|
-| Document | [thesis-front-matter.docx](thesis-front-matter.docx) (9 KB) |
+| Document | [thesis-front-matter.docx](thesis-front-matter.docx) (11 KB) |
 | Contents | 10 pages; 612 words |
 | Features | `doc.references.notes-toc`, `doc.headers.footers`, `doc.layout.page-setup`, `doc.layout.section-pages`, `doc.styles.manage` |
-| Built by | `kition-doc`: 163 commands in 82 ms |
+| Built by | `kition-doc`: 163 commands in 77 ms |
 
 ## About
 

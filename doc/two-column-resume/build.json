@@ -12,8 +12,8 @@
   "commands": 141,
   "document": {
     "name": "two-column-resume.docx",
-    "bytes": 8791,
-    "sha256": "9e7afe8d6ece9f73e889328df7295accaf7757a7fd6bd8cf2e774a52d871f747"
+    "bytes": 10082,
+    "sha256": "f7d4ac781963cc0a96101eae50c7c1c148c95684956ffc62a9997af09826c504"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "057439cf0ddf6820e8921db2a00fc44a00bf0530ff3b8949a029fb10bf1f227e"
+    "sha256": "271f5e31cf95c04d5120ba7f87545b6ab6886df6d6be3f78ca4caa5763069fd4"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 82
+  "built_ms": 88
 }

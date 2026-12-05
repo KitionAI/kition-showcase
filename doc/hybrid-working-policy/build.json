@@ -12,8 +12,8 @@
   "commands": 115,
   "document": {
     "name": "hybrid-working-policy.docx",
-    "bytes": 10356,
-    "sha256": "329ec5588a156f0b4c285fa602c023d051ed62381dfaf3ce54942df4befb2618"
+    "bytes": 11610,
+    "sha256": "dc0a2268ab6d427bdff91d461d1d20d41ddaec208bdc610c6b88c648f98c32f6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       495,
       640
     ],
-    "sha256": "73385c0de3eb278780a30371c73b2aee6aa97d03d713af6f846a8dda0d7b7cdf"
+    "sha256": "822c9689a021349a1bf9a0457336b46c914053e63381d087be99ae1c4d915ffc"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 45
+  "built_ms": 43
 }

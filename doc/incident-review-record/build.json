@@ -12,8 +12,8 @@
   "commands": 163,
   "document": {
     "name": "incident-review-record.docx",
-    "bytes": 9177,
-    "sha256": "195652a3daa2a7fd601fc1c9fa43cd13c2bd55b672de23911d63934ab9b0335d"
+    "bytes": 10052,
+    "sha256": "a040f2ff1be009f740b555317f7af39281bd91c88edefb9fb90504d819759f28"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       453,
       640
     ],
-    "sha256": "5aca64e77a45085f7d581a64eaeea43631600f003c65a2d524ae1ef28969a2ab"
+    "sha256": "343bb09c9a4e70c6845c7b9cbf813d9a90619385c4e42b749b4fd213892810fb"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 149
+  "built_ms": 54
 }

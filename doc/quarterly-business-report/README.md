@@ -9,10 +9,10 @@ A two-page board report with a KPI strip, a column chart of revenue against last
 
 | | |
 |---|---|
-| Document | [quarterly-business-report.docx](quarterly-business-report.docx) (14 KB) |
+| Document | [quarterly-business-report.docx](quarterly-business-report.docx) (15 KB) |
 | Contents | 2 pages; 271 words |
 | Features | `doc.drawing.objects`, `doc.tables.edit`, `doc.styles.manage`, `doc.headers.footers`, `doc.format.paragraph` |
-| Built by | `kition-doc`: 174 commands in 69 ms |
+| Built by | `kition-doc`: 174 commands in 64 ms |
 
 ## About
 
