@@ -9,10 +9,10 @@ A conference closing slide with an arched WordArt line over a big Thank you, on 
 
 | | |
 |---|---|
-| Document | [thank-you-closing.pptx](thank-you-closing.pptx) (22 KB) |
+| Document | [thank-you-closing.pptx](thank-you-closing.pptx) (27 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.format.character`, `slide.shapes.edit`, `slide.insert.objects` |
-| Built by | `kition-slide`: 56 commands in 66 ms |
+| Built by | `kition-slide`: 56 commands in 77 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A team all-hands deck in the built-in Slate theme, organised in three sections w
 
 | | |
 |---|---|
-| Document | [all-hands-sections.pptx](all-hands-sections.pptx) (28 KB) |
+| Document | [all-hands-sections.pptx](all-hands-sections.pptx) (33 KB) |
 | Contents | 5 slides; 960 × 540 pt |
 | Features | `slide.slides.sections`, `slide.slides.manage`, `slide.design.themes` |
-| Built by | `kition-slide`: 72 commands in 47 ms |
+| Built by | `kition-slide`: 76 commands in 145 ms |
 
 ## About
 
@@ -34,7 +34,7 @@ turned on for every slide except the title.
 
 ## Steps
 
-<details><summary>72 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>76 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.set
@@ -227,7 +227,7 @@ turned on for every slide except the title.
   params:
     ids:
       - $s3.shapes.1.id
-    color: "#c7d2fe"
+    color: "#ccfbf1"
 - command: format.fontSize
   params:
     ids:
@@ -331,7 +331,7 @@ turned on for every slide except the title.
   params:
     ids:
       - $s4.shapes.1.id
-    color: accent3
+    color: "#047857"
 - command: format.color
   params:
     ids:
@@ -376,8 +376,30 @@ turned on for every slide except the title.
     ids:
       - $f3.shapes.4.id
       - $f3.shapes.5.id
-    color: "#e0e7ff"
+    color: "#ccfbf1"
     onSlide: 4
+- command: slide.inspect
+  params:
+    index: 2
+  as: f2
+- command: format.color
+  params:
+    ids:
+      - $f2.shapes.3.id
+      - $f2.shapes.4.id
+    color: "#6b7280"
+    onSlide: 3
+- command: slide.inspect
+  params:
+    index: 4
+  as: f4
+- command: format.color
+  params:
+    ids:
+      - $f4.shapes.5.id
+      - $f4.shapes.6.id
+    color: "#6b7280"
+    onSlide: 5
 - command: slide.go
   params:
     index: 1

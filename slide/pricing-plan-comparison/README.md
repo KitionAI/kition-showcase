@@ -9,10 +9,10 @@ A three-tier pricing table with a highlighted recommended column, a "Most popula
 
 | | |
 |---|---|
-| Document | [pricing-plan-comparison.pptx](pricing-plan-comparison.pptx) (23 KB) |
+| Document | [pricing-plan-comparison.pptx](pricing-plan-comparison.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 82 commands in 535 ms |
+| Built by | `kition-slide`: 82 commands in 173 ms |
 
 ## About
 

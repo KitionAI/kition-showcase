@@ -9,10 +9,10 @@ A labelled biology diagram of a plant cell drawn from shapes, with six callouts 
 
 | | |
 |---|---|
-| Document | [plant-cell-diagram.pptx](plant-cell-diagram.pptx) (23 KB) |
+| Document | [plant-cell-diagram.pptx](plant-cell-diagram.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.text.edit` |
-| Built by | `kition-slide`: 113 commands in 114 ms |
+| Built by | `kition-slide`: 113 commands in 117 ms |
 
 ## About
 
@@ -70,7 +70,7 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $k.id
-    color: "#2f855a"
+    color: "#2f7d32"
 - command: textBox.insert
   params:
     rect:
@@ -735,7 +735,7 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $note.id
-    color: "#2f855a"
+    color: "#2f7d32"
 - command: slide.inspect
   params:
     index: 0

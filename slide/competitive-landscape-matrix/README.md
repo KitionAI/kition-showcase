@@ -9,10 +9,10 @@ A 2×2 positioning map for a home-care scheduling startup, with axis arrows, sha
 
 | | |
 |---|---|
-| Document | [competitive-landscape-matrix.pptx](competitive-landscape-matrix.pptx) (23 KB) |
+| Document | [competitive-landscape-matrix.pptx](competitive-landscape-matrix.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 73 commands in 113 ms |
+| Built by | `kition-slide`: 73 commands in 96 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 
 | | |
 |---|---|
-| Document | [quarterly-review.pptx](quarterly-review.pptx) (26 KB) |
+| Document | [quarterly-review.pptx](quarterly-review.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.text.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 20 commands in 84 ms |
+| Built by | `kition-slide`: 20 commands in 61 ms |
 
 ## Checks
 

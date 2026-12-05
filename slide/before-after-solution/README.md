@@ -9,7 +9,7 @@ A split problem-and-solution slide for a finance product, grey "before" against 
 
 | | |
 |---|---|
-| Document | [before-after-solution.pptx](before-after-solution.pptx) (23 KB) |
+| Document | [before-after-solution.pptx](before-after-solution.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
 | Built by | `kition-slide`: 58 commands in 70 ms |

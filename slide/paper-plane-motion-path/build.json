@@ -12,8 +12,8 @@
   "commands": 67,
   "document": {
     "name": "paper-plane-motion-path.pptx",
-    "bytes": 24203,
-    "sha256": "678a8a28b44ab6a726c3e86b7ab43886e27d45aa4651a001ddfab0b33792ddd1"
+    "bytes": 29435,
+    "sha256": "eb4549c3bafc0589c42f2c7c0de5ef77e4647ed0234f425f8e7fb2c4fc2ffb5f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "23f580ff8cec4a3ad34fb8c93a4cb7ffa59edadc23c594a04987a8e3d36d42f0"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 140
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 5\", \"TextBox 10\", \"TextBox 13\", \"TextBox 16\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a02d715e890d9a3b35b6eda2",
+        "path": "shape:276",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 91
 }

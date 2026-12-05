@@ -12,8 +12,8 @@
   "commands": 79,
   "document": {
     "name": "speaker-introduction.pptx",
-    "bytes": 26629,
-    "sha256": "97bef72446e5a74bae4e107bc58c8daf066d8f7569a70ed42c69d97e6dcdaf92"
+    "bytes": 31784,
+    "sha256": "cf9986a44965fd18cfa0b6ce6da228f3b201aa1c374c185d1859b276a2277095"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,20 @@
       640,
       360
     ],
-    "sha256": "710109a45ce0edad3c5a25f16485b44e9d4282b69979afaa76667dd6181312f8"
+    "sha256": "12056ae5385e61f17748c1334f297a6d3a2f76e376adadc0b5ba00db58232253"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 92
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 5\", \"TextBox 6\", \"TextBox 9\", \"Rectangle 10\", \"Rectangle 11\", \"Rectangle 12\", \"TextBox 14\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a28474b28716979b1ee1c516",
+        "path": "shape:276",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 94
 }

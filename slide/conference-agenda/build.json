@@ -12,8 +12,8 @@
   "commands": 137,
   "document": {
     "name": "conference-agenda.pptx",
-    "bytes": 23618,
-    "sha256": "734d66038999347b99b1c4aa549506cb83b096eda84db0a22d28ee865c40c7e2"
+    "bytes": 29054,
+    "sha256": "cc8cca7ee0ba4565aebbc241a6dbb8b6229e570b96155b1dc122ef0cbf87d844"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "04828c8a767892e6e74747d6ddd9c31df98eb4a9ce7269eb57da94781bc630b3"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 104
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 69 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 4\", \"TextBox 6\", \"TextBox 10\", \"Rectangle 11\", \"TextBox 14\", \"Rectangle 15\", \"TextBox 18\", \"Rectangle 19\", \"TextBox 22\", \"Rectangle 23\", \"TextBox 26\", \"Rectangle 27\", \"TextBox 30\", \"Rectangle 31\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e62776aa5b7cd8bc9b93b03",
+        "path": "shape:275",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 129
 }

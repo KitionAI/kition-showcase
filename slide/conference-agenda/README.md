@@ -9,10 +9,10 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 
 | | |
 |---|---|
-| Document | [conference-agenda.pptx](conference-agenda.pptx) (23 KB) |
+| Document | [conference-agenda.pptx](conference-agenda.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.text.edit` |
-| Built by | `kition-slide`: 137 commands in 104 ms |
+| Built by | `kition-slide`: 137 commands in 129 ms |
 
 ## Checks
 

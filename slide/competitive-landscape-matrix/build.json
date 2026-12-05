@@ -12,8 +12,8 @@
   "commands": 73,
   "document": {
     "name": "competitive-landscape-matrix.pptx",
-    "bytes": 23549,
-    "sha256": "e8242cddb74d3ecd47215cc85329a6cba2f308b1226e606077bc3a057dd68b40"
+    "bytes": 28894,
+    "sha256": "ba9144f2ecad3b3d76faf36f542eec3c137351a5636fa5a1c61926fac2bf9572"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "07d1cbe0cf0d06e19c6d554c1e79e5cd7aa57909d7479994c399673b03fdb59f"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 113
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 65 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\", \"TextBox 17\", \"TextBox 18\", \"TextBox 19\", \"TextBox 20\", \"TextBox 21\", \"TextBox 25\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e2d75038bbcca625a51d164",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 96
 }

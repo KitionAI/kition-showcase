@@ -9,10 +9,10 @@ A free-webinar promo slide in the built-in Coral Reef theme, with a dashboard mo
 
 | | |
 |---|---|
-| Document | [webinar-promo.pptx](webinar-promo.pptx) (27 KB) |
+| Document | [webinar-promo.pptx](webinar-promo.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.animations.set`, `slide.charts.edit` |
-| Built by | `kition-slide`: 86 commands in 67 ms |
+| Built by | `kition-slide`: 86 commands in 83 ms |
 
 ## About
 

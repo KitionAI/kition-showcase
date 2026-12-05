@@ -12,8 +12,8 @@
   "commands": 56,
   "document": {
     "name": "thank-you-closing.pptx",
-    "bytes": 22985,
-    "sha256": "7a1c756300445d96a71e20e2f271bfa1730caac01abe661c0d48f86e0d1bce8d"
+    "bytes": 28056,
+    "sha256": "2bfc61ab633a1bb760e990e82ba65631c0bc63b8809f0ab1d6e1c8e392fde1fe"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "1db4c0c34d8bd3a1a316bdf17a2c57c4ed8c500593e967c5631c111f4a50de82"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 66
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 7\", \"TextBox 8\", \"TextBox 9\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a4087615ad610ee340186636",
+        "path": "shape:278",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 77
 }

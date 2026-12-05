@@ -12,8 +12,8 @@
   "commands": 215,
   "document": {
     "name": "cafe-menu-kiosk-loop.pptx",
-    "bytes": 27461,
-    "sha256": "3a586d3b76d55cb15687608265ae89d80e7c63a6e488f30db390eba187d9a92b"
+    "bytes": 33469,
+    "sha256": "c0b925019667a23c84c3018a689313310b117967dcffbcd160d544af567e86e6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,37 @@
     "sha256": "e7dd632f1a7aac8f07c598586672bb673bdd0a3ea8c761a39a754148e661126a"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 240
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"TextBox 11\", \"TextBox 15\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369da97461a463ec3c6e471f06",
+        "path": "shape:272",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 2. \"TextBox 1\", \"TextBox 3\", \"TextBox 11\", \"TextBox 15\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369dd07736a80f225263948eef",
+        "path": "shape:288",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 3. \"TextBox 1\", \"TextBox 3\", \"TextBox 11\", \"TextBox 15\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369df4759ca9041eff92d592d0",
+        "path": "shape:304",
+        "slide": 3
+      }
+    }
+  ],
+  "built_ms": 162
 }

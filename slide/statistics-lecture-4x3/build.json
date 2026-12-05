@@ -12,8 +12,8 @@
   "commands": 88,
   "document": {
     "name": "statistics-lecture-4x3.pptx",
-    "bytes": 26729,
-    "sha256": "63748ca25ec25e3b66a4d55b7d8c3172c2628358d883a437c113755f93400360"
+    "bytes": 32141,
+    "sha256": "52017c13adfeec8cb96bd83e4aeaad16c253112b558f62f3acfd8de2ccbb9d2b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,28 @@
       640,
       480
     ],
-    "sha256": "a046b301df2979df2882d6f01f196e8df0c4db5b81163c3d2b8e1167b0651a0b"
+    "sha256": "00c2a8cb71406954f3d36632877d7ef8e0b81653ddcca4c306dcb6373621a111"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 219
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 71 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 3\", \"TextBox 5\", \"TextBox 6\", \"TextBox 7\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\", \"TextBox 12\", \"TextBox 25\", \"TextBox 26\", \"TextBox 27\", \"TextBox 30\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a30c77a6b4eec7f142fcea22",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 109
 }

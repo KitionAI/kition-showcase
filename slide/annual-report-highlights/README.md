@@ -9,10 +9,10 @@ A "year at a glance" spread in a serif face, with four headline figures between 
 
 | | |
 |---|---|
-| Document | [annual-report-highlights.pptx](annual-report-highlights.pptx) (26 KB) |
+| Document | [annual-report-highlights.pptx](annual-report-highlights.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.format.character`, `slide.design.themes` |
-| Built by | `kition-slide`: 69 commands in 231 ms |
+| Built by | `kition-slide`: 69 commands in 140 ms |
 
 ## About
 

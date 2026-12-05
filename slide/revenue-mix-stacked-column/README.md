@@ -9,10 +9,10 @@ Six quarters of revenue stacked by product line in one colour family, with a hea
 
 | | |
 |---|---|
-| Document | [revenue-mix-stacked-column.pptx](revenue-mix-stacked-column.pptx) (26 KB) |
+| Document | [revenue-mix-stacked-column.pptx](revenue-mix-stacked-column.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.format.paragraph` |
-| Built by | `kition-slide`: 37 commands in 90 ms |
+| Built by | `kition-slide`: 37 commands in 67 ms |
 
 ## About
 

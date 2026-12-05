@@ -9,10 +9,10 @@ A grade-school science slide that walks the four stages of the water cycle aroun
 
 | | |
 |---|---|
-| Document | [water-cycle-lesson.pptx](water-cycle-lesson.pptx) (26 KB) |
+| Document | [water-cycle-lesson.pptx](water-cycle-lesson.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.insert.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 101 commands in 101 ms |
+| Built by | `kition-slide`: 101 commands in 94 ms |
 
 ## About
 
@@ -77,7 +77,7 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $kicker.id
-    color: "#0284c7"
+    color: "#0369a1"
 - command: textBox.insert
   params:
     rect:
@@ -183,7 +183,7 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $kw.id
-    color: "#0284c7"
+    color: "#0369a1"
 - command: textBox.insert
   params:
     rect:

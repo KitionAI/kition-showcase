@@ -12,8 +12,8 @@
   "commands": 37,
   "document": {
     "name": "revenue-mix-stacked-column.pptx",
-    "bytes": 26687,
-    "sha256": "eb15edd423c732784c404a9deb0d344d857f3ccdd01e691f97678069c0de1488"
+    "bytes": 31718,
+    "sha256": "30140ba19343e652d84c87733319cb00fef6090842e31435f7d2edf5ca55c7ab"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "129d7eb1604993105ab56147a54bbaea6fd01f66b4dab2d7a4d9e9a3bc8e3f6d"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 90
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 3\", \"TextBox 7\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a183742d8d45a58bd51bc7f2",
+        "path": "shape:274",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 67
 }

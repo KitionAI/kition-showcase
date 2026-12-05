@@ -9,10 +9,10 @@ A history-class timeline of seven milestones in writing, from clay tablets to th
 
 | | |
 |---|---|
-| Document | [history-of-writing-timeline.pptx](history-of-writing-timeline.pptx) (23 KB) |
+| Document | [history-of-writing-timeline.pptx](history-of-writing-timeline.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 209 commands in 217 ms |
+| Built by | `kition-slide`: 209 commands in 175 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A pitch-deck unit economics slide with a hand-built waterfall from yearly revenu
 
 | | |
 |---|---|
-| Document | [unit-economics-waterfall.pptx](unit-economics-waterfall.pptx) (23 KB) |
+| Document | [unit-economics-waterfall.pptx](unit-economics-waterfall.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 81 commands in 149 ms |
+| Built by | `kition-slide`: 81 commands in 109 ms |
 
 ## About
 

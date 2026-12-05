@@ -12,8 +12,8 @@
   "commands": 60,
   "document": {
     "name": "workshop-schedule.pptx",
-    "bytes": 23337,
-    "sha256": "0c8fff0085715db947f9a97c72dcd0abd1f293f7c7509fb52dee7977b727aca2"
+    "bytes": 28734,
+    "sha256": "3c03fe272ff4a109c9f6a76dbe123adeed5dfec3f6c60864b1230804d1092896"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,20 @@
       640,
       360
     ],
-    "sha256": "dff0f0a78666ef3ea4c7ee1700124e40b73131c5a51fbd9a6adfb511429252ba"
+    "sha256": "e8479b7a1f879c6fb3cb1043db63bc80a93b958e775983f5f7dbdacb22dd8e2c"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 233
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a4f576eba22a0219764d3a92",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 110
 }

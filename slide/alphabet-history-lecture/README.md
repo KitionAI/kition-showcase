@@ -9,10 +9,10 @@ A lecture slide on how the Latin alphabet grew from picture signs, told in five 
 
 | | |
 |---|---|
-| Document | [alphabet-history-lecture.pptx](alphabet-history-lecture.pptx) (31 KB) |
+| Document | [alphabet-history-lecture.pptx](alphabet-history-lecture.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.format.paragraph`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 145 commands in 416 ms |
+| Built by | `kition-slide`: 145 commands in 182 ms |
 
 ## About
 
@@ -270,7 +270,7 @@ headings and Inter the body.
     ids:
       - $t0.id
       - $t1.id
-    color: "#8a7560"
+    color: "#8c2f2f"
 - command: shape.insert
   params:
     preset: rect

@@ -9,10 +9,10 @@ A two-day ceramics workshop timetable in the Meadow theme, a table with a merged
 
 | | |
 |---|---|
-| Document | [workshop-schedule.pptx](workshop-schedule.pptx) (23 KB) |
+| Document | [workshop-schedule.pptx](workshop-schedule.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.design.themes`, `slide.format.character` |
-| Built by | `kition-slide`: 60 commands in 233 ms |
+| Built by | `kition-slide`: 60 commands in 110 ms |
 
 ## About
 

@@ -54,7 +54,7 @@ steps:
   - { command: format.align, params: { ids: ["$t1.id"], align: "right" } }
   - { command: format.fontName, params: { ids: ["$t0.id", "$t1.id"], family: "Inter" } }
   - { command: format.fontSize, params: { ids: ["$t0.id", "$t1.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$t0.id", "$t1.id"], color: "#8a7560" } }
+  - { command: format.color, params: { ids: ["$t0.id", "$t1.id"], color: "#8c2f2f" } }
   - { command: shape.insert, params: { preset: "rect", rect: [90, 118, 132, 290] }, as: c0 }
   - { command: shape.insert, params: { preset: "rect", rect: [90, 118, 132, 5] }, as: s0 }
   - { command: textBox.insert, params: { rect: [94, 136, 124, 264], text: "Egyptian\nc. 3000 BC\nPicture signs stand for whole words and for sounds." }, as: x0 }

@@ -12,8 +12,8 @@
   "commands": 130,
   "document": {
     "name": "spanish-vocabulary-cards.pptx",
-    "bytes": 24145,
-    "sha256": "6a81641f2e0d0b7cd1fddd515d9ceef50bd2069f2f1b8cfcb03afef31aad3355"
+    "bytes": 29782,
+    "sha256": "5cd16e6c2a7191fec4d8d703a02d00df20ba004b41c1b9657037baf7aae1f7fd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,20 @@
       640,
       360
     ],
-    "sha256": "6e343b8488197cba0b793fcc08d783fb76ed58ff02da93832e4861018da05dff"
+    "sha256": "e71aa5bad7e6ce827ecf767d4846968c3bc21db968cfdc67cdeebc0b1384636b"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 268
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"Rectangle 5\", \"TextBox 7\", \"Rectangle 11\", \"TextBox 13\", \"Rectangle 17\", \"TextBox 19\", \"Rectangle 23\", \"TextBox 25\", \"Rectangle 29\", \"TextBox 31\", \"Rectangle 35\", \"TextBox 37\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a26973db9f2be8e238566134",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 143
 }

@@ -29,7 +29,7 @@ steps:
   - { command: format.fontSize, params: { ids: ["$hint.id"], size: 13 } }
   - { command: format.align, params: { ids: ["$hint.id"], align: "right" } }
   - { command: format.italic, params: { ids: ["$hint.id"] } }
-  - { command: format.color, params: { ids: ["$hint.id"], color: "#64748b" } }
+  - { command: format.color, params: { ids: ["$hint.id"], color: "#475569" } }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 124, 268, 178] }, as: c0 }
   - { command: shape.insert, params: { preset: "roundRect", rect: [76, 140, 50, 20], text: "noun" }, as: g0 }
   - { command: shape.fill, params: { ids: ["$g0.id"], color: "#0e7490" } }

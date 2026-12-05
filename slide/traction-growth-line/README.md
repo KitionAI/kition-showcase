@@ -9,10 +9,10 @@ A pitch-deck traction slide with twelve months of recurring revenue as a line wi
 
 | | |
 |---|---|
-| Document | [traction-growth-line.pptx](traction-growth-line.pptx) (26 KB) |
+| Document | [traction-growth-line.pptx](traction-growth-line.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 53 commands in 106 ms |
+| Built by | `kition-slide`: 53 commands in 81 ms |
 
 ## About
 

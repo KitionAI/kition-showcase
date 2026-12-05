@@ -12,8 +12,8 @@
   "commands": 172,
   "document": {
     "name": "geography-pop-quiz.pptx",
-    "bytes": 29473,
-    "sha256": "53459893a5db5c85e23973f4beb32b8a6eb2cb322a66dd9b7ad075a9b1622000"
+    "bytes": 35003,
+    "sha256": "02f6bbc8fa55bad3782fe665b0b2ce22326bb8850ba03ace735cff1e1304deaa"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,130 @@
       640,
       360
     ],
-    "sha256": "57520d62c62715643afb59debcd0d9564d509d327fdfb10b1e6bd80186b65fb2"
+    "sha256": "944441553883be708076c31cc29de90550c1866850e63973d72190fbea489c26"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 144
+  "diagnostics": [
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 1, Rectangle 7. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369eaf723db13c083c16b59272",
+        "path": "shape:278",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 1, Rectangle 9. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369eb873c7a2b1a5be440a1ad3",
+        "path": "shape:280",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 1, Rectangle 11. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ec27388aceb4c366be2ee23",
+        "path": "shape:282",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 1, Rectangle 13. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ed1715883ed5af289820e2d",
+        "path": "shape:284",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 6\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ea3728daa262dbf4404018d",
+        "path": "shape:272",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.low-contrast",
+      "message": "Slide 1. \"Rectangle 12\", \"Rectangle 14\" have too little contrast with what is behind them (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ec47514b17ebfbd56794343",
+        "path": "shape:283",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 2, Rectangle 5. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ee9733fb303d965f04f1bbf",
+        "path": "shape:291",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 2, Rectangle 7. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ef37136af9b60f260877105",
+        "path": "shape:293",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 2, Rectangle 9. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ef9773aa0e567d915de78f4",
+        "path": "shape:295",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 2, Rectangle 12. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369f04757489ae7b63fd1f029d",
+        "path": "shape:298",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 2. \"TextBox 1\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ee170609497c942194320a3",
+        "path": "shape:287",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.low-contrast",
+      "message": "Slide 2. \"Rectangle 5\", \"Rectangle 6\", \"Rectangle 7\", \"Rectangle 8\", \"Rectangle 10\", \"Oval 11\", \"Rectangle 12\", \"Rectangle 13\" have too little contrast with what is behind them (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ee9733fb303d965f04f1bbf",
+        "path": "shape:291",
+        "slide": 2
+      }
+    }
+  ],
+  "built_ms": 158
 }

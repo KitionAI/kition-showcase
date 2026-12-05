@@ -9,10 +9,10 @@ A travel-sale slide where a paper plane drawn as a freeform flies two chained ar
 
 | | |
 |---|---|
-| Document | [paper-plane-motion-path.pptx](paper-plane-motion-path.pptx) (24 KB) |
+| Document | [paper-plane-motion-path.pptx](paper-plane-motion-path.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 67 commands in 140 ms |
+| Built by | `kition-slide`: 67 commands in 91 ms |
 
 ## About
 

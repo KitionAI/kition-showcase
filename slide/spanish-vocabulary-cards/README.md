@@ -9,10 +9,10 @@ Six Spanish flashcards with part-of-speech tags and pronunciation, whose English
 
 | | |
 |---|---|
-| Document | [spanish-vocabulary-cards.pptx](spanish-vocabulary-cards.pptx) (24 KB) |
+| Document | [spanish-vocabulary-cards.pptx](spanish-vocabulary-cards.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 130 commands in 268 ms |
+| Built by | `kition-slide`: 130 commands in 143 ms |
 
 ## About
 
@@ -127,7 +127,7 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $hint.id
-    color: "#64748b"
+    color: "#475569"
 - command: shape.insert
   params:
     preset: roundRect

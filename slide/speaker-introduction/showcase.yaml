@@ -38,7 +38,7 @@ steps:
   - { command: format.fontSize, params: { ids: [$kicker.id], size: 12 } }
   - { command: format.bold, params: { ids: [$kicker.id] } }
   - { command: format.spacing, params: { ids: [$kicker.id], pt: 2 } }
-  - { command: format.color, params: { ids: [$kicker.id], color: "#c2562f" } }
+  - { command: format.color, params: { ids: [$kicker.id], color: "#7a2e1a" } }
   - { command: textBox.insert, params: { rect: [430, 96, 480, 60], text: Ines Varga-Holm }, as: name }
   - { command: format.fontName, params: { ids: [$name.id], family: Lora } }
   - { command: format.fontSize, params: { ids: [$name.id], size: 42 } }

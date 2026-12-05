@@ -9,10 +9,10 @@ A doughnut chart of market share with the company's own slice in a strong colour
 
 | | |
 |---|---|
-| Document | [market-share-doughnut.pptx](market-share-doughnut.pptx) (26 KB) |
+| Document | [market-share-doughnut.pptx](market-share-doughnut.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 62 commands in 175 ms |
+| Built by | `kition-slide`: 62 commands in 93 ms |
 
 ## About
 

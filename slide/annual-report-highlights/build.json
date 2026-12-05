@@ -12,8 +12,8 @@
   "commands": 69,
   "document": {
     "name": "annual-report-highlights.pptx",
-    "bytes": 26758,
-    "sha256": "8239df8022969964aede253b4b2a5d8be72b74dde11a0111c573399ae9e3c2c8"
+    "bytes": 31912,
+    "sha256": "e56fc4c9bd760b3c6c71a51cbbe0f72ac01ba0f8b91a1f5fd8a1dd1d3b921a5a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "3dc36515dd9ff058a33841a2636192d298dac7209ab9df075589ee40d47f4f85"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 231
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 63 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\", \"TextBox 14\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369d0775aaa0ba9b00a29e01aa",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 140
 }

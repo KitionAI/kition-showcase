@@ -12,8 +12,8 @@
   "commands": 46,
   "document": {
     "name": "strategy-pyramid.pptx",
-    "bytes": 22825,
-    "sha256": "a98870fca57834b63caa0efbf2244426eb048de8ba0fec9c15240502922c0ca9"
+    "bytes": 27902,
+    "sha256": "6cede3fc13c8682296da78f75751b3c8ac213a494597502cfa30614caa401e16"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "e6079518fe9dfcf7013f90eebdf21c8b4c24f04f219437204ce8a88e32533460"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 161
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 69 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 3\", \"TextBox 4\", \"TextBox 5\", \"TextBox 6\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a33f751f991c52b7ad28866f",
+        "path": "shape:278",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 82
 }

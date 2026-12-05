@@ -12,8 +12,8 @@
   "commands": 85,
   "document": {
     "name": "kpi-dashboard-sparklines.pptx",
-    "bytes": 28454,
-    "sha256": "cb6807b6099b47c5784b8f10136f5ffde3d975708ac2df5ef0088f9e2925127c"
+    "bytes": 34149,
+    "sha256": "0aa636770ba63233e2d970e0d2afa799d80e3c967492493a158835faa3cd5b97"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "287fc9c8622c69544ca657cf2c187376354f66d4b9ff8bf06220a0db93c8aa42"
   },
   "preview": null,
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 4\", \"Rectangle 6\", \"TextBox 10\", \"Rectangle 12\", \"TextBox 16\", \"Rectangle 18\", \"TextBox 22\", \"Rectangle 24\", \"TextBox 30\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369f04750abe2b1b57b1a65be2",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
   "built_ms": 117
 }

@@ -9,10 +9,10 @@ A three-board café menu that runs unattended; each slide pushes up to the next 
 
 | | |
 |---|---|
-| Document | [cafe-menu-kiosk-loop.pptx](cafe-menu-kiosk-loop.pptx) (27 KB) |
+| Document | [cafe-menu-kiosk-loop.pptx](cafe-menu-kiosk-loop.pptx) (33 KB) |
 | Contents | 3 slides; 960 × 540 pt |
 | Features | `slide.transitions.set`, `slide.show.slideshow`, `slide.design.themes` |
-| Built by | `kition-slide`: 215 commands in 240 ms |
+| Built by | `kition-slide`: 215 commands in 162 ms |
 
 ## About
 

@@ -68,13 +68,13 @@ steps:
   - { command: format.fontSize, params: { ids: [$p_eyebrow.id], size: 12 } }
   - { command: format.bold, params: { ids: [$p_eyebrow.id] } }
   - { command: format.spacing, params: { ids: [$p_eyebrow.id], pt: 3 } }
-  - { command: format.color, params: { ids: [$p_eyebrow.id], color: "#0d9488" } }
+  - { command: format.color, params: { ids: [$p_eyebrow.id], color: "#0f766e" } }
   - { command: format.fontName, params: { ids: [$p_title.id, $n1.id, $n2.id, $n3.id], family: Bricolage Grotesque } }
   - { command: format.fontSize, params: { ids: [$p_title.id], size: 30 } }
   - { command: format.bold, params: { ids: [$p_title.id, $n1.id, $n2.id, $n3.id] } }
   - { command: format.color, params: { ids: [$p_title.id], color: "#0b1f3a" } }
   - { command: format.fontSize, params: { ids: [$n1.id, $n2.id, $n3.id], size: 44 } }
-  - { command: format.color, params: { ids: [$n1.id, $n2.id, $n3.id], color: "#f97316" } }
+  - { command: format.color, params: { ids: [$n1.id, $n2.id, $n3.id], color: "#ea580c" } }
   - { command: format.fontSize, params: { ids: [$d1.id, $d2.id, $d3.id], size: 16 } }
   - { command: format.color, params: { ids: [$d1.id, $d2.id, $d3.id], color: "#334155" } }
   - { command: format.lineSpacing, params: { ids: [$d1.id, $d2.id, $d3.id], lines: 1.2 } }
@@ -88,7 +88,7 @@ steps:
   - { command: shape.insert, params: { preset: ellipse, rect: [420, 190, 120, 120], text: "2" }, as: st2 }
   - { command: shape.insert, params: { preset: ellipse, rect: [710, 190, 120, 120], text: "3" }, as: st3 }
   - { command: shape.fill, params: { ids: [$st1.id, $st3.id], color: "#0b1f3a" } }
-  - { command: shape.fill, params: { ids: [$st2.id], color: "#14b8a6" } }
+  - { command: shape.fill, params: { ids: [$st2.id], color: "#0d9488" } }
   - { command: shape.line, params: { ids: [$st1.id, $st2.id, $st3.id], color: "#f5efe6", width: 6 } }
   - { command: shape.connect, params: { from: $st1.id, to: $st2.id }, as: k1 }
   - { command: shape.connect, params: { from: $st2.id, to: $st3.id }, as: k2 }
@@ -123,7 +123,7 @@ steps:
   - { command: text.exit, params: {} }
   - { command: format.fontSize, params: { ids: [$s_eyebrow.id], size: 12 } }
   - { command: format.spacing, params: { ids: [$s_eyebrow.id], pt: 3 } }
-  - { command: format.color, params: { ids: [$s_eyebrow.id], color: "#0d9488" } }
+  - { command: format.color, params: { ids: [$s_eyebrow.id], color: "#0f766e" } }
   - { command: format.fontSize, params: { ids: [$s_title.id], size: 30 } }
   - { command: format.color, params: { ids: [$s_title.id], color: "#0b1f3a" } }
   - { command: slide.notes, params: { text: "Walk through one alert end to end: sensor trips, hub relays, plumber dispatched." } }
@@ -205,7 +205,7 @@ steps:
   - { command: format.fontSize, params: { ids: [$t_eyebrow.id], size: 12 } }
   - { command: format.bold, params: { ids: [$t_eyebrow.id, $t_title.id] } }
   - { command: format.spacing, params: { ids: [$t_eyebrow.id], pt: 3 } }
-  - { command: format.color, params: { ids: [$t_eyebrow.id], color: "#0d9488" } }
+  - { command: format.color, params: { ids: [$t_eyebrow.id], color: "#0f766e" } }
   - { command: format.fontName, params: { ids: [$t_title.id], family: Bricolage Grotesque } }
   - { command: format.fontSize, params: { ids: [$t_title.id], size: 30 } }
   - { command: format.color, params: { ids: [$t_title.id], color: "#0b1f3a" } }
@@ -220,7 +220,7 @@ steps:
   - { command: shape.insert, params: { preset: ellipse, rect: [515, 176, 140, 140], text: PR }, as: a3 }
   - { command: shape.insert, params: { preset: ellipse, rect: [725, 176, 140, 140], text: JW }, as: a4 }
   - { command: shape.fill, params: { ids: [$a1.id, $a3.id], color: "#0b1f3a" } }
-  - { command: shape.fill, params: { ids: [$a2.id, $a4.id], color: "#14b8a6" } }
+  - { command: shape.fill, params: { ids: [$a2.id, $a4.id], color: "#0d9488" } }
   - { command: shape.line, params: { ids: [$a1.id, $a2.id, $a3.id, $a4.id], color: "#ffffff", width: 5 } }
   - { command: format.fontName, params: { ids: [$a1.id, $a2.id, $a3.id, $a4.id, $tm_title.id], family: Bricolage Grotesque } }
   - { command: format.fontSize, params: { ids: [$a1.id, $a2.id, $a3.id, $a4.id], size: 34 } }
@@ -257,7 +257,7 @@ steps:
   - { command: text.exit, params: {} }
   - { command: format.fontSize, params: { ids: [$tm_eyebrow.id], size: 12 } }
   - { command: format.spacing, params: { ids: [$tm_eyebrow.id], pt: 3 } }
-  - { command: format.color, params: { ids: [$tm_eyebrow.id], color: "#0d9488" } }
+  - { command: format.color, params: { ids: [$tm_eyebrow.id], color: "#0f766e" } }
   - { command: format.fontSize, params: { ids: [$tm_title.id], size: 30 } }
   - { command: format.color, params: { ids: [$tm_title.id], color: "#0b1f3a" } }
   - { command: slide.notes, params: { text: "Mention the two advisors from the insurance side if asked." } }

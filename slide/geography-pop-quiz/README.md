@@ -9,10 +9,10 @@ A classroom quiz question with four colour-coded answer tiles and a timer, follo
 
 | | |
 |---|---|
-| Document | [geography-pop-quiz.pptx](geography-pop-quiz.pptx) (29 KB) |
+| Document | [geography-pop-quiz.pptx](geography-pop-quiz.pptx) (34 KB) |
 | Contents | 2 slides; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit`, `slide.transitions.set` |
-| Built by | `kition-slide`: 172 commands in 144 ms |
+| Built by | `kition-slide`: 172 commands in 158 ms |
 
 ## About
 
@@ -76,7 +76,7 @@ in the notes of the reveal.
   params:
     ids:
       - $k1.id
-    color: "#7c6f9b"
+    color: "#5b4f80"
     onSlide: 1
 - command: shape.insert
   params:
@@ -220,7 +220,7 @@ in the notes of the reveal.
   params:
     ids:
       - $sec.id
-    color: "#7c6f9b"
+    color: "#5b4f80"
     onSlide: 1
 - command: shape.insert
   params:
@@ -258,7 +258,7 @@ in the notes of the reveal.
   params:
     ids:
       - $b1A.id
-    color: "#ffffff"
+    color: "#000000"
     transparency: 0.75
     onSlide: 1
 - command: format.color
@@ -358,7 +358,7 @@ in the notes of the reveal.
   params:
     ids:
       - $b1B.id
-    color: "#ffffff"
+    color: "#000000"
     transparency: 0.75
     onSlide: 1
 - command: format.color
@@ -458,7 +458,7 @@ in the notes of the reveal.
   params:
     ids:
       - $b1C.id
-    color: "#ffffff"
+    color: "#000000"
     transparency: 0.75
     onSlide: 1
 - command: format.color
@@ -558,7 +558,7 @@ in the notes of the reveal.
   params:
     ids:
       - $b1D.id
-    color: "#ffffff"
+    color: "#000000"
     transparency: 0.75
     onSlide: 1
 - command: format.color
@@ -680,7 +680,7 @@ in the notes of the reveal.
   params:
     ids:
       - $k2.id
-    color: "#7c6f9b"
+    color: "#5b4f80"
     onSlide: 2
 - command: shape.insert
   params:
@@ -973,7 +973,7 @@ in the notes of the reveal.
   params:
     ids:
       - $b2C.id
-    color: "#ffffff"
+    color: "#000000"
     transparency: 0.75
     onSlide: 2
 - command: format.color

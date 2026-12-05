@@ -9,7 +9,7 @@ A monthly e-commerce dashboard with four KPI tiles carrying freeform sparklines 
 
 | | |
 |---|---|
-| Document | [kpi-dashboard-sparklines.pptx](kpi-dashboard-sparklines.pptx) (28 KB) |
+| Document | [kpi-dashboard-sparklines.pptx](kpi-dashboard-sparklines.pptx) (33 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.tables.edit`, `slide.drawing.objects`, `slide.shapes.edit` |
 | Built by | `kition-slide`: 85 commands in 117 ms |

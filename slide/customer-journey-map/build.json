@@ -12,8 +12,8 @@
   "commands": 82,
   "document": {
     "name": "customer-journey-map.pptx",
-    "bytes": 23853,
-    "sha256": "84feb6b0b3b8459a58b4808e9588b2669a2e76d457d4a1b8487daacf1a140c2b"
+    "bytes": 29362,
+    "sha256": "fadf20ee8de3fe14d4923f571d0b6fde9f608b025452948029642306cad24b46"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,75 @@
     "sha256": "210a25b1f7b29b7a54058aa0c7a7da8da3d41bf2a0f45ce1d8fc00438c99ede2"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 31
+  "diagnostics": [
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 5. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e587658a80a79ae036c8b74",
+        "path": "shape:276",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 8. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e5e72878e93b7f5278e9a25",
+        "path": "shape:279",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 1, Rectangle 11. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e5f70309ab7d073d3f734d7",
+        "path": "shape:282",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 14. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e61779c8f97adcf12b43e70",
+        "path": "shape:285",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 17. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e6376e3a766a7e70bc83787",
+        "path": "shape:288",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 87 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"Arrow 3\", \"TextBox 4\", \"Rectangle 5\", \"Arrow 6\", \"TextBox 7\", \"Rectangle 8\", \"Arrow 9\", \"TextBox 10\", \"Rectangle 11\", \"Arrow 12\", \"TextBox 13\", \"Rectangle 14\", \"Arrow 15\", \"TextBox 16\", \"Rectangle 17\", \"TextBox 22\", \"TextBox 24\", \"TextBox 26\", \"TextBox 28\", \"TextBox 30\", \"TextBox 31\", \"TextBox 32\", \"TextBox 33\", \"TextBox 34\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369e5674eda83ec9d0bb1a24de",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 78
 }

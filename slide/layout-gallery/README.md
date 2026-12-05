@@ -9,10 +9,10 @@ A template guide whose first slide maps all eleven built-in layouts as wireframe
 
 | | |
 |---|---|
-| Document | [layout-gallery.pptx](layout-gallery.pptx) (111 KB) |
+| Document | [layout-gallery.pptx](layout-gallery.pptx) (119 KB) |
 | Contents | 12 slides; 960 × 540 pt |
 | Features | `slide.slides.manage`, `slide.insert.objects`, `slide.file.export` |
-| Built by | `kition-slide`: 154 commands in 184 ms |
+| Built by | `kition-slide`: 154 commands in 176 ms |
 
 ## About
 

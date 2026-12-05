@@ -12,8 +12,8 @@
   "commands": 62,
   "document": {
     "name": "market-share-doughnut.pptx",
-    "bytes": 26688,
-    "sha256": "6a8b9966d5d514d5b683bd5ee7549ce1929fd00fa1a83bade010f5362e779c7d"
+    "bytes": 31996,
+    "sha256": "8985100df34f4b2110afd6bf19ac47a61fb167e90b28aa91934677d800c4ecf6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "4f0187363aa8d7b418ef92f37f0fb081825ff7ed6c5e23a64591160d84eb7cfd"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 175
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 4\", \"TextBox 24\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369fb271889a9d260ace9c5309",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 93
 }

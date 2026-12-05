@@ -9,10 +9,10 @@ A four-stage acquisition funnel drawn as tapered freeform bands, with stage coun
 
 | | |
 |---|---|
-| Document | [sales-funnel-stages.pptx](sales-funnel-stages.pptx) (23 KB) |
+| Document | [sales-funnel-stages.pptx](sales-funnel-stages.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.drawing.objects`, `slide.shapes.edit`, `slide.text.edit` |
-| Built by | `kition-slide`: 70 commands in 60 ms |
+| Built by | `kition-slide`: 70 commands in 65 ms |
 
 ## About
 

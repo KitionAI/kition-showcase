@@ -12,8 +12,8 @@
   "commands": 256,
   "document": {
     "name": "seed-pitch-slides.pptx",
-    "bytes": 56259,
-    "sha256": "cfe51b5fbaab17b6da06826bd47d2b8c9a5fae92944639e8f5dc98f8a041985f"
+    "bytes": 57265,
+    "sha256": "7c8c70433476fb0e8c03f3a3adf2b9c83677df6d277e72238ab0ab6415e62ebd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,161 @@
     "sha256": "5c1876100a995cf28f16723a0c92e38a74a3d73ded370d7648d61310e1919d08"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 349
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 4\", \"TextBox 8\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a23b711fb0a1dbe258a7dcd6",
+        "path": "shape:275",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.background-change",
+      "message": "Slide 2 changes the deck background. Check the theme and background override.",
+      "severity": "info",
+      "target": {
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 2 contains about 67 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 2. \"TextBox 1\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a249715c9a2d2a83dc4080fb",
+        "path": "shape:281",
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 3, Oval 3. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a25e72cd949225ee5da83940",
+        "path": "shape:295",
+        "slide": 3
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 3, Oval 4. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a25e72cd949225f114b8b85a",
+        "path": "shape:296",
+        "slide": 3
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 3, Oval 5. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a25f77f8891bd88e9f58edf3",
+        "path": "shape:297",
+        "slide": 3
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 3. \"TextBox 1\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a25d71ad94ff1c2d33f88c7f",
+        "path": "shape:293",
+        "slide": 3
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 5. \"TextBox 1\", \"TextBox 7\", \"TextBox 8\", \"TextBox 9\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2907138a3cb3690a99c4cb1",
+        "path": "shape:313",
+        "slide": 5
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 6, Oval 3. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2b273098c72acfa6255be0f",
+        "path": "shape:325",
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 6, Oval 4. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2b370b28e0390abe6d0208f",
+        "path": "shape:326",
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 6, Oval 5. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2b472ac84c1e879a00e7d34",
+        "path": "shape:327",
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.card-empty-fill",
+      "message": "Slide 6, Oval 6. This card is mostly empty: add a detail line or use fewer, larger items.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2b5742fb2ea8abc46fe7214",
+        "path": "shape:328",
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 6. \"TextBox 1\", \"TextBox 7\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2b176608e7c5ef986b71c2c",
+        "path": "shape:323",
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.background-change",
+      "message": "Slide 7 changes the deck background. Check the theme and background override.",
+      "severity": "info",
+      "target": {
+        "slide": 7
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 7. \"TextBox 1\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a2d170a38ad5ca97609ba7f9",
+        "path": "shape:334",
+        "slide": 7
+      }
+    }
+  ],
+  "built_ms": 318
 }

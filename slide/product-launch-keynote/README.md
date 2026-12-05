@@ -9,10 +9,10 @@ A dark keynote opener in the built-in Nocturne theme, with a glowing product rin
 
 | | |
 |---|---|
-| Document | [product-launch-keynote.pptx](product-launch-keynote.pptx) (24 KB) |
+| Document | [product-launch-keynote.pptx](product-launch-keynote.pptx) (29 KB) |
 | Contents | 2 slides; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 65 commands in 111 ms |
+| Built by | `kition-slide`: 65 commands in 101 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ An employee survey shown as 100% stacked bars, five answers per statement in a r
 
 | | |
 |---|---|
-| Document | [survey-results-likert.pptx](survey-results-likert.pptx) (26 KB) |
+| Document | [survey-results-likert.pptx](survey-results-likert.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 38 commands in 93 ms |
+| Built by | `kition-slide`: 38 commands in 65 ms |
 
 ## About
 

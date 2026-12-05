@@ -12,8 +12,8 @@
   "commands": 58,
   "document": {
     "name": "before-after-solution.pptx",
-    "bytes": 23301,
-    "sha256": "6a109926d1e09698ace28600d718735b81fce445bd7e824376db199e0fce19aa"
+    "bytes": 28442,
+    "sha256": "12b5ef3c7d617011e77c266ad97941652ae4aef2ee58974d94bd9c72de16ddbc"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "837ccc260b689c664e6128315296391c026ed73f733ed2aeb858644eaa64caa2"
   },
   "preview": null,
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 91 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 3\", \"TextBox 4\", \"TextBox 12\", \"TextBox 13\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369d8f76258443d843f5f36935",
+        "path": "shape:274",
+        "slide": 1
+      }
+    }
+  ],
   "built_ms": 70
 }

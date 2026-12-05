@@ -9,10 +9,10 @@ A strengths, weaknesses, opportunities and threats grid for a family bakery's ex
 
 | | |
 |---|---|
-| Document | [swot-analysis-grid.pptx](swot-analysis-grid.pptx) (23 KB) |
+| Document | [swot-analysis-grid.pptx](swot-analysis-grid.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 58 commands in 91 ms |
+| Built by | `kition-slide`: 58 commands in 101 ms |
 
 ## About
 

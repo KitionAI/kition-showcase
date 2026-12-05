@@ -46,7 +46,7 @@ steps:
   - { command: textBox.insert, params: { rect: [600, 378, 40, 18], text: "160" }, as: tk160 }
   - { command: format.fontSize, params: { ids: ["$tk20.id", "$tk40.id", "$tk60.id", "$tk80.id", "$tk100.id", "$tk120.id", "$tk140.id", "$tk160.id"], size: 10 } }
   - { command: format.align, params: { ids: ["$tk20.id", "$tk40.id", "$tk60.id", "$tk80.id", "$tk100.id", "$tk120.id", "$tk140.id", "$tk160.id"], align: "center" } }
-  - { command: format.color, params: { ids: ["$tk20.id", "$tk40.id", "$tk60.id", "$tk80.id", "$tk100.id", "$tk120.id", "$tk140.id", "$tk160.id"], color: "#8c8c8c" } }
+  - { command: format.color, params: { ids: ["$tk20.id", "$tk40.id", "$tk60.id", "$tk80.id", "$tk100.id", "$tk120.id", "$tk140.id", "$tk160.id"], color: "#595959" } }
   - { command: shape.insert, params: { preset: "ellipse", rect: [93, 355, 14, 14] }, as: d30_0 }
   - { command: shape.insert, params: { preset: "ellipse", rect: [93, 339, 14, 14] }, as: d30_1 }
   - { command: shape.insert, params: { preset: "ellipse", rect: [109, 355, 14, 14] }, as: d34_0 }

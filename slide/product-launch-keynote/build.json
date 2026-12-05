@@ -12,8 +12,8 @@
   "commands": 65,
   "document": {
     "name": "product-launch-keynote.pptx",
-    "bytes": 24652,
-    "sha256": "bea8cc68cfa47b59841146ae9dcccec573f98bad8a0e432e9c2dca0f5925630f"
+    "bytes": 30158,
+    "sha256": "30241b537e278978d52e8cef9cf69ea0cc566a229eff14bf0654fb5b44c5d410"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,27 @@
     "sha256": "91ae2385516f6dc8f4b6addac266e9cb9f5df016d0f3d4e099cfc89c16b5c09d"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 111
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 3\", \"Rectangle 4\", \"TextBox 5\", \"TextBox 10\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a1087732a518bce547531026",
+        "path": "shape:272",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.low-contrast",
+      "message": "Slide 1. \"Rectangle 4\" has too little contrast with what is behind it (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a10b73ed84f751b3745839e4",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 101
 }

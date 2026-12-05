@@ -9,10 +9,10 @@ A pitch-deck comparison slide with a radar chart of the product against a legacy
 
 | | |
 |---|---|
-| Document | [why-we-win-radar.pptx](why-we-win-radar.pptx) (26 KB) |
+| Document | [why-we-win-radar.pptx](why-we-win-radar.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.format.paragraph` |
-| Built by | `kition-slide`: 39 commands in 55 ms |
+| Built by | `kition-slide`: 39 commands in 65 ms |
 
 ## About
 

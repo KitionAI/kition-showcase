@@ -9,10 +9,10 @@ Seven investor slides for a leak-detection startup, from cover and problem to ma
 
 | | |
 |---|---|
-| Document | [seed-pitch-slides.pptx](seed-pitch-slides.pptx) (55 KB) |
+| Document | [seed-pitch-slides.pptx](seed-pitch-slides.pptx) (56 KB) |
 | Contents | 7 slides; 960 × 540 pt |
 | Features | `slide.slides.manage`, `slide.shapes.edit`, `slide.charts.edit`, `slide.design.themes`, `slide.transitions.set` |
-| Built by | `kition-slide`: 256 commands in 349 ms |
+| Built by | `kition-slide`: 256 commands in 318 ms |
 
 ## About
 
@@ -390,7 +390,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $p_eyebrow.id
-    color: "#0d9488"
+    color: "#0f766e"
 - command: format.fontName
   params:
     ids:
@@ -429,7 +429,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $n1.id
       - $n2.id
       - $n3.id
-    color: "#f97316"
+    color: "#ea580c"
 - command: format.fontSize
   params:
     ids:
@@ -515,7 +515,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $st2.id
-    color: "#14b8a6"
+    color: "#0d9488"
 - command: shape.line
   params:
     ids:
@@ -712,7 +712,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $s_eyebrow.id
-    color: "#0d9488"
+    color: "#0f766e"
 - command: format.fontSize
   params:
     ids:
@@ -1149,7 +1149,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $t_eyebrow.id
-    color: "#0d9488"
+    color: "#0f766e"
 - command: format.fontName
   params:
     ids:
@@ -1240,7 +1240,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
     ids:
       - $a2.id
       - $a4.id
-    color: "#14b8a6"
+    color: "#0d9488"
 - command: shape.line
   params:
     ids:
@@ -1453,7 +1453,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $tm_eyebrow.id
-    color: "#0d9488"
+    color: "#0f766e"
 - command: format.fontSize
   params:
     ids:

@@ -12,8 +12,8 @@
   "commands": 96,
   "document": {
     "name": "planet-tour-morph.pptx",
-    "bytes": 27691,
-    "sha256": "55ef431bc2e2f5d2a9e49bc0289b6d2e960611e61e32cac7787663170c4f9f97"
+    "bytes": 33306,
+    "sha256": "9329e61699d7a32b8f15f2d8576cf763e76ff427aa5c2be822ca1a7db6c41e7b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,33 @@
     "sha256": "c81105a6b13eb85fd2a48fd56be082dced39c7bef1ecf14d7a5531287c4ff90f"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 117
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 7\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a06b7642a1c99ee539f12fa0",
+        "path": "shape:278",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.body-underuse",
+      "message": "Slide 4 content uses under 60% of the body area (22% of its height). Enlarge or spread the body content vertically.",
+      "severity": "info",
+      "target": {
+        "slide": 4
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 4. 43% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 4
+      }
+    }
+  ],
+  "built_ms": 111
 }

@@ -12,8 +12,8 @@
   "commands": 209,
   "document": {
     "name": "history-of-writing-timeline.pptx",
-    "bytes": 24012,
-    "sha256": "29a51e6175b9cc50c93a2dd615568124d3f4386ab905b70558dc87db3fbb1bab"
+    "bytes": 29816,
+    "sha256": "b57a31d650822494c1ee84b827cc704331d3fd033a722cfce515ba6f5943a542"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "5fe1baa7e5b09d2fabeb6ff9fad31c7b0e475273730c9db07bf237ace43c4870"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 217
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 105 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 4\", \"TextBox 6\", \"TextBox 8\", \"TextBox 10\", \"TextBox 17\", \"TextBox 22\", \"TextBox 27\", \"TextBox 32\", \"TextBox 37\", \"TextBox 42\", \"TextBox 47\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ed97375a798b2f5b04a63c0",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 175
 }

@@ -12,8 +12,8 @@
   "commands": 101,
   "document": {
     "name": "water-cycle-lesson.pptx",
-    "bytes": 27047,
-    "sha256": "2489e911a634172f35c486b74f95688e6f5da79209e4b40713385b0e1c5c1fd6"
+    "bytes": 32278,
+    "sha256": "0091855874b750807b9e8f9250b835e6aa97f2b3f2c1e92f6aaf9e709192907c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,28 @@
       640,
       360
     ],
-    "sha256": "a4931010b36389decc2152fd0201d72489054593d2b9bcc01c70bce485c6ff2e"
+    "sha256": "bd75ca34378d2459d0bb749aaf598f211623fd8bf5cc11e7289042d53e87e57b"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 101
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 89 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"TextBox 5\", \"TextBox 6\", \"TextBox 9\", \"Rectangle 10\", \"Rectangle 11\", \"Rectangle 12\", \"Rectangle 13\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a4727167857ba8c020a94375",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 94
 }

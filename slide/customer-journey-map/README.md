@@ -9,10 +9,10 @@ Five stages of switching home internet, with chevron headers, what the customer 
 
 | | |
 |---|---|
-| Document | [customer-journey-map.pptx](customer-journey-map.pptx) (23 KB) |
+| Document | [customer-journey-map.pptx](customer-journey-map.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.drawing.objects`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 82 commands in 31 ms |
+| Built by | `kition-slide`: 82 commands in 78 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A programme status slide with a red-amber-green summary strip and a six-workstre
 
 | | |
 |---|---|
-| Document | [project-status-report.pptx](project-status-report.pptx) (23 KB) |
+| Document | [project-status-report.pptx](project-status-report.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 99 commands in 669 ms |
+| Built by | `kition-slide`: 99 commands in 246 ms |
 
 ## About
 

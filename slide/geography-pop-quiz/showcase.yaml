@@ -19,7 +19,7 @@ steps:
   - { command: format.fontSize, params: { ids: ["$k1.id"], size: 12, onSlide: 1 } }
   - { command: format.bold, params: { ids: ["$k1.id"], onSlide: 1 } }
   - { command: format.spacing, params: { ids: ["$k1.id"], pt: 1.5, onSlide: 1 } }
-  - { command: format.color, params: { ids: ["$k1.id"], color: "#7c6f9b", onSlide: 1 } }
+  - { command: format.color, params: { ids: ["$k1.id"], color: "#5b4f80", onSlide: 1 } }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 68, 300, 8] }, as: pb1 }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 68, 90, 8] }, as: pf1 }
   - { command: shape.fill, params: { ids: ["$pb1.id"], color: "#ede4d3", onSlide: 1 } }
@@ -40,12 +40,12 @@ steps:
   - { command: textBox.insert, params: { rect: [790, 156, 120, 20], text: "seconds" }, as: sec }
   - { command: format.fontSize, params: { ids: ["$sec.id"], size: 11, onSlide: 1 } }
   - { command: format.align, params: { ids: ["$sec.id"], align: "center", onSlide: 1 } }
-  - { command: format.color, params: { ids: ["$sec.id"], color: "#7c6f9b", onSlide: 1 } }
+  - { command: format.color, params: { ids: ["$sec.id"], color: "#5b4f80", onSlide: 1 } }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 230, 410, 110], text: "Congo" }, as: o1A }
   - { command: shape.insert, params: { preset: "roundRect", rect: [80, 261, 48, 48], text: "A" }, as: b1A }
   - { command: shape.fill, params: { ids: ["$o1A.id"], color: "#2563eb", onSlide: 1 } }
   - { command: format.color, params: { ids: ["$o1A.id"], color: "#ffffff", onSlide: 1 } }
-  - { command: shape.fill, params: { ids: ["$b1A.id"], color: "#ffffff", transparency: 0.75, onSlide: 1 } }
+  - { command: shape.fill, params: { ids: ["$b1A.id"], color: "#000000", transparency: 0.75, onSlide: 1 } }
   - { command: format.color, params: { ids: ["$b1A.id"], color: "#ffffff", onSlide: 1 } }
   - { command: shape.effects, params: { ids: ["$o1A.id"], shadow: {"color": "#2563eb", "blur": 14, "dist": 5, "dir": 90}, onSlide: 1 } }
   - { command: shape.line, params: { ids: ["$o1A.id", "$b1A.id"], none: true, onSlide: 1 } }
@@ -59,7 +59,7 @@ steps:
   - { command: shape.insert, params: { preset: "roundRect", rect: [510, 261, 48, 48], text: "B" }, as: b1B }
   - { command: shape.fill, params: { ids: ["$o1B.id"], color: "#db2777", onSlide: 1 } }
   - { command: format.color, params: { ids: ["$o1B.id"], color: "#ffffff", onSlide: 1 } }
-  - { command: shape.fill, params: { ids: ["$b1B.id"], color: "#ffffff", transparency: 0.75, onSlide: 1 } }
+  - { command: shape.fill, params: { ids: ["$b1B.id"], color: "#000000", transparency: 0.75, onSlide: 1 } }
   - { command: format.color, params: { ids: ["$b1B.id"], color: "#ffffff", onSlide: 1 } }
   - { command: shape.effects, params: { ids: ["$o1B.id"], shadow: {"color": "#db2777", "blur": 14, "dist": 5, "dir": 90}, onSlide: 1 } }
   - { command: shape.line, params: { ids: ["$o1B.id", "$b1B.id"], none: true, onSlide: 1 } }
@@ -73,7 +73,7 @@ steps:
   - { command: shape.insert, params: { preset: "roundRect", rect: [80, 391, 48, 48], text: "C" }, as: b1C }
   - { command: shape.fill, params: { ids: ["$o1C.id"], color: "#059669", onSlide: 1 } }
   - { command: format.color, params: { ids: ["$o1C.id"], color: "#ffffff", onSlide: 1 } }
-  - { command: shape.fill, params: { ids: ["$b1C.id"], color: "#ffffff", transparency: 0.75, onSlide: 1 } }
+  - { command: shape.fill, params: { ids: ["$b1C.id"], color: "#000000", transparency: 0.75, onSlide: 1 } }
   - { command: format.color, params: { ids: ["$b1C.id"], color: "#ffffff", onSlide: 1 } }
   - { command: shape.effects, params: { ids: ["$o1C.id"], shadow: {"color": "#059669", "blur": 14, "dist": 5, "dir": 90}, onSlide: 1 } }
   - { command: shape.line, params: { ids: ["$o1C.id", "$b1C.id"], none: true, onSlide: 1 } }
@@ -87,7 +87,7 @@ steps:
   - { command: shape.insert, params: { preset: "roundRect", rect: [510, 391, 48, 48], text: "D" }, as: b1D }
   - { command: shape.fill, params: { ids: ["$o1D.id"], color: "#d97706", onSlide: 1 } }
   - { command: format.color, params: { ids: ["$o1D.id"], color: "#ffffff", onSlide: 1 } }
-  - { command: shape.fill, params: { ids: ["$b1D.id"], color: "#ffffff", transparency: 0.75, onSlide: 1 } }
+  - { command: shape.fill, params: { ids: ["$b1D.id"], color: "#000000", transparency: 0.75, onSlide: 1 } }
   - { command: format.color, params: { ids: ["$b1D.id"], color: "#ffffff", onSlide: 1 } }
   - { command: shape.effects, params: { ids: ["$o1D.id"], shadow: {"color": "#d97706", "blur": 14, "dist": 5, "dir": 90}, onSlide: 1 } }
   - { command: shape.line, params: { ids: ["$o1D.id", "$b1D.id"], none: true, onSlide: 1 } }
@@ -105,7 +105,7 @@ steps:
   - { command: format.fontSize, params: { ids: ["$k2.id"], size: 12, onSlide: 2 } }
   - { command: format.bold, params: { ids: ["$k2.id"], onSlide: 2 } }
   - { command: format.spacing, params: { ids: ["$k2.id"], pt: 1.5, onSlide: 2 } }
-  - { command: format.color, params: { ids: ["$k2.id"], color: "#7c6f9b", onSlide: 2 } }
+  - { command: format.color, params: { ids: ["$k2.id"], color: "#5b4f80", onSlide: 2 } }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 68, 300, 8] }, as: pb2 }
   - { command: shape.insert, params: { preset: "roundRect", rect: [60, 68, 90, 8] }, as: pf2 }
   - { command: shape.fill, params: { ids: ["$pb2.id"], color: "#ede4d3", onSlide: 2 } }
@@ -147,7 +147,7 @@ steps:
   - { command: shape.insert, params: { preset: "roundRect", rect: [80, 391, 48, 48], text: "C" }, as: b2C }
   - { command: shape.fill, params: { ids: ["$o2C.id"], color: "#059669", onSlide: 2 } }
   - { command: format.color, params: { ids: ["$o2C.id"], color: "#ffffff", onSlide: 2 } }
-  - { command: shape.fill, params: { ids: ["$b2C.id"], color: "#ffffff", transparency: 0.75, onSlide: 2 } }
+  - { command: shape.fill, params: { ids: ["$b2C.id"], color: "#000000", transparency: 0.75, onSlide: 2 } }
   - { command: format.color, params: { ids: ["$b2C.id"], color: "#ffffff", onSlide: 2 } }
   - { command: shape.effects, params: { ids: ["$o2C.id"], shadow: {"color": "#059669", "blur": 14, "dist": 5, "dir": 90}, onSlide: 2 } }
   - { command: shape.line, params: { ids: ["$o2C.id", "$b2C.id"], none: true, onSlide: 2 } }

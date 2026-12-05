@@ -21,7 +21,7 @@ steps:
   - { command: format.fontSize, params: { ids: [$kicker.id], size: 11 } }
   - { command: format.bold, params: { ids: [$kicker.id] } }
   - { command: format.spacing, params: { ids: [$kicker.id], pt: 1.5 } }
-  - { command: format.color, params: { ids: [$kicker.id], color: "#0284c7" } }
+  - { command: format.color, params: { ids: [$kicker.id], color: "#0369a1" } }
   - { command: textBox.insert, params: { rect: [48, 76, 360, 60], text: The Water Cycle }, as: title }
   - { command: format.fontName, params: { ids: [$title.id], family: Bricolage Grotesque } }
   - { command: format.fontSize, params: { ids: [$title.id], size: 40 } }
@@ -39,7 +39,7 @@ steps:
   - { command: format.fontSize, params: { ids: [$kw.id], size: 11 } }
   - { command: format.bold, params: { ids: [$kw.id] } }
   - { command: format.spacing, params: { ids: [$kw.id], pt: 1.5 } }
-  - { command: format.color, params: { ids: [$kw.id], color: "#0284c7" } }
+  - { command: format.color, params: { ids: [$kw.id], color: "#0369a1" } }
   - { command: textBox.insert, params: { rect: [68, 292, 296, 180], text: "Evaporation: liquid water turns into vapour\nCondensation: vapour cools into cloud droplets\nPrecipitation: water falls as rain, snow or hail\nCollection: water gathers in rivers, lakes and seas" }, as: words }
   - { command: format.fontSize, params: { ids: [$words.id], size: 12 } }
   - { command: format.color, params: { ids: [$words.id], color: "#1e293b" } }

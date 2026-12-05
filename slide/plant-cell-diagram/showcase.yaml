@@ -19,7 +19,7 @@ steps:
   - { command: format.fontSize, params: { ids: ["$k.id"], size: 11 } }
   - { command: format.bold, params: { ids: ["$k.id"] } }
   - { command: format.spacing, params: { ids: ["$k.id"], pt: 2 } }
-  - { command: format.color, params: { ids: ["$k.id"], color: "#2f855a" } }
+  - { command: format.color, params: { ids: ["$k.id"], color: "#2f7d32" } }
   - { command: textBox.insert, params: { rect: [60, 52, 700, 50], text: "Inside a plant cell" }, as: t }
   - { command: format.fontName, params: { ids: ["$t.id"], family: "Bricolage Grotesque" } }
   - { command: format.fontSize, params: { ids: ["$t.id"], size: 34 } }
@@ -123,7 +123,7 @@ steps:
   - { command: textBox.insert, params: { rect: [710, 446, 220, 50], text: "Animal cells have no wall, no chloroplasts and only small vacuoles." }, as: note }
   - { command: format.fontSize, params: { ids: ["$note.id"], size: 11 } }
   - { command: format.italic, params: { ids: ["$note.id"] } }
-  - { command: format.color, params: { ids: ["$note.id"], color: "#2f855a" } }
+  - { command: format.color, params: { ids: ["$note.id"], color: "#2f7d32" } }
   - { command: slide.inspect, params: { index: 0 }, as: cell }
 expected:
   - actual: inspect

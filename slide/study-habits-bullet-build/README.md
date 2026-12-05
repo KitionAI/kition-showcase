@@ -9,10 +9,10 @@ A study-skills slide whose four numbered points fly in one paragraph per click, 
 
 | | |
 |---|---|
-| Document | [study-habits-bullet-build.pptx](study-habits-bullet-build.pptx) (23 KB) |
+| Document | [study-habits-bullet-build.pptx](study-habits-bullet-build.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 58 commands in 122 ms |
+| Built by | `kition-slide`: 58 commands in 82 ms |
 
 ## About
 

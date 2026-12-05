@@ -9,10 +9,10 @@ A dark quarterly OKR check-in with three objective cards, nine key results as pr
 
 | | |
 |---|---|
-| Document | [okr-progress-dashboard.pptx](okr-progress-dashboard.pptx) (23 KB) |
+| Document | [okr-progress-dashboard.pptx](okr-progress-dashboard.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.design.themes` |
-| Built by | `kition-slide`: 122 commands in 169 ms |
+| Built by | `kition-slide`: 122 commands in 138 ms |
 
 ## About
 

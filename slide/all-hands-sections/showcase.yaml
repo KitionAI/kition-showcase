@@ -53,7 +53,7 @@ steps:
   - { command: format.bold, params: { ids: ["$s3.shapes.0.id"], on: true } }
   - { command: format.fontSize, params: { ids: ["$s3.shapes.0.id"], size: 54 } }
   - { command: format.color, params: { ids: ["$s3.shapes.0.id"], color: "#ffffff" } }
-  - { command: format.color, params: { ids: ["$s3.shapes.1.id"], color: "#c7d2fe" } }
+  - { command: format.color, params: { ids: ["$s3.shapes.1.id"], color: "#ccfbf1" } }
   - { command: format.fontSize, params: { ids: ["$s3.shapes.1.id"], size: 18 } }
   - { command: textBox.insert, params: { rect: [560, 20, 380, 300], text: "02" }, as: n3 }
   - { command: format.fontName, params: { ids: ["$n3.id"], family: "Bricolage Grotesque" } }
@@ -73,7 +73,7 @@ steps:
   - { command: text.set, params: { id: $s4.shapes.3.id, text: "Stop" } }
   - { command: text.set, params: { id: $s4.shapes.4.id, text: "Friday-evening deploys\nMeetings without an agenda\nAlerts nobody acts on" } }
   - { command: format.bold, params: { ids: ["$s4.shapes.0.id"], on: true } }
-  - { command: format.color, params: { ids: ["$s4.shapes.1.id"], color: "accent3" } }
+  - { command: format.color, params: { ids: ["$s4.shapes.1.id"], color: "#047857" } }
   - { command: format.color, params: { ids: ["$s4.shapes.3.id"], color: "accent5" } }
   - { command: section.add, params: { name: "Opening", at: 0 } }
   - { command: section.add, params: { name: "Shipped", at: 1 } }
@@ -82,7 +82,11 @@ steps:
   - { command: slide.inspect, params: { index: 1 }, as: f1 }
   - { command: format.color, params: { ids: ["$f1.shapes.4.id", "$f1.shapes.5.id"], color: "#e0e7ff", onSlide: 2 } }
   - { command: slide.inspect, params: { index: 3 }, as: f3 }
-  - { command: format.color, params: { ids: ["$f3.shapes.4.id", "$f3.shapes.5.id"], color: "#e0e7ff", onSlide: 4 } }
+  - { command: format.color, params: { ids: ["$f3.shapes.4.id", "$f3.shapes.5.id"], color: "#ccfbf1", onSlide: 4 } }
+  - { command: slide.inspect, params: { index: 2 }, as: f2 }
+  - { command: format.color, params: { ids: ["$f2.shapes.3.id", "$f2.shapes.4.id"], color: "#6b7280", onSlide: 3 } }
+  - { command: slide.inspect, params: { index: 4 }, as: f4 }
+  - { command: format.color, params: { ids: ["$f4.shapes.5.id", "$f4.shapes.6.id"], color: "#6b7280", onSlide: 5 } }
   - { command: slide.go, params: { index: 1 } }
   - { command: file.inspect, params: {  }, as: deck }
 thumbnail: { area: $inspect.slides.1.area }

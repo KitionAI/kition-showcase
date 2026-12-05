@@ -12,8 +12,8 @@
   "commands": 154,
   "document": {
     "name": "layout-gallery.pptx",
-    "bytes": 114118,
-    "sha256": "4fbef42e3c4772897f6be86e857ca173ab22e5224c75ff7ae0d687e111970d1c"
+    "bytes": 121679,
+    "sha256": "3364048c24a7e583f73b650de8b356f2a9bf4840733445f5228b349c7a5e3de7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,115 @@
     "sha256": "db9d5711acf95ef94bc0b6b62c3156fea24797080262e06f1ed90dd3ab71d229"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 184
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 6\", \"TextBox 13\", \"TextBox 17\", \"TextBox 22\", \"TextBox 29\", \"TextBox 32\", \"TextBox 34\", \"TextBox 40\", \"TextBox 47\", \"TextBox 53\", \"TextBox 59\", \"TextBox 61\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369f6e73d39068e0a7847f1970",
+        "path": "shape:273",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.low-contrast",
+      "message": "Slide 1. \"TextBox 61\" has too little contrast with what is behind it (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369f9a7636ab4b84b1c07f1522",
+        "path": "shape:332",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.background-change",
+      "message": "Slide 2 changes the deck background. Check the theme and background override.",
+      "severity": "info",
+      "target": {
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 2. 42% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 2
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 3. 52% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 3
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 4. 54% of the slide's height above the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 4
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 5. 52% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 5
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 6. 37% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 6
+      }
+    },
+    {
+      "code": "slide.background-change",
+      "message": "Slide 8 changes the deck background. Check the theme and background override.",
+      "severity": "info",
+      "target": {
+        "slide": 8
+      }
+    },
+    {
+      "code": "slide.background-change",
+      "message": "Slide 9 changes the deck background. Check the theme and background override.",
+      "severity": "info",
+      "target": {
+        "slide": 9
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 9. 63% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 9
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 11. 81% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 11
+      }
+    },
+    {
+      "code": "slide.empty-space",
+      "message": "Slide 12. 48% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
+      "severity": "info",
+      "target": {
+        "slide": 12
+      }
+    }
+  ],
+  "built_ms": 176
 }

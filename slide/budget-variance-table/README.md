@@ -9,10 +9,10 @@ A quarterly operating budget table with right-aligned monospaced figures, green 
 
 | | |
 |---|---|
-| Document | [budget-variance-table.pptx](budget-variance-table.pptx) (23 KB) |
+| Document | [budget-variance-table.pptx](budget-variance-table.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 68 commands in 401 ms |
+| Built by | `kition-slide`: 68 commands in 105 ms |
 
 ## About
 

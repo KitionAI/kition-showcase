@@ -9,10 +9,10 @@ A four-slide science tour of the inner planets where Morph transitions grow each
 
 | | |
 |---|---|
-| Document | [planet-tour-morph.pptx](planet-tour-morph.pptx) (27 KB) |
+| Document | [planet-tour-morph.pptx](planet-tour-morph.pptx) (33 KB) |
 | Contents | 4 slides; 960 × 540 pt |
 | Features | `slide.transitions.set`, `slide.shapes.edit`, `slide.slides.manage` |
-| Built by | `kition-slide`: 96 commands in 117 ms |
+| Built by | `kition-slide`: 96 commands in 111 ms |
 
 ## About
 

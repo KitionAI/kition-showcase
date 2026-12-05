@@ -12,8 +12,8 @@
   "commands": 73,
   "document": {
     "name": "product-roadmap-timeline.pptx",
-    "bytes": 23240,
-    "sha256": "407cd2b42a65c1f6ccceba4b4c05e2610ec8bcd4571cdc7896d046431f88ac3e"
+    "bytes": 28600,
+    "sha256": "879ad9df0ba09ae9bcb0ba1487613345237cad8a3a532cb3c828872dc9165299"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "b3f5392a69f974fcdc11d6e2d69a2136e0298caa8dd4926a99660dc5426e215d"
   },
   "preview": null,
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 3\", \"TextBox 4\", \"TextBox 5\", \"TextBox 6\", \"Arrow 12\", \"Arrow 13\", \"Arrow 16\", \"Arrow 17\", \"Arrow 18\", \"Arrow 21\", \"Arrow 22\", \"Arrow 23\", \"Rectangle 25\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a0fc700195113e7c59708867",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
   "built_ms": 86
 }

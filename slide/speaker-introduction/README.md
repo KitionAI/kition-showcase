@@ -9,10 +9,10 @@ A speaker card for a conference session, with a monogram portrait ring, a short 
 
 | | |
 |---|---|
-| Document | [speaker-introduction.pptx](speaker-introduction.pptx) (26 KB) |
+| Document | [speaker-introduction.pptx](speaker-introduction.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.slides.manage` |
-| Built by | `kition-slide`: 79 commands in 92 ms |
+| Built by | `kition-slide`: 79 commands in 94 ms |
 
 ## About
 
@@ -195,7 +195,7 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $kicker.id
-    color: "#c2562f"
+    color: "#7a2e1a"
 - command: textBox.insert
   params:
     rect:

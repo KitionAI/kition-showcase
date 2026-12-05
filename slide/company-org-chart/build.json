@@ -12,8 +12,8 @@
   "commands": 131,
   "document": {
     "name": "company-org-chart.pptx",
-    "bytes": 23259,
-    "sha256": "7429a9a4ed06c72200ddcb1db3d7845b89ded6eb69fe1fe062d030bfbeb7f17a"
+    "bytes": 28584,
+    "sha256": "35346adc15a37777e0d4a474544cf61d34e28b31f3c8e7464c5278e90932bb32"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,57 @@
     "sha256": "93201386b6ae64074e10efafaaa9b6d9bc5be056b502c809fcdbf66712b74530"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 84
+  "diagnostics": [
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 3. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ddd71c493aabf5a535b537b",
+        "path": "shape:274",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 4. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369de1752dbeec8a552c1af822",
+        "path": "shape:275",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 5. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369de57385ac6cb7a68bfc557d",
+        "path": "shape:276",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.card-centered-body",
+      "message": "Slide 1, Rectangle 6. Left-align the multi-line card copy.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369de87329a6d72af97d2eeb32",
+        "path": "shape:277",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"Rectangle 3\", \"Rectangle 4\", \"Rectangle 5\", \"Rectangle 6\", \"Rectangle 7\", \"Rectangle 8\", \"Rectangle 9\", \"Rectangle 10\", \"Rectangle 11\", \"Rectangle 12\", \"TextBox 22\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369ddb735da54f5080c7125d50",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 77
 }

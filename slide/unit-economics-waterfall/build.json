@@ -12,8 +12,8 @@
   "commands": 81,
   "document": {
     "name": "unit-economics-waterfall.pptx",
-    "bytes": 23386,
-    "sha256": "d950d87098fc18fbe8f68760bb8a4f5f11375d76e5e3b3d4b2bbfc61ae73af2d"
+    "bytes": 28772,
+    "sha256": "9918001846f91108de464bcc4a323c94161d60c1708665ba84b1e873340fc56c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "30cbe45d2a60ad660ab79c45f042e76dfb0c9123df8e4e080840221f0bf38039"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 149
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"TextBox 6\", \"TextBox 10\", \"TextBox 14\", \"TextBox 18\", \"TextBox 22\", \"TextBox 25\", \"TextBox 26\", \"TextBox 27\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a46a754296b053e12a9e2bbc",
+        "path": "shape:272",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 109
 }

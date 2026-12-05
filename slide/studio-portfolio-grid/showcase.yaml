@@ -25,7 +25,7 @@ steps:
   - { command: textBox.insert, params: { rect: [500, 46, 412, 30], text: "Fieldnote Studio  ·  identity, packaging, wayfinding" }, as: s }
   - { command: format.fontSize, params: { ids: ["$s.id"], size: 13 } }
   - { command: format.align, params: { ids: ["$s.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$s.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$s.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [48, 96, 272, 150] }, as: tile0 }
   - { command: shape.line, params: { ids: ["$tile0.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile0.id"], color: "accent1" } }
@@ -48,7 +48,7 @@ steps:
   - { command: format.color, params: { ids: ["$n0.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m0.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m0.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m0.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m0.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [340, 96, 272, 150] }, as: tile1 }
   - { command: shape.line, params: { ids: ["$tile1.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile1.id"], color: "accent2" } }
@@ -69,7 +69,7 @@ steps:
   - { command: format.color, params: { ids: ["$n1.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m1.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m1.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m1.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m1.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [632, 96, 272, 150] }, as: tile2 }
   - { command: shape.line, params: { ids: ["$tile2.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile2.id"], color: "accent3" } }
@@ -89,7 +89,7 @@ steps:
   - { command: format.color, params: { ids: ["$n2.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m2.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m2.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m2.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m2.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [48, 298, 272, 150] }, as: tile3 }
   - { command: shape.line, params: { ids: ["$tile3.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile3.id"], color: "accent4" } }
@@ -124,7 +124,7 @@ steps:
   - { command: format.color, params: { ids: ["$n3.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m3.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m3.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m3.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m3.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [340, 298, 272, 150] }, as: tile4 }
   - { command: shape.line, params: { ids: ["$tile4.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile4.id"], color: "accent5" } }
@@ -154,7 +154,7 @@ steps:
   - { command: format.color, params: { ids: ["$n4.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m4.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m4.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m4.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m4.id"], color: "#57534e" } }
   - { command: shape.insert, params: { preset: "rect", rect: [632, 298, 272, 150] }, as: tile5 }
   - { command: shape.line, params: { ids: ["$tile5.id"], none: true } }
   - { command: shape.fill, params: { ids: ["$tile5.id"], color: "accent6" } }
@@ -177,7 +177,7 @@ steps:
   - { command: format.color, params: { ids: ["$n5.id"], color: "tx1" } }
   - { command: format.fontSize, params: { ids: ["$m5.id"], size: 11 } }
   - { command: format.align, params: { ids: ["$m5.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$m5.id"], color: "#78716c" } }
+  - { command: format.color, params: { ids: ["$m5.id"], color: "#57534e" } }
   - { command: slide.inspect, params: { index: 0 }, as: grid }
 expected:
   - actual: inspect

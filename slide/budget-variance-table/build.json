@@ -12,8 +12,8 @@
   "commands": 68,
   "document": {
     "name": "budget-variance-table.pptx",
-    "bytes": 23340,
-    "sha256": "8de04faf0715606e988d2e26ce0888029e22612746f6a44f2fbff52e9affce0a"
+    "bytes": 28726,
+    "sha256": "f09607c2dca78e7b51437d82400ecb8c9891a3f86aa8ced8dbba3708c28054b4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,17 @@
     "sha256": "3e1fce3cf11abe52ae30039834f3ad775146cf6cf364e20c085ab9edd0aa9730"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 401
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 6\", \"TextBox 7\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369d7e73d48fc0ad3c68ad2f7c",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 105
 }

@@ -9,10 +9,10 @@ A design studio's selected-work grid in a custom theme colour scheme, six projec
 
 | | |
 |---|---|
-| Document | [studio-portfolio-grid.pptx](studio-portfolio-grid.pptx) (23 KB) |
+| Document | [studio-portfolio-grid.pptx](studio-portfolio-grid.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 166 commands in 160 ms |
+| Built by | `kition-slide`: 166 commands in 139 ms |
 
 ## About
 
@@ -111,7 +111,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $s.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -256,7 +256,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m0.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -384,7 +384,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m1.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -519,7 +519,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m2.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -737,7 +737,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m3.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -918,7 +918,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m4.id
-    color: "#78716c"
+    color: "#57534e"
 - command: shape.insert
   params:
     preset: rect
@@ -1064,7 +1064,7 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m5.id
-    color: "#78716c"
+    color: "#57534e"
 - command: slide.inspect
   params:
     index: 0

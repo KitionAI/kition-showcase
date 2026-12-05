@@ -9,10 +9,10 @@ A classic 4:3 lecture slide in the built-in Paper theme, a dot plot of ten incom
 
 | | |
 |---|---|
-| Document | [statistics-lecture-4x3.pptx](statistics-lecture-4x3.pptx) (26 KB) |
+| Document | [statistics-lecture-4x3.pptx](statistics-lecture-4x3.pptx) (31 KB) |
 | Contents | 1 slide; 720 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 88 commands in 219 ms |
+| Built by | `kition-slide`: 88 commands in 109 ms |
 
 ## About
 
@@ -268,7 +268,7 @@ title placeholders are moved and restyled rather than deleted.
       - $tk120.id
       - $tk140.id
       - $tk160.id
-    color: "#8c8c8c"
+    color: "#595959"
 - command: shape.insert
   params:
     preset: ellipse

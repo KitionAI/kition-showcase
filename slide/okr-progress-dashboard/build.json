@@ -12,8 +12,8 @@
   "commands": 122,
   "document": {
     "name": "okr-progress-dashboard.pptx",
-    "bytes": 23867,
-    "sha256": "9f54f911049dd9bd7f731bb2112639607d70bb8d2f260365ce932ef3c5f97846"
+    "bytes": 29680,
+    "sha256": "b6e811ad5c9e48f7607e56cf3b338548bbb19fe0891e0ff5d4931d104d0b5587"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,25 @@
     "sha256": "54ae81dd4597800fd02acd42d3d42771b68dcffd58a14b59475565fb623e52a0"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 169
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 95 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 2\", \"TextBox 3\", \"TextBox 5\", \"Rectangle 6\", \"TextBox 8\", \"TextBox 12\", \"TextBox 16\", \"TextBox 21\", \"Rectangle 22\", \"TextBox 24\", \"TextBox 28\", \"TextBox 32\", \"TextBox 37\", \"Rectangle 38\", \"TextBox 40\", \"TextBox 44\", \"TextBox 48\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369fb37097b58638337cdc31cb",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 138
 }

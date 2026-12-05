@@ -12,8 +12,8 @@
   "commands": 145,
   "document": {
     "name": "alphabet-history-lecture.pptx",
-    "bytes": 31730,
-    "sha256": "7c8325dd6424a167d84f5696929e3b2472b6a8c9e9f04563ae6470d3cb69ab9b"
+    "bytes": 32409,
+    "sha256": "1db74300a04e3dc251e10c766d9e28c74233f8f91ae4e942780c568be24be02a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,38 @@
       640,
       360
     ],
-    "sha256": "887f8a64bbb15d025ae6221e1ae67fe06e566d8f7667934947379fca333d4d99"
+    "sha256": "59c88fe3ef8704796eef241bcab53dee2724555a87e6f793e19d40a707542f2c"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 416
+  "diagnostics": [
+    {
+      "code": "slide.overcrowded",
+      "message": "Slide 1 contains about 103 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
+      "severity": "info",
+      "target": {
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 6\", \"TextBox 7\", \"TextBox 10\", \"TextBox 13\", \"TextBox 16\", \"TextBox 19\", \"TextBox 22\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369d1271879955df9adfb07f0f",
+        "path": "shape:277",
+        "slide": 1
+      }
+    },
+    {
+      "code": "slide.low-contrast",
+      "message": "Slide 1. \"TextBox 23\", \"TextBox 24\", \"TextBox 25\", \"TextBox 26\", \"TextBox 27\" have too little contrast with what is behind them (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a246369d4077d1b86e9c891e34aefb",
+        "path": "shape:294",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 182
 }

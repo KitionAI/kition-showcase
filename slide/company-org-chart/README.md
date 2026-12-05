@@ -9,10 +9,10 @@ A three-level organisation chart, with a chief executive, three department heads
 
 | | |
 |---|---|
-| Document | [company-org-chart.pptx](company-org-chart.pptx) (23 KB) |
+| Document | [company-org-chart.pptx](company-org-chart.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.text.edit` |
-| Built by | `kition-slide`: 131 commands in 84 ms |
+| Built by | `kition-slide`: 131 commands in 77 ms |
 
 ## About
 

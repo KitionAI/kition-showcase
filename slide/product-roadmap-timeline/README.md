@@ -9,7 +9,7 @@ A four-quarter product roadmap with tinted swimlanes for platform, mobile and in
 
 | | |
 |---|---|
-| Document | [product-roadmap-timeline.pptx](product-roadmap-timeline.pptx) (23 KB) |
+| Document | [product-roadmap-timeline.pptx](product-roadmap-timeline.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.arrange.objects` |
 | Built by | `kition-slide`: 73 commands in 86 ms |

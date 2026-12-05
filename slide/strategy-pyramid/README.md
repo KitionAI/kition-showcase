@@ -9,10 +9,10 @@ A four-level strategy pyramid from purpose down to initiatives, built as a Smart
 
 | | |
 |---|---|
-| Document | [strategy-pyramid.pptx](strategy-pyramid.pptx) (22 KB) |
+| Document | [strategy-pyramid.pptx](strategy-pyramid.pptx) (27 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.insert.objects`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 46 commands in 161 ms |
+| Built by | `kition-slide`: 46 commands in 82 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 86,
   "document": {
     "name": "webinar-promo.pptx",
-    "bytes": 27543,
-    "sha256": "bff745af19d93fb92e8e477400997ccd29b8af5d18188bc26515857c1782e71c"
+    "bytes": 32772,
+    "sha256": "a6c814e92e482525a2ec1b1b83fb7923f7315d1ed8ae2bbc4cd3fce564591bc2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,20 @@
       640,
       360
     ],
-    "sha256": "bd4c9c78e81ba8d4459110f11b35498ad46e32ddf3ff2fcf9fcc32801d8d1f9d"
+    "sha256": "617bbda9f47650953c0c29d9468f9fe55110783ecfd9a3f3c0e7f5d6e9d38812"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 67
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"Rectangle 2\", \"TextBox 4\", \"TextBox 7\", \"TextBox 8\", \"TextBox 10\", \"Rectangle 15\", \"Rectangle 16\", \"Rectangle 17\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:01a24636a47877249a49f4a1a53d4fd1",
+        "path": "shape:273",
+        "slide": 1
+      }
+    }
+  ],
+  "built_ms": 83
 }
