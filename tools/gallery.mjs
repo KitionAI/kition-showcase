@@ -75,7 +75,7 @@ function kitReadme(kit, samples) {
   ].join("\n");
 }
 
-function rootReadme(all) {
+export function rootReadme(all) {
   const built = Object.keys(KITS).filter((kit) => all.some((sample) => sample.kit === kit));
   const kits = [...built].sort(byKitOrder);
   const featured = built.flatMap((kit) => all.filter((sample) => sample.kit === kit && sample.featured)).slice(0, 9);
@@ -91,7 +91,7 @@ function rootReadme(all) {
     "",
     "Kition Showcase: sample files for every kit, built with the kits' own commands and rendered by their own engines.",
     "",
-    "[Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)",
+    "[Showcase](https://kition.ai/showcase) · [Kition](https://kition.ai) · [Developer docs](https://developer.kition.ai)",
     "",
     "Each sample is a `showcase.yaml`: a list of the kit's own engine commands, and checks on what they must produce. `tools/build.mjs` runs them through the kit, which saves the document and renders its thumbnail itself, so the gallery shows exactly what Kition draws.",
     "",
