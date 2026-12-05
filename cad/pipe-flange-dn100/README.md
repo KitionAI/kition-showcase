@@ -9,10 +9,10 @@ A front view and a hatched section of a bolted pipe flange at 1:2, with an eight
 
 | | |
 |---|---|
-| Document | [pipe-flange-dn100.dxf](pipe-flange-dn100.dxf) (39 KB) |
+| Document | [pipe-flange-dn100.dxf](pipe-flange-dn100.dxf) (42 KB) |
 | Contents | 41 objects; 9 layers |
 | Features | `cad.draw.basic-geometry`, `cad.modify.array`, `cad.draw.hatch`, `cad.draw.centers`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics` |
-| Built by | `kition-cad`: 64 commands in 12 ms |
+| Built by | `kition-cad`: 64 commands in 24 ms |
 
 ## About
 

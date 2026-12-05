@@ -9,10 +9,10 @@ One plate dimensioned seven ways - ordinate, baseline, aligned, angular, radius,
 
 | | |
 |---|---|
-| Document | [mounting-plate-dimensioning.dxf](mounting-plate-dimensioning.dxf) (56 KB) |
+| Document | [mounting-plate-dimensioning.dxf](mounting-plate-dimensioning.dxf) (58 KB) |
 | Contents | 35 objects; 7 layers |
 | Features | `cad.dimension.create`, `cad.dimension.styles`, `cad.dimension.leaders`, `cad.draw.centers`, `cad.layer.basics` |
-| Built by | `kition-cad`: 47 commands in 21 ms |
+| Built by | `kition-cad`: 48 commands in 17 ms |
 
 ## About
 
@@ -31,7 +31,7 @@ radius, the small hole its diameter. A multileader calls out the two through hol
 
 ## Steps
 
-<details><summary>47 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>48 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: drafting.grid
@@ -374,6 +374,9 @@ radius, the small hole its diameter. A multileader calls out the two through hol
     p2:
       - 227
       - -25
+- command: layer.setCurrent
+  params:
+    name: "0"
 - command: text.add
   params:
     at:

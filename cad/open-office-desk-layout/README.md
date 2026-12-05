@@ -9,10 +9,10 @@ A 1:100 office furniture plan with sixteen workstations from one block in arrays
 
 | | |
 |---|---|
-| Document | [open-office-desk-layout.dxf](open-office-desk-layout.dxf) (33 KB) |
+| Document | [open-office-desk-layout.dxf](open-office-desk-layout.dxf) (36 KB) |
 | Contents | 43 objects; 8 layers |
 | Features | `cad.block.define-insert`, `cad.modify.array`, `cad.draw.hatch`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 51 commands in 20 ms |
+| Built by | `kition-cad`: 51 commands in 19 ms |
 
 ## About
 

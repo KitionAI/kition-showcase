@@ -12,8 +12,8 @@
   "commands": 67,
   "document": {
     "name": "l-bracket-three-views.dxf",
-    "bytes": 47530,
-    "sha256": "723484765e72741b149a6b7ad3a377efd614997908e395b7be95a0f8715ce987"
+    "bytes": 50329,
+    "sha256": "3a1918ea490c15c6298a8bf7f6806acda13d12093ac260d490b3c70eda761bd9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       452
     ],
-    "sha256": "77d968efeb2f31e861b6d98d07a1093d7e29d19f92045774d20082084d7645f1"
+    "sha256": "e348cb6ae5481510ccf04047a2599c4a0d10ef288e250ab0a366ccb3bf63210a"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 27
+  "built_ms": 26
 }

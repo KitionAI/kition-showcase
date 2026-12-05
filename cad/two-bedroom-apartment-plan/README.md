@@ -9,10 +9,10 @@ A 1:50 apartment floor plan with solid-filled walls, door swings, windows, furni
 
 | | |
 |---|---|
-| Document | [two-bedroom-apartment-plan.dxf](two-bedroom-apartment-plan.dxf) (49 KB) |
+| Document | [two-bedroom-apartment-plan.dxf](two-bedroom-apartment-plan.dxf) (52 KB) |
 | Contents | 95 objects; 9 layers |
 | Features | `cad.draw.basic-geometry`, `cad.draw.hatch`, `cad.draw.text-labels`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics`, `cad.modify.order-groups` |
-| Built by | `kition-cad`: 115 commands in 10 ms |
+| Built by | `kition-cad`: 115 commands in 38 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 64,
   "document": {
     "name": "pipe-flange-dn100.dxf",
-    "bytes": 39483,
-    "sha256": "3002fafd86363948576bf1d9e158d151c23c91867dd149bc247392ffb0170072"
+    "bytes": 42605,
+    "sha256": "34de84e74d855e2a8136d30cae13e34231d57f49df25532fe67132bc1e568c14"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       452
     ],
-    "sha256": "927cce0e12e3fe17e6dbf68758cd179f446df9249abf4782cd639515f3785bf2"
+    "sha256": "b7fc36850b9ce9550c8eb8918ad5d4058d675551306db3e0c66df9bad69da153"
   },
   "preview": null,
   "diagnostics": [
@@ -60,5 +60,5 @@
       }
     }
   ],
-  "built_ms": 12
+  "built_ms": 24
 }

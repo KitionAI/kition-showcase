@@ -9,10 +9,10 @@ A bent steel angle bracket in third-angle projection - front, top and right view
 
 | | |
 |---|---|
-| Document | [l-bracket-three-views.dxf](l-bracket-three-views.dxf) (46 KB) |
+| Document | [l-bracket-three-views.dxf](l-bracket-three-views.dxf) (49 KB) |
 | Contents | 50 objects; 8 layers |
 | Features | `cad.draw.basic-geometry`, `cad.draw.centers`, `cad.dimension.basic`, `cad.layer.basics`, `cad.properties.edit` |
-| Built by | `kition-cad`: 67 commands in 27 ms |
+| Built by | `kition-cad`: 67 commands in 26 ms |
 
 ## About
 

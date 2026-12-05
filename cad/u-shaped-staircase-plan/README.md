@@ -9,10 +9,10 @@ A 1:25 plan of a two-flight stair with a landing, treads made with a rectangular
 
 | | |
 |---|---|
-| Document | [u-shaped-staircase-plan.dxf](u-shaped-staircase-plan.dxf) (39 KB) |
+| Document | [u-shaped-staircase-plan.dxf](u-shaped-staircase-plan.dxf) (42 KB) |
 | Contents | 45 objects; 9 layers |
 | Features | `cad.modify.array`, `cad.draw.lines`, `cad.draw.hatch`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics` |
-| Built by | `kition-cad`: 44 commands in 16 ms |
+| Built by | `kition-cad`: 44 commands in 15 ms |
 
 ## About
 

@@ -12,8 +12,8 @@
   "commands": 115,
   "document": {
     "name": "two-bedroom-apartment-plan.dxf",
-    "bytes": 50163,
-    "sha256": "28a5033655a90f46736346dac45e4cb24328de90f4f570fb61de3add13302a2d"
+    "bytes": 52984,
+    "sha256": "8a88f97144d7215285cc212d630e9680f3971db8814e9ee2f482cd24826b2c58"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       504
     ],
-    "sha256": "60ab3b5c9fdfe12548ee1ef55a573b38653c831ebe718f16ee228d052fc37265"
+    "sha256": "3ff1cbcfa0aec226bbbd1b6b044117947c510f28af6fd4d542c2a690d4168426"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 10
+  "built_ms": 38
 }

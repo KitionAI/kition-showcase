@@ -9,10 +9,10 @@ A single-line diagram of a house's lighting and socket circuits, drawn from four
 
 | | |
 |---|---|
-| Document | [house-lighting-circuit-schematic.dxf](house-lighting-circuit-schematic.dxf) (36 KB) |
+| Document | [house-lighting-circuit-schematic.dxf](house-lighting-circuit-schematic.dxf) (39 KB) |
 | Contents | 68 objects; 7 layers |
 | Features | `cad.block.define-insert`, `cad.block.manage`, `cad.draw.basic-geometry`, `cad.draw.text-labels`, `cad.layer.basics` |
-| Built by | `kition-cad`: 161 commands in 20 ms |
+| Built by | `kition-cad`: 161 commands in 68 ms |
 
 ## About
 

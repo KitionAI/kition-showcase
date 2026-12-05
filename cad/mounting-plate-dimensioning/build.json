@@ -9,11 +9,11 @@
     924
   ],
   "stats": "35 objects; 7 layers",
-  "commands": 47,
+  "commands": 48,
   "document": {
     "name": "mounting-plate-dimensioning.dxf",
-    "bytes": 57114,
-    "sha256": "a0f9a1e4d4522a2e6c8fdca458936bbe8f794d508eaa534551194df61831866d"
+    "bytes": 59819,
+    "sha256": "c4c25bb3192f37ef4aee20579b341d74723dc6f9132f217c71621c5745041ab0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       452
     ],
-    "sha256": "695179fc2b9fcf773e8f5534fb8d6f0cbc21c7a2072de90c9dfa7e92ac964d15"
+    "sha256": "830807ed0f09e1091040728bbe4172517e495c9e6f84dfbf5e5b7cbd5246af5a"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 21
+  "built_ms": 17
 }

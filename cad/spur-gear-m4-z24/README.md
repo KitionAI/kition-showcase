@@ -9,10 +9,10 @@ An involute spur gear, module 4 with 24 teeth, drawn as one closed polyline with
 
 | | |
 |---|---|
-| Document | [spur-gear-m4-z24.dxf](spur-gear-m4-z24.dxf) (51 KB) |
+| Document | [spur-gear-m4-z24.dxf](spur-gear-m4-z24.dxf) (54 KB) |
 | Contents | 14 objects; 7 layers |
 | Features | `cad.draw.lines`, `cad.draw.basic-geometry`, `cad.table.edit`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 35 commands in 21 ms |
+| Built by | `kition-cad`: 35 commands in 14 ms |
 
 ## About
 

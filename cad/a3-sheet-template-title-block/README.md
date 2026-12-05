@@ -9,10 +9,10 @@ An A3 drawing sheet with zone references, a title block block filled through att
 
 | | |
 |---|---|
-| Document | [a3-sheet-template-title-block.dxf](a3-sheet-template-title-block.dxf) (47 KB) |
+| Document | [a3-sheet-template-title-block.dxf](a3-sheet-template-title-block.dxf) (50 KB) |
 | Contents | 76 objects; 7 layers |
 | Features | `cad.block.define-insert`, `cad.block.manage`, `cad.table.edit`, `cad.draw.shapes`, `cad.draw.text-labels`, `cad.layer.basics` |
-| Built by | `kition-cad`: 116 commands in 10 ms |
+| Built by | `kition-cad`: 116 commands in 54 ms |
 
 ## About
 

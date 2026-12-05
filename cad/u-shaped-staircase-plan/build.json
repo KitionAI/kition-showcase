@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "u-shaped-staircase-plan.dxf",
-    "bytes": 39817,
-    "sha256": "b93c4718c25c29464ea6f310942d2abb7d9f874fac7ea0a5de9e27536bf39ec8"
+    "bytes": 42622,
+    "sha256": "0c0d1b9b3a7e27b97dbbcb0bfd338976254590670c9713dd7124f7bed4fecafe"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       570,
       640
     ],
-    "sha256": "20f1d29eb695f7a4bceb3710f7ee0bafc91212aabc33724fac44aa51924e8052"
+    "sha256": "20343b29def6abaccd143c1fe053bc307ea9891cda29c25ef47cb3ecb376d6d7"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 16
+  "built_ms": 15
 }

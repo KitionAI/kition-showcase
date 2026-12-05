@@ -12,8 +12,8 @@
   "commands": 35,
   "document": {
     "name": "spur-gear-m4-z24.dxf",
-    "bytes": 52029,
-    "sha256": "6bb9eb9332cad1042636dbe09f85f06ccaa9f8e4304c03bd5752fbc39c3e63aa"
+    "bytes": 54914,
+    "sha256": "1ba8c99e5207d50bde294fd86f79e195ed9ea66b5068cdf198cd9a8816e04465"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       452
     ],
-    "sha256": "ce492e1c06b3032283dc3d8edd9ef67bc3fd966347ca8a9ba50bd4dea68f0fef"
+    "sha256": "2c7d49be83c01539dc60c843ebc496e1a3c508cc2ee0ea85d8c2f25e12e8b116"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 21
+  "built_ms": 14
 }

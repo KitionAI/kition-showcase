@@ -12,8 +12,8 @@
   "commands": 116,
   "document": {
     "name": "a3-sheet-template-title-block.dxf",
-    "bytes": 48156,
-    "sha256": "9ccae162d13ec664bad31d13b09f9dd280a22858598586145a7335c0a6160859"
+    "bytes": 50840,
+    "sha256": "21b45c4e199807eb88bc007c93328accbb5fb0f11e99075dbdc945dc01d05d36"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       453
     ],
-    "sha256": "417d56c563828b6fce56ce2582897e2b8f97bcf5d8c1202ee853d35c42cb9de3"
+    "sha256": "b564b6e49cbe94f415dfe6315fa8852f605b6bbeba6b34b880de1dba7c013aac"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 10
+  "built_ms": 54
 }

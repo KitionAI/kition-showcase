@@ -55,6 +55,8 @@ steps:
   - {"command": "layer.setCurrent", "params": {"name": "Frame"}}
   - {"command": "rectangle.add", "params": {"p1": [-50, -45], "p2": [227, 145]}}
   - {"command": "rectangle.add", "params": {"p1": [107, -45], "p2": [227, -25]}}
+  # The title block's text on layer 0: the frame's 0.50 mm lineweight clogs 3 mm lettering.
+  - {"command": "layer.setCurrent", "params": {"name": "0"}}
   - {"command": "text.add", "params": {"at": [111, -33], "text": "MOUNTING PLATE  MP-07", "height": 4}}
   - {"command": "text.add", "params": {"at": [111, -41], "text": "6 mm ALUMINIUM 5083   1:1   A4", "height": 2.8}}
   - {"command": "text.add", "params": {"at": [-40, 135], "text": "ORDINATE, BASELINE, ALIGNED, ANGULAR, RADIUS AND DIAMETER DIMENSIONS", "height": 3}}

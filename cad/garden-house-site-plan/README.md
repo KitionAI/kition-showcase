@@ -9,10 +9,10 @@ A 1:200 site plan with the plot boundary, a hatched house, drive and terrace, tr
 
 | | |
 |---|---|
-| Document | [garden-house-site-plan.dxf](garden-house-site-plan.dxf) (42 KB) |
+| Document | [garden-house-site-plan.dxf](garden-house-site-plan.dxf) (45 KB) |
 | Contents | 47 objects; 10 layers |
 | Features | `cad.draw.hatch`, `cad.draw.curves`, `cad.draw.shapes`, `cad.dimension.basic`, `cad.dimension.leaders`, `cad.layer.basics` |
-| Built by | `kition-cad`: 79 commands in 23 ms |
+| Built by | `kition-cad`: 79 commands in 57 ms |
 
 ## About
 

@@ -9,10 +9,10 @@ A 24-bay car park with two rows of 2.5 × 5 m bays from rectangular arrays, two 
 
 | | |
 |---|---|
-| Document | [office-car-park-layout.dxf](office-car-park-layout.dxf) (41 KB) |
+| Document | [office-car-park-layout.dxf](office-car-park-layout.dxf) (44 KB) |
 | Contents | 71 objects; 9 layers |
 | Features | `cad.modify.array`, `cad.draw.hatch`, `cad.draw.shapes`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 75 commands in 31 ms |
+| Built by | `kition-cad`: 75 commands in 28 ms |
 
 ## About
 

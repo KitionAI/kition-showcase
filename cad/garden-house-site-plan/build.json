@@ -12,8 +12,8 @@
   "commands": 79,
   "document": {
     "name": "garden-house-site-plan.dxf",
-    "bytes": 42683,
-    "sha256": "2d99a8edace05b7ea4e3e37f8d44ca44b19fd99d373c589471e25910d93081a8"
+    "bytes": 45987,
+    "sha256": "2a48ebdf70eae73e988a8f7c540a64c4305c90b6d0621d081a78e2f1306a5c7d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       531
     ],
-    "sha256": "6ad9db39ef2d88d2e95f6ba9aabeb1407ff9f65c3c1ee6a326dd36d05f7298f4"
+    "sha256": "544514830ee4b440abe209d225853a3957cd15ea868bb787db3e0d8f8cfab276"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 23
+  "built_ms": 57
 }
