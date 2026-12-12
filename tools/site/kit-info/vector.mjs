@@ -162,7 +162,7 @@ export default {
     },
     {
       q: 'Can my AI agent draw and edit vector files?',
-      a: 'Yes. The agent can run more than 650 of Vector\'s commands: drawing shapes and type, painting, aligning, Pathfinder, recoloring and more. It can check the file for problems and look at a preview of the result.',
+      a: 'Yes. The agent can draw shapes, add text, align objects, combine paths and change colors. It can check the file for problems and look at a preview of the result.',
     },
     {
       q: 'Is Kition vector free?',

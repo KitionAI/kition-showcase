@@ -154,7 +154,7 @@ export default {
     },
     {
       q: 'What can the AI do in a document?',
-      a: 'It can run any of the kit’s commands, the same ones behind the ribbon: typing, formatting, styles, tables, references, review and more. It can also check the document for problems and work on a draft for you to review.',
+      a: 'It can write text, apply styles, edit tables and update references. It can also check the document for problems and work on a draft for you to review.',
     },
   ],
   sources: [

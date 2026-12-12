@@ -6,7 +6,7 @@ export default {
   verb: 'Mark up.',
   commands: 98,
   pitch:
-    'Kition pdf opens the PDFs you already have and lets you organize pages, edit text in place, comment, fill forms and redact. Your AI drives the same 98 commands you see in the ribbon, so it can rotate pages, fill a form or black out every email address, then check the file and show you a preview. Edits are appended to the original file, so everything you did not touch stays as it was.',
+    'Kition pdf lets you organize pages, edit text in place, comment, fill forms and redact. Ask your AI to rotate pages or fill a form, then check the file and show you a preview.',
   forWho: 'People who review, fill, mark up and clean up PDFs, and want their AI to do the repetitive parts.',
   features: [
     {

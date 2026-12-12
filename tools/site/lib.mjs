@@ -83,7 +83,7 @@ export function homeTitle(totals) {
   return `${SITE_NAME} — ${fmt(totals.samples)} sample documents built by AI-callable commands`;
 }
 export function homeDescription(totals) {
-  return clip(`${fmt(totals.samples)} sample documents across ${totals.kits} Kition kits, each built from the commands an AI agent calls and rendered by the kit's own engine.`);
+  return clip(`Explore ${fmt(totals.samples)} sample documents across ${totals.kits} Kition kits. See the steps and checks for each file and watch selected builds replay.`);
 }
 
 // A JSON-LD script element; `<` is escaped so no text can close the element.
@@ -256,9 +256,11 @@ export function llmsTxt({ u, kits, samples, totals }) {
   const out = [
     `# ${SITE_NAME}`,
     "",
-    `> ${fmt(totals.samples)} sample documents made by ${totals.kits} Kition kits. Each sample is a list of the kit's own commands, the same command ids an AI agent calls, and the document the kit saved from them.`,
+    `> ${fmt(totals.samples)} sample documents made by ${totals.kits} Kition kits. Each sample records the commands that produced the document. Selected samples also include a replay.`,
     "",
-    `Every sample has a page and its \`showcase.yaml\`, the file the sample is built from. Its \`steps\` are the kit's commands in order, each \`{ command, params }\`; the commands and their parameters are in the [kit command reference](${COMMAND_REFERENCE_URL}). A step saved with \`as: name\` can be referred to in a later parameter as \`$name.path\` (a value in that step's result). The other fields: \`format\` (1), \`id\` (\`<kit>/<slug>\`), \`title\`, \`summary\`, \`category\`, \`tags\`, \`features\` (ids from the kit's feature list), \`featured\`, \`description\`, \`document\` (file name and size), \`fonts\`, \`prelude\` (steps the showcase defines for the kit, such as demo footage), \`thumbnail\` and \`preview\` (what the pictures show), \`expected\` (checks on the finished document: its inspection, the steps' results or the build report), \`diagnostics\` (the codes the kit's own check must report; none for a clean sample) and \`since\` (the date it was added).`,
+    "Before reusing steps, check the commands your installed kit offers the agent. Command names, parameters and availability can vary by version.",
+    "",
+    `Every sample has a page and its \`showcase.yaml\`, the file the sample is built from. Its \`steps\` are the kit's commands in order, each \`{ command, params }\`. For the published agent commands and parameters, see the [kit command reference](${COMMAND_REFERENCE_URL}). A step saved with \`as: name\` can be referred to in a later parameter as \`$name.path\` (a value in that step's result). The other fields: \`format\` (1), \`id\` (\`<kit>/<slug>\`), \`title\`, \`summary\`, \`category\`, \`tags\`, \`features\` (ids from the kit's feature list), \`featured\`, \`description\`, \`document\` (file name and size), \`fonts\`, \`prelude\` (steps the showcase defines for the kit, such as demo footage), \`thumbnail\` and \`preview\` (what the pictures show), \`expected\` (checks on the finished document: its inspection, the steps' results or the build report), \`diagnostics\` (the codes the kit's own check must report; none for a clean sample) and \`since\` (the date it was added).`,
     "",
     `- [${SITE_NAME}](${u.abs(u.home)}): every sample, by kit`,
     `- [Sitemap](${u.abs(u.asset("sitemap.xml"))})`,

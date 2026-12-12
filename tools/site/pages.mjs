@@ -5,6 +5,7 @@
 import { esc, fmt, jsonLdScript, kb, pad, plural, SITE_NAME } from "./lib.mjs";
 import { formatStars, GITHUB_STARS_FALLBACK, GITHUB_STARS_URL, starsLabel } from "./github.mjs";
 import { stepLines } from "../trace-core.mjs";
+import { COMMANDS_AS_OF } from "./kit-info/index.mjs";
 
 const GITHUB = "https://github.com/KitionAI/kition-showcase";
 // The kits that run in the browser on developer.kition.ai/playground (its LIVE_KITS), and the largest
@@ -227,12 +228,12 @@ function heroHtml(ctx) {
   const chars = ["built", "by", "commands."].map((word, w) => `<span class="wd">${[...word].map((ch) =>
     `<span class="ch${w === 2 && ch !== "." ? " em" : ""}" style="--i:${i++}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
   return `<section class="hero wrap" id="hero" aria-labelledby="hero-title"><div class="hero-in"><div class="hero-copy">`
-    + `<p class="hud label"><span class="ok">Showcase</span><span>${fmt(totals.samples)} samples</span><span>${totals.kits} kits</span><span>${fmt(totals.commands)} commands</span></p>`
+    + `<p class="hud label"><span class="ok">Showcase</span><span>${fmt(totals.samples)} samples</span><span>${totals.kits} kits</span><span>${fmt(totals.commands)} commands run</span></p>`
     + `<h1 class="headline" id="hero-title"><span class="sr">Kition Showcase: ${fmt(totals.samples)} sample documents built by the kits' own commands.</span>`
     + `<span class="row1" aria-hidden="true"><span class="slot" id="slot" style="${kitStyle(first)}"><span class="reel" id="reel"><span data-first="">${esc(first.word)}</span></span></span>`
     + `<span class="tick" id="tick" style="${kitStyle(first)}"><i></i><b id="tick-n">01 / ${pad(kits.length)}</b><span id="tick-kit">${esc(first.id)} kit</span><span id="tick-count">${esc(plural(first.count, "sample"))}<span class="tcur"></span></span></span></span>`
     + `<span class="row2" aria-hidden="true">${chars}</span></h1>`
-    + `<p class="lede">Every sample is a list of the kit's own engine commands, <b>the same commands an AI agent calls</b>. The kit runs them, then saves and renders the document with its own engine, so you see exactly what Kition draws. Every sample doubles as a regression test.</p>`
+    + `<p class="lede">Explore files made with Kition's editors. Each sample shows <b>the commands that built it</b>, the kit's own rendering and the checks on the result. Selected samples also include a replay.</p>`
     + stripHtml(first, h)
     + `</div>`
     + stageHtml(first, h)
@@ -373,12 +374,13 @@ export function kitInfoMain(ctx, kit, info) {
       + `<td class="${f.save ? "yes" : "no"}">${f.save ? (f.open ? "Saves" : "Exports") : NONE("Does not save")}</td>`
       + `<td>${withCode(f.note ?? "")}</td></tr>`).join("")
     + `</tbody></table></div>`;
-  const asks = `<p class="ilede">${esc(name)} is an MCP server that follows KHP. Claude, ChatGPT, Cursor or any MCP agent uses the same ${fmt(info.commands)} commands as the editor, in the file you have open. A few requests to try:</p>`
+  const asks = `<p class="ilede">Connect your agent to Kition's MCP server to work with ${esc(name)}. Try these requests with a file of your own.</p>`
     + `<ul class="ifacts iasks">${info.prompts.map((p) => `<li class="ifact"><p class="iask">&ldquo;${withCode(p.ask)}&rdquo;</p><p>${withCode(p.does)}</p></li>`).join("")}</ul>`
     + `<div class="ifacts iafter"><section class="ifact" aria-labelledby="i-checks"><h3 id="i-checks">What your AI can check</h3><ul class="ilist">${info.agentChecks.map((c) => `<li>${withCode(c)}</li>`).join("")}</ul>`
     + `<a class="more" href="https://kition.ai/khp">How KHP works <span aria-hidden="true">&rarr;</span></a></section>`
-    + `<section class="ifact" aria-labelledby="i-cases"><h3 id="i-cases">See it built</h3><p>${plural(kit.count, `${kit.title} sample`)} in the Cases tab, each one a list of these commands that the kit runs and checks on every build.</p>`
-    + `<a class="more" href="${esc(kit.path)}">The ${esc(kit.title)} cases <span aria-hidden="true">&rarr;</span></a></section></div>`;
+    + `<section class="ifact" aria-labelledby="i-cases"><h3 id="i-cases">See it built</h3><p>Explore ${plural(kit.count, `${kit.title} sample`)} in the Cases tab. Each records the steps and checks from its build.</p>`
+    + `<a class="more" href="${esc(kit.path)}">The ${esc(kit.title)} cases <span aria-hidden="true">&rarr;</span></a></section></div>`
+    + `<p class="mute">Your agent may not have the same ${fmt(info.commands)} commands as the editor listed on ${COMMANDS_AS_OF}. Check which commands your installed kit offers the agent before reusing sample steps.</p>`;
   const from = info.switchingFrom.length
     ? infoSection("i-from", `Coming from ${orList(info.switchingFrom.map((s) => s.from))}`, "", `<div class="ifacts">${info.switchingFrom.map((s) => `<article class="ifact"><h3>${esc(s.from)}</h3><p>${withCode(s.line)}</p></article>`).join("")}</div>`)
     : "";
@@ -387,7 +389,7 @@ export function kitInfoMain(ctx, kit, info) {
   const faq = info.faq.length ? infoSection("i-faq", "Questions", "", `<div class="ifaq">${info.faq.map((f) => `<details><summary><h3>${esc(f.q)}</h3></summary><p>${withCode(f.a)}</p></details>`).join("")}</div>`) : "";
   return `<div id="list">
 ${kitHead(ctx, kit, "info", {
-    label: `${esc(info.verb.replace(/\.$/, ""))} with AI &middot; ${fmt(info.commands)} commands`,
+    label: `${esc(info.verb.replace(/\.$/, ""))} with AI`,
     lede: `<p>${withCode(info.pitch)}</p><p class="ifor"><b>For</b> ${withCode(info.forWho.replace(/^./, (c) => c.toLowerCase()))}</p>`
       + `<p class="icta"><a class="btn btn-primary btn-sm" href="https://kition.ai/download">Download Kition free <span class="arr" aria-hidden="true">&darr;</span></a><span class="mute">For macOS, Windows and Linux.</span></p>`,
     title: "kit",
@@ -396,7 +398,7 @@ ${kitRow(ctx, kit.id, false, "info")}
 <div class="wrap kinfo" id="info" style="${kitStyle(kit)}">
 ${infoSection("i-features", "What you can do", `${info.features.length} areas`, features)}
 ${infoSection("i-formats", "Opens and saves", plural(info.formats.length, "format"), formats)}
-${infoSection("i-ai", "Ask your AI", `${fmt(info.commands)} commands`, asks)}
+${infoSection("i-ai", "Ask your AI", plural(info.prompts.length, "example"), asks)}
 ${from}
 ${infoSection("i-limits", "Good to know", "Current limits", `<ul class="ilimits">${info.limits.map((l) => `<li>${withCode(l)}</li>`).join("")}</ul>`)}
 ${infoSection("i-embed", "Embed it", "", embed)}
@@ -505,7 +507,7 @@ export function sampleMain(ctx, s, { prev, next, related }) {
   const download = s.documentUrl
     ? `<a class="btn btn-primary btn-glow dl" href="${esc(s.documentUrl)}" download><span>Download ${esc(ext)}</span><span class="arr" aria-hidden="true">&darr;</span></a><p class="dl-meta">${esc(s.documentName)} &middot; ${kb(s.documentBytes)} &middot; opens in Kition</p>`
     : `<p class="dl-meta">Documents were left out of this build. <a class="em" href="${GITHUB}/tree/main/${esc(s.kit)}/${esc(s.slug)}" rel="noopener">Get it on GitHub</a>.</p>`;
-  const steps = `<a class="btn btn-ghost dl dl-play dl-yaml" href="${esc(s.yamlUrl)}" download="showcase.yaml"><span>Download steps (YAML)</span><span class="arr" aria-hidden="true">&darr;</span></a><p class="dl-meta">showcase.yaml &middot; ${kb(s.yamlBytes)} &middot; the kit commands that build this sample, and its checks</p>`;
+  const steps = `<a class="btn btn-ghost dl dl-play dl-yaml" href="${esc(s.yamlUrl)}" download="showcase.yaml"><span>Download steps (YAML)</span><span class="arr" aria-hidden="true">&darr;</span></a><p class="dl-meta">showcase.yaml &middot; ${kb(s.yamlBytes)} &middot; the kit commands that build this sample, and its checks. Command names and parameters can vary by kit version.</p>`;
   const play = playgroundUrl(s);
   const playground = play
     ? `<a class="btn btn-ghost dl dl-play" href="${esc(play)}"><span>Open in Playground</span><span class="arr" aria-hidden="true">&rarr;</span></a><p class="dl-meta">Edit it in the real ${esc(kit.title)} editor in your browser, on developer.kition.ai</p>`

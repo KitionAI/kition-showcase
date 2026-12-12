@@ -16,7 +16,7 @@ export default {
         'Bold, italic, strikethrough, inline code, highlights and inline math from the menus, the right-click menu or the keyboard',
         'Six heading levels, plus promote and demote',
         'Bullet, numbered and task lists; indent, outdent and toggle checkboxes',
-        'Type / at the start of a line for 16 block commands: headings, lists, tasks, quote, code, table, callout, math, divider, image, link, wikilink and date',
+        'Type / at the start of a line to insert a heading, list, task, quote, code block, table, callout, formula, divider, image, link, wikilink or date',
         'Type # to complete tags already used in the note',
         'HTML pasted from a web page goes in as Markdown',
       ],

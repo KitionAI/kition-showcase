@@ -69,7 +69,7 @@ export default {
       title: 'Built for your AI',
       lead: 'An agent works through the same commands as the editor, so you can see what it did.',
       items: [
-        'Every command has a parameter schema the agent follows',
+        'The agent can look up the parameters for the commands it can run',
         'The agent reads values or formulas from any range, and sees a preview of the sheet',
         'A check that finds formula errors, circular references, broken names and merge problems, naming the sheet and cell',
         'Drafts: the agent prepares changes in a draft and leaves your file untouched until you accept',
