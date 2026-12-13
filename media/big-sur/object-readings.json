@@ -1,0 +1,104 @@
+{
+  "pptx_sha256": "7bfc36a3b166b3a75d7174a127458dded513265f16b76257e2e52245c7280955",
+  "circle_readings": [
+    {
+      "stage": "drawn",
+      "id": "shape:01a26cb1c87571988369dd68374d37d2",
+      "frame": {
+        "height": 239.93740157480315,
+        "width": 239.93748031496062,
+        "x": 359.966062992126,
+        "y": 150.1616535433071
+      }
+    },
+    {
+      "stage": "sun_before_drag",
+      "id": "shape:01a26cb1c87571988369dd68374d37d2",
+      "frame": {
+        "height": 224,
+        "width": 224,
+        "x": 546,
+        "y": 52
+      }
+    },
+    {
+      "stage": "sun_after_drag",
+      "id": "shape:01a26cb1c87571988369dd68374d37d2",
+      "frame": {
+        "height": 224,
+        "width": 224,
+        "x": 546,
+        "y": 158
+      }
+    },
+    {
+      "stage": "reopened_in_slide",
+      "id": "shape:01a26cb1c87571988369dd68374d37d2",
+      "frame": {
+        "height": 224,
+        "width": 224,
+        "x": 546,
+        "y": 158
+      }
+    }
+  ],
+  "separate_experiment_on_a_copy": {
+    "move_sun": {
+      "objects_compared": 33,
+      "unchanged_objects": 32,
+      "changes": [
+        {
+          "id": "shape:01a26cb1c87571988369dd68374d37d2",
+          "before": {
+            "height": 224,
+            "width": 224,
+            "x": 546,
+            "y": 158
+          },
+          "after": {
+            "height": 224,
+            "width": 224,
+            "x": 665,
+            "y": 158
+          }
+        }
+      ]
+    },
+    "move_highlights": {
+      "objects_compared": 33,
+      "unchanged_objects": 31,
+      "changes": [
+        {
+          "id": "shape:01a26cb1d814756fa14efd3a779ba89f",
+          "before": {
+            "height": 199,
+            "width": 288,
+            "x": 514,
+            "y": 328
+          },
+          "after": {
+            "height": 199,
+            "width": 288,
+            "x": 633,
+            "y": 328
+          }
+        },
+        {
+          "id": "shape:01a26cb1d99875c7a9fc670be3c5972b",
+          "before": {
+            "height": 199,
+            "width": 288,
+            "x": 514,
+            "y": 328
+          },
+          "after": {
+            "height": 199,
+            "width": 288,
+            "x": 633,
+            "y": 328
+          }
+        }
+      ]
+    }
+  }
+}
