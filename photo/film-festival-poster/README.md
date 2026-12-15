@@ -12,7 +12,7 @@ An outdoor film festival poster with a gold film reel, crossing spotlight beams,
 | Document | [film-festival-poster.psd](film-festival-poster.psd) (8.2 MB) |
 | Contents | 1000 × 1400 px; 13 layers; 6 type layers; 4 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.layer.basics`, `photo.filter.noise-sharpen`, `photo.type.point-text` |
-| Built by | `kition-photo`: 74 commands in 470 ms |
+| Built by | `kition-photo`: 74 commands in 5364 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
 ## Checks
 
 - `inspect.layers`: `{"count":13}`
-- `inspect.layers.0`: `{"name":"Film Grain","kind":"Pixel","blend":"Overlay","opacity":{"approx":0.35,"tol":0.01}}`
-- `inspect.layers.4`: `{"name":"Festival Name","kind":"Type","text":{"text":"LANTERNFIELD","font":"Bricolage Grotesque"}}`
-- `inspect.layers.7`: `{"name":"Film Strip","kind":"Shape"}`
-- `inspect.layers.8`: `{"name":"Reel","kind":"Shape","effects":{"items":{"count":3,"any":{"key":"bevelEmboss"}}}}`
-- `inspect.layers.9`: `{"name":"Beam Right","blend":"Screen","opacity":{"approx":0.3,"tol":0.01}}`
+- `inspect.layers.0`: `{"name":"Film Grain","kind":"raster","blend":"overlay","opacity":{"approx":0.35,"tol":0.01}}`
+- `inspect.layers.4`: `{"name":"Festival Name","kind":"text","text":{"text":"LANTERNFIELD","fontFamily":"Bricolage Grotesque"}}`
+- `inspect.layers.7`: `{"name":"Film Strip","kind":"shape"}`
+- `inspect.layers.8`: `{"name":"Reel","kind":"shape","effects":{"items":{"count":3,"any":{"kind":"bevelEmboss"}}}}`
+- `inspect.layers.9`: `{"name":"Beam Right","blend":"screen","opacity":{"approx":0.3,"tol":0.01}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,10 +39,12 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#26201a"
-    to: "#0b0a09"
+    from:
+      rgb: "#26201a"
+    to:
+      rgb: "#0b0a09"
     style: radial
-    angle: 90
+    angle: -90
   as: bg
 - command: layer.setProps
   params:
@@ -66,10 +68,10 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
       gradient:
         stops:
           - - 0
-            - "#fff1c9"
+            - rgb: "#fff1c9"
           - - 1
-            - "#2a2418"
-        angle: 90
+            - rgb: "#2a2418"
+        angle: -90
     name: Beam Left
   as: beamL
 - command: shape.add
@@ -90,653 +92,659 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
       gradient:
         stops:
           - - 0
-            - "#fff1c9"
+            - rgb: "#fff1c9"
           - - 1
-            - "#2a2418"
-        angle: 90
+            - rgb: "#2a2418"
+        angle: -90
     name: Beam Right
   as: beamR
 - command: layer.setProps
   params:
     layer: $beamL.layer
-    blend: Screen
+    blend: screen
     opacity: 0.3
 - command: layer.setProps
   params:
     layer: $beamR.layer
-    blend: Screen
+    blend: screen
     opacity: 0.3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 270
-      - 470
-      - 460
-      - 460
-    fill: "#d4a64a"
+    frame:
+      x: 270
+      y: 470
+      width: 460
+      height: 460
+    fill:
+      rgb: "#d4a64a"
     name: Reel
   as: reel
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 466
-      - 666
-      - 68
-      - 68
+    frame:
+      x: 466
+      y: 666
+      width: 68
+      height: 68
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 438
-      - 513
-      - 124
-      - 124
+    frame:
+      x: 438
+      y: 513
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 546.3
-      - 575.5
-      - 124
-      - 124
+    frame:
+      x: 546.3
+      y: 575.5
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 546.3
-      - 700.5
-      - 124
-      - 124
+    frame:
+      x: 546.3
+      y: 700.5
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 438
-      - 763
-      - 124
-      - 124
+    frame:
+      x: 438
+      y: 763
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 329.7
-      - 700.5
-      - 124
-      - 124
+    frame:
+      x: 329.7
+      y: 700.5
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 329.7
-      - 575.5
-      - 124
-      - 124
+    frame:
+      x: 329.7
+      y: 575.5
+      width: 124
+      height: 124
     addTo: $reel.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - -10
-      - 1000
-      - 1020
-      - 150
-    fill: "#f2e3c2"
+    kind: rectangle
+    frame:
+      x: -10
+      y: 1000
+      width: 1020
+      height: 150
+    fill:
+      rgb: "#f2e3c2"
     name: Film Strip
   as: strip
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 14
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 14
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 14
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 14
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 58
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 58
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 58
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 58
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 102
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 102
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 102
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 102
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 146
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 146
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 146
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 146
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 190
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 190
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 190
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 190
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 234
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 234
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 234
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 234
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 278
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 278
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 278
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 278
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 322
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 322
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 322
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 322
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 366
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 366
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 366
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 366
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 410
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 410
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 410
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 410
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 454
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 454
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 454
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 454
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 498
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 498
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 498
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 498
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 542
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 542
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 542
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 542
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 586
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 586
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 586
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 586
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 630
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 630
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 630
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 630
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 674
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 674
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 674
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 674
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 718
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 718
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 718
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 718
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 762
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 762
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 762
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 762
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 806
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 806
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 806
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 806
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 850
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 850
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 850
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 850
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 894
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 894
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 894
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 894
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 938
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 938
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 938
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 938
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 982
-      - 1012
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 982
+      y: 1012
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 982
-      - 1118
-      - 22
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 982
+      y: 1118
+      width: 22
+      height: 20
     radii: 4
     addTo: $strip.layer
-    op: subtract
+    operation: subtract
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $reel.layer
-    from: "#a87a2a"
-    to: "#f3d58a"
-    angle: 120
+    from:
+      rgb: "#a87a2a"
+    to:
+      rgb: "#f3d58a"
+    angle: -120
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $reel.layer
     add: true
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 10
-    depth: 120
+    depth: 1.2
 - command: layer.layerStyle.dropShadow
   params:
     layer: $reel.layer
     add: true
-    color: "#000000"
-    opacity: 60
+    color:
+      rgb: "#000000"
+    opacity: 0.6
     distance: 14
     size: 30
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 500
     y: 1102
     text: 12 – 19 SEPTEMBER 2027
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 58
+    fontSize: 58
     tracking: 20
-    color: "#1b1712"
+    color:
+      rgb: "#1b1712"
     align: center
     name: Dates
 - command: text.add
@@ -744,11 +752,12 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
     x: 500
     y: 110
     text: THE TWELFTH ANNUAL
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 24
+    fontSize: 24
     tracking: 600
-    color: "#d4a64a"
+    color:
+      rgb: "#d4a64a"
     align: center
     name: Edition
 - command: text.add
@@ -756,11 +765,12 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
     x: 500
     y: 250
     text: LANTERNFIELD
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 128
+    fontSize: 128
     tracking: -20
-    color: "#f6ead0"
+    color:
+      rgb: "#f6ead0"
     align: center
     name: Festival Name
 - command: text.add
@@ -768,11 +778,12 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
     x: 500
     y: 330
     text: OPEN-AIR FILM FESTIVAL
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 34
+    fontSize: 34
     tracking: 450
-    color: "#d4a64a"
+    color:
+      rgb: "#d4a64a"
     align: center
     name: Festival Type
 - command: text.add
@@ -780,9 +791,10 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
     x: 500
     y: 1250
     text: 48 films  ·  14 premieres  ·  six nights under the stars
-    font: Inter
-    size: 28
-    color: "#e9dcc0"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#e9dcc0"
     align: center
     name: Programme
 - command: text.add
@@ -790,11 +802,12 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
     x: 500
     y: 1320
     text: lanternfield.example
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 26
+    fontSize: 26
     tracking: 200
-    color: "#d4a64a"
+    color:
+      rgb: "#d4a64a"
     align: center
     name: Website
 - command: layer.new.layer
@@ -804,17 +817,18 @@ Gradient Overlay and a Bevel & Emboss, and an Overlay layer of monochrome noise 
 - command: edit.fill
   params:
     contents: color
-    color: "#808080"
+    color:
+      rgb: "#808080"
 - command: filter.noise.addNoise
   params:
-    amount: 22
+    amount: 0.22
     distribution: gaussian
     monochromatic: true
     seed: 31
 - command: layer.setProps
   params:
     layer: $grain.layer
-    blend: Overlay
+    blend: overlay
     opacity: 0.35
 ```
 

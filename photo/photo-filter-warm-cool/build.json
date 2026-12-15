@@ -13,7 +13,7 @@
   "document": {
     "name": "photo-filter-warm-cool.psd",
     "bytes": 6696818,
-    "sha256": "34d680043fc1390cdb81aa11f8018f539069dfe8935a1c108a05bf550b82c05d"
+    "sha256": "ded6418a117c6ba7c5a6ac823dda79db3fd0add51095b1ec1e58a7a566ea0dea"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 760
+  "built_ms": 8962
 }

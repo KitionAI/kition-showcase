@@ -12,7 +12,7 @@ A tiny isometric town of towers, a cafe, a shop, trees and a road, every face a 
 | Document | [isometric-city-block.psd](isometric-city-block.psd) (5.2 MB) |
 | Contents | 1600 × 1000 px; 55 layers; 42 shape layers; 1 fill layer; 11 groups; 5 styled layers |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.layer.basics` |
-| Built by | `kition-photo`: 75 commands in 94 ms |
+| Built by | `kition-photo`: 75 commands in 1387 ms |
 
 ## About
 
@@ -25,11 +25,11 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 
 ## Checks
 
-- `inspect.layers`: `{"count":13,"all":{"kind":{"oneOf":["Group","Fill","Pixel"]}}}`
-- `inspect.layers.0`: `{"name":"Tree 2","kind":"Group","children":{"count":4,"any":{"name":"Tree 2 Crown","kind":"Shape","effects":{"items":{"any":{"kind":"Inner Shadow"}}}}}}`
-- `inspect.layers.7`: `{"name":"Tower","kind":"Group","children":{"count":4,"all":{"kind":"Shape"}}}`
-- `inspect.layers.9`: `{"name":"Platform","kind":"Group","children":{"count":3,"any":{"name":"Platform Top","effects":{"items":{"any":{"kind":"Drop Shadow"}}}}}}`
-- `inspect.layers.-2`: `{"name":"Backdrop","kind":"Fill"}`
+- `inspect.layers`: `{"count":13,"all":{"kind":{"oneOf":["group","fill","raster"]}}}`
+- `inspect.layers.0`: `{"name":"Tree 2","kind":"group","children":{"count":4,"any":{"name":"Tree 2 Crown","kind":"shape","effects":{"items":{"any":{"kind":"innerShadow"}}}}}}`
+- `inspect.layers.7`: `{"name":"Tower","kind":"group","children":{"count":4,"all":{"kind":"shape"}}}`
+- `inspect.layers.9`: `{"name":"Platform","kind":"group","children":{"count":3,"any":{"name":"Platform Top","effects":{"items":{"any":{"kind":"dropShadow"}}}}}}`
+- `inspect.layers.-2`: `{"name":"Backdrop","kind":"fill"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -48,9 +48,9 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
       - 1000
     stops:
       - - 0
-        - "#e0f2fe"
+        - rgb: "#e0f2fe"
       - - 1
-        - "#fde2e4"
+        - rgb: "#fde2e4"
   as: backdrop
 - command: layer.renameLayer
   params:
@@ -59,47 +59,51 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 180
-      - 150
-      - 150
-      - 60
-    fill: "#ffffff"
+    frame:
+      x: 180
+      y: 150
+      width: 150
+      height: 60
+    fill:
+      rgb: "#ffffff"
     name: Cloud Left
   as: cloudL
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 230
-      - 115
-      - 110
-      - 90
-    fill: "#ffffff"
+    frame:
+      x: 230
+      y: 115
+      width: 110
+      height: 90
+    fill:
+      rgb: "#ffffff"
     addTo: $cloudL.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1240
-      - 210
-      - 190
-      - 70
-    fill: "#ffffff"
+    frame:
+      x: 1240
+      y: 210
+      width: 190
+      height: 70
+    fill:
+      rgb: "#ffffff"
     name: Cloud Right
   as: cloudR
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1290
-      - 165
-      - 120
-      - 100
-    fill: "#ffffff"
+    frame:
+      x: 1290
+      y: 165
+      width: 120
+      height: 100
+    fill:
+      rgb: "#ffffff"
     addTo: $cloudR.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $cloudL.layer
@@ -112,7 +116,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Platform Top
-    fill: "#cdeac0"
+    fill:
+      rgb: "#cdeac0"
     path:
       subpaths:
         - knots:
@@ -129,7 +134,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Platform Left
-    fill: "#7fb77e"
+    fill:
+      rgb: "#7fb77e"
     path:
       subpaths:
         - knots:
@@ -145,7 +151,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Platform Right
-    fill: "#9bcf8a"
+    fill:
+      rgb: "#9bcf8a"
     path:
       subpaths:
         - knots:
@@ -160,16 +167,18 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: layer.layerStyle.dropShadow
   params:
     layer: $platform.layer
-    color: "#5a6a8a"
-    opacity: 30
-    angle: 90
+    color:
+      rgb: "#5a6a8a"
+    opacity: 0.3
+    angle: -90
     distance: 30
     size: 50
 - command: shape.add
   params:
     kind: path
     name: Road
-    fill: "#5c6378"
+    fill:
+      rgb: "#5c6378"
     path:
       subpaths:
         - knots:
@@ -185,7 +194,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Road Marks
-    fill: "#f6f1d1"
+    fill:
+      rgb: "#f6f1d1"
     path:
       subpaths:
         - knots:
@@ -246,7 +256,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tower Top
-    fill: "#ffd6a5"
+    fill:
+      rgb: "#ffd6a5"
     path:
       subpaths:
         - knots:
@@ -262,7 +273,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tower Left
-    fill: "#e07a5f"
+    fill:
+      rgb: "#e07a5f"
     path:
       subpaths:
         - knots:
@@ -278,7 +290,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tower Right
-    fill: "#f2a07b"
+    fill:
+      rgb: "#f2a07b"
     path:
       subpaths:
         - knots:
@@ -294,7 +307,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tower Windows
-    fill: "#fef6e4"
+    fill:
+      rgb: "#fef6e4"
     path:
       subpaths:
         - knots:
@@ -571,7 +585,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 1 Trunk Top
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -587,7 +602,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 1 Trunk Left
-    fill: "#6b4226"
+    fill:
+      rgb: "#6b4226"
     path:
       subpaths:
         - knots:
@@ -603,7 +619,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 1 Trunk Right
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -618,27 +635,30 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 575.8
-      - 319.2
-      - 59.8
-      - 67.6
-    fill: "#4f9d69"
+    frame:
+      x: 575.8
+      y: 319.2
+      width: 59.8
+      height: 67.6
+    fill:
+      rgb: "#4f9d69"
     name: Tree 1 Crown
   as: crown0
 - command: layer.layerStyle.innerShadow
   params:
     layer: $crown0.layer
-    color: "#2d6a4f"
-    opacity: 60
-    angle: 135
+    color:
+      rgb: "#2d6a4f"
+    opacity: 0.6
+    angle: -135
     distance: 8
     size: 10
 - command: shape.add
   params:
     kind: path
     name: Office Top
-    fill: "#bde0fe"
+    fill:
+      rgb: "#bde0fe"
     path:
       subpaths:
         - knots:
@@ -654,7 +674,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Office Left
-    fill: "#4a6fa5"
+    fill:
+      rgb: "#4a6fa5"
     path:
       subpaths:
         - knots:
@@ -670,7 +691,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Office Right
-    fill: "#7d9fd3"
+    fill:
+      rgb: "#7d9fd3"
     path:
       subpaths:
         - knots:
@@ -686,7 +708,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Office Windows
-    fill: "#fef6e4"
+    fill:
+      rgb: "#fef6e4"
     path:
       subpaths:
         - knots:
@@ -855,7 +878,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Top
-    fill: "#fff1e6"
+    fill:
+      rgb: "#fff1e6"
     path:
       subpaths:
         - knots:
@@ -871,7 +895,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Left
-    fill: "#d6604d"
+    fill:
+      rgb: "#d6604d"
     path:
       subpaths:
         - knots:
@@ -887,7 +912,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Right
-    fill: "#ee8c6a"
+    fill:
+      rgb: "#ee8c6a"
     path:
       subpaths:
         - knots:
@@ -903,7 +929,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Windows
-    fill: "#fef6e4"
+    fill:
+      rgb: "#fef6e4"
     path:
       subpaths:
         - knots:
@@ -946,7 +973,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Awning Top
-    fill: "#fef6e4"
+    fill:
+      rgb: "#fef6e4"
     path:
       subpaths:
         - knots:
@@ -962,7 +990,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Awning Left
-    fill: "#2a9d8f"
+    fill:
+      rgb: "#2a9d8f"
     path:
       subpaths:
         - knots:
@@ -978,7 +1007,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Cafe Awning Right
-    fill: "#3fb5a6"
+    fill:
+      rgb: "#3fb5a6"
     path:
       subpaths:
         - knots:
@@ -994,7 +1024,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 4 Trunk Top
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1010,7 +1041,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 4 Trunk Left
-    fill: "#6b4226"
+    fill:
+      rgb: "#6b4226"
     path:
       subpaths:
         - knots:
@@ -1026,7 +1058,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 4 Trunk Right
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1041,27 +1074,30 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 587.2
-      - 537
-      - 59.8
-      - 67.6
-    fill: "#4f9d69"
+    frame:
+      x: 587.2
+      y: 537
+      width: 59.8
+      height: 67.6
+    fill:
+      rgb: "#4f9d69"
     name: Tree 4 Crown
   as: crown3
 - command: layer.layerStyle.innerShadow
   params:
     layer: $crown3.layer
-    color: "#2d6a4f"
-    opacity: 60
-    angle: 135
+    color:
+      rgb: "#2d6a4f"
+    opacity: 0.6
+    angle: -135
     distance: 8
     size: 10
 - command: shape.add
   params:
     kind: path
     name: Tree 3 Trunk Top
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1077,7 +1113,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 3 Trunk Left
-    fill: "#6b4226"
+    fill:
+      rgb: "#6b4226"
     path:
       subpaths:
         - knots:
@@ -1093,7 +1130,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 3 Trunk Right
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1108,27 +1146,30 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 975.9
-      - 559
-      - 59.8
-      - 67.6
-    fill: "#4f9d69"
+    frame:
+      x: 975.9
+      y: 559
+      width: 59.8
+      height: 67.6
+    fill:
+      rgb: "#4f9d69"
     name: Tree 3 Crown
   as: crown2
 - command: layer.layerStyle.innerShadow
   params:
     layer: $crown2.layer
-    color: "#2d6a4f"
-    opacity: 60
-    angle: 135
+    color:
+      rgb: "#2d6a4f"
+    opacity: 0.6
+    angle: -135
     distance: 8
     size: 10
 - command: shape.add
   params:
     kind: path
     name: Shop Top
-    fill: "#e9d8fd"
+    fill:
+      rgb: "#e9d8fd"
     path:
       subpaths:
         - knots:
@@ -1144,7 +1185,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Shop Left
-    fill: "#7b5ea7"
+    fill:
+      rgb: "#7b5ea7"
     path:
       subpaths:
         - knots:
@@ -1160,7 +1202,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Shop Right
-    fill: "#9d80c9"
+    fill:
+      rgb: "#9d80c9"
     path:
       subpaths:
         - knots:
@@ -1176,7 +1219,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Shop Windows
-    fill: "#fef6e4"
+    fill:
+      rgb: "#fef6e4"
     path:
       subpaths:
         - knots:
@@ -1219,7 +1263,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 2 Trunk Top
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1235,7 +1280,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 2 Trunk Left
-    fill: "#6b4226"
+    fill:
+      rgb: "#6b4226"
     path:
       subpaths:
         - knots:
@@ -1251,7 +1297,8 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
   params:
     kind: path
     name: Tree 2 Trunk Right
-    fill: "#8d5a3b"
+    fill:
+      rgb: "#8d5a3b"
     path:
       subpaths:
         - knots:
@@ -1266,20 +1313,22 @@ casts a soft drop shadow over a gradient backdrop with two simple clouds.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 773.9
-      - 671.2
-      - 59.8
-      - 67.6
-    fill: "#4f9d69"
+    frame:
+      x: 773.9
+      y: 671.2
+      width: 59.8
+      height: 67.6
+    fill:
+      rgb: "#4f9d69"
     name: Tree 2 Crown
   as: crown1
 - command: layer.layerStyle.innerShadow
   params:
     layer: $crown1.layer
-    color: "#2d6a4f"
-    opacity: 60
-    angle: 135
+    color:
+      rgb: "#2d6a4f"
+    opacity: 0.6
+    angle: -135
     distance: 8
     size: 10
 - command: select.findLayers

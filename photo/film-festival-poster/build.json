@@ -13,7 +13,7 @@
   "document": {
     "name": "film-festival-poster.psd",
     "bytes": 8626786,
-    "sha256": "3f37c1a300796e464cb4df5805959b80609132412e773d2f1bc4219d64d988ad"
+    "sha256": "74e325f7a252eb1e6e63e30a03bf0d25daffe40eda92a5127299769b2694ad34"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 470
+  "built_ms": 5364
 }

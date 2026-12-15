@@ -13,94 +13,94 @@ description: |
 document: { name: four-seasons-tree-prints.psd, width: 1600, height: 900 }
 fonts: [lora/Lora-Variable.ttf]
 steps:
-  - { command: edit.fill, params: { contents: color, color: "#f5f1ea" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [85, 110, 320, 620], radii: 22, fill: { gradient: { stops: [[0, "#fde2e4"], [1, "#fbeff2"]], angle: 90 } }, name: Spring Panel }, as: springPanel }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $springPanel.layer, color: "#6b5b4b", opacity: 22, distance: 8, size: 22, angle: 90 } }
-  - { command: shape.add, params: { kind: path, name: Spring Hill, fill: "#a8d5a2", path: { subpaths: [ { knots: [[85, 640], {anchor: [245, 610], in: [165, 610], out: [325, 610], smooth: true}, [405, 640], [405, 730], [85, 730]] } ] } }, as: springHill }
+  - { command: edit.fill, params: { contents: color, color: { rgb: "#f5f1ea" } } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 85, y: 110, width: 320, height: 620 }, radii: 22, fill: { gradient: { stops: [[0, { rgb: "#fde2e4" }], [1, { rgb: "#fbeff2" }]], angle: -90 } }, name: Spring Panel }, as: springPanel }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $springPanel.layer, color: { rgb: "#6b5b4b" }, opacity: 0.22, distance: 8, size: 22, angle: -90 } }
+  - { command: shape.add, params: { kind: path, name: Spring Hill, fill: { rgb: "#a8d5a2" }, path: { subpaths: [{ knots: [[85, 640], { anchor: [245, 610], in: [165, 610], out: [325, 610], smooth: true }, [405, 640], [405, 730], [85, 730]] }] } }, as: springHill }
   - { command: layer.setProps, params: { layer: $springHill.layer, clipped: true } }
   - { command: layer.new.layer, params: { name: Spring Tree }, as: springTree }
   - { command: filter.render.tree, params: { baseTreeType: 7, x: 0.1750, y: 0.6844, size: 0.32, seed: 11 }, as: springRender }
   - { command: layer.setProps, params: { layer: $springTree.layer, clipped: true } }
-  - { command: shape.add, params: { kind: ellipse, rect: [383, 473, 10, 7], fill: "#f4a6b8", name: Petals }, as: petals }
-  - { command: shape.add, params: { kind: ellipse, rect: [347, 456, 11, 7], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [111, 560, 13, 9], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [224, 489, 11, 7], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [345, 578, 14, 9], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [348, 541, 13, 9], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [182, 499, 14, 9], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [182, 573, 14, 9], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [112, 456, 12, 8], fill: "#f4a6b8", addTo: $petals.layer, op: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 383, y: 473, width: 10, height: 7 }, fill: { rgb: "#f4a6b8" }, name: Petals }, as: petals }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 347, y: 456, width: 11, height: 7 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 111, y: 560, width: 13, height: 9 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 224, y: 489, width: 11, height: 7 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 345, y: 578, width: 14, height: 9 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 348, y: 541, width: 13, height: 9 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 182, y: 499, width: 14, height: 9 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 182, y: 573, width: 14, height: 9 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 112, y: 456, width: 12, height: 8 }, fill: { rgb: "#f4a6b8" }, addTo: $petals.layer, operation: combine } }
   - { command: layer.setProps, params: { layer: $petals.layer, clipped: true } }
-  - { command: text.add, params: { x: 245, y: 800, text: Spring, font: Lora, size: 40, italic: true, color: "#3d3530", align: center, name: Spring Label } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [455, 110, 320, 620], radii: 22, fill: { gradient: { stops: [[0, "#cdeafe"], [1, "#f1f9ff"]], angle: 90 } }, name: Summer Panel }, as: summerPanel }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $summerPanel.layer, color: "#6b5b4b", opacity: 22, distance: 8, size: 22, angle: 90 } }
-  - { command: shape.add, params: { kind: path, name: Summer Hill, fill: "#7fbf6a", path: { subpaths: [ { knots: [[455, 640], {anchor: [615, 610], in: [535, 610], out: [695, 610], smooth: true}, [775, 640], [775, 730], [455, 730]] } ] } }, as: summerHill }
+  - { command: text.add, params: { x: 245, y: 800, text: Spring, fontFamily: Lora, fontSize: 40, italic: true, color: { rgb: "#3d3530" }, align: center, name: Spring Label } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 455, y: 110, width: 320, height: 620 }, radii: 22, fill: { gradient: { stops: [[0, { rgb: "#cdeafe" }], [1, { rgb: "#f1f9ff" }]], angle: -90 } }, name: Summer Panel }, as: summerPanel }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $summerPanel.layer, color: { rgb: "#6b5b4b" }, opacity: 0.22, distance: 8, size: 22, angle: -90 } }
+  - { command: shape.add, params: { kind: path, name: Summer Hill, fill: { rgb: "#7fbf6a" }, path: { subpaths: [{ knots: [[455, 640], { anchor: [615, 610], in: [535, 610], out: [695, 610], smooth: true }, [775, 640], [775, 730], [455, 730]] }] } }, as: summerHill }
   - { command: layer.setProps, params: { layer: $summerHill.layer, clipped: true } }
   - { command: layer.new.layer, params: { name: Summer Tree }, as: summerTree }
   - { command: filter.render.tree, params: { baseTreeType: 1, x: 0.3844, y: 0.6844, size: 0.34, seed: 4 }, as: summerRender }
   - { command: layer.setProps, params: { layer: $summerTree.layer, clipped: true } }
-  - { command: shape.add, params: { kind: ellipse, rect: [665, 150, 70, 70], fill: "#ffd166", name: Sun }, as: sun }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 665, y: 150, width: 70, height: 70 }, fill: { rgb: "#ffd166" }, name: Sun }, as: sun }
   - { command: layer.setProps, params: { layer: $sun.layer, clipped: true } }
-  - { command: text.add, params: { x: 615, y: 800, text: Summer, font: Lora, size: 40, italic: true, color: "#3d3530", align: center, name: Summer Label } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [825, 110, 320, 620], radii: 22, fill: { gradient: { stops: [[0, "#fde4c4"], [1, "#fff4e3"]], angle: 90 } }, name: Autumn Panel }, as: autumnPanel }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $autumnPanel.layer, color: "#6b5b4b", opacity: 22, distance: 8, size: 22, angle: 90 } }
-  - { command: shape.add, params: { kind: path, name: Autumn Hill, fill: "#d9a35b", path: { subpaths: [ { knots: [[825, 640], {anchor: [985, 610], in: [905, 610], out: [1065, 610], smooth: true}, [1145, 640], [1145, 730], [825, 730]] } ] } }, as: autumnHill }
+  - { command: text.add, params: { x: 615, y: 800, text: Summer, fontFamily: Lora, fontSize: 40, italic: true, color: { rgb: "#3d3530" }, align: center, name: Summer Label } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 825, y: 110, width: 320, height: 620 }, radii: 22, fill: { gradient: { stops: [[0, { rgb: "#fde4c4" }], [1, { rgb: "#fff4e3" }]], angle: -90 } }, name: Autumn Panel }, as: autumnPanel }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $autumnPanel.layer, color: { rgb: "#6b5b4b" }, opacity: 0.22, distance: 8, size: 22, angle: -90 } }
+  - { command: shape.add, params: { kind: path, name: Autumn Hill, fill: { rgb: "#d9a35b" }, path: { subpaths: [{ knots: [[825, 640], { anchor: [985, 610], in: [905, 610], out: [1065, 610], smooth: true }, [1145, 640], [1145, 730], [825, 730]] }] } }, as: autumnHill }
   - { command: layer.setProps, params: { layer: $autumnHill.layer, clipped: true } }
   - { command: layer.new.layer, params: { name: Autumn Tree }, as: autumnTree }
   - { command: filter.render.tree, params: { baseTreeType: 22, x: 0.6156, y: 0.6844, size: 0.33, seed: 9 }, as: autumnRender }
   - { command: layer.setProps, params: { layer: $autumnTree.layer, clipped: true } }
-  - { command: shape.add, params: { kind: ellipse, rect: [866, 517, 11, 7], fill: "#d9622b", name: Falling Leaves }, as: leaves }
-  - { command: shape.add, params: { kind: ellipse, rect: [860, 508, 16, 11], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1043, 549, 13, 9], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1072, 474, 13, 9], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [894, 449, 12, 8], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1098, 495, 11, 7], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1068, 517, 12, 8], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1104, 538, 13, 9], fill: "#d9622b", addTo: $leaves.layer, op: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 866, y: 517, width: 11, height: 7 }, fill: { rgb: "#d9622b" }, name: Falling Leaves }, as: leaves }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 860, y: 508, width: 16, height: 11 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1043, y: 549, width: 13, height: 9 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1072, y: 474, width: 13, height: 9 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 894, y: 449, width: 12, height: 8 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1098, y: 495, width: 11, height: 7 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1068, y: 517, width: 12, height: 8 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1104, y: 538, width: 13, height: 9 }, fill: { rgb: "#d9622b" }, addTo: $leaves.layer, operation: combine } }
   - { command: layer.setProps, params: { layer: $leaves.layer, clipped: true } }
-  - { command: text.add, params: { x: 985, y: 800, text: Autumn, font: Lora, size: 40, italic: true, color: "#3d3530", align: center, name: Autumn Label } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [1195, 110, 320, 620], radii: 22, fill: { gradient: { stops: [[0, "#dfe7f1"], [1, "#f7f9fc"]], angle: 90 } }, name: Winter Panel }, as: winterPanel }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $winterPanel.layer, color: "#6b5b4b", opacity: 22, distance: 8, size: 22, angle: 90 } }
-  - { command: shape.add, params: { kind: path, name: Winter Hill, fill: "#ffffff", path: { subpaths: [ { knots: [[1195, 640], {anchor: [1355, 610], in: [1275, 610], out: [1435, 610], smooth: true}, [1515, 640], [1515, 730], [1195, 730]] } ] } }, as: winterHill }
+  - { command: text.add, params: { x: 985, y: 800, text: Autumn, fontFamily: Lora, fontSize: 40, italic: true, color: { rgb: "#3d3530" }, align: center, name: Autumn Label } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 1195, y: 110, width: 320, height: 620 }, radii: 22, fill: { gradient: { stops: [[0, { rgb: "#dfe7f1" }], [1, { rgb: "#f7f9fc" }]], angle: -90 } }, name: Winter Panel }, as: winterPanel }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $winterPanel.layer, color: { rgb: "#6b5b4b" }, opacity: 0.22, distance: 8, size: 22, angle: -90 } }
+  - { command: shape.add, params: { kind: path, name: Winter Hill, fill: { rgb: "#ffffff" }, path: { subpaths: [{ knots: [[1195, 640], { anchor: [1355, 610], in: [1275, 610], out: [1435, 610], smooth: true }, [1515, 640], [1515, 730], [1195, 730]] }] } }, as: winterHill }
   - { command: layer.setProps, params: { layer: $winterHill.layer, clipped: true } }
   - { command: layer.new.layer, params: { name: Winter Tree }, as: winterTree }
   - { command: filter.render.tree, params: { baseTreeType: 13, x: 0.8469, y: 0.6844, size: 0.36, seed: 2 }, as: winterRender }
   - { command: layer.setProps, params: { layer: $winterTree.layer, clipped: true } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1394, 403, 9, 9], fill: "#ffffff", name: Snow }, as: snow }
-  - { command: shape.add, params: { kind: ellipse, rect: [1423, 429, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1387, 479, 6, 6], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1358, 440, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1382, 407, 6, 6], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1268, 495, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1351, 275, 6, 6], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1247, 376, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1260, 306, 8, 8], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1425, 589, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1225, 280, 6, 6], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1427, 576, 8, 8], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1237, 439, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1238, 323, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1384, 412, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1473, 250, 7, 7], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1373, 133, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1270, 437, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1231, 231, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1364, 442, 8, 8], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1294, 483, 7, 7], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1388, 290, 5, 5], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1285, 589, 7, 7], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1407, 365, 8, 8], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1412, 459, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1267, 447, 9, 9], fill: "#ffffff", addTo: $snow.layer, op: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1394, y: 403, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, name: Snow }, as: snow }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1423, y: 429, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1387, y: 479, width: 6, height: 6 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1358, y: 440, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1382, y: 407, width: 6, height: 6 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1268, y: 495, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1351, y: 275, width: 6, height: 6 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1247, y: 376, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1260, y: 306, width: 8, height: 8 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1425, y: 589, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1225, y: 280, width: 6, height: 6 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1427, y: 576, width: 8, height: 8 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1237, y: 439, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1238, y: 323, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1384, y: 412, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1473, y: 250, width: 7, height: 7 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1373, y: 133, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1270, y: 437, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1231, y: 231, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1364, y: 442, width: 8, height: 8 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1294, y: 483, width: 7, height: 7 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1388, y: 290, width: 5, height: 5 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1285, y: 589, width: 7, height: 7 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1407, y: 365, width: 8, height: 8 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1412, y: 459, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1267, y: 447, width: 9, height: 9 }, fill: { rgb: "#ffffff" }, addTo: $snow.layer, operation: combine } }
   - { command: layer.setProps, params: { layer: $snow.layer, clipped: true } }
-  - { command: text.add, params: { x: 1355, y: 800, text: Winter, font: Lora, size: 40, italic: true, color: "#3d3530", align: center, name: Winter Label } }
+  - { command: text.add, params: { x: 1355, y: 800, text: Winter, fontFamily: Lora, fontSize: 40, italic: true, color: { rgb: "#3d3530" }, align: center, name: Winter Label } }
 expected:
   - actual: inspect
     values:
       layers: { count: 21 }
-      layers.2: { name: Winter Tree, kind: Pixel, clipped: true }
-      layers.4: { name: Winter Panel, kind: Shape, clipped: false, effects: { items: { any: { kind: Drop Shadow } } } }
-      layers.17: { name: Spring Tree, kind: Pixel, clipped: true }
+      layers.2: { name: Winter Tree, kind: raster, clipped: true }
+      layers.4: { name: Winter Panel, kind: shape, clipped: false, effects: { items: { any: { kind: dropShadow } } } }
+      layers.17: { name: Spring Tree, kind: raster, clipped: true }
   - actual: results
     values:
       springRender.treeType: Cherry Blossom

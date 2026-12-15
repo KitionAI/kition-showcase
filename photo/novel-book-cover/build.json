@@ -13,7 +13,7 @@
   "document": {
     "name": "novel-book-cover.psd",
     "bytes": 1391649,
-    "sha256": "245169f99b17f355afc2581341e402adadcd65163985dd56ba009e5df2e66791"
+    "sha256": "0ff9b5f955f5925c1e9bdb5aed45143594177429936be0dc8a1b90e55bb25d52"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 332
+  "built_ms": 3988
 }

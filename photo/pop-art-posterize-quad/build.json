@@ -13,7 +13,7 @@
   "document": {
     "name": "pop-art-posterize-quad.psd",
     "bytes": 5243582,
-    "sha256": "611177e447fa59489d4fae847e897622cb7a815d4afd1f50a0fff04964e1b0c0"
+    "sha256": "60e6cb193fb5e150b8b1c1d82fe1be86b1a5f4698224601d61e79a420dd876bb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 210
+  "built_ms": 2645
 }

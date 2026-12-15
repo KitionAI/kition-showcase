@@ -12,7 +12,7 @@ One riverside skyline shown twice, through a warming 85 filter on the left and a
 | Document | [photo-filter-warm-cool.psd](photo-filter-warm-cool.psd) (6.4 MB) |
 | Contents | 1600 × 1000 px; 13 layers; 2 type layers; 4 shape layers; 2 adjustment layers; 2 fill layers; 3 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.select.make` |
-| Built by | `kition-photo`: 60 commands in 760 ms |
+| Built by | `kition-photo`: 60 commands in 8962 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 ## Checks
 
 - `inspect.layers`: `{"count":13}`
-- `inspect.layers.3`: `{"name":"Cooling 80","kind":"Adjustment","adjustmentKind":"photoFilter","hasMask":true,"adjustmentParams":{"color":"#006dff","density":60}}`
-- `inspect.layers.4`: `{"name":"Warming 85","kind":"Adjustment","adjustmentKind":"photoFilter","hasMask":true,"adjustmentParams":{"color":"#ec8a00","density":70}}`
-- `inspect.layers.5`: `{"name":"Reflection","kind":"Pixel","opacity":{"approx":0.4,"tol":0.01}}`
-- `inspect.layers.7`: `{"name":"Windows","kind":"Fill","clipped":true,"blend":"Multiply"}`
+- `inspect.layers.3`: `{"name":"Cooling 80","kind":"adjustment","adjustmentKind":"photoFilter","hasMask":true,"adjustmentParams":{"color":{"rgb":"#006DFF"},"density":0.6}}`
+- `inspect.layers.4`: `{"name":"Warming 85","kind":"adjustment","adjustmentKind":"photoFilter","hasMask":true,"adjustmentParams":{"color":{"rgb":"#EC8A00"},"density":0.7}}`
+- `inspect.layers.5`: `{"name":"Reflection","kind":"raster","opacity":{"approx":0.4,"tol":0.01}}`
+- `inspect.layers.7`: `{"name":"Windows","kind":"fill","clipped":true,"blend":"multiply"}`
 - `results.warmSky.2`: `{"max":0.9}`
 - `results.coolSky.0`: `{"max":0.85}`
 - `results.coolSky.2`: `{"min":0.95}`
@@ -50,9 +50,9 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
       - 700
     stops:
       - - 0
-        - "#a3adb3"
+        - rgb: "#a3adb3"
       - - 1
-        - "#e6e4de"
+        - rgb: "#e6e4de"
   as: sky
 - command: layer.renameLayer
   params:
@@ -64,8 +64,10 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: filter.render.clouds
   params:
     seed: 31
@@ -76,377 +78,408 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - -20
-      - 362
-      - 100
-      - 338
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: -20
+      y: 362
+      width: 100
+      height: 338
+    fill:
+      rgb: "#a9b0b4"
     name: Back Skyline
   as: back
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 90
-      - 382
-      - 60
-      - 318
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 90
+      y: 382
+      width: 60
+      height: 318
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 174
-      - 307
-      - 60
-      - 393
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 174
+      y: 307
+      width: 60
+      height: 393
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 258
-      - 168
-      - 60
-      - 532
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 258
+      y: 168
+      width: 60
+      height: 532
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 342
-      - 391
-      - 80
-      - 309
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 342
+      y: 391
+      width: 80
+      height: 309
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 422
-      - 293
-      - 120
-      - 407
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 422
+      y: 293
+      width: 120
+      height: 407
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 542
-      - 377
-      - 80
-      - 323
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 542
+      y: 377
+      width: 80
+      height: 323
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 646
-      - 385
-      - 120
-      - 315
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 646
+      y: 385
+      width: 120
+      height: 315
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 790
-      - 343
-      - 60
-      - 357
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 790
+      y: 343
+      width: 60
+      height: 357
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 874
-      - 253
-      - 60
-      - 447
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 874
+      y: 253
+      width: 60
+      height: 447
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 958
-      - 388
-      - 120
-      - 312
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 958
+      y: 388
+      width: 120
+      height: 312
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1078
-      - 258
-      - 60
-      - 442
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1078
+      y: 258
+      width: 60
+      height: 442
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1138
-      - 293
-      - 100
-      - 407
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1138
+      y: 293
+      width: 100
+      height: 407
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1238
-      - 254
-      - 60
-      - 446
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1238
+      y: 254
+      width: 60
+      height: 446
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1308
-      - 374
-      - 80
-      - 326
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1308
+      y: 374
+      width: 80
+      height: 326
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1412
-      - 305
-      - 80
-      - 395
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1412
+      y: 305
+      width: 80
+      height: 395
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1492
-      - 256
-      - 60
-      - 444
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1492
+      y: 256
+      width: 60
+      height: 444
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1552
-      - 273
-      - 80
-      - 427
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 1552
+      y: 273
+      width: 80
+      height: 427
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 285
-      - 78
-      - 6
-      - 90
-    fill: "#a9b0b4"
+    kind: rectangle
+    frame:
+      x: 285
+      y: 78
+      width: 6
+      height: 90
+    fill:
+      rgb: "#a9b0b4"
     addTo: $back.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 10
-      - 554
-      - 70
-      - 146
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 10
+      y: 554
+      width: 70
+      height: 146
+    fill:
+      rgb: "#646a6e"
     name: Skyline
   as: city
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 160
-      - 498
-      - 110
-      - 202
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 160
+      y: 498
+      width: 110
+      height: 202
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 300
-      - 372
-      - 90
-      - 328
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 300
+      y: 372
+      width: 90
+      height: 328
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 420
-      - 409
-      - 70
-      - 291
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 420
+      y: 409
+      width: 70
+      height: 291
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 540
-      - 553
-      - 70
-      - 147
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 540
+      y: 553
+      width: 70
+      height: 147
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 640
-      - 501
-      - 90
-      - 199
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 640
+      y: 501
+      width: 90
+      height: 199
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 810
-      - 417
-      - 70
-      - 283
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 810
+      y: 417
+      width: 70
+      height: 283
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 910
-      - 504
-      - 130
-      - 196
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 910
+      y: 504
+      width: 130
+      height: 196
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1090
-      - 353
-      - 110
-      - 347
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 1090
+      y: 353
+      width: 110
+      height: 347
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1230
-      - 382
-      - 90
-      - 318
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 1230
+      y: 382
+      width: 90
+      height: 318
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1370
-      - 489
-      - 110
-      - 211
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 1370
+      y: 489
+      width: 110
+      height: 211
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1510
-      - 365
-      - 90
-      - 335
-    fill: "#646a6e"
+    kind: rectangle
+    frame:
+      x: 1510
+      y: 365
+      width: 90
+      height: 335
+    fill:
+      rgb: "#646a6e"
     addTo: $city.layer
-    op: combine
+    operation: combine
 - command: pattern.presets.apply
   params:
     pattern: Grid
-    scale: 100
+    scale: 1
   as: windows
 - command: layer.setProps
   params:
     layer: $windows.layer
     name: Windows
-    blend: Multiply
+    blend: multiply
     opacity: 0.35
     clipped: true
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 700
-      - 1600
-      - 300
+    kind: rectangle
+    frame:
+      x: 0
+      y: 700
+      width: 1600
+      height: 300
     fill:
       gradient:
         stops:
           - - 0
-            - "#9aa5ab"
+            - rgb: "#9aa5ab"
           - - 1
-            - "#4d5a62"
-        angle: -90
+            - rgb: "#4d5a62"
+        angle: 90
     name: River
   as: river
 - command: layer.duplicate
@@ -470,7 +503,7 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 - command: layer.moveTo
   params:
     layer: $refl.layer
-    target: $river.layer
+    referenceLayer: $river.layer
     position: above
 - command: layer.setProps
   params:
@@ -493,7 +526,7 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 - command: layer.newAdjustmentLayer.photoFilter
   params:
     filter: warming85
-    density: 70
+    density: 0.7
     preserveLuminosity: true
   as: warm
 - command: layer.renameLayer
@@ -509,7 +542,7 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 - command: layer.newAdjustmentLayer.photoFilter
   params:
     filter: cooling80
-    density: 60
+    density: 0.6
     preserveLuminosity: true
   as: cool
 - command: layer.renameLayer
@@ -519,35 +552,38 @@ gives the right a crisp blue morning. Both keep luminosity, so only the color te
 - command: edit.deselectAll
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 798
-      - 0
-      - 4
-      - 1000
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 798
+      y: 0
+      width: 4
+      height: 1000
+    fill:
+      rgb: "#ffffff"
     name: Divider
 - command: text.add
   params:
     x: 60
     y: 930
     text: WARMING 85
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 700
     tracking: 100
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Warm Label
 - command: text.add
   params:
     x: 1540
     y: 930
     text: COOLING 80
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 700
     tracking: 100
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
     name: Cool Label
 - command: file.sampleColor

@@ -12,7 +12,7 @@ A set of four art prints, spring blossom to bare winter branches, each tree draw
 | Document | [four-seasons-tree-prints.psd](four-seasons-tree-prints.psd) (1.3 MB) |
 | Contents | 1600 × 900 px; 21 layers; 4 type layers; 12 shape layers; 4 styled layers |
 | Features | `photo.filter.stylize`, `photo.path.shapes`, `photo.paint.gradients`, `photo.type.point-text` |
-| Built by | `kition-photo`: 81 commands in 196 ms |
+| Built by | `kition-photo`: 81 commands in 2843 ms |
 
 ## About
 
@@ -24,9 +24,9 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 ## Checks
 
 - `inspect.layers`: `{"count":21}`
-- `inspect.layers.2`: `{"name":"Winter Tree","kind":"Pixel","clipped":true}`
-- `inspect.layers.4`: `{"name":"Winter Panel","kind":"Shape","clipped":false,"effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
-- `inspect.layers.17`: `{"name":"Spring Tree","kind":"Pixel","clipped":true}`
+- `inspect.layers.2`: `{"name":"Winter Tree","kind":"raster","clipped":true}`
+- `inspect.layers.4`: `{"name":"Winter Panel","kind":"shape","clipped":false,"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.17`: `{"name":"Spring Tree","kind":"raster","clipped":true}`
 - `results.springRender.treeType`: `"Cherry Blossom"`
 - `results.summerRender.treeType`: `"Oak"`
 - `results.autumnRender.treeType`: `"Autumn Maple"`
@@ -43,39 +43,42 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 - command: edit.fill
   params:
     contents: color
-    color: "#f5f1ea"
+    color:
+      rgb: "#f5f1ea"
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 85
-      - 110
-      - 320
-      - 620
+    kind: roundedRectangle
+    frame:
+      x: 85
+      y: 110
+      width: 320
+      height: 620
     radii: 22
     fill:
       gradient:
         stops:
           - - 0
-            - "#fde2e4"
+            - rgb: "#fde2e4"
           - - 1
-            - "#fbeff2"
-        angle: 90
+            - rgb: "#fbeff2"
+        angle: -90
     name: Spring Panel
   as: springPanel
 - command: layer.layerStyle.dropShadow
   params:
     layer: $springPanel.layer
-    color: "#6b5b4b"
-    opacity: 22
+    color:
+      rgb: "#6b5b4b"
+    opacity: 0.22
     distance: 8
     size: 22
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     name: Spring Hill
-    fill: "#a8d5a2"
+    fill:
+      rgb: "#a8d5a2"
     path:
       subpaths:
         - knots:
@@ -121,102 +124,111 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 383
-      - 473
-      - 10
-      - 7
-    fill: "#f4a6b8"
+    frame:
+      x: 383
+      y: 473
+      width: 10
+      height: 7
+    fill:
+      rgb: "#f4a6b8"
     name: Petals
   as: petals
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 347
-      - 456
-      - 11
-      - 7
-    fill: "#f4a6b8"
+    frame:
+      x: 347
+      y: 456
+      width: 11
+      height: 7
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 111
-      - 560
-      - 13
-      - 9
-    fill: "#f4a6b8"
+    frame:
+      x: 111
+      y: 560
+      width: 13
+      height: 9
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 224
-      - 489
-      - 11
-      - 7
-    fill: "#f4a6b8"
+    frame:
+      x: 224
+      y: 489
+      width: 11
+      height: 7
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 345
-      - 578
-      - 14
-      - 9
-    fill: "#f4a6b8"
+    frame:
+      x: 345
+      y: 578
+      width: 14
+      height: 9
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 348
-      - 541
-      - 13
-      - 9
-    fill: "#f4a6b8"
+    frame:
+      x: 348
+      y: 541
+      width: 13
+      height: 9
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 182
-      - 499
-      - 14
-      - 9
-    fill: "#f4a6b8"
+    frame:
+      x: 182
+      y: 499
+      width: 14
+      height: 9
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 182
-      - 573
-      - 14
-      - 9
-    fill: "#f4a6b8"
+    frame:
+      x: 182
+      y: 573
+      width: 14
+      height: 9
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 112
-      - 456
-      - 12
-      - 8
-    fill: "#f4a6b8"
+    frame:
+      x: 112
+      y: 456
+      width: 12
+      height: 8
+    fill:
+      rgb: "#f4a6b8"
     addTo: $petals.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $petals.layer
@@ -226,44 +238,47 @@ branches are the same on every build. Small falling petals, leaves and snow are 
     x: 245
     y: 800
     text: Spring
-    font: Lora
-    size: 40
+    fontFamily: Lora
+    fontSize: 40
     italic: true
-    color: "#3d3530"
+    color:
+      rgb: "#3d3530"
     align: center
     name: Spring Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 455
-      - 110
-      - 320
-      - 620
+    kind: roundedRectangle
+    frame:
+      x: 455
+      y: 110
+      width: 320
+      height: 620
     radii: 22
     fill:
       gradient:
         stops:
           - - 0
-            - "#cdeafe"
+            - rgb: "#cdeafe"
           - - 1
-            - "#f1f9ff"
-        angle: 90
+            - rgb: "#f1f9ff"
+        angle: -90
     name: Summer Panel
   as: summerPanel
 - command: layer.layerStyle.dropShadow
   params:
     layer: $summerPanel.layer
-    color: "#6b5b4b"
-    opacity: 22
+    color:
+      rgb: "#6b5b4b"
+    opacity: 0.22
     distance: 8
     size: 22
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     name: Summer Hill
-    fill: "#7fbf6a"
+    fill:
+      rgb: "#7fbf6a"
     path:
       subpaths:
         - knots:
@@ -309,12 +324,13 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 665
-      - 150
-      - 70
-      - 70
-    fill: "#ffd166"
+    frame:
+      x: 665
+      y: 150
+      width: 70
+      height: 70
+    fill:
+      rgb: "#ffd166"
     name: Sun
   as: sun
 - command: layer.setProps
@@ -326,44 +342,47 @@ branches are the same on every build. Small falling petals, leaves and snow are 
     x: 615
     y: 800
     text: Summer
-    font: Lora
-    size: 40
+    fontFamily: Lora
+    fontSize: 40
     italic: true
-    color: "#3d3530"
+    color:
+      rgb: "#3d3530"
     align: center
     name: Summer Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 825
-      - 110
-      - 320
-      - 620
+    kind: roundedRectangle
+    frame:
+      x: 825
+      y: 110
+      width: 320
+      height: 620
     radii: 22
     fill:
       gradient:
         stops:
           - - 0
-            - "#fde4c4"
+            - rgb: "#fde4c4"
           - - 1
-            - "#fff4e3"
-        angle: 90
+            - rgb: "#fff4e3"
+        angle: -90
     name: Autumn Panel
   as: autumnPanel
 - command: layer.layerStyle.dropShadow
   params:
     layer: $autumnPanel.layer
-    color: "#6b5b4b"
-    opacity: 22
+    color:
+      rgb: "#6b5b4b"
+    opacity: 0.22
     distance: 8
     size: 22
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     name: Autumn Hill
-    fill: "#d9a35b"
+    fill:
+      rgb: "#d9a35b"
     path:
       subpaths:
         - knots:
@@ -409,91 +428,99 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 866
-      - 517
-      - 11
-      - 7
-    fill: "#d9622b"
+    frame:
+      x: 866
+      y: 517
+      width: 11
+      height: 7
+    fill:
+      rgb: "#d9622b"
     name: Falling Leaves
   as: leaves
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 860
-      - 508
-      - 16
-      - 11
-    fill: "#d9622b"
+    frame:
+      x: 860
+      y: 508
+      width: 16
+      height: 11
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1043
-      - 549
-      - 13
-      - 9
-    fill: "#d9622b"
+    frame:
+      x: 1043
+      y: 549
+      width: 13
+      height: 9
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1072
-      - 474
-      - 13
-      - 9
-    fill: "#d9622b"
+    frame:
+      x: 1072
+      y: 474
+      width: 13
+      height: 9
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 894
-      - 449
-      - 12
-      - 8
-    fill: "#d9622b"
+    frame:
+      x: 894
+      y: 449
+      width: 12
+      height: 8
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1098
-      - 495
-      - 11
-      - 7
-    fill: "#d9622b"
+    frame:
+      x: 1098
+      y: 495
+      width: 11
+      height: 7
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1068
-      - 517
-      - 12
-      - 8
-    fill: "#d9622b"
+    frame:
+      x: 1068
+      y: 517
+      width: 12
+      height: 8
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1104
-      - 538
-      - 13
-      - 9
-    fill: "#d9622b"
+    frame:
+      x: 1104
+      y: 538
+      width: 13
+      height: 9
+    fill:
+      rgb: "#d9622b"
     addTo: $leaves.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $leaves.layer
@@ -503,44 +530,47 @@ branches are the same on every build. Small falling petals, leaves and snow are 
     x: 985
     y: 800
     text: Autumn
-    font: Lora
-    size: 40
+    fontFamily: Lora
+    fontSize: 40
     italic: true
-    color: "#3d3530"
+    color:
+      rgb: "#3d3530"
     align: center
     name: Autumn Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1195
-      - 110
-      - 320
-      - 620
+    kind: roundedRectangle
+    frame:
+      x: 1195
+      y: 110
+      width: 320
+      height: 620
     radii: 22
     fill:
       gradient:
         stops:
           - - 0
-            - "#dfe7f1"
+            - rgb: "#dfe7f1"
           - - 1
-            - "#f7f9fc"
-        angle: 90
+            - rgb: "#f7f9fc"
+        angle: -90
     name: Winter Panel
   as: winterPanel
 - command: layer.layerStyle.dropShadow
   params:
     layer: $winterPanel.layer
-    color: "#6b5b4b"
-    opacity: 22
+    color:
+      rgb: "#6b5b4b"
+    opacity: 0.22
     distance: 8
     size: 22
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     name: Winter Hill
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     path:
       subpaths:
         - knots:
@@ -586,289 +616,315 @@ branches are the same on every build. Small falling petals, leaves and snow are 
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1394
-      - 403
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1394
+      y: 403
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     name: Snow
   as: snow
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1423
-      - 429
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1423
+      y: 429
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1387
-      - 479
-      - 6
-      - 6
-    fill: "#ffffff"
+    frame:
+      x: 1387
+      y: 479
+      width: 6
+      height: 6
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1358
-      - 440
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1358
+      y: 440
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1382
-      - 407
-      - 6
-      - 6
-    fill: "#ffffff"
+    frame:
+      x: 1382
+      y: 407
+      width: 6
+      height: 6
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1268
-      - 495
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1268
+      y: 495
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1351
-      - 275
-      - 6
-      - 6
-    fill: "#ffffff"
+    frame:
+      x: 1351
+      y: 275
+      width: 6
+      height: 6
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1247
-      - 376
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1247
+      y: 376
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1260
-      - 306
-      - 8
-      - 8
-    fill: "#ffffff"
+    frame:
+      x: 1260
+      y: 306
+      width: 8
+      height: 8
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1425
-      - 589
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1425
+      y: 589
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1225
-      - 280
-      - 6
-      - 6
-    fill: "#ffffff"
+    frame:
+      x: 1225
+      y: 280
+      width: 6
+      height: 6
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1427
-      - 576
-      - 8
-      - 8
-    fill: "#ffffff"
+    frame:
+      x: 1427
+      y: 576
+      width: 8
+      height: 8
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1237
-      - 439
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1237
+      y: 439
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1238
-      - 323
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1238
+      y: 323
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1384
-      - 412
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1384
+      y: 412
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1473
-      - 250
-      - 7
-      - 7
-    fill: "#ffffff"
+    frame:
+      x: 1473
+      y: 250
+      width: 7
+      height: 7
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1373
-      - 133
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1373
+      y: 133
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1270
-      - 437
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1270
+      y: 437
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1231
-      - 231
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1231
+      y: 231
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1364
-      - 442
-      - 8
-      - 8
-    fill: "#ffffff"
+    frame:
+      x: 1364
+      y: 442
+      width: 8
+      height: 8
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1294
-      - 483
-      - 7
-      - 7
-    fill: "#ffffff"
+    frame:
+      x: 1294
+      y: 483
+      width: 7
+      height: 7
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1388
-      - 290
-      - 5
-      - 5
-    fill: "#ffffff"
+    frame:
+      x: 1388
+      y: 290
+      width: 5
+      height: 5
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1285
-      - 589
-      - 7
-      - 7
-    fill: "#ffffff"
+    frame:
+      x: 1285
+      y: 589
+      width: 7
+      height: 7
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1407
-      - 365
-      - 8
-      - 8
-    fill: "#ffffff"
+    frame:
+      x: 1407
+      y: 365
+      width: 8
+      height: 8
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1412
-      - 459
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1412
+      y: 459
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1267
-      - 447
-      - 9
-      - 9
-    fill: "#ffffff"
+    frame:
+      x: 1267
+      y: 447
+      width: 9
+      height: 9
+    fill:
+      rgb: "#ffffff"
     addTo: $snow.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $snow.layer
@@ -878,10 +934,11 @@ branches are the same on every build. Small falling petals, leaves and snow are 
     x: 1355
     y: 800
     text: Winter
-    font: Lora
-    size: 40
+    fontFamily: Lora
+    fontSize: 40
     italic: true
-    color: "#3d3530"
+    color:
+      rgb: "#3d3530"
     align: center
     name: Winter Label
 ```

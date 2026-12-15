@@ -12,7 +12,7 @@ A bonsai study repeated four times as smart objects, posterized and recolored pe
 | Document | [pop-art-posterize-quad.psd](pop-art-posterize-quad.psd) (5.0 MB) |
 | Contents | 1400 × 1400 px; 11 layers; 1 shape layer; 5 adjustment layers; 4 object layers; 5 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.object-layers`, `photo.layer.mask-basics` |
-| Built by | `kition-photo`: 36 commands in 210 ms |
+| Built by | `kition-photo`: 36 commands in 2645 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ three-ink palette, screen-print style.
 
 ## Checks
 
-- `inspect.layers`: `{"count":11,"all":{"kind":{"oneOf":["Shape","Adjustment","Object","Pixel"]}}}`
-- `inspect.layers.1`: `{"name":"Violet & Lemon","kind":"Adjustment","adjustmentKind":"gradientMap","hasMask":true}`
-- `inspect.layers.4`: `{"name":"Magenta & Yellow","kind":"Adjustment","adjustmentKind":"gradientMap","adjustmentParams":{"stops":[[0,"#1b1b3a"],[0.5,"#e6007e"],[1,"#ffe600"]]}}`
-- `inspect.layers.5`: `{"name":"Posterize","kind":"Adjustment","adjustmentKind":"posterize","adjustmentParams":{"levels":5}}`
-- `inspect.layers.6`: `{"name":"Motif TR","kind":"Object","bounds":[700,0,700,700]}`
-- `inspect.layers.9`: `{"name":"Motif TL","kind":"Object","bounds":[0,0,700,700]}`
+- `inspect.layers`: `{"count":11,"all":{"kind":{"oneOf":["shape","adjustment","smart","raster"]}}}`
+- `inspect.layers.1`: `{"name":"Violet & Lemon","kind":"adjustment","adjustmentKind":"gradientMap","hasMask":true}`
+- `inspect.layers.4`: `{"name":"Magenta & Yellow","kind":"adjustment","adjustmentKind":"gradientMap","adjustmentParams":{"stops":[[0,{"rgb":"#1B1B3A"}],[0.5,{"rgb":"#E6007E"}],[1,{"rgb":"#FFE600"}]]}}`
+- `inspect.layers.5`: `{"name":"Posterize","kind":"adjustment","adjustmentKind":"posterize","adjustmentParams":{"levels":5}}`
+- `inspect.layers.6`: `{"name":"Motif TR","kind":"smart","area":{"x":700,"y":0,"width":700,"height":700}}`
+- `inspect.layers.9`: `{"name":"Motif TL","kind":"smart","area":{"x":0,"y":0,"width":700,"height":700}}`
 - `results.sunTL.0`: `{"approx":1,"tol":0.01}`
 - `results.sunTL.1`: `{"approx":0.902,"tol":0.01}`
 - `results.sunTL.2`: `{"max":0.01}`
@@ -44,38 +44,38 @@ three-ink palette, screen-print style.
 ```yaml
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 700
-      - 700
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 700
+      height: 700
     fill:
       gradient:
         stops:
           - - 0
-            - "#f2f2f2"
+            - rgb: "#f2f2f2"
           - - 1
-            - "#3a3a3a"
+            - rgb: "#3a3a3a"
         style: radial
-        scale: 140
+        scale: 1.4
     name: Glow
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 150
-      - 110
-      - 400
-      - 400
+    frame:
+      x: 150
+      y: 110
+      width: 400
+      height: 400
     fill:
       gradient:
         stops:
           - - 0
-            - "#ffffff"
+            - rgb: "#ffffff"
           - - 1
-            - "#b0b0b0"
-        angle: 90
+            - rgb: "#b0b0b0"
+        angle: -90
     name: Sun
 - command: shape.add
   params:
@@ -85,11 +85,11 @@ three-ink palette, screen-print style.
       gradient:
         stops:
           - - 0
-            - "#2a2a2a"
+            - rgb: "#2a2a2a"
           - - 0.5
-            - "#777777"
+            - rgb: "#777777"
           - - 1
-            - "#2a2a2a"
+            - rgb: "#2a2a2a"
         angle: 0
     path:
       subpaths:
@@ -104,13 +104,14 @@ three-ink palette, screen-print style.
               - 650
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 170
-      - 545
-      - 360
-      - 26
-    fill: "#1e1e1e"
+    kind: rectangle
+    frame:
+      x: 170
+      y: 545
+      width: 360
+      height: 26
+    fill:
+      rgb: "#1e1e1e"
     name: Pot Rim
 - command: layer.new.layer
   params:
@@ -194,11 +195,11 @@ three-ink palette, screen-print style.
   params:
     stops:
       - - 0
-        - "#1b1b3a"
+        - rgb: "#1b1b3a"
       - - 0.5
-        - "#e6007e"
+        - rgb: "#e6007e"
       - - 1
-        - "#ffe600"
+        - rgb: "#ffe600"
   as: mapTL
 - command: layer.renameLayer
   params:
@@ -214,11 +215,11 @@ three-ink palette, screen-print style.
   params:
     stops:
       - - 0
-        - "#102a43"
+        - rgb: "#102a43"
       - - 0.5
-        - "#00a5cf"
+        - rgb: "#00a5cf"
       - - 1
-        - "#ffd6e0"
+        - rgb: "#ffd6e0"
   as: mapTR
 - command: layer.renameLayer
   params:
@@ -234,11 +235,11 @@ three-ink palette, screen-print style.
   params:
     stops:
       - - 0
-        - "#2b0f0e"
+        - rgb: "#2b0f0e"
       - - 0.5
-        - "#ff5a1f"
+        - rgb: "#ff5a1f"
       - - 1
-        - "#b8f2e6"
+        - rgb: "#b8f2e6"
   as: mapBL
 - command: layer.renameLayer
   params:
@@ -254,11 +255,11 @@ three-ink palette, screen-print style.
   params:
     stops:
       - - 0
-        - "#0b3d2e"
+        - rgb: "#0b3d2e"
       - - 0.5
-        - "#7b2ff7"
+        - rgb: "#7b2ff7"
       - - 1
-        - "#f9f871"
+        - rgb: "#f9f871"
   as: mapBR
 - command: layer.renameLayer
   params:
@@ -267,26 +268,28 @@ three-ink palette, screen-print style.
 - command: edit.deselectAll
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 696
-      - 0
-      - 8
-      - 1400
-    fill: "#111111"
+    kind: rectangle
+    frame:
+      x: 696
+      y: 0
+      width: 8
+      height: 1400
+    fill:
+      rgb: "#111111"
     name: Gutter V
   as: gutter
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 696
-      - 1400
-      - 8
-    fill: "#111111"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 696
+      width: 1400
+      height: 8
+    fill:
+      rgb: "#111111"
     addTo: $gutter.layer
-    op: combine
+    operation: combine
 - command: layer.renameLayer
   params:
     layer: $gutter.layer

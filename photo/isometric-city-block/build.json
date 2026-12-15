@@ -13,7 +13,7 @@
   "document": {
     "name": "isometric-city-block.psd",
     "bytes": 5464276,
-    "sha256": "d3d272ae6da9a2783f9d80d045648719b9afe0905a8c6f44d5cf48f32ba30fa2"
+    "sha256": "7a2036fd5b8d9f2751384cdc6e52d82d9acb6f8ef6a7d6ec6c7f810e9b840206"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 94
+  "built_ms": 1387
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "linkedin-profile-banner.psd",
     "bytes": 403567,
-    "sha256": "00442749a1649a630507502ee319367906aaef931ac9752cc10aedb4446b70d7"
+    "sha256": "685ecf0d7e027aa49dffbae06730c18801424c09cfa5e612d135ddb22447a9e8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 47
+  "built_ms": 493
 }

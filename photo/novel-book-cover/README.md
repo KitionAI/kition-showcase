@@ -12,7 +12,7 @@ A literary novel cover with a dusk sky, a glowing moon, layered ridges, silhouet
 | Document | [novel-book-cover.psd](novel-book-cover.psd) (1.3 MB) |
 | Contents | 1000 × 1500 px; 17 layers; 5 type layers; 7 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.styles`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 59 commands in 332 ms |
+| Built by | `kition-photo`: 59 commands in 3988 ms |
 
 ## About
 
@@ -24,14 +24,14 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
 ## Checks
 
 - `inspect.layers`: `{"count":9}`
-- `inspect.layers.0`: `{"name":"Cover Type","kind":"Group","children":{"count":5,"any":{"name":"Title Line 2","text":{"text":"DAUGHTER","font":"Lora"}}}}`
-- `inspect.layers.2`: `{"name":"Route","kind":"Shape","shape":{"fill":null,"stroke":{"fill":"#f6e7c8","dashes":[2.5,2.5],"cap":"round"}}}`
-- `inspect.layers.3`: `{"name":"Pines","kind":"Pixel","effects":{"items":{"any":{"key":"colorOverlay"}}}}`
-- `inspect.layers.4`: `{"name":"Landscape","kind":"Group","children":{"count":3}}`
-- `inspect.layers.5`: `{"name":"Moon","effects":{"items":{"any":{"key":"outerGlow"}}}}`
-- `inspect.layers.6`: `{"name":"Stars","opacity":{"approx":0.7,"tol":0.01},"shape":{"fill":"#fff6dc"}}`
-- `inspect.layers.7`: `{"name":"Dusk","kind":"Fill","fillContent":{"gradient":{"stops":{"count":3}}}}`
-- `inspect.layers.7.fillContent.gradient.stops.1`: `[{"approx":0.6,"tol":0.001},"#5a4a6e"]`
+- `inspect.layers.0`: `{"name":"Cover Type","kind":"group","children":{"count":5,"any":{"name":"Title Line 2","text":{"text":"DAUGHTER","fontFamily":"Lora"}}}}`
+- `inspect.layers.2`: `{"name":"Route","kind":"shape","shape":{"fill":{"exists":false},"stroke":{"paint":{"rgb":"#F6E7C8"},"dashes":[2.5,2.5],"cap":"round"}}}`
+- `inspect.layers.3`: `{"name":"Pines","kind":"raster","effects":{"items":{"any":{"kind":"colorOverlay"}}}}`
+- `inspect.layers.4`: `{"name":"Landscape","kind":"group","children":{"count":3}}`
+- `inspect.layers.5`: `{"name":"Moon","effects":{"items":{"any":{"kind":"outerGlow"}}}}`
+- `inspect.layers.6`: `{"name":"Stars","opacity":{"approx":0.7,"tol":0.01},"shape":{"fill":{"rgb":"#FFF6DC"}}}`
+- `inspect.layers.7`: `{"name":"Dusk","kind":"fill","fillContent":{"gradient":{"stops":{"count":3}}}}`
+- `inspect.layers.7.fillContent.gradient.stops.1`: `[{"approx":0.6,"tol":0.001},{"rgb":"#5A4A6E"}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,9 +42,11 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#f0a768"
-    to: "#0f2237"
-    angle: 90
+    from:
+      rgb: "#f0a768"
+    to:
+      rgb: "#0f2237"
+    angle: -90
     style: linear
   as: sky
 - command: layer.setProps
@@ -56,332 +58,334 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     layer: $sky.layer
     action: add
     location: 0.6
-    color: "#5a4a6e"
+    color:
+      rgb: "#5a4a6e"
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 67
-      - 375
-      - 3
-      - 3
-    fill: "#fff6dc"
+    frame:
+      x: 67
+      y: 375
+      width: 3
+      height: 3
+    fill:
+      rgb: "#fff6dc"
     name: Stars
   as: stars
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 382
-      - 665
-      - 5
-      - 5
+    frame:
+      x: 382
+      y: 665
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 540
-      - 453
-      - 3
-      - 3
+    frame:
+      x: 540
+      y: 453
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 713
-      - 334
-      - 3
-      - 3
+    frame:
+      x: 713
+      y: 334
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 883
-      - 591
-      - 3
-      - 3
+    frame:
+      x: 883
+      y: 591
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 741
-      - 92
-      - 6
-      - 6
+    frame:
+      x: 741
+      y: 92
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 608
-      - 131
-      - 3
-      - 3
+    frame:
+      x: 608
+      y: 131
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 935
-      - 44
-      - 3
-      - 3
+    frame:
+      x: 935
+      y: 44
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 923
-      - 159
-      - 3
-      - 3
+    frame:
+      x: 923
+      y: 159
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 306
-      - 732
-      - 6
-      - 6
+    frame:
+      x: 306
+      y: 732
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 846
-      - 491
-      - 3
-      - 3
+    frame:
+      x: 846
+      y: 491
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 906
-      - 537
-      - 5
-      - 5
+    frame:
+      x: 906
+      y: 537
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 315
-      - 300
-      - 3
-      - 3
+    frame:
+      x: 315
+      y: 300
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 901
-      - 230
-      - 4
-      - 4
+    frame:
+      x: 901
+      y: 230
+      width: 4
+      height: 4
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 317
-      - 474
-      - 3
-      - 3
+    frame:
+      x: 317
+      y: 474
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 325
-      - 629
-      - 5
-      - 5
+    frame:
+      x: 325
+      y: 629
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 681
-      - 173
-      - 5
-      - 5
+    frame:
+      x: 681
+      y: 173
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 688
-      - 81
-      - 3
-      - 3
+    frame:
+      x: 688
+      y: 81
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 913
-      - 298
-      - 5
-      - 5
+    frame:
+      x: 913
+      y: 298
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 57
-      - 607
-      - 4
-      - 4
+    frame:
+      x: 57
+      y: 607
+      width: 4
+      height: 4
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 386
-      - 646
-      - 5
-      - 5
+    frame:
+      x: 386
+      y: 646
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 83
-      - 170
-      - 3
-      - 3
+    frame:
+      x: 83
+      y: 170
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 149
-      - 217
-      - 5
-      - 5
+    frame:
+      x: 149
+      y: 217
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 357
-      - 295
-      - 6
-      - 6
+    frame:
+      x: 357
+      y: 295
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 271
-      - 373
-      - 6
-      - 6
+    frame:
+      x: 271
+      y: 373
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 74
-      - 721
-      - 3
-      - 3
+    frame:
+      x: 74
+      y: 721
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 232
-      - 409
-      - 4
-      - 4
+    frame:
+      x: 232
+      y: 409
+      width: 4
+      height: 4
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 885
-      - 285
-      - 6
-      - 6
+    frame:
+      x: 885
+      y: 285
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 125
-      - 534
-      - 4
-      - 4
+    frame:
+      x: 125
+      y: 534
+      width: 4
+      height: 4
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 203
-      - 96
-      - 3
-      - 3
+    frame:
+      x: 203
+      y: 96
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 703
-      - 263
-      - 5
-      - 5
+    frame:
+      x: 703
+      y: 263
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 189
-      - 75
-      - 6
-      - 6
+    frame:
+      x: 189
+      y: 75
+      width: 6
+      height: 6
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 531
-      - 332
-      - 3
-      - 3
+    frame:
+      x: 531
+      y: 332
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 721
-      - 288
-      - 4
-      - 4
+    frame:
+      x: 721
+      y: 288
+      width: 4
+      height: 4
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 459
-      - 344
-      - 3
-      - 3
+    frame:
+      x: 459
+      y: 344
+      width: 3
+      height: 3
     addTo: $stars.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 941
-      - 500
-      - 5
-      - 5
+    frame:
+      x: 941
+      y: 500
+      width: 5
+      height: 5
     addTo: $stars.layer
 - command: layer.setProps
   params:
@@ -390,21 +394,23 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 600
-      - 560
-      - 210
-      - 210
-    fill: "#fbe9c6"
+    frame:
+      x: 600
+      y: 560
+      width: 210
+      height: 210
+    fill:
+      rgb: "#fbe9c6"
     name: Moon
   as: moon
 - command: layer.layerStyle.outerGlow
   params:
     layer: $moon.layer
-    color: "#ffd9a0"
-    opacity: 60
+    color:
+      rgb: "#ffd9a0"
+    opacity: 0.6
     size: 90
-    spread: 2
+    spread: 0.02
 - command: layer.new.group
   params:
     name: Landscape
@@ -435,7 +441,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
               - 1500
             - - 0
               - 1500
-    fill: "#3d4a6b"
+    fill:
+      rgb: "#3d4a6b"
     name: Far Ridge
   as: r1
 - command: shape.add
@@ -462,7 +469,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
               - 1500
             - - 0
               - 1500
-    fill: "#232c45"
+    fill:
+      rgb: "#232c45"
     name: Mid Ridge
   as: r2
 - command: shape.add
@@ -485,7 +493,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
               - 1500
             - - 0
               - 1500
-    fill: "#0d1322"
+    fill:
+      rgb: "#0d1322"
     name: Near Ridge
   as: r3
 - command: layer.new.layer
@@ -495,7 +504,7 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
 - command: layer.moveTo
   params:
     layer: $pines.layer
-    target: $land.layer
+    referenceLayer: $land.layer
     position: above
 - command: filter.render.tree
   params:
@@ -514,7 +523,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
 - command: layer.layerStyle.colorOverlay
   params:
     layer: $pines.layer
-    color: "#0d1322"
+    color:
+      rgb: "#0d1322"
 - command: shape.add
   params:
     kind: path
@@ -561,7 +571,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     fill: null
     stroke:
       width: 4
-      color: "#f6e7c8"
+      paint:
+        rgb: "#f6e7c8"
       dashes:
         - 2.5
         - 2.5
@@ -588,7 +599,8 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     fill: null
     stroke:
       width: 5
-      color: "#e8574a"
+      paint:
+        rgb: "#e8574a"
       cap: round
     name: X Mark
   as: xmark
@@ -601,10 +613,11 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     x: 500
     y: 120
     text: “Luminous, strange and impossible to put down.”
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 26
-    color: "#f6e7c8"
+    fontSize: 26
+    color:
+      rgb: "#f6e7c8"
     align: center
     name: Blurb
   as: c1
@@ -613,11 +626,12 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     x: 500
     y: 300
     text: THE CARTOGRAPHER’S
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 66
+    fontSize: 66
     tracking: 80
-    color: "#f6e7c8"
+    color:
+      rgb: "#f6e7c8"
     align: center
     name: Title Line 1
   as: c2
@@ -626,11 +640,12 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     x: 500
     y: 440
     text: DAUGHTER
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 150
+    fontSize: 150
     tracking: 40
-    color: "#f6e7c8"
+    color:
+      rgb: "#f6e7c8"
     align: center
     name: Title Line 2
   as: c3
@@ -639,11 +654,12 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     x: 500
     y: 500
     text: A NOVEL
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 22
+    fontSize: 22
     tracking: 700
-    color: "#f0c38e"
+    color:
+      rgb: "#f0c38e"
     align: center
     name: Genre
   as: c4
@@ -652,11 +668,12 @@ and the cartographer's route is an open path with a dashed stroke ending in an X
     x: 500
     y: 1420
     text: E. M. HOLLIS
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 40
+    fontSize: 40
     tracking: 600
-    color: "#f6e7c8"
+    color:
+      rgb: "#f6e7c8"
     align: center
     name: Author
   as: c5

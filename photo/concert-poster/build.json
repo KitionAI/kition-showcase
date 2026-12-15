@@ -13,7 +13,7 @@
   "document": {
     "name": "concert-poster.psd",
     "bytes": 6199526,
-    "sha256": "0173bc5f0355dbcb2e2c5db68d06400c0b416c664ca4da20d5edbfe7263c559b"
+    "sha256": "9ea550d7dc9443a03adbeef2b44f41ee80ad122369c1a6580ebf36b32422f3ea"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 434
+  "built_ms": 4739
 }

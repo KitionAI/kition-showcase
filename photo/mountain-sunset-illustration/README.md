@@ -12,7 +12,7 @@ A flat-style landscape of layered ridges, a glowing sun, drifting mist and a sti
 | Document | [mountain-sunset-illustration.psd](mountain-sunset-illustration.psd) (4.2 MB) |
 | Contents | 1600 × 1000 px; 16 layers; 12 shape layers; 3 fill layers; 1 styled layer |
 | Features | `photo.path.shapes`, `photo.paint.gradients`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 22 commands in 91 ms |
+| Built by | `kition-photo`: 22 commands in 1334 ms |
 
 ## About
 
@@ -23,9 +23,9 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
 
 ## Checks
 
-- `inspect.layers`: `{"count":16,"any":{"name":"Sun","kind":"Shape","effects":{"items":{"any":{"kind":"Outer Glow"}}}}}`
-- `inspect.layers.0`: `{"name":"Birds","kind":"Shape"}`
-- `inspect.layers.-2`: `{"name":"Sky","kind":"Fill"}`
+- `inspect.layers`: `{"count":16,"any":{"name":"Sun","kind":"shape","effects":{"items":{"any":{"kind":"outerGlow"}}}}}`
+- `inspect.layers.0`: `{"name":"Birds","kind":"shape"}`
+- `inspect.layers.-2`: `{"name":"Sky","kind":"fill"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,13 +44,13 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
       - 760
     stops:
       - - 0
-        - "#2a1a52"
+        - rgb: "#2a1a52"
       - - 0.45
-        - "#8e4b86"
+        - rgb: "#8e4b86"
       - - 0.78
-        - "#f08a7a"
+        - rgb: "#f08a7a"
       - - 1
-        - "#ffc58a"
+        - rgb: "#ffc58a"
   as: sky
 - command: layer.renameLayer
   params:
@@ -59,33 +59,35 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1010
-      - 330
-      - 260
-      - 260
+    frame:
+      x: 1010
+      y: 330
+      width: 260
+      height: 260
     fill:
       gradient:
         stops:
           - - 0
-            - "#fffbe6"
+            - rgb: "#fffbe6"
           - - 1
-            - "#ffd27a"
+            - rgb: "#ffd27a"
         style: radial
     name: Sun
   as: sun
 - command: layer.layerStyle.outerGlow
   params:
     layer: $sun.layer
-    color: "#ffcf7d"
-    opacity: 85
+    color:
+      rgb: "#ffcf7d"
+    opacity: 0.85
     size: 180
-    spread: 4
+    spread: 0.04
 - command: shape.add
   params:
     kind: path
     name: Far Ridge
-    fill: "#c0708a"
+    fill:
+      rgb: "#c0708a"
     path:
       subpaths:
         - knots:
@@ -127,14 +129,14 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
       - 680
     stops:
       - - 0
-        - "#f7a07a"
+        - rgb: "#f7a07a"
       - - 1
-        - "#f7a07a"
-    transparency:
+        - rgb: "#f7a07a"
+    opacityStops:
       - - 0
         - 0
       - - 1
-        - 70
+        - 0.7
   as: mist1
 - command: layer.renameLayer
   params:
@@ -144,7 +146,8 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
   params:
     kind: path
     name: Mid Ridge
-    fill: "#8a4a7e"
+    fill:
+      rgb: "#8a4a7e"
     path:
       subpaths:
         - knots:
@@ -182,14 +185,14 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
       - 720
     stops:
       - - 0
-        - "#d9809a"
+        - rgb: "#d9809a"
       - - 1
-        - "#d9809a"
-    transparency:
+        - rgb: "#d9809a"
+    opacityStops:
       - - 0
         - 0
       - - 1
-        - 60
+        - 0.6
   as: mist2
 - command: layer.renameLayer
   params:
@@ -199,7 +202,8 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
   params:
     kind: path
     name: Near Ridge
-    fill: "#4b2a5c"
+    fill:
+      rgb: "#4b2a5c"
     path:
       subpaths:
         - knots:
@@ -234,72 +238,77 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
               - 740
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 740
-      - 1600
-      - 260
+    kind: rectangle
+    frame:
+      x: 0
+      y: 740
+      width: 1600
+      height: 260
     fill:
       gradient:
         stops:
           - - 0
-            - "#e89a8c"
+            - rgb: "#e89a8c"
           - - 0.35
-            - "#7e4b7a"
+            - rgb: "#7e4b7a"
           - - 1
-            - "#2c1a40"
-        angle: -90
+            - rgb: "#2c1a40"
+        angle: 90
     name: Lake
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1060
-      - 760
-      - 160
-      - 8
+    kind: roundedRectangle
+    frame:
+      x: 1060
+      y: 760
+      width: 160
+      height: 8
     radii: 4
-    fill: "#ffe7b0"
+    fill:
+      rgb: "#ffe7b0"
     name: Reflection 1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1085
-      - 784
-      - 110
-      - 6
+    kind: roundedRectangle
+    frame:
+      x: 1085
+      y: 784
+      width: 110
+      height: 6
     radii: 3
-    fill: "#ffd99a"
+    fill:
+      rgb: "#ffd99a"
     name: Reflection 2
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1105
-      - 804
-      - 70
-      - 5
+    kind: roundedRectangle
+    frame:
+      x: 1105
+      y: 804
+      width: 70
+      height: 5
     radii: 2.5
-    fill: "#f6c48c"
+    fill:
+      rgb: "#f6c48c"
     name: Reflection 3
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1120
-      - 822
-      - 40
-      - 4
+    kind: roundedRectangle
+    frame:
+      x: 1120
+      y: 822
+      width: 40
+      height: 4
     radii: 2
-    fill: "#e9b08a"
+    fill:
+      rgb: "#e9b08a"
     name: Reflection 4
 - command: shape.add
   params:
     kind: path
     name: Foreground Hill
-    fill: "#24142f"
+    fill:
+      rgb: "#24142f"
     path:
       subpaths:
         - knots:
@@ -321,50 +330,54 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 150
-      - 730
-      - 70
-      - 120
-    fill: "#1c1026"
+    frame:
+      x: 150
+      y: 730
+      width: 70
+      height: 120
+    fill:
+      rgb: "#1c1026"
     name: Pines
   as: pine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 205
-      - 760
-      - 54
-      - 92
-    fill: "#1c1026"
+    frame:
+      x: 205
+      y: 760
+      width: 54
+      height: 92
+    fill:
+      rgb: "#1c1026"
     addTo: $pine.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 92
-      - 770
-      - 48
-      - 82
-    fill: "#1c1026"
+    frame:
+      x: 92
+      y: 770
+      width: 48
+      height: 82
+    fill:
+      rgb: "#1c1026"
     addTo: $pine.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 300
-      - 790
-      - 40
-      - 66
-    fill: "#1c1026"
+    frame:
+      x: 300
+      y: 790
+      width: 40
+      height: 66
+    fill:
+      rgb: "#1c1026"
     addTo: $pine.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: path
@@ -372,7 +385,8 @@ transparent, and the lake mirrors the sky with a reflected sun stripe.
     fill: null
     stroke:
       width: 4
-      color: "#3a1f4c"
+      paint:
+        rgb: "#3a1f4c"
       cap: round
       join: round
     path:

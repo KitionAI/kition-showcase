@@ -12,7 +12,7 @@ A landscape architect's business card with a teal monogram panel, clipped contou
 | Document | [business-card-front.psd](business-card-front.psd) (459 KB) |
 | Contents | 1050 × 600 px; 17 layers; 9 type layers; 5 shape layers; 1 fill layer; 1 group; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 26 commands in 72 ms |
+| Built by | `kition-photo`: 26 commands in 927 ms |
 
 ## About
 
@@ -24,10 +24,10 @@ group of type layers with small teal markers.
 ## Checks
 
 - `inspect.layers`: `{"count":12}`
-- `inspect.layers.0`: `{"name":"Contact","kind":"Group","children":{"count":5}}`
-- `inspect.layers.3`: `{"name":"Name","kind":"Type","text":{"text":"Elin Hartwell","font":"Lora"}}`
-- `inspect.layers.-4`: `{"name":"Contours","kind":"Shape","clipped":true}`
-- `inspect.layers.-3`: `{"name":"Panel","kind":"Shape","clipped":false}`
+- `inspect.layers.0`: `{"name":"Contact","kind":"group","children":{"count":5}}`
+- `inspect.layers.3`: `{"name":"Name","kind":"text","text":{"text":"Elin Hartwell","fontFamily":"Lora"}}`
+- `inspect.layers.-4`: `{"name":"Contours","kind":"shape","clipped":true}`
+- `inspect.layers.-3`: `{"name":"Panel","kind":"shape","clipped":false}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,7 +38,8 @@ group of type layers with small teal markers.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#fbfaf6"
+    color:
+      rgb: "#fbfaf6"
   as: card
 - command: layer.setProps
   params:
@@ -46,81 +47,82 @@ group of type layers with small teal markers.
     name: Card Stock
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 380
-      - 600
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 380
+      height: 600
     fill:
       gradient:
         stops:
           - - 0
-            - "#0d3533"
+            - rgb: "#0d3533"
           - - 1
-            - "#1a6660"
-        angle: -70
+            - rgb: "#1a6660"
+        angle: 70
     name: Panel
   as: panel
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -120
-      - 300
-      - 360
-      - 260
+    frame:
+      x: -120
+      y: 300
+      width: 360
+      height: 260
     fill: null
     stroke:
       width: 1.5
-      color: "#7fc4b8"
-      opacity: 60
+      paint:
+        rgb: "#7fc4b8"
+      opacity: 0.6
     name: Contours
   as: contours
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -180
-      - 250
-      - 480
-      - 360
+    frame:
+      x: -180
+      y: 250
+      width: 480
+      height: 360
     addTo: $contours.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -240
-      - 200
-      - 600
-      - 460
+    frame:
+      x: -240
+      y: 200
+      width: 600
+      height: 460
     addTo: $contours.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -300
-      - 150
-      - 720
-      - 560
+    frame:
+      x: -300
+      y: 150
+      width: 720
+      height: 560
     addTo: $contours.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -360
-      - 100
-      - 840
-      - 660
+    frame:
+      x: -360
+      y: 100
+      width: 840
+      height: 660
     addTo: $contours.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - -420
-      - 50
-      - 960
-      - 760
+    frame:
+      x: -420
+      y: 50
+      width: 960
+      height: 760
     addTo: $contours.layer
 - command: layer.addClippingMask
   params:
@@ -128,15 +130,17 @@ group of type layers with small teal markers.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 105
-      - 115
-      - 170
-      - 170
-    fill: "#0d3533"
+    frame:
+      x: 105
+      y: 115
+      width: 170
+      height: 170
+    fill:
+      rgb: "#0d3533"
     stroke:
       width: 2
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
       align: inside
     name: Monogram Ring
   as: ring
@@ -145,11 +149,12 @@ group of type layers with small teal markers.
     x: 190
     y: 225
     text: EH
-    font: Lora
+    fontFamily: Lora
     weight: 500
-    size: 72
+    fontSize: 72
     tracking: 40
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Monogram
 - command: text.add
@@ -157,11 +162,12 @@ group of type layers with small teal markers.
     x: 190
     y: 350
     text: NORTHFIELD
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 22
+    fontSize: 22
     tracking: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Studio
 - command: text.add
@@ -169,10 +175,11 @@ group of type layers with small teal markers.
     x: 190
     y: 380
     text: LANDSCAPE STUDIO
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     tracking: 450
-    color: "#9fd3c9"
+    color:
+      rgb: "#9fd3c9"
     align: center
     name: Studio Line
 - command: text.add
@@ -180,19 +187,21 @@ group of type layers with small teal markers.
     x: 450
     y: 190
     text: Elin Hartwell
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 58
-    color: "#12312f"
+    fontSize: 58
+    color:
+      rgb: "#12312f"
     name: Name
 - command: text.add
   params:
     x: 452
     y: 236
     text: Landscape Architect · Partner
-    font: Inter
-    size: 23
-    color: "#366c65"
+    fontFamily: Inter
+    fontSize: 23
+    color:
+      rgb: "#366c65"
     name: Role
 - command: shape.add
   params:
@@ -203,8 +212,9 @@ group of type layers with small teal markers.
     to:
       - 532
       - 282
-    weight: 3
-    fill: "#1a6660"
+    strokeWidth: 3
+    fill:
+      rgb: "#1a6660"
     name: Rule
 - command: layer.new.group
   params:
@@ -213,49 +223,51 @@ group of type layers with small teal markers.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 452
-      - 354
-      - 10
-      - 10
-    fill: "#1a6660"
+    frame:
+      x: 452
+      y: 354
+      width: 10
+      height: 10
+    fill:
+      rgb: "#1a6660"
     name: Markers
   as: markers
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 452
-      - 404
-      - 10
-      - 10
+    frame:
+      x: 452
+      y: 404
+      width: 10
+      height: 10
     addTo: $markers.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 452
-      - 454
-      - 10
-      - 10
+    frame:
+      x: 452
+      y: 454
+      width: 10
+      height: 10
     addTo: $markers.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 452
-      - 504
-      - 10
-      - 10
+    frame:
+      x: 452
+      y: 504
+      width: 10
+      height: 10
     addTo: $markers.layer
 - command: text.add
   params:
     x: 480
     y: 367
     text: +1 555 0142 880
-    font: Inter
-    size: 23
-    color: "#2b2f2e"
+    fontFamily: Inter
+    fontSize: 23
+    color:
+      rgb: "#2b2f2e"
     name: Phone
   as: c1
 - command: text.add
@@ -263,9 +275,10 @@ group of type layers with small teal markers.
     x: 480
     y: 417
     text: elin@northfield.example
-    font: Inter
-    size: 23
-    color: "#2b2f2e"
+    fontFamily: Inter
+    fontSize: 23
+    color:
+      rgb: "#2b2f2e"
     name: Email
   as: c2
 - command: text.add
@@ -273,9 +286,10 @@ group of type layers with small teal markers.
     x: 480
     y: 467
     text: northfield.example
-    font: Inter
-    size: 23
-    color: "#2b2f2e"
+    fontFamily: Inter
+    fontSize: 23
+    color:
+      rgb: "#2b2f2e"
     name: Website
   as: c3
 - command: text.add
@@ -283,9 +297,10 @@ group of type layers with small teal markers.
     x: 480
     y: 517
     text: 14 Quay Street, Harbour Town
-    font: Inter
-    size: 23
-    color: "#2b2f2e"
+    fontFamily: Inter
+    fontSize: 23
+    color:
+      rgb: "#2b2f2e"
     name: Address
   as: c4
 ```

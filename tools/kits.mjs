@@ -87,7 +87,7 @@ export const KITS = {
       const styled = layers.filter((layer) => (layer.effects?.items ?? []).length > 0).length;
       const masked = layers.filter((layer) => layer.hasMask).length;
       const parts = [`${inspect.width} × ${inspect.height} px`, plural(layers.length, "layer")];
-      for (const [kind, name] of [["Type", "type layer"], ["Shape", "shape layer"], ["Adjustment", "adjustment layer"], ["Fill", "fill layer"], ["Object", "object layer"], ["Group", "group"]]) {
+      for (const [kind, name] of [["text", "type layer"], ["shape", "shape layer"], ["adjustment", "adjustment layer"], ["fill", "fill layer"], ["smart", "object layer"], ["group", "group"]]) {
         if (count(kind)) parts.push(plural(count(kind), name));
       }
       if (styled) parts.push(plural(styled, "styled layer"));

@@ -12,7 +12,7 @@ A full moon over a pine ridge, with rendered stars and clouds, framed by a vigne
 | Document | [moonlit-night-vignette.psd](moonlit-night-vignette.psd) (7.7 MB) |
 | Contents | 1600 × 1000 px; 10 layers; 4 shape layers; 2 fill layers; 1 styled layer; 2 masks |
 | Features | `photo.layer.mask-basics`, `photo.layer.masks`, `photo.select.make`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 47 commands in 884 ms |
+| Built by | `kition-photo`: 47 commands in 11264 ms |
 
 ## About
 
@@ -25,11 +25,11 @@ the corners fall into darkness while the center stays untouched.
 ## Checks
 
 - `inspect.layers`: `{"count":10}`
-- `inspect.layers.0`: `{"name":"Vignette","kind":"Fill","hasMask":true,"opacity":{"approx":0.75,"tol":0.01}}`
-- `inspect.layers.4`: `{"name":"Craters","blend":"Multiply","clipped":true}`
-- `inspect.layers.5`: `{"name":"Moon","kind":"Shape","effects":{"items":{"any":{"kind":"Outer Glow"}}}}`
-- `inspect.layers.6`: `{"name":"Clouds","blend":"Screen","hasMask":true}`
-- `inspect.layers.7`: `{"name":"Stars","blend":"Screen"}`
+- `inspect.layers.0`: `{"name":"Vignette","kind":"fill","hasMask":true,"opacity":{"approx":0.75,"tol":0.01}}`
+- `inspect.layers.4`: `{"name":"Craters","blend":"multiply","clipped":true}`
+- `inspect.layers.5`: `{"name":"Moon","kind":"shape","effects":{"items":{"any":{"kind":"outerGlow"}}}}`
+- `inspect.layers.6`: `{"name":"Clouds","blend":"screen","hasMask":true}`
+- `inspect.layers.7`: `{"name":"Stars","blend":"screen"}`
 - `results.corner.2`: `{"max":0.06}`
 - `results.center.2`: `{"min":0.25}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -50,11 +50,11 @@ the corners fall into darkness while the center stays untouched.
       - 1000
     stops:
       - - 0
-        - "#050b1e"
+        - rgb: "#050b1e"
       - - 0.6
-        - "#14295a"
+        - rgb: "#14295a"
       - - 1
-        - "#2f4b7c"
+        - rgb: "#2f4b7c"
   as: sky
 - command: layer.renameLayer
   params:
@@ -67,10 +67,11 @@ the corners fall into darkness while the center stays untouched.
 - command: edit.fill
   params:
     contents: color
-    color: "#000000"
+    color:
+      rgb: "#000000"
 - command: filter.noise.addNoise
   params:
-    amount: 115
+    amount: 1.15
     distribution: gaussian
     monochromatic: true
     seed: 17
@@ -87,7 +88,7 @@ the corners fall into darkness while the center stays untouched.
 - command: layer.setProps
   params:
     layer: $stars.layer
-    blend: Screen
+    blend: screen
     opacity: 0.85
 - command: layer.new.layer
   params:
@@ -95,8 +96,10 @@ the corners fall into darkness while the center stays untouched.
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#9fb3d9"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#9fb3d9"
 - command: filter.render.clouds
   params:
     seed: 44
@@ -111,7 +114,7 @@ the corners fall into darkness while the center stays untouched.
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Screen
+    blend: screen
     opacity: 0.55
 - command: select.rect
   params:
@@ -126,36 +129,39 @@ the corners fall into darkness while the center stays untouched.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1040
-      - 170
-      - 260
-      - 260
+    frame:
+      x: 1040
+      y: 170
+      width: 260
+      height: 260
     fill:
       gradient:
         stops:
           - - 0
-            - "#fffdf2"
+            - rgb: "#fffdf2"
           - - 1
-            - "#e9e2c8"
-        angle: 135
+            - rgb: "#e9e2c8"
+        angle: -135
     name: Moon
   as: moon
 - command: layer.layerStyle.outerGlow
   params:
     layer: $moon.layer
-    color: "#dfe8ff"
-    opacity: 70
+    color:
+      rgb: "#dfe8ff"
+    opacity: 0.7
     size: 120
-    spread: 2
+    spread: 0.02
 - command: layer.new.layer
   params:
     name: Craters
   as: craters
 - command: tool.setColors
   params:
-    foreground: "#8c8676"
-    background: "#ffffff"
+    foreground:
+      rgb: "#8c8676"
+    background:
+      rgb: "#ffffff"
 - command: select.rect
   params:
     x: 1030
@@ -177,14 +183,15 @@ the corners fall into darkness while the center stays untouched.
 - command: layer.setProps
   params:
     layer: $craters.layer
-    blend: Multiply
+    blend: multiply
     opacity: 0.35
     clipped: true
 - command: shape.add
   params:
     kind: path
     name: Far Ridge
-    fill: "#16244a"
+    fill:
+      rgb: "#16244a"
     path:
       subpaths:
         - knots:
@@ -230,7 +237,8 @@ the corners fall into darkness while the center stays untouched.
   params:
     kind: path
     name: Near Ridge
-    fill: "#070d1f"
+    fill:
+      rgb: "#070d1f"
     path:
       subpaths:
         - knots:
@@ -263,134 +271,145 @@ the corners fall into darkness while the center stays untouched.
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 21
-      - 701
-      - 79
-      - 189
-    fill: "#070d1f"
+    frame:
+      x: 21
+      y: 701
+      width: 79
+      height: 189
+    fill:
+      rgb: "#070d1f"
     name: Pines
   as: pines
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 101
-      - 748
-      - 59
-      - 142
-    fill: "#070d1f"
+    frame:
+      x: 101
+      y: 748
+      width: 59
+      height: 142
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 158
-      - 735
-      - 65
-      - 155
-    fill: "#070d1f"
+    frame:
+      x: 158
+      y: 735
+      width: 65
+      height: 155
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 219
-      - 692
-      - 83
-      - 198
-    fill: "#070d1f"
+    frame:
+      x: 219
+      y: 692
+      width: 83
+      height: 198
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 290
-      - 697
-      - 81
-      - 193
-    fill: "#070d1f"
+    frame:
+      x: 290
+      y: 697
+      width: 81
+      height: 193
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1143
-      - 713
-      - 74
-      - 177
-    fill: "#070d1f"
+    frame:
+      x: 1143
+      y: 713
+      width: 74
+      height: 177
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1227
-      - 777
-      - 47
-      - 113
-    fill: "#070d1f"
+    frame:
+      x: 1227
+      y: 777
+      width: 47
+      height: 113
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1295
-      - 721
-      - 70
-      - 169
-    fill: "#070d1f"
+    frame:
+      x: 1295
+      y: 721
+      width: 70
+      height: 169
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1371
-      - 749
-      - 59
-      - 141
-    fill: "#070d1f"
+    frame:
+      x: 1371
+      y: 749
+      width: 59
+      height: 141
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1430
-      - 697
-      - 81
-      - 193
-    fill: "#070d1f"
+    frame:
+      x: 1430
+      y: 697
+      width: 81
+      height: 193
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: polygon
     sides: 3
-    rect:
-      - 1516
-      - 774
-      - 48
-      - 116
-    fill: "#070d1f"
+    frame:
+      x: 1516
+      y: 774
+      width: 48
+      height: 116
+    fill:
+      rgb: "#070d1f"
     addTo: $pines.layer
-    op: combine
+    operation: combine
 - command: select.rect
   params:
     x: 160
@@ -402,7 +421,8 @@ the corners fall into darkness while the center stays untouched.
 - command: select.inverse
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#000000"
+    color:
+      rgb: "#000000"
   as: vignette
 - command: edit.deselectAll
 - command: layer.setProps

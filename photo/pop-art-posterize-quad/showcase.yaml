@@ -12,10 +12,10 @@ description: |
   three-ink palette, screen-print style.
 document: { name: pop-art-posterize-quad.psd, width: 1400, height: 1400 }
 steps:
-  - { command: shape.add, params: { kind: rect, rect: [0, 0, 700, 700], fill: { gradient: { stops: [[0, "#f2f2f2"], [1, "#3a3a3a"]], style: radial, scale: 140 } }, name: Glow } }
-  - { command: shape.add, params: { kind: ellipse, rect: [150, 110, 400, 400], fill: { gradient: { stops: [[0, "#ffffff"], [1, "#b0b0b0"]], angle: 90 } }, name: Sun } }
-  - { command: shape.add, params: { kind: path, name: Pot, fill: { gradient: { stops: [[0, "#2a2a2a"], [0.5, "#777777"], [1, "#2a2a2a"]], angle: 0 } }, path: { subpaths: [ { knots: [[190, 560], [510, 560], [480, 650], [220, 650]] } ] } } }
-  - { command: shape.add, params: { kind: rect, rect: [170, 545, 360, 26], fill: "#1e1e1e", name: Pot Rim } }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 0, y: 0, width: 700, height: 700 }, fill: { gradient: { stops: [[0, { rgb: "#f2f2f2" }], [1, { rgb: "#3a3a3a" }]], style: radial, scale: 1.4 } }, name: Glow } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 150, y: 110, width: 400, height: 400 }, fill: { gradient: { stops: [[0, { rgb: "#ffffff" }], [1, { rgb: "#b0b0b0" }]], angle: -90 } }, name: Sun } }
+  - { command: shape.add, params: { kind: path, name: Pot, fill: { gradient: { stops: [[0, { rgb: "#2a2a2a" }], [0.5, { rgb: "#777777" }], [1, { rgb: "#2a2a2a" }]], angle: 0 } }, path: { subpaths: [{ knots: [[190, 560], [510, 560], [480, 650], [220, 650]] }] } } }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 170, y: 545, width: 360, height: 26 }, fill: { rgb: "#1e1e1e" }, name: Pot Rim } }
   - { command: layer.new.layer, params: { name: Bonsai }, as: bonsai }
   - { command: filter.render.tree, params: { baseTreeType: 20, x: 0.25, y: 0.395, size: 0.36, seed: 6 } }
   - { command: select.allLayers }
@@ -31,32 +31,32 @@ steps:
   - { command: layer.newAdjustmentLayer.posterize, params: { levels: 5 }, as: poster }
   - { command: layer.renameLayer, params: { layer: $poster.layer, name: Posterize } }
   - { command: select.rect, params: { x: 0, y: 0, width: 700, height: 700 } }
-  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, "#1b1b3a"], [0.5, "#e6007e"], [1, "#ffe600"]] }, as: mapTL }
+  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, { rgb: "#1b1b3a" }], [0.5, { rgb: "#e6007e" }], [1, { rgb: "#ffe600" }]] }, as: mapTL }
   - { command: layer.renameLayer, params: { layer: $mapTL.layer, name: Magenta & Yellow } }
   - { command: select.rect, params: { x: 700, y: 0, width: 700, height: 700 } }
-  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, "#102a43"], [0.5, "#00a5cf"], [1, "#ffd6e0"]] }, as: mapTR }
+  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, { rgb: "#102a43" }], [0.5, { rgb: "#00a5cf" }], [1, { rgb: "#ffd6e0" }]] }, as: mapTR }
   - { command: layer.renameLayer, params: { layer: $mapTR.layer, name: Cyan & Blush } }
   - { command: select.rect, params: { x: 0, y: 700, width: 700, height: 700 } }
-  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, "#2b0f0e"], [0.5, "#ff5a1f"], [1, "#b8f2e6"]] }, as: mapBL }
+  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, { rgb: "#2b0f0e" }], [0.5, { rgb: "#ff5a1f" }], [1, { rgb: "#b8f2e6" }]] }, as: mapBL }
   - { command: layer.renameLayer, params: { layer: $mapBL.layer, name: Orange & Mint } }
   - { command: select.rect, params: { x: 700, y: 700, width: 700, height: 700 } }
-  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, "#0b3d2e"], [0.5, "#7b2ff7"], [1, "#f9f871"]] }, as: mapBR }
+  - { command: layer.newAdjustmentLayer.gradientMap, params: { stops: [[0, { rgb: "#0b3d2e" }], [0.5, { rgb: "#7b2ff7" }], [1, { rgb: "#f9f871" }]] }, as: mapBR }
   - { command: layer.renameLayer, params: { layer: $mapBR.layer, name: Violet & Lemon } }
   - { command: edit.deselectAll }
-  - { command: shape.add, params: { kind: rect, rect: [696, 0, 8, 1400], fill: "#111111", name: Gutter V }, as: gutter }
-  - { command: shape.add, params: { kind: rect, rect: [0, 696, 1400, 8], fill: "#111111", addTo: $gutter.layer, op: combine } }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 696, y: 0, width: 8, height: 1400 }, fill: { rgb: "#111111" }, name: Gutter V }, as: gutter }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 0, y: 696, width: 1400, height: 8 }, fill: { rgb: "#111111" }, addTo: $gutter.layer, operation: combine } }
   - { command: layer.renameLayer, params: { layer: $gutter.layer, name: Gutters } }
   - { command: file.sampleColor, params: { x: 240, y: 450, size: 5 }, as: sunTL }
   - { command: file.sampleColor, params: { x: 940, y: 450, size: 5 }, as: sunTR }
 expected:
   - actual: inspect
     values:
-      layers: { count: 11, all: { kind: { oneOf: [Shape, Adjustment, Object, Pixel] } } }
-      layers.1: { name: Violet & Lemon, kind: Adjustment, adjustmentKind: gradientMap, hasMask: true }
-      layers.4: { name: Magenta & Yellow, kind: Adjustment, adjustmentKind: gradientMap, adjustmentParams: { stops: [[0, "#1b1b3a"], [0.5, "#e6007e"], [1, "#ffe600"]] } }
-      layers.5: { name: Posterize, kind: Adjustment, adjustmentKind: posterize, adjustmentParams: { levels: 5 } }
-      layers.6: { name: Motif TR, kind: Object, bounds: [700, 0, 700, 700] }
-      layers.9: { name: Motif TL, kind: Object, bounds: [0, 0, 700, 700] }
+      layers: { count: 11, all: { kind: { oneOf: [shape, adjustment, smart, raster] } } }
+      layers.1: { name: Violet & Lemon, kind: adjustment, adjustmentKind: gradientMap, hasMask: true }
+      layers.4: { name: Magenta & Yellow, kind: adjustment, adjustmentKind: gradientMap, adjustmentParams: { stops: [[0, { rgb: "#1B1B3A" }], [0.5, { rgb: "#E6007E" }], [1, { rgb: "#FFE600" }]] } }
+      layers.5: { name: Posterize, kind: adjustment, adjustmentKind: posterize, adjustmentParams: { levels: 5 } }
+      layers.6: { name: Motif TR, kind: smart, area: { x: 700, y: 0, width: 700, height: 700 } }
+      layers.9: { name: Motif TL, kind: smart, area: { x: 0, y: 0, width: 700, height: 700 } }
   - actual: results
     values:
       sunTL.0: { approx: 1, tol: 0.01 }

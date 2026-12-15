@@ -12,7 +12,7 @@ A retro night-concert poster with a striped gradient sun, smoky clouds, a lens f
 | Document | [concert-poster.psd](concert-poster.psd) (5.9 MB) |
 | Contents | 1000 × 1400 px; 18 layers; 6 type layers; 6 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.styles`, `photo.filter.stylize`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 40 commands in 434 ms |
+| Built by | `kition-photo`: 40 commands in 4739 ms |
 
 ## About
 
@@ -24,15 +24,15 @@ Glow; the lineup sits in its own group.
 
 ## Checks
 
-- `inspect.layers`: `{"count":10,"any":{"name":"Headline","kind":"Type","text":{"text":"NEON TIDES","font":"Bricolage Grotesque"}}}`
-- `inspect.layers.0`: `{"name":"Lineup","kind":"Group","children":{"count":5}}`
-- `inspect.layers.2.effects.items`: `{"any":{"key":"outerGlow"}}`
-- `inspect.layers.3`: `{"name":"Stage Light","kind":"Pixel","blend":"Screen","opacity":{"approx":0.8,"tol":0.01}}`
-- `inspect.layers.4`: `{"name":"Grid","kind":"Group","opacity":{"approx":0.45,"tol":0.01},"children":{"count":3,"all":{"kind":"Shape"}}}`
-- `inspect.layers.4.children.1`: `{"name":"Rows","shape":{"fill":"#ff4fa8"}}`
-- `inspect.layers.6`: `{"name":"Sun","kind":"Shape","shape":{"fill":{"gradient":{"style":"linear","stops":{"count":3}}}},"effects":{"items":{"any":{"key":"outerGlow"}}}}`
-- `inspect.layers.7`: `{"name":"Haze","blend":"Screen","opacity":{"approx":0.35,"tol":0.01}}`
-- `inspect.layers.8`: `{"name":"Sky","kind":"Fill","fillContent":{"gradient":{"angle":90,"stops":[[0,"#0d0826"],[1,"#4a1258"]]}}}`
+- `inspect.layers`: `{"count":10,"any":{"name":"Headline","kind":"text","text":{"text":"NEON TIDES","fontFamily":"Bricolage Grotesque"}}}`
+- `inspect.layers.0`: `{"name":"Lineup","kind":"group","children":{"count":5}}`
+- `inspect.layers.2.effects.items`: `{"any":{"kind":"outerGlow"}}`
+- `inspect.layers.3`: `{"name":"Stage Light","kind":"raster","blend":"screen","opacity":{"approx":0.8,"tol":0.01}}`
+- `inspect.layers.4`: `{"name":"Grid","kind":"group","opacity":{"approx":0.45,"tol":0.01},"children":{"count":3,"all":{"kind":"shape"}}}`
+- `inspect.layers.4.children.1`: `{"name":"Rows","shape":{"fill":{"rgb":"#FF4FA8"}}}`
+- `inspect.layers.6`: `{"name":"Sun","kind":"shape","shape":{"fill":{"gradient":{"style":"linear","stops":{"count":3}}}},"effects":{"items":{"any":{"kind":"outerGlow"}}}}`
+- `inspect.layers.7`: `{"name":"Haze","blend":"screen","opacity":{"approx":0.35,"tol":0.01}}`
+- `inspect.layers.8`: `{"name":"Sky","kind":"fill","fillContent":{"gradient":{"angle":-90,"stops":[[0,{"rgb":"#0D0826"}],[1,{"rgb":"#4A1258"}]]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -43,9 +43,11 @@ Glow; the lineup sits in its own group.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#0d0826"
-    to: "#4a1258"
-    angle: 90
+    from:
+      rgb: "#0d0826"
+    to:
+      rgb: "#4a1258"
+    angle: -90
     style: linear
   as: sky
 - command: layer.setProps
@@ -54,8 +56,10 @@ Glow; the lineup sits in its own group.
     name: Sky
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#b04fc8"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#b04fc8"
 - command: layer.new.layer
   params:
     name: Haze
@@ -66,92 +70,93 @@ Glow; the lineup sits in its own group.
 - command: layer.setProps
   params:
     layer: $haze.layer
-    blend: Screen
+    blend: screen
     opacity: 0.35
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 200
-      - 300
-      - 600
-      - 600
+    frame:
+      x: 200
+      y: 300
+      width: 600
+      height: 600
     fill:
       gradient:
         stops:
           - - 0
-            - "#ffd36e"
+            - rgb: "#ffd36e"
           - - 0.55
-            - "#ff6f91"
+            - rgb: "#ff6f91"
           - - 1
-            - "#c2338f"
-        angle: -90
+            - rgb: "#c2338f"
+        angle: 90
         style: linear
     name: Sun
   as: sun
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 180
-      - 640
-      - 640
-      - 10
+    kind: rectangle
+    frame:
+      x: 180
+      y: 640
+      width: 640
+      height: 10
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 180
-      - 700
-      - 640
-      - 16
+    kind: rectangle
+    frame:
+      x: 180
+      y: 700
+      width: 640
+      height: 16
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 180
-      - 766
-      - 640
-      - 22
+    kind: rectangle
+    frame:
+      x: 180
+      y: 766
+      width: 640
+      height: 22
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 180
-      - 836
-      - 640
-      - 30
+    kind: rectangle
+    frame:
+      x: 180
+      y: 836
+      width: 640
+      height: 30
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: layer.layerStyle.outerGlow
   params:
     layer: $sun.layer
-    color: "#ff5fa2"
-    opacity: 60
+    color:
+      rgb: "#ff5fa2"
+    opacity: 0.6
     size: 80
-    spread: 4
+    spread: 0.04
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 880
-      - 1000
-      - 520
+    kind: rectangle
+    frame:
+      x: 0
+      y: 880
+      width: 1000
+      height: 520
     fill:
       gradient:
         stops:
           - - 0
-            - "#2b0d43"
+            - rgb: "#2b0d43"
           - - 1
-            - "#0a0618"
-        angle: -90
+            - rgb: "#0a0618"
+        angle: 90
     name: Horizon
   as: horizon
 - command: layer.new.group
@@ -167,8 +172,9 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 880
-    weight: 3
-    fill: "#ff4fa8"
+    strokeWidth: 3
+    fill:
+      rgb: "#ff4fa8"
     name: Horizon Line
   as: hline
 - command: shape.add
@@ -180,8 +186,9 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 905
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     name: Rows
   as: rows
 - command: shape.add
@@ -193,10 +200,11 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 945
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rows.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -206,10 +214,11 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 1010
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rows.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -219,10 +228,11 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 1110
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rows.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -232,10 +242,11 @@ Glow; the lineup sits in its own group.
     to:
       - 1000
       - 1260
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rows.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -245,8 +256,9 @@ Glow; the lineup sits in its own group.
     to:
       - 500
       - 1400
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     name: Rays
   as: rays
 - command: shape.add
@@ -258,10 +270,11 @@ Glow; the lineup sits in its own group.
     to:
       - 140
       - 1400
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rays.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -271,10 +284,11 @@ Glow; the lineup sits in its own group.
     to:
       - 860
       - 1400
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rays.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -284,10 +298,11 @@ Glow; the lineup sits in its own group.
     to:
       - -220
       - 1400
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rays.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
     kind: line
@@ -297,10 +312,11 @@ Glow; the lineup sits in its own group.
     to:
       - 1220
       - 1400
-    weight: 2
-    fill: "#ff4fa8"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff4fa8"
     addTo: $rays.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $grid.layer
@@ -312,12 +328,13 @@ Glow; the lineup sits in its own group.
 - command: layer.moveTo
   params:
     layer: $flare.layer
-    target: $grid.layer
+    referenceLayer: $grid.layer
     position: above
 - command: edit.fill
   params:
     contents: color
-    color: "#000000"
+    color:
+      rgb: "#000000"
 - command: filter.render.lensFlare
   params:
     centerX: 0.5
@@ -327,38 +344,41 @@ Glow; the lineup sits in its own group.
 - command: layer.setProps
   params:
     layer: $flare.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
 - command: text.add
   params:
     x: 500
     y: 200
     text: NEON TIDES
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 150
+    fontSize: 150
     tracking: -20
-    color: "#fff4fb"
+    color:
+      rgb: "#fff4fb"
     align: center
     name: Headline
   as: headline
 - command: layer.layerStyle.outerGlow
   params:
     layer: $headline.layer
-    color: "#ff3fa4"
-    opacity: 80
+    color:
+      rgb: "#ff3fa4"
+    opacity: 0.8
     size: 30
-    spread: 8
+    spread: 0.08
 - command: text.add
   params:
     x: 500
     y: 258
     text: LIVE AT HARBOR HALL
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 30
+    fontSize: 30
     tracking: 420
-    color: "#ffc4e1"
+    color:
+      rgb: "#ffc4e1"
     align: center
     name: Venue
 - command: layer.new.group
@@ -370,9 +390,10 @@ Glow; the lineup sits in its own group.
     x: 500
     y: 1030
     text: with Velvet Static · Lumen Drive · Kairo
-    font: Inter
-    size: 34
-    color: "#f3d9ff"
+    fontFamily: Inter
+    fontSize: 34
+    color:
+      rgb: "#f3d9ff"
     align: center
     name: Support
   as: support
@@ -385,8 +406,9 @@ Glow; the lineup sits in its own group.
     to:
       - 600
       - 1080
-    weight: 2
-    fill: "#ff6f91"
+    strokeWidth: 2
+    fill:
+      rgb: "#ff6f91"
     name: Rule
   as: rule
 - command: text.add
@@ -394,10 +416,11 @@ Glow; the lineup sits in its own group.
     x: 500
     y: 1170
     text: SAT 14 MARCH
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 72
-    color: "#ffffff"
+    fontSize: 72
+    color:
+      rgb: "#ffffff"
     align: center
     name: Date
   as: date
@@ -406,11 +429,12 @@ Glow; the lineup sits in its own group.
     x: 500
     y: 1232
     text: DOORS 19:30  ·  SHOW 21:00
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 28
+    fontSize: 28
     tracking: 200
-    color: "#ffc4e1"
+    color:
+      rgb: "#ffc4e1"
     align: center
     name: Times
   as: times
@@ -419,9 +443,10 @@ Glow; the lineup sits in its own group.
     x: 500
     y: 1330
     text: tickets at harborhall.example
-    font: Inter
-    size: 24
-    color: "#9c86b8"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#9c86b8"
     align: center
     name: Tickets
   as: tickets

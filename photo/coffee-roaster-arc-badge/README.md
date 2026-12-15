@@ -12,7 +12,7 @@ A round packaging badge whose top and bottom lines are live type bent with arc w
 | Document | [coffee-roaster-arc-badge.psd](coffee-roaster-arc-badge.psd) (817 KB) |
 | Contents | 1000 × 1000 px; 14 layers; 5 type layers; 7 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.type.text`, `photo.path.shapes`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 18 commands in 65 ms |
+| Built by | `kition-photo`: 18 commands in 944 ms |
 
 ## About
 
@@ -22,10 +22,10 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
 
 ## Checks
 
-- `inspect.layers`: `{"count":14,"any":{"name":"Top Arc","kind":"Type","text":{"text":"LITTLE EMBER ROASTERS"}}}`
-- `inspect.layers.-3`: `{"name":"Outer Ring","kind":"Shape","effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `results.topInfo.warp`: `{"style":"warpArc","value":62,"horizontal":true}`
-- `results.bottomInfo.warp`: `{"style":"warpArc","value":-55}`
+- `inspect.layers`: `{"count":14,"any":{"name":"Top Arc","kind":"text","text":{"text":"LITTLE EMBER ROASTERS"}}}`
+- `inspect.layers.-3`: `{"name":"Outer Ring","kind":"shape","effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `results.topInfo.warp`: `{"style":"arc","bend":0.62,"orientation":"horizontal"}`
+- `results.bottomInfo.warp`: `{"style":"arc","bend":-0.55}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,52 +36,58 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#c9a77c"
-    to: "#b48a5c"
-    angle: 120
+    from:
+      rgb: "#c9a77c"
+    to:
+      rgb: "#b48a5c"
+    angle: -120
     style: radial
   as: kraft
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 150
-      - 150
-      - 700
-      - 700
-    fill: "#2b1d16"
+    frame:
+      x: 150
+      y: 150
+      width: 700
+      height: 700
+    fill:
+      rgb: "#2b1d16"
     name: Outer Ring
   as: ring
 - command: layer.layerStyle.dropShadow
   params:
     layer: $ring.layer
-    color: "#5a3b20"
-    opacity: 45
+    color:
+      rgb: "#5a3b20"
+    opacity: 0.45
     distance: 10
     size: 24
-    angle: 110
+    angle: -110
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 290
-      - 290
-      - 420
-      - 420
-    fill: "#f2e6d3"
+    frame:
+      x: 290
+      y: 290
+      width: 420
+      height: 420
+    fill:
+      rgb: "#f2e6d3"
     name: Inner Disc
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 172
-      - 172
-      - 656
-      - 656
+    frame:
+      x: 172
+      y: 172
+      width: 656
+      height: 656
     fill: null
     stroke:
       width: 3
-      color: "#d9b98f"
+      paint:
+        rgb: "#d9b98f"
       dashes:
         - 1
         - 3
@@ -92,11 +98,12 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     x: 500
     y: 250
     text: LITTLE EMBER ROASTERS
-    font: Bricolage Grotesque
-    size: 52
+    fontFamily: Bricolage Grotesque
+    fontSize: 52
     weight: 800
     tracking: 80
-    color: "#f2e6d3"
+    color:
+      rgb: "#f2e6d3"
     align: center
     name: Top Arc
   as: top
@@ -104,17 +111,18 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
   params:
     layer: $top.layer
     style: arc
-    bend: 62
+    bend: 0.62
 - command: text.add
   params:
     x: 500
     y: 790
     text: SMALL BATCH · SLOW ROASTED
-    font: Bricolage Grotesque
-    size: 36
+    fontFamily: Bricolage Grotesque
+    fontSize: 36
     weight: 700
     tracking: 120
-    color: "#d9b98f"
+    color:
+      rgb: "#d9b98f"
     align: center
     name: Bottom Arc
   as: bottom
@@ -122,40 +130,43 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
   params:
     layer: $bottom.layer
     style: arc
-    bend: -55
+    bend: -0.55
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 196
-      - 478
-      - 44
-      - 44
+    frame:
+      x: 196
+      y: 478
+      width: 44
+      height: 44
     sides: 5
     starRatio: 0.45
-    fill: "#d9b98f"
+    fill:
+      rgb: "#d9b98f"
     name: Star Left
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 760
-      - 478
-      - 44
-      - 44
+    frame:
+      x: 760
+      y: 478
+      width: 44
+      height: 44
     sides: 5
     starRatio: 0.45
-    fill: "#d9b98f"
+    fill:
+      rgb: "#d9b98f"
     name: Star Right
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 455
-      - 340
-      - 90
-      - 124
-    fill: "#6b3e26"
+    frame:
+      x: 455
+      y: 340
+      width: 90
+      height: 124
+    fill:
+      rgb: "#6b3e26"
     name: Bean
   as: bean
 - command: shape.add
@@ -164,7 +175,8 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     fill: null
     stroke:
       width: 6
-      color: "#f2e6d3"
+      paint:
+        rgb: "#f2e6d3"
       cap: round
     name: Bean Crease
     path:
@@ -197,10 +209,11 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     x: 500
     y: 552
     text: Ember No. 7
-    font: Lora
-    size: 54
+    fontFamily: Lora
+    fontSize: 54
     weight: 700
-    color: "#2b1d16"
+    color:
+      rgb: "#2b1d16"
     align: center
     name: Blend Name
 - command: text.add
@@ -208,10 +221,11 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     x: 500
     y: 598
     text: dark chocolate · fig · smoke
-    font: Lora
-    size: 24
+    fontFamily: Lora
+    fontSize: 24
     italic: true
-    color: "#6b3e26"
+    color:
+      rgb: "#6b3e26"
     align: center
     name: Notes
 - command: text.add
@@ -219,11 +233,12 @@ curve follows. The ring, bean and stars are shapes on a kraft-paper fill.
     x: 500
     y: 650
     text: 340 G  ·  WHOLE BEAN
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 600
     tracking: 200
-    color: "#664e3a"
+    color:
+      rgb: "#664e3a"
     align: center
     name: Weight
 - command: text.info

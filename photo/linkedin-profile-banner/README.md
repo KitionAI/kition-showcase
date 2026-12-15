@@ -12,7 +12,7 @@ A 4:1 profile header for a product designer, with screen-blended circles, a dot 
 | Document | [linkedin-profile-banner.psd](linkedin-profile-banner.psd) (394 KB) |
 | Contents | 1584 × 396 px; 16 layers; 4 type layers; 8 shape layers; 1 fill layer; 2 groups; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.basics`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 37 commands in 47 ms |
+| Built by | `kition-photo`: 37 commands in 493 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ at 35 % opacity.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.4`: `{"name":"Orbs","kind":"Group","children":{"count":3,"all":{"blend":"Screen","kind":"Shape"}}}`
-- `inspect.layers.5`: `{"name":"Dot Grid","kind":"Group","opacity":{"approx":0.35,"tol":0.01},"children":{"count":5}}`
-- `inspect.layers.3`: `{"name":"Headline Line 1","text":{"text":"Designing calm software","font":"Bricolage Grotesque"}}`
-- `inspect.layers.4.children.2`: `{"name":"Teal Orb","shape":{"kind":"ellipse","fill":"#14b8a6"}}`
-- `inspect.layers.5.children.0`: `{"name":"Dot Row 5","shape":{"fill":"#5eead4"}}`
-- `inspect.layers.6`: `{"name":"Night Blue","kind":"Fill","fillContent":{"gradient":{"angle":0,"stops":[[0,"#0b1426"],[1,"#1b2a4e"]]}}}`
+- `inspect.layers.4`: `{"name":"Orbs","kind":"group","children":{"count":3,"all":{"blend":"screen","kind":"shape"}}}`
+- `inspect.layers.5`: `{"name":"Dot Grid","kind":"group","opacity":{"approx":0.35,"tol":0.01},"children":{"count":5}}`
+- `inspect.layers.3`: `{"name":"Headline Line 1","text":{"text":"Designing calm software","fontFamily":"Bricolage Grotesque"}}`
+- `inspect.layers.4.children.2`: `{"name":"Teal Orb","shape":{"kind":"ellipse","fill":{"rgb":"#14B8A6"}}}`
+- `inspect.layers.5.children.0`: `{"name":"Dot Row 5","shape":{"fill":{"rgb":"#5EEAD4"}}}`
+- `inspect.layers.6`: `{"name":"Night Blue","kind":"fill","fillContent":{"gradient":{"angle":0,"stops":[[0,{"rgb":"#0B1426"}],[1,{"rgb":"#1B2A4E"}]]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,8 +40,10 @@ at 35 % opacity.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#0b1426"
-    to: "#1b2a4e"
+    from:
+      rgb: "#0b1426"
+    to:
+      rgb: "#1b2a4e"
     angle: 0
     style: linear
   as: bg
@@ -56,112 +58,113 @@ at 35 % opacity.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 80
-      - 70
-      - 7
-      - 7
-    fill: "#5eead4"
+    frame:
+      x: 80
+      y: 70
+      width: 7
+      height: 7
+    fill:
+      rgb: "#5eead4"
     name: Dot Row 1
   as: d1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 108
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 108
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 136
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 136
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 164
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 164
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 192
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 192
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 220
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 220
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 248
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 248
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 276
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 276
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 304
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 304
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 332
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 332
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 360
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 360
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 388
-      - 70
-      - 7
-      - 7
+    frame:
+      x: 388
+      y: 70
+      width: 7
+      height: 7
     addTo: $d1.layer
 - command: layer.duplicate
   params:
@@ -214,84 +217,89 @@ at 35 % opacity.
 - command: layer.moveTo
   params:
     layer: $orbs.layer
-    target: $dots.layer
+    referenceLayer: $dots.layer
     position: above
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 340
-      - -120
-      - 360
-      - 360
-    fill: "#14b8a6"
+    frame:
+      x: 340
+      y: -120
+      width: 360
+      height: 360
+    fill:
+      rgb: "#14b8a6"
     name: Teal Orb
   as: o1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 500
-      - 70
-      - 290
-      - 290
-    fill: "#7c3aed"
+    frame:
+      x: 500
+      y: 70
+      width: 290
+      height: 290
+    fill:
+      rgb: "#7c3aed"
     name: Violet Orb
   as: o2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 290
-      - 170
-      - 250
-      - 250
-    fill: "#f43f5e"
+    frame:
+      x: 290
+      y: 170
+      width: 250
+      height: 250
+    fill:
+      rgb: "#f43f5e"
     name: Rose Orb
   as: o3
 - command: layer.setProps
   params:
     layer: $o1.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
 - command: layer.setProps
   params:
     layer: $o2.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
 - command: layer.setProps
   params:
     layer: $o3.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
 - command: text.add
   params:
     x: 1500
     y: 150
     text: Designing calm software
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 64
+    fontSize: 64
     tracking: -20
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
     name: Headline Line 1
   as: h1
 - command: layer.moveTo
   params:
     layer: $h1.layer
-    target: $orbs.layer
+    referenceLayer: $orbs.layer
     position: above
 - command: text.add
   params:
     x: 1500
     y: 222
     text: for busy teams.
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 64
+    fontSize: 64
     tracking: -20
-    color: "#5eead4"
+    color:
+      rgb: "#5eead4"
     align: right
     name: Headline Line 2
 - command: text.add
@@ -299,10 +307,11 @@ at 35 % opacity.
     x: 1500
     y: 286
     text: Product Design  ·  Design Systems  ·  Accessibility
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 24
-    color: "#a5b4d4"
+    fontSize: 24
+    color:
+      rgb: "#a5b4d4"
     align: right
     name: Focus Areas
 - command: text.add
@@ -310,11 +319,12 @@ at 35 % opacity.
     x: 1500
     y: 340
     text: rivera.studio.example
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 20
+    fontSize: 20
     tracking: 150
-    color: "#5eead4"
+    color:
+      rgb: "#5eead4"
     align: right
     name: Website
 ```
