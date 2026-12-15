@@ -11,10 +11,10 @@ The closing shot shrinks into a feathered circle around the setting sun, an anim
 
 | | |
 |---|---|
-| Document | [iris-out-ending.kfilm](iris-out-ending.kfilm) (15 KB) |
+| Document | [iris-out-ending.kfilm](iris-out-ending.kfilm) (17 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 6.0 s; 2 video clips; 1 effect; 1 animated effect |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 14 commands in 14 ms |
+| Built by | `kition-film`: 14 commands in 371 ms |
 
 ## About
 
@@ -31,8 +31,8 @@ end card fades in once the iris has shut.
 - `results.closing.masks.0.expansion`: `{"approx":450,"tol":5}`
 - `results.closed.masks.0.expansion`: `0`
 - `inspect.sequence.video.0.items.0.effects.1`: `{"effect":"opacity","masks":1}`
-- `inspect.sequence.video.1.items.0`: `{"name":"THE END","startFrame":72}`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":762048000000,"mediaTime":0,"value":0},{"time":1016064000000,"mediaTime":254016000000,"value":100}]`
+- `inspect.sequence.video.1.items.0`: `{"name":"THE END","start":762048000000}`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":762048000000,"mediaTime":0,"value":0},{"time":1016064000000,"mediaTime":254016000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,7 +53,8 @@ end card fades in once the iris has shut.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 1270080000000
     duration: 1524096000000
     audio: false
@@ -82,7 +83,8 @@ end card fades in once the iris has shut.
     mask: 0
     param: expansion
     value: 1200
-    seconds: 0.5
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -90,7 +92,8 @@ end card fades in once the iris has shut.
     mask: 0
     param: expansion
     value: 0
-    seconds: 3.5
+    time:
+      seconds: 3.5
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -120,9 +123,11 @@ end card fades in once the iris has shut.
     position:
       - 960
       - 700
-    size: 72
-    seconds: 3
-    frame: 72
+    fontSize: 72
+    duration:
+      seconds: 3
+    time:
+      frames: 72
     track: 1
   as: card
 - command: graphics.set
@@ -131,21 +136,24 @@ end card fades in once the iris has shut.
     props:
       align: center
       tracking: 600
-      fill_color: "#f3e3c3"
+      fillColor:
+        rgb: "#f3e3c3"
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 3
+    time:
+      seconds: 3
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 4
+    value: 1
+    time:
+      seconds: 4
 ```
 
 </details>

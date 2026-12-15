@@ -12,8 +12,8 @@
   "commands": 27,
   "document": {
     "name": "four-up-video-wall.kfilm",
-    "bytes": 20590,
-    "sha256": "17d9927561ffd496a7e41d014b1ed1db44831024572569e11006dfa2f0054545"
+    "bytes": 20189,
+    "sha256": "433a5c1d8a27f16c3f824c14e1157712966a4907f479af863ebe4cee7c6a9e83"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 64692
   },
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 142
 }

@@ -11,10 +11,10 @@ Bars and tone with a label strip, then a delivery slate card listing the master'
 
 | | |
 |---|---|
-| Document | [technical-slate.kfilm](technical-slate.kfilm) (20 KB) |
+| Document | [technical-slate.kfilm](technical-slate.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 25 fps; 10.0 s; 4 video clips; 1 audio clip; 6 effects |
 | Features | `film.file.new-items`, `film.graphics.text-basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 18 commands in 14 ms |
+| Built by | `kition-film`: 18 commands in 39 ms |
 
 ## About
 
@@ -31,14 +31,14 @@ demo footage, in the document's own first sequence.
 - `results.list.layers.2`: `{"name":"Labels","text":{"matches":"^PROGRAMME\\n"}}`
 - `results.list.layers.3.text`: `{"contains":"00:22:30:00"}`
 - `inspect.sequence.name`: `"Delivery Master"`
-- `inspect.sequence.settings`: `{"frame_rate":{"num":25,"den":1},"preset":"1280x720 25"}`
+- `inspect.sequence.settings`: `{"frameRate":{"num":25,"den":1},"preset":"1280x720 25"}`
 - `inspect.sequence.video.0.items`: `{"count":2}`
-- `inspect.sequence.video.0.items.0`: `{"name":"Bars and Tone","startFrame":0,"durationFrames":125}`
-- `inspect.sequence.video.0.items.1`: `{"name":"Color Matte","startFrame":125}`
-- `inspect.sequence.video.1.items.1`: `{"startFrame":125}`
-- `inspect.sequence.video.1.items.0.effects.3.params.font.value`: `"JetBrains Mono"`
-- `inspect.sequence.video.1.items.1.effects.5.params.font.value`: `"JetBrains Mono"`
-- `inspect.sequence.video.1.items.1.effects.6.params.font.value`: `"JetBrains Mono"`
+- `inspect.sequence.video.0.items.0`: `{"name":"Bars and Tone","start":0,"duration":1270080000000}`
+- `inspect.sequence.video.0.items.1`: `{"name":"Color Matte","start":1270080000000}`
+- `inspect.sequence.video.1.items.1`: `{"start":1270080000000}`
+- `inspect.sequence.video.1.items.0.effects.3.params.fontFamily.value`: `"JetBrains Mono"`
+- `inspect.sequence.video.1.items.1.effects.5.params.fontFamily.value`: `"JetBrains Mono"`
+- `inspect.sequence.video.1.items.1.effects.6.params.fontFamily.value`: `"JetBrains Mono"`
 - `inspect.sequence.audio.0.items`: `{"count":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -57,24 +57,29 @@ demo footage, in the document's own first sequence.
   as: sequence
 - command: item.newBarsAndTone
   params:
-    seconds: 5
+    duration:
+      seconds: 5
   as: bars
 - command: item.newColorMatte
   params:
-    color: "#0e0f12"
-    seconds: 5
+    color:
+      rgb: "#0e0f12"
+    duration:
+      seconds: 5
   as: matte
 - command: timeline.place
   params:
     item: $bars.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
   as: barsClip
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 5
+    time:
+      seconds: 5
   as: card
 - command: graphics.newText
   params:
@@ -82,9 +87,10 @@ demo footage, in the document's own first sequence.
     position:
       - 640
       - 52
-    size: 24
-    font: JetBrains Mono
-    seconds: 5
+    fontSize: 24
+    fontFamily: JetBrains Mono
+    duration:
+      seconds: 5
     track: 1
     time: 0
   as: label
@@ -94,20 +100,23 @@ demo footage, in the document's own first sequence.
     layer: 0
     props:
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 80
-      background_size: 12
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.8
+      backgroundSize: 12
 - command: graphics.newText
   params:
     text: DELIVERY SLATE
     position:
       - 160
       - 170
-    size: 44
+    fontSize: 44
     fontStyle: Bold
-    seconds: 5
+    duration:
+      seconds: 5
     track: 1
     time: 1270080000000
   as: slate
@@ -118,23 +127,24 @@ demo footage, in the document's own first sequence.
     props:
       name: Heading
       tracking: 160
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newRectangle
   params:
     clip: $slate.clip
-    position:
-      - 640
-      - 202
-    size:
-      - 960
-      - 3
+    frame:
+      x: 160
+      y: 200.5
+      width: 960
+      height: 3
 - command: graphics.set
   params:
     clip: $slate.clip
     layer: 1
     props:
       name: Rule
-      fill_color: "#e8b339"
+      fillColor:
+        rgb: "#e8b339"
 - command: graphics.newText
   params:
     clip: $slate.clip
@@ -149,15 +159,16 @@ demo footage, in the document's own first sequence.
     position:
       - 160
       - 262
-    size: 22
-    font: JetBrains Mono
+    fontSize: 22
+    fontFamily: JetBrains Mono
 - command: graphics.set
   params:
     clip: $slate.clip
     layer: 2
     props:
       name: Labels
-      fill_color: "#8c93a1"
+      fillColor:
+        rgb: "#8c93a1"
       leading: 22
 - command: graphics.newText
   params:
@@ -173,15 +184,16 @@ demo footage, in the document's own first sequence.
     position:
       - 420
       - 262
-    size: 22
-    font: JetBrains Mono
+    fontSize: 22
+    fontFamily: JetBrains Mono
 - command: graphics.set
   params:
     clip: $slate.clip
     layer: 3
     props:
       name: Values
-      fill_color: "#f4f5f7"
+      fillColor:
+        rgb: "#f4f5f7"
       leading: 22
 - command: graphics.newText
   params:
@@ -190,7 +202,7 @@ demo footage, in the document's own first sequence.
     position:
       - 1120
       - 168
-    size: 20
+    fontSize: 20
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -200,7 +212,8 @@ demo footage, in the document's own first sequence.
       name: Facility
       align: right
       tracking: 300
-      fill_color: "#e8b339"
+      fillColor:
+        rgb: "#e8b339"
 - command: graphics.list
   params:
     clip: $slate.clip

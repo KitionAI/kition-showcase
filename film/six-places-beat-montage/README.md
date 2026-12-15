@@ -11,10 +11,10 @@ A summer travel recap cuts six scenes on the bar lines of its music, marked firs
 
 | | |
 |---|---|
-| Document | [six-places-beat-montage.kfilm](six-places-beat-montage.kfilm) (21 KB) |
+| Document | [six-places-beat-montage.kfilm](six-places-beat-montage.kfilm) (23 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 7 video clips; 1 audio clip; 2 effects; 7 markers |
 | Features | `film.timeline.basics`, `film.timeline.edit`, `film.markers.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 21 commands in 29 ms |
+| Built by | `kition-film`: 21 commands in 52 ms |
 
 ## About
 
@@ -34,9 +34,9 @@ the recap's title.
 - `inspect.sequence.video.0.items.4.start`: `2032128000000`
 - `inspect.sequence.video.0.items.5.start`: `2540160000000`
 - `inspect.sequence.audio.0.items`: `{"count":1}`
-- `inspect.sequence.markers.1`: `{"name":"Bar 2","start":508032000000,"color":"Orange"}`
+- `inspect.sequence.markers.1`: `{"name":"Bar 2","start":508032000000,"color":"mango"}`
 - `inspect.sequence.audio.0.items.0.end`: `3048192000000`
-- `inspect.sequence.markers`: `{"count":7,"any":{"name":"End","color":"Red"}}`
+- `inspect.sequence.markers`: `{"count":7,"any":{"name":"End","color":"rose"}}`
 - `inspect.sequence.duration`: `3048192000000`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -59,56 +59,65 @@ the recap's title.
   params:
     item: 11
     track: A1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 5080320000000
   as: score
 - command: marker.add
   params:
     target: program
-    seconds: 0
+    time:
+      seconds: 0
     name: Bar 1
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 2
+    time:
+      seconds: 2
     name: Bar 2
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 4
+    time:
+      seconds: 4
     name: Bar 3
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 6
+    time:
+      seconds: 6
     name: Bar 4
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 8
+    time:
+      seconds: 8
     name: Bar 5
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 10
+    time:
+      seconds: 10
     name: Bar 6
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 12
+    time:
+      seconds: 12
     name: End
-    color: Red
+    color: rose
 - command: timeline.place
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 762048000000
     duration: 508032000000
     audio: false
@@ -117,7 +126,8 @@ the recap's title.
   params:
     item: 8
     track: V1
-    seconds: 2.08
+    time:
+      seconds: 2.08
     sourceIn: 254016000000
     duration: 508032000000
     audio: false
@@ -127,7 +137,8 @@ the recap's title.
   params:
     item: 9
     track: V1
-    seconds: 3.92
+    time:
+      seconds: 3.92
     sourceIn: 508032000000
     duration: 508032000000
     audio: false
@@ -137,7 +148,8 @@ the recap's title.
   params:
     item: 7
     track: V1
-    seconds: 6.1
+    time:
+      seconds: 6.1
     sourceIn: 1016064000000
     duration: 508032000000
     audio: false
@@ -147,7 +159,8 @@ the recap's title.
   params:
     item: 10
     track: V1
-    seconds: 7.95
+    time:
+      seconds: 7.95
     duration: 508032000000
     audio: false
     snap: markers
@@ -156,7 +169,8 @@ the recap's title.
   params:
     item: 6
     track: V1
-    seconds: 10.05
+    time:
+      seconds: 10.05
     sourceIn: 1016064000000
     duration: 508032000000
     audio: false
@@ -176,8 +190,9 @@ the recap's title.
     position:
       - 640
       - 328
-    size: 36
-    seconds: 2
+    fontSize: 36
+    duration:
+      seconds: 2
     track: 1
     time: 2540160000000
   as: card
@@ -185,10 +200,11 @@ the recap's title.
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 500
-      fill_color: "#9ff3d9"
+      fillColor:
+        rgb: "#9ff3d9"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -196,16 +212,17 @@ the recap's title.
     position:
       - 640
       - 425
-    size: 104
+    fontSize: 104
   as: headline
 - command: graphics.set
   params:
     clip: $card.clip
     layer: $headline.layer
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 ```
 

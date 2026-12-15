@@ -9,10 +9,10 @@ The same desert shot four times in a 2×2 grid, each with a different built-in c
 
 | | |
 |---|---|
-| Document | [creative-look-lut-grid.kfilm](creative-look-lut-grid.kfilm) (32 KB) |
+| Document | [creative-look-lut-grid.kfilm](creative-look-lut-grid.kfilm) (37 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 8 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 29 commands in 28 ms |
+| Built by | `kition-film`: 29 commands in 477 ms |
 
 ## About
 
@@ -23,14 +23,14 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
 
 ## Checks
 
-- `inspect.sequence.video.0.items.0.effects.0.params.look_lut.value`: `{"contains":"look-warm-film"}`
-- `inspect.sequence.video.0.items.0.effects.1.params`: `{"scale":{"value":49.6}}`
-- `inspect.sequence.video.1.items.0.effects.0.params.look_lut.value`: `{"contains":"look-cool-blue"}`
-- `inspect.sequence.video.1.items.0.effects.1.params`: `{"scale":{"value":49.6}}`
-- `inspect.sequence.video.2.items.0.effects.0.params.look_lut.value`: `{"contains":"look-bleach-bypass"}`
-- `inspect.sequence.video.2.items.0.effects.1.params`: `{"scale":{"value":49.6}}`
-- `inspect.sequence.video.3.items.0.effects.0.params.look_lut.value`: `{"contains":"look-night"}`
-- `inspect.sequence.video.3.items.0.effects.1.params`: `{"scale":{"value":49.6}}`
+- `inspect.sequence.video.0.items.0.effects.0.params.lookLut.value`: `{"contains":"look-warm-film"}`
+- `inspect.sequence.video.0.items.0.effects.1.params`: `{"scale":{"value":0.496}}`
+- `inspect.sequence.video.1.items.0.effects.0.params.lookLut.value`: `{"contains":"look-cool-blue"}`
+- `inspect.sequence.video.1.items.0.effects.1.params`: `{"scale":{"value":0.496}}`
+- `inspect.sequence.video.2.items.0.effects.0.params.lookLut.value`: `{"contains":"look-bleach-bypass"}`
+- `inspect.sequence.video.2.items.0.effects.1.params`: `{"scale":{"value":0.496}}`
+- `inspect.sequence.video.3.items.0.effects.0.params.lookLut.value`: `{"contains":"look-night"}`
+- `inspect.sequence.video.3.items.0.effects.1.params`: `{"scale":{"value":0.496}}`
 - `inspect.sequence.video.4.items.0.effects`: `{"count":7}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -52,7 +52,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: q1
@@ -61,7 +62,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     clip: $q1.clips.0
     effect: motion
     param: scale
-    value: 49.6
+    value: 0.496
 - command: effect.setParam
   params:
     clip: $q1.clips.0
@@ -83,7 +84,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: q2
@@ -92,7 +94,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     clip: $q2.clips.0
     effect: motion
     param: scale
-    value: 49.6
+    value: 0.496
 - command: effect.setParam
   params:
     clip: $q2.clips.0
@@ -114,7 +116,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V3
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: q3
@@ -123,7 +126,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     clip: $q3.clips.0
     effect: motion
     param: scale
-    value: 49.6
+    value: 0.496
 - command: effect.setParam
   params:
     clip: $q3.clips.0
@@ -145,7 +148,8 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V4
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: q4
@@ -154,7 +158,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     clip: $q4.clips.0
     effect: motion
     param: scale
-    value: 49.6
+    value: 0.496
 - command: effect.setParam
   params:
     clip: $q4.clips.0
@@ -178,8 +182,9 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     position:
       - 30
       - 495
-    size: 30
-    seconds: 10
+    fontSize: 30
+    duration:
+      seconds: 10
     track: 4
     time: 0
   as: labels
@@ -187,13 +192,15 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 150
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 60
-      background_size: 14
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.6
+      backgroundSize: 14
 - command: graphics.newText
   params:
     clip: $labels.clip
@@ -201,18 +208,20 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     position:
       - 990
       - 495
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 150
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 60
-      background_size: 14
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.6
+      backgroundSize: 14
 - command: graphics.newText
   params:
     clip: $labels.clip
@@ -220,18 +229,20 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     position:
       - 30
       - 1035
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 150
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 60
-      background_size: 14
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.6
+      backgroundSize: 14
 - command: graphics.newText
   params:
     clip: $labels.clip
@@ -239,18 +250,20 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
     position:
       - 990
       - 1035
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 150
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 60
-      background_size: 14
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.6
+      backgroundSize: 14
 ```
 
 </details>

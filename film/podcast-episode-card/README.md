@@ -11,10 +11,10 @@ A video podcast card with cover art, episode title and an animated waveform over
 
 | | |
 |---|---|
-| Document | [podcast-episode-card.kfilm](podcast-episode-card.kfilm) (81 KB) |
+| Document | [podcast-episode-card.kfilm](podcast-episode-card.kfilm) (73 KB) |
 | Contents | 1280 × 720 @ 30 fps; 8.0 s; 2 video clips; 1 audio clip; 31 effects; 24 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes`, `film.audio.basics` |
-| Built by | `kition-film`: 211 commands in 822 ms |
+| Built by | `kition-film`: 211 commands in 14710 ms |
 
 ## About
 
@@ -31,10 +31,10 @@ under the card on A1.
 - `results.list.layers.5`: `{"name":"Title","text":"Building quiet tools\nfor noisy teams"}`
 - `results.list.layers.30`: `{"name":"Bar 24","kind":"Rectangle"}`
 - `inspect.sequence.audio.0.items`: `{"count":1}`
-- `inspect.sequence.audio.0.items.0`: `{"name":"Ambient_Score.wav","durationFrames":240}`
+- `inspect.sequence.audio.0.items.0`: `{"name":"Ambient_Score.wav","duration":2032128000000}`
 - `inspect.sequence.video.1.items.0.effects`: `{"count":34}`
-- `inspect.sequence.video.1.items.0.effects.10.params.size.keyframes`: `[{"time":0,"value":[12,30]},{"time":101606400000,"value":[12,104]},{"time":203212800000,"value":[12,88]},{"time":304819200000,"value":[12,80]},{"time":406425600000,"value":[12,120]},{"time":508032000000,"value":[12,30]}]`
-- `inspect.sequence.video.1.items.0.effects.33.params.size.keyframes`: `[{"time":0,"value":[12,56]},{"time":101606400000,"value":[12,92]},{"time":203212800000,"value":[12,96]},{"time":304819200000,"value":[12,70]},{"time":406425600000,"value":[12,56]},{"time":508032000000,"value":[12,56]}]`
+- `inspect.sequence.video.1.items.0.effects.10.params.height.keyframes`: `[{"time":0,"value":30},{"time":101606400000,"value":104},{"time":203212800000,"value":88},{"time":304819200000,"value":80},{"time":406425600000,"value":120},{"time":508032000000,"value":30}]`
+- `inspect.sequence.video.1.items.0.effects.33.params.height.keyframes`: `[{"time":0,"value":56},{"time":101606400000,"value":92},{"time":203212800000,"value":96},{"time":304819200000,"value":70},{"time":406425600000,"value":56},{"time":508032000000,"value":56}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,30 +54,34 @@ under the card on A1.
   as: sequence
 - command: item.newColorMatte
   params:
-    color: "#10302e"
-    seconds: 8
+    color:
+      rgb: "#10302e"
+    duration:
+      seconds: 8
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: timeline.place
   params:
     item: 11
     track: A1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2032128000000
   as: music
 - command: graphics.newRectangle
   params:
-    position:
-      - 330
-      - 340
-    size:
-      - 320
-      - 320
-    seconds: 8
+    frame:
+      x: 170
+      y: 180
+      width: 320
+      height: 320
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: card
@@ -87,38 +91,38 @@ under the card on A1.
     layer: 0
     props:
       name: Cover
-      fill_color: "#f2a541"
-      corner_radius: 18
+      fillColor:
+        rgb: "#f2a541"
+      cornerRadius: 18
       shadow: true
-      shadow_opacity: 45
-      shadow_blur: 50
-      shadow_distance: 14
-      shadow_angle: 90
+      shadowOpacity: 0.45
+      shadowBlur: 50
+      shadowDistance: 14
+      shadowAngle: 90
 - command: graphics.newEllipse
   params:
     clip: $card.clip
-    position:
-      - 330
-      - 300
-    size:
-      - 170
-      - 170
+    frame:
+      x: 245
+      y: 215
+      width: 170
+      height: 170
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 1
     props:
       name: Sun
-      fill_color: "#10302e"
+      fillColor:
+        rgb: "#10302e"
 - command: graphics.newEllipse
   params:
     clip: $card.clip
-    position:
-      - 330
-      - 300
-    size:
-      - 92
-      - 92
+    frame:
+      x: 284
+      y: 254
+      width: 92
+      height: 92
 - command: graphics.set
   params:
     clip: $card.clip
@@ -127,9 +131,10 @@ under the card on A1.
       name: Sun Core
       fill: false
       stroke: true
-      stroke_color: "#f2a541"
-      stroke_width: 6
-      stroke_type: Center
+      strokeColor:
+        rgb: "#f2a541"
+      strokeWidth: 6
+      strokeType: center
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -137,7 +142,7 @@ under the card on A1.
     position:
       - 330
       - 452
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -147,7 +152,8 @@ under the card on A1.
       name: Cover Title
       align: center
       tracking: 120
-      fill_color: "#10302e"
+      fillColor:
+        rgb: "#10302e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -155,7 +161,7 @@ under the card on A1.
     position:
       - 560
       - 220
-    size: 22
+    fontSize: 22
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -164,7 +170,8 @@ under the card on A1.
     props:
       name: Episode
       tracking: 300
-      fill_color: "#f2a541"
+      fillColor:
+        rgb: "#f2a541"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -174,7 +181,7 @@ under the card on A1.
     position:
       - 556
       - 290
-    size: 54
+    fontSize: 54
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -183,7 +190,8 @@ under the card on A1.
     props:
       name: Title
       leading: 4
-      fill_color: "#f6f1e7"
+      fillColor:
+        rgb: "#f6f1e7"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -191,1742 +199,1599 @@ under the card on A1.
     position:
       - 560
       - 414
-    size: 24
+    fontSize: 24
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 6
     props:
       name: Hosts
-      fill_color: "#a9c4bf"
+      fillColor:
+        rgb: "#a9c4bf"
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 560
-      - 505
-    size:
-      - 12
-      - 30
+    frame:
+      x: 554
+      y: 490
+      width: 12
+      height: 30
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 7
     props:
       name: Bar 01
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 582
-      - 505
-    size:
-      - 12
-      - 58
+    frame:
+      x: 576
+      y: 476
+      width: 12
+      height: 58
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 8
     props:
       name: Bar 02
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 604
-      - 505
-    size:
-      - 12
-      - 92
+    frame:
+      x: 598
+      y: 459
+      width: 12
+      height: 92
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 9
     props:
       name: Bar 03
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 626
-      - 505
-    size:
-      - 12
-      - 64
+    frame:
+      x: 620
+      y: 473
+      width: 12
+      height: 64
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 10
     props:
       name: Bar 04
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 648
-      - 505
-    size:
-      - 12
-      - 120
+    frame:
+      x: 642
+      y: 445
+      width: 12
+      height: 120
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 11
     props:
       name: Bar 05
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 670
-      - 505
-    size:
-      - 12
-      - 84
+    frame:
+      x: 664
+      y: 463
+      width: 12
+      height: 84
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 12
     props:
       name: Bar 06
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 692
-      - 505
-    size:
-      - 12
-      - 46
+    frame:
+      x: 686
+      y: 482
+      width: 12
+      height: 46
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 13
     props:
       name: Bar 07
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 714
-      - 505
-    size:
-      - 12
-      - 104
+    frame:
+      x: 708
+      y: 453
+      width: 12
+      height: 104
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 14
     props:
       name: Bar 08
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 736
-      - 505
-    size:
-      - 12
-      - 140
+    frame:
+      x: 730
+      y: 435
+      width: 12
+      height: 140
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 15
     props:
       name: Bar 09
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 100
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 1
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 758
-      - 505
-    size:
-      - 12
-      - 96
+    frame:
+      x: 752
+      y: 457
+      width: 12
+      height: 96
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 16
     props:
       name: Bar 10
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 780
-      - 505
-    size:
-      - 12
-      - 60
+    frame:
+      x: 774
+      y: 475
+      width: 12
+      height: 60
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 17
     props:
       name: Bar 11
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 802
-      - 505
-    size:
-      - 12
-      - 112
+    frame:
+      x: 796
+      y: 449
+      width: 12
+      height: 112
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 18
     props:
       name: Bar 12
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 824
-      - 505
-    size:
-      - 12
-      - 76
+    frame:
+      x: 818
+      y: 467
+      width: 12
+      height: 76
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 19
     props:
       name: Bar 13
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 846
-      - 505
-    size:
-      - 12
-      - 40
+    frame:
+      x: 840
+      y: 485
+      width: 12
+      height: 40
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 20
     props:
       name: Bar 14
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 868
-      - 505
-    size:
-      - 12
-      - 88
+    frame:
+      x: 862
+      y: 461
+      width: 12
+      height: 88
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 21
     props:
       name: Bar 15
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 890
-      - 505
-    size:
-      - 12
-      - 128
+    frame:
+      x: 884
+      y: 441
+      width: 12
+      height: 128
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 22
     props:
       name: Bar 16
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 912
-      - 505
-    size:
-      - 12
-      - 70
+    frame:
+      x: 906
+      y: 470
+      width: 12
+      height: 70
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 23
     props:
       name: Bar 17
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 934
-      - 505
-    size:
-      - 12
-      - 50
+    frame:
+      x: 928
+      y: 480
+      width: 12
+      height: 50
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 24
     props:
       name: Bar 18
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 956
-      - 505
-    size:
-      - 12
-      - 98
+    frame:
+      x: 950
+      y: 456
+      width: 12
+      height: 98
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 25
     props:
       name: Bar 19
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 978
-      - 505
-    size:
-      - 12
-      - 62
+    frame:
+      x: 972
+      y: 474
+      width: 12
+      height: 62
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 26
     props:
       name: Bar 20
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 1000
-      - 505
-    size:
-      - 12
-      - 34
+    frame:
+      x: 994
+      y: 488
+      width: 12
+      height: 34
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 27
     props:
       name: Bar 21
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 1022
-      - 505
-    size:
-      - 12
-      - 80
+    frame:
+      x: 1016
+      y: 465
+      width: 12
+      height: 80
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 28
     props:
       name: Bar 22
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 1044
-      - 505
-    size:
-      - 12
-      - 110
+    frame:
+      x: 1038
+      y: 450
+      width: 12
+      height: 110
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 29
     props:
       name: Bar 23
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 1066
-      - 505
-    size:
-      - 12
-      - 56
+    frame:
+      x: 1060
+      y: 477
+      width: 12
+      height: 56
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 30
     props:
       name: Bar 24
-      fill_color: "#f6f1e7"
-      corner_radius: 6
-      opacity: 45
+      fillColor:
+        rgb: "#f6f1e7"
+      cornerRadius: 6
+      opacity: 0.45
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 0
+    param: height
+    value: 30
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 0.4
+    param: height
+    value: 104
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 0.8
+    param: height
+    value: 88
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 1.2
+    param: height
+    value: 80
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 1.6
+    param: height
+    value: 120
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 2
+    param: height
+    value: 30
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 0
+    param: height
+    value: 58
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 0.4
+    param: height
+    value: 76
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 0.8
+    param: height
+    value: 62
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 1.2
+    param: height
+    value: 92
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 1.6
+    param: height
+    value: 96
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 2
+    param: height
+    value: 58
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 0
+    param: height
+    value: 92
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 0.4
+    param: height
+    value: 50
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 0.8
+    param: height
+    value: 30
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 1.2
+    param: height
+    value: 104
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 1.6
+    param: height
+    value: 88
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 2
+    param: height
+    value: 92
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 0
+    param: height
+    value: 64
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 0.4
+    param: height
+    value: 110
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 0.8
+    param: height
+    value: 84
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 1.2
+    param: height
+    value: 76
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 1.6
+    param: height
+    value: 62
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 2
+    param: height
+    value: 64
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 0
+    param: height
+    value: 120
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 0.4
+    param: height
+    value: 64
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 0.8
+    param: height
+    value: 60
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 1.2
+    param: height
+    value: 50
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 1.6
+    param: height
+    value: 30
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 2
+    param: height
+    value: 120
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 0
+    param: height
+    value: 84
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 0.4
+    param: height
+    value: 140
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 0.8
+    param: height
+    value: 128
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 1.2
+    param: height
+    value: 110
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 1.6
+    param: height
+    value: 84
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 2
+    param: height
+    value: 84
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 0
+    param: height
+    value: 46
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 0.4
+    param: height
+    value: 40
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 0.8
+    param: height
+    value: 34
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 1.2
+    param: height
+    value: 64
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 1.6
+    param: height
+    value: 60
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 2
+    param: height
+    value: 46
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 0
+    param: height
+    value: 104
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 0.4
+    param: height
+    value: 98
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 0.8
+    param: height
+    value: 58
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 1.2
+    param: height
+    value: 140
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 1.6
+    param: height
+    value: 128
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 2
+    param: height
+    value: 104
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 0
+    param: height
+    value: 140
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 0.4
+    param: height
+    value: 56
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 0.8
+    param: height
+    value: 46
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 1.2
+    param: height
+    value: 40
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 1.6
+    param: height
+    value: 34
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 2
+    param: height
+    value: 140
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 0
+    param: height
+    value: 96
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 0.4
+    param: height
+    value: 120
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 0.8
+    param: height
+    value: 112
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 1.2
+    param: height
+    value: 98
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 1.6
+    param: height
+    value: 58
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 2
+    param: height
+    value: 96
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 0
+    param: height
+    value: 60
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 0.4
+    param: height
+    value: 96
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 0.8
+    param: height
+    value: 70
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 1.2
+    param: height
+    value: 56
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 1.6
+    param: height
+    value: 46
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 2
+    param: height
+    value: 60
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 0
+    param: height
+    value: 112
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 0.4
+    param: height
+    value: 88
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 0.8
+    param: height
+    value: 80
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 1.2
+    param: height
+    value: 120
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 1.6
+    param: height
+    value: 112
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 2
+    param: height
+    value: 112
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 0
+    param: height
+    value: 76
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 0.4
+    param: height
+    value: 62
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 0.8
+    param: height
+    value: 92
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 1.2
+    param: height
+    value: 96
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 1.6
+    param: height
+    value: 70
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 2
+    param: height
+    value: 76
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 0
+    param: height
+    value: 40
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 0.4
+    param: height
+    value: 30
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 0.8
+    param: height
+    value: 104
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 1.2
+    param: height
+    value: 88
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 1.6
+    param: height
+    value: 80
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 2
+    param: height
+    value: 40
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 0
+    param: height
+    value: 88
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 0.4
+    param: height
+    value: 84
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 0.8
+    param: height
+    value: 76
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 1.2
+    param: height
+    value: 62
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 1.6
+    param: height
+    value: 92
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
-    param: size
-    value:
-      - 12
-      - 88
-    seconds: 2
+    param: height
+    value: 88
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 0
+    param: height
+    value: 128
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 0.4
+    param: height
+    value: 60
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 0.8
+    param: height
+    value: 50
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 30
-    seconds: 1.2
+    param: height
+    value: 30
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 104
-    seconds: 1.6
+    param: height
+    value: 104
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 2
+    param: height
+    value: 128
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 0
+    param: height
+    value: 70
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 0.4
+    param: height
+    value: 128
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 0.8
+    param: height
+    value: 110
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 84
-    seconds: 1.2
+    param: height
+    value: 84
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 76
-    seconds: 1.6
+    param: height
+    value: 76
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 2
+    param: height
+    value: 70
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 0
+    param: height
+    value: 50
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 0.4
+    param: height
+    value: 34
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 0.8
+    param: height
+    value: 64
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 60
-    seconds: 1.2
+    param: height
+    value: 60
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 1.6
+    param: height
+    value: 50
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
-    param: size
-    value:
-      - 12
-      - 50
-    seconds: 2
+    param: height
+    value: 50
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 0
+    param: height
+    value: 98
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 0.4
+    param: height
+    value: 58
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 0.8
+    param: height
+    value: 140
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 128
-    seconds: 1.2
+    param: height
+    value: 128
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 1.6
+    param: height
+    value: 110
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 2
+    param: height
+    value: 98
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 0
+    param: height
+    value: 62
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 0.4
+    param: height
+    value: 46
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 0.8
+    param: height
+    value: 40
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 1.2
+    param: height
+    value: 34
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 64
-    seconds: 1.6
+    param: height
+    value: 64
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
-    param: size
-    value:
-      - 12
-      - 62
-    seconds: 2
+    param: height
+    value: 62
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 0
+    param: height
+    value: 34
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 0.4
+    param: height
+    value: 112
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 0.8
+    param: height
+    value: 98
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 58
-    seconds: 1.2
+    param: height
+    value: 58
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 140
-    seconds: 1.6
+    param: height
+    value: 140
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
-    param: size
-    value:
-      - 12
-      - 34
-    seconds: 2
+    param: height
+    value: 34
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 0
+    param: height
+    value: 80
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 0.4
+    param: height
+    value: 70
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 0.8
+    param: height
+    value: 56
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 46
-    seconds: 1.2
+    param: height
+    value: 46
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 40
-    seconds: 1.6
+    param: height
+    value: 40
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 2
+    param: height
+    value: 80
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 0
+    param: height
+    value: 110
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 80
-    seconds: 0.4
+    param: height
+    value: 80
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 120
-    seconds: 0.8
+    param: height
+    value: 120
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 112
-    seconds: 1.2
+    param: height
+    value: 112
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 98
-    seconds: 1.6
+    param: height
+    value: 98
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
-    param: size
-    value:
-      - 12
-      - 110
-    seconds: 2
+    param: height
+    value: 110
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 0
+    param: height
+    value: 56
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 92
-    seconds: 0.4
+    param: height
+    value: 92
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 96
-    seconds: 0.8
+    param: height
+    value: 96
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 70
-    seconds: 1.2
+    param: height
+    value: 70
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 1.6
+    param: height
+    value: 56
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
-    param: size
-    value:
-      - 12
-      - 56
-    seconds: 2
+    param: height
+    value: 56
+    time:
+      seconds: 2
 - command: graphics.list
   params:
     clip: $card.clip

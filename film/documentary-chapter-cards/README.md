@@ -11,10 +11,10 @@ Three chapters of a travel documentary, each opening with a numbered chapter car
 
 | | |
 |---|---|
-| Document | [documentary-chapter-cards.kfilm](documentary-chapter-cards.kfilm) (39 KB) |
+| Document | [documentary-chapter-cards.kfilm](documentary-chapter-cards.kfilm) (44 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 6 video clips; 12 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 41 commands in 79 ms |
+| Built by | `kition-film`: 41 commands in 938 ms |
 
 ## About
 
@@ -29,14 +29,14 @@ fades out before the next one, so the cuts stay clean.
 - `results.list.layers`: `{"count":4}`
 - `results.list.layers.0`: `{"name":"Number","text":"02"}`
 - `results.list.layers.2`: `{"name":"Chapter","text":"The Forest"}`
-- `inspect.sequence.video.0.items`: `{"count":3,"all":{"durationFrames":96}}`
-- `inspect.sequence.video.1.items`: `{"count":3,"all":{"durationFrames":96}}`
-- `inspect.sequence.video.0.items.1`: `{"name":"Misty_Forest.mp4","startFrame":96}`
-- `inspect.sequence.video.1.items.1`: `{"name":"02","startFrame":96}`
-- `inspect.sequence.video.1.items.2`: `{"name":"03","startFrame":192}`
+- `inspect.sequence.video.0.items`: `{"count":3,"all":{"duration":1016064000000}}`
+- `inspect.sequence.video.1.items`: `{"count":3,"all":{"duration":1016064000000}}`
+- `inspect.sequence.video.0.items.1`: `{"name":"Misty_Forest.mp4","start":1016064000000}`
+- `inspect.sequence.video.1.items.1`: `{"name":"02","start":1016064000000}`
+- `inspect.sequence.video.1.items.2`: `{"name":"03","start":2032128000000}`
 - `inspect.sequence.video.1.items.0.effects.3.params`: `{"fill":{"value":false},"stroke":{"value":true}}`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":76204800000,"value":0},{"time":254016000000,"value":100},{"time":812851200000,"value":100},{"time":965260800000,"value":0}]`
-- `inspect.sequence.video.1.items.1.effects.1.params.opacity.keyframes`: `[{"time":1092268800000,"mediaTime":76204800000,"value":0},{"time":1270080000000,"value":100},{"time":1828915200000,"value":100},{"time":1981324800000,"mediaTime":965260800000,"value":0}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":76204800000,"value":0},{"time":254016000000,"value":1},{"time":812851200000,"value":1},{"time":965260800000,"value":0}]`
+- `inspect.sequence.video.1.items.1.effects.1.params.opacity.keyframes`: `[{"time":1092268800000,"mediaTime":76204800000,"value":0},{"time":1270080000000,"value":1},{"time":1828915200000,"value":1},{"time":1981324800000,"mediaTime":965260800000,"value":0}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -58,7 +58,8 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 1016064000000
     audio: false
   as: shot1
@@ -66,7 +67,8 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 9
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     duration: 1016064000000
     audio: false
   as: shot2
@@ -74,7 +76,8 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 7
     track: V1
-    seconds: 8
+    time:
+      seconds: 8
     duration: 1016064000000
     audio: false
   as: shot3
@@ -84,9 +87,10 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 120
       - 470
-    size: 220
+    fontSize: 220
     fontStyle: Bold
-    seconds: 4
+    duration:
+      seconds: 4
     track: 1
     time: 0
   as: card1
@@ -98,10 +102,11 @@ fades out before the next one, so the cuts stay clean.
       name: Number
       fill: false
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Center
-      opacity: 85
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: center
+      opacity: 0.85
 - command: graphics.newText
   params:
     clip: $card1.clip
@@ -109,7 +114,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 520
-    size: 22
+    fontSize: 22
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -118,7 +123,8 @@ fades out before the next one, so the cuts stay clean.
     props:
       name: Kicker
       tracking: 300
-      fill_color: "#ffd27a"
+      fillColor:
+        rgb: "#ffd27a"
 - command: graphics.newText
   params:
     clip: $card1.clip
@@ -126,7 +132,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 124
       - 590
-    size: 64
+    fontSize: 64
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -134,11 +140,12 @@ fades out before the next one, so the cuts stay clean.
     layer: 2
     props:
       name: Chapter
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
-      shadow_opacity: 60
-      shadow_blur: 30
-      shadow_distance: 2
+      shadowOpacity: 0.6
+      shadowBlur: 30
+      shadowDistance: 2
 - command: graphics.newText
   params:
     clip: $card1.clip
@@ -146,52 +153,58 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 630
-    size: 24
+    fontSize: 24
 - command: graphics.set
   params:
     clip: $card1.clip
     layer: 3
     props:
       name: Subtitle
-      fill_color: "#e8edf2"
-      faux_italic: true
+      fillColor:
+        rgb: "#e8edf2"
+      fauxItalic: true
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0.3
+    time:
+      seconds: 0.3
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 1
+    value: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 3.2
+    value: 1
+    time:
+      seconds: 3.2
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 3.8
+    time:
+      seconds: 3.8
 - command: graphics.newText
   params:
     text: "02"
     position:
       - 120
       - 470
-    size: 220
+    fontSize: 220
     fontStyle: Bold
-    seconds: 4
+    duration:
+      seconds: 4
     track: 1
     time: 1016064000000
   as: card2
@@ -203,10 +216,11 @@ fades out before the next one, so the cuts stay clean.
       name: Number
       fill: false
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Center
-      opacity: 85
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: center
+      opacity: 0.85
 - command: graphics.newText
   params:
     clip: $card2.clip
@@ -214,7 +228,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 520
-    size: 22
+    fontSize: 22
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -223,7 +237,8 @@ fades out before the next one, so the cuts stay clean.
     props:
       name: Kicker
       tracking: 300
-      fill_color: "#ffd27a"
+      fillColor:
+        rgb: "#ffd27a"
 - command: graphics.newText
   params:
     clip: $card2.clip
@@ -231,7 +246,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 124
       - 590
-    size: 64
+    fontSize: 64
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -239,11 +254,12 @@ fades out before the next one, so the cuts stay clean.
     layer: 2
     props:
       name: Chapter
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
-      shadow_opacity: 60
-      shadow_blur: 30
-      shadow_distance: 2
+      shadowOpacity: 0.6
+      shadowBlur: 30
+      shadowDistance: 2
 - command: graphics.newText
   params:
     clip: $card2.clip
@@ -251,52 +267,58 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 630
-    size: 24
+    fontSize: 24
 - command: graphics.set
   params:
     clip: $card2.clip
     layer: 3
     props:
       name: Subtitle
-      fill_color: "#e8edf2"
-      faux_italic: true
+      fillColor:
+        rgb: "#e8edf2"
+      fauxItalic: true
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 4.3
+    time:
+      seconds: 4.3
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 5
+    value: 1
+    time:
+      seconds: 5
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 7.2
+    value: 1
+    time:
+      seconds: 7.2
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 7.8
+    time:
+      seconds: 7.8
 - command: graphics.newText
   params:
     text: "03"
     position:
       - 120
       - 470
-    size: 220
+    fontSize: 220
     fontStyle: Bold
-    seconds: 4
+    duration:
+      seconds: 4
     track: 1
     time: 2032128000000
   as: card3
@@ -308,10 +330,11 @@ fades out before the next one, so the cuts stay clean.
       name: Number
       fill: false
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Center
-      opacity: 85
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: center
+      opacity: 0.85
 - command: graphics.newText
   params:
     clip: $card3.clip
@@ -319,7 +342,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 520
-    size: 22
+    fontSize: 22
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -328,7 +351,8 @@ fades out before the next one, so the cuts stay clean.
     props:
       name: Kicker
       tracking: 300
-      fill_color: "#ffd27a"
+      fillColor:
+        rgb: "#ffd27a"
 - command: graphics.newText
   params:
     clip: $card3.clip
@@ -336,7 +360,7 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 124
       - 590
-    size: 64
+    fontSize: 64
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -344,11 +368,12 @@ fades out before the next one, so the cuts stay clean.
     layer: 2
     props:
       name: Chapter
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
-      shadow_opacity: 60
-      shadow_blur: 30
-      shadow_distance: 2
+      shadowOpacity: 0.6
+      shadowBlur: 30
+      shadowDistance: 2
 - command: graphics.newText
   params:
     clip: $card3.clip
@@ -356,43 +381,48 @@ fades out before the next one, so the cuts stay clean.
     position:
       - 128
       - 630
-    size: 24
+    fontSize: 24
 - command: graphics.set
   params:
     clip: $card3.clip
     layer: 3
     props:
       name: Subtitle
-      fill_color: "#e8edf2"
-      faux_italic: true
+      fillColor:
+        rgb: "#e8edf2"
+      fauxItalic: true
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 8.3
+    time:
+      seconds: 8.3
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 9
+    value: 1
+    time:
+      seconds: 9
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 11.2
+    value: 1
+    time:
+      seconds: 11.2
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 11.8
+    time:
+      seconds: 11.8
 - command: graphics.list
   params:
     clip: $card2.clip

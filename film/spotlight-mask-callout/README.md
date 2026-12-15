@@ -11,10 +11,10 @@ A documentary explainer dims and desaturates the frame and keeps one feathered c
 
 | | |
 |---|---|
-| Document | [spotlight-mask-callout.kfilm](spotlight-mask-callout.kfilm) (20 KB) |
+| Document | [spotlight-mask-callout.kfilm](spotlight-mask-callout.kfilm) (23 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 15.0 s; 3 video clips; 3 effects |
 | Features | `film.effects.basics`, `film.color.grade`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 13 commands in 24 ms |
+| Built by | `kition-film`: 13 commands in 94 ms |
 
 ## About
 
@@ -51,7 +51,8 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: dimmed
 - command: effect.apply
@@ -75,7 +76,8 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     item: 8
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: lit
 - command: mask.add
@@ -105,8 +107,9 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
     position:
       - 1380
       - 660
-    size: 46
-    seconds: 15
+    fontSize: 46
+    duration:
+      seconds: 15
     track: 2
     time: 0
   as: caption
@@ -114,10 +117,11 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     clip: $caption.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 120
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: graphics.newText
   params:
@@ -126,13 +130,14 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
     position:
       - 1380
       - 720
-    size: 32
+    fontSize: 32
 - command: graphics.set
   params:
     clip: $caption.clip
     props:
       align: center
-      fill_color: "#f3d9b5"
+      fillColor:
+        rgb: "#f3d9b5"
       shadow: true
 ```
 

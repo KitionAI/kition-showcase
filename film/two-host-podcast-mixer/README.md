@@ -9,10 +9,10 @@ A video podcast's audio mix set in the track mixer, with the two hosts panned ap
 
 | | |
 |---|---|
-| Document | [two-host-podcast-mixer.kfilm](two-host-podcast-mixer.kfilm) (34 KB) |
+| Document | [two-host-podcast-mixer.kfilm](two-host-podcast-mixer.kfilm) (38 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 10.0 s; 2 video clips; 3 audio clips; 10 effects |
 | Features | `film.audio.mixing`, `film.audio.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 36 commands in 29 ms |
+| Built by | `kition-film`: 36 commands in 1148 ms |
 
 ## About
 
@@ -25,15 +25,15 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
 ## Checks
 
 - `results.voices.ref`: `"S1"`
-- `results.mixer.strips.0`: `{"ref":"A1","name":"Host","volumeDb":-1,"pan":-0.35,"output":"S1"}`
-- `results.mixer.strips.1`: `{"ref":"A2","name":"Guest","volumeDb":1.5,"pan":0.35,"output":"S1"}`
-- `results.mixer.strips.2`: `{"ref":"A3","name":"Music","volumeDb":-14,"output":"Mix"}`
+- `results.mixer.strips.0`: `{"ref":"A1","name":"Host","volume":-1,"pan":-0.35,"output":"S1"}`
+- `results.mixer.strips.1`: `{"ref":"A2","name":"Guest","volume":1.5,"pan":0.35,"output":"S1"}`
+- `results.mixer.strips.2`: `{"ref":"A3","name":"Music","volume":-14,"output":"Mix"}`
 - `results.mixer.strips.3`: `{"ref":"S1","name":"Voices","kind":"submix","inserts":{"count":1,"all":{"effect":"dynamics"}}}`
-- `results.mixer.strips.4`: `{"ref":"Mix","inserts":{"count":1,"all":{"effect":"hard_limiter","params":{"max":-1,"boost":2}}}}`
+- `results.mixer.strips.4`: `{"ref":"Mix","inserts":{"count":1,"all":{"effect":"hardLimiter","params":{"max":-1,"boost":2}}}}`
 - `inspect.sequence.audio`: `{"count":3}`
-- `inspect.sequence.audio.0`: `{"name":"Host","volumeDb":-1,"pan":-0.35}`
-- `inspect.sequence.audio.1`: `{"name":"Guest","volumeDb":1.5,"pan":0.35}`
-- `inspect.sequence.audio.2`: `{"name":"Music","volumeDb":-14,"pan":0}`
+- `inspect.sequence.audio.0`: `{"name":"Host","volume":-1,"pan":-0.35}`
+- `inspect.sequence.audio.1`: `{"name":"Guest","volume":1.5,"pan":0.35}`
+- `inspect.sequence.audio.2`: `{"name":"Music","volume":-14,"pan":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,7 +54,8 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 9
     track: A1
-    seconds: 0
+    time:
+      seconds: 0
     video: false
     duration: 2540160000000
   as: host
@@ -62,7 +63,8 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 7
     track: A2
-    seconds: 0
+    time:
+      seconds: 0
     video: false
     duration: 2540160000000
   as: guest
@@ -70,7 +72,8 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 11
     track: A3
-    seconds: 0
+    time:
+      seconds: 0
     video: false
     duration: 2540160000000
   as: music
@@ -78,19 +81,19 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     strip: A1
     name: Host
-    volumeDb: -1
+    volume: -1
     pan: -0.35
 - command: mixer.setStrip
   params:
     strip: A2
     name: Guest
-    volumeDb: 1.5
+    volume: 1.5
     pan: 0.35
 - command: mixer.setStrip
   params:
     strip: A3
     name: Music
-    volumeDb: -14
+    volume: -14
 - command: mixer.addSubmix
   params:
     name: Voices
@@ -111,7 +114,7 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
 - command: mixer.addInsert
   params:
     strip: Mix
-    effect: hard_limiter
+    effect: hardLimiter
   as: limiter
 - command: mixer.setInsert
   params:
@@ -124,22 +127,26 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   as: mixer
 - command: item.newColorMatte
   params:
-    color: "#1f1b2e"
-    seconds: 10
+    color:
+      rgb: "#1f1b2e"
+    duration:
+      seconds: 10
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newText
   params:
     text: THE LONG TABLE · EPISODE 31
     position:
       - 960
       - 170
-    size: 52
-    seconds: 10
+    fontSize: 52
+    duration:
+      seconds: 10
     track: 1
     time: 0
   as: card
@@ -147,40 +154,41 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 220
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 560
-      - 540
-    size:
-      - 640
-      - 420
+    frame:
+      x: 240
+      y: 330
+      width: 640
+      height: 420
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#f2c14e"
-      corner_radius: 36
+      fillColor:
+        rgb: "#f2c14e"
+      cornerRadius: 36
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 1360
-      - 540
-    size:
-      - 640
-      - 420
+    frame:
+      x: 1040
+      y: 330
+      width: 640
+      height: 420
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#7bdff2"
-      corner_radius: 36
+      fillColor:
+        rgb: "#7bdff2"
+      cornerRadius: 36
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -188,14 +196,15 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 290
       - 410
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 300
-      fill_color: "#1f1b2e"
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -203,13 +212,14 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 290
       - 520
-    size: 84
+    fontSize: 84
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
-      fill_color: "#1f1b2e"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -217,12 +227,13 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 290
       - 690
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#1f1b2e"
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -230,14 +241,15 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 1090
       - 410
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 300
-      fill_color: "#1f1b2e"
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -245,13 +257,14 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 1090
       - 520
-    size: 84
+    fontSize: 84
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
-      fill_color: "#1f1b2e"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -259,12 +272,13 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 1090
       - 690
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#1f1b2e"
+      fillColor:
+        rgb: "#1f1b2e"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -272,13 +286,14 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
     position:
       - 960
       - 900
-    size: 32
+    fontSize: 32
 - command: graphics.set
   params:
     clip: $card.clip
     props:
       align: center
-      fill_color: "#b9b2d6"
+      fillColor:
+        rgb: "#b9b2d6"
 ```
 
 </details>

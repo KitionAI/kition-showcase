@@ -11,10 +11,10 @@ A landscape documentary's review cut carries chapter markers for each act, colou
 
 | | |
 |---|---|
-| Document | [documentary-chapter-markers.kfilm](documentary-chapter-markers.kfilm) (21 KB) |
+| Document | [documentary-chapter-markers.kfilm](documentary-chapter-markers.kfilm) (24 KB) |
 | Contents | 1280 × 720 @ 24 fps; 16.0 s; 5 video clips; 4 audio clips; 2 effects; 8 markers |
 | Features | `film.markers.basics`, `film.markers.in-out`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 19 commands in 20 ms |
+| Built by | `kition-film`: 19 commands in 27 ms |
 
 ## About
 
@@ -27,13 +27,13 @@ review. The thumbnail is the opening title over the first act.
 ## Checks
 
 - `inspect.sequence.markers`: `{"count":8}`
-- `inspect.sequence.markers.0`: `{"kind":"Chapter","name":"1. Sea","start":0}`
-- `inspect.sequence.markers.-1`: `{"kind":"Chapter","name":"4. Sky","start":3048192000000}`
-- `inspect.sequence.markers.1`: `{"kind":"Comment","name":"Title too long","color":"Orange"}`
-- `inspect.sequence.markers.3`: `{"kind":"Comment","name":"Horizon tilt","color":"Red","comment":"Level the dunes shot"}`
-- `inspect.sequence.in`: `0`
-- `inspect.sequence.out`: `3037608000000`
-- `inspect.sequence.markers`: `{"any":{"name":"Needs music","color":"Purple","duration":762048000000}}`
+- `inspect.sequence.markers.0`: `{"kind":"chapter","name":"1. Sea","start":0}`
+- `inspect.sequence.markers.-1`: `{"kind":"chapter","name":"4. Sky","start":3048192000000}`
+- `inspect.sequence.markers.1`: `{"kind":"comment","name":"Title too long","color":"mango"}`
+- `inspect.sequence.markers.3`: `{"kind":"comment","name":"Horizon tilt","color":"rose","comment":"Level the dunes shot"}`
+- `inspect.sequence.markIn`: `0`
+- `inspect.sequence.markOut`: `3037608000000`
+- `inspect.sequence.markers`: `{"any":{"name":"Needs music","color":"purple","duration":762048000000}}`
 - `inspect.sequence.video.0.items`: `{"count":4}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -56,7 +56,8 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 508032000000
     duration: 1016064000000
   as: sea
@@ -64,7 +65,8 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 8
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 254016000000
     duration: 1016064000000
   as: sand
@@ -72,7 +74,8 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 9
     track: V1
-    seconds: 8
+    time:
+      seconds: 8
     sourceIn: 254016000000
     duration: 1016064000000
   as: trees
@@ -80,7 +83,8 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 6
     track: V1
-    seconds: 12
+    time:
+      seconds: 12
     sourceIn: 762048000000
     duration: 1016064000000
   as: sky
@@ -90,8 +94,9 @@ review. The thumbnail is the opening title over the first act.
     position:
       - 640
       - 540
-    size: 30
-    seconds: 3.5
+    fontSize: 30
+    duration:
+      seconds: 3.5
     track: 1
     time: 0
   as: title
@@ -101,7 +106,8 @@ review. The thumbnail is the opening title over the first act.
     props:
       align: center
       tracking: 500
-      fill_color: "#ffe2c4"
+      fillColor:
+        rgb: "#ffe2c4"
 - command: graphics.newText
   params:
     clip: $title.clip
@@ -109,74 +115,85 @@ review. The thumbnail is the opening title over the first act.
     position:
       - 640
       - 636
-    size: 96
+    fontSize: 96
   as: headline
 - command: graphics.set
   params:
     clip: $title.clip
     layer: $headline.layer
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: marker.addChapter
   params:
-    seconds: 0
+    time:
+      seconds: 0
     name: 1. Sea
-    color: Forest
+    color: forest
   as: ch1
 - command: marker.addChapter
   params:
-    seconds: 4
+    time:
+      seconds: 4
     name: 2. Sand
-    color: Forest
+    color: forest
   as: ch2
 - command: marker.addChapter
   params:
-    seconds: 8
+    time:
+      seconds: 8
     name: 3. Trees
-    color: Forest
+    color: forest
   as: ch3
 - command: marker.addChapter
   params:
-    seconds: 12
+    time:
+      seconds: 12
     name: 4. Sky
-    color: Forest
+    color: forest
   as: ch4
 - command: marker.add
   params:
     target: program
-    seconds: 1.5
+    time:
+      seconds: 1.5
     name: Title too long
     comment: Hold the title one second less
-    color: Orange
+    color: mango
 - command: marker.add
   params:
     target: program
-    seconds: 5
+    time:
+      seconds: 5
     name: Horizon tilt
     comment: Level the dunes shot
-    color: Red
+    color: rose
 - command: marker.add
   params:
     target: program
-    seconds: 9
+    time:
+      seconds: 9
     name: Wind noise
     comment: Replace with room tone from the location
-    color: Cerulean
+    color: cerulean
 - command: marker.addRange
   params:
-    seconds: 10
-    durationSeconds: 3
+    time:
+      seconds: 10
+    duration:
+      seconds: 3
     name: Needs music
     comment: Swell into the aurora
-    color: Purple
+    color: purple
   as: music
 - command: marker.markIn
   params:
     target: program
-    seconds: 0
+    time:
+      seconds: 0
 - command: marker.markOut
   params:
     target: program

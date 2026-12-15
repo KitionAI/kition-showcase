@@ -11,10 +11,10 @@ A time-lapse sweeps from the afternoon dunes to the aurora night with a clock wi
 
 | | |
 |---|---|
-| Document | [dusk-clock-wipe.kfilm](dusk-clock-wipe.kfilm) (13 KB) |
+| Document | [dusk-clock-wipe.kfilm](dusk-clock-wipe.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 4 commands in 17 ms |
+| Built by | `kition-film`: 4 commands in 217 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ a little past the middle of the sweep.
 - `inspect.sequence.video.0.items`: `{"count":2}`
 - `inspect.sequence.video.0.items.1.name`: `"Aurora_Timelapse.mp4"`
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
-- `inspect.sequence.video.0.transitions.0.effect`: `"clock_wipe"`
+- `inspect.sequence.video.0.transitions.0.effect`: `"clockWipe"`
 - `inspect.sequence.video.0.transitions.0.duration`: `508032000000`
-- `inspect.sequence.video.0.transitions.0.params.border_width`: `{"value":4}`
+- `inspect.sequence.video.0.transitions.0.params.borderWidth`: `{"value":4}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -51,7 +51,8 @@ a little past the middle of the sweep.
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 0
     duration: 1016064000000
   as: outgoing
@@ -59,7 +60,8 @@ a little past the middle of the sweep.
   params:
     item: 6
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 254016000000
     duration: 1016064000000
   as: incoming
@@ -67,11 +69,13 @@ a little past the middle of the sweep.
   params:
     clip: $incoming.clips.0
     edge: in
-    effect: clock_wipe
-    frames: 48
+    effect: clockWipe
+    duration:
+      frames: 48
     params:
-      border_width: 4
-      border_color: "#fff1c9"
+      borderWidth: 4
+      borderColor:
+        rgb: "#fff1c9"
   as: transition
 ```
 

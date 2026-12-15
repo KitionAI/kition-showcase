@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "technical-slate.kfilm",
-    "bytes": 20201,
-    "sha256": "e7e22864cadffe9bdbc8aa1c28a26d0d116acd24fe5efd9cccde374ecd1bc131"
+    "bytes": 14883,
+    "sha256": "ddb4515da2a2586363f8a15122637432264f93247c1043476a5ce05e92ef889e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 6810
   },
   "diagnostics": [],
-  "built_ms": 14
+  "built_ms": 39
 }

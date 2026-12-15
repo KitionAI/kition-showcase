@@ -15,22 +15,22 @@ document: { name: ken-burns-sunset-push.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Chapter Opener, width: 1920, height: 1080, fps: 24, video: 2, audio: 1 } }
-  - { command: timeline.place, params: { item: 5, track: V1, seconds: 0, audio: false }, as: sea }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 100, seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 150, seconds: 6 } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [960, 540], seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [950, 640], seconds: 6 } }
+  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, audio: false }, as: sea }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1, time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1.5, time: { seconds: 6 } } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [960, 540], time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [950, 640], time: { seconds: 6 } } }
   # mediaTime is the clip's own time in ticks (254 016 000 000 per second): 0 and 6 s.
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: scale, mediaTime: 0, interpolation: easeOut } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: scale, mediaTime: 1524096000000, interpolation: easeIn } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: position, mediaTime: 0, interpolation: easeOut } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: position, mediaTime: 1524096000000, interpolation: easeIn } }
-  - { command: graphics.newText, params: { text: CHAPTER THREE, position: [960, 860], size: 40, seconds: 10, track: 1, frame: 24 }, as: card }
-  - { command: graphics.set, params: { clip: $card.clip, props: { align: center, tracking: 500, fill_color: "#ffe7c2", shadow: true } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: The Long Way West, position: [960, 950], size: 84 } }
-  - { command: graphics.set, params: { clip: $card.clip, props: { font_style: Bold, align: center, fill_color: "#ffffff", shadow: true } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, seconds: 1 } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 100, seconds: 2 } }
+  - { command: graphics.newText, params: { text: CHAPTER THREE, position: [960, 860], fontSize: 40, duration: { seconds: 10 }, track: 1, time: { frames: 24 } }, as: card }
+  - { command: graphics.set, params: { clip: $card.clip, props: { align: center, tracking: 500, fillColor: { rgb: "#ffe7c2" }, shadow: true } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: The Long Way West, position: [960, 950], fontSize: 84 } }
+  - { command: graphics.set, params: { clip: $card.clip, props: { fontStyle: Bold, align: center, fillColor: { rgb: "#ffffff" }, shadow: true } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 1 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 2 } } }
 thumbnail: { at: 4 }
 preview: { from: 0, to: 6, fps: 8, max: 400 }
 expected:
@@ -38,10 +38,10 @@ expected:
     values:
       sequence.video.0.items.0.effects.0.effect: motion
       # 0 and 6 s (ticks), easing out of the first key and into the last
-      sequence.video.0.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 100, interpolation: easeOut }, { time: 1524096000000, value: 150, interpolation: easeIn }]
+      sequence.video.0.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 1, interpolation: easeOut }, { time: 1524096000000, value: 1.5, interpolation: easeIn }]
       sequence.video.0.items.0.effects.0.params.position.keyframes: [{ time: 0, value: [960, 540], interpolation: easeOut }, { time: 1524096000000, value: [950, 640], interpolation: easeIn }]
-      sequence.video.1.items.0.startFrame: 24
+      sequence.video.1.items.0.start: 254016000000
       # the card starts at 1 s, so its keys at 1 s and 2 s are 0 s and 1 s of its own time
-      sequence.video.1.items.0.effects.1: { effect: opacity, params: { opacity: { keyframes: [{ time: 254016000000, mediaTime: 0, value: 0 }, { time: 508032000000, mediaTime: 254016000000, value: 100 }] } } }
+      sequence.video.1.items.0.effects.1: { effect: opacity, params: { opacity: { keyframes: [{ time: 254016000000, mediaTime: 0, value: 0 }, { time: 508032000000, mediaTime: 254016000000, value: 1 }] } } }
 diagnostics: []
 since: "2026-11-09"

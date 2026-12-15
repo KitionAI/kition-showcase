@@ -16,32 +16,32 @@ steps:
   # The new document opens with one empty 1920 × 1080 sequence: name it and give it a fourth track.
   - { command: sequence.settings, params: { name: Episode Promo, fps: 30 } }
   - { command: sequence.addTracks, params: { video: 1 } }
-  - { command: item.newColorMatte, params: { color: "#16213e", seconds: 8 }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, seconds: 0 } }
-  - { command: graphics.newText, params: { text: EPISODE 12, position: [180, 470], size: 56, seconds: 8, track: 1, time: 0 }, as: copy }
-  - { command: graphics.set, params: { clip: $copy.clip, props: { font_style: Bold, tracking: 300, fill_color: "#ffc93c" } } }
-  - { command: graphics.newText, params: { clip: $copy.clip, text: The Quiet Hours, position: [180, 600], size: 120 } }
-  - { command: graphics.set, params: { clip: $copy.clip, props: { font_style: Bold, fill_color: "#ffffff" } } }
-  - { command: graphics.newText, params: { clip: $copy.clip, text: out now wherever you listen, position: [180, 680], size: 44 } }
-  - { command: graphics.set, params: { clip: $copy.clip, props: { fill_color: "#aab4d4" } } }
+  - { command: item.newColorMatte, params: { color: { rgb: "#16213e" }, duration: { seconds: 8 } }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
+  - { command: graphics.newText, params: { text: EPISODE 12, position: [180, 470], fontSize: 56, duration: { seconds: 8 }, track: 1, time: 0 }, as: copy }
+  - { command: graphics.set, params: { clip: $copy.clip, props: { fontStyle: Bold, tracking: 300, fillColor: { rgb: "#ffc93c" } } } }
+  - { command: graphics.newText, params: { clip: $copy.clip, text: The Quiet Hours, position: [180, 600], fontSize: 120 } }
+  - { command: graphics.set, params: { clip: $copy.clip, props: { fontStyle: Bold, fillColor: { rgb: "#ffffff" } } } }
+  - { command: graphics.newText, params: { clip: $copy.clip, text: out now wherever you listen, position: [180, 680], fontSize: 44 } }
+  - { command: graphics.set, params: { clip: $copy.clip, props: { fillColor: { rgb: "#aab4d4" } } } }
   # A 16-point starburst around the frame centre: 32 vertices (frame pixels) alternating between
   # radius 235 and 200. Without a position the layer sits at the centre of its points.
-  - { command: graphics.newShape, params: { shape: path, points: [[960, 305], [999, 343.8], [1049.9, 322.9], [1071.1, 373.7], [1126.2, 373.8], [1126.3, 428.9], [1177.1, 450.1], [1156.2, 501], [1195, 540], [1156.2, 579], [1177.1, 629.9], [1126.3, 651.1], [1126.2, 706.2], [1071.1, 706.3], [1049.9, 757.1], [999, 736.2], [960, 775], [921, 736.2], [870.1, 757.1], [848.9, 706.3], [793.8, 706.2], [793.7, 651.1], [742.9, 629.9], [763.8, 579], [725, 540], [763.8, 501], [742.9, 450.1], [793.7, 428.9], [793.8, 373.8], [848.9, 373.7], [870.1, 322.9], [921, 343.8]], seconds: 8, track: 2, time: 0 }, as: badge }
-  - { command: graphics.set, params: { clip: $badge.clip, props: { fill_color: "#ffc93c", stroke: true, stroke_color: "#ffffff", stroke_width: 8 } } }
+  - { command: graphics.newShape, params: { shape: path, points: [[960, 305], [999, 343.8], [1049.9, 322.9], [1071.1, 373.7], [1126.2, 373.8], [1126.3, 428.9], [1177.1, 450.1], [1156.2, 501], [1195, 540], [1156.2, 579], [1177.1, 629.9], [1126.3, 651.1], [1126.2, 706.2], [1071.1, 706.3], [1049.9, 757.1], [999, 736.2], [960, 775], [921, 736.2], [870.1, 757.1], [848.9, 706.3], [793.8, 706.2], [793.7, 651.1], [742.9, 629.9], [763.8, 579], [725, 540], [763.8, 501], [742.9, 450.1], [793.7, 428.9], [793.8, 373.8], [848.9, 373.7], [870.1, 322.9], [921, 343.8]], duration: { seconds: 8 }, track: 2, time: 0 }, as: badge }
+  - { command: graphics.set, params: { clip: $badge.clip, props: { fillColor: { rgb: "#ffc93c" }, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 8 } } }
   - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: position, value: [1440, 540] } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 0, seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 360, seconds: 8 } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 0, seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 118, seconds: 0.4 } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 100, seconds: 0.6 } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 0, time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 360, time: { seconds: 8 } } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 0, time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1.18, time: { seconds: 0.4 } } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1, time: { seconds: 0.6 } } }
   - { command: effect.setInterpolation, params: { clip: $badge.clip, effect: motion, param: scale, mediaTime: 101606400000, interpolation: autoBezier } }
   - { command: effect.setInterpolation, params: { clip: $badge.clip, effect: motion, param: scale, mediaTime: 152409600000, interpolation: easeIn } }
-  - { command: graphics.newText, params: { text: NEW, position: [960, 580], size: 120, seconds: 8, track: 3, time: 0 }, as: label }
-  - { command: graphics.set, params: { clip: $label.clip, props: { font_style: Bold, align: center, tracking: 60, fill_color: "#16213e" } } }
+  - { command: graphics.newText, params: { text: NEW, position: [960, 580], fontSize: 120, duration: { seconds: 8 }, track: 3, time: 0 }, as: label }
+  - { command: graphics.set, params: { clip: $label.clip, props: { fontStyle: Bold, align: center, tracking: 60, fillColor: { rgb: "#16213e" } } } }
   - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: position, value: [1440, 540] } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 0, seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 118, seconds: 0.4 } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 100, seconds: 0.6 } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 0, time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1.18, time: { seconds: 0.4 } } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1, time: { seconds: 0.6 } } }
   - { command: effect.setInterpolation, params: { clip: $label.clip, effect: motion, param: scale, mediaTime: 101606400000, interpolation: autoBezier } }
   - { command: effect.setInterpolation, params: { clip: $label.clip, effect: motion, param: scale, mediaTime: 152409600000, interpolation: easeIn } }
 thumbnail: { at: 1.2 }
@@ -50,14 +50,14 @@ expected:
   - actual: inspect
     values:
       # the starburst sits at the centre of its points, which it keeps relative to that centre
-      sequence.video.2.items.0.effects.3: { effect: graphic_shape, params: { position: { value: [960, 540] }, points: { value: { count: 32 } } } }
+      sequence.video.2.items.0.effects.3: { effect: graphicShape, params: { position: { value: [960, 540] }, points: { value: { count: 32 } } } }
       sequence.video.2.items.0.effects.3.params.points.value.0: [0, -235]
       sequence.video.2.items.0.effects.3.params.points.value.8: [235, 0]
       # one turn over the clip's 8 s (ticks; the last key on its last instant) and a springy pop
       sequence.video.2.items.0.effects.0.params.position.value: [1440, 540]
       sequence.video.2.items.0.effects.0.params.rotation.keyframes: [{ time: 0, value: 0 }, { time: 2032128000000, value: 360 }]
-      sequence.video.2.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 0 }, { time: 101606400000, value: 118, interpolation: autoBezier }, { time: 152409600000, value: 100, interpolation: easeIn }]
+      sequence.video.2.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 0 }, { time: 101606400000, value: 1.18, interpolation: autoBezier }, { time: 152409600000, value: 1, interpolation: easeIn }]
       sequence.video.3.items.0.effects.0.params.rotation.keyframes: []
-      sequence.video.3.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 0 }, { time: 101606400000, value: 118, interpolation: autoBezier }, { time: 152409600000, value: 100, interpolation: easeIn }]
+      sequence.video.3.items.0.effects.0.params.scale.keyframes: [{ time: 0, value: 0 }, { time: 101606400000, value: 1.18, interpolation: autoBezier }, { time: 152409600000, value: 1, interpolation: easeIn }]
 diagnostics: []
 since: "2026-11-09"

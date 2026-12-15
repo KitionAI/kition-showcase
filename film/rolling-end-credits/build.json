@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "rolling-end-credits.kfilm",
-    "bytes": 9454,
-    "sha256": "dab08ad8ee4a5c4bb31e135c9a474ffd24f06f9a1c3d929e3006dea9a20533e0"
+    "bytes": 5317,
+    "sha256": "dd3e7d4384fc7aa47148611e1e5a63bba407d4ce1b34f461d65051b7dfb2dd02"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 120984
   },
   "diagnostics": [],
-  "built_ms": 20
+  "built_ms": 190
 }

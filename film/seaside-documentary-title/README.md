@@ -11,10 +11,10 @@ A two-line documentary title, a serif name over a tracked credit line, sits over
 
 | | |
 |---|---|
-| Document | [seaside-documentary-title.kfilm](seaside-documentary-title.kfilm) (17 KB) |
+| Document | [seaside-documentary-title.kfilm](seaside-documentary-title.kfilm) (20 KB) |
 | Contents | 1280 × 720 @ 24 fps; 18.0 s; 2 video clips; 3 effects; 1 animated effect |
 | Features | `film.graphics.text-basics`, `film.text.add-font` |
-| Built by | `kition-film`: 11 commands in 30 ms |
+| Built by | `kition-film`: 11 commands in 97 ms |
 
 ## About
 
@@ -29,9 +29,9 @@ a second and a half.
 - `results.list.layers.0.text`: `"Between the Tides"`
 - `results.list.layers.1.text`: `"A FILM BY ISLA MORVEN"`
 - `inspect.sequence.video.1.items`: `{"count":1}`
-- `inspect.sequence.video.1.items.0.effects.3.params.font.value`: `"Lora"`
-- `inspect.sequence.video.1.items.0.effects.4.params.font.value`: `"Inter"`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":381024000000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.3.params.fontFamily.value`: `"Lora"`
+- `inspect.sequence.video.1.items.0.effects.4.params.fontFamily.value`: `"Inter"`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":381024000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,7 +53,8 @@ a second and a half.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: graphics.newText
@@ -62,10 +63,11 @@ a second and a half.
     position:
       - 640
       - 534
-    size: 80
-    font: Lora
+    fontSize: 80
+    fontFamily: Lora
     fontStyle: Medium
-    seconds: 8
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: title
@@ -76,10 +78,11 @@ a second and a half.
     props:
       align: center
       tracking: 20
-      fill_color: "#fff4e6"
+      fillColor:
+        rgb: "#fff4e6"
       shadow: true
-      shadow_opacity: 40
-      shadow_blur: 30
+      shadowOpacity: 0.4
+      shadowBlur: 30
 - command: graphics.newText
   params:
     clip: $title.clip
@@ -87,7 +90,7 @@ a second and a half.
     position:
       - 640
       - 604
-    size: 22
+    fontSize: 22
 - command: graphics.set
   params:
     clip: $title.clip
@@ -95,37 +98,40 @@ a second and a half.
     props:
       align: center
       tracking: 420
-      fill_color: "#ffd9a8"
+      fillColor:
+        rgb: "#ffd9a8"
 - command: graphics.newRectangle
   params:
     clip: $title.clip
-    position:
-      - 640
-      - 568
-    size:
-      - 96
-      - 2
+    frame:
+      x: 592
+      y: 567
+      width: 96
+      height: 2
 - command: graphics.set
   params:
     clip: $title.clip
     layer: 2
     props:
       name: Rule
-      fill_color: "#ffd9a8"
+      fillColor:
+        rgb: "#ffd9a8"
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 1.5
+    value: 1
+    time:
+      seconds: 1.5
 - command: graphics.list
   params:
     clip: $title.clip

@@ -12,8 +12,8 @@
   "commands": 20,
   "document": {
     "name": "testimonial-quote-card.kfilm",
-    "bytes": 17176,
-    "sha256": "8956ea442fc5b1acd4a4f8d0b4e2ef7b0511c99f2909ab50e9a61dea08b2b8ed"
+    "bytes": 12680,
+    "sha256": "6f545a40d1f69a40515bd9fb572d9aff3320e987b687a60d89c0c723c91e3178"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 19404
   },
   "diagnostics": [],
-  "built_ms": 44
+  "built_ms": 64
 }

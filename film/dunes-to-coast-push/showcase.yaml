@@ -14,9 +14,9 @@ document: { name: dunes-to-coast-push.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Coast Road, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 8, track: V1, seconds: 0, sourceIn: 254016000000, duration: 1016064000000 }, as: outgoing }
-  - { command: timeline.place, params: { item: 5, track: V1, seconds: 4, sourceIn: 762048000000, duration: 1016064000000 }, as: incoming }
-  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: push, frames: 18, params: { direction: From East, motion_blur: 25 } }, as: transition }
+  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, sourceIn: 254016000000, duration: 1016064000000 }, as: outgoing }
+  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 4 }, sourceIn: 762048000000, duration: 1016064000000 }, as: incoming }
+  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: push, duration: { frames: 18 }, params: { direction: fromEast, motionBlur: 25 } }, as: transition }
 thumbnail: { at: 4 }
 preview: { from: 2.5, to: 5.5, fps: 10, max: 400 }
 expected:
@@ -27,7 +27,7 @@ expected:
       sequence.video.0.transitions: { count: 1 }
       sequence.video.0.transitions.0.effect: push
       sequence.video.0.transitions.0.duration: 190512000000
-      sequence.video.0.transitions.0.params.direction: { value: 1, option: From East }
-      sequence.video.0.transitions.0.params.motion_blur: { value: 25 }
+      sequence.video.0.transitions.0.params.direction: { value: fromEast, option: From East }
+      sequence.video.0.transitions.0.params.motionBlur: { value: 25 }
 diagnostics: []
 since: "2026-11-09"

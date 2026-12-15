@@ -11,10 +11,10 @@ A diagonal split-screen versus card for a local match, with outlined type and a 
 
 | | |
 |---|---|
-| Document | [matchday-versus-split.kfilm](matchday-versus-split.kfilm) (16 KB) |
+| Document | [matchday-versus-split.kfilm](matchday-versus-split.kfilm) (12 KB) |
 | Contents | 1280 × 720 @ 25 fps; 6.0 s; 1 video clip; 6 effects; 5 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 25 commands in 24 ms |
+| Built by | `kition-film`: 25 commands in 104 ms |
 
 ## About
 
@@ -35,7 +35,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
 - `inspect.sequence.video.0.items.0.effects.4.params.position.keyframes`: `[{"time":0,"value":[-760,0]},{"time":152409600000,"value":[0,0]}]`
 - `inspect.sequence.video.0.items.0.effects.6.params`: `{"fill":{"value":false},"stroke":{"value":true}}`
 - `inspect.sequence.video.0.items.0.effects.7.params.stroke2.value`: `true`
-- `inspect.sequence.video.0.items.0.effects.7.params.scale.keyframes`: `[{"time":177811200000,"value":0},{"time":228614400000,"value":130},{"time":266716800000,"value":100}]`
+- `inspect.sequence.video.0.items.0.effects.7.params.scale.keyframes`: `[{"time":177811200000,"value":0},{"time":228614400000,"value":1.3},{"time":266716800000,"value":1}]`
 - `inspect.sequence.video.0.items.0.effects.8.params.background.value`: `true`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -53,13 +53,13 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     fps: 25
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 360
-    size:
-      - 1280
-      - 720
-    seconds: 6
+    frame:
+      x: 0
+      y: 0
+      width: 1280
+      height: 720
+    duration:
+      seconds: 6
     track: 0
     time: 0
   as: card
@@ -69,7 +69,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     layer: 0
     props:
       name: Away Side
-      fill_color: "#b3202f"
+      fillColor:
+        rgb: "#b3202f"
 - command: graphics.newShape
   params:
     clip: $card.clip
@@ -92,12 +93,13 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     layer: 1
     props:
       name: Home Side
-      fill_color: "#0f2a52"
+      fillColor:
+        rgb: "#0f2a52"
       shadow: true
-      shadow_opacity: 60
-      shadow_distance: 0
-      shadow_blur: 50
-      shadow_size: 0
+      shadowOpacity: 0.6
+      shadowDistance: 0
+      shadowBlur: 50
+      shadowSize: 0
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -107,7 +109,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     position:
       - 300
       - 300
-    size: 92
+    fontSize: 92
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -117,11 +119,12 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
       name: Home
       align: center
       leading: -12
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
-      shadow_opacity: 50
-      shadow_distance: 8
-      shadow_blur: 0
+      shadowOpacity: 0.5
+      shadowDistance: 8
+      shadowBlur: 0
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -131,7 +134,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     position:
       - 990
       - 300
-    size: 92
+    fontSize: 92
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -143,9 +146,10 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
       leading: -12
       fill: false
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Center
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: center
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -153,7 +157,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     position:
       - 640
       - 400
-    size: 120
+    fontSize: 120
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -162,13 +166,16 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     props:
       name: Versus
       align: center
-      fill_color: "#ffd23f"
+      fillColor:
+        rgb: "#ffd23f"
       stroke: true
-      stroke_color: "#111111"
-      stroke_width: 8
+      strokeColor:
+        rgb: "#111111"
+      strokeWidth: 8
       stroke2: true
-      stroke2_color: "#ffd23f"
-      stroke2_width: 16
+      stroke2Color:
+        rgb: "#ffd23f"
+      stroke2Width: 16
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -176,7 +183,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     position:
       - 640
       - 640
-    size: 24
+    fontSize: 24
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -186,12 +193,14 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
       name: Fixture
       align: center
       tracking: 120
-      fill_color: "#111111"
+      fillColor:
+        rgb: "#111111"
       background: true
-      background_color: "#ffffff"
-      background_opacity: 100
-      background_size: 16
-      background_radius: 4
+      backgroundColor:
+        rgb: "#ffffff"
+      backgroundOpacity: 1
+      backgroundSize: 16
+      backgroundRadius: 4
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -200,7 +209,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - -760
       - 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -209,7 +219,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 0
       - 0
-    seconds: 0.6
+    time:
+      seconds: 0.6
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -218,7 +229,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - -460
       - 300
-    seconds: 0.1
+    time:
+      seconds: 0.1
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -227,7 +239,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 300
       - 300
-    seconds: 0.7
+    time:
+      seconds: 0.7
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -236,7 +249,8 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 1500
       - 300
-    seconds: 0.1
+    time:
+      seconds: 0.1
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -245,42 +259,48 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 990
       - 300
-    seconds: 0.7
+    time:
+      seconds: 0.7
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
     value: 0
-    seconds: 0.7
+    time:
+      seconds: 0.7
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
-    value: 130
-    seconds: 0.9
+    value: 1.3
+    time:
+      seconds: 0.9
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
-    value: 100
-    seconds: 1.05
+    value: 1
+    time:
+      seconds: 1.05
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 8
     param: opacity
     value: 0
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 8
     param: opacity
-    value: 100
-    seconds: 1.4
+    value: 1
+    time:
+      seconds: 1.4
 - command: graphics.list
   params:
     clip: $card.clip

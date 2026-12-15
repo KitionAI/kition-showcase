@@ -11,10 +11,10 @@ A short film nests its three-shot flashback and its date card into one clip, the
 
 | | |
 |---|---|
-| Document | [nested-flashback-look.kfilm](nested-flashback-look.kfilm) (23 KB) |
+| Document | [nested-flashback-look.kfilm](nested-flashback-look.kfilm) (29 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 3 video clips; 3 audio clips; 2 effects |
 | Features | `film.clip.properties`, `film.sequence.manage`, `film.effects.basics` |
-| Built by | `kition-film`: 12 commands in 17 ms |
+| Built by | `kition-film`: 12 commands in 40 ms |
 
 ## About
 
@@ -28,11 +28,11 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
 
 - `inspect.sequence.video.0.items`: `{"count":3}`
 - `inspect.sequence.video.0.items.1`: `{"name":"Flashback 1998","start":762048000000,"end":2286144000000}`
-- `inspect.sequence.video.0.items.1.effects`: `{"count":5,"any":{"effect":"black_white"}}`
-- `inspect.sequence.video.0.items.1.effects.0.effect`: `"black_white"`
+- `inspect.sequence.video.0.items.1.effects`: `{"count":5,"any":{"effect":"blackWhite"}}`
+- `inspect.sequence.video.0.items.1.effects.0.effect`: `"blackWhite"`
 - `inspect.sequence.video.0.items.1.effects.1.effect`: `"vignette"`
 - `inspect.sequence.video.1.items`: `{"count":0}`
-- `inspect.project.root.children`: `{"any":{"name":"Flashback 1998","type":"Sequence"}}`
+- `inspect.project.root.children`: `{"any":{"name":"Flashback 1998","kind":"sequence"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,7 +54,8 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 254016000000
     duration: 762048000000
   as: city
@@ -62,7 +63,8 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 8
     track: V1
-    seconds: 3
+    time:
+      seconds: 3
     sourceIn: 254016000000
     duration: 508032000000
   as: dunes
@@ -70,7 +72,8 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 5
     track: V1
-    seconds: 5
+    time:
+      seconds: 5
     sourceIn: 1016064000000
     duration: 508032000000
   as: ocean
@@ -78,7 +81,8 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 9
     track: V1
-    seconds: 7
+    time:
+      seconds: 7
     sourceIn: 254016000000
     duration: 508032000000
   as: forest
@@ -86,7 +90,8 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 10
     track: V1
-    seconds: 9
+    time:
+      seconds: 9
     duration: 762048000000
   as: neon
 - command: graphics.newText
@@ -95,8 +100,9 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
     position:
       - 1184
       - 640
-    size: 44
-    seconds: 6
+    fontSize: 44
+    duration:
+      seconds: 6
     track: 1
     time: 762048000000
   as: date
@@ -104,10 +110,11 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     clip: $date.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: right
       tracking: 300
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: timeline.select
   params:
@@ -124,7 +131,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     clips:
       - $nest.clips.0
-    effect: black_white
+    effect: blackWhite
 - command: effect.apply
   params:
     clips:

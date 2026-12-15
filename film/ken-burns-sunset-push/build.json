@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "ken-burns-sunset-push.kfilm",
-    "bytes": 16828,
-    "sha256": "a1b537af1432afcf59970aadb5bca34bc39f1c8b505dc82f5a829bfe0b892aa6"
+    "bytes": 19482,
+    "sha256": "777cc3f31d33627d57c791dad454df55149a06c935724a60c7e3810ab308c6c9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 91314
   },
   "diagnostics": [],
-  "built_ms": 16
+  "built_ms": 345
 }

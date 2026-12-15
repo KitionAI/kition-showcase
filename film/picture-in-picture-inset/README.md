@@ -11,10 +11,10 @@ A second shot slides into the corner as a rounded, bordered inset with a soft dr
 
 | | |
 |---|---|
-| Document | [picture-in-picture-inset.kfilm](picture-in-picture-inset.kfilm) (16 KB) |
+| Document | [picture-in-picture-inset.kfilm](picture-in-picture-inset.kfilm) (18 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 3 video clips; 3 effects; 1 animated effect |
 | Features | `film.effects.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 21 commands in 20 ms |
+| Built by | `kition-film`: 21 commands in 220 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ from the right edge in the first second with an ease-out. A small label names th
 
 ## Checks
 
-- `inspect.sequence.video.1.items.0.effects.0.effect`: `"rounded_crop"`
+- `inspect.sequence.video.1.items.0.effects.0.effect`: `"roundedCrop"`
 - `inspect.sequence.video.1.items.0.effects.0.params`: `{"left":{"value":4},"top":{"value":6},"radius":{"value":70},"border":{"value":10}}`
-- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"drop_shadow","params":{"opacity":{"value":85},"distance":{"value":45}}}`
+- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"dropShadow","params":{"opacity":{"value":0.85},"distance":{"value":45}}}`
 - `inspect.sequence.video.1.items.0.effects.2.effect`: `"motion"`
 - `inspect.sequence.video.1.items.0.effects.2.params.position.keyframes`: `[{"time":0,"value":[2300,760],"interpolation":"easeOut"},{"time":254016000000,"value":[1500,760],"interpolation":"easeIn"}]`
-- `inspect.sequence.video.1.items.0.effects.2.params.scale.value`: `38`
+- `inspect.sequence.video.1.items.0.effects.2.params.scale.value`: `0.38`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,14 +50,16 @@ from the right edge in the first second with an ease-out. A small label names th
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: main
 - command: timeline.place
   params:
     item: 5
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: inset
@@ -65,64 +67,64 @@ from the right edge in the first second with an ease-out. A small label names th
   params:
     clips:
       - $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: left
     value: 4
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: top
     value: 6
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: right
     value: 4
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: bottom
     value: 6
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: radius
     value: 70
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: rounded_crop
+    effect: roundedCrop
     param: border
     value: 10
 - command: effect.apply
   params:
     clips:
       - $inset.clips.0
-    effect: drop_shadow
+    effect: dropShadow
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: drop_shadow
+    effect: dropShadow
     param: opacity
-    value: 85
+    value: 0.85
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: drop_shadow
+    effect: dropShadow
     param: distance
     value: 45
 - command: effect.setParam
   params:
     clip: $inset.clips.0
-    effect: drop_shadow
+    effect: dropShadow
     param: softness
     value: 30
 - command: effect.setParam
@@ -130,7 +132,7 @@ from the right edge in the first second with an ease-out. A small label names th
     clip: $inset.clips.0
     effect: motion
     param: scale
-    value: 38
+    value: 0.38
 - command: effect.setParam
   params:
     clip: $inset.clips.0
@@ -139,7 +141,8 @@ from the right edge in the first second with an ease-out. A small label names th
     value:
       - 2300
       - 760
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $inset.clips.0
@@ -148,7 +151,8 @@ from the right edge in the first second with an ease-out. A small label names th
     value:
       - 1500
       - 760
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setInterpolation
   params:
     clip: $inset.clips.0
@@ -169,19 +173,22 @@ from the right edge in the first second with an ease-out. A small label names th
     position:
       - 1500
       - 540
-    size: 32
-    seconds: 9
+    fontSize: 32
+    duration:
+      seconds: 9
     track: 2
-    frame: 24
+    time:
+      frames: 24
   as: label
 - command: graphics.set
   params:
     clip: $label.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 160
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 ```
 

@@ -16,7 +16,7 @@ prelude: demo-footage
 steps:
   - { command: clip.addMulticam, params: { items: [5, 6, 7, 8], name: Four Angles, method: in, audio: camera1, cameraNames: clip }, as: multicam }
   - { command: sequence.new, params: { name: Festival Recap, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: $multicam.sequence, track: V1, seconds: 0, duration: 2540160000000 }, as: cams }
+  - { command: timeline.place, params: { item: $multicam.sequence, track: V1, time: { seconds: 0 }, duration: 2540160000000 }, as: cams }
   - { command: multicam.switchAngle, params: { camera: 2, clips: [$cams.clips.0], time: 0 }, as: start }
   - { command: multicam.recordStart, params: { time: 0 } }
   - { command: multicam.cut, params: { camera: 1, time: 508032000000 }, as: cut1 }
@@ -41,6 +41,6 @@ expected:
       sequence.video.0.items: { count: 5, all: { name: Four Angles } }
       sequence.video.0.items.2.start: 1016064000000
       sequence.video.0.items.4.end: 2540160000000
-      project.root.children: { any: { name: Four Angles, type: Multi-Camera Source Sequence } }
+      project.root.children: { any: { name: Four Angles, kind: multicamSequence } }
 diagnostics: []
 since: "2026-11-09"

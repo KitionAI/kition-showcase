@@ -12,8 +12,8 @@
   "commands": 19,
   "document": {
     "name": "cinematic-letterbox-title.kfilm",
-    "bytes": 21280,
-    "sha256": "42fc637e87800cd6a5a77b954b16a479b035a45604c39c6afdeb55d719828b03"
+    "bytes": 24056,
+    "sha256": "790c9beacb041de2e3b7b9c406e11f62430873afa64b04e70511dd9449b84992"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 65648
   },
   "diagnostics": [],
-  "built_ms": 31
+  "built_ms": 42
 }

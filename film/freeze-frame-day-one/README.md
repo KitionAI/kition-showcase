@@ -11,10 +11,10 @@ A travel vlog freezes the city drive for two seconds and stamps the day's title 
 
 | | |
 |---|---|
-| Document | [freeze-frame-day-one.kfilm](freeze-frame-day-one.kfilm) (20 KB) |
+| Document | [freeze-frame-day-one.kfilm](freeze-frame-day-one.kfilm) (23 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 4 video clips; 2 audio clips; 3 effects |
 | Features | `film.clip.properties`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 9 commands in 20 ms |
+| Built by | `kition-film`: 9 commands in 34 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ frozen frame with its title.
 
 - `results.hold.duration`: `508032000000`
 - `inspect.sequence.video.0.items`: `{"count":3}`
-- `inspect.sequence.video.0.items.0`: `{"end":635040000000,"frameHold":null}`
+- `inspect.sequence.video.0.items.0`: `{"end":635040000000,"frameHold":{"exists":false}}`
 - `inspect.sequence.video.0.items.1`: `{"start":635040000000,"end":1143072000000,"frameHold":{"mediaTime":889056000000,"holdFilters":false}}`
-- `inspect.sequence.video.0.items.2`: `{"start":1143072000000,"end":2032128000000,"sourceIn":889056000000,"frameHold":null}`
+- `inspect.sequence.video.0.items.2`: `{"start":1143072000000,"end":2032128000000,"sourceIn":889056000000,"frameHold":{"exists":false}}`
 - `inspect.sequence.audio.0.items`: `{"count":2}`
 - `inspect.sequence.duration`: `2032128000000`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -53,7 +53,8 @@ frozen frame with its title.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 254016000000
     duration: 1524096000000
   as: drive
@@ -61,18 +62,19 @@ frozen frame with its title.
   params:
     clip: $drive.clips.0
     time: 635040000000
-    seconds: 2
+    duration:
+      seconds: 2
   as: hold
 - command: graphics.newShape
   params:
     shape: rectangle
-    position:
-      - 640
-      - 590
-    size:
-      - 1280
-      - 260
-    seconds: 2
+    frame:
+      x: 0
+      y: 460
+      width: 1280
+      height: 260
+    duration:
+      seconds: 2
     track: 1
     time: 635040000000
   as: card
@@ -81,8 +83,9 @@ frozen frame with its title.
     clip: $card.clip
     layer: $card.layer
     props:
-      fill_color: "#0b0716"
-      opacity: 92
+      fillColor:
+        rgb: "#0b0716"
+      opacity: 0.92
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -90,16 +93,17 @@ frozen frame with its title.
     position:
       - 96
       - 560
-    size: 40
+    fontSize: 40
   as: kicker
 - command: graphics.set
   params:
     clip: $card.clip
     layer: $kicker.layer
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 400
-      fill_color: "#ffd166"
+      fillColor:
+        rgb: "#ffd166"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -107,15 +111,16 @@ frozen frame with its title.
     position:
       - 92
       - 650
-    size: 96
+    fontSize: 96
   as: headline
 - command: graphics.set
   params:
     clip: $card.clip
     layer: $headline.layer
     props:
-      font_style: Bold
-      fill_color: "#ffffff"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 ```
 

@@ -11,10 +11,10 @@ A travel-map graphic where a marker jumps from town to town on hold keyframes in
 
 | | |
 |---|---|
-| Document | [road-trip-hold-keyframes.kfilm](road-trip-hold-keyframes.kfilm) (25 KB) |
+| Document | [road-trip-hold-keyframes.kfilm](road-trip-hold-keyframes.kfilm) (21 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 6.0 s; 3 video clips; 11 effects; 1 animated effect |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics`, `film.file.new-items` |
-| Built by | `kition-film`: 33 commands in 36 ms |
+| Built by | `kition-film`: 33 commands in 536 ms |
 
 ## About
 
@@ -42,14 +42,17 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     fps: 24
 - command: item.newColorMatte
   params:
-    color: "#efe4cc"
-    seconds: 6
+    color:
+      rgb: "#efe4cc"
+    duration:
+      seconds: 6
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newShape
   params:
     shape: path
@@ -70,7 +73,8 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
         - 412.8
       - - 356.1
         - 755.4
-    seconds: 6
+    duration:
+      seconds: 6
     track: 1
     time: 0
   as: map
@@ -78,63 +82,64 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
   params:
     clip: $map.clip
     props:
-      fill_color: "#c9b48c"
+      fillColor:
+        rgb: "#c9b48c"
 - command: graphics.newEllipse
   params:
     clip: $map.clip
-    position:
-      - 360
-      - 760
-    size:
-      - 36
-      - 36
+    frame:
+      x: 342
+      y: 742
+      width: 36
+      height: 36
 - command: graphics.set
   params:
     clip: $map.clip
     props:
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newEllipse
   params:
     clip: $map.clip
-    position:
-      - 760
-      - 420
-    size:
-      - 36
-      - 36
+    frame:
+      x: 742
+      y: 402
+      width: 36
+      height: 36
 - command: graphics.set
   params:
     clip: $map.clip
     props:
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newEllipse
   params:
     clip: $map.clip
-    position:
-      - 1180
-      - 640
-    size:
-      - 36
-      - 36
+    frame:
+      x: 1162
+      y: 622
+      width: 36
+      height: 36
 - command: graphics.set
   params:
     clip: $map.clip
     props:
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newEllipse
   params:
     clip: $map.clip
-    position:
-      - 1560
-      - 300
-    size:
-      - 36
-      - 36
+    frame:
+      x: 1542
+      y: 282
+      width: 36
+      height: 36
 - command: graphics.set
   params:
     clip: $map.clip
     props:
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newText
   params:
     clip: $map.clip
@@ -142,13 +147,14 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     position:
       - 360
       - 840
-    size: 40
+    fontSize: 40
 - command: graphics.set
   params:
     clip: $map.clip
     props:
       align: center
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newText
   params:
     clip: $map.clip
@@ -156,13 +162,14 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     position:
       - 760
       - 370
-    size: 40
+    fontSize: 40
 - command: graphics.set
   params:
     clip: $map.clip
     props:
       align: center
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newText
   params:
     clip: $map.clip
@@ -170,13 +177,14 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     position:
       - 1180
       - 720
-    size: 40
+    fontSize: 40
 - command: graphics.set
   params:
     clip: $map.clip
     props:
       align: center
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newText
   params:
     clip: $map.clip
@@ -184,13 +192,14 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     position:
       - 1560
       - 250
-    size: 40
+    fontSize: 40
 - command: graphics.set
   params:
     clip: $map.clip
     props:
       align: center
-      fill_color: "#3d5a6c"
+      fillColor:
+        rgb: "#3d5a6c"
 - command: graphics.newText
   params:
     clip: $map.clip
@@ -198,23 +207,24 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     position:
       - 120
       - 140
-    size: 52
+    fontSize: 52
 - command: graphics.set
   params:
     clip: $map.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 200
-      fill_color: "#c8553d"
+      fillColor:
+        rgb: "#c8553d"
 - command: graphics.newEllipse
   params:
-    position:
-      - 960
-      - 540
-    size:
-      - 64
-      - 64
-    seconds: 6
+    frame:
+      x: 928
+      y: 508
+      width: 64
+      height: 64
+    duration:
+      seconds: 6
     track: 2
     time: 0
   as: marker
@@ -222,10 +232,12 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
   params:
     clip: $marker.clip
     props:
-      fill_color: "#c8553d"
+      fillColor:
+        rgb: "#c8553d"
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 8
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 8
       shadow: true
 - command: effect.setParam
   params:
@@ -235,7 +247,8 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 360
       - 760
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -244,7 +257,8 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 760
       - 420
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -253,7 +267,8 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 1180
       - 640
-    seconds: 2
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -262,7 +277,8 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 1560
       - 300
-    seconds: 3
+    time:
+      seconds: 3
 - command: effect.setInterpolation
   params:
     clip: $marker.clip

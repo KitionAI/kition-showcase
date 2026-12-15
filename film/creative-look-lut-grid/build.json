@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "creative-look-lut-grid.kfilm",
-    "bytes": 32922,
-    "sha256": "7957d3d119ec27e55c6396279a4bf313e43e8ce948e5ff80b52ad0252e652f50"
+    "bytes": 38284,
+    "sha256": "a5168da38f91876770a7f75de160bb845e7ce597b5a101da6af790318ddec398"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 28
+  "built_ms": 477
 }

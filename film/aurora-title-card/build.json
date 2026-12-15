@@ -12,8 +12,8 @@
   "commands": 8,
   "document": {
     "name": "aurora-title-card.kfilm",
-    "bytes": 14604,
-    "sha256": "e5c97fd6a4642292282fc722db10f2f6b6c9ae06875a61966c83db9e1f9e426a"
+    "bytes": 17281,
+    "sha256": "5bedef30ec6354c57daca5e0aabc66b2f376dca0ac67fff76dd77c952d1dc3c6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 126702
   },
   "diagnostics": [],
-  "built_ms": 29
+  "built_ms": 31
 }

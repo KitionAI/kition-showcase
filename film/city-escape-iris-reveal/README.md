@@ -11,10 +11,10 @@ A weekend-getaway promo opens a round iris in the middle of the night traffic to
 
 | | |
 |---|---|
-| Document | [city-escape-iris-reveal.kfilm](city-escape-iris-reveal.kfilm) (13 KB) |
+| Document | [city-escape-iris-reveal.kfilm](city-escape-iris-reveal.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 4 commands in 17 ms |
+| Built by | `kition-film`: 4 commands in 21 ms |
 
 ## About
 
@@ -27,10 +27,10 @@ porthole in the city. The thumbnail is the middle of the iris.
 - `inspect.sequence.video.0.items`: `{"count":2}`
 - `inspect.sequence.video.0.items.1.name`: `"Ocean_Sunset.mp4"`
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
-- `inspect.sequence.video.0.transitions.0.effect`: `"iris_round"`
+- `inspect.sequence.video.0.transitions.0.effect`: `"irisRound"`
 - `inspect.sequence.video.0.transitions.0.duration`: `317520000000`
-- `inspect.sequence.video.0.transitions.0.params.border_width`: `{"value":6}`
-- `inspect.sequence.video.0.transitions.0.params.border_color`: `{"value":"#ffd9a0"}`
+- `inspect.sequence.video.0.transitions.0.params.borderWidth`: `{"value":6}`
+- `inspect.sequence.video.0.transitions.0.params.borderColor`: `{"value":{"rgb":"#FFD9A0"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,7 +52,8 @@ porthole in the city. The thumbnail is the middle of the iris.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 0
     duration: 1016064000000
   as: outgoing
@@ -60,7 +61,8 @@ porthole in the city. The thumbnail is the middle of the iris.
   params:
     item: 5
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 508032000000
     duration: 1016064000000
   as: incoming
@@ -68,11 +70,13 @@ porthole in the city. The thumbnail is the middle of the iris.
   params:
     clip: $incoming.clips.0
     edge: in
-    effect: iris_round
-    frames: 30
+    effect: irisRound
+    duration:
+      frames: 30
     params:
-      border_width: 6
-      border_color: "#ffd9a0"
+      borderWidth: 6
+      borderColor:
+        rgb: "#ffd9a0"
   as: transition
 ```
 

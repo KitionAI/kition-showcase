@@ -11,10 +11,10 @@ A forest travelogue carries English subtitles with a Spanish translation underne
 
 | | |
 |---|---|
-| Document | [misty-forest-dual-subtitles.kfilm](misty-forest-dual-subtitles.kfilm) (13 KB) |
+| Document | [misty-forest-dual-subtitles.kfilm](misty-forest-dual-subtitles.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 1 video clip; 1 audio clip |
 | Features | `film.captions.edit`, `film.text.add-font` |
-| Built by | `kition-film`: 13 commands in 45 ms |
+| Built by | `kition-film`: 13 commands in 243 ms |
 
 ## About
 
@@ -30,7 +30,7 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
 - `results.es.label`: `"C2"`
 - `results.list.tracks`: `{"count":2}`
 - `results.list.tracks.0`: `{"name":"English","language":"en","label":"C1"}`
-- `results.list.tracks.0.style`: `{"font":"Lora","background":false}`
+- `results.list.tracks.0.style`: `{"fontFamily":"Lora","background":false}`
 - `results.list.tracks.0.captions`: `{"count":3}`
 - `results.list.tracks.0.captions.1`: `{"text":"These trees have stood here for three hundred years.","start":1016064000000}`
 - `results.list.tracks.1`: `{"name":"Español","language":"es","label":"C2"}`
@@ -57,7 +57,8 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
   as: forest
 - command: caption.newTrack
@@ -69,31 +70,39 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
 - command: caption.setStyle
   params:
     track: $en.track
-    font: Lora
-    size: 42
-    color: "#ffffff"
+    fontFamily: Lora
+    fontSize: 42
+    color:
+      rgb: "#ffffff"
     background: false
     outline: 8
-    outlineColor: "#1b261f"
+    outlineColor:
+      rgb: "#1b261f"
     margin: 0.14
 - command: caption.add
   params:
     track: $en.track
     text: Morning. The mist has not lifted yet.
-    seconds: 0.5
-    durationSeconds: 3
+    time:
+      seconds: 0.5
+    duration:
+      seconds: 3
 - command: caption.add
   params:
     track: $en.track
     text: These trees have stood here for three hundred years.
-    seconds: 4
-    durationSeconds: 2.75
+    time:
+      seconds: 4
+    duration:
+      seconds: 2.75
 - command: caption.add
   params:
     track: $en.track
     text: Walk slowly, and listen to the forest.
-    seconds: 7.25
-    durationSeconds: 2.5
+    time:
+      seconds: 7.25
+    duration:
+      seconds: 2.5
 - command: caption.newTrack
   params:
     format: Subtitle
@@ -103,30 +112,38 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
 - command: caption.setStyle
   params:
     track: $es.track
-    size: 32
-    color: "#e8f0ea"
+    fontSize: 32
+    color:
+      rgb: "#e8f0ea"
     background: false
     outline: 5
-    outlineColor: "#1b261f"
+    outlineColor:
+      rgb: "#1b261f"
     margin: 0.06
 - command: caption.add
   params:
     track: $es.track
     text: Amanece. La niebla aún no se ha levantado.
-    seconds: 0.5
-    durationSeconds: 3
+    time:
+      seconds: 0.5
+    duration:
+      seconds: 3
 - command: caption.add
   params:
     track: $es.track
     text: Estos árboles llevan trescientos años aquí.
-    seconds: 4
-    durationSeconds: 2.75
+    time:
+      seconds: 4
+    duration:
+      seconds: 2.75
 - command: caption.add
   params:
     track: $es.track
     text: Camina despacio y escucha el bosque.
-    seconds: 7.25
-    durationSeconds: 2.5
+    time:
+      seconds: 7.25
+    duration:
+      seconds: 2.5
 - command: caption.list
   as: list
 ```

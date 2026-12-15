@@ -13,9 +13,9 @@ document: { name: city-escape-iris-reveal.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Weekend Escape, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, seconds: 0, sourceIn: 0, duration: 1016064000000 }, as: outgoing }
-  - { command: timeline.place, params: { item: 5, track: V1, seconds: 4, sourceIn: 508032000000, duration: 1016064000000 }, as: incoming }
-  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: iris_round, frames: 30, params: { border_width: 6, border_color: "#ffd9a0" } }, as: transition }
+  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, sourceIn: 0, duration: 1016064000000 }, as: outgoing }
+  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 4 }, sourceIn: 508032000000, duration: 1016064000000 }, as: incoming }
+  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: irisRound, duration: { frames: 30 }, params: { borderWidth: 6, borderColor: { rgb: "#ffd9a0" } } }, as: transition }
 thumbnail: { at: 4 }
 preview: { from: 2.5, to: 5.5, fps: 10, max: 400 }
 expected:
@@ -24,9 +24,9 @@ expected:
       sequence.video.0.items: { count: 2 }
       sequence.video.0.items.1.name: Ocean_Sunset.mp4
       sequence.video.0.transitions: { count: 1 }
-      sequence.video.0.transitions.0.effect: iris_round
+      sequence.video.0.transitions.0.effect: irisRound
       sequence.video.0.transitions.0.duration: 317520000000
-      sequence.video.0.transitions.0.params.border_width: { value: 6 }
-      sequence.video.0.transitions.0.params.border_color: { value: "#ffd9a0" }
+      sequence.video.0.transitions.0.params.borderWidth: { value: 6 }
+      sequence.video.0.transitions.0.params.borderColor: { value: { rgb: "#FFD9A0" } }
 diagnostics: []
 since: "2026-11-09"

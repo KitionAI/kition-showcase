@@ -11,10 +11,10 @@ A channel end screen with two watch-next slots, a round channel badge and a subs
 
 | | |
 |---|---|
-| Document | [end-screen-call-to-action.kfilm](end-screen-call-to-action.kfilm) (29 KB) |
+| Document | [end-screen-call-to-action.kfilm](end-screen-call-to-action.kfilm) (35 KB) |
 | Contents | 1280 × 720 @ 30 fps; 14.0 s; 2 video clips; 11 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.effects.basics` |
-| Built by | `kition-film`: 28 commands in 45 ms |
+| Built by | `kition-film`: 28 commands in 490 ms |
 
 ## About
 
@@ -31,10 +31,10 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
 - `results.list.layers.3`: `{"name":"Slot Right","kind":"Rectangle"}`
 - `results.list.layers.6`: `{"name":"Badge","kind":"Ellipse"}`
 - `results.list.layers.7`: `{"name":"Badge Mark","kind":"Polygon"}`
-- `inspect.sequence.video.0.items.0.effects`: `{"any":{"effect":"gaussian_blur","params":{"blurriness":{"value":36},"repeat_edge":{"value":true}}}}`
-- `inspect.sequence.video.1.items.0.effects.5.params`: `{"stroke":{"value":true},"stroke_type":{"option":"Inner"},"corner_radius":{"value":14}}`
+- `inspect.sequence.video.0.items.0.effects`: `{"any":{"effect":"gaussianBlur","params":{"blurriness":{"value":36},"repeatEdge":{"value":true}}}}`
+- `inspect.sequence.video.1.items.0.effects.5.params`: `{"stroke":{"value":true},"strokeType":{"option":"Inner"},"cornerRadius":{"value":14}}`
 - `inspect.sequence.video.1.items.0.effects.10.params.sides.value`: `3`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":152409600000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":152409600000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -56,35 +56,36 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: effect.apply
   params:
     clips:
       - $footage.clips.0
-    effect: gaussian_blur
+    effect: gaussianBlur
 - command: effect.setParam
   params:
     clip: $footage.clips.0
-    effect: gaussian_blur
+    effect: gaussianBlur
     param: blurriness
     value: 36
 - command: effect.setParam
   params:
     clip: $footage.clips.0
-    effect: gaussian_blur
-    param: repeat_edge
+    effect: gaussianBlur
+    param: repeatEdge
     value: true
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 360
-    size:
-      - 1280
-      - 720
-    seconds: 10
+    frame:
+      x: 0
+      y: 0
+      width: 1280
+      height: 720
+    duration:
+      seconds: 10
     track: 1
     time: 0
   as: card
@@ -94,8 +95,9 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     layer: 0
     props:
       name: Shade
-      fill_color: "#0c0a1a"
-      opacity: 55
+      fillColor:
+        rgb: "#0c0a1a"
+      opacity: 0.55
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -103,7 +105,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     position:
       - 640
       - 132
-    size: 46
+    fontSize: 46
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -113,51 +115,54 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
       name: Heading
       align: center
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 400
-      - 340
-    size:
-      - 416
-      - 234
+    frame:
+      x: 192
+      y: 223
+      width: 416
+      height: 234
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 2
     props:
       name: Slot Left
-      fill_color: "#05040c"
-      opacity: 85
-      corner_radius: 14
+      fillColor:
+        rgb: "#05040c"
+      opacity: 0.85
+      cornerRadius: 14
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Inner
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: inner
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 880
-      - 340
-    size:
-      - 416
-      - 234
+    frame:
+      x: 672
+      y: 223
+      width: 416
+      height: 234
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 3
     props:
       name: Slot Right
-      fill_color: "#05040c"
-      opacity: 85
-      corner_radius: 14
+      fillColor:
+        rgb: "#05040c"
+      opacity: 0.85
+      cornerRadius: 14
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 3
-      stroke_type: Inner
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 3
+      strokeType: inner
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -165,7 +170,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     position:
       - 400
       - 348
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -175,8 +180,9 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
       name: Slot Left Label
       align: center
       tracking: 160
-      fill_color: "#ffffff"
-      opacity: 80
+      fillColor:
+        rgb: "#ffffff"
+      opacity: 0.8
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -184,7 +190,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     position:
       - 880
       - 348
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -194,36 +200,37 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
       name: Slot Right Label
       align: center
       tracking: 160
-      fill_color: "#ffffff"
-      opacity: 80
+      fillColor:
+        rgb: "#ffffff"
+      opacity: 0.8
 - command: graphics.newEllipse
   params:
     clip: $card.clip
-    position:
-      - 452
-      - 568
-    size:
-      - 92
-      - 92
+    frame:
+      x: 406
+      y: 522
+      width: 92
+      height: 92
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 6
     props:
       name: Badge
-      fill_color: "#ff3e7f"
+      fillColor:
+        rgb: "#ff3e7f"
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 4
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 4
 - command: graphics.newPolygon
   params:
     clip: $card.clip
-    position:
-      - 456
-      - 568
-    size:
-      - 38
-      - 38
+    frame:
+      x: 437
+      y: 549
+      width: 38
+      height: 38
     sides: 3
 - command: graphics.set
   params:
@@ -231,7 +238,8 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     layer: 7
     props:
       name: Badge Mark
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       rotation: 90
 - command: graphics.newText
   params:
@@ -240,7 +248,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     position:
       - 522
       - 562
-    size: 30
+    fontSize: 30
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -248,7 +256,8 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     layer: 8
     props:
       name: Prompt
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -256,7 +265,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     position:
       - 522
       - 598
-    size: 20
+    fontSize: 20
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -265,26 +274,30 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     props:
       name: Button
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#ff3e7f"
-      background_opacity: 100
-      background_size: 8
-      background_radius: 6
+      backgroundColor:
+        rgb: "#ff3e7f"
+      backgroundOpacity: 1
+      backgroundSize: 8
+      backgroundRadius: 6
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 0.6
+    value: 1
+    time:
+      seconds: 0.6
 - command: graphics.list
   params:
     clip: $card.clip

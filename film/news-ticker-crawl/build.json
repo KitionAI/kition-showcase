@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "news-ticker-crawl.kfilm",
-    "bytes": 24101,
-    "sha256": "7bbd20b6840433bbf0788a22ae02db3b48a82ce1925ae2fdba1d02e688b09f8d"
+    "bytes": 28008,
+    "sha256": "531f0a20729806c57fc1f364b7324477da29b4f4ca02e98d8474ddff687cc05a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 240570
   },
   "diagnostics": [],
-  "built_ms": 18
+  "built_ms": 808
 }

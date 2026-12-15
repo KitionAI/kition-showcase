@@ -12,8 +12,8 @@
   "commands": 14,
   "document": {
     "name": "vertical-blur-backdrop.kfilm",
-    "bytes": 17399,
-    "sha256": "2db990ffb2edd3e6ec731509d9aa94d3bcce533c7ce86e4278fee42e4187fcbb"
+    "bytes": 20458,
+    "sha256": "59d44f72836fa6f976529f19885582873d894861c068b5a7df92e476769e3c17"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 16364
   },
   "diagnostics": [],
-  "built_ms": 17
+  "built_ms": 401
 }

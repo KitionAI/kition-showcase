@@ -9,10 +9,10 @@ A screen-recording style order card with the customer's name and address pixelat
 
 | | |
 |---|---|
-| Document | [privacy-mosaic-redaction.kfilm](privacy-mosaic-redaction.kfilm) (23 KB) |
+| Document | [privacy-mosaic-redaction.kfilm](privacy-mosaic-redaction.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 8.0 s; 3 video clips; 10 effects |
 | Features | `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 29 commands in 26 ms |
+| Built by | `kition-film`: 29 commands in 86 ms |
 
 ## About
 
@@ -43,23 +43,26 @@ the order number and the items, stays sharp.
     fps: 30
 - command: item.newColorMatte
   params:
-    color: "#dfe5ec"
-    seconds: 8
+    color:
+      rgb: "#dfe5ec"
+    duration:
+      seconds: 8
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 540
-    size:
-      - 1200
-      - 760
-    seconds: 8
+    frame:
+      x: 360
+      y: 160
+      width: 1200
+      height: 760
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: card
@@ -67,22 +70,23 @@ the order number and the items, stays sharp.
   params:
     clip: $card.clip
     props:
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 960
-      - 210
-    size:
-      - 1200
-      - 100
+    frame:
+      x: 360
+      y: 160
+      width: 1200
+      height: 100
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#2f4b7c"
+      fillColor:
+        rgb: "#2f4b7c"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -90,13 +94,14 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 226
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
-      fill_color: "#ffffff"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -104,14 +109,15 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 340
-    size: 28
+    fontSize: 28
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 200
-      fill_color: "#7a8699"
+      fillColor:
+        rgb: "#7a8699"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -119,13 +125,14 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 410
-    size: 52
+    fontSize: 52
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
-      fill_color: "#1d2533"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#1d2533"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -133,12 +140,13 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 476
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#1d2533"
+      fillColor:
+        rgb: "#1d2533"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -146,14 +154,15 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 600
-    size: 28
+    fontSize: 28
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 200
-      fill_color: "#7a8699"
+      fillColor:
+        rgb: "#7a8699"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -161,12 +170,13 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 670
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#1d2533"
+      fillColor:
+        rgb: "#1d2533"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -174,21 +184,24 @@ the order number and the items, stays sharp.
     position:
       - 410
       - 736
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      fill_color: "#1d2533"
+      fillColor:
+        rgb: "#1d2533"
 - command: item.newAdjustmentLayer
   params:
-    seconds: 8
+    duration:
+      seconds: 8
   as: adjustment
 - command: timeline.place
   params:
     item: $adjustment.item
     track: V3
-    seconds: 0
+    time:
+      seconds: 0
   as: blur
 - command: effect.apply
   params:

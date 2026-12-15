@@ -11,10 +11,10 @@ A customer quote in a serif face on a floating card with a shadow, over a warm m
 
 | | |
 |---|---|
-| Document | [testimonial-quote-card.kfilm](testimonial-quote-card.kfilm) (17 KB) |
+| Document | [testimonial-quote-card.kfilm](testimonial-quote-card.kfilm) (12 KB) |
 | Contents | 1280 × 720 @ 24 fps; 6.0 s; 2 video clips; 6 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.file.new-items` |
-| Built by | `kition-film`: 20 commands in 44 ms |
+| Built by | `kition-film`: 20 commands in 64 ms |
 
 ## About
 
@@ -28,11 +28,11 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
 - `results.list.layers`: `{"count":6}`
 - `results.list.layers.2`: `{"name":"Quote","text":{"contains":"first cut finally felt"}}`
 - `results.list.layers.4`: `{"name":"Name","text":"Noor Haddad"}`
-- `inspect.sequence.video.1.items.0.effects.3.params`: `{"corner_radius":{"value":24},"shadow":{"value":true},"shadow_angle":{"value":90},"shadow_distance":{"value":18},"shadow_blur":{"value":60}}`
-- `inspect.sequence.video.1.items.0.effects.5.params.font.value`: `"Lora"`
-- `inspect.sequence.video.1.items.0.effects.7.params`: `{"font":{"value":"Inter"},"font_style":{"value":"Bold"}}`
+- `inspect.sequence.video.1.items.0.effects.3.params`: `{"cornerRadius":{"value":24},"shadow":{"value":true},"shadowAngle":{"value":90},"shadowDistance":{"value":18},"shadowBlur":{"value":60}}`
+- `inspect.sequence.video.1.items.0.effects.5.params.fontFamily.value`: `"Lora"`
+- `inspect.sequence.video.1.items.0.effects.7.params`: `{"fontFamily":{"value":"Inter"},"fontStyle":{"value":"Bold"}}`
 - `inspect.sequence.video.1.items.0.effects.0.params.position.keyframes`: `[{"time":0,"value":[640,390]},{"time":177811200000,"value":[640,360]}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":177811200000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":177811200000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -49,23 +49,26 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     fps: 24
 - command: item.newColorMatte
   params:
-    color: "#e9dccb"
-    seconds: 6
+    color:
+      rgb: "#e9dccb"
+    duration:
+      seconds: 6
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 360
-    size:
-      - 760
-      - 450
-    seconds: 6
+    frame:
+      x: 260
+      y: 135
+      width: 760
+      height: 450
+    duration:
+      seconds: 6
     track: 1
     time: 0
   as: card
@@ -75,14 +78,16 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     layer: 0
     props:
       name: Card
-      fill_color: "#fffaf3"
-      corner_radius: 24
+      fillColor:
+        rgb: "#fffaf3"
+      cornerRadius: 24
       shadow: true
-      shadow_color: "#6b4a2b"
-      shadow_opacity: 35
-      shadow_blur: 60
-      shadow_distance: 18
-      shadow_angle: 90
+      shadowColor:
+        rgb: "#6b4a2b"
+      shadowOpacity: 0.35
+      shadowBlur: 60
+      shadowDistance: 18
+      shadowAngle: 90
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -90,15 +95,16 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     position:
       - 318
       - 330
-    size: 220
-    font: Lora
+    fontSize: 220
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 1
     props:
       name: Mark
-      fill_color: "#d9623b"
+      fillColor:
+        rgb: "#d9623b"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -109,32 +115,33 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     position:
       - 378
       - 296
-    size: 40
-    font: Lora
+    fontSize: 40
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 2
     props:
       name: Quote
-      fill_color: "#2b2420"
+      fillColor:
+        rgb: "#2b2420"
       leading: 14
 - command: graphics.newRectangle
   params:
     clip: $card.clip
-    position:
-      - 402
-      - 478
-    size:
-      - 48
-      - 3
+    frame:
+      x: 378
+      y: 476.5
+      width: 48
+      height: 3
 - command: graphics.set
   params:
     clip: $card.clip
     layer: 3
     props:
       name: Rule
-      fill_color: "#d9623b"
+      fillColor:
+        rgb: "#d9623b"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -142,7 +149,7 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     position:
       - 378
       - 520
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -150,7 +157,8 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     layer: 4
     props:
       name: Name
-      fill_color: "#2b2420"
+      fillColor:
+        rgb: "#2b2420"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -158,7 +166,7 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     position:
       - 378
       - 552
-    size: 17
+    fontSize: 17
 - command: graphics.set
   params:
     clip: $card.clip
@@ -166,7 +174,8 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     props:
       name: Role
       tracking: 160
-      fill_color: "#8a7563"
+      fillColor:
+        rgb: "#8a7563"
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -175,7 +184,8 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     value:
       - 640
       - 390
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -184,21 +194,24 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     value:
       - 640
       - 360
-    seconds: 0.7
+    time:
+      seconds: 0.7
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 0.7
+    value: 1
+    time:
+      seconds: 0.7
 - command: graphics.list
   params:
     clip: $card.clip

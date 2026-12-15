@@ -12,8 +12,8 @@
   "commands": 19,
   "document": {
     "name": "interview-lower-third.kfilm",
-    "bytes": 20106,
-    "sha256": "cd2a813cb05fc6fc6a4e7e04c3c80ccef945b46692beb94712ba572b5f7dbcf7"
+    "bytes": 23370,
+    "sha256": "3fe5374fbe2864001b08521b6e9923ee638be955d96746f0659a452c56f17933"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 43990
   },
   "diagnostics": [],
-  "built_ms": 37
+  "built_ms": 118
 }

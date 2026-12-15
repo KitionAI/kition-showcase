@@ -12,8 +12,8 @@
   "commands": 10,
   "document": {
     "name": "rough-cut-with-a-hole.kfilm",
-    "bytes": 16686,
-    "sha256": "bda776bb06c3c224168d45094bd68299a7c1e974eda162042fe8ffecf917dedb"
+    "bytes": 18188,
+    "sha256": "81f5f8cb7a4f8924f5d2123b5d85a13e319315bb157c16bdd9e213a4bf0c741d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -35,14 +35,14 @@
         "command": "clip.enable",
         "params": {
           "clips": [
-            62
+            71
           ]
         }
       },
       "message": "Clip \"Neon_Loop.mov\" on Video 2 is disabled: it neither shows nor plays.",
       "severity": "info",
       "target": {
-        "path": "sequence:52/clip:62"
+        "path": "sequence:61/clip:71"
       }
     },
     {
@@ -57,9 +57,9 @@
       "message": "Video 1 has 2 s of black between \"Desert_Dunes.mp4\" and \"Misty_Forest.mp4\" at 8 s.",
       "severity": "info",
       "target": {
-        "path": "sequence:52/clip:60"
+        "path": "sequence:61/clip:69"
       }
     }
   ],
-  "built_ms": 17
+  "built_ms": 26
 }

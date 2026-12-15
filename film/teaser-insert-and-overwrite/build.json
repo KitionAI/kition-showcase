@@ -12,8 +12,8 @@
   "commands": 14,
   "document": {
     "name": "teaser-insert-and-overwrite.kfilm",
-    "bytes": 17172,
-    "sha256": "5421998746cea8efbea907593fc4fd62eb32899ac5a40718fe88e393e35541c6"
+    "bytes": 18980,
+    "sha256": "1f0ef625ba08c7ae42158f26196469315c220301756fb677ca00ec6fbaf6cb09"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 117176
   },
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 33
 }

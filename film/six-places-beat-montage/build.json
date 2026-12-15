@@ -12,8 +12,8 @@
   "commands": 21,
   "document": {
     "name": "six-places-beat-montage.kfilm",
-    "bytes": 21378,
-    "sha256": "3d3e809aab6d42e55a77f288f7c330218e53c449a9b6851bec112e9aa51fa1a2"
+    "bytes": 23984,
+    "sha256": "bb620e0cfe40446ffb34af832fcc607d8d3c196fbd0b35d2f81a6d80beffd522"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 133508
   },
   "diagnostics": [],
-  "built_ms": 29
+  "built_ms": 52
 }

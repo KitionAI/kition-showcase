@@ -12,8 +12,8 @@
   "commands": 19,
   "document": {
     "name": "documentary-chapter-markers.kfilm",
-    "bytes": 21920,
-    "sha256": "399329244fd7df7ec395baea2bdc8b568841ddffe183481bdb5231f9e54f87f0"
+    "bytes": 24160,
+    "sha256": "dd632d1dbb00c7938efd6bbb240b19df57f3f94f62433af58258f1dd78dd7a62"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 102246
   },
   "diagnostics": [],
-  "built_ms": 20
+  "built_ms": 27
 }

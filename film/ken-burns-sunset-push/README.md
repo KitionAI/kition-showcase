@@ -11,10 +11,10 @@ A slow eased push-in that drifts the sun to the centre of frame, the Ken Burns m
 
 | | |
 |---|---|
-| Document | [ken-burns-sunset-push.kfilm](ken-burns-sunset-push.kfilm) (16 KB) |
+| Document | [ken-burns-sunset-push.kfilm](ken-burns-sunset-push.kfilm) (19 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 18.0 s; 2 video clips; 2 effects; 2 animated effects |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 16 commands in 16 ms |
+| Built by | `kition-film`: 16 commands in 345 ms |
 
 ## About
 
@@ -26,10 +26,10 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
 ## Checks
 
 - `inspect.sequence.video.0.items.0.effects.0.effect`: `"motion"`
-- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":100,"interpolation":"easeOut"},{"time":1524096000000,"value":150,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":1,"interpolation":"easeOut"},{"time":1524096000000,"value":1.5,"interpolation":"easeIn"}]`
 - `inspect.sequence.video.0.items.0.effects.0.params.position.keyframes`: `[{"time":0,"value":[960,540],"interpolation":"easeOut"},{"time":1524096000000,"value":[950,640],"interpolation":"easeIn"}]`
-- `inspect.sequence.video.1.items.0.startFrame`: `24`
-- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"opacity","params":{"opacity":{"keyframes":[{"time":254016000000,"mediaTime":0,"value":0},{"time":508032000000,"mediaTime":254016000000,"value":100}]}}}`
+- `inspect.sequence.video.1.items.0.start`: `254016000000`
+- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"opacity","params":{"opacity":{"keyframes":[{"time":254016000000,"mediaTime":0,"value":0},{"time":508032000000,"mediaTime":254016000000,"value":1}]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,7 +50,8 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: sea
 - command: effect.setParam
@@ -58,15 +59,17 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     clip: $sea.clips.0
     effect: motion
     param: scale
-    value: 100
-    seconds: 0
+    value: 1
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
     effect: motion
     param: scale
-    value: 150
-    seconds: 6
+    value: 1.5
+    time:
+      seconds: 6
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -75,7 +78,8 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     value:
       - 960
       - 540
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -84,7 +88,8 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     value:
       - 950
       - 640
-    seconds: 6
+    time:
+      seconds: 6
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -119,10 +124,12 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     position:
       - 960
       - 860
-    size: 40
-    seconds: 10
+    fontSize: 40
+    duration:
+      seconds: 10
     track: 1
-    frame: 24
+    time:
+      frames: 24
   as: card
 - command: graphics.set
   params:
@@ -130,7 +137,8 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     props:
       align: center
       tracking: 500
-      fill_color: "#ffe7c2"
+      fillColor:
+        rgb: "#ffe7c2"
       shadow: true
 - command: graphics.newText
   params:
@@ -139,14 +147,15 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     position:
       - 960
       - 950
-    size: 84
+    fontSize: 84
 - command: graphics.set
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: effect.setParam
   params:
@@ -154,14 +163,16 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     effect: opacity
     param: opacity
     value: 0
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 2
+    value: 1
+    time:
+      seconds: 2
 ```
 
 </details>

@@ -17,15 +17,15 @@ document: { name: rough-cut-with-a-hole.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Rough Cut 3, width: 1280, height: 720, fps: 24, video: 2, audio: 2 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, seconds: 0, sourceIn: 508032000000, duration: 1016064000000 }, as: ocean }
-  - { command: timeline.place, params: { item: 8, track: V1, seconds: 4, sourceIn: 254016000000, duration: 1016064000000 }, as: dunes }
-  - { command: timeline.place, params: { item: 9, track: V1, seconds: 10, sourceIn: 254016000000, duration: 1016064000000 }, as: forest }
-  - { command: timeline.place, params: { item: 10, track: V2, seconds: 10.5, duration: 762048000000, audio: false }, as: altTake }
+  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 508032000000, duration: 1016064000000 }, as: ocean }
+  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 4 }, sourceIn: 254016000000, duration: 1016064000000 }, as: dunes }
+  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 10 }, sourceIn: 254016000000, duration: 1016064000000 }, as: forest }
+  - { command: timeline.place, params: { item: 10, track: V2, time: { seconds: 10.5 }, duration: 762048000000, audio: false }, as: altTake }
   - { command: clip.enable, params: { clips: [$altTake.clips.0] } }
-  - { command: timeline.place, params: { item: 11, track: A2, seconds: 0, duration: 3556224000000 }, as: guide }
+  - { command: timeline.place, params: { item: 11, track: A2, time: { seconds: 0 }, duration: 3556224000000 }, as: guide }
   - { command: timeline.setTrack, params: { track: A2, name: Guide, muted: true, locked: true } }
-  - { command: marker.add, params: { target: program, seconds: 8, durationSeconds: 2, name: Pickup shot, comment: Wide of the dunes at dusk goes here, color: Red } }
-  - { command: marker.add, params: { target: program, seconds: 10.5, name: Alt take?, comment: Director to choose between forest and neon, color: Yellow } }
+  - { command: marker.add, params: { target: program, time: { seconds: 8 }, duration: { seconds: 2 }, name: Pickup shot, comment: Wide of the dunes at dusk goes here, color: rose } }
+  - { command: marker.add, params: { target: program, time: { seconds: 10.5 }, name: Alt take?, comment: Director to choose between forest and neon, color: yellow } }
 thumbnail: { at: 2 }
 preview: { from: 6, to: 12, fps: 5, max: 400 }
 expected:
@@ -38,6 +38,6 @@ expected:
       sequence.video.1.items.0: { name: Neon_Loop.mov, enabled: false }
       sequence.audio.1: { name: Guide, muted: true, locked: true }
       sequence.audio.1.items.0.name: Ambient_Score.wav
-      sequence.markers: { count: 2, any: { name: Pickup shot, color: Red, start: 2032128000000, duration: 508032000000 } }
+      sequence.markers: { count: 2, any: { name: Pickup shot, color: rose, start: 2032128000000, duration: 508032000000 } }
 diagnostics: [film.gap, film.disabled-clip]
 since: "2026-11-09"

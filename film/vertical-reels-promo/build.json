@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "vertical-reels-promo.kfilm",
-    "bytes": 26442,
-    "sha256": "c193cbf795ad5eab67e41999888e283f407f0aaeccc4381f5cbac894ac1a398c"
+    "bytes": 30701,
+    "sha256": "2b190c39866f76a9036724647746785061d91dd828153db1715715ba5048f804"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 113572
   },
   "diagnostics": [],
-  "built_ms": 56
+  "built_ms": 452
 }

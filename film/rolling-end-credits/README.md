@@ -11,10 +11,10 @@ Centered end credits roll up over a dark matte, starting and ending off screen.
 
 | | |
 |---|---|
-| Document | [rolling-end-credits.kfilm](rolling-end-credits.kfilm) (9 KB) |
+| Document | [rolling-end-credits.kfilm](rolling-end-credits.kfilm) (5 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 1 effect |
 | Features | `film.graphics.titles`, `film.file.new-items` |
-| Built by | `kition-film`: 18 commands in 20 ms |
+| Built by | `kition-film`: 18 commands in 190 ms |
 
 ## About
 
@@ -32,7 +32,7 @@ below the frame and ends above it, so the text needs no position keyframes.
 - `results.list.layers.0.styles`: `{"count":11}`
 - `results.list.layers.0.quad.0.1`: `{"min":720}`
 - `inspect.sequence.name`: `"End Credits"`
-- `inspect.sequence.settings.frame_rate`: `{"num":24,"den":1}`
+- `inspect.sequence.settings.frameRate`: `{"num":24,"den":1}`
 - `inspect.sequence.video.0.items`: `{"count":1}`
 - `inspect.sequence.video.1.items`: `{"count":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -52,14 +52,17 @@ below the frame and ends above it, so the text needs no position keyframes.
   as: sequence
 - command: item.newColorMatte
   params:
-    color: "#0d1117"
-    seconds: 12
+    color:
+      rgb: "#0d1117"
+    duration:
+      seconds: 12
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
   as: background
 - command: graphics.newText
   params:
@@ -102,8 +105,9 @@ below the frame and ends above it, so the text needs no position keyframes.
     position:
       - 640
       - 120
-    size: 34
-    seconds: 12
+    fontSize: 34
+    duration:
+      seconds: 12
     track: 1
     time: 0
   as: credits
@@ -113,7 +117,8 @@ below the frame and ends above it, so the text needs no position keyframes.
     layer: 0
     props:
       align: center
-      fill_color: "#ece8de"
+      fillColor:
+        rgb: "#ece8de"
       leading: 16
 - command: graphics.setCharStyle
   params:
@@ -122,10 +127,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 0
     end: 19
     style:
-      size: 52
+      fontSize: 52
       fontStyle: Bold
       tracking: 160
-      color: "#f4c76a"
+      fill:
+        rgb: "#f4c76a"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -133,10 +139,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 22
     end: 33
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -144,10 +151,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 47
     end: 57
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -155,10 +163,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 86
     end: 97
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -166,10 +175,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 127
     end: 150
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -177,10 +187,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 165
     end: 171
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -188,10 +199,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 192
     end: 209
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -199,10 +211,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 224
     end: 238
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -210,10 +223,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 262
     end: 274
     style:
-      size: 22
+      fontSize: 22
       tracking: 140
-      caps: all caps
-      color: "#8a94a6"
+      caps: allCaps
+      fill:
+        rgb: "#8a94a6"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -221,9 +235,10 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 296
     end: 339
     style:
-      size: 24
-      italic: true
-      color: "#b7bfcc"
+      fontSize: 24
+      fauxItalic: true
+      fill:
+        rgb: "#b7bfcc"
 - command: graphics.setCharStyle
   params:
     clip: $credits.clip
@@ -231,10 +246,11 @@ below the frame and ends above it, so the text needs no position keyframes.
     start: 342
     end: 360
     style:
-      size: 26
+      fontSize: 26
       fontStyle: Bold
       tracking: 60
-      color: "#f4c76a"
+      fill:
+        rgb: "#f4c76a"
 - command: graphics.setRoll
   params:
     clip: $credits.clip

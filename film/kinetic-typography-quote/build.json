@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "kinetic-typography-quote.kfilm",
-    "bytes": 15023,
-    "sha256": "ee6fa773540b1d1800ddc531bc1e7f0adc36be1885b7c63b909c4995099f9b90"
+    "bytes": 9143,
+    "sha256": "451ed2166b1ed57a5ce73d4fbbf72006548cb414427ac4783bbdd146c8587214"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 25802
   },
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 401
 }

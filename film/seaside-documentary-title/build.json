@@ -12,8 +12,8 @@
   "commands": 11,
   "document": {
     "name": "seaside-documentary-title.kfilm",
-    "bytes": 17786,
-    "sha256": "00c6cc107c471e5dac2dd558a875ab9e4e65c866975bdbfb934da769399a50b4"
+    "bytes": 20963,
+    "sha256": "34edf74f6e34239904845a28cc7b0d5b5d22de2e7e23cbf3b5ee82a4fc17a597"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 63980
   },
   "diagnostics": [],
-  "built_ms": 30
+  "built_ms": 97
 }

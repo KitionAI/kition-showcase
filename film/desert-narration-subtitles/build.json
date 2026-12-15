@@ -12,8 +12,8 @@
   "commands": 9,
   "document": {
     "name": "desert-narration-subtitles.kfilm",
-    "bytes": 12505,
-    "sha256": "31540c7b63d1e81bf17e8c2f1cecab91f3afa01ea1f975903f699721c3149256"
+    "bytes": 15328,
+    "sha256": "b50cf08819b3f7573e78bbbf97ebbeeb727b2925d5e0eae68210436f96014d36"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 111950
   },
   "diagnostics": [],
-  "built_ms": 13
+  "built_ms": 78
 }

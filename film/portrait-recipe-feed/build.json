@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "portrait-recipe-feed.kfilm",
-    "bytes": 18994,
-    "sha256": "b3aebbf69725030358981d4b05d24a99c6ebd12cd4bcd717830e2ceac80a6f0e"
+    "bytes": 14425,
+    "sha256": "9d08b0c4df01b08274bcca3425c594d39d995157ff9399c0cc0d994aed2d6dde"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 12230
   },
   "diagnostics": [],
-  "built_ms": 18
+  "built_ms": 714
 }

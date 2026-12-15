@@ -11,10 +11,10 @@ A travel vlog pushes the desert out of frame to the left as the coastline slides
 
 | | |
 |---|---|
-| Document | [dunes-to-coast-push.kfilm](dunes-to-coast-push.kfilm) (13 KB) |
+| Document | [dunes-to-coast-push.kfilm](dunes-to-coast-push.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 4 commands in 21 ms |
+| Built by | `kition-film`: 4 commands in 135 ms |
 
 ## About
 
@@ -30,8 +30,8 @@ in the middle of the frame.
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
 - `inspect.sequence.video.0.transitions.0.effect`: `"push"`
 - `inspect.sequence.video.0.transitions.0.duration`: `190512000000`
-- `inspect.sequence.video.0.transitions.0.params.direction`: `{"value":1,"option":"From East"}`
-- `inspect.sequence.video.0.transitions.0.params.motion_blur`: `{"value":25}`
+- `inspect.sequence.video.0.transitions.0.params.direction`: `{"value":"fromEast","option":"From East"}`
+- `inspect.sequence.video.0.transitions.0.params.motionBlur`: `{"value":25}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,7 +53,8 @@ in the middle of the frame.
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 254016000000
     duration: 1016064000000
   as: outgoing
@@ -61,7 +62,8 @@ in the middle of the frame.
   params:
     item: 5
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 762048000000
     duration: 1016064000000
   as: incoming
@@ -70,10 +72,11 @@ in the middle of the frame.
     clip: $incoming.clips.0
     edge: in
     effect: push
-    frames: 18
+    duration:
+      frames: 18
     params:
-      direction: From East
-      motion_blur: 25
+      direction: fromEast
+      motionBlur: 25
   as: transition
 ```
 

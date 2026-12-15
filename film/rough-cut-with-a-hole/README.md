@@ -11,10 +11,10 @@ A rough cut handed over mid-edit, with a hole waiting for a pickup shot, a disab
 
 | | |
 |---|---|
-| Document | [rough-cut-with-a-hole.kfilm](rough-cut-with-a-hole.kfilm) (16 KB) |
+| Document | [rough-cut-with-a-hole.kfilm](rough-cut-with-a-hole.kfilm) (18 KB) |
 | Contents | 1280 × 720 @ 24 fps; 14.0 s; 4 video clips; 4 audio clips; 2 markers |
 | Features | `film.timeline.basics`, `film.timeline.edit`, `film.clip.properties`, `film.markers.basics` |
-| Built by | `kition-film`: 10 commands in 17 ms |
+| Built by | `kition-film`: 10 commands in 26 ms |
 
 ## About
 
@@ -35,7 +35,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
 - `inspect.sequence.video.1.items.0`: `{"name":"Neon_Loop.mov","enabled":false}`
 - `inspect.sequence.audio.1`: `{"name":"Guide","muted":true,"locked":true}`
 - `inspect.sequence.audio.1.items.0.name`: `"Ambient_Score.wav"`
-- `inspect.sequence.markers`: `{"count":2,"any":{"name":"Pickup shot","color":"Red","start":2032128000000,"duration":508032000000}}`
+- `inspect.sequence.markers`: `{"count":2,"any":{"name":"Pickup shot","color":"rose","start":2032128000000,"duration":508032000000}}`
 - diagnostics: `film.gap`, `film.disabled-clip`
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -57,7 +57,8 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 508032000000
     duration: 1016064000000
   as: ocean
@@ -65,7 +66,8 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 8
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 254016000000
     duration: 1016064000000
   as: dunes
@@ -73,7 +75,8 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 9
     track: V1
-    seconds: 10
+    time:
+      seconds: 10
     sourceIn: 254016000000
     duration: 1016064000000
   as: forest
@@ -81,7 +84,8 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 10
     track: V2
-    seconds: 10.5
+    time:
+      seconds: 10.5
     duration: 762048000000
     audio: false
   as: altTake
@@ -93,7 +97,8 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 11
     track: A2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 3556224000000
   as: guide
 - command: timeline.setTrack
@@ -105,18 +110,21 @@ hole and under the disabled take, where only the forest on Video 1 shows.
 - command: marker.add
   params:
     target: program
-    seconds: 8
-    durationSeconds: 2
+    time:
+      seconds: 8
+    duration:
+      seconds: 2
     name: Pickup shot
     comment: Wide of the dunes at dusk goes here
-    color: Red
+    color: rose
 - command: marker.add
   params:
     target: program
-    seconds: 10.5
+    time:
+      seconds: 10.5
     name: Alt take?
     comment: Director to choose between forest and neon
-    color: Yellow
+    color: yellow
 ```
 
 </details>

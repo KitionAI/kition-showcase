@@ -11,10 +11,10 @@ A misty forest turned into a grainy black-and-white film frame with extra contra
 
 | | |
 |---|---|
-| Document | [black-white-film-look.kfilm](black-white-film-look.kfilm) (18 KB) |
+| Document | [black-white-film-look.kfilm](black-white-film-look.kfilm) (21 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 2 video clips; 7 effects |
 | Features | `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 16 commands in 23 ms |
+| Built by | `kition-film`: 16 commands in 191 ms |
 
 ## About
 
@@ -25,13 +25,13 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
 ## Checks
 
 - `inspect.sequence.video.0.items.0.effects`: `{"count":7}`
-- `inspect.sequence.video.0.items.0.effects.0.effect`: `"black_white"`
+- `inspect.sequence.video.0.items.0.effects.0.effect`: `"blackWhite"`
 - `inspect.sequence.video.0.items.0.effects.1.params.contrast.value`: `25`
 - `inspect.sequence.video.0.items.0.effects.2.params.amount.value`: `30`
 - `inspect.sequence.video.0.items.0.effects.2.params.color.value`: `false`
 - `inspect.sequence.video.0.items.0.effects.3`: `{"effect":"vignette","params":{"amount":{"value":-45}}}`
-- `inspect.sequence.video.1.items.0.effects.4.params`: `{"font":{"value":"Lora"},"font_style":{"value":"Bold"}}`
-- `inspect.sequence.video.1.items.0.effects.5.params`: `{"font":{"value":"Lora"},"font_style":{"value":"Italic"}}`
+- `inspect.sequence.video.1.items.0.effects.4.params`: `{"fontFamily":{"value":"Lora"},"fontStyle":{"value":"Bold"}}`
+- `inspect.sequence.video.1.items.0.effects.5.params`: `{"fontFamily":{"value":"Lora"},"fontStyle":{"value":"Italic"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,23 +52,24 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: forest
 - command: effect.apply
   params:
     clips:
       - $forest.clips.0
-    effect: black_white
+    effect: blackWhite
 - command: effect.apply
   params:
     clips:
       - $forest.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
 - command: effect.setParam
   params:
     clip: $forest.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
     param: contrast
     value: 25
 - command: effect.apply
@@ -101,13 +102,13 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
     value: -45
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 520
-    size:
-      - 1100
-      - 300
-    seconds: 12
+    frame:
+      x: 410
+      y: 370
+      width: 1100
+      height: 300
+    duration:
+      seconds: 12
     track: 1
     time: 0
   as: title
@@ -115,8 +116,9 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
   params:
     clip: $title.clip
     props:
-      fill_color: "#0d0d0d"
-      opacity: 78
+      fillColor:
+        rgb: "#0d0d0d"
+      opacity: 0.78
 - command: graphics.newText
   params:
     clip: $title.clip
@@ -124,16 +126,17 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
     position:
       - 960
       - 530
-    size: 120
-    font: Lora
+    fontSize: 120
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 60
-      fill_color: "#f4f1ea"
+      fillColor:
+        rgb: "#f4f1ea"
 - command: graphics.newText
   params:
     clip: $title.clip
@@ -141,15 +144,16 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
     position:
       - 960
       - 610
-    size: 48
-    font: Lora
+    fontSize: 48
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $title.clip
     props:
-      font_style: Italic
+      fontStyle: Italic
       align: center
-      fill_color: "#cfcac0"
+      fillColor:
+        rgb: "#cfcac0"
 ```
 
 </details>

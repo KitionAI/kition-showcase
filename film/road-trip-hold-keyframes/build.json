@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "road-trip-hold-keyframes.kfilm",
-    "bytes": 26045,
-    "sha256": "13bffebfa781195f3a34f64a4b167b31e76f0b2b2b3872bd3d65dd905d7157d2"
+    "bytes": 21770,
+    "sha256": "07d2f750cdbddf0f2ba80b3b32e885b108ceb3a7fb36dafeb728989eade007f7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 3500
   },
   "diagnostics": [],
-  "built_ms": 36
+  "built_ms": 536
 }

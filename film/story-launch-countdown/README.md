@@ -11,10 +11,10 @@ A 9:16 story counts down three, two, one with Source Text keyframes before a pro
 
 | | |
 |---|---|
-| Document | [story-launch-countdown.kfilm](story-launch-countdown.kfilm) (27 KB) |
+| Document | [story-launch-countdown.kfilm](story-launch-countdown.kfilm) (29 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 10.0 s; 2 video clips; 7 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes`, `film.clip.properties` |
-| Built by | `kition-film`: 34 commands in 62 ms |
+| Built by | `kition-film`: 34 commands in 1058 ms |
 
 ## About
 
@@ -34,8 +34,8 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
 - `inspect.sequence.settings.width`: `1080`
 - `inspect.sequence.settings.height`: `1920`
 - `inspect.sequence.video.1.items.0.effects.6.params.text.keyframes`: `[{"time":0,"value":"3","interpolation":"hold"},{"time":254016000000,"value":"2","interpolation":"hold"},{"time":508032000000,"value":"1","interpolation":"hold"},{"time":762048000000,"value":"","interpolation":"hold"}]`
-- `inspect.sequence.video.1.items.0.effects.5.params.scale.keyframes`: `[{"time":0,"value":112},{"time":76204800000,"value":100},{"time":254016000000,"value":112},{"time":330220800000,"value":100},{"time":508032000000,"value":112},{"time":584236800000,"value":100},{"time":762048000000,"value":125},{"time":838252800000,"value":100}]`
-- `inspect.sequence.video.1.items.0.effects.7.params.opacity.keyframes`: `[{"time":762048000000,"value":0},{"time":787449600000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.5.params.scale.keyframes`: `[{"time":0,"value":1.12},{"time":76204800000,"value":1},{"time":254016000000,"value":1.12},{"time":330220800000,"value":1},{"time":508032000000,"value":1.12},{"time":584236800000,"value":1},{"time":762048000000,"value":1.25},{"time":838252800000,"value":1}]`
+- `inspect.sequence.video.1.items.0.effects.7.params.opacity.keyframes`: `[{"time":762048000000,"value":0},{"time":787449600000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -57,7 +57,8 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
   params:
     item: 10
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -66,13 +67,13 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
       - $footage.clips.0
 - command: graphics.newRectangle
   params:
-    position:
-      - 540
-      - 960
-    size:
-      - 1080
-      - 1920
-    seconds: 5
+    frame:
+      x: 0
+      y: 0
+      width: 1080
+      height: 1920
+    duration:
+      seconds: 5
     track: 1
     time: 0
   as: story
@@ -82,8 +83,9 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     layer: 0
     props:
       name: Shade
-      fill_color: "#120a24"
-      opacity: 88
+      fillColor:
+        rgb: "#120a24"
+      opacity: 0.88
 - command: graphics.newText
   params:
     clip: $story.clip
@@ -91,7 +93,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     position:
       - 540
       - 520
-    size: 44
+    fontSize: 44
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -101,21 +103,22 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
       name: Tag
       align: center
       tracking: 200
-      fill_color: "#120a24"
+      fillColor:
+        rgb: "#120a24"
       background: true
-      background_color: "#c6ff4d"
-      background_opacity: 100
-      background_size: 24
-      background_radius: 40
+      backgroundColor:
+        rgb: "#c6ff4d"
+      backgroundOpacity: 1
+      backgroundSize: 24
+      backgroundRadius: 40
 - command: graphics.newEllipse
   params:
     clip: $story.clip
-    position:
-      - 540
-      - 960
-    size:
-      - 600
-      - 600
+    frame:
+      x: 240
+      y: 660
+      width: 600
+      height: 600
 - command: graphics.set
   params:
     clip: $story.clip
@@ -124,9 +127,10 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
       name: Ring
       fill: false
       stroke: true
-      stroke_color: "#c6ff4d"
-      stroke_width: 10
-      stroke_type: Center
+      strokeColor:
+        rgb: "#c6ff4d"
+      strokeWidth: 10
+      strokeType: center
 - command: graphics.newText
   params:
     clip: $story.clip
@@ -134,7 +138,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     position:
       - 540
       - 1125
-    size: 460
+    fontSize: 460
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -143,7 +147,8 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     props:
       name: Count
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $story.clip
@@ -153,7 +158,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     position:
       - 540
       - 942
-    size: 170
+    fontSize: 170
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -163,7 +168,8 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
       name: Live
       align: center
       leading: -20
-      fill_color: "#c6ff4d"
+      fillColor:
+        rgb: "#c6ff4d"
       opacity: 0
 - command: graphics.newText
   params:
@@ -172,7 +178,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     position:
       - 540
       - 1420
-    size: 48
+    fontSize: 48
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -181,7 +187,8 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     props:
       name: Shop
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $story.clip
@@ -189,7 +196,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     position:
       - 540
       - 1490
-    size: 38
+    fontSize: 38
 - command: graphics.set
   params:
     clip: $story.clip
@@ -197,119 +204,136 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     props:
       name: Prompt
       align: center
-      fill_color: "#cbbfe6"
+      fillColor:
+        rgb: "#cbbfe6"
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: "3"
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: "2"
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: "1"
-    seconds: 2
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: ""
-    seconds: 3
+    time:
+      seconds: 3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: opacity
     value: 0
-    seconds: 3
+    time:
+      seconds: 3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: opacity
-    value: 100
-    seconds: 3.1
+    value: 1
+    time:
+      seconds: 3.1
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: scale
-    value: 140
-    seconds: 3
+    value: 1.4
+    time:
+      seconds: 3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: scale
-    value: 100
-    seconds: 3.3
+    value: 1
+    time:
+      seconds: 3.3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 112
-    seconds: 0
+    value: 1.12
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 0.3
+    value: 1
+    time:
+      seconds: 0.3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 112
-    seconds: 1
+    value: 1.12
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 1.3
+    value: 1
+    time:
+      seconds: 1.3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 112
-    seconds: 2
+    value: 1.12
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 2.3
+    value: 1
+    time:
+      seconds: 2.3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 125
-    seconds: 3
+    value: 1.25
+    time:
+      seconds: 3
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 3.3
+    value: 1
+    time:
+      seconds: 3.3
 - command: graphics.list
   params:
     clip: $story.clip

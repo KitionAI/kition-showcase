@@ -11,10 +11,10 @@ Black bars crop a 16:9 frame to 2.39:1 for a widescreen film title over the dune
 
 | | |
 |---|---|
-| Document | [cinematic-letterbox-title.kfilm](cinematic-letterbox-title.kfilm) (21 KB) |
+| Document | [cinematic-letterbox-title.kfilm](cinematic-letterbox-title.kfilm) (23 KB) |
 | Contents | 1280 × 720 @ 24 fps; 15.0 s; 3 video clips; 4 effects; 4 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes` |
-| Built by | `kition-film`: 19 commands in 31 ms |
+| Built by | `kition-film`: 19 commands in 42 ms |
 
 ## About
 
@@ -29,11 +29,11 @@ over the dunes while the footage pushes in slowly.
 - `results.list.layers.0`: `{"name":"Title","text":"THE LONG CROSSING"}`
 - `results.list.layers.0.quad.0.0`: `{"min":0}`
 - `results.list.layers.0.quad.2.0`: `{"max":1280}`
-- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":100},{"time":2032128000000,"value":108}]`
-- `inspect.sequence.video.2.items.0.effects.3.params.size.value`: `[1280,92]`
+- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":1},{"time":2032128000000,"value":1.08}]`
+- `inspect.sequence.video.2.items.0.effects.3.params`: `{"width":{"value":1280},"height":{"value":92}}`
 - `inspect.sequence.video.2.items.0.effects.3.params.position.keyframes`: `[{"time":0,"value":[640,-46]},{"time":254016000000,"value":[640,46]}]`
 - `inspect.sequence.video.2.items.0.effects.4.params.position.keyframes`: `[{"time":0,"value":[640,766]},{"time":254016000000,"value":[640,674]}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":254016000000,"value":0},{"time":635040000000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":254016000000,"value":0},{"time":635040000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -55,7 +55,8 @@ over the dunes while the footage pushes in slowly.
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: effect.setParam
@@ -63,24 +64,27 @@ over the dunes while the footage pushes in slowly.
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 100
-    seconds: 0
+    value: 1
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 108
-    seconds: 8
+    value: 1.08
+    time:
+      seconds: 8
 - command: graphics.newText
   params:
     text: THE LONG CROSSING
     position:
       - 640
       - 372
-    size: 64
+    fontSize: 64
     fontStyle: Medium
-    seconds: 8
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: title
@@ -92,13 +96,15 @@ over the dunes while the footage pushes in slowly.
       name: Title
       align: center
       tracking: 320
-      fill_color: "#fff6ea"
+      fillColor:
+        rgb: "#fff6ea"
       shadow: true
-      shadow_color: "#3a1a05"
-      shadow_opacity: 70
-      shadow_blur: 50
-      shadow_size: 8
-      shadow_distance: 0
+      shadowColor:
+        rgb: "#3a1a05"
+      shadowOpacity: 0.7
+      shadowBlur: 50
+      shadowSize: 8
+      shadowDistance: 0
 - command: graphics.newText
   params:
     clip: $title.clip
@@ -106,7 +112,7 @@ over the dunes while the footage pushes in slowly.
     position:
       - 640
       - 422
-    size: 20
+    fontSize: 20
 - command: graphics.set
   params:
     clip: $title.clip
@@ -115,22 +121,24 @@ over the dunes while the footage pushes in slowly.
       name: Tagline
       align: center
       tracking: 360
-      fill_color: "#fff1dc"
+      fillColor:
+        rgb: "#fff1dc"
       shadow: true
-      shadow_color: "#3a1a05"
-      shadow_opacity: 70
-      shadow_blur: 30
-      shadow_size: 4
-      shadow_distance: 0
+      shadowColor:
+        rgb: "#3a1a05"
+      shadowOpacity: 0.7
+      shadowBlur: 30
+      shadowSize: 4
+      shadowDistance: 0
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 46
-    size:
-      - 1280
-      - 92
-    seconds: 8
+    frame:
+      x: 0
+      y: 0
+      width: 1280
+      height: 92
+    duration:
+      seconds: 8
     track: 2
     time: 0
   as: bars
@@ -140,23 +148,24 @@ over the dunes while the footage pushes in slowly.
     layer: 0
     props:
       name: Top Bar
-      fill_color: "#000000"
+      fillColor:
+        rgb: "#000000"
 - command: graphics.newRectangle
   params:
     clip: $bars.clip
-    position:
-      - 640
-      - 674
-    size:
-      - 1280
-      - 92
+    frame:
+      x: 0
+      y: 628
+      width: 1280
+      height: 92
 - command: graphics.set
   params:
     clip: $bars.clip
     layer: 1
     props:
       name: Bottom Bar
-      fill_color: "#000000"
+      fillColor:
+        rgb: "#000000"
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -165,7 +174,8 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - -46
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -174,7 +184,8 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 46
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -183,7 +194,8 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 766
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -192,21 +204,24 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 674
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 2.5
+    value: 1
+    time:
+      seconds: 2.5
 - command: graphics.list
   params:
     clip: $title.clip

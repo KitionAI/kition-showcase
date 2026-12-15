@@ -12,8 +12,8 @@
   "commands": 12,
   "document": {
     "name": "chapter-break-dip-to-black.kfilm",
-    "bytes": 18720,
-    "sha256": "791183de8cc1ca6728fa0aebf9e3537568e15ad0b25bec7fd300db64317838de"
+    "bytes": 21474,
+    "sha256": "4f93b7eee03b6c4440d0cbf50ce604707e38d602d28faf8ec24bf5628b8132e1"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 140910
   },
   "diagnostics": [],
-  "built_ms": 29
+  "built_ms": 112
 }

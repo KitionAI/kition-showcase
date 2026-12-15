@@ -11,10 +11,10 @@ A documentary leaves the city at night through a two-second dip to black and com
 
 | | |
 |---|---|
-| Document | [chapter-break-dip-to-black.kfilm](chapter-break-dip-to-black.kfilm) (18 KB) |
+| Document | [chapter-break-dip-to-black.kfilm](chapter-break-dip-to-black.kfilm) (21 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 3 video clips; 2 audio clips; 2 effects; 1 animated effect; 1 transition |
 | Features | `film.transitions.basics`, `film.graphics.text-basics`, `film.effects.keyframes` |
-| Built by | `kition-film`: 12 commands in 29 ms |
+| Built by | `kition-film`: 12 commands in 112 ms |
 
 ## About
 
@@ -28,11 +28,11 @@ coming up out of black.
 
 - `inspect.sequence.video.0.items`: `{"count":2}`
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
-- `inspect.sequence.video.0.transitions.0.effect`: `"dip_to_black"`
+- `inspect.sequence.video.0.transitions.0.effect`: `"dipToBlack"`
 - `inspect.sequence.video.0.transitions.0.duration`: `508032000000`
 - `inspect.sequence.video.0.transitions.0.start`: `1270080000000`
 - `inspect.sequence.video.1.items`: `{"count":1}`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":1397088000000,"mediaTime":0,"value":0},{"time":1574899200000,"value":100},{"time":2387750400000,"value":100},{"time":2540160000000,"value":0}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":1397088000000,"mediaTime":0,"value":0},{"time":1574899200000,"value":1},{"time":2387750400000,"value":1},{"time":2540160000000,"value":0}]`
 - `results.dip.transition`: `{"exists":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -55,14 +55,16 @@ coming up out of black.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 1524096000000
   as: city
 - command: timeline.place
   params:
     item: 8
     track: V1
-    seconds: 6
+    time:
+      seconds: 6
     sourceIn: 508032000000
     duration: 1524096000000
   as: desert
@@ -70,8 +72,9 @@ coming up out of black.
   params:
     clip: $desert.clips.0
     edge: in
-    effect: dip_to_black
-    frames: 48
+    effect: dipToBlack
+    duration:
+      frames: 48
   as: dip
 - command: graphics.newText
   params:
@@ -79,8 +82,9 @@ coming up out of black.
     position:
       - 640
       - 318
-    size: 30
-    seconds: 4.5
+    fontSize: 30
+    duration:
+      seconds: 4.5
     track: 1
     time: 1397088000000
   as: card
@@ -88,10 +92,11 @@ coming up out of black.
   params:
     clip: $card.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 400
-      fill_color: "#e8d3b0"
+      fillColor:
+        rgb: "#e8d3b0"
 - command: graphics.newText
   params:
     clip: $card.clip
@@ -99,17 +104,18 @@ coming up out of black.
     position:
       - 640
       - 410
-    size: 92
+    fontSize: 92
   as: headline
 - command: graphics.set
   params:
     clip: $card.clip
     layer: $headline.layer
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 20
-      fill_color: "#fffaf0"
+      fillColor:
+        rgb: "#fffaf0"
       shadow: true
 - command: effect.setParam
   params:
@@ -117,28 +123,32 @@ coming up out of black.
     effect: opacity
     param: opacity
     value: 0
-    seconds: 5.5
+    time:
+      seconds: 5.5
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 6.2
+    value: 1
+    time:
+      seconds: 6.2
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 9.4
+    value: 1
+    time:
+      seconds: 9.4
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 10
+    time:
+      seconds: 10
 ```
 
 </details>

@@ -11,10 +11,10 @@ An opening title fades in over a moving aurora, with a slow push-in on the foota
 
 | | |
 |---|---|
-| Document | [aurora-title-card.kfilm](aurora-title-card.kfilm) (14 KB) |
+| Document | [aurora-title-card.kfilm](aurora-title-card.kfilm) (17 KB) |
 | Contents | 1280 × 720 @ 24 fps; 16.0 s; 2 video clips; 1 effect; 2 animated effects |
 | Features | `film.graphics.text-basics`, `film.effects.keyframes`, `film.timeline.basics` |
-| Built by | `kition-film`: 8 commands in 29 ms |
+| Built by | `kition-film`: 8 commands in 31 ms |
 
 ## About
 
@@ -28,8 +28,8 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
 - `inspect.sequence.settings.width`: `1280`
 - `inspect.sequence.video.0.items`: `{"count":1}`
 - `inspect.sequence.video.1.items`: `{"count":1}`
-- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":100},{"time":1016064000000,"value":112}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":254016000000,"value":100}]`
+- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":1},{"time":1016064000000,"value":1.12}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":254016000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -51,7 +51,8 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
   params:
     item: 6
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: effect.setParam
@@ -59,23 +60,26 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 100
-    seconds: 0
+    value: 1
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 112
-    seconds: 4
+    value: 1.12
+    time:
+      seconds: 4
 - command: graphics.newText
   params:
     text: NORTHERN LIGHTS
     position:
       - 640
       - 380
-    size: 96
-    seconds: 4
+    fontSize: 96
+    duration:
+      seconds: 4
     track: 1
     time: 0
   as: title
@@ -83,10 +87,11 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 120
-      fill_color: "#f2f7ff"
+      fillColor:
+        rgb: "#f2f7ff"
       shadow: true
 - command: effect.setParam
   params:
@@ -94,14 +99,16 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 1
+    value: 1
+    time:
+      seconds: 1
 ```
 
 </details>

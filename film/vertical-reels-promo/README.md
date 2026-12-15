@@ -11,10 +11,10 @@ A 9:16 night-market promo for short-video feeds, with footage filled to the tall
 
 | | |
 |---|---|
-| Document | [vertical-reels-promo.kfilm](vertical-reels-promo.kfilm) (26 KB) |
+| Document | [vertical-reels-promo.kfilm](vertical-reels-promo.kfilm) (30 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 14.0 s; 3 video clips; 7 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.clip.properties`, `film.effects.keyframes` |
-| Built by | `kition-film`: 22 commands in 56 ms |
+| Built by | `kition-film`: 22 commands in 452 ms |
 
 ## About
 
@@ -33,10 +33,10 @@ The headline lands with a quick scale-down while the copy fades in.
 - `results.list.layers.4`: `{"name":"Button","kind":"Rectangle"}`
 - `inspect.sequence.settings.width`: `1080`
 - `inspect.sequence.settings.height`: `1920`
-- `inspect.sequence.settings.frame_rate`: `{"num":30,"den":1}`
-- `inspect.sequence.video.0.items.0.effects.0.params.scale.value`: `{"approx":177.778,"tol":0.001}`
-- `inspect.sequence.video.2.items.0.effects.4.params.scale.keyframes`: `[{"time":0,"value":125},{"time":152409600000,"value":100}]`
-- `inspect.sequence.video.2.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":100}]`
+- `inspect.sequence.settings.frameRate`: `{"num":30,"den":1}`
+- `inspect.sequence.video.0.items.0.effects.0.params.scale.value`: `{"approx":1.77778,"tol":0.00001}`
+- `inspect.sequence.video.2.items.0.effects.4.params.scale.keyframes`: `[{"time":0,"value":1.25},{"time":152409600000,"value":1}]`
+- `inspect.sequence.video.2.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -58,7 +58,8 @@ The headline lands with a quick scale-down while the copy fades in.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -67,13 +68,13 @@ The headline lands with a quick scale-down while the copy fades in.
       - $footage.clips.0
 - command: graphics.newRectangle
   params:
-    position:
-      - 540
-      - 960
-    size:
-      - 1080
-      - 1920
-    seconds: 8
+    frame:
+      x: 0
+      y: 0
+      width: 1080
+      height: 1920
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: shade
@@ -83,17 +84,19 @@ The headline lands with a quick scale-down while the copy fades in.
     layer: 0
     props:
       name: Shade
-      fill_color: "#0b0820"
-      opacity: 45
+      fillColor:
+        rgb: "#0b0820"
+      opacity: 0.45
 - command: graphics.newText
   params:
     text: THIS FRIDAY
     position:
       - 540
       - 640
-    size: 44
+    fontSize: 44
     fontStyle: Bold
-    seconds: 8
+    duration:
+      seconds: 8
     track: 2
     time: 0
   as: copy
@@ -105,12 +108,14 @@ The headline lands with a quick scale-down while the copy fades in.
       name: Tag
       align: center
       tracking: 160
-      fill_color: "#0b0820"
+      fillColor:
+        rgb: "#0b0820"
       background: true
-      background_color: "#ffd166"
-      background_opacity: 100
-      background_size: 22
-      background_radius: 34
+      backgroundColor:
+        rgb: "#ffd166"
+      backgroundOpacity: 1
+      backgroundSize: 22
+      backgroundRadius: 34
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -120,7 +125,7 @@ The headline lands with a quick scale-down while the copy fades in.
     position:
       - 540
       - 880
-    size: 200
+    fontSize: 200
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -130,9 +135,10 @@ The headline lands with a quick scale-down while the copy fades in.
       name: Headline
       align: center
       leading: -30
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
-      shadow_opacity: 50
+      shadowOpacity: 0.5
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -140,7 +146,7 @@ The headline lands with a quick scale-down while the copy fades in.
     position:
       - 540
       - 1240
-    size: 46
+    fontSize: 46
 - command: graphics.set
   params:
     clip: $copy.clip
@@ -148,7 +154,8 @@ The headline lands with a quick scale-down while the copy fades in.
     props:
       name: Details
       align: center
-      fill_color: "#f2e9ff"
+      fillColor:
+        rgb: "#f2e9ff"
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -156,7 +163,7 @@ The headline lands with a quick scale-down while the copy fades in.
     position:
       - 540
       - 1310
-    size: 46
+    fontSize: 46
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -165,24 +172,25 @@ The headline lands with a quick scale-down while the copy fades in.
     props:
       name: Where
       align: center
-      fill_color: "#ffd166"
+      fillColor:
+        rgb: "#ffd166"
 - command: graphics.newRectangle
   params:
     clip: $copy.clip
-    position:
-      - 540
-      - 1460
-    size:
-      - 420
-      - 96
+    frame:
+      x: 330
+      y: 1412
+      width: 420
+      height: 96
 - command: graphics.set
   params:
     clip: $copy.clip
     layer: 4
     props:
       name: Button
-      fill_color: "#ff4d8d"
-      corner_radius: 48
+      fillColor:
+        rgb: "#ff4d8d"
+      cornerRadius: 48
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -190,7 +198,7 @@ The headline lands with a quick scale-down while the copy fades in.
     position:
       - 540
       - 1474
-    size: 38
+    fontSize: 38
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -200,35 +208,40 @@ The headline lands with a quick scale-down while the copy fades in.
       name: Button Label
       align: center
       tracking: 80
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 0.4
+    value: 1
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: 4
     param: scale
-    value: 125
-    seconds: 0
+    value: 1.25
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: 4
     param: scale
-    value: 100
-    seconds: 0.6
+    value: 1
+    time:
+      seconds: 0.6
 - command: graphics.list
   params:
     clip: $copy.clip

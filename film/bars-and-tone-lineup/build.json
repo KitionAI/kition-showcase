@@ -12,8 +12,8 @@
   "commands": 15,
   "document": {
     "name": "bars-and-tone-lineup.kfilm",
-    "bytes": 16007,
-    "sha256": "4f979d7940b950fb36a9a17ea8278255699e795a002aa6fd5489178c3e04ff3e"
+    "bytes": 10687,
+    "sha256": "ea80202df8e4caebbf426e59b8584f93e886a8d4178fc4bc006cb106c22f5eae"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 25
+  "built_ms": 241
 }

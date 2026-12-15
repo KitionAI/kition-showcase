@@ -14,7 +14,7 @@ Four shots pop into a 2×2 grid one after another, each scaling up from nothing 
 | Document | [four-up-video-wall.kfilm](four-up-video-wall.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 6 video clips; 1 effect; 5 animated effects |
 | Features | `film.effects.keyframes`, `film.file.new-items`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 27 commands in 19 ms |
+| Built by | `kition-film`: 27 commands in 142 ms |
 
 ## About
 
@@ -26,16 +26,16 @@ The title fades in once the wall is complete.
 
 ## Checks
 
-- `inspect.sequence.video.1.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0,"interpolation":"easeOut"},{"time":190512000000,"value":48.5}]`
+- `inspect.sequence.video.1.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0,"interpolation":"easeOut"},{"time":190512000000,"value":0.485}]`
 - `inspect.sequence.video.1.items.0.effects.0.params.position.value`: `[480,270]`
-- `inspect.sequence.video.2.items.0.effects.0.params.scale.keyframes`: `[{"time":63504000000,"value":0,"interpolation":"easeOut"},{"time":254016000000,"value":48.5}]`
+- `inspect.sequence.video.2.items.0.effects.0.params.scale.keyframes`: `[{"time":63504000000,"value":0,"interpolation":"easeOut"},{"time":254016000000,"value":0.485}]`
 - `inspect.sequence.video.2.items.0.effects.0.params.position.value`: `[1440,270]`
-- `inspect.sequence.video.3.items.0.effects.0.params.scale.keyframes`: `[{"time":127008000000,"value":0,"interpolation":"easeOut"},{"time":317520000000,"value":48.5}]`
+- `inspect.sequence.video.3.items.0.effects.0.params.scale.keyframes`: `[{"time":127008000000,"value":0,"interpolation":"easeOut"},{"time":317520000000,"value":0.485}]`
 - `inspect.sequence.video.3.items.0.effects.0.params.position.value`: `[480,810]`
-- `inspect.sequence.video.4.items.0.effects.0.params.scale.keyframes`: `[{"time":190512000000,"value":0,"interpolation":"easeOut"},{"time":381024000000,"value":48.5}]`
+- `inspect.sequence.video.4.items.0.effects.0.params.scale.keyframes`: `[{"time":190512000000,"value":0,"interpolation":"easeOut"},{"time":381024000000,"value":0.485}]`
 - `inspect.sequence.video.4.items.0.effects.0.params.position.value`: `[1440,810]`
 - `inspect.sequence.video.0.items.0.name`: `{"matches":"Color Matte"}`
-- `inspect.sequence.video.5.items.0.effects.1.params.opacity.keyframes`: `[{"time":317520000000,"mediaTime":0,"value":0},{"time":444528000000,"mediaTime":127008000000,"value":100}]`
+- `inspect.sequence.video.5.items.0.effects.1.params.opacity.keyframes`: `[{"time":317520000000,"mediaTime":0,"value":0},{"time":444528000000,"mediaTime":127008000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,19 +54,23 @@ The title fades in once the wall is complete.
     audio: 1
 - command: item.newColorMatte
   params:
-    color: "#101418"
-    seconds: 10
+    color:
+      rgb: "#101418"
+    duration:
+      seconds: 10
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: timeline.place
   params:
     item: 5
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: sea
@@ -84,14 +88,16 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
     effect: motion
     param: scale
-    value: 48.5
-    seconds: 0.75
+    value: 0.485
+    time:
+      seconds: 0.75
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -103,7 +109,8 @@ The title fades in once the wall is complete.
   params:
     item: 6
     track: V3
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: aurora
@@ -121,14 +128,16 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    seconds: 0.25
+    time:
+      seconds: 0.25
 - command: effect.setParam
   params:
     clip: $aurora.clips.0
     effect: motion
     param: scale
-    value: 48.5
-    seconds: 1
+    value: 0.485
+    time:
+      seconds: 1
 - command: effect.setInterpolation
   params:
     clip: $aurora.clips.0
@@ -140,7 +149,8 @@ The title fades in once the wall is complete.
   params:
     item: 8
     track: V4
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: dunes
@@ -158,14 +168,16 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    seconds: 0.5
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $dunes.clips.0
     effect: motion
     param: scale
-    value: 48.5
-    seconds: 1.25
+    value: 0.485
+    time:
+      seconds: 1.25
 - command: effect.setInterpolation
   params:
     clip: $dunes.clips.0
@@ -177,7 +189,8 @@ The title fades in once the wall is complete.
   params:
     item: 9
     track: V5
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: forest
@@ -195,14 +208,16 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    seconds: 0.75
+    time:
+      seconds: 0.75
 - command: effect.setParam
   params:
     clip: $forest.clips.0
     effect: motion
     param: scale
-    value: 48.5
-    seconds: 1.5
+    value: 0.485
+    time:
+      seconds: 1.5
 - command: effect.setInterpolation
   params:
     clip: $forest.clips.0
@@ -216,24 +231,28 @@ The title fades in once the wall is complete.
     position:
       - 960
       - 556
-    size: 44
-    seconds: 8.75
+    fontSize: 44
+    duration:
+      seconds: 8.75
     track: 5
-    frame: 30
+    time:
+      frames: 30
   as: title
 - command: graphics.set
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 250
-      fill_color: "#101418"
+      fillColor:
+        rgb: "#101418"
       background: true
-      background_color: "#ffffff"
-      background_opacity: 100
-      background_size: 24
-      background_radius: 8
+      backgroundColor:
+        rgb: "#ffffff"
+      backgroundOpacity: 1
+      backgroundSize: 24
+      backgroundRadius: 8
 - command: effect.setParam
   params:
     clip: $title.clip
@@ -246,7 +265,7 @@ The title fades in once the wall is complete.
     clip: $title.clip
     effect: opacity
     param: opacity
-    value: 100
+    value: 1
     frame: 42
 ```
 

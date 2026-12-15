@@ -11,10 +11,10 @@ Three short lines punch in one after another, each scaling down into place on a 
 
 | | |
 |---|---|
-| Document | [kinetic-typography-quote.kfilm](kinetic-typography-quote.kfilm) (15 KB) |
+| Document | [kinetic-typography-quote.kfilm](kinetic-typography-quote.kfilm) (9 KB) |
 | Contents | 1280 × 720 @ 24 fps; 6.0 s; 2 video clips; 4 effects; 4 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes`, `film.file.new-items` |
-| Built by | `kition-film`: 29 commands in 19 ms |
+| Built by | `kition-film`: 29 commands in 401 ms |
 
 ## About
 
@@ -31,12 +31,12 @@ Scale is turned off.
 - `inspect.sequence.name`: `"Manifesto"`
 - `inspect.sequence.video.1.items`: `{"count":1}`
 - `inspect.sequence.video.1.items.0.effects`: `{"count":7}`
-- `inspect.sequence.video.1.items.0.effects.3.params.scale.keyframes`: `[{"time":50803200000,"value":160},{"time":127008000000,"value":100,"interpolation":"easeIn"}]`
-- `inspect.sequence.video.1.items.0.effects.4.params.scale.keyframes`: `[{"time":203212800000,"value":160},{"time":279417600000,"value":100,"interpolation":"easeIn"}]`
-- `inspect.sequence.video.1.items.0.effects.5.params.scale.keyframes`: `[{"time":355622400000,"value":160},{"time":431827200000,"value":100,"interpolation":"easeIn"}]`
-- `inspect.sequence.video.1.items.0.effects.5.params.opacity.keyframes`: `[{"time":355622400000,"value":0},{"time":431827200000,"value":100}]`
-- `inspect.sequence.video.1.items.0.effects.6.params.uniform_scale.value`: `false`
-- `inspect.sequence.video.1.items.0.effects.6.params.scale_width.keyframes`: `[{"time":457228800000,"value":0},{"time":558835200000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.3.params.scale.keyframes`: `[{"time":50803200000,"value":1.6},{"time":127008000000,"value":1,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.1.items.0.effects.4.params.scale.keyframes`: `[{"time":203212800000,"value":1.6},{"time":279417600000,"value":1,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.1.items.0.effects.5.params.scale.keyframes`: `[{"time":355622400000,"value":1.6},{"time":431827200000,"value":1,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.1.items.0.effects.5.params.opacity.keyframes`: `[{"time":355622400000,"value":0},{"time":431827200000,"value":1}]`
+- `inspect.sequence.video.1.items.0.effects.6.params.uniformScale.value`: `false`
+- `inspect.sequence.video.1.items.0.effects.6.params.scaleWidth.keyframes`: `[{"time":457228800000,"value":0},{"time":558835200000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,23 +53,27 @@ Scale is turned off.
     fps: 24
 - command: item.newColorMatte
   params:
-    color: "#1b1f3b"
-    seconds: 6
+    color:
+      rgb: "#1b1f3b"
+    duration:
+      seconds: 6
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newText
   params:
     text: MAKE IT SIMPLE.
     position:
       - 640
       - 270
-    size: 96
+    fontSize: 96
     fontStyle: Bold
-    seconds: 6
+    duration:
+      seconds: 6
     track: 1
     time: 0
   as: quote
@@ -80,7 +84,8 @@ Scale is turned off.
     props:
       name: Line 1
       align: center
-      fill_color: "#f5f3ff"
+      fillColor:
+        rgb: "#f5f3ff"
 - command: graphics.newText
   params:
     clip: $quote.clip
@@ -88,7 +93,7 @@ Scale is turned off.
     position:
       - 640
       - 390
-    size: 96
+    fontSize: 96
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -97,7 +102,8 @@ Scale is turned off.
     props:
       name: Line 2
       align: center
-      fill_color: "#f5f3ff"
+      fillColor:
+        rgb: "#f5f3ff"
 - command: graphics.newText
   params:
     clip: $quote.clip
@@ -105,7 +111,7 @@ Scale is turned off.
     position:
       - 640
       - 510
-    size: 96
+    fontSize: 96
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -114,122 +120,137 @@ Scale is turned off.
     props:
       name: Line 3
       align: center
-      fill_color: "#ff5a5f"
+      fillColor:
+        rgb: "#ff5a5f"
 - command: graphics.newRectangle
   params:
     clip: $quote.clip
-    position:
-      - 640
-      - 590
-    size:
-      - 120
-      - 6
+    frame:
+      x: 580
+      y: 587
+      width: 120
+      height: 6
 - command: graphics.set
   params:
     clip: $quote.clip
     layer: 3
     props:
       name: Underline
-      fill_color: "#ff5a5f"
-      uniform_scale: false
+      fillColor:
+        rgb: "#ff5a5f"
+      uniformScale: false
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: opacity
     value: 0
-    seconds: 0.2
+    time:
+      seconds: 0.2
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: opacity
-    value: 100
-    seconds: 0.5
+    value: 1
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: scale
-    value: 160
-    seconds: 0.2
+    value: 1.6
+    time:
+      seconds: 0.2
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: scale
-    value: 100
-    seconds: 0.5
+    value: 1
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: opacity
     value: 0
-    seconds: 0.8
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: opacity
-    value: 100
-    seconds: 1.1
+    value: 1
+    time:
+      seconds: 1.1
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: scale
-    value: 160
-    seconds: 0.8
+    value: 1.6
+    time:
+      seconds: 0.8
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: scale
-    value: 100
-    seconds: 1.1
+    value: 1
+    time:
+      seconds: 1.1
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: opacity
     value: 0
-    seconds: 1.4
+    time:
+      seconds: 1.4
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: opacity
-    value: 100
-    seconds: 1.7
+    value: 1
+    time:
+      seconds: 1.7
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: scale
-    value: 160
-    seconds: 1.4
+    value: 1.6
+    time:
+      seconds: 1.4
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 1.7
+    value: 1
+    time:
+      seconds: 1.7
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 6
-    param: scale_width
+    param: scaleWidth
     value: 0
-    seconds: 1.8
+    time:
+      seconds: 1.8
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 6
-    param: scale_width
-    value: 100
-    seconds: 2.2
+    param: scaleWidth
+    value: 1
+    time:
+      seconds: 2.2
 - command: effect.setInterpolation
   params:
     clip: $quote.clip

@@ -11,10 +11,10 @@ A podcast promo where a starburst badge pops in with an overshoot and keeps turn
 
 | | |
 |---|---|
-| Document | [spinning-badge-promo.kfilm](spinning-badge-promo.kfilm) (18 KB) |
+| Document | [spinning-badge-promo.kfilm](spinning-badge-promo.kfilm) (12 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 8.0 s; 4 video clips; 5 effects; 2 animated effects |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics`, `film.file.new-items` |
-| Built by | `kition-film`: 28 commands in 62 ms |
+| Built by | `kition-film`: 28 commands in 372 ms |
 
 ## About
 
@@ -26,14 +26,14 @@ pops with the badge but stays upright.
 
 ## Checks
 
-- `inspect.sequence.video.2.items.0.effects.3`: `{"effect":"graphic_shape","params":{"position":{"value":[960,540]},"points":{"value":{"count":32}}}}`
+- `inspect.sequence.video.2.items.0.effects.3`: `{"effect":"graphicShape","params":{"position":{"value":[960,540]},"points":{"value":{"count":32}}}}`
 - `inspect.sequence.video.2.items.0.effects.3.params.points.value.0`: `[0,-235]`
 - `inspect.sequence.video.2.items.0.effects.3.params.points.value.8`: `[235,0]`
 - `inspect.sequence.video.2.items.0.effects.0.params.position.value`: `[1440,540]`
 - `inspect.sequence.video.2.items.0.effects.0.params.rotation.keyframes`: `[{"time":0,"value":0},{"time":2032128000000,"value":360}]`
-- `inspect.sequence.video.2.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":118,"interpolation":"autoBezier"},{"time":152409600000,"value":100,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.2.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":1.18,"interpolation":"autoBezier"},{"time":152409600000,"value":1,"interpolation":"easeIn"}]`
 - `inspect.sequence.video.3.items.0.effects.0.params.rotation.keyframes`: `[]`
-- `inspect.sequence.video.3.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":118,"interpolation":"autoBezier"},{"time":152409600000,"value":100,"interpolation":"easeIn"}]`
+- `inspect.sequence.video.3.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":0},{"time":101606400000,"value":1.18,"interpolation":"autoBezier"},{"time":152409600000,"value":1,"interpolation":"easeIn"}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -51,22 +51,26 @@ pops with the badge but stays upright.
     video: 1
 - command: item.newColorMatte
   params:
-    color: "#16213e"
-    seconds: 8
+    color:
+      rgb: "#16213e"
+    duration:
+      seconds: 8
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newText
   params:
     text: EPISODE 12
     position:
       - 180
       - 470
-    size: 56
-    seconds: 8
+    fontSize: 56
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: copy
@@ -74,9 +78,10 @@ pops with the badge but stays upright.
   params:
     clip: $copy.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 300
-      fill_color: "#ffc93c"
+      fillColor:
+        rgb: "#ffc93c"
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -84,13 +89,14 @@ pops with the badge but stays upright.
     position:
       - 180
       - 600
-    size: 120
+    fontSize: 120
 - command: graphics.set
   params:
     clip: $copy.clip
     props:
-      font_style: Bold
-      fill_color: "#ffffff"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $copy.clip
@@ -98,12 +104,13 @@ pops with the badge but stays upright.
     position:
       - 180
       - 680
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $copy.clip
     props:
-      fill_color: "#aab4d4"
+      fillColor:
+        rgb: "#aab4d4"
 - command: graphics.newShape
   params:
     shape: path
@@ -172,7 +179,8 @@ pops with the badge but stays upright.
         - 322.9
       - - 921
         - 343.8
-    seconds: 8
+    duration:
+      seconds: 8
     track: 2
     time: 0
   as: badge
@@ -180,10 +188,12 @@ pops with the badge but stays upright.
   params:
     clip: $badge.clip
     props:
-      fill_color: "#ffc93c"
+      fillColor:
+        rgb: "#ffc93c"
       stroke: true
-      stroke_color: "#ffffff"
-      stroke_width: 8
+      strokeColor:
+        rgb: "#ffffff"
+      strokeWidth: 8
 - command: effect.setParam
   params:
     clip: $badge.clip
@@ -198,35 +208,40 @@ pops with the badge but stays upright.
     effect: motion
     param: rotation
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: rotation
     value: 360
-    seconds: 8
+    time:
+      seconds: 8
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
-    value: 118
-    seconds: 0.4
+    value: 1.18
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
-    value: 100
-    seconds: 0.6
+    value: 1
+    time:
+      seconds: 0.6
 - command: effect.setInterpolation
   params:
     clip: $badge.clip
@@ -247,8 +262,9 @@ pops with the badge but stays upright.
     position:
       - 960
       - 580
-    size: 120
-    seconds: 8
+    fontSize: 120
+    duration:
+      seconds: 8
     track: 3
     time: 0
   as: label
@@ -256,10 +272,11 @@ pops with the badge but stays upright.
   params:
     clip: $label.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 60
-      fill_color: "#16213e"
+      fillColor:
+        rgb: "#16213e"
 - command: effect.setParam
   params:
     clip: $label.clip
@@ -274,21 +291,24 @@ pops with the badge but stays upright.
     effect: motion
     param: scale
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $label.clip
     effect: motion
     param: scale
-    value: 118
-    seconds: 0.4
+    value: 1.18
+    time:
+      seconds: 0.4
 - command: effect.setParam
   params:
     clip: $label.clip
     effect: motion
     param: scale
-    value: 100
-    seconds: 0.6
+    value: 1
+    time:
+      seconds: 0.6
 - command: effect.setInterpolation
   params:
     clip: $label.clip

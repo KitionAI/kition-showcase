@@ -11,10 +11,10 @@ A 1:1 feed video for a desert travel diary, with an inset frame, title and carou
 
 | | |
 |---|---|
-| Document | [square-travel-post.kfilm](square-travel-post.kfilm) (24 KB) |
+| Document | [square-travel-post.kfilm](square-travel-post.kfilm) (28 KB) |
 | Contents | 1080 × 1080 @ 30 fps; 15.0 s; 2 video clips; 7 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.clip.properties` |
-| Built by | `kition-film`: 22 commands in 109 ms |
+| Built by | `kition-film`: 22 commands in 552 ms |
 
 ## About
 
@@ -30,9 +30,9 @@ first one solid, telling the viewer there is more to swipe.
 - `results.list.layers`: `{"count":7,"all":{"quad":{"all":{"all":{"min":0,"max":1080}}}}}`
 - `inspect.sequence.settings.width`: `1080`
 - `inspect.sequence.settings.height`: `1080`
-- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":100},{"time":2540160000000,"value":110}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":203212800000,"value":100}]`
-- `inspect.sequence.video.1.items.0.effects.3.params`: `{"fill":{"value":false},"stroke":{"value":true},"stroke_width":{"value":4},"stroke_type":{"option":"Center"}}`
+- `inspect.sequence.video.0.items.0.effects.0.params.scale.keyframes`: `[{"time":0,"value":1},{"time":2540160000000,"value":1.1}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":203212800000,"value":1}]`
+- `inspect.sequence.video.1.items.0.effects.3.params`: `{"fill":{"value":false},"stroke":{"value":true},"strokeWidth":{"value":4},"strokeType":{"option":"Center"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,7 +54,8 @@ first one solid, telling the viewer there is more to swipe.
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -63,13 +64,13 @@ first one solid, telling the viewer there is more to swipe.
       - $footage.clips.0
 - command: graphics.newRectangle
   params:
-    position:
-      - 540
-      - 540
-    size:
-      - 980
-      - 980
-    seconds: 10
+    frame:
+      x: 50
+      y: 50
+      width: 980
+      height: 980
+    duration:
+      seconds: 10
     track: 1
     time: 0
   as: post
@@ -81,9 +82,10 @@ first one solid, telling the viewer there is more to swipe.
       name: Frame
       fill: false
       stroke: true
-      stroke_color: "#fffaf0"
-      stroke_width: 4
-      stroke_type: Center
+      strokeColor:
+        rgb: "#fffaf0"
+      strokeWidth: 4
+      strokeType: center
 - command: graphics.newText
   params:
     clip: $post.clip
@@ -91,7 +93,7 @@ first one solid, telling the viewer there is more to swipe.
     position:
       - 540
       - 200
-    size: 30
+    fontSize: 30
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -101,7 +103,8 @@ first one solid, telling the viewer there is more to swipe.
       name: Kicker
       align: center
       tracking: 260
-      fill_color: "#fffaf0"
+      fillColor:
+        rgb: "#fffaf0"
 - command: graphics.newText
   params:
     clip: $post.clip
@@ -111,7 +114,7 @@ first one solid, telling the viewer there is more to swipe.
     position:
       - 540
       - 330
-    size: 110
+    fontSize: 110
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -121,12 +124,14 @@ first one solid, telling the viewer there is more to swipe.
       name: Title
       align: center
       leading: -10
-      fill_color: "#fffaf0"
+      fillColor:
+        rgb: "#fffaf0"
       shadow: true
-      shadow_color: "#7a3e12"
-      shadow_opacity: 45
-      shadow_blur: 30
-      shadow_distance: 4
+      shadowColor:
+        rgb: "#7a3e12"
+      shadowOpacity: 0.45
+      shadowBlur: 30
+      shadowDistance: 4
 - command: graphics.newText
   params:
     clip: $post.clip
@@ -134,7 +139,7 @@ first one solid, telling the viewer there is more to swipe.
     position:
       - 540
       - 948
-    size: 34
+    fontSize: 34
 - command: graphics.set
   params:
     clip: $post.clip
@@ -142,85 +147,90 @@ first one solid, telling the viewer there is more to swipe.
     props:
       name: Prompt
       align: center
-      fill_color: "#3b2414"
+      fillColor:
+        rgb: "#3b2414"
 - command: graphics.newEllipse
   params:
     clip: $post.clip
-    position:
-      - 510
-      - 985
-    size:
-      - 14
-      - 14
+    frame:
+      x: 503
+      y: 978
+      width: 14
+      height: 14
 - command: graphics.set
   params:
     clip: $post.clip
     layer: 4
     props:
       name: Dot 1
-      fill_color: "#3b2414"
+      fillColor:
+        rgb: "#3b2414"
 - command: graphics.newEllipse
   params:
     clip: $post.clip
-    position:
-      - 540
-      - 985
-    size:
-      - 14
-      - 14
+    frame:
+      x: 533
+      y: 978
+      width: 14
+      height: 14
 - command: graphics.set
   params:
     clip: $post.clip
     layer: 5
     props:
       name: Dot 2
-      fill_color: "#3b2414"
-      opacity: 35
+      fillColor:
+        rgb: "#3b2414"
+      opacity: 0.35
 - command: graphics.newEllipse
   params:
     clip: $post.clip
-    position:
-      - 570
-      - 985
-    size:
-      - 14
-      - 14
+    frame:
+      x: 563
+      y: 978
+      width: 14
+      height: 14
 - command: graphics.set
   params:
     clip: $post.clip
     layer: 6
     props:
       name: Dot 3
-      fill_color: "#3b2414"
-      opacity: 35
+      fillColor:
+        rgb: "#3b2414"
+      opacity: 0.35
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 100
-    seconds: 0
+    value: 1
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
-    value: 110
-    seconds: 10
+    value: 1.1
+    time:
+      seconds: 10
 - command: effect.setParam
   params:
     clip: $post.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $post.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 0.8
+    value: 1
+    time:
+      seconds: 0.8
 - command: graphics.list
   params:
     clip: $post.clip

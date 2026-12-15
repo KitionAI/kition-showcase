@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "product-launch-title.kfilm",
-    "bytes": 18758,
-    "sha256": "45cb41a87b363c6e582cce5ec3fb9eea194e71ffffbb154dad1c0646bfd73989"
+    "bytes": 12918,
+    "sha256": "6d6178f57ff7ac7c4a12be23f91bf8282fb529b10d57424691e53f5e79df6426"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 37372
   },
   "diagnostics": [],
-  "built_ms": 25
+  "built_ms": 744
 }

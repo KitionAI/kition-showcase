@@ -13,29 +13,29 @@ description: |
 document: { name: rolling-end-credits.kfilm, width: 1280, height: 720 }
 steps:
   - { command: sequence.settings, params: { name: End Credits, width: 1280, height: 720, fps: 24 }, as: sequence }
-  - { command: item.newColorMatte, params: { color: "#0d1117", seconds: 12 }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, seconds: 0 }, as: background }
+  - { command: item.newColorMatte, params: { color: { rgb: "#0d1117" }, duration: { seconds: 12 } }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } }, as: background }
   - command: graphics.newText
     params:
       text: "THE LAST LIGHTHOUSE\n\n\nDirected by\nIlse Marrow\n\nWritten by\nTomas Ferreira\nIlse Marrow\n\nProduced by\nJuno Okafor\nBastian Leclair\n\nDirector of Photography\nRen Takahara\n\nEditor\nPriya Venkataraman\n\nProduction Design\nOdile Brandt\n\nOriginal Music\nThe Saltmarsh Quartet\n\nSound Design\nKofi Mensah-Arden\n\n\n\nFilmed on location along the northern coast\n\n\nSaltmarsh Pictures"
       position: [640, 120]
-      size: 34
-      seconds: 12
+      fontSize: 34
+      duration: { seconds: 12 }
       track: 1
       time: 0
     as: credits
-  - { command: graphics.set, params: { clip: $credits.clip, layer: 0, props: { align: center, fill_color: "#ece8de", leading: 16 } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 0, end: 19, style: { size: 52, fontStyle: Bold, tracking: 160, color: "#f4c76a" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 22, end: 33, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 47, end: 57, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 86, end: 97, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 127, end: 150, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 165, end: 171, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 192, end: 209, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 224, end: 238, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 262, end: 274, style: { size: 22, tracking: 140, caps: all caps, color: "#8a94a6" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 296, end: 339, style: { size: 24, italic: true, color: "#b7bfcc" } } }
-  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 342, end: 360, style: { size: 26, fontStyle: Bold, tracking: 60, color: "#f4c76a" } } }
+  - { command: graphics.set, params: { clip: $credits.clip, layer: 0, props: { align: center, fillColor: { rgb: "#ece8de" }, leading: 16 } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 0, end: 19, style: { fontSize: 52, fontStyle: Bold, tracking: 160, fill: { rgb: "#f4c76a" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 22, end: 33, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 47, end: 57, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 86, end: 97, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 127, end: 150, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 165, end: 171, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 192, end: 209, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 224, end: 238, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 262, end: 274, style: { fontSize: 22, tracking: 140, caps: allCaps, fill: { rgb: "#8a94a6" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 296, end: 339, style: { fontSize: 24, fauxItalic: true, fill: { rgb: "#b7bfcc" } } } }
+  - { command: graphics.setCharStyle, params: { clip: $credits.clip, layer: 0, start: 342, end: 360, style: { fontSize: 26, fontStyle: Bold, tracking: 60, fill: { rgb: "#f4c76a" } } } }
   - { command: graphics.setRoll, params: { clip: $credits.clip, mode: roll, startOffScreen: true, endOffScreen: true }, as: roll }
   - { command: graphics.list, params: { clip: $credits.clip }, as: list }
 thumbnail: { at: 2 }
@@ -52,7 +52,7 @@ expected:
   - actual: inspect
     values:
       sequence.name: End Credits
-      sequence.settings.frame_rate: { num: 24, den: 1 }
+      sequence.settings.frameRate: { num: 24, den: 1 }
       sequence.video.0.items: { count: 1 }
       sequence.video.1.items: { count: 1 }
 diagnostics: []

@@ -12,8 +12,8 @@
   "commands": 12,
   "document": {
     "name": "nested-flashback-look.kfilm",
-    "bytes": 23693,
-    "sha256": "cdea8a5a0ef957c2f039a481bae12c6868325292ed2a35f8f08bd6e2c6c426a0"
+    "bytes": 29952,
+    "sha256": "7b92999d7f8c5f72df5be492c053450ad9e0a70b8583e5d7dcd334249ebe0e15"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 103450
   },
   "diagnostics": [],
-  "built_ms": 17
+  "built_ms": 40
 }

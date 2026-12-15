@@ -11,10 +11,10 @@ A lyric video lights up each word of the chorus in gold as it is sung, over the 
 
 | | |
 |---|---|
-| Document | [sunset-singalong-karaoke.kfilm](sunset-singalong-karaoke.kfilm) (12 KB) |
+| Document | [sunset-singalong-karaoke.kfilm](sunset-singalong-karaoke.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 1 video clip; 1 audio clip |
 | Features | `film.captions.edit` |
-| Built by | `kition-film`: 8 commands in 14 ms |
+| Built by | `kition-film`: 8 commands in 26 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
 
 - `results.list.tracks.0.name`: `"Lyrics"`
 - `results.list.tracks.0.captions`: `{"count":2}`
-- `results.list.tracks.0.captions.0`: `{"in":"00:00:00:12","start":127008000000}`
+- `results.list.tracks.0.captions.0`: `{"start":127008000000}`
 - `results.list.tracks.0.captions.1.text`: `{"contains":"<00:00:04.300>never"}`
-- `results.list.tracks.0.style`: `{"highlightColor":"#ffc94aff","highlightScale":{"approx":1.15,"tol":0.001}}`
+- `results.list.tracks.0.style`: `{"highlightColor":{"rgb":"#FFC94A"},"highlightScale":{"approx":1.15,"tol":0.001}}`
 - `inspect.sequence.video.0.items`: `{"count":1}`
 - `inspect.sequence.audio.0.items.0.name`: `"Ambient_Score.wav"`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -53,7 +53,8 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 508032000000
     duration: 2032128000000
     audio: false
@@ -62,7 +63,8 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
   params:
     item: 11
     track: A1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2032128000000
   as: song
 - command: caption.newTrack
@@ -74,12 +76,15 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
 - command: caption.setStyle
   params:
     track: $lyrics.track
-    size: 60
-    color: "#ffffff"
+    fontSize: 60
+    color:
+      rgb: "#ffffff"
     background: false
     outline: 6
-    outlineColor: "#2a1630"
-    highlightColor: "#ffc94a"
+    outlineColor:
+      rgb: "#2a1630"
+    highlightColor:
+      rgb: "#ffc94a"
     highlightScale: 1.15
     margin: 0.1
 - command: caption.add
@@ -87,46 +92,70 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
     track: $lyrics.track
     words:
       - text: Hold
-        start: 0.5
-        end: 0.9
+        start:
+          seconds: 0.5
+        end:
+          seconds: 0.9
       - text: on
-        start: 0.9
-        end: 1.2
+        start:
+          seconds: 0.9
+        end:
+          seconds: 1.2
       - text: to
-        start: 1.2
-        end: 1.4
+        start:
+          seconds: 1.2
+        end:
+          seconds: 1.4
       - text: the
-        start: 1.4
-        end: 1.6
+        start:
+          seconds: 1.4
+        end:
+          seconds: 1.6
       - text: golden
-        start: 1.6
-        end: 2.3
+        start:
+          seconds: 1.6
+        end:
+          seconds: 2.3
       - text: light
-        start: 2.3
-        end: 3.4
+        start:
+          seconds: 2.3
+        end:
+          seconds: 3.4
   as: line1
 - command: caption.add
   params:
     track: $lyrics.track
     words:
       - text: We
-        start: 3.75
-        end: 4
+        start:
+          seconds: 3.75
+        end:
+          seconds: 4
       - text: were
-        start: 4
-        end: 4.3
+        start:
+          seconds: 4
+        end:
+          seconds: 4.3
       - text: never
-        start: 4.3
-        end: 4.9
+        start:
+          seconds: 4.3
+        end:
+          seconds: 4.9
       - text: meant
-        start: 4.9
-        end: 5.4
+        start:
+          seconds: 4.9
+        end:
+          seconds: 5.4
       - text: to
-        start: 5.4
-        end: 5.6
+        start:
+          seconds: 5.4
+        end:
+          seconds: 5.6
       - text: stay
-        start: 5.6
-        end: 6.8
+        start:
+          seconds: 5.6
+        end:
+          seconds: 6.8
   as: line2
 - command: caption.list
   params:

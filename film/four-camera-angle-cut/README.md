@@ -11,10 +11,10 @@ A festival recap groups four synced cameras into one multicam clip and live-cuts
 
 | | |
 |---|---|
-| Document | [four-camera-angle-cut.kfilm](four-camera-angle-cut.kfilm) (24 KB) |
+| Document | [four-camera-angle-cut.kfilm](four-camera-angle-cut.kfilm) (27 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 5 video clips; 1 audio clip |
 | Features | `film.multicam.edit`, `film.clip.properties` |
-| Built by | `kition-film`: 10 commands in 26 ms |
+| Built by | `kition-film`: 10 commands in 347 ms |
 
 ## About
 
@@ -36,7 +36,7 @@ same multicam clip, each showing its own angle. The thumbnail is on camera 3.
 - `inspect.sequence.video.0.items`: `{"count":5,"all":{"name":"Four Angles"}}`
 - `inspect.sequence.video.0.items.2.start`: `1016064000000`
 - `inspect.sequence.video.0.items.4.end`: `2540160000000`
-- `inspect.project.root.children`: `{"any":{"name":"Four Angles","type":"Multi-Camera Source Sequence"}}`
+- `inspect.project.root.children`: `{"any":{"name":"Four Angles","kind":"multicamSequence"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -70,7 +70,8 @@ same multicam clip, each showing its own angle. The thumbnail is on camera 3.
   params:
     item: $multicam.sequence
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
   as: cams
 - command: multicam.switchAngle

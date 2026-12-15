@@ -12,8 +12,8 @@
   "commands": 12,
   "document": {
     "name": "double-exposure-screen-blend.kfilm",
-    "bytes": 17264,
-    "sha256": "612895508ba183dad0cf6fbd1dfb9bd2526327f5706685d06c43aeb31ae3cdce"
+    "bytes": 20351,
+    "sha256": "c51730bda2dbe6703f425ff3828b3111d4a9612392c610927737edb9e3e0e06c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 101476
   },
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 329
 }

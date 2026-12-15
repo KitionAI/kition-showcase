@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "black-white-film-look.kfilm",
-    "bytes": 18106,
-    "sha256": "722b991f7c8e67d27208d6c49b31ab26c6a1521bbc03e966422920c814980782"
+    "bytes": 21755,
+    "sha256": "cbd176673843796909cb4b7c6686f65485164e9f69f16f480a61888b839015ec"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 118142
   },
   "diagnostics": [],
-  "built_ms": 23
+  "built_ms": 191
 }

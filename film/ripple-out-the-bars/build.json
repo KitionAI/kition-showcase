@@ -12,8 +12,8 @@
   "commands": 7,
   "document": {
     "name": "ripple-out-the-bars.kfilm",
-    "bytes": 14390,
-    "sha256": "7a36d4c42cff55d08a3d3ac934dbae48752c4e2fae1b2825bf0a6904587a1743"
+    "bytes": 17610,
+    "sha256": "e80b1b7dbcd096a3b5bb65075a520a3bcdf3784163fc67a4bc61d413e231a57f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 116214
   },
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 37
 }

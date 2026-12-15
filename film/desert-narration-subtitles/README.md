@@ -11,10 +11,10 @@ A nature documentary's narration is subtitled line by line on an English caption
 
 | | |
 |---|---|
-| Document | [desert-narration-subtitles.kfilm](desert-narration-subtitles.kfilm) (12 KB) |
+| Document | [desert-narration-subtitles.kfilm](desert-narration-subtitles.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 1 video clip; 1 audio clip |
 | Features | `film.captions.edit` |
-| Built by | `kition-film`: 9 commands in 13 ms |
+| Built by | `kition-film`: 9 commands in 78 ms |
 
 ## About
 
@@ -28,9 +28,9 @@ track shares it. Captions are burned into the render, so the thumbnail shows the
 - `results.list.tracks`: `{"count":1}`
 - `results.list.tracks.0`: `{"name":"English","language":"en","format":"Subtitle"}`
 - `results.list.tracks.0.captions`: `{"count":4}`
-- `results.list.tracks.0.captions.1`: `{"text":"The wind moves each dune a few metres a year,","in":"00:00:03:09"}`
-- `results.list.tracks.0.captions.3`: `{"in":"00:00:09:06","out":"00:00:11:18","end":2984688000000}`
-- `results.list.tracks.0.style`: `{"background":true,"backgroundColor":"#000000b3","size":46}`
+- `results.list.tracks.0.captions.1`: `{"text":"The wind moves each dune a few metres a year,","start":857304000000}`
+- `results.list.tracks.0.captions.3`: `{"start":2349648000000,"end":2984688000000}`
+- `results.list.tracks.0.style`: `{"background":true,"backgroundColor":{"rgb":"#000000","alpha":{"approx":0.702,"tol":0.001}},"fontSize":46}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,7 +52,8 @@ track shares it. Captions are burned into the render, so the thumbnail shows the
   params:
     item: 8
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 3048192000000
   as: dunes
 - command: caption.newTrack
@@ -64,32 +65,43 @@ track shares it. Captions are burned into the render, so the thumbnail shows the
 - command: caption.setStyle
   params:
     track: C1
-    size: 46
-    color: "#ffffff"
+    fontSize: 46
+    color:
+      rgb: "#ffffff"
     background: true
-    backgroundColor: "#000000b3"
+    backgroundColor:
+      rgb: "#000000"
+      alpha: 0.702
     margin: 0.09
     lineSpacing: 1.3
 - command: caption.add
   params:
     text: Nothing out here stands still for long.
-    seconds: 0.5
-    durationSeconds: 2.5
+    time:
+      seconds: 0.5
+    duration:
+      seconds: 2.5
 - command: caption.add
   params:
     text: The wind moves each dune a few metres a year,
-    seconds: 3.375
-    durationSeconds: 2.75
+    time:
+      seconds: 3.375
+    duration:
+      seconds: 2.75
 - command: caption.add
   params:
     text: grain by grain, from one face to the other.
-    seconds: 6.25
-    durationSeconds: 2.625
+    time:
+      seconds: 6.25
+    duration:
+      seconds: 2.625
 - command: caption.add
   params:
     text: By morning, last night's tracks are gone.
-    seconds: 9.25
-    durationSeconds: 2.5
+    time:
+      seconds: 9.25
+    duration:
+      seconds: 2.5
 - command: caption.list
   params:
     track: C1

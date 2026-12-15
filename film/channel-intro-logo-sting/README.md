@@ -11,10 +11,10 @@ A hexagon mark spins into place and a wordmark tightens its tracking for a chann
 
 | | |
 |---|---|
-| Document | [channel-intro-logo-sting.kfilm](channel-intro-logo-sting.kfilm) (24 KB) |
+| Document | [channel-intro-logo-sting.kfilm](channel-intro-logo-sting.kfilm) (26 KB) |
 | Contents | 1280 × 720 @ 30 fps; 10.0 s; 2 video clips; 6 effects; 5 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes` |
-| Built by | `kition-film`: 31 commands in 188 ms |
+| Built by | `kition-film`: 31 commands in 939 ms |
 
 ## About
 
@@ -31,10 +31,10 @@ letterspace move, before the strapline fades in. The neon footage shows through 
 - `results.list.layers.2`: `{"name":"Core","kind":"Polygon"}`
 - `results.list.layers.4`: `{"name":"Wordmark","text":"LOOPHOUSE"}`
 - `inspect.sequence.video.1.items.0.effects.4.params.rotation.keyframes`: `[{"time":0,"value":-180},{"time":228614400000,"value":0}]`
-- `inspect.sequence.video.1.items.0.effects.4.params.scale.keyframes`: `[{"time":0,"value":0},{"time":228614400000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.4.params.scale.keyframes`: `[{"time":0,"value":0},{"time":228614400000,"value":1}]`
 - `inspect.sequence.video.1.items.0.effects.5.params.rotation.keyframes`: `[{"time":50803200000,"value":210},{"time":279417600000,"value":30}]`
 - `inspect.sequence.video.1.items.0.effects.7.params.tracking.keyframes`: `[{"time":152409600000,"value":900},{"time":406425600000,"value":120}]`
-- `inspect.sequence.video.1.items.0.effects.8.params.opacity.keyframes`: `[{"time":355622400000,"value":0},{"time":482630400000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.8.params.opacity.keyframes`: `[{"time":355622400000,"value":0},{"time":482630400000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -56,18 +56,19 @@ letterspace move, before the strapline fades in. The neon footage shows through 
   params:
     item: 10
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 360
-    size:
-      - 1280
-      - 720
-    seconds: 4
+    frame:
+      x: 0
+      y: 0
+      width: 1280
+      height: 720
+    duration:
+      seconds: 4
     track: 1
     time: 0
   as: sting
@@ -77,17 +78,17 @@ letterspace move, before the strapline fades in. The neon footage shows through 
     layer: 0
     props:
       name: Shade
-      fill_color: "#0a0a14"
-      opacity: 90
+      fillColor:
+        rgb: "#0a0a14"
+      opacity: 0.9
 - command: graphics.newPolygon
   params:
     clip: $sting.clip
-    position:
-      - 640
-      - 300
-    size:
-      - 200
-      - 200
+    frame:
+      x: 540
+      y: 200
+      width: 200
+      height: 200
     sides: 6
 - command: graphics.set
   params:
@@ -97,18 +98,18 @@ letterspace move, before the strapline fades in. The neon footage shows through 
       name: Hex
       fill: false
       stroke: true
-      stroke_color: "#38e8c6"
-      stroke_width: 14
-      stroke_type: Center
+      strokeColor:
+        rgb: "#38e8c6"
+      strokeWidth: 14
+      strokeType: center
 - command: graphics.newPolygon
   params:
     clip: $sting.clip
-    position:
-      - 640
-      - 300
-    size:
-      - 112
-      - 112
+    frame:
+      x: 584
+      y: 244
+      width: 112
+      height: 112
     sides: 6
 - command: graphics.set
   params:
@@ -116,24 +117,25 @@ letterspace move, before the strapline fades in. The neon footage shows through 
     layer: 2
     props:
       name: Core
-      fill_color: "#ff4f9a"
+      fillColor:
+        rgb: "#ff4f9a"
       rotation: 30
 - command: graphics.newEllipse
   params:
     clip: $sting.clip
-    position:
-      - 640
-      - 300
-    size:
-      - 36
-      - 36
+    frame:
+      x: 622
+      y: 282
+      width: 36
+      height: 36
 - command: graphics.set
   params:
     clip: $sting.clip
     layer: 3
     props:
       name: Dot
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $sting.clip
@@ -141,7 +143,7 @@ letterspace move, before the strapline fades in. The neon footage shows through 
     position:
       - 640
       - 500
-    size: 72
+    fontSize: 72
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -151,7 +153,8 @@ letterspace move, before the strapline fades in. The neon footage shows through 
       name: Wordmark
       align: center
       tracking: 120
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $sting.clip
@@ -159,7 +162,7 @@ letterspace move, before the strapline fades in. The neon footage shows through 
     position:
       - 640
       - 548
-    size: 20
+    fontSize: 20
 - command: graphics.set
   params:
     clip: $sting.clip
@@ -168,119 +171,136 @@ letterspace move, before the strapline fades in. The neon footage shows through 
       name: Strapline
       align: center
       tracking: 400
-      fill_color: "#38e8c6"
+      fillColor:
+        rgb: "#38e8c6"
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: rotation
     value: -180
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: rotation
     value: 0
-    seconds: 0.9
+    time:
+      seconds: 0.9
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: scale
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: scale
-    value: 100
-    seconds: 0.9
+    value: 1
+    time:
+      seconds: 0.9
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: rotation
     value: 210
-    seconds: 0.2
+    time:
+      seconds: 0.2
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: rotation
     value: 30
-    seconds: 1.1
+    time:
+      seconds: 1.1
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: scale
     value: 0
-    seconds: 0.2
+    time:
+      seconds: 0.2
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: scale
-    value: 100
-    seconds: 1.1
+    value: 1
+    time:
+      seconds: 1.1
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 6
     param: scale
     value: 0
-    seconds: 0.9
+    time:
+      seconds: 0.9
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 6
     param: scale
-    value: 100
-    seconds: 1.2
+    value: 1
+    time:
+      seconds: 1.2
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: tracking
     value: 900
-    seconds: 0.6
+    time:
+      seconds: 0.6
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: tracking
     value: 120
-    seconds: 1.6
+    time:
+      seconds: 1.6
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: opacity
     value: 0
-    seconds: 0.6
+    time:
+      seconds: 0.6
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: opacity
-    value: 100
-    seconds: 1.1
+    value: 1
+    time:
+      seconds: 1.1
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 8
     param: opacity
     value: 0
-    seconds: 1.4
+    time:
+      seconds: 1.4
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 8
     param: opacity
-    value: 100
-    seconds: 1.9
+    value: 1
+    time:
+      seconds: 1.9
 - command: graphics.list
   params:
     clip: $sting.clip

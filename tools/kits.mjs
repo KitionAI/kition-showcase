@@ -36,6 +36,9 @@ export const KITS = {
     extensions: [".kfilm"],
     // The command that moves the frame being rendered, for thumbnails and previews.
     seek: "playhead.set",
+    seekParam: "time",
+    // playhead.set takes a time as ticks or {seconds}, not a plain number.
+    seekValue: (seconds) => ({ seconds }),
     // Only the bundled fonts and the sample's `fonts:`: the machine's own fonts differ between machines.
     env: { KITION_FILM_NO_SYSTEM_FONTS: "1" },
     // Steps a sample can start with (`prelude: <name>`).
@@ -53,10 +56,10 @@ export const KITS = {
       const sequence = inspect.sequence ?? {};
       const video = filmItems(sequence.video);
       const audio = filmItems(sequence.audio);
-      const effects = video.flatMap((clip) => clip.effects ?? []).filter((effect) => !["motion", "opacity", "time_remap"].includes(effect.effect));
+      const effects = video.flatMap((clip) => clip.effects ?? []).filter((effect) => !["motion", "opacity", "timeRemap"].includes(effect.effect));
       const keyframed = [...video, ...audio].flatMap((clip) => clip.effects ?? []).filter((effect) => Object.values(effect.params ?? {}).some((param) => (param.keyframes?.length ?? 0) > 0));
       const transitions = [...(sequence.video ?? []), ...(sequence.audio ?? [])].flatMap((track) => track.transitions ?? []);
-      const fps = sequence.settings?.frame_rate;
+      const fps = sequence.settings?.frameRate;
       const seconds = (sequence.duration ?? 0) / (inspect.ticksPerSecond ?? 1);
       const parts = [
         `${sequence.settings?.width ?? "?"} × ${sequence.settings?.height ?? "?"}${fps ? ` @ ${+(fps.num / fps.den).toFixed(3)} fps` : ""}`,

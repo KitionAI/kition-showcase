@@ -11,10 +11,10 @@ A universal counting leader runs down to the first frame of a short film's openi
 
 | | |
 |---|---|
-| Document | [countdown-leader-intro.kfilm](countdown-leader-intro.kfilm) (18 KB) |
+| Document | [countdown-leader-intro.kfilm](countdown-leader-intro.kfilm) (21 KB) |
 | Contents | 1280 × 720 @ 24 fps; 24.0 s; 4 video clips; 1 audio clip; 2 effects; 1 animated effect |
 | Features | `film.file.new-items`, `film.graphics.text-basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 9 commands in 18 ms |
+| Built by | `kition-film`: 9 commands in 35 ms |
 
 ## About
 
@@ -27,10 +27,10 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
 
 - `results.leader.clips`: `{"count":2}`
 - `inspect.sequence.video.0.items`: `{"count":2}`
-- `inspect.sequence.video.0.items.0`: `{"name":"Universal Counting Leader","startFrame":0,"durationFrames":192}`
-- `inspect.sequence.video.0.items.1`: `{"name":"Aurora_Timelapse.mp4","startFrame":192}`
-- `inspect.sequence.video.1.items.1`: `{"name":"UNDER A POLAR SKY","startFrame":192}`
-- `inspect.sequence.video.1.items.1.effects.1.params.opacity.keyframes`: `[{"time":2032128000000,"mediaTime":0,"value":0},{"time":2286144000000,"mediaTime":254016000000,"value":100}]`
+- `inspect.sequence.video.0.items.0`: `{"name":"Universal Counting Leader","start":0,"duration":2032128000000}`
+- `inspect.sequence.video.0.items.1`: `{"name":"Aurora_Timelapse.mp4","start":2032128000000}`
+- `inspect.sequence.video.1.items.1`: `{"name":"UNDER A POLAR SKY","start":2032128000000}`
+- `inspect.sequence.video.1.items.1.effects.1.params.opacity.keyframes`: `[{"time":2032128000000,"mediaTime":0,"value":0},{"time":2286144000000,"mediaTime":254016000000,"value":1}]`
 - `inspect.sequence.audio.0.items.0`: `{"name":"Universal Counting Leader"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -53,13 +53,15 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
   params:
     item: 13
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
   as: leader
 - command: timeline.place
   params:
     item: 6
     track: V1
-    seconds: 8
+    time:
+      seconds: 8
     audio: false
   as: footage
 - command: graphics.newText
@@ -68,9 +70,10 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
     position:
       - 1240
       - 690
-    size: 22
+    fontSize: 22
     fontStyle: Bold
-    seconds: 8
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: slug
@@ -81,22 +84,26 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
     props:
       align: right
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#111111"
-      background_opacity: 70
-      background_size: 10
+      backgroundColor:
+        rgb: "#111111"
+      backgroundOpacity: 0.7
+      backgroundSize: 10
 - command: graphics.newText
   params:
     text: UNDER A POLAR SKY
     position:
       - 640
       - 386
-    size: 64
+    fontSize: 64
     fontStyle: Bold
-    seconds: 5
+    duration:
+      seconds: 5
     track: 1
-    frame: 192
+    time:
+      frames: 192
   as: title
 - command: graphics.set
   params:
@@ -105,21 +112,24 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
     props:
       align: center
       tracking: 240
-      fill_color: "#eef6ff"
+      fillColor:
+        rgb: "#eef6ff"
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 8
+    time:
+      seconds: 8
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 9
+    value: 1
+    time:
+      seconds: 9
 ```
 
 </details>

@@ -12,8 +12,8 @@
   "commands": 31,
   "document": {
     "name": "channel-intro-logo-sting.kfilm",
-    "bytes": 24196,
-    "sha256": "6dd7f5c28ca7921ad898b2691c2647ad2ae68b3f0a2bbc3a79836aad40dee414"
+    "bytes": 26781,
+    "sha256": "b800bb37b55fef7ea1955cfba43f8df34408eb2d78d29b5e69d3d928554e072b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 33622
   },
   "diagnostics": [],
-  "built_ms": 188
+  "built_ms": 939
 }

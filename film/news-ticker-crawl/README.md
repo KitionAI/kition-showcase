@@ -11,10 +11,10 @@ A city-desk news bar with a red label and a headline crawl moving right to left.
 
 | | |
 |---|---|
-| Document | [news-ticker-crawl.kfilm](news-ticker-crawl.kfilm) (24 KB) |
+| Document | [news-ticker-crawl.kfilm](news-ticker-crawl.kfilm) (27 KB) |
 | Contents | 1280 × 720 @ 24 fps; 14.0 s; 3 video clips; 6 effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 16 commands in 18 ms |
+| Built by | `kition-film`: 16 commands in 808 ms |
 
 ## About
 
@@ -31,7 +31,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
 - `results.list.layers.4`: `{"name":"Label","text":"LIVE"}`
 - `inspect.sequence.video.1.items`: `{"count":1}`
 - `inspect.sequence.video.2.items`: `{"count":1}`
-- `inspect.sequence.video.1.items.0.effects.7.params`: `{"background":{"value":true},"background_color":{"value":"#d7263d"},"background_opacity":{"value":100},"background_size":{"value":22}}`
+- `inspect.sequence.video.1.items.0.effects.7.params`: `{"background":{"value":true},"backgroundColor":{"value":{"rgb":"#D7263D"}},"backgroundOpacity":{"value":1},"backgroundSize":{"value":22}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,18 +53,19 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
   params:
-    position:
-      - 640
-      - 662
-    size:
-      - 1280
-      - 56
-    seconds: 10
+    frame:
+      x: 0
+      y: 634
+      width: 1280
+      height: 56
+    duration:
+      seconds: 10
     track: 1
     time: 0
   as: bar
@@ -74,40 +75,41 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
     layer: 0
     props:
       name: Ticker Bar
-      fill_color: "#0f1626"
-      opacity: 92
+      fillColor:
+        rgb: "#0f1626"
+      opacity: 0.92
 - command: graphics.newRectangle
   params:
     clip: $bar.clip
-    position:
-      - 640
-      - 576
-    size:
-      - 1280
-      - 116
+    frame:
+      x: 0
+      y: 518
+      width: 1280
+      height: 116
 - command: graphics.set
   params:
     clip: $bar.clip
     layer: 1
     props:
       name: Headline Bar
-      fill_color: "#f5f6f8"
+      fillColor:
+        rgb: "#f5f6f8"
 - command: graphics.newRectangle
   params:
     clip: $bar.clip
-    position:
-      - 640
-      - 634
-    size:
-      - 1280
-      - 4
+    frame:
+      x: 0
+      y: 632
+      width: 1280
+      height: 4
 - command: graphics.set
   params:
     clip: $bar.clip
     layer: 2
     props:
       name: Rule
-      fill_color: "#d7263d"
+      fillColor:
+        rgb: "#d7263d"
 - command: graphics.newText
   params:
     clip: $bar.clip
@@ -115,7 +117,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
     position:
       - 214
       - 590
-    size: 38
+    fontSize: 38
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -123,7 +125,8 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
     layer: 3
     props:
       name: Headline
-      fill_color: "#0f1626"
+      fillColor:
+        rgb: "#0f1626"
 - command: graphics.newText
   params:
     clip: $bar.clip
@@ -131,7 +134,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
     position:
       - 110
       - 591
-    size: 30
+    fontSize: 30
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -141,19 +144,22 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
       name: Label
       align: center
       tracking: 120
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#d7263d"
-      background_opacity: 100
-      background_size: 22
+      backgroundColor:
+        rgb: "#d7263d"
+      backgroundOpacity: 1
+      backgroundSize: 22
 - command: graphics.newText
   params:
     text: Traffic flowing on all six lanes  •  Night bus routes return to normal from Monday  •  Tide warning lifted for the east quay  •  Riverside market extends hours through the weekend  •
     position:
       - 0
       - 671
-    size: 24
-    seconds: 10
+    fontSize: 24
+    duration:
+      seconds: 10
     track: 2
     time: 0
   as: crawl
@@ -163,7 +169,8 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
     layer: 0
     props:
       name: Crawl
-      fill_color: "#e6ebf2"
+      fillColor:
+        rgb: "#e6ebf2"
 - command: graphics.setRoll
   params:
     clip: $crawl.clip

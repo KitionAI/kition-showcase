@@ -11,10 +11,10 @@ A road-trip film jumps from the aurora night to the next morning in the dunes th
 
 | | |
 |---|---|
-| Document | [night-to-day-dip-to-white.kfilm](night-to-day-dip-to-white.kfilm) (13 KB) |
+| Document | [night-to-day-dip-to-white.kfilm](night-to-day-dip-to-white.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 4 commands in 14 ms |
+| Built by | `kition-film`: 4 commands in 40 ms |
 
 ## About
 
@@ -27,7 +27,7 @@ with the morning dunes still coming up out of the white.
 - `inspect.sequence.video.0.items`: `{"count":2}`
 - `inspect.sequence.video.0.items.1.name`: `"Desert_Dunes.mp4"`
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
-- `inspect.sequence.video.0.transitions.0.effect`: `"dip_to_white"`
+- `inspect.sequence.video.0.transitions.0.effect`: `"dipToWhite"`
 - `inspect.sequence.video.0.transitions.0.duration`: `211680000000`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -50,7 +50,8 @@ with the morning dunes still coming up out of the white.
   params:
     item: 6
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 762048000000
     duration: 1016064000000
   as: night
@@ -58,7 +59,8 @@ with the morning dunes still coming up out of the white.
   params:
     item: 8
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     sourceIn: 254016000000
     duration: 1016064000000
   as: morning
@@ -66,8 +68,9 @@ with the morning dunes still coming up out of the white.
   params:
     clip: $morning.clips.0
     edge: in
-    effect: dip_to_white
-    frames: 20
+    effect: dipToWhite
+    duration:
+      frames: 20
   as: flash
 ```
 

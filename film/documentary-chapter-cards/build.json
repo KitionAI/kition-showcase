@@ -12,8 +12,8 @@
   "commands": 41,
   "document": {
     "name": "documentary-chapter-cards.kfilm",
-    "bytes": 39976,
-    "sha256": "b486f5dd03ddda1e6f8d8b63192bb29ccbce8ff69d2cb2e79ad6a469a63b7687"
+    "bytes": 45337,
+    "sha256": "87c149bd3670725ac8dde3950b0e7121b87fda31f16829583864436068caf77d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 194994
   },
   "diagnostics": [],
-  "built_ms": 79
+  "built_ms": 938
 }

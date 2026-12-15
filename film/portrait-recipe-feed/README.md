@@ -11,10 +11,10 @@ A 4:5 feed video for a quick recipe, with wrapped paragraph steps and a filling 
 
 | | |
 |---|---|
-| Document | [portrait-recipe-feed.kfilm](portrait-recipe-feed.kfilm) (19 KB) |
+| Document | [portrait-recipe-feed.kfilm](portrait-recipe-feed.kfilm) (14 KB) |
 | Contents | 1080 × 1350 @ 30 fps; 8.0 s; 2 video clips; 7 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.effects.keyframes` |
-| Built by | `kition-film`: 24 commands in 18 ms |
+| Built by | `kition-film`: 24 commands in 714 ms |
 
 ## About
 
@@ -29,13 +29,13 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
 - `results.list.layers`: `{"count":7}`
 - `results.list.layers.3`: `{"name":"Method","overflow":false,"text":{"contains":"Whisk three spoons of miso"}}`
 - `results.list.layers.3.styles`: `{"count":4}`
-- `results.list.layers.3.box`: `{"exists":true}`
+- `results.list.layers.3.frame`: `{"exists":true}`
 - `inspect.sequence.settings.width`: `1080`
 - `inspect.sequence.settings.height`: `1350`
-- `inspect.sequence.video.1.items.0.effects.6.params`: `{"box_width":{"value":900},"box_height":{"value":620}}`
-- `inspect.sequence.video.1.items.0.effects.8.params.scale_width.keyframes`: `[{"time":0,"value":0},{"time":2032128000000,"value":100}]`
-- `inspect.sequence.video.1.items.0.effects.8.params.uniform_scale.value`: `false`
-- `inspect.sequence.video.1.items.0.effects.8.params.anchor.value`: `[-450,0]`
+- `inspect.sequence.video.1.items.0.effects.6.params`: `{"boxWidth":{"value":900},"boxHeight":{"value":620}}`
+- `inspect.sequence.video.1.items.0.effects.8.params.scaleWidth.keyframes`: `[{"time":0,"value":0},{"time":2032128000000,"value":1}]`
+- `inspect.sequence.video.1.items.0.effects.8.params.uniformScale.value`: `false`
+- `inspect.sequence.video.1.items.0.effects.8.params.origin.value`: `[-450,0]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,23 +52,26 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     fps: 30
 - command: item.newColorMatte
   params:
-    color: "#f6efe3"
-    seconds: 8
+    color:
+      rgb: "#f6efe3"
+    duration:
+      seconds: 8
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
 - command: graphics.newRectangle
   params:
-    position:
-      - 540
-      - 230
-    size:
-      - 1080
-      - 460
-    seconds: 8
+    frame:
+      x: 0
+      y: 0
+      width: 1080
+      height: 460
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: recipe
@@ -78,7 +81,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     layer: 0
     props:
       name: Header
-      fill_color: "#2f4a3a"
+      fillColor:
+        rgb: "#2f4a3a"
 - command: graphics.newText
   params:
     clip: $recipe.clip
@@ -86,7 +90,7 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     position:
       - 90
       - 150
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -95,7 +99,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     props:
       name: Series
       tracking: 220
-      fill_color: "#f2c46d"
+      fillColor:
+        rgb: "#f2c46d"
 - command: graphics.newText
   params:
     clip: $recipe.clip
@@ -105,7 +110,7 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     position:
       - 86
       - 270
-    size: 104
+    fontSize: 104
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -114,7 +119,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     props:
       name: Title
       leading: -6
-      fill_color: "#fbf6ee"
+      fillColor:
+        rgb: "#fbf6ee"
 - command: graphics.newText
   params:
     clip: $recipe.clip
@@ -126,13 +132,12 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
       03  Whisk three spoons of miso into a ladle of broth, then stir it back in.
 
       04  Finish with sliced spring onion and a few drops of sesame oil.
-    box:
-      - 900
-      - 620
-    position:
-      - 90
-      - 520
-    size: 34
+    frame:
+      x: 90
+      y: 520
+      width: 900
+      height: 620
+    fontSize: 34
 - command: graphics.set
   params:
     clip: $recipe.clip
@@ -140,7 +145,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     props:
       name: Method
       leading: 10
-      fill_color: "#2b2a26"
+      fillColor:
+        rgb: "#2b2a26"
 - command: graphics.setCharStyle
   params:
     clip: $recipe.clip
@@ -149,7 +155,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     end: 2
     style:
       fontStyle: Bold
-      color: "#d9623b"
+      fill:
+        rgb: "#d9623b"
 - command: graphics.setCharStyle
   params:
     clip: $recipe.clip
@@ -158,7 +165,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     end: 73
     style:
       fontStyle: Bold
-      color: "#d9623b"
+      fill:
+        rgb: "#d9623b"
 - command: graphics.setCharStyle
   params:
     clip: $recipe.clip
@@ -167,7 +175,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     end: 139
     style:
       fontStyle: Bold
-      color: "#d9623b"
+      fill:
+        rgb: "#d9623b"
 - command: graphics.setCharStyle
   params:
     clip: $recipe.clip
@@ -176,59 +185,62 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     end: 216
     style:
       fontStyle: Bold
-      color: "#d9623b"
+      fill:
+        rgb: "#d9623b"
 - command: graphics.newRectangle
   params:
     clip: $recipe.clip
-    position:
-      - 540
-      - 1200
-    size:
-      - 900
-      - 12
+    frame:
+      x: 90
+      y: 1194
+      width: 900
+      height: 12
 - command: graphics.set
   params:
     clip: $recipe.clip
     layer: 4
     props:
       name: Track
-      fill_color: "#e1d6c4"
-      corner_radius: 6
+      fillColor:
+        rgb: "#e1d6c4"
+      cornerRadius: 6
 - command: graphics.newRectangle
   params:
     clip: $recipe.clip
-    position:
-      - 90
-      - 1200
-    size:
-      - 900
-      - 12
+    frame:
+      x: -360
+      y: 1194
+      width: 900
+      height: 12
 - command: graphics.set
   params:
     clip: $recipe.clip
     layer: 5
     props:
       name: Progress
-      fill_color: "#d9623b"
-      corner_radius: 6
-      anchor:
+      fillColor:
+        rgb: "#d9623b"
+      cornerRadius: 6
+      origin:
         - -450
         - 0
-      uniform_scale: false
+      uniformScale: false
 - command: effect.setParam
   params:
     clip: $recipe.clip
     effect: 8
-    param: scale_width
+    param: scaleWidth
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $recipe.clip
     effect: 8
-    param: scale_width
-    value: 100
-    seconds: 8
+    param: scaleWidth
+    value: 1
+    time:
+      seconds: 8
 - command: graphics.newText
   params:
     clip: $recipe.clip
@@ -236,7 +248,7 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     position:
       - 90
       - 1270
-    size: 26
+    fontSize: 26
     fontStyle: Bold
 - command: graphics.set
   params:
@@ -245,7 +257,8 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     props:
       name: Facts
       tracking: 160
-      fill_color: "#7b6f5f"
+      fillColor:
+        rgb: "#7b6f5f"
 - command: graphics.list
   params:
     clip: $recipe.clip

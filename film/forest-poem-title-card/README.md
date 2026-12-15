@@ -11,10 +11,10 @@ A short poem in two stanzas, a tracked heading and a red seal sit on a paper car
 
 | | |
 |---|---|
-| Document | [forest-poem-title-card.kfilm](forest-poem-title-card.kfilm) (23 KB) |
+| Document | [forest-poem-title-card.kfilm](forest-poem-title-card.kfilm) (27 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 6 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.text.add-font` |
-| Built by | `kition-film`: 17 commands in 21 ms |
+| Built by | `kition-film`: 17 commands in 298 ms |
 
 ## About
 
@@ -31,11 +31,11 @@ The whole card fades in over the first 1.2 seconds.
 - `results.list.layers.3`: `{"name":"Seal","kind":"Rectangle"}`
 - `results.list.layers.5`: `{"name":"Heading","text":"IN THE PINES"}`
 - `inspect.sequence.video.1.items`: `{"count":1}`
-- `inspect.sequence.video.1.items.0.effects.4.params`: `{"vertical":{"value":false},"font":{"value":"Lora"}}`
-- `inspect.sequence.video.1.items.0.effects.5.params`: `{"vertical":{"value":false},"font":{"value":"Lora"}}`
-- `inspect.sequence.video.1.items.0.effects.7.params`: `{"vertical":{"value":false},"font":{"value":"Lora"}}`
-- `inspect.sequence.video.1.items.0.effects.8.params.font.value`: `"Inter"`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":304819200000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.4.params`: `{"vertical":{"value":false},"fontFamily":{"value":"Lora"}}`
+- `inspect.sequence.video.1.items.0.effects.5.params`: `{"vertical":{"value":false},"fontFamily":{"value":"Lora"}}`
+- `inspect.sequence.video.1.items.0.effects.7.params`: `{"vertical":{"value":false},"fontFamily":{"value":"Lora"}}`
+- `inspect.sequence.video.1.items.0.effects.8.params.fontFamily.value`: `"Inter"`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":304819200000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -57,18 +57,19 @@ The whole card fades in over the first 1.2 seconds.
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 360
-    size:
-      - 420
-      - 500
-    seconds: 8
+    frame:
+      x: 750
+      y: 110
+      width: 420
+      height: 500
+    duration:
+      seconds: 8
     track: 1
     time: 0
   as: verse
@@ -78,13 +79,14 @@ The whole card fades in over the first 1.2 seconds.
     layer: 0
     props:
       name: Paper
-      fill_color: "#f3efe6"
-      opacity: 88
-      corner_radius: 6
+      fillColor:
+        rgb: "#f3efe6"
+      opacity: 0.88
+      cornerRadius: 6
       shadow: true
-      shadow_opacity: 30
-      shadow_blur: 40
-      shadow_distance: 6
+      shadowOpacity: 0.3
+      shadowBlur: 40
+      shadowDistance: 6
 - command: graphics.newText
   params:
     clip: $verse.clip
@@ -94,8 +96,8 @@ The whole card fades in over the first 1.2 seconds.
     position:
       - 960
       - 268
-    size: 42
-    font: Lora
+    fontSize: 42
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $verse.clip
@@ -103,7 +105,8 @@ The whole card fades in over the first 1.2 seconds.
     props:
       name: Line One
       align: center
-      fill_color: "#1f2a26"
+      fillColor:
+        rgb: "#1f2a26"
 - command: graphics.newText
   params:
     clip: $verse.clip
@@ -113,8 +116,8 @@ The whole card fades in over the first 1.2 seconds.
     position:
       - 960
       - 420
-    size: 42
-    font: Lora
+    fontSize: 42
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $verse.clip
@@ -122,24 +125,25 @@ The whole card fades in over the first 1.2 seconds.
     props:
       name: Line Two
       align: center
-      fill_color: "#1f2a26"
+      fillColor:
+        rgb: "#1f2a26"
 - command: graphics.newRectangle
   params:
     clip: $verse.clip
-    position:
-      - 1110
-      - 552
-    size:
-      - 52
-      - 52
+    frame:
+      x: 1084
+      y: 526
+      width: 52
+      height: 52
 - command: graphics.set
   params:
     clip: $verse.clip
     layer: 3
     props:
       name: Seal
-      fill_color: "#b8322a"
-      corner_radius: 4
+      fillColor:
+        rgb: "#b8322a"
+      cornerRadius: 4
 - command: graphics.newText
   params:
     clip: $verse.clip
@@ -147,8 +151,8 @@ The whole card fades in over the first 1.2 seconds.
     position:
       - 1110
       - 565
-    size: 36
-    font: Lora
+    fontSize: 36
+    fontFamily: Lora
 - command: graphics.set
   params:
     clip: $verse.clip
@@ -156,7 +160,8 @@ The whole card fades in over the first 1.2 seconds.
     props:
       name: Seal Mark
       align: center
-      fill_color: "#f8efe4"
+      fillColor:
+        rgb: "#f8efe4"
 - command: graphics.newText
   params:
     clip: $verse.clip
@@ -164,7 +169,7 @@ The whole card fades in over the first 1.2 seconds.
     position:
       - 960
       - 176
-    size: 20
+    fontSize: 20
 - command: graphics.set
   params:
     clip: $verse.clip
@@ -173,21 +178,24 @@ The whole card fades in over the first 1.2 seconds.
       name: Heading
       align: center
       tracking: 400
-      fill_color: "#8a4a32"
+      fillColor:
+        rgb: "#8a4a32"
 - command: effect.setParam
   params:
     clip: $verse.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $verse.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 1.2
+    value: 1
+    time:
+      seconds: 1.2
 - command: graphics.list
   params:
     clip: $verse.clip

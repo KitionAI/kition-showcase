@@ -11,10 +11,10 @@ A landscape clip fitted into a 9:16 vertical frame over a blurred, enlarged copy
 
 | | |
 |---|---|
-| Document | [vertical-blur-backdrop.kfilm](vertical-blur-backdrop.kfilm) (17 KB) |
+| Document | [vertical-blur-backdrop.kfilm](vertical-blur-backdrop.kfilm) (20 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 18.0 s; 3 video clips; 4 effects |
 | Features | `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 14 commands in 17 ms |
+| Built by | `kition-film`: 14 commands in 401 ms |
 
 ## About
 
@@ -27,10 +27,10 @@ matches the frame. A caption names the moment.
 
 - `inspect.sequence.settings.width`: `1080`
 - `inspect.sequence.settings.height`: `1920`
-- `inspect.sequence.video.0.items.0.effects.0`: `{"effect":"gaussian_blur","params":{"blurriness":{"value":80},"repeat_edge":{"value":true}}}`
-- `inspect.sequence.video.0.items.0.effects.1`: `{"effect":"brightness_contrast","params":{"brightness":{"value":-25}}}`
-- `inspect.sequence.video.0.items.0.effects.2`: `{"effect":"motion","params":{"scale":{"value":178}}}`
-- `inspect.sequence.video.1.items.0.effects.0`: `{"effect":"motion","params":{"scale":{"value":56.25}}}`
+- `inspect.sequence.video.0.items.0.effects.0`: `{"effect":"gaussianBlur","params":{"blurriness":{"value":80},"repeatEdge":{"value":true}}}`
+- `inspect.sequence.video.0.items.0.effects.1`: `{"effect":"brightnessContrast","params":{"brightness":{"value":-25}}}`
+- `inspect.sequence.video.0.items.0.effects.2`: `{"effect":"motion","params":{"scale":{"value":1.78}}}`
+- `inspect.sequence.video.1.items.0.effects.0`: `{"effect":"motion","params":{"scale":{"value":0.5625}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -51,7 +51,8 @@ matches the frame. A caption names the moment.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: backdrop
 - command: effect.setParam
@@ -59,40 +60,41 @@ matches the frame. A caption names the moment.
     clip: $backdrop.clips.0
     effect: motion
     param: scale
-    value: 178
+    value: 1.78
 - command: effect.apply
   params:
     clips:
       - $backdrop.clips.0
-    effect: gaussian_blur
+    effect: gaussianBlur
 - command: effect.setParam
   params:
     clip: $backdrop.clips.0
-    effect: gaussian_blur
+    effect: gaussianBlur
     param: blurriness
     value: 80
 - command: effect.setParam
   params:
     clip: $backdrop.clips.0
-    effect: gaussian_blur
-    param: repeat_edge
+    effect: gaussianBlur
+    param: repeatEdge
     value: true
 - command: effect.apply
   params:
     clips:
       - $backdrop.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
 - command: effect.setParam
   params:
     clip: $backdrop.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
     param: brightness
     value: -25
 - command: timeline.place
   params:
     item: 5
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: picture
 - command: effect.setParam
@@ -100,15 +102,16 @@ matches the frame. A caption names the moment.
     clip: $picture.clips.0
     effect: motion
     param: scale
-    value: 56.25
+    value: 0.5625
 - command: graphics.newText
   params:
     text: golden hour from the ferry
     position:
       - 540
       - 560
-    size: 64
-    seconds: 18
+    fontSize: 64
+    duration:
+      seconds: 18
     track: 2
     time: 0
   as: caption
@@ -116,9 +119,10 @@ matches the frame. A caption names the moment.
   params:
     clip: $caption.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: graphics.newText
   params:
@@ -127,13 +131,14 @@ matches the frame. A caption names the moment.
     position:
       - 540
       - 1440
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $caption.clip
     props:
       align: center
-      fill_color: "#f6dcc0"
+      fillColor:
+        rgb: "#f6dcc0"
 ```
 
 </details>

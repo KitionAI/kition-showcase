@@ -11,10 +11,10 @@ A late-night radio show's theme rises in over two seconds and sinks out over thr
 
 | | |
 |---|---|
-| Document | [radio-theme-volume-fades.kfilm](radio-theme-volume-fades.kfilm) (25 KB) |
+| Document | [radio-theme-volume-fades.kfilm](radio-theme-volume-fades.kfilm) (27 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 4 video clips; 1 audio clip; 5 effects; 3 animated effects |
 | Features | `film.audio.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 30 commands in 25 ms |
+| Built by | `kition-film`: 30 commands in 686 ms |
 
 ## About
 
@@ -25,11 +25,11 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
 
 ## Checks
 
-- `inspect.sequence.audio.0.items.0`: `{"name":"Ambient_Score.wav","gainDb":-3,"durationFrames":288}`
+- `inspect.sequence.audio.0.items.0`: `{"name":"Ambient_Score.wav","gain":-3,"duration":3048192000000}`
 - `inspect.sequence.audio.0.items.0.effects.0.effect`: `"volume"`
 - `inspect.sequence.audio.0.items.0.effects.0.params.level.keyframes`: `[{"time":0,"value":-40},{"time":508032000000,"value":-6,"interpolation":"easeIn"},{"time":2286144000000,"value":-6,"interpolation":"easeOut"},{"time":3048192000000,"value":-40}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":508032000000,"value":100},{"time":2286144000000,"value":100},{"time":3048192000000,"value":0}]`
-- `inspect.sequence.video.3.items.0.effects.0`: `{"effect":"motion","params":{"anchor":{"value":[360,900]},"uniform_scale":{"value":false},"scale_width":{"keyframes":[{"time":0,"value":0},{"time":3048192000000,"value":100}]}}}`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":508032000000,"value":1},{"time":2286144000000,"value":1},{"time":3048192000000,"value":0}]`
+- `inspect.sequence.video.3.items.0.effects.0`: `{"effect":"motion","params":{"origin":{"value":[360,900]},"uniformScale":{"value":false},"scaleWidth":{"keyframes":[{"time":0,"value":0},{"time":3048192000000,"value":1}]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,7 +50,8 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     item: 6
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 3048192000000
     audio: false
   as: sky
@@ -69,7 +70,8 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     item: 11
     track: A1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 3048192000000
     video: false
   as: theme
@@ -78,35 +80,39 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     clips:
       - $theme.clips.0
     mode: set
-    db: -3
+    gain: -3
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -40
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -6
-    seconds: 2
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -6
-    seconds: 9
+    time:
+      seconds: 9
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -40
-    seconds: 12
+    time:
+      seconds: 12
 - command: effect.setInterpolation
   params:
     clip: $theme.clips.0
@@ -127,8 +133,9 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     position:
       - 960
       - 520
-    size: 150
-    seconds: 12
+    fontSize: 150
+    duration:
+      seconds: 12
     track: 1
     time: 0
   as: ident
@@ -136,10 +143,11 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     clip: $ident.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 260
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: graphics.newText
   params:
@@ -148,51 +156,56 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     position:
       - 960
       - 610
-    size: 40
+    fontSize: 40
 - command: graphics.set
   params:
     clip: $ident.clip
     props:
       align: center
       tracking: 400
-      fill_color: "#8ff0c8"
+      fillColor:
+        rgb: "#8ff0c8"
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 2
+    value: 1
+    time:
+      seconds: 2
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 9
+    value: 1
+    time:
+      seconds: 9
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 12
+    time:
+      seconds: 12
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 900
-    size:
-      - 1200
-      - 6
-    seconds: 12
+    frame:
+      x: 360
+      y: 897
+      width: 1200
+      height: 6
+    duration:
+      seconds: 12
     track: 2
     time: 0
   as: rail
@@ -200,20 +213,21 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     clip: $rail.clip
     props:
-      fill_color: "#ffffff"
-      opacity: 30
+      fillColor:
+        rgb: "#ffffff"
+      opacity: 0.3
 - command: sequence.addTracks
   params:
     video: 1
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 900
-    size:
-      - 1200
-      - 6
-    seconds: 12
+    frame:
+      x: 360
+      y: 897
+      width: 1200
+      height: 6
+    duration:
+      seconds: 12
     track: 3
     time: 0
   as: progress
@@ -221,12 +235,13 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     clip: $progress.clip
     props:
-      fill_color: "#8ff0c8"
+      fillColor:
+        rgb: "#8ff0c8"
 - command: effect.setParam
   params:
     clip: $progress.clip
     effect: motion
-    param: anchor
+    param: origin
     value:
       - 360
       - 900
@@ -242,22 +257,24 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     clip: $progress.clip
     effect: motion
-    param: uniform_scale
+    param: uniformScale
     value: false
 - command: effect.setParam
   params:
     clip: $progress.clip
     effect: motion
-    param: scale_width
+    param: scaleWidth
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $progress.clip
     effect: motion
-    param: scale_width
-    value: 100
-    seconds: 12
+    param: scaleWidth
+    value: 1
+    time:
+      seconds: 12
 ```
 
 </details>

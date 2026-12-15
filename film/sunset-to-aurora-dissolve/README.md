@@ -11,10 +11,10 @@ A travel film lets the last light over the ocean melt into the night sky with a 
 
 | | |
 |---|---|
-| Document | [sunset-to-aurora-dissolve.kfilm](sunset-to-aurora-dissolve.kfilm) (13 KB) |
+| Document | [sunset-to-aurora-dissolve.kfilm](sunset-to-aurora-dissolve.kfilm) (15 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
-| Built by | `kition-film`: 4 commands in 15 ms |
+| Built by | `kition-film`: 4 commands in 33 ms |
 
 ## About
 
@@ -30,7 +30,7 @@ the dissolve: the sun and its reflection are still visible through the first rib
 - `inspect.sequence.video.0.items.0.name`: `"Ocean_Sunset.mp4"`
 - `inspect.sequence.video.0.items.1.name`: `"Aurora_Timelapse.mp4"`
 - `inspect.sequence.video.0.transitions`: `{"count":1}`
-- `inspect.sequence.video.0.transitions.0.effect`: `"cross_dissolve"`
+- `inspect.sequence.video.0.transitions.0.effect`: `"crossDissolve"`
 - `inspect.sequence.video.0.transitions.0.duration`: `381024000000`
 - `inspect.sequence.video.0.transitions.0.start`: `1079568000000`
 - `inspect.sequence.duration`: `2540160000000`
@@ -55,14 +55,16 @@ the dissolve: the sun and its reflection are still visible through the first rib
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 1270080000000
   as: sunset
 - command: timeline.place
   params:
     item: 6
     track: V1
-    seconds: 5
+    time:
+      seconds: 5
     sourceIn: 508032000000
     duration: 1270080000000
   as: aurora
@@ -70,8 +72,9 @@ the dissolve: the sun and its reflection are still visible through the first rib
   params:
     clip: $aurora.clips.0
     edge: in
-    effect: cross_dissolve
-    frames: 36
+    effect: crossDissolve
+    duration:
+      frames: 36
   as: dissolve
 ```
 

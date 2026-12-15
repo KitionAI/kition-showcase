@@ -11,10 +11,10 @@ A sunset at sea graded with Lumetri Color into a cinematic teal-and-orange look,
 
 | | |
 |---|---|
-| Document | [teal-orange-sunset-grade.kfilm](teal-orange-sunset-grade.kfilm) (13 KB) |
+| Document | [teal-orange-sunset-grade.kfilm](teal-orange-sunset-grade.kfilm) (24 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 18.0 s; 3 video clips; 4 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 13 commands in 17 ms |
+| Built by | `kition-film`: 13 commands in 278 ms |
 
 ## About
 
@@ -26,8 +26,8 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
 ## Checks
 
 - `inspect.sequence.video.0.items.0.effects.0.effect`: `"color"`
-- `inspect.sequence.video.0.items.0.effects.0.params.look_lut.value`: `{"contains":"look-teal-orange"}`
-- `inspect.sequence.video.0.items.0.effects.0.params`: `{"contrast":{"value":15},"vibrance":{"value":15},"wheel_shadows":{"value":[-0.4,0.2]}}`
+- `inspect.sequence.video.0.items.0.effects.0.params.lookLut.value`: `{"contains":"look-teal-orange"}`
+- `inspect.sequence.video.0.items.0.effects.0.params`: `{"contrast":{"value":15},"vibrance":{"value":15},"wheelShadows":{"value":[-0.4,0.2]}}`
 - `inspect.sequence.video.1.items.0.effects`: `{"count":5}`
 - `inspect.sequence.video.2.items.0.name`: `"We kept sailing until the light ran out."`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -50,7 +50,8 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: shot
 - command: effect.apply
@@ -78,19 +79,19 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
   params:
     clip: $shot.clips.0
     effect: color
-    param: wheel_shadows
+    param: wheelShadows
     value:
       - -0.4
       - 0.2
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 70
-    size:
-      - 1920
-      - 140
-    seconds: 18
+    frame:
+      x: 0
+      y: 0
+      width: 1920
+      height: 140
+    duration:
+      seconds: 18
     track: 1
     time: 0
   as: bars
@@ -98,29 +99,31 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
   params:
     clip: $bars.clip
     props:
-      fill_color: "#000000"
+      fillColor:
+        rgb: "#000000"
 - command: graphics.newRectangle
   params:
     clip: $bars.clip
-    position:
-      - 960
-      - 1010
-    size:
-      - 1920
-      - 140
+    frame:
+      x: 0
+      y: 940
+      width: 1920
+      height: 140
 - command: graphics.set
   params:
     clip: $bars.clip
     props:
-      fill_color: "#000000"
+      fillColor:
+        rgb: "#000000"
 - command: graphics.newText
   params:
     text: We kept sailing until the light ran out.
     position:
       - 960
       - 1024
-    size: 40
-    seconds: 18
+    fontSize: 40
+    duration:
+      seconds: 18
     track: 2
     time: 0
   as: subtitle
@@ -129,7 +132,8 @@ to a 2.39:1 letterbox, and a subtitle sits in the lower bar.
     clip: $subtitle.clip
     props:
       align: center
-      fill_color: "#f3e6c8"
+      fillColor:
+        rgb: "#f3e6c8"
 ```
 
 </details>

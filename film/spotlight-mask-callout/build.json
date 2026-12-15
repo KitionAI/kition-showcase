@@ -12,8 +12,8 @@
   "commands": 13,
   "document": {
     "name": "spotlight-mask-callout.kfilm",
-    "bytes": 20267,
-    "sha256": "85b70a81d960b58948704d5b834a3e695fa1e51d1144b7b6cf1fd9b4aca1eef0"
+    "bytes": 23429,
+    "sha256": "614323b03bb921a05f84312e7bdf6c777dfd7a76e55404f46eda74962de51f97"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 35654
   },
   "diagnostics": [],
-  "built_ms": 24
+  "built_ms": 94
 }

@@ -11,10 +11,10 @@ A teaser recut takes two shots from the source monitor, one inserted to push the
 
 | | |
 |---|---|
-| Document | [teaser-insert-and-overwrite.kfilm](teaser-insert-and-overwrite.kfilm) (17 KB) |
+| Document | [teaser-insert-and-overwrite.kfilm](teaser-insert-and-overwrite.kfilm) (19 KB) |
 | Contents | 1280 × 720 @ 24 fps; 14.0 s; 5 video clips; 5 audio clips |
 | Features | `film.source.playhead`, `film.timeline.edit`, `film.markers.in-out` |
-| Built by | `kition-film`: 14 commands in 15 ms |
+| Built by | `kition-film`: 14 commands in 33 ms |
 
 ## About
 
@@ -55,21 +55,24 @@ thumbnail is the overwritten neon shot at the end of the teaser.
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 1016064000000
   as: ocean
 - command: timeline.place
   params:
     item: 8
     track: V1
-    seconds: 4
+    time:
+      seconds: 4
     duration: 1016064000000
   as: dunes
 - command: timeline.place
   params:
     item: 7
     track: V1
-    seconds: 8
+    time:
+      seconds: 8
     duration: 1016064000000
   as: city
 - command: source.open
@@ -85,7 +88,8 @@ thumbnail is the overwritten neon shot at the end of the teaser.
     time: 751464000000
 - command: playhead.set
   params:
-    seconds: 4
+    time:
+      seconds: 4
 - command: source.insert
   as: inserted
 - command: source.open
@@ -101,7 +105,8 @@ thumbnail is the overwritten neon shot at the end of the teaser.
     time: 497448000000
 - command: playhead.set
   params:
-    seconds: 12
+    time:
+      seconds: 12
 - command: source.overwrite
   as: overwritten
 ```

@@ -15,32 +15,32 @@ document: { name: end-screen-call-to-action.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: End Screen, width: 1280, height: 720, fps: 30, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, seconds: 0, audio: false }, as: footage }
-  - { command: effect.apply, params: { clips: [$footage.clips.0], effect: gaussian_blur } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussian_blur, param: blurriness, value: 36 } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussian_blur, param: repeat_edge, value: true } }
-  - { command: graphics.newRectangle, params: { position: [640, 360], size: [1280, 720], seconds: 10, track: 1, time: 0 }, as: card }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Shade, fill_color: "#0c0a1a", opacity: 55 } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: THANKS FOR WATCHING, position: [640, 132], size: 46, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Heading, align: center, tracking: 200, fill_color: "#ffffff" } } }
-  - { command: graphics.newRectangle, params: { clip: $card.clip, position: [400, 340], size: [416, 234] } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 2, props: { name: Slot Left, fill_color: "#05040c", opacity: 85, corner_radius: 14, stroke: true, stroke_color: "#ffffff", stroke_width: 3, stroke_type: Inner } } }
-  - { command: graphics.newRectangle, params: { clip: $card.clip, position: [880, 340], size: [416, 234] } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 3, props: { name: Slot Right, fill_color: "#05040c", opacity: 85, corner_radius: 14, stroke: true, stroke_color: "#ffffff", stroke_width: 3, stroke_type: Inner } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: WATCH NEXT, position: [400, 348], size: 26, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 4, props: { name: Slot Left Label, align: center, tracking: 160, fill_color: "#ffffff", opacity: 80 } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: BEST OF THE SERIES, position: [880, 348], size: 26, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 5, props: { name: Slot Right Label, align: center, tracking: 160, fill_color: "#ffffff", opacity: 80 } } }
-  - { command: graphics.newEllipse, params: { clip: $card.clip, position: [452, 568], size: [92, 92] } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 6, props: { name: Badge, fill_color: "#ff3e7f", stroke: true, stroke_color: "#ffffff", stroke_width: 4 } } }
-  - { command: graphics.newPolygon, params: { clip: $card.clip, position: [456, 568], size: [38, 38], sides: 3 } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 7, props: { name: Badge Mark, fill_color: "#ffffff", rotation: 90 } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: New builds every Friday, position: [522, 562], size: 30, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 8, props: { name: Prompt, fill_color: "#ffffff" } } }
-  - { command: graphics.newText, params: { clip: $card.clip, text: SUBSCRIBE, position: [522, 598], size: 20, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $card.clip, layer: 9, props: { name: Button, tracking: 200, fill_color: "#ffffff", background: true, background_color: "#ff3e7f", background_opacity: 100, background_size: 8, background_radius: 6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, seconds: 0 } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 100, seconds: 0.6 } }
+  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: effect.apply, params: { clips: [$footage.clips.0], effect: gaussianBlur } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussianBlur, param: blurriness, value: 36 } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussianBlur, param: repeatEdge, value: true } }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 720 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: card }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Shade, fillColor: { rgb: "#0c0a1a" }, opacity: 0.55 } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: THANKS FOR WATCHING, position: [640, 132], fontSize: 46, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Heading, align: center, tracking: 200, fillColor: { rgb: "#ffffff" } } } }
+  - { command: graphics.newRectangle, params: { clip: $card.clip, frame: { x: 192, y: 223, width: 416, height: 234 } } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 2, props: { name: Slot Left, fillColor: { rgb: "#05040c" }, opacity: 0.85, cornerRadius: 14, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 3, strokeType: inner } } }
+  - { command: graphics.newRectangle, params: { clip: $card.clip, frame: { x: 672, y: 223, width: 416, height: 234 } } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 3, props: { name: Slot Right, fillColor: { rgb: "#05040c" }, opacity: 0.85, cornerRadius: 14, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 3, strokeType: inner } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: WATCH NEXT, position: [400, 348], fontSize: 26, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 4, props: { name: Slot Left Label, align: center, tracking: 160, fillColor: { rgb: "#ffffff" }, opacity: 0.8 } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: BEST OF THE SERIES, position: [880, 348], fontSize: 26, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 5, props: { name: Slot Right Label, align: center, tracking: 160, fillColor: { rgb: "#ffffff" }, opacity: 0.8 } } }
+  - { command: graphics.newEllipse, params: { clip: $card.clip, frame: { x: 406, y: 522, width: 92, height: 92 } } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 6, props: { name: Badge, fillColor: { rgb: "#ff3e7f" }, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 4 } } }
+  - { command: graphics.newPolygon, params: { clip: $card.clip, frame: { x: 437, y: 549, width: 38, height: 38 }, sides: 3 } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 7, props: { name: Badge Mark, fillColor: { rgb: "#ffffff" }, rotation: 90 } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: New builds every Friday, position: [522, 562], fontSize: 30, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 8, props: { name: Prompt, fillColor: { rgb: "#ffffff" } } } }
+  - { command: graphics.newText, params: { clip: $card.clip, text: SUBSCRIBE, position: [522, 598], fontSize: 20, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $card.clip, layer: 9, props: { name: Button, tracking: 200, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#ff3e7f" }, backgroundOpacity: 1, backgroundSize: 8, backgroundRadius: 6 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.6 } } }
   - { command: graphics.list, params: { clip: $card.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2, fps: 10, max: 400 }
@@ -54,9 +54,9 @@ expected:
       list.layers.7: { name: Badge Mark, kind: Polygon }
   - actual: inspect
     values:
-      sequence.video.0.items.0.effects: { any: { effect: gaussian_blur, params: { blurriness: { value: 36 }, repeat_edge: { value: true } } } }
-      sequence.video.1.items.0.effects.5.params: { stroke: { value: true }, stroke_type: { option: Inner }, corner_radius: { value: 14 } }
+      sequence.video.0.items.0.effects: { any: { effect: gaussianBlur, params: { blurriness: { value: 36 }, repeatEdge: { value: true } } } }
+      sequence.video.1.items.0.effects.5.params: { stroke: { value: true }, strokeType: { option: Inner }, cornerRadius: { value: 14 } }
       sequence.video.1.items.0.effects.10.params.sides.value: 3
-      sequence.video.1.items.0.effects.1.params.opacity.keyframes: [{ time: 0, value: 0 }, { time: 152409600000, value: 100 }]
+      sequence.video.1.items.0.effects.1.params.opacity.keyframes: [{ time: 0, value: 0 }, { time: 152409600000, value: 1 }]
 diagnostics: []
 since: "2026-11-09"

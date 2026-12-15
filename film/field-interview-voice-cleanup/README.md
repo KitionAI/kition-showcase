@@ -9,10 +9,10 @@ An outdoor interview's sound tagged as Dialogue and cleaned with Essential Sound
 
 | | |
 |---|---|
-| Document | [field-interview-voice-cleanup.kfilm](field-interview-voice-cleanup.kfilm) (39 KB) |
+| Document | [field-interview-voice-cleanup.kfilm](field-interview-voice-cleanup.kfilm) (47 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 2 video clips; 1 audio clip; 13 effects |
 | Features | `film.audio.basics`, `film.audio.mixing`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 33 commands in 345 ms |
+| Built by | `kition-film`: 33 commands in 6401 ms |
 
 ## About
 
@@ -25,9 +25,9 @@ EQ. The panel on screen lists the chain.
 
 ## Checks
 
-- `results.loudness.clips.0.targetLufs`: `-16`
-- `results.loudness.clips.0.gainDb`: `{"min":0}`
-- `results.sound.clips.0`: `{"type":"Dialogue","settings":{"repair":{"noise":{"on":true,"amount":6},"dehum":{"on":true},"hum_hz":50},"clarity":{"eq_preset":"Warm Voice"},"loudness":{"target_lufs":-16}}}`
+- `results.loudness.clips.0.target`: `-16`
+- `results.loudness.clips.0.gain`: `{"min":0}`
+- `results.sound.clips.0`: `{"kind":"dialogue","settings":{"repair":{"noise":{"on":true,"amount":6},"dehum":{"on":true},"humHz":50},"clarity":{"eqPreset":"Warm Voice"},"loudness":{"target":-16}}}`
 - `results.sound.clips.0.effects`: `{"count":5}`
 - `inspect.sequence.audio.0.items.0.effects`: `{"any":{"effect":"denoise"},"count":8}`
 - `inspect.sequence.audio.0.items.0.effects.5.effect`: `"dehummer"`
@@ -52,13 +52,14 @@ EQ. The panel on screen lists the chain.
     item: 9
     track: V1
     audioTrack: A1
-    seconds: 0
+    time:
+      seconds: 0
   as: interview
 - command: audioMixing.setType
   params:
     clips:
       - $interview.clips.1
-    type: dialogue
+    kind: dialogue
 - command: audioMixing.applyPreset
   params:
     clips:
@@ -88,13 +89,13 @@ EQ. The panel on screen lists the chain.
   as: sound
 - command: graphics.newRectangle
   params:
-    position:
-      - 1500
-      - 540
-    size:
-      - 640
-      - 640
-    seconds: 12
+    frame:
+      x: 1180
+      y: 220
+      width: 640
+      height: 640
+    duration:
+      seconds: 12
     track: 1
     time: 0
   as: panel
@@ -102,9 +103,10 @@ EQ. The panel on screen lists the chain.
   params:
     clip: $panel.clip
     props:
-      fill_color: "#10181a"
-      opacity: 92
-      corner_radius: 28
+      fillColor:
+        rgb: "#10181a"
+      opacity: 0.92
+      cornerRadius: 28
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -112,14 +114,15 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 300
-    size: 30
+    fontSize: 30
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 300
-      fill_color: "#9fe0c0"
+      fillColor:
+        rgb: "#9fe0c0"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -127,13 +130,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 370
-    size: 46
+    fontSize: 46
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      font_style: Bold
-      fill_color: "#ffffff"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -141,12 +145,13 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 470
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -154,13 +159,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1770
       - 470
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
       align: right
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -168,12 +174,13 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 530
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -181,13 +188,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1770
       - 530
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
       align: right
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -195,12 +203,13 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 590
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -208,13 +217,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1770
       - 590
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
       align: right
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -222,12 +232,13 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 650
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -235,13 +246,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1770
       - 650
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
       align: right
-      fill_color: "#dfe8e4"
+      fillColor:
+        rgb: "#dfe8e4"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -249,13 +261,14 @@ EQ. The panel on screen lists the chain.
     position:
       - 1230
       - 760
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      font_style: Bold
-      fill_color: "#9fe0c0"
+      fontStyle: Bold
+      fillColor:
+        rgb: "#9fe0c0"
 - command: graphics.newText
   params:
     clip: $panel.clip
@@ -263,14 +276,15 @@ EQ. The panel on screen lists the chain.
     position:
       - 1770
       - 760
-    size: 36
+    fontSize: 36
 - command: graphics.set
   params:
     clip: $panel.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: right
-      fill_color: "#9fe0c0"
+      fillColor:
+        rgb: "#9fe0c0"
 ```
 
 </details>

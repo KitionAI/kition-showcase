@@ -11,10 +11,10 @@ A coastal short lets the sound of the sea arrive a second before its picture and
 
 | | |
 |---|---|
-| Document | [waves-first-j-and-l-cuts.kfilm](waves-first-j-and-l-cuts.kfilm) (17 KB) |
+| Document | [waves-first-j-and-l-cuts.kfilm](waves-first-j-and-l-cuts.kfilm) (20 KB) |
 | Contents | 1280 × 720 @ 24 fps; 15.0 s; 4 video clips; 3 audio clips; 1 effect |
 | Features | `film.timeline.edit`, `film.timeline.basics` |
-| Built by | `kition-film`: 9 commands in 70 ms |
+| Built by | `kition-film`: 9 commands in 255 ms |
 
 ## About
 
@@ -60,7 +60,8 @@ of its neighbours.
   params:
     item: 7
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 254016000000
     duration: 1270080000000
   as: city
@@ -68,7 +69,8 @@ of its neighbours.
   params:
     item: 5
     track: V1
-    seconds: 5
+    time:
+      seconds: 5
     sourceIn: 762048000000
     duration: 1270080000000
   as: ocean
@@ -76,7 +78,8 @@ of its neighbours.
   params:
     item: 9
     track: V1
-    seconds: 10
+    time:
+      seconds: 10
     sourceIn: 254016000000
     duration: 1270080000000
   as: forest
@@ -89,8 +92,9 @@ of its neighbours.
     position:
       - 640
       - 196
-    size: 64
-    seconds: 4
+    fontSize: 64
+    duration:
+      seconds: 4
     track: 1
     time: 1397088000000
   as: title
@@ -98,22 +102,25 @@ of its neighbours.
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 600
-      fill_color: "#fff4e6"
+      fillColor:
+        rgb: "#fff4e6"
       shadow: true
 - command: timeline.roll
   params:
     left: $city.clips.1
     right: $ocean.clips.1
-    deltaFrames: -24
+    delta:
+      frames: -24
   as: jcut
 - command: timeline.roll
   params:
     left: $ocean.clips.1
     right: $forest.clips.1
-    deltaFrames: 24
+    delta:
+      frames: 24
   as: lcut
 ```
 

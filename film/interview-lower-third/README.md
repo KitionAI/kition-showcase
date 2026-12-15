@@ -11,10 +11,10 @@ A name and role lower third with an accent bar slides in over documentary footag
 
 | | |
 |---|---|
-| Document | [interview-lower-third.kfilm](interview-lower-third.kfilm) (20 KB) |
+| Document | [interview-lower-third.kfilm](interview-lower-third.kfilm) (23 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 4 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.effects.keyframes` |
-| Built by | `kition-film`: 19 commands in 37 ms |
+| Built by | `kition-film`: 19 commands in 118 ms |
 
 ## About
 
@@ -32,8 +32,8 @@ keyframes so it follows half a second later. It fades out again at the end of th
 - `inspect.sequence.video.0.items`: `{"count":1}`
 - `inspect.sequence.video.1.items`: `{"count":1}`
 - `inspect.sequence.video.1.items.0.effects.0.params.position.keyframes`: `[{"time":0,"value":[520,360]},{"time":127008000000,"value":[640,360]}]`
-- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":127008000000,"value":100},{"time":1397088000000,"value":100},{"time":1524096000000,"value":0}]`
-- `inspect.sequence.video.1.items.0.effects.6.params.opacity.keyframes`: `[{"time":127008000000,"value":0},{"time":254016000000,"value":100}]`
+- `inspect.sequence.video.1.items.0.effects.1.params.opacity.keyframes`: `[{"time":0,"value":0},{"time":127008000000,"value":1},{"time":1397088000000,"value":1},{"time":1524096000000,"value":0}]`
+- `inspect.sequence.video.1.items.0.effects.6.params.opacity.keyframes`: `[{"time":127008000000,"value":0},{"time":254016000000,"value":1}]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -55,18 +55,19 @@ keyframes so it follows half a second later. It fades out again at the end of th
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
   params:
-    position:
-      - 340
-      - 590
-    size:
-      - 520
-      - 112
-    seconds: 6
+    frame:
+      x: 80
+      y: 534
+      width: 520
+      height: 112
+    duration:
+      seconds: 6
     track: 1
     time: 0
   as: plate
@@ -76,24 +77,25 @@ keyframes so it follows half a second later. It fades out again at the end of th
     layer: 0
     props:
       name: Plate
-      fill_color: "#14202b"
-      opacity: 88
+      fillColor:
+        rgb: "#14202b"
+      opacity: 0.88
 - command: graphics.newRectangle
   params:
     clip: $plate.clip
-    position:
-      - 84
-      - 590
-    size:
-      - 8
-      - 112
+    frame:
+      x: 80
+      y: 534
+      width: 8
+      height: 112
 - command: graphics.set
   params:
     clip: $plate.clip
     layer: 1
     props:
       name: Accent
-      fill_color: "#f2a93b"
+      fillColor:
+        rgb: "#f2a93b"
 - command: graphics.newText
   params:
     clip: $plate.clip
@@ -101,14 +103,15 @@ keyframes so it follows half a second later. It fades out again at the end of th
     position:
       - 108
       - 587
-    size: 40
+    fontSize: 40
     fontStyle: Bold
 - command: graphics.set
   params:
     clip: $plate.clip
     layer: 2
     props:
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $plate.clip
@@ -116,13 +119,14 @@ keyframes so it follows half a second later. It fades out again at the end of th
     position:
       - 110
       - 625
-    size: 19
+    fontSize: 19
 - command: graphics.set
   params:
     clip: $plate.clip
     layer: 3
     props:
-      fill_color: "#f2a93b"
+      fillColor:
+        rgb: "#f2a93b"
       tracking: 80
 - command: effect.setParam
   params:
@@ -132,7 +136,8 @@ keyframes so it follows half a second later. It fades out again at the end of th
     value:
       - 520
       - 360
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $plate.clip
@@ -141,49 +146,56 @@ keyframes so it follows half a second later. It fades out again at the end of th
     value:
       - 640
       - 360
-    seconds: 0.5
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 0.5
+    value: 1
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: 6
     param: opacity
     value: 0
-    seconds: 0.5
+    time:
+      seconds: 0.5
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: 6
     param: opacity
-    value: 100
-    seconds: 1
+    value: 1
+    time:
+      seconds: 1
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
-    value: 100
-    seconds: 5.5
+    value: 1
+    time:
+      seconds: 5.5
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 0
-    seconds: 6
+    time:
+      seconds: 6
 - command: graphics.list
   params:
     clip: $plate.clip

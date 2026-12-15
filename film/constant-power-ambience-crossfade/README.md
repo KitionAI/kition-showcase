@@ -11,10 +11,10 @@ Sea ambience hands over to forest ambience with a one-second Constant Power cros
 
 | | |
 |---|---|
-| Document | [constant-power-ambience-crossfade.kfilm](constant-power-ambience-crossfade.kfilm) (18 KB) |
+| Document | [constant-power-ambience-crossfade.kfilm](constant-power-ambience-crossfade.kfilm) (21 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 3 video clips; 2 audio clips; 2 effects; 2 transitions |
 | Features | `film.audio.basics`, `film.transitions.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 9 commands in 15 ms |
+| Built by | `kition-film`: 9 commands in 44 ms |
 
 ## About
 
@@ -29,8 +29,8 @@ pictures. The frame shown is the middle of both transitions.
 - `inspect.sequence.video.0.items`: `{"count":2}`
 - `inspect.sequence.audio.0.items`: `{"count":2}`
 - `inspect.sequence.audio.0.transitions`: `{"count":1}`
-- `inspect.sequence.audio.0.transitions.0`: `{"effect":"constant_power","duration":254016000000}`
-- `inspect.sequence.video.0.transitions.0`: `{"effect":"cross_dissolve","duration":254016000000}`
+- `inspect.sequence.audio.0.transitions.0`: `{"effect":"constantPower","duration":254016000000}`
+- `inspect.sequence.video.0.transitions.0`: `{"effect":"crossDissolve","duration":254016000000}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,7 +52,8 @@ pictures. The frame shown is the middle of both transitions.
     item: 5
     track: V1
     audioTrack: A1
-    seconds: 0
+    time:
+      seconds: 0
     sourceIn: 762048000000
     duration: 1524096000000
   as: sea
@@ -61,7 +62,8 @@ pictures. The frame shown is the middle of both transitions.
     item: 9
     track: V1
     audioTrack: A1
-    seconds: 6
+    time:
+      seconds: 6
     sourceIn: 254016000000
     duration: 1524096000000
   as: forest
@@ -69,14 +71,16 @@ pictures. The frame shown is the middle of both transitions.
   params:
     clip: $forest.clips.0
     edge: in
-    effect: cross_dissolve
-    frames: 24
+    effect: crossDissolve
+    duration:
+      frames: 24
   as: dissolve
 - command: sequence.applyAudioTransition
   params:
     clip: $forest.clips.1
-    effect: constant_power
-    frames: 24
+    effect: constantPower
+    duration:
+      frames: 24
   as: crossfade
 - command: graphics.newText
   params:
@@ -84,8 +88,9 @@ pictures. The frame shown is the middle of both transitions.
     position:
       - 120
       - 940
-    size: 44
-    seconds: 12
+    fontSize: 44
+    duration:
+      seconds: 12
     track: 1
     time: 0
   as: label
@@ -93,9 +98,10 @@ pictures. The frame shown is the middle of both transitions.
   params:
     clip: $label.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       shadow: true
 - command: graphics.newText
   params:
@@ -104,12 +110,13 @@ pictures. The frame shown is the middle of both transitions.
     position:
       - 120
       - 990
-    size: 32
+    fontSize: 32
 - command: graphics.set
   params:
     clip: $label.clip
     props:
-      fill_color: "#e9f1ea"
+      fillColor:
+        rgb: "#e9f1ea"
       shadow: true
 ```
 

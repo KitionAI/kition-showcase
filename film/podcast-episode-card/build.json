@@ -12,8 +12,8 @@
   "commands": 211,
   "document": {
     "name": "podcast-episode-card.kfilm",
-    "bytes": 83004,
-    "sha256": "21b687455a36003a0b2d7e240ee1b4e1b0f7e3491f59e09e4f8d6ae3b1383820"
+    "bytes": 75061,
+    "sha256": "85734416d1ffdc58a39e5bd8850703806a27b3fc4f3a67543535e0759c639481"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 31358
   },
   "diagnostics": [],
-  "built_ms": 822
+  "built_ms": 14710
 }

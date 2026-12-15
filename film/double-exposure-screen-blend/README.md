@@ -11,10 +11,10 @@ An aurora laid over a misty forest with the Screen blend mode, making an in-came
 
 | | |
 |---|---|
-| Document | [double-exposure-screen-blend.kfilm](double-exposure-screen-blend.kfilm) (17 KB) |
+| Document | [double-exposure-screen-blend.kfilm](double-exposure-screen-blend.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 3 video clips; 3 effects |
 | Features | `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 12 commands in 15 ms |
+| Built by | `kition-film`: 12 commands in 329 ms |
 
 ## About
 
@@ -25,8 +25,8 @@ so the colour reads; the title sits on top.
 
 ## Checks
 
-- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"opacity","params":{"blend":{"option":"Screen"},"opacity":{"value":85}}}`
-- `inspect.sequence.video.0.items.0.effects.0`: `{"effect":"brightness_contrast","params":{"brightness":{"value":-20},"contrast":{"value":30}}}`
+- `inspect.sequence.video.1.items.0.effects.1`: `{"effect":"opacity","params":{"blend":{"option":"Screen"},"opacity":{"value":0.85}}}`
+- `inspect.sequence.video.0.items.0.effects.0`: `{"effect":"brightnessContrast","params":{"brightness":{"value":-20},"contrast":{"value":30}}}`
 - `inspect.sequence.video.2.items.0.name`: `"WHERE THE LIGHTS LIVE"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -48,31 +48,33 @@ so the colour reads; the title sits on top.
   params:
     item: 9
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: forest
 - command: effect.apply
   params:
     clips:
       - $forest.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
 - command: effect.setParam
   params:
     clip: $forest.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
     param: brightness
     value: -20
 - command: effect.setParam
   params:
     clip: $forest.clips.0
-    effect: brightness_contrast
+    effect: brightnessContrast
     param: contrast
     value: 30
 - command: timeline.place
   params:
     item: 6
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 3048192000000
     audio: false
   as: aurora
@@ -81,21 +83,22 @@ so the colour reads; the title sits on top.
     clip: $aurora.clips.0
     effect: opacity
     param: blend
-    value: Screen
+    value: screen
 - command: effect.setParam
   params:
     clip: $aurora.clips.0
     effect: opacity
     param: opacity
-    value: 85
+    value: 0.85
 - command: graphics.newText
   params:
     text: WHERE THE LIGHTS LIVE
     position:
       - 960
       - 860
-    size: 96
-    seconds: 12
+    fontSize: 96
+    duration:
+      seconds: 12
     track: 2
     time: 0
   as: title
@@ -103,10 +106,11 @@ so the colour reads; the title sits on top.
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 220
-      fill_color: "#f2fbf7"
+      fillColor:
+        rgb: "#f2fbf7"
       shadow: true
 - command: graphics.newText
   params:
@@ -115,14 +119,15 @@ so the colour reads; the title sits on top.
     position:
       - 960
       - 930
-    size: 34
+    fontSize: 34
 - command: graphics.set
   params:
     clip: $title.clip
     props:
       align: center
       tracking: 400
-      fill_color: "#a9f0d1"
+      fillColor:
+        rgb: "#a9f0d1"
       shadow: true
 ```
 

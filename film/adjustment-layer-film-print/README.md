@@ -11,10 +11,10 @@ One adjustment layer gives three different shots the same faded film-print grade
 
 | | |
 |---|---|
-| Document | [adjustment-layer-film-print.kfilm](adjustment-layer-film-print.kfilm) (12 KB) |
+| Document | [adjustment-layer-film-print.kfilm](adjustment-layer-film-print.kfilm) (23 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 6 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 22 commands in 18 ms |
+| Built by | `kition-film`: 22 commands in 64 ms |
 
 ## About
 
@@ -55,7 +55,8 @@ one look and one place to change it; the title on V5 sits above the layer and st
   params:
     item: 5
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: sea
@@ -88,7 +89,8 @@ one look and one place to change it; the title on V5 sits above the layer and st
   params:
     item: 8
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: dunes
@@ -113,7 +115,8 @@ one look and one place to change it; the title on V5 sits above the layer and st
   params:
     item: 9
     track: V3
-    seconds: 0
+    time:
+      seconds: 0
     duration: 2540160000000
     audio: false
   as: forest
@@ -144,13 +147,15 @@ one look and one place to change it; the title on V5 sits above the layer and st
       - 540
 - command: item.newAdjustmentLayer
   params:
-    seconds: 10
+    duration:
+      seconds: 10
   as: adjustment
 - command: timeline.place
   params:
     item: $adjustment.item
     track: V4
-    seconds: 0
+    time:
+      seconds: 0
   as: layer
 - command: color.applyPreset
   params:
@@ -174,8 +179,9 @@ one look and one place to change it; the title on V5 sits above the layer and st
     position:
       - 960
       - 1000
-    size: 64
-    seconds: 10
+    fontSize: 64
+    duration:
+      seconds: 10
     track: 4
     time: 0
   as: title
@@ -183,10 +189,11 @@ one look and one place to change it; the title on V5 sits above the layer and st
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 400
-      fill_color: "#fff4e0"
+      fillColor:
+        rgb: "#fff4e0"
       shadow: true
 ```
 

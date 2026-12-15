@@ -11,10 +11,10 @@ A starting-soon screen for a live stream, with neon footage torn by a digital gl
 
 | | |
 |---|---|
-| Document | [neon-glitch-stream-intro.kfilm](neon-glitch-stream-intro.kfilm) (20 KB) |
+| Document | [neon-glitch-stream-intro.kfilm](neon-glitch-stream-intro.kfilm) (24 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 10.0 s; 3 video clips; 6 effects; 1 animated effect |
 | Features | `film.effects.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 15 commands in 19 ms |
+| Built by | `kition-film`: 15 commands in 189 ms |
 
 ## About
 
@@ -26,10 +26,10 @@ so the title snaps into focus.
 ## Checks
 
 - `inspect.sequence.video.0.items.0.effects.0.params`: `{"exposure":{"value":-2.2},"saturation":{"value":85}}`
-- `inspect.sequence.video.0.items.0.effects.1.effect`: `"vr_digital_glitch"`
+- `inspect.sequence.video.0.items.0.effects.1.effect`: `"vrDigitalGlitch"`
 - `inspect.sequence.video.0.items.0.effects.1.params.amplitude.value`: `60`
-- `inspect.sequence.video.1.items.0.effects.0`: `{"effect":"rgb_split","params":{"amount":{"keyframes":[{"time":0,"value":60},{"time":254016000000,"value":12}]}}}`
-- `inspect.sequence.video.1.items.0.effects.1.effect`: `"wonder_glow"`
+- `inspect.sequence.video.1.items.0.effects.0`: `{"effect":"rgbSplit","params":{"amount":{"keyframes":[{"time":0,"value":60},{"time":254016000000,"value":12}]}}}`
+- `inspect.sequence.video.1.items.0.effects.1.effect`: `"wonderGlow"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,7 +50,8 @@ so the title snaps into focus.
   params:
     item: 10
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: neon
 - command: effect.apply
@@ -74,11 +75,11 @@ so the title snaps into focus.
   params:
     clips:
       - $neon.clips.0
-    effect: vr_digital_glitch
+    effect: vrDigitalGlitch
 - command: effect.setParam
   params:
     clip: $neon.clips.0
-    effect: vr_digital_glitch
+    effect: vrDigitalGlitch
     param: amplitude
     value: 60
 - command: graphics.newText
@@ -87,8 +88,9 @@ so the title snaps into focus.
     position:
       - 960
       - 580
-    size: 180
-    seconds: 10
+    fontSize: 180
+    duration:
+      seconds: 10
     track: 1
     time: 0
   as: title
@@ -96,42 +98,46 @@ so the title snaps into focus.
   params:
     clip: $title.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: center
       tracking: 40
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: effect.apply
   params:
     clips:
       - $title.clip
-    effect: rgb_split
+    effect: rgbSplit
 - command: effect.setParam
   params:
     clip: $title.clip
-    effect: rgb_split
+    effect: rgbSplit
     param: amount
     value: 60
-    seconds: 0
+    time:
+      seconds: 0
 - command: effect.setParam
   params:
     clip: $title.clip
-    effect: rgb_split
+    effect: rgbSplit
     param: amount
     value: 12
-    seconds: 1
+    time:
+      seconds: 1
 - command: effect.apply
   params:
     clips:
       - $title.clip
-    effect: wonder_glow
+    effect: wonderGlow
 - command: graphics.newText
   params:
     text: THE STREAM BEGINS IN A MOMENT
     position:
       - 960
       - 690
-    size: 40
-    seconds: 10
+    fontSize: 40
+    duration:
+      seconds: 10
     track: 2
     time: 0
   as: subtitle
@@ -141,7 +147,8 @@ so the title snaps into focus.
     props:
       align: center
       tracking: 300
-      fill_color: "#9ff6ff"
+      fillColor:
+        rgb: "#9ff6ff"
 ```
 
 </details>

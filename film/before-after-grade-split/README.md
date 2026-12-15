@@ -11,10 +11,10 @@ A split-screen comparison of an aurora shot, ungraded on the left and colour-gra
 
 | | |
 |---|---|
-| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (13 KB) |
+| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (24 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 16.0 s; 3 video clips; 5 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
-| Built by | `kition-film`: 17 commands in 19 ms |
+| Built by | `kition-film`: 17 commands in 166 ms |
 
 ## About
 
@@ -52,14 +52,16 @@ the halves: the usual way to show a client what the grade does.
   params:
     item: 6
     track: V1
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: before
 - command: timeline.place
   params:
     item: 6
     track: V2
-    seconds: 0
+    time:
+      seconds: 0
     audio: false
   as: after
 - command: effect.apply
@@ -110,13 +112,13 @@ the halves: the usual way to show a client what the grade does.
     value: 50
 - command: graphics.newRectangle
   params:
-    position:
-      - 960
-      - 540
-    size:
-      - 6
-      - 1080
-    seconds: 16
+    frame:
+      x: 957
+      y: 0
+      width: 6
+      height: 1080
+    duration:
+      seconds: 16
     track: 2
     time: 0
   as: labels
@@ -124,7 +126,8 @@ the halves: the usual way to show a client what the grade does.
   params:
     clip: $labels.clip
     props:
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
 - command: graphics.newText
   params:
     clip: $labels.clip
@@ -132,18 +135,20 @@ the halves: the usual way to show a client what the grade does.
     position:
       - 80
       - 120
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 55
-      background_size: 18
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.55
+      backgroundSize: 18
 - command: graphics.newText
   params:
     clip: $labels.clip
@@ -151,19 +156,21 @@ the halves: the usual way to show a client what the grade does.
     position:
       - 1840
       - 120
-    size: 44
+    fontSize: 44
 - command: graphics.set
   params:
     clip: $labels.clip
     props:
-      font_style: Bold
+      fontStyle: Bold
       align: right
       tracking: 200
-      fill_color: "#ffffff"
+      fillColor:
+        rgb: "#ffffff"
       background: true
-      background_color: "#000000"
-      background_opacity: 55
-      background_size: 18
+      backgroundColor:
+        rgb: "#000000"
+      backgroundOpacity: 0.55
+      backgroundSize: 18
 ```
 
 </details>

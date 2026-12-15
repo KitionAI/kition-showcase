@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "privacy-mosaic-redaction.kfilm",
-    "bytes": 23817,
-    "sha256": "929ddbfbad6cb8b9e0ee64b215be5ec4663cba53e0977efc8d2fff47eb1c1fcf"
+    "bytes": 20447,
+    "sha256": "2b47097bb49eb8cf8d823c5f834b2e6182bc5d342d8b515ba1b51864ea854486"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 26
+  "built_ms": 86
 }

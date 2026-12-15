@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "square-travel-post.kfilm",
-    "bytes": 24525,
-    "sha256": "8bedd001fc819d0041a281b1505f37a6d8d6f7a03eda19faeafcaf9e2e236c16"
+    "bytes": 28932,
+    "sha256": "f0352b19bd3d8ffd76b3aa6978536a8675e66102a5034364f33286698fb0fcc1"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 107154
   },
   "diagnostics": [],
-  "built_ms": 109
+  "built_ms": 552
 }

@@ -14,21 +14,21 @@ document: { name: news-ticker-crawl.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: City Desk, width: 1280, height: 720, fps: 24, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, seconds: 0, audio: false }, as: footage }
-  - { command: graphics.newRectangle, params: { position: [640, 662], size: [1280, 56], seconds: 10, track: 1, time: 0 }, as: bar }
-  - { command: graphics.set, params: { clip: $bar.clip, layer: 0, props: { name: Ticker Bar, fill_color: "#0f1626", opacity: 92 } } }
-  - { command: graphics.newRectangle, params: { clip: $bar.clip, position: [640, 576], size: [1280, 116] } }
-  - { command: graphics.set, params: { clip: $bar.clip, layer: 1, props: { name: Headline Bar, fill_color: "#f5f6f8" } } }
-  - { command: graphics.newRectangle, params: { clip: $bar.clip, position: [640, 634], size: [1280, 4] } }
-  - { command: graphics.set, params: { clip: $bar.clip, layer: 2, props: { name: Rule, fill_color: "#d7263d" } } }
-  - { command: graphics.newText, params: { clip: $bar.clip, text: HARBOUR BRIDGE REOPENS AFTER NIGHT REPAIRS, position: [214, 590], size: 38, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $bar.clip, layer: 3, props: { name: Headline, fill_color: "#0f1626" } } }
-  - { command: graphics.newText, params: { clip: $bar.clip, text: LIVE, position: [110, 591], size: 30, fontStyle: Bold } }
-  - { command: graphics.set, params: { clip: $bar.clip, layer: 4, props: { name: Label, align: center, tracking: 120, fill_color: "#ffffff", background: true, background_color: "#d7263d", background_opacity: 100, background_size: 22 } } }
+  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 634, width: 1280, height: 56 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: bar }
+  - { command: graphics.set, params: { clip: $bar.clip, layer: 0, props: { name: Ticker Bar, fillColor: { rgb: "#0f1626" }, opacity: 0.92 } } }
+  - { command: graphics.newRectangle, params: { clip: $bar.clip, frame: { x: 0, y: 518, width: 1280, height: 116 } } }
+  - { command: graphics.set, params: { clip: $bar.clip, layer: 1, props: { name: Headline Bar, fillColor: { rgb: "#f5f6f8" } } } }
+  - { command: graphics.newRectangle, params: { clip: $bar.clip, frame: { x: 0, y: 632, width: 1280, height: 4 } } }
+  - { command: graphics.set, params: { clip: $bar.clip, layer: 2, props: { name: Rule, fillColor: { rgb: "#d7263d" } } } }
+  - { command: graphics.newText, params: { clip: $bar.clip, text: HARBOUR BRIDGE REOPENS AFTER NIGHT REPAIRS, position: [214, 590], fontSize: 38, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $bar.clip, layer: 3, props: { name: Headline, fillColor: { rgb: "#0f1626" } } } }
+  - { command: graphics.newText, params: { clip: $bar.clip, text: LIVE, position: [110, 591], fontSize: 30, fontStyle: Bold } }
+  - { command: graphics.set, params: { clip: $bar.clip, layer: 4, props: { name: Label, align: center, tracking: 120, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#d7263d" }, backgroundOpacity: 1, backgroundSize: 22 } } }
   - command: graphics.newText
-    params: { text: "Traffic flowing on all six lanes  •  Night bus routes return to normal from Monday  •  Tide warning lifted for the east quay  •  Riverside market extends hours through the weekend  •", position: [0, 671], size: 24, seconds: 10, track: 2, time: 0 }
+    params: { text: "Traffic flowing on all six lanes  •  Night bus routes return to normal from Monday  •  Tide warning lifted for the east quay  •  Riverside market extends hours through the weekend  •", position: [0, 671], fontSize: 24, duration: { seconds: 10 }, track: 2, time: 0 }
     as: crawl
-  - { command: graphics.set, params: { clip: $crawl.clip, layer: 0, props: { name: Crawl, fill_color: "#e6ebf2" } } }
+  - { command: graphics.set, params: { clip: $crawl.clip, layer: 0, props: { name: Crawl, fillColor: { rgb: "#e6ebf2" } } } }
   - { command: graphics.setRoll, params: { clip: $crawl.clip, mode: crawlLeft, startOffScreen: true, endOffScreen: true }, as: roll }
   - { command: graphics.list, params: { clip: $bar.clip }, as: list }
 thumbnail: { at: 3 }
@@ -44,6 +44,6 @@ expected:
     values:
       sequence.video.1.items: { count: 1 }
       sequence.video.2.items: { count: 1 }
-      sequence.video.1.items.0.effects.7.params: { background: { value: true }, background_color: { value: "#d7263d" }, background_opacity: { value: 100 }, background_size: { value: 22 } }
+      sequence.video.1.items.0.effects.7.params: { background: { value: true }, backgroundColor: { value: { rgb: "#D7263D" } }, backgroundOpacity: { value: 1 }, backgroundSize: { value: 22 } }
 diagnostics: []
 since: "2026-11-09"

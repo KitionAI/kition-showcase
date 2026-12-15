@@ -12,8 +12,8 @@
   "commands": 9,
   "document": {
     "name": "constant-power-ambience-crossfade.kfilm",
-    "bytes": 18420,
-    "sha256": "d9cdfaf03f2675674e1ce8ce5d35986632e14c7a9836a69298d4edc714271e99"
+    "bytes": 21283,
+    "sha256": "a63b36f4ea2a47b47d136f92ca61bf364d9861932441157efb790578549fa77b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 52598
   },
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 44
 }
