@@ -12,7 +12,7 @@ A 1:200 site plan with the plot boundary, a hatched house, drive and terrace, tr
 | Document | [garden-house-site-plan.dxf](garden-house-site-plan.dxf) (45 KB) |
 | Contents | 47 objects; 10 layers |
 | Features | `cad.draw.hatch`, `cad.draw.curves`, `cad.draw.shapes`, `cad.dimension.basic`, `cad.dimension.leaders`, `cad.layer.basics` |
-| Built by | `kition-cad`: 79 commands in 57 ms |
+| Built by | `kition-cad`: 79 commands in 30 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ revision cloud; the contours are dashed splines with their levels.
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Planting"}}`
-- `results.di.counts`: `{"Spline":3,"Hatch":6,"Multileader":1}`
+- `results.di.counts`: `{"spline":3,"hatch":6,"mLeader":1}`
 - `results.dimstyle.current`: `"Site"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -60,52 +60,70 @@ revision cloud; the contours are dashed splines with their levels.
 - command: dimensionStyle.open
   params:
     name: Site
-    DIMTXT: 0.7
-    DIMASZ: 0.5
-    DIMEXO: 0.3
-    DIMEXE: 0.4
-    DIMGAP: 0.2
-    DIMDEC: 1
+    textHeight: 0.7
+    arrowSize: 0.5
+    extOffset: 0.3
+    extExtend: 0.4
+    textGap: 0.2
+    decimals: 1
   as: dimstyle
 - command: layer.add
   params:
     name: Boundary
-    color: "1"
-    lineweight: "0.50"
+    color:
+      index: 1
+    lineweight:
+      kind: width
+      width: 50
     linetype: PHANTOM
 - command: layer.add
   params:
     name: Building
-    color: "7"
-    lineweight: "0.70"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 70
 - command: layer.add
   params:
     name: Hardscape
-    color: "8"
-    lineweight: "0.25"
+    color:
+      index: 8
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Planting
-    color: "3"
-    lineweight: "0.25"
+    color:
+      index: 3
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Contours
-    color: "30"
+    color:
+      index: 30
     linetype: DASHED
 - command: layer.add
   params:
     name: Street
-    color: "8"
-    lineweight: "0.35"
+    color:
+      index: 8
+    lineweight:
+      kind: width
+      width: 35
 - command: layer.add
   params:
     name: Annotation
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: property.linetypeScale
   params:
     scale: 0.05
@@ -168,22 +186,22 @@ revision cloud; the contours are dashed splines with their levels.
   as: terrace
 - command: hatch.add
   params:
-    handles:
-      - $drive.handle
+    ids:
+      - $drive.id
     pattern: AR-CONC
     scale: 0.02
   as: h_drive
 - command: hatch.add
   params:
-    handles:
-      - $terrace.handle
+    ids:
+      - $terrace.id
     pattern: SQUARE
     scale: 0.16
   as: h_terr
 - command: hatch.add
   params:
-    handles:
-      - $house.handle
+    ids:
+      - $house.id
     pattern: ANSI31
     scale: 0.24
   as: h_house
@@ -199,7 +217,7 @@ revision cloud; the contours are dashed splines with their levels.
   as: t0
 - command: revisionCloud.add
   params:
-    handle: $t0.handle
+    id: $t0.id
     arcLength: 2.3400000000000003
 - command: donut.add
   params:
@@ -217,7 +235,7 @@ revision cloud; the contours are dashed splines with their levels.
   as: t1
 - command: revisionCloud.add
   params:
-    handle: $t1.handle
+    id: $t1.id
     arcLength: 1.9800000000000002
 - command: donut.add
   params:
@@ -235,7 +253,7 @@ revision cloud; the contours are dashed splines with their levels.
   as: t2
 - command: revisionCloud.add
   params:
-    handle: $t2.handle
+    id: $t2.id
     arcLength: 2.7
 - command: donut.add
   params:
@@ -253,7 +271,7 @@ revision cloud; the contours are dashed splines with their levels.
   as: t3
 - command: revisionCloud.add
   params:
-    handle: $t3.handle
+    id: $t3.id
     arcLength: 1.8
 - command: donut.add
   params:
@@ -271,7 +289,7 @@ revision cloud; the contours are dashed splines with their levels.
   as: t4
 - command: revisionCloud.add
   params:
-    handle: $t4.handle
+    id: $t4.id
     arcLength: 1.62
 - command: donut.add
   params:
@@ -311,7 +329,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 5.6
     text: "+12.5"
     height: 0.6
-    justify: MR
+    align: right
+    verticalAlign: center
 - command: spline.add
   params:
     fit:
@@ -332,7 +351,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 13.6
     text: "+13.0"
     height: 0.6
-    justify: MR
+    align: right
+    verticalAlign: center
 - command: spline.add
   params:
     fit:
@@ -353,7 +373,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 22.6
     text: "+13.5"
     height: 0.6
-    justify: MR
+    align: right
+    verticalAlign: center
 - command: layer.setCurrent
   params:
     name: Street
@@ -384,7 +405,8 @@ revision cloud; the contours are dashed splines with their levels.
       - -5.3
     text: BIRCH LANE
     height: 1.2
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -392,7 +414,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 11
     text: HOUSE
     height: 1.1
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -400,7 +423,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 9.4
     text: FFL +13.20
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -408,7 +432,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 5
     text: DRIVE
     height: 0.7
-    justify: MC
+    align: center
+    verticalAlign: center
     rotation: 90
 - command: text.add
   params:
@@ -417,7 +442,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 17
     text: TERRACE
     height: 0.7
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: multileaderStyle.open
   params:
     name: Site notes
@@ -453,8 +479,8 @@ revision cloud; the contours are dashed splines with their levels.
   as: na
 - command: hatch.add
   params:
-    handles:
-      - $na.handle
+    ids:
+      - $na.id
     pattern: SOLID
 - command: text.add
   params:
@@ -463,7 +489,8 @@ revision cloud; the contours are dashed splines with their levels.
       - 18.6
     text: N
     height: 1
-    justify: BC
+    align: center
+    verticalAlign: bottom
 - command: rectangle.add
   params:
     p1:
@@ -511,10 +538,10 @@ revision cloud; the contours are dashed splines with their levels.
   as: sb4
 - command: hatch.add
   params:
-    handles:
-      - $sb0.handle
-      - $sb2.handle
-      - $sb4.handle
+    ids:
+      - $sb0.id
+      - $sb2.id
+      - $sb4.id
     pattern: SOLID
 - command: text.add
   params:
@@ -523,7 +550,8 @@ revision cloud; the contours are dashed splines with their levels.
       - -13.5
     text: "0"
     height: 0.5
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -531,7 +559,8 @@ revision cloud; the contours are dashed splines with their levels.
       - -13.5
     text: 10 m
     height: 0.5
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:

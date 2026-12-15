@@ -12,7 +12,7 @@ A 24-bay car park with two rows of 2.5 × 5 m bays from rectangular arrays, two 
 | Document | [office-car-park-layout.dxf](office-car-park-layout.dxf) (44 KB) |
 | Contents | 71 objects; 9 layers |
 | Features | `cad.modify.array`, `cad.draw.hatch`, `cad.draw.shapes`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 75 commands in 28 ms |
+| Built by | `kition-cad`: 75 commands in 34 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ clouds.
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Accessible"}}`
-- `results.di.counts`: `{"Line":30,"Hatch":1,"Dimension":5}`
+- `results.di.counts`: `{"line":30,"hatch":1,"dimension":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,44 +53,57 @@ clouds.
 - command: dimensionStyle.open
   params:
     name: Car park
-    DIMTXT: 0.6
-    DIMASZ: 0.45
-    DIMEXO: 0.25
-    DIMEXE: 0.35
-    DIMGAP: 0.15
-    DIMDEC: 1
+    textHeight: 0.6
+    arrowSize: 0.45
+    extOffset: 0.25
+    extExtend: 0.35
+    textGap: 0.15
+    decimals: 1
   as: dimstyle
 - command: layer.add
   params:
     name: Kerb
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Markings
-    color: "7"
-    lineweight: "0.25"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Accessible
-    color: "5"
-    lineweight: "0.25"
+    color:
+      index: 5
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Planting
-    color: "3"
+    color:
+      index: 3
 - command: layer.add
   params:
     name: Arrows
-    color: "8"
+    color:
+      index: 8
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Dims
-    color: "1"
+    color:
+      index: 1
 - command: property.linetypeScale
   params:
     scale: 0.08
@@ -119,8 +132,8 @@ clouds.
   as: s1
 - command: object.arrayRectangular
   params:
-    handles:
-      - $s1.handles.0
+    ids:
+      - $s1.ids.0
     rows: 1
     cols: 13
     colSpacing: 2.5
@@ -135,8 +148,8 @@ clouds.
   as: s2
 - command: object.arrayRectangular
   params:
-    handles:
-      - $s2.handles.0
+    ids:
+      - $s2.ids.0
     rows: 1
     cols: 13
     colSpacing: 2.5
@@ -178,9 +191,9 @@ clouds.
   as: acc1
 - command: hatch.add
   params:
-    handles:
-      - $acc0.handle
-      - $acc1.handle
+    ids:
+      - $acc0.id
+      - $acc1.id
     pattern: ANSI37
     scale: 0.24
 - command: layer.setCurrent
@@ -193,7 +206,8 @@ clouds.
       - 4.1
     text: "1"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -201,7 +215,8 @@ clouds.
       - 11.9
     text: "13"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -209,7 +224,8 @@ clouds.
       - 4.1
     text: "2"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -217,7 +233,8 @@ clouds.
       - 11.9
     text: "14"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -225,7 +242,8 @@ clouds.
       - 4.1
     text: "3"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -233,7 +251,8 @@ clouds.
       - 11.9
     text: "15"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -241,7 +260,8 @@ clouds.
       - 4.1
     text: "4"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -249,7 +269,8 @@ clouds.
       - 11.9
     text: "16"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -257,7 +278,8 @@ clouds.
       - 4.1
     text: "5"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -265,7 +287,8 @@ clouds.
       - 11.9
     text: "17"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -273,7 +296,8 @@ clouds.
       - 4.1
     text: "6"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -281,7 +305,8 @@ clouds.
       - 11.9
     text: "18"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -289,7 +314,8 @@ clouds.
       - 4.1
     text: "7"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -297,7 +323,8 @@ clouds.
       - 11.9
     text: "19"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -305,7 +332,8 @@ clouds.
       - 4.1
     text: "8"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -313,7 +341,8 @@ clouds.
       - 11.9
     text: "20"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -321,7 +350,8 @@ clouds.
       - 4.1
     text: "9"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -329,7 +359,8 @@ clouds.
       - 11.9
     text: "21"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -337,7 +368,8 @@ clouds.
       - 4.1
     text: "10"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -345,7 +377,8 @@ clouds.
       - 11.9
     text: "22"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -353,7 +386,8 @@ clouds.
       - 4.1
     text: "11"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -361,7 +395,8 @@ clouds.
       - 11.9
     text: "23"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -369,7 +404,8 @@ clouds.
       - 4.1
     text: "12"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -377,7 +413,8 @@ clouds.
       - 11.9
     text: "24"
     height: 0.6
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: layer.setCurrent
   params:
     name: Planting
@@ -390,7 +427,7 @@ clouds.
   as: tr12
 - command: revisionCloud.add
   params:
-    handle: $tr12.handle
+    id: $tr12.id
     arcLength: 0.9
 - command: circle.add
   params:
@@ -401,7 +438,7 @@ clouds.
   as: tr113
 - command: revisionCloud.add
   params:
-    handle: $tr113.handle
+    id: $tr113.id
     arcLength: 0.9
 - command: circle.add
   params:
@@ -412,7 +449,7 @@ clouds.
   as: tr362
 - command: revisionCloud.add
   params:
-    handle: $tr362.handle
+    id: $tr362.id
     arcLength: 0.9
 - command: circle.add
   params:
@@ -423,7 +460,7 @@ clouds.
   as: tr3613
 - command: revisionCloud.add
   params:
-    handle: $tr3613.handle
+    id: $tr3613.id
     arcLength: 0.9
 - command: layer.setCurrent
   params:
@@ -487,7 +524,8 @@ clouds.
       - 8
     text: ENTRY / EXIT
     height: 0.7
-    justify: MC
+    align: center
+    verticalAlign: center
     rotation: 90
 - command: text.add
   params:

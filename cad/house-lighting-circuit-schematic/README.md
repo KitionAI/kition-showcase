@@ -12,7 +12,7 @@ A single-line diagram of a house's lighting and socket circuits, drawn from four
 | Document | [house-lighting-circuit-schematic.dxf](house-lighting-circuit-schematic.dxf) (39 KB) |
 | Contents | 68 objects; 7 layers |
 | Features | `cad.block.define-insert`, `cad.block.manage`, `cad.draw.basic-geometry`, `cad.draw.text-labels`, `cad.layer.basics` |
-| Built by | `kition-cad`: 161 commands in 68 ms |
+| Built by | `kition-cad`: 161 commands in 55 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ The legend reuses the same blocks; count tallies the references.
 
 - `inspect.layers`: `{"any":{"name":"Symbols"}}`
 - `results.di.blocks`: `{"count":4}`
-- `results.di.counts`: `{"Block Reference":23}`
+- `results.di.counts`: `{"insert":23}`
 - `results.cnt.blocks`: `{"BREAKER":6,"LAMP":6,"SOCKET":8,"SWITCH":3}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -54,26 +54,37 @@ The legend reuses the same blocks; count tallies the references.
 - command: layer.add
   params:
     name: Frame
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Wires
-    color: "7"
-    lineweight: "0.35"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 35
 - command: layer.add
   params:
     name: Symbols
-    color: "5"
-    lineweight: "0.35"
+    color:
+      index: 5
+    lineweight:
+      kind: width
+      width: 35
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Notes
-    color: "8"
+    color:
+      index: 8
 - command: layer.setCurrent
   params:
     name: Symbols
@@ -116,11 +127,11 @@ The legend reuses the same blocks; count tallies the references.
     base:
       - 0
       - 0
-    handles:
-      - $LAMP_g0.handle
-      - $LAMP_g1.handles.0
-      - $LAMP_g2.handles.0
-      - $LAMP_a.handle
+    ids:
+      - $LAMP_g0.id
+      - $LAMP_g1.ids.0
+      - $LAMP_g2.ids.0
+      - $LAMP_a.id
     keep: delete
     description: Luminaire
   as: blk_LAMP
@@ -163,11 +174,11 @@ The legend reuses the same blocks; count tallies the references.
     base:
       - 0
       - 0
-    handles:
-      - $SWITCH_g0.handle
-      - $SWITCH_g1.handles.0
-      - $SWITCH_g2.handles.0
-      - $SWITCH_a.handle
+    ids:
+      - $SWITCH_g0.id
+      - $SWITCH_g1.ids.0
+      - $SWITCH_g2.ids.0
+      - $SWITCH_a.id
     keep: delete
     description: One-way switch
   as: blk_SWITCH
@@ -212,11 +223,11 @@ The legend reuses the same blocks; count tallies the references.
     base:
       - 0
       - 0
-    handles:
-      - $SOCKET_g0.handle
-      - $SOCKET_g1.handles.0
-      - $SOCKET_g2.handles.0
-      - $SOCKET_a.handle
+    ids:
+      - $SOCKET_g0.id
+      - $SOCKET_g1.ids.0
+      - $SOCKET_g2.ids.0
+      - $SOCKET_a.id
     keep: delete
     description: Socket outlet
   as: blk_SOCKET
@@ -253,10 +264,10 @@ The legend reuses the same blocks; count tallies the references.
     base:
       - 0
       - 0
-    handles:
-      - $BREAKER_g0.handle
-      - $BREAKER_g1.handles.0
-      - $BREAKER_a.handle
+    ids:
+      - $BREAKER_g0.id
+      - $BREAKER_g1.ids.0
+      - $BREAKER_a.id
     keep: delete
     description: Circuit breaker
   as: blk_BREAKER
@@ -799,7 +810,8 @@ The legend reuses the same blocks; count tallies the references.
       - 200.5
     text: 230 V ~ 50 Hz
     height: 3
-    justify: BC
+    align: center
+    verticalAlign: bottom
 - command: text.add
   params:
     at:
@@ -807,7 +819,8 @@ The legend reuses the same blocks; count tallies the references.
       - 46
     text: DB-1
     height: 4
-    justify: TC
+    align: center
+    verticalAlign: top
 - command: layer.setCurrent
   params:
     name: Frame

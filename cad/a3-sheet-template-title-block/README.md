@@ -12,7 +12,7 @@ An A3 drawing sheet with zone references, a title block block filled through att
 | Document | [a3-sheet-template-title-block.dxf](a3-sheet-template-title-block.dxf) (50 KB) |
 | Contents | 76 objects; 7 layers |
 | Features | `cad.block.define-insert`, `cad.block.manage`, `cad.table.edit`, `cad.draw.shapes`, `cad.draw.text-labels`, `cad.layer.basics` |
-| Built by | `kition-cad`: 116 commands in 54 ms |
+| Built by | `kition-cad`: 116 commands in 35 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ marked with a revision cloud and a triangle tag.
 
 - `inspect.layers`: `{"any":{"name":"Revisions"}}`
 - `results.di.blocks`: `["TITLE-A3"]`
-- `results.di.counts`: `{"Block Reference":1,"Table":1}`
+- `results.di.counts`: `{"insert":1,"table":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -51,26 +51,37 @@ marked with a revision cloud and a triangle tag.
 - command: layer.add
   params:
     name: Frame
-    color: "7"
-    lineweight: "0.70"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 70
 - command: layer.add
   params:
     name: Zones
-    color: "7"
-    lineweight: "0.25"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Title
-    color: "7"
-    lineweight: "0.35"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 35
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Revisions
-    color: "1"
+    color:
+      index: 1
 - command: tableStyle.open
   params:
     name: Revisions
@@ -207,7 +218,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "1"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -215,7 +227,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "1"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -223,7 +236,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "2"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -231,7 +245,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "2"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -239,7 +254,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "3"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -247,7 +263,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "3"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -255,7 +272,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "4"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -263,7 +281,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "4"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -271,7 +290,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "5"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -279,7 +299,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "5"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -287,7 +308,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "6"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -295,7 +317,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "6"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -303,7 +326,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "7"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -311,7 +335,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "7"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -319,7 +344,8 @@ marked with a revision cloud and a triangle tag.
       - 12.5
     text: "8"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -327,7 +353,8 @@ marked with a revision cloud and a triangle tag.
       - 284.5
     text: "8"
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: line.add
   params:
     points:
@@ -405,7 +432,8 @@ marked with a revision cloud and a triangle tag.
       - 37.25
     text: F
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -413,7 +441,8 @@ marked with a revision cloud and a triangle tag.
       - 37.25
     text: F
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -421,7 +450,8 @@ marked with a revision cloud and a triangle tag.
       - 81.75
     text: E
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -429,7 +459,8 @@ marked with a revision cloud and a triangle tag.
       - 81.75
     text: E
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -437,7 +468,8 @@ marked with a revision cloud and a triangle tag.
       - 126.25
     text: D
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -445,7 +477,8 @@ marked with a revision cloud and a triangle tag.
       - 126.25
     text: D
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -453,7 +486,8 @@ marked with a revision cloud and a triangle tag.
       - 170.75
     text: C
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -461,7 +495,8 @@ marked with a revision cloud and a triangle tag.
       - 170.75
     text: C
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -469,7 +504,8 @@ marked with a revision cloud and a triangle tag.
       - 215.25
     text: B
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -477,7 +513,8 @@ marked with a revision cloud and a triangle tag.
       - 215.25
     text: B
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -485,7 +522,8 @@ marked with a revision cloud and a triangle tag.
       - 259.75
     text: A
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -493,7 +531,8 @@ marked with a revision cloud and a triangle tag.
       - 259.75
     text: A
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: layer.setCurrent
   params:
     name: Frame
@@ -717,28 +756,28 @@ marked with a revision cloud and a triangle tag.
     base:
       - 180
       - 0
-    handles:
-      - $tb0.handle
-      - $tb1.handles.0
-      - $tb2.handles.0
-      - $tb3.handles.0
-      - $tb4.handles.0
-      - $tb5.handles.0
-      - $tb6.handles.0
-      - $tb7.handle
-      - $tb8.handle
-      - $tb9.handle
-      - $tb10.handle
-      - $tb11.handle
-      - $tb12.handle
-      - $tb13.handle
-      - $at0.handle
-      - $at1.handle
-      - $at2.handle
-      - $at3.handle
-      - $at4.handle
-      - $at5.handle
-      - $at6.handle
+    ids:
+      - $tb0.id
+      - $tb1.ids.0
+      - $tb2.ids.0
+      - $tb3.ids.0
+      - $tb4.ids.0
+      - $tb5.ids.0
+      - $tb6.ids.0
+      - $tb7.id
+      - $tb8.id
+      - $tb9.id
+      - $tb10.id
+      - $tb11.id
+      - $tb12.id
+      - $tb13.id
+      - $at0.id
+      - $at1.id
+      - $at2.id
+      - $at3.id
+      - $at4.id
+      - $at5.id
+      - $at6.id
     keep: delete
     description: A3 title block
   as: blk
@@ -816,7 +855,8 @@ marked with a revision cloud and a triangle tag.
       - 217
     text: C
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: layer.setCurrent
   params:
     name: Title
@@ -887,7 +927,8 @@ marked with a revision cloud and a triangle tag.
       - 160
     text: NEW FIRE EXIT
     height: 3
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:

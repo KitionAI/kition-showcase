@@ -20,31 +20,31 @@ steps:
   - {"command": "property.linetype", "params": {"load": "HIDDEN"}}
   - {"command": "property.linetype", "params": {"load": "DASHED"}}
   - {"command": "property.linetype", "params": {"load": "PHANTOM"}}
-  - {"command": "dimensionStyle.open", "params": {"name": "Mech-1to2", "DIMTXT": 2.8, "DIMASZ": 2.5, "DIMEXO": 1, "DIMEXE": 1.5, "DIMGAP": 0.8, "DIMDEC": 0, "DIMLFAC": 2}, "as": "dimstyle"}
-  - {"command": "layer.add", "params": {"name": "Border", "color": "7", "lineweight": "0.70"}}
-  - {"command": "layer.add", "params": {"name": "Outline", "color": "7", "lineweight": "0.50"}}
-  - {"command": "layer.add", "params": {"name": "Thin", "color": "7", "lineweight": "0.18"}}
-  - {"command": "layer.add", "params": {"name": "Center", "color": "1", "linetype": "CENTER"}}
-  - {"command": "layer.add", "params": {"name": "Hatch", "color": "8"}}
-  - {"command": "layer.add", "params": {"name": "Dims", "color": "5"}}
-  - {"command": "layer.add", "params": {"name": "Text", "color": "7"}}
+  - {"command": "dimensionStyle.open", "params": {"name": "Mech-1to2", "textHeight": 2.8, "arrowSize": 2.5, "extOffset": 1, "extExtend": 1.5, "textGap": 0.8, "decimals": 0, "linearFactor": 2}, "as": "dimstyle"}
+  - {"command": "layer.add", "params": {"name": "Border", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 70}}}
+  - {"command": "layer.add", "params": {"name": "Outline", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 50}}}
+  - {"command": "layer.add", "params": {"name": "Thin", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 18}}}
+  - {"command": "layer.add", "params": {"name": "Center", "color": {"index": 1}, "linetype": "CENTER"}}
+  - {"command": "layer.add", "params": {"name": "Hatch", "color": {"index": 8}}}
+  - {"command": "layer.add", "params": {"name": "Dims", "color": {"index": 5}}}
+  - {"command": "layer.add", "params": {"name": "Text", "color": {"index": 7}}}
   - {"command": "property.linetypeScale", "params": {"scale": 0.4}}
   - {"command": "layer.setCurrent", "params": {"name": "Outline"}}
   - {"command": "circle.add", "params": {"center": [78, 112], "radius": 55.0}, "as": "od"}
   - {"command": "circle.add", "params": {"center": [78, 112], "radius": 32.5}, "as": "hub"}
   - {"command": "circle.add", "params": {"center": [78, 112], "radius": 25.0}, "as": "bore"}
   - {"command": "circle.add", "params": {"center": [119.5745789630079, 129.22075445642903], "radius": 4.5}, "as": "hole"}
-  - {"command": "object.arrayPolar", "params": {"handles": ["$hole.handle"], "center": [78, 112], "count": 8, "angle": 360}, "as": "holes"}
+  - {"command": "object.arrayPolar", "params": {"ids": ["$hole.id"], "center": [78, 112], "count": 8, "angle": 360}, "as": "holes"}
   - {"command": "layer.setCurrent", "params": {"name": "Center"}}
   - {"command": "circle.add", "params": {"center": [78, 112], "radius": 45.0}, "as": "pcd"}
-  - {"command": "centerMark.add", "params": {"handle": "$od.handle"}}
+  - {"command": "centerMark.add", "params": {"id": "$od.id"}}
   - {"command": "layer.setCurrent", "params": {"name": "Outline"}}
   - {"command": "polyline.add", "params": {"points": [[190.0, 137.0], [222.0, 137.0], [222.0, 144.5], [202.0, 144.5], [202.0, 152.5], [190.0, 152.5]], "closed": true}, "as": "sec0"}
   - {"command": "polyline.add", "params": {"points": [[190.0, 161.5], [202.0, 161.5], [202.0, 167.0], [190.0, 167.0]], "closed": true}, "as": "sec1"}
   - {"command": "polyline.add", "params": {"points": [[190.0, 87.0], [222.0, 87.0], [222.0, 79.5], [202.0, 79.5], [202.0, 71.5], [190.0, 71.5]], "closed": true}, "as": "sec2"}
   - {"command": "polyline.add", "params": {"points": [[190.0, 62.5], [202.0, 62.5], [202.0, 57.0], [190.0, 57.0]], "closed": true}, "as": "sec3"}
   - {"command": "layer.setCurrent", "params": {"name": "Hatch"}}
-  - {"command": "hatch.add", "params": {"handles": ["$sec0.handle", "$sec1.handle", "$sec2.handle", "$sec3.handle"], "pattern": "ANSI31", "scale": 0.5}}
+  - {"command": "hatch.add", "params": {"ids": ["$sec0.id", "$sec1.id", "$sec2.id", "$sec3.id"], "pattern": "ANSI31", "scale": 0.5}}
   - {"command": "layer.setCurrent", "params": {"name": "Center"}}
   - {"command": "line.add", "params": {"points": [[186.0, 112.0], [226.0, 112.0]]}}
   - {"command": "line.add", "params": {"points": [[187.0, 157.0], [205.0, 157.0]]}}
@@ -53,19 +53,19 @@ steps:
   - {"command": "polyline.add", "params": {"points": [[78, 172], [78, 178]], "width": 0.6}}
   - {"command": "polyline.add", "params": {"points": [[78, 52], [78, 46]], "width": 0.6}}
   - {"command": "layer.setCurrent", "params": {"name": "Dims"}}
-  - {"command": "dimension.addDiameter", "params": {"handle": "$od.handle", "at": [16, 158]}, "as": "d_od"}
-  - {"command": "dimension.addDiameter", "params": {"handle": "$bore.handle", "at": [64, 96]}, "as": "d_bore"}
-  - {"command": "dimension.addDiameter", "params": {"handle": "$pcd.handle", "at": [118, 74]}, "as": "d_pcd"}
-  - {"command": "dimension.addDiameter", "params": {"handle": "$hole.handle", "at": [140, 152]}, "as": "d_hole"}
-  - {"command": "object.setProperties", "params": {"handles": ["$d_hole.handle"], "textOverride": "8X Ø18"}}
+  - {"command": "dimension.addDiameter", "params": {"id": "$od.id", "at": [16, 158]}, "as": "d_od"}
+  - {"command": "dimension.addDiameter", "params": {"id": "$bore.id", "at": [64, 96]}, "as": "d_bore"}
+  - {"command": "dimension.addDiameter", "params": {"id": "$pcd.id", "at": [118, 74]}, "as": "d_pcd"}
+  - {"command": "dimension.addDiameter", "params": {"id": "$hole.id", "at": [140, 152]}, "as": "d_hole"}
+  - {"command": "object.setProperties", "params": {"ids": ["$d_hole.id"], "textOverride": "8X Ø18"}}
   - {"command": "dimension.addLinear", "params": {"p1": [190.0, 167.0], "p2": [202.0, 167.0], "at": [196, 176]}, "as": "d_t"}
   - {"command": "dimension.addLinear", "params": {"p1": [190.0, 57.0], "p2": [222.0, 79.5], "at": [206, 48]}, "as": "d_len"}
   - {"command": "dimension.addLinear", "params": {"p1": [222.0, 79.5], "p2": [222.0, 144.5], "at": [236, 112]}, "as": "d_hubd"}
-  - {"command": "object.setProperties", "params": {"handles": ["$d_hubd.handle"], "textOverride": "Ø130"}}
+  - {"command": "object.setProperties", "params": {"ids": ["$d_hubd.id"], "textOverride": "Ø130"}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
-  - {"command": "text.add", "params": {"at": [78, 180], "text": "A", "height": 4, "justify": "BC"}}
-  - {"command": "text.add", "params": {"at": [78, 40], "text": "A", "height": 4, "justify": "BC"}}
-  - {"command": "text.add", "params": {"at": [206, 186], "text": "SECTION A–A", "height": 3.5, "justify": "BC"}}
+  - {"command": "text.add", "params": {"at": [78, 180], "text": "A", "height": 4, "align": "center", "verticalAlign": "bottom"}}
+  - {"command": "text.add", "params": {"at": [78, 40], "text": "A", "height": 4, "align": "center", "verticalAlign": "bottom"}}
+  - {"command": "text.add", "params": {"at": [206, 186], "text": "SECTION A–A", "height": 3.5, "align": "center", "verticalAlign": "bottom"}}
   - {"command": "layer.setCurrent", "params": {"name": "Border"}}
   - {"command": "rectangle.add", "params": {"p1": [10, 10], "p2": [287, 200]}}
   - {"command": "rectangle.add", "params": {"p1": [167, 10], "p2": [287, 34]}}
@@ -83,7 +83,7 @@ expected:
       layers: { any: { name: Center }, count: 9 }
   - actual: results
     values:
-      di.counts: { Circle: 12, Hatch: 1, Dimension: 7, Polyline: 8 }
+      di.counts: { circle: 12, hatch: 1, dimension: 7, lwPolyline: 8 }
       dimstyle.current: Mech-1to2
 diagnostics: [cad.dimension-text-overridden, cad.dimension-text-overridden]
 since: "2026-11-09"

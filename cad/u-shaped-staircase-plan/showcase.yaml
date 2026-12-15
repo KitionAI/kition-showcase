@@ -16,22 +16,22 @@ steps:
   - {"command": "drafting.lineweightDisplay", "params": {"on": true}}
   - {"command": "file.setLimits", "params": {"min": [-900, -1300], "max": [3300, 4900]}}
   - {"command": "property.linetype", "params": {"load": "HIDDEN"}}
-  - {"command": "dimensionStyle.open", "params": {"name": "Stair", "DIMSCALE": 25, "DIMTXT": 2.5, "DIMASZ": 1.5, "DIMTSZ": 1.2, "DIMEXO": 1.5, "DIMEXE": 1.5, "DIMGAP": 0.8, "DIMDEC": 0}, "as": "dimstyle"}
-  - {"command": "layer.add", "params": {"name": "Walls", "color": "7", "lineweight": "0.50"}}
-  - {"command": "layer.add", "params": {"name": "Wall hatch", "color": "8"}}
-  - {"command": "layer.add", "params": {"name": "Stair", "color": "7", "lineweight": "0.35"}}
-  - {"command": "layer.add", "params": {"name": "Handrail", "color": "6", "lineweight": "0.25"}}
-  - {"command": "layer.add", "params": {"name": "Walkline", "color": "1", "lineweight": "0.25"}}
-  - {"command": "layer.add", "params": {"name": "Text", "color": "7"}}
-  - {"command": "layer.add", "params": {"name": "Dims", "color": "5"}}
+  - {"command": "dimensionStyle.open", "params": {"name": "Stair", "scale": 25, "textHeight": 2.5, "arrowSize": 1.5, "tickSize": 1.2, "extOffset": 1.5, "extExtend": 1.5, "textGap": 0.8, "decimals": 0}, "as": "dimstyle"}
+  - {"command": "layer.add", "params": {"name": "Walls", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 50}}}
+  - {"command": "layer.add", "params": {"name": "Wall hatch", "color": {"index": 8}}}
+  - {"command": "layer.add", "params": {"name": "Stair", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 35}}}
+  - {"command": "layer.add", "params": {"name": "Handrail", "color": {"index": 6}, "lineweight": {"kind": "width", "width": 25}}}
+  - {"command": "layer.add", "params": {"name": "Walkline", "color": {"index": 1}, "lineweight": {"kind": "width", "width": 25}}}
+  - {"command": "layer.add", "params": {"name": "Text", "color": {"index": 7}}}
+  - {"command": "layer.add", "params": {"name": "Dims", "color": {"index": 5}}}
   - {"command": "layer.setCurrent", "params": {"name": "Walls"}}
   - {"command": "polyline.add", "params": {"points": [[-200, -400], [-200, 4200], [2600, 4200], [2600, -400], [2400, -400], [2400, 4000], [0, 4000], [0, -400]], "closed": true}, "as": "wall"}
   - {"command": "layer.setCurrent", "params": {"name": "Wall hatch"}}
-  - {"command": "hatch.add", "params": {"handles": ["$wall.handle"], "pattern": "ANSI31", "scale": 20}}
+  - {"command": "hatch.add", "params": {"ids": ["$wall.id"], "pattern": "ANSI31", "scale": 20}}
   - {"command": "layer.setCurrent", "params": {"name": "Stair"}}
   - {"command": "line.add", "params": {"points": [[0, 0], [1100, 0]]}, "as": "t1"}
   - {"command": "line.add", "params": {"points": [[1300, 0], [2400, 0]]}, "as": "t2"}
-  - {"command": "object.arrayRectangular", "params": {"handles": ["$t1.handles.0", "$t2.handles.0"], "rows": 12, "cols": 1, "rowSpacing": 260, "colSpacing": 1}, "as": "treads"}
+  - {"command": "object.arrayRectangular", "params": {"ids": ["$t1.ids.0", "$t2.ids.0"], "rows": 12, "cols": 1, "rowSpacing": 260, "colSpacing": 1}, "as": "treads"}
   - {"command": "rectangle.add", "params": {"p1": [1100, 0], "p2": [1300, 2860]}, "as": "well"}
   - {"command": "layer.setCurrent", "params": {"name": "Handrail"}}
   - {"command": "line.add", "params": {"points": [[1050, 0], [1050, 2860]]}}
@@ -43,9 +43,9 @@ steps:
   - {"command": "layer.setCurrent", "params": {"name": "Stair"}}
   - {"command": "polyline.add", "params": {"points": [[1300, 1300], [1720, 1430], [1820, 1640], [1920, 1300], [2020, 1500], [2400, 1630]]}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
-  - {"command": "text.add", "params": {"at": [550.0, -260], "text": "UP", "height": 160, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [1850.0, -260], "text": "DN", "height": 160, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [1200.0, 3690.0], "text": "LANDING +2.100", "height": 120, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [550.0, -260], "text": "UP", "height": 160, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [1850.0, -260], "text": "DN", "height": 160, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [1200.0, 3690.0], "text": "LANDING +2.100", "height": 120, "align": "center", "verticalAlign": "center"}}
   - {"command": "text.add", "params": {"at": [-850, -1150], "text": "STAIR S1  -  PLAN AT GROUND FLOOR  1:25", "height": 170}}
   - {"command": "text.add", "params": {"at": [-850, -1380], "text": "24 RISERS @ 175   22 GOINGS @ 260   CLEAR WIDTH 1100", "height": 110}}
   - {"command": "layer.setCurrent", "params": {"name": "Dims"}}
@@ -62,6 +62,6 @@ expected:
       layers: { any: { name: Walkline } }
   - actual: results
     values:
-      di.counts: { Line: 26, Hatch: 1, Dimension: 7 }
+      di.counts: { line: 26, hatch: 1, dimension: 7 }
 diagnostics: []
 since: "2026-11-09"

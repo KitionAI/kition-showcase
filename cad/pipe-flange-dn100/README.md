@@ -12,7 +12,7 @@ A front view and a hatched section of a bolted pipe flange at 1:2, with an eight
 | Document | [pipe-flange-dn100.dxf](pipe-flange-dn100.dxf) (42 KB) |
 | Contents | 41 objects; 9 layers |
 | Features | `cad.draw.basic-geometry`, `cad.modify.array`, `cad.draw.hatch`, `cad.draw.centers`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics` |
-| Built by | `kition-cad`: 64 commands in 24 ms |
+| Built by | `kition-cad`: 64 commands in 34 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Center"},"count":9}`
-- `results.di.counts`: `{"Circle":12,"Hatch":1,"Dimension":7,"Polyline":8}`
+- `results.di.counts`: `{"circle":12,"hatch":1,"dimension":7,"lwPolyline":8}`
 - `results.dimstyle.current`: `"Mech-1to2"`
 - diagnostics: `cad.dimension-text-overridden`, `cad.dimension-text-overridden`
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -63,46 +63,59 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
 - command: dimensionStyle.open
   params:
     name: Mech-1to2
-    DIMTXT: 2.8
-    DIMASZ: 2.5
-    DIMEXO: 1
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
-    DIMLFAC: 2
+    textHeight: 2.8
+    arrowSize: 2.5
+    extOffset: 1
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
+    linearFactor: 2
   as: dimstyle
 - command: layer.add
   params:
     name: Border
-    color: "7"
-    lineweight: "0.70"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 70
 - command: layer.add
   params:
     name: Outline
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Thin
-    color: "7"
-    lineweight: "0.18"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 18
 - command: layer.add
   params:
     name: Center
-    color: "1"
+    color:
+      index: 1
     linetype: CENTER
 - command: layer.add
   params:
     name: Hatch
-    color: "8"
+    color:
+      index: 8
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: property.linetypeScale
   params:
     scale: 0.4
@@ -139,8 +152,8 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
   as: hole
 - command: object.arrayPolar
   params:
-    handles:
-      - $hole.handle
+    ids:
+      - $hole.id
     center:
       - 78
       - 112
@@ -159,7 +172,7 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
   as: pcd
 - command: centerMark.add
   params:
-    handle: $od.handle
+    id: $od.id
 - command: layer.setCurrent
   params:
     name: Outline
@@ -228,11 +241,11 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
     name: Hatch
 - command: hatch.add
   params:
-    handles:
-      - $sec0.handle
-      - $sec1.handle
-      - $sec2.handle
-      - $sec3.handle
+    ids:
+      - $sec0.id
+      - $sec1.id
+      - $sec2.id
+      - $sec3.id
     pattern: ANSI31
     scale: 0.5
 - command: layer.setCurrent
@@ -283,36 +296,36 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
     name: Dims
 - command: dimension.addDiameter
   params:
-    handle: $od.handle
+    id: $od.id
     at:
       - 16
       - 158
   as: d_od
 - command: dimension.addDiameter
   params:
-    handle: $bore.handle
+    id: $bore.id
     at:
       - 64
       - 96
   as: d_bore
 - command: dimension.addDiameter
   params:
-    handle: $pcd.handle
+    id: $pcd.id
     at:
       - 118
       - 74
   as: d_pcd
 - command: dimension.addDiameter
   params:
-    handle: $hole.handle
+    id: $hole.id
     at:
       - 140
       - 152
   as: d_hole
 - command: object.setProperties
   params:
-    handles:
-      - $d_hole.handle
+    ids:
+      - $d_hole.id
     textOverride: 8X Ø18
 - command: dimension.addLinear
   params:
@@ -352,8 +365,8 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
   as: d_hubd
 - command: object.setProperties
   params:
-    handles:
-      - $d_hubd.handle
+    ids:
+      - $d_hubd.id
     textOverride: Ø130
 - command: layer.setCurrent
   params:
@@ -365,7 +378,8 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
       - 180
     text: A
     height: 4
-    justify: BC
+    align: center
+    verticalAlign: bottom
 - command: text.add
   params:
     at:
@@ -373,7 +387,8 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
       - 40
     text: A
     height: 4
-    justify: BC
+    align: center
+    verticalAlign: bottom
 - command: text.add
   params:
     at:
@@ -381,7 +396,8 @@ a text override ("8X Ø18" and "Ø130"), which the check notes as information.
       - 186
     text: SECTION A–A
     height: 3.5
-    justify: BC
+    align: center
+    verticalAlign: bottom
 - command: layer.setCurrent
   params:
     name: Border

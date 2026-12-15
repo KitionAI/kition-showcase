@@ -15,11 +15,11 @@ steps:
   - {"command": "drafting.grid", "params": {"on": false}}
   - {"command": "drafting.lineweightDisplay", "params": {"on": true}}
   - {"command": "file.setLimits", "params": {"min": [0, 0], "max": [420, 297]}}
-  - {"command": "layer.add", "params": {"name": "Frame", "color": "7", "lineweight": "0.70"}}
-  - {"command": "layer.add", "params": {"name": "Zones", "color": "7", "lineweight": "0.25"}}
-  - {"command": "layer.add", "params": {"name": "Title", "color": "7", "lineweight": "0.35"}}
-  - {"command": "layer.add", "params": {"name": "Text", "color": "7"}}
-  - {"command": "layer.add", "params": {"name": "Revisions", "color": "1"}}
+  - {"command": "layer.add", "params": {"name": "Frame", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 70}}}
+  - {"command": "layer.add", "params": {"name": "Zones", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 25}}}
+  - {"command": "layer.add", "params": {"name": "Title", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 35}}}
+  - {"command": "layer.add", "params": {"name": "Text", "color": {"index": 7}}}
+  - {"command": "layer.add", "params": {"name": "Revisions", "color": {"index": 1}}}
   - {"command": "tableStyle.open", "params": {"name": "Revisions", "textHeight": 2.5, "margin": 1, "current": true}}
   - {"command": "layer.setCurrent", "params": {"name": "Zones"}}
   - {"command": "rectangle.add", "params": {"p1": [10, 10], "p2": [410, 287]}}
@@ -40,22 +40,22 @@ steps:
   - {"command": "line.add", "params": {"points": [[308.75, 282], [308.75, 287]]}}
   - {"command": "line.add", "params": {"points": [[356.875, 10], [356.875, 15]]}}
   - {"command": "line.add", "params": {"points": [[356.875, 282], [356.875, 287]]}}
-  - {"command": "text.add", "params": {"at": [44.0625, 12.5], "text": "1", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [44.0625, 284.5], "text": "1", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [92.1875, 12.5], "text": "2", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [92.1875, 284.5], "text": "2", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [140.3125, 12.5], "text": "3", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [140.3125, 284.5], "text": "3", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [188.4375, 12.5], "text": "4", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [188.4375, 284.5], "text": "4", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [236.5625, 12.5], "text": "5", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [236.5625, 284.5], "text": "5", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [284.6875, 12.5], "text": "6", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [284.6875, 284.5], "text": "6", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [332.8125, 12.5], "text": "7", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [332.8125, 284.5], "text": "7", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [380.9375, 12.5], "text": "8", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [380.9375, 284.5], "text": "8", "height": 3, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [44.0625, 12.5], "text": "1", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [44.0625, 284.5], "text": "1", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [92.1875, 12.5], "text": "2", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [92.1875, 284.5], "text": "2", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [140.3125, 12.5], "text": "3", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [140.3125, 284.5], "text": "3", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [188.4375, 12.5], "text": "4", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [188.4375, 284.5], "text": "4", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [236.5625, 12.5], "text": "5", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [236.5625, 284.5], "text": "5", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [284.6875, 12.5], "text": "6", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [284.6875, 284.5], "text": "6", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [332.8125, 12.5], "text": "7", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [332.8125, 284.5], "text": "7", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [380.9375, 12.5], "text": "8", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [380.9375, 284.5], "text": "8", "height": 3, "align": "center", "verticalAlign": "center"}}
   - {"command": "line.add", "params": {"points": [[10, 59.5], [20, 59.5]]}}
   - {"command": "line.add", "params": {"points": [[405, 59.5], [410, 59.5]]}}
   - {"command": "line.add", "params": {"points": [[10, 104.0], [20, 104.0]]}}
@@ -66,18 +66,18 @@ steps:
   - {"command": "line.add", "params": {"points": [[405, 193.0], [410, 193.0]]}}
   - {"command": "line.add", "params": {"points": [[10, 237.5], [20, 237.5]]}}
   - {"command": "line.add", "params": {"points": [[405, 237.5], [410, 237.5]]}}
-  - {"command": "text.add", "params": {"at": [15, 37.25], "text": "F", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 37.25], "text": "F", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [15, 81.75], "text": "E", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 81.75], "text": "E", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [15, 126.25], "text": "D", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 126.25], "text": "D", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [15, 170.75], "text": "C", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 170.75], "text": "C", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [15, 215.25], "text": "B", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 215.25], "text": "B", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [15, 259.75], "text": "A", "height": 3, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [407.5, 259.75], "text": "A", "height": 3, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [15, 37.25], "text": "F", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 37.25], "text": "F", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [15, 81.75], "text": "E", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 81.75], "text": "E", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [15, 126.25], "text": "D", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 126.25], "text": "D", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [15, 170.75], "text": "C", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 170.75], "text": "C", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [15, 215.25], "text": "B", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 215.25], "text": "B", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [15, 259.75], "text": "A", "height": 3, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [407.5, 259.75], "text": "A", "height": 3, "align": "center", "verticalAlign": "center"}}
   - {"command": "layer.setCurrent", "params": {"name": "Frame"}}
   - {"command": "line.add", "params": {"points": [[212.5, 10], [212.5, 20]]}}
   - {"command": "line.add", "params": {"points": [[212.5, 277], [212.5, 287]]}}
@@ -105,13 +105,13 @@ steps:
   - {"command": "attribute.define", "params": {"tag": "DWGNO", "prompt": "Drawing number", "default": "-", "at": [112, 14.5], "height": 4}, "as": "at4"}
   - {"command": "attribute.define", "params": {"tag": "SCALE", "prompt": "Scale", "default": "-", "at": [112, 2.5], "height": 4}, "as": "at5"}
   - {"command": "attribute.define", "params": {"tag": "REV", "prompt": "Revision", "default": "-", "at": [160, 2.5], "height": 5}, "as": "at6"}
-  - {"command": "block.addDialog", "params": {"name": "TITLE-A3", "base": [180, 0], "handles": ["$tb0.handle", "$tb1.handles.0", "$tb2.handles.0", "$tb3.handles.0", "$tb4.handles.0", "$tb5.handles.0", "$tb6.handles.0", "$tb7.handle", "$tb8.handle", "$tb9.handle", "$tb10.handle", "$tb11.handle", "$tb12.handle", "$tb13.handle", "$at0.handle", "$at1.handle", "$at2.handle", "$at3.handle", "$at4.handle", "$at5.handle", "$at6.handle"], "keep": "delete", "description": "A3 title block"}, "as": "blk"}
+  - {"command": "block.addDialog", "params": {"name": "TITLE-A3", "base": [180, 0], "ids": ["$tb0.id", "$tb1.ids.0", "$tb2.ids.0", "$tb3.ids.0", "$tb4.ids.0", "$tb5.ids.0", "$tb6.ids.0", "$tb7.id", "$tb8.id", "$tb9.id", "$tb10.id", "$tb11.id", "$tb12.id", "$tb13.id", "$at0.id", "$at1.id", "$at2.id", "$at3.id", "$at4.id", "$at5.id", "$at6.id"], "keep": "delete", "description": "A3 title block"}, "as": "blk"}
   - {"command": "block.insert", "params": {"name": "TITLE-A3", "at": [405, 15], "attribs": {"PROJECT": "Harbour Library Extension", "TITLE": "Ground floor plan", "CLIENT": "City of Northport", "DRAWN": "R. Okafor", "DWGNO": "HLX-A-101", "SCALE": "1:100", "REV": "C"}}, "as": "tbref"}
   - {"command": "layer.setCurrent", "params": {"name": "Revisions"}}
   - {"command": "table.add", "params": {"at": [225, 96], "cols": 4, "rows": 3, "colWidth": 45, "rowHeight": 6, "header": ["REV", "DATE", "DESCRIPTION", "BY"], "cells": [["A", "2026-09-14", "First issue", "RO"], ["B", "2026-10-02", "Stair core moved", "RO"], ["C", "2026-11-06", "Fire exit added", "JL"]]}, "as": "revtable"}
   - {"command": "revisionCloud.add", "params": {"p1": [120, 150], "p2": [200, 210], "arcLength": 8}, "as": "cloud"}
   - {"command": "polyline.add", "params": {"points": [[205, 215], [213, 215], [209, 222]], "closed": true}, "as": "tri"}
-  - {"command": "text.add", "params": {"at": [209, 217], "text": "C", "height": 3, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [209, 217], "text": "C", "height": 3, "align": "center", "verticalAlign": "center"}}
   - {"command": "layer.setCurrent", "params": {"name": "Title"}}
   - {"command": "line.add", "params": {"points": [[60, 185], [150, 185]]}}
   - {"command": "line.add", "params": {"points": [[60, 180], [150, 180]]}}
@@ -122,7 +122,7 @@ steps:
   - {"command": "line.add", "params": {"points": [[150, 180], [150, 168]]}}
   - {"command": "arc.add", "params": {"center": [150, 180], "radius": 12, "start": 270, "end": 360}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
-  - {"command": "text.add", "params": {"at": [160, 160], "text": "NEW FIRE EXIT", "height": 3, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [160, 160], "text": "NEW FIRE EXIT", "height": 3, "align": "center", "verticalAlign": "center"}}
   - {"command": "text.add", "params": {"at": [30, 268], "text": "GENERAL NOTES", "height": 3.5}}
   - {"command": "text.add", "params": {"at": [30, 261], "text": "1. Do not scale from this drawing.", "height": 2.5}}
   - {"command": "text.add", "params": {"at": [30, 256], "text": "2. All dimensions are in millimetres unless noted.", "height": 2.5}}
@@ -135,6 +135,6 @@ expected:
   - actual: results
     values:
       di.blocks: [TITLE-A3]
-      di.counts: { Block Reference: 1, Table: 1 }
+      di.counts: { insert: 1, table: 1 }
 diagnostics: []
 since: "2026-11-09"

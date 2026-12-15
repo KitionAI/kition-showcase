@@ -30,7 +30,7 @@
       "fix": {
         "command": "object.setProperties",
         "params": {
-          "handles": [
+          "ids": [
             "E76C30000001B"
           ],
           "textOverride": ""
@@ -47,7 +47,7 @@
       "fix": {
         "command": "object.setProperties",
         "params": {
-          "handles": [
+          "ids": [
             "E76C30000001E"
           ],
           "textOverride": ""
@@ -60,5 +60,5 @@
       }
     }
   ],
-  "built_ms": 24
+  "built_ms": 34
 }

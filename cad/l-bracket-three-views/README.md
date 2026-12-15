@@ -12,7 +12,7 @@ A bent steel angle bracket in third-angle projection - front, top and right view
 | Document | [l-bracket-three-views.dxf](l-bracket-three-views.dxf) (49 KB) |
 | Contents | 50 objects; 8 layers |
 | Features | `cad.draw.basic-geometry`, `cad.draw.centers`, `cad.dimension.basic`, `cad.layer.basics`, `cad.properties.edit` |
-| Built by | `kition-cad`: 67 commands in 26 ms |
+| Built by | `kition-cad`: 67 commands in 23 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ symbol beside the title block says third angle.
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Hidden"},"count":8}`
-- `results.di.counts`: `{"Circle":5,"Dimension":10}`
+- `results.di.counts`: `{"circle":5,"dimension":10}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -55,42 +55,54 @@ symbol beside the title block says third angle.
 - command: dimensionStyle.open
   params:
     name: Bracket
-    DIMTXT: 3
-    DIMASZ: 2.5
-    DIMEXO: 1
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
+    textHeight: 3
+    arrowSize: 2.5
+    extOffset: 1
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
   as: dimstyle
 - command: layer.add
   params:
     name: Visible
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Hidden
-    color: "6"
-    lineweight: "0.25"
+    color:
+      index: 6
+    lineweight:
+      kind: width
+      width: 25
     linetype: HIDDEN
 - command: layer.add
   params:
     name: Center
-    color: "1"
+    color:
+      index: 1
     linetype: CENTER
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: layer.add
   params:
     name: Frame
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: property.linetypeScale
   params:
     scale: 0.3
@@ -253,10 +265,10 @@ symbol beside the title block says third angle.
     name: Center
 - command: centerMark.add
   params:
-    handles:
-      - $fh.handle
-      - $th1.handle
-      - $th2.handle
+    ids:
+      - $fh.id
+      - $th1.id
+      - $th2.id
 - command: line.add
   params:
     points:
@@ -330,7 +342,7 @@ symbol beside the title block says third angle.
       - 75
 - command: dimension.addDiameter
   params:
-    handle: $fh.handle
+    id: $fh.id
     at:
       - 98
       - 108
@@ -358,7 +370,7 @@ symbol beside the title block says third angle.
       - 136
 - command: dimension.addDiameter
   params:
-    handle: $th2.handle
+    id: $th2.id
     at:
       - 114
       - 160
@@ -405,7 +417,8 @@ symbol beside the title block says third angle.
       - 36
     text: FRONT
     height: 3.5
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -413,7 +426,8 @@ symbol beside the title block says third angle.
       - 186
     text: TOP
     height: 3.5
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -421,7 +435,8 @@ symbol beside the title block says third angle.
       - 36
     text: RIGHT
     height: 3.5
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: layer.setCurrent
   params:
     name: Frame

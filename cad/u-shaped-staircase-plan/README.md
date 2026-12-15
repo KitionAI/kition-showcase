@@ -12,7 +12,7 @@ A 1:25 plan of a two-flight stair with a landing, treads made with a rectangular
 | Document | [u-shaped-staircase-plan.dxf](u-shaped-staircase-plan.dxf) (42 KB) |
 | Contents | 45 objects; 9 layers |
 | Features | `cad.modify.array`, `cad.draw.lines`, `cad.draw.hatch`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics` |
-| Built by | `kition-cad`: 44 commands in 15 ms |
+| Built by | `kition-cad`: 44 commands in 16 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ dimension style chains the widths and the run.
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Walkline"}}`
-- `results.di.counts`: `{"Line":26,"Hatch":1,"Dimension":7}`
+- `results.di.counts`: `{"line":26,"hatch":1,"dimension":7}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,47 +53,62 @@ dimension style chains the widths and the run.
 - command: dimensionStyle.open
   params:
     name: Stair
-    DIMSCALE: 25
-    DIMTXT: 2.5
-    DIMASZ: 1.5
-    DIMTSZ: 1.2
-    DIMEXO: 1.5
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
+    scale: 25
+    textHeight: 2.5
+    arrowSize: 1.5
+    tickSize: 1.2
+    extOffset: 1.5
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
   as: dimstyle
 - command: layer.add
   params:
     name: Walls
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Wall hatch
-    color: "8"
+    color:
+      index: 8
 - command: layer.add
   params:
     name: Stair
-    color: "7"
-    lineweight: "0.35"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 35
 - command: layer.add
   params:
     name: Handrail
-    color: "6"
-    lineweight: "0.25"
+    color:
+      index: 6
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Walkline
-    color: "1"
-    lineweight: "0.25"
+    color:
+      index: 1
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: layer.setCurrent
   params:
     name: Walls
@@ -123,8 +138,8 @@ dimension style chains the widths and the run.
     name: Wall hatch
 - command: hatch.add
   params:
-    handles:
-      - $wall.handle
+    ids:
+      - $wall.id
     pattern: ANSI31
     scale: 20
 - command: layer.setCurrent
@@ -148,9 +163,9 @@ dimension style chains the widths and the run.
   as: t2
 - command: object.arrayRectangular
   params:
-    handles:
-      - $t1.handles.0
-      - $t2.handles.0
+    ids:
+      - $t1.ids.0
+      - $t2.ids.0
     rows: 12
     cols: 1
     rowSpacing: 260
@@ -242,7 +257,8 @@ dimension style chains the widths and the run.
       - -260
     text: UP
     height: 160
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -250,7 +266,8 @@ dimension style chains the widths and the run.
       - -260
     text: DN
     height: 160
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -258,7 +275,8 @@ dimension style chains the widths and the run.
       - 3690
     text: LANDING +2.100
     height: 120
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:

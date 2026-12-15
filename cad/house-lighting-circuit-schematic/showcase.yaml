@@ -16,31 +16,31 @@ steps:
   - {"command": "drafting.lineweightDisplay", "params": {"on": true}}
   - {"command": "file.setLimits", "params": {"min": [0, 0], "max": [297, 210]}}
   - {"command": "property.linetype", "params": {"load": "DASHED"}}
-  - {"command": "layer.add", "params": {"name": "Frame", "color": "7", "lineweight": "0.50"}}
-  - {"command": "layer.add", "params": {"name": "Wires", "color": "7", "lineweight": "0.35"}}
-  - {"command": "layer.add", "params": {"name": "Symbols", "color": "5", "lineweight": "0.35"}}
-  - {"command": "layer.add", "params": {"name": "Text", "color": "7"}}
-  - {"command": "layer.add", "params": {"name": "Notes", "color": "8"}}
+  - {"command": "layer.add", "params": {"name": "Frame", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 50}}}
+  - {"command": "layer.add", "params": {"name": "Wires", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 35}}}
+  - {"command": "layer.add", "params": {"name": "Symbols", "color": {"index": 5}, "lineweight": {"kind": "width", "width": 35}}}
+  - {"command": "layer.add", "params": {"name": "Text", "color": {"index": 7}}}
+  - {"command": "layer.add", "params": {"name": "Notes", "color": {"index": 8}}}
   - {"command": "layer.setCurrent", "params": {"name": "Symbols"}}
   - {"command": "circle.add", "params": {"center": [0, 0], "radius": 4}, "as": "LAMP_g0"}
   - {"command": "line.add", "params": {"points": [[-2.8284271247461903, -2.8284271247461903], [2.8284271247461903, 2.8284271247461903]]}, "as": "LAMP_g1"}
   - {"command": "line.add", "params": {"points": [[-2.8284271247461903, 2.8284271247461903], [2.8284271247461903, -2.8284271247461903]]}, "as": "LAMP_g2"}
   - {"command": "attribute.define", "params": {"tag": "ID", "prompt": "Reference", "default": "?", "at": [0, -9.5], "height": 3}, "as": "LAMP_a"}
-  - {"command": "block.addDialog", "params": {"name": "LAMP", "base": [0, 0], "handles": ["$LAMP_g0.handle", "$LAMP_g1.handles.0", "$LAMP_g2.handles.0", "$LAMP_a.handle"], "keep": "delete", "description": "Luminaire"}, "as": "blk_LAMP"}
+  - {"command": "block.addDialog", "params": {"name": "LAMP", "base": [0, 0], "ids": ["$LAMP_g0.id", "$LAMP_g1.ids.0", "$LAMP_g2.ids.0", "$LAMP_a.id"], "keep": "delete", "description": "Luminaire"}, "as": "blk_LAMP"}
   - {"command": "circle.add", "params": {"center": [0, 0], "radius": 1}, "as": "SWITCH_g0"}
   - {"command": "line.add", "params": {"points": [[0.9, 0.5], [7, 4]]}, "as": "SWITCH_g1"}
   - {"command": "line.add", "params": {"points": [[7, 4], [8.2, 1.8]]}, "as": "SWITCH_g2"}
   - {"command": "attribute.define", "params": {"tag": "ID", "prompt": "Reference", "default": "?", "at": [0, 4.5], "height": 3}, "as": "SWITCH_a"}
-  - {"command": "block.addDialog", "params": {"name": "SWITCH", "base": [0, 0], "handles": ["$SWITCH_g0.handle", "$SWITCH_g1.handles.0", "$SWITCH_g2.handles.0", "$SWITCH_a.handle"], "keep": "delete", "description": "One-way switch"}, "as": "blk_SWITCH"}
+  - {"command": "block.addDialog", "params": {"name": "SWITCH", "base": [0, 0], "ids": ["$SWITCH_g0.id", "$SWITCH_g1.ids.0", "$SWITCH_g2.ids.0", "$SWITCH_a.id"], "keep": "delete", "description": "One-way switch"}, "as": "blk_SWITCH"}
   - {"command": "arc.add", "params": {"center": [0, 0], "radius": 4, "start": 180, "end": 360}, "as": "SOCKET_g0"}
   - {"command": "line.add", "params": {"points": [[-4, 0], [4, 0]]}, "as": "SOCKET_g1"}
   - {"command": "line.add", "params": {"points": [[0, 0], [0, 4]]}, "as": "SOCKET_g2"}
   - {"command": "attribute.define", "params": {"tag": "ID", "prompt": "Reference", "default": "?", "at": [0, -9.5], "height": 3}, "as": "SOCKET_a"}
-  - {"command": "block.addDialog", "params": {"name": "SOCKET", "base": [0, 0], "handles": ["$SOCKET_g0.handle", "$SOCKET_g1.handles.0", "$SOCKET_g2.handles.0", "$SOCKET_a.handle"], "keep": "delete", "description": "Socket outlet"}, "as": "blk_SOCKET"}
+  - {"command": "block.addDialog", "params": {"name": "SOCKET", "base": [0, 0], "ids": ["$SOCKET_g0.id", "$SOCKET_g1.ids.0", "$SOCKET_g2.ids.0", "$SOCKET_a.id"], "keep": "delete", "description": "Socket outlet"}, "as": "blk_SOCKET"}
   - {"command": "rectangle.add", "params": {"p1": [-3, -2], "p2": [3, 2]}, "as": "BREAKER_g0"}
   - {"command": "line.add", "params": {"points": [[-3, -2], [3, 2]]}, "as": "BREAKER_g1"}
   - {"command": "attribute.define", "params": {"tag": "ID", "prompt": "Reference", "default": "?", "at": [0, 4], "height": 3}, "as": "BREAKER_a"}
-  - {"command": "block.addDialog", "params": {"name": "BREAKER", "base": [0, 0], "handles": ["$BREAKER_g0.handle", "$BREAKER_g1.handles.0", "$BREAKER_a.handle"], "keep": "delete", "description": "Circuit breaker"}, "as": "blk_BREAKER"}
+  - {"command": "block.addDialog", "params": {"name": "BREAKER", "base": [0, 0], "ids": ["$BREAKER_g0.id", "$BREAKER_g1.ids.0", "$BREAKER_a.id"], "keep": "delete", "description": "Circuit breaker"}, "as": "blk_BREAKER"}
   - {"command": "layer.setCurrent", "params": {"name": "Frame"}}
   - {"command": "rectangle.add", "params": {"p1": [28, 50], "p2": [58, 186]}}
   - {"command": "layer.setCurrent", "params": {"name": "Wires"}}
@@ -142,8 +142,8 @@ steps:
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
   - {"command": "text.add", "params": {"at": [222, 63.5], "text": "C4  Sockets, living room", "height": 3.2}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
-  - {"command": "text.add", "params": {"at": [43, 200.5], "text": "230 V ~ 50 Hz", "height": 3, "justify": "BC"}}
-  - {"command": "text.add", "params": {"at": [43, 46], "text": "DB-1", "height": 4, "justify": "TC"}}
+  - {"command": "text.add", "params": {"at": [43, 200.5], "text": "230 V ~ 50 Hz", "height": 3, "align": "center", "verticalAlign": "bottom"}}
+  - {"command": "text.add", "params": {"at": [43, 46], "text": "DB-1", "height": 4, "align": "center", "verticalAlign": "top"}}
   - {"command": "layer.setCurrent", "params": {"name": "Frame"}}
   - {"command": "rectangle.add", "params": {"p1": [66, 10], "p2": [164, 36]}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
@@ -180,7 +180,7 @@ expected:
   - actual: results
     values:
       di.blocks: { count: 4 }
-      di.counts: { Block Reference: 23 }
+      di.counts: { insert: 23 }
       cnt.blocks: { BREAKER: 6, LAMP: 6, SOCKET: 8, SWITCH: 3 }
 diagnostics: []
 since: "2026-11-09"

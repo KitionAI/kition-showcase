@@ -12,7 +12,7 @@ A 1:50 apartment floor plan with solid-filled walls, door swings, windows, furni
 | Document | [two-bedroom-apartment-plan.dxf](two-bedroom-apartment-plan.dxf) (52 KB) |
 | Contents | 95 objects; 9 layers |
 | Features | `cad.draw.basic-geometry`, `cad.draw.hatch`, `cad.draw.text-labels`, `cad.dimension.basic`, `cad.dimension.styles`, `cad.layer.basics`, `cad.modify.order-groups` |
-| Built by | `kition-cad`: 115 commands in 38 ms |
+| Built by | `kition-cad`: 115 commands in 40 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ the overall sizes and a continued chain along the top.
 ## Checks
 
 - `inspect.layers`: `{"count":9,"all":{"on":true}}`
-- `results.di.counts`: `{"Hatch":1,"Arc":5,"Dimension":5}`
+- `results.di.counts`: `{"hatch":1,"arc":5,"dimension":5}`
 - `results.dimstyle.current`: `"Arch-1to50"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -54,47 +54,62 @@ the overall sizes and a continued chain along the top.
 - command: dimensionStyle.open
   params:
     name: Arch-1to50
-    DIMSCALE: 50
-    DIMTXT: 2.5
-    DIMASZ: 1.5
-    DIMTSZ: 1.2
-    DIMEXO: 1.5
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
+    scale: 50
+    textHeight: 2.5
+    arrowSize: 1.5
+    tickSize: 1.2
+    extOffset: 1.5
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
   as: dimstyle
 - command: layer.add
   params:
     name: Walls
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Wall fill
-    color: "8"
+    color:
+      index: 8
 - command: layer.add
   params:
     name: Doors
-    color: "7"
-    lineweight: "0.25"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Windows
-    color: "5"
-    lineweight: "0.25"
+    color:
+      index: 5
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Furniture
-    color: "8"
-    lineweight: "0.13"
+    color:
+      index: 8
+    lineweight:
+      kind: width
+      width: 13
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Dims
-    color: "1"
+    color:
+      index: 1
 - command: layer.setCurrent
   params:
     name: Walls
@@ -337,39 +352,39 @@ the overall sizes and a continued chain along the top.
     name: Wall fill
 - command: hatch.add
   params:
-    handles:
-      - $w0.handle
-      - $w1.handle
-      - $w2.handle
-      - $w3.handle
-      - $w4.handle
-      - $w5.handle
-      - $w6.handle
-      - $w7.handle
-      - $w8.handle
-      - $w9.handle
-      - $w10.handle
-      - $w11.handle
-      - $w12.handle
-      - $w13.handle
-      - $w14.handle
-      - $w15.handle
-      - $w16.handle
-      - $w17.handle
-      - $w18.handle
-      - $w19.handle
-      - $w20.handle
-      - $w21.handle
-      - $w22.handle
-      - $w23.handle
-      - $w24.handle
-      - $w25.handle
+    ids:
+      - $w0.id
+      - $w1.id
+      - $w2.id
+      - $w3.id
+      - $w4.id
+      - $w5.id
+      - $w6.id
+      - $w7.id
+      - $w8.id
+      - $w9.id
+      - $w10.id
+      - $w11.id
+      - $w12.id
+      - $w13.id
+      - $w14.id
+      - $w15.id
+      - $w16.id
+      - $w17.id
+      - $w18.id
+      - $w19.id
+      - $w20.id
+      - $w21.id
+      - $w22.id
+      - $w23.id
+      - $w24.id
+      - $w25.id
     pattern: SOLID
   as: fill
 - command: arrange.sendToBack
   params:
-    handles:
-      - $fill.handle
+    ids:
+      - $fill.id
 - command: layer.setCurrent
   params:
     name: Windows
@@ -749,7 +764,8 @@ the overall sizes and a continued chain along the top.
       - 5300
     text: LIVING / DINING
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -757,7 +773,8 @@ the overall sizes and a continued chain along the top.
       - 5020
     text: 23.3 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -765,7 +782,8 @@ the overall sizes and a continued chain along the top.
       - 1900
     text: KITCHEN
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -773,7 +791,8 @@ the overall sizes and a continued chain along the top.
       - 1620
     text: 7.8 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -781,7 +800,8 @@ the overall sizes and a continued chain along the top.
       - 1700
     text: ENTRY
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -789,7 +809,8 @@ the overall sizes and a continued chain along the top.
       - 1420
     text: 6.1 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -797,7 +818,8 @@ the overall sizes and a continued chain along the top.
       - 1500
     text: BATH
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -805,7 +827,8 @@ the overall sizes and a continued chain along the top.
       - 1220
     text: 4.6 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -813,7 +836,8 @@ the overall sizes and a continued chain along the top.
       - 7000
     text: BEDROOM 1
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -821,7 +845,8 @@ the overall sizes and a continued chain along the top.
       - 6720
     text: 14.5 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -829,7 +854,8 @@ the overall sizes and a continued chain along the top.
       - 3000
     text: BEDROOM 2
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -837,7 +863,8 @@ the overall sizes and a continued chain along the top.
       - 2720
     text: 9.6 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -845,7 +872,8 @@ the overall sizes and a continued chain along the top.
       - 3450
     text: HALL
     height: 200
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -853,7 +881,8 @@ the overall sizes and a continued chain along the top.
       - 3170
     text: 2.0 m²
     height: 150
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:

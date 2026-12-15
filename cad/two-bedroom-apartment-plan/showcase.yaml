@@ -17,14 +17,14 @@ steps:
   - {"command": "drafting.lineweightDisplay", "params": {"on": true}}
   - {"command": "file.setLimits", "params": {"min": [-1400, -1400], "max": [11800, 9000]}}
   - {"command": "property.linetype", "params": {"load": "DASHED"}}
-  - {"command": "dimensionStyle.open", "params": {"name": "Arch-1to50", "DIMSCALE": 50, "DIMTXT": 2.5, "DIMASZ": 1.5, "DIMTSZ": 1.2, "DIMEXO": 1.5, "DIMEXE": 1.5, "DIMGAP": 0.8, "DIMDEC": 0}, "as": "dimstyle"}
-  - {"command": "layer.add", "params": {"name": "Walls", "color": "7", "lineweight": "0.50"}}
-  - {"command": "layer.add", "params": {"name": "Wall fill", "color": "8"}}
-  - {"command": "layer.add", "params": {"name": "Doors", "color": "7", "lineweight": "0.25"}}
-  - {"command": "layer.add", "params": {"name": "Windows", "color": "5", "lineweight": "0.25"}}
-  - {"command": "layer.add", "params": {"name": "Furniture", "color": "8", "lineweight": "0.13"}}
-  - {"command": "layer.add", "params": {"name": "Text", "color": "7"}}
-  - {"command": "layer.add", "params": {"name": "Dims", "color": "1"}}
+  - {"command": "dimensionStyle.open", "params": {"name": "Arch-1to50", "scale": 50, "textHeight": 2.5, "arrowSize": 1.5, "tickSize": 1.2, "extOffset": 1.5, "extExtend": 1.5, "textGap": 0.8, "decimals": 0}, "as": "dimstyle"}
+  - {"command": "layer.add", "params": {"name": "Walls", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 50}}}
+  - {"command": "layer.add", "params": {"name": "Wall fill", "color": {"index": 8}}}
+  - {"command": "layer.add", "params": {"name": "Doors", "color": {"index": 7}, "lineweight": {"kind": "width", "width": 25}}}
+  - {"command": "layer.add", "params": {"name": "Windows", "color": {"index": 5}, "lineweight": {"kind": "width", "width": 25}}}
+  - {"command": "layer.add", "params": {"name": "Furniture", "color": {"index": 8}, "lineweight": {"kind": "width", "width": 13}}}
+  - {"command": "layer.add", "params": {"name": "Text", "color": {"index": 7}}}
+  - {"command": "layer.add", "params": {"name": "Dims", "color": {"index": 1}}}
   - {"command": "layer.setCurrent", "params": {"name": "Walls"}}
   - {"command": "rectangle.add", "params": {"p1": [0, 0], "p2": [1000, 250]}, "as": "w0"}
   - {"command": "rectangle.add", "params": {"p1": [2400, 0], "p2": [4100, 250]}, "as": "w1"}
@@ -53,8 +53,8 @@ steps:
   - {"command": "rectangle.add", "params": {"p1": [5700, 4000], "p2": [6300, 4100]}, "as": "w24"}
   - {"command": "rectangle.add", "params": {"p1": [7100, 4000], "p2": [10150, 4100]}, "as": "w25"}
   - {"command": "layer.setCurrent", "params": {"name": "Wall fill"}}
-  - {"command": "hatch.add", "params": {"handles": ["$w0.handle", "$w1.handle", "$w2.handle", "$w3.handle", "$w4.handle", "$w5.handle", "$w6.handle", "$w7.handle", "$w8.handle", "$w9.handle", "$w10.handle", "$w11.handle", "$w12.handle", "$w13.handle", "$w14.handle", "$w15.handle", "$w16.handle", "$w17.handle", "$w18.handle", "$w19.handle", "$w20.handle", "$w21.handle", "$w22.handle", "$w23.handle", "$w24.handle", "$w25.handle"], "pattern": "SOLID"}, "as": "fill"}
-  - {"command": "arrange.sendToBack", "params": {"handles": ["$fill.handle"]}}
+  - {"command": "hatch.add", "params": {"ids": ["$w0.id", "$w1.id", "$w2.id", "$w3.id", "$w4.id", "$w5.id", "$w6.id", "$w7.id", "$w8.id", "$w9.id", "$w10.id", "$w11.id", "$w12.id", "$w13.id", "$w14.id", "$w15.id", "$w16.id", "$w17.id", "$w18.id", "$w19.id", "$w20.id", "$w21.id", "$w22.id", "$w23.id", "$w24.id", "$w25.id"], "pattern": "SOLID"}, "as": "fill"}
+  - {"command": "arrange.sendToBack", "params": {"ids": ["$fill.id"]}}
   - {"command": "layer.setCurrent", "params": {"name": "Windows"}}
   - {"command": "rectangle.add", "params": {"p1": [1000, 0], "p2": [2400, 250]}}
   - {"command": "line.add", "params": {"points": [[1000, 125.0], [2400, 125.0]]}}
@@ -107,20 +107,20 @@ steps:
   - {"command": "circle.add", "params": {"center": [4300, 5380], "radius": 180}}
   - {"command": "circle.add", "params": {"center": [5010, 5790], "radius": 180}}
   - {"command": "layer.setCurrent", "params": {"name": "Text"}}
-  - {"command": "text.add", "params": {"at": [2900, 5300], "text": "LIVING / DINING", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [2900, 5020], "text": "23.3 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [2000, 1900], "text": "KITCHEN", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [2000, 1620], "text": "7.8 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [4450, 1700], "text": "ENTRY", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [4450, 1420], "text": "6.1 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [6650, 1500], "text": "BATH", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [6650, 1220], "text": "4.6 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [7900, 7000], "text": "BEDROOM 1", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [7900, 6720], "text": "14.5 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [8900, 3000], "text": "BEDROOM 2", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [8900, 2720], "text": "9.6 m²", "height": 150, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [6600, 3450], "text": "HALL", "height": 200, "justify": "MC"}}
-  - {"command": "text.add", "params": {"at": [6600, 3170], "text": "2.0 m²", "height": 150, "justify": "MC"}}
+  - {"command": "text.add", "params": {"at": [2900, 5300], "text": "LIVING / DINING", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [2900, 5020], "text": "23.3 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [2000, 1900], "text": "KITCHEN", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [2000, 1620], "text": "7.8 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [4450, 1700], "text": "ENTRY", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [4450, 1420], "text": "6.1 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [6650, 1500], "text": "BATH", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [6650, 1220], "text": "4.6 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [7900, 7000], "text": "BEDROOM 1", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [7900, 6720], "text": "14.5 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [8900, 3000], "text": "BEDROOM 2", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [8900, 2720], "text": "9.6 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [6600, 3450], "text": "HALL", "height": 200, "align": "center", "verticalAlign": "center"}}
+  - {"command": "text.add", "params": {"at": [6600, 3170], "text": "2.0 m²", "height": 150, "align": "center", "verticalAlign": "center"}}
   - {"command": "text.add", "params": {"at": [0, -1100], "text": "APARTMENT 4B  -  FLOOR PLAN  1:50", "height": 280}}
   - {"command": "layer.setCurrent", "params": {"name": "Dims"}}
   - {"command": "dimension.addLinear", "params": {"p1": [0, 0], "p2": [10400, 0], "at": [5200.0, -600]}, "as": "dw"}
@@ -134,7 +134,7 @@ expected:
       layers: { count: 9, all: { on: true } }
   - actual: results
     values:
-      di.counts: { Hatch: 1, Arc: 5, Dimension: 5 }
+      di.counts: { hatch: 1, arc: 5, dimension: 5 }
       dimstyle.current: Arch-1to50
 diagnostics: []
 since: "2026-11-09"

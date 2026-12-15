@@ -12,7 +12,7 @@ An involute spur gear, module 4 with 24 teeth, drawn as one closed polyline with
 | Document | [spur-gear-m4-z24.dxf](spur-gear-m4-z24.dxf) (54 KB) |
 | Contents | 14 objects; 7 layers |
 | Features | `cad.draw.lines`, `cad.draw.basic-geometry`, `cad.table.edit`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 35 commands in 14 ms |
+| Built by | `kition-cad`: 35 commands in 26 ms |
 
 ## About
 
@@ -22,9 +22,9 @@ arc; the pitch circle and axes are on a CENTER layer, and a table lists the gear
 
 ## Checks
 
-- `results.di.counts`: `{"Polyline":4,"Circle":1,"Dimension":4}`
+- `results.di.counts`: `{"lwPolyline":4,"circle":1,"dimension":4}`
 - `results.ts`: `{"exists":true}`
-- `results.d_tip.handle`: `{"exists":true}`
+- `results.d_tip.id`: `{"exists":true}`
 - `inspect.layers`: `{"any":{"name":"Center"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -54,36 +54,45 @@ arc; the pitch circle and axes are on a CENTER layer, and a table lists the gear
 - command: dimensionStyle.open
   params:
     name: Gear
-    DIMTXT: 3
-    DIMASZ: 2.5
-    DIMEXO: 1
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
+    textHeight: 3
+    arrowSize: 2.5
+    extOffset: 1
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
   as: dimstyle
 - command: layer.add
   params:
     name: Outline
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Center
-    color: "1"
+    color:
+      index: 1
     linetype: CENTER
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Frame
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: property.linetypeScale
   params:
     scale: 0.5
@@ -1248,13 +1257,13 @@ arc; the pitch circle and axes are on a CENTER layer, and a table lists the gear
 - command: dimensionStyle.open
   params:
     name: Gear-dia
-    DIMTXT: 3
-    DIMASZ: 2.5
-    DIMEXO: 1
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
-    DIMPOST: Ø<>
+    textHeight: 3
+    arrowSize: 2.5
+    extOffset: 1
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
+    post: Ø<>
 - command: dimension.addLinear
   params:
     p1:
@@ -1272,7 +1281,7 @@ arc; the pitch circle and axes are on a CENTER layer, and a table lists the gear
     name: Gear
 - command: dimension.addDiameter
   params:
-    handle: $pitch.handle
+    id: $pitch.id
     at:
       - 157
       - 162

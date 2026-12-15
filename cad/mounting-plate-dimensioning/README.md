@@ -12,7 +12,7 @@ One plate dimensioned seven ways - ordinate, baseline, aligned, angular, radius,
 | Document | [mounting-plate-dimensioning.dxf](mounting-plate-dimensioning.dxf) (58 KB) |
 | Contents | 35 objects; 7 layers |
 | Features | `cad.dimension.create`, `cad.dimension.styles`, `cad.dimension.leaders`, `cad.draw.centers`, `cad.layer.basics` |
-| Built by | `kition-cad`: 48 commands in 17 ms |
+| Built by | `kition-cad`: 48 commands in 20 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ radius, the small hole its diameter. A multileader calls out the two through hol
 ## Checks
 
 - `inspect.layers`: `{"any":{"name":"Notes"}}`
-- `results.di.counts`: `{"Dimension":16,"Multileader":1,"Circle":3}`
-- `results.o0.handle`: `{"exists":true}`
+- `results.di.counts`: `{"dimension":16,"mLeader":1,"circle":3}`
+- `results.o0.id`: `{"exists":true}`
 - `results.dimstyle.current`: `"ISO plate"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -54,37 +54,46 @@ radius, the small hole its diameter. A multileader calls out the two through hol
 - command: dimensionStyle.open
   params:
     name: ISO plate
-    DIMTXT: 3
-    DIMASZ: 2.5
-    DIMEXO: 1
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
-    DIMDLI: 7
+    textHeight: 3
+    arrowSize: 2.5
+    extOffset: 1
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
+    baselineSpacing: 7
   as: dimstyle
 - command: layer.add
   params:
     name: Outline
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Center
-    color: "1"
+    color:
+      index: 1
     linetype: CENTER
 - command: layer.add
   params:
     name: Dims
-    color: "5"
+    color:
+      index: 5
 - command: layer.add
   params:
     name: Notes
-    color: "30"
+    color:
+      index: 30
 - command: layer.add
   params:
     name: Frame
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: property.linetypeScale
   params:
     scale: 0.35
@@ -168,10 +177,10 @@ radius, the small hole its diameter. A multileader calls out the two through hol
     name: Center
 - command: centerMark.add
   params:
-    handles:
-      - $h1.handle
-      - $h2.handle
-      - $h3.handle
+    ids:
+      - $h1.id
+      - $h2.id
+      - $h3.id
 - command: line.add
   params:
     points:
@@ -309,7 +318,7 @@ radius, the small hole its diameter. A multileader calls out the two through hol
   as: r10
 - command: dimension.addDiameter
   params:
-    handle: $h3.handle
+    id: $h3.id
     at:
       - 36
       - 72

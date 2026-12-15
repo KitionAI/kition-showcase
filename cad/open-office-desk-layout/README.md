@@ -12,7 +12,7 @@ A 1:100 office furniture plan with sixteen workstations from one block in arrays
 | Document | [open-office-desk-layout.dxf](open-office-desk-layout.dxf) (36 KB) |
 | Contents | 43 objects; 8 layers |
 | Features | `cad.block.define-insert`, `cad.modify.array`, `cad.draw.hatch`, `cad.dimension.basic`, `cad.layer.basics` |
-| Built by | `kition-cad`: 51 commands in 19 ms |
+| Built by | `kition-cad`: 51 commands in 18 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ they go. The walls are a SOLID hatch between two closed polylines.
 
 - `inspect.layers`: `{"any":{"name":"Furniture"}}`
 - `results.cnt`: `{"block":"WORKSTATION","count":16}`
-- `results.di.counts`: `{"Block Reference":16,"Hatch":1}`
+- `results.di.counts`: `{"insert":16,"hatch":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,42 +54,54 @@ they go. The walls are a SOLID hatch between two closed polylines.
 - command: dimensionStyle.open
   params:
     name: Office
-    DIMSCALE: 100
-    DIMTXT: 2.5
-    DIMASZ: 1.5
-    DIMTSZ: 1.2
-    DIMEXO: 1.5
-    DIMEXE: 1.5
-    DIMGAP: 0.8
-    DIMDEC: 0
+    scale: 100
+    textHeight: 2.5
+    arrowSize: 1.5
+    tickSize: 1.2
+    extOffset: 1.5
+    extExtend: 1.5
+    textGap: 0.8
+    decimals: 0
   as: dimstyle
 - command: layer.add
   params:
     name: Walls
-    color: "7"
-    lineweight: "0.50"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 50
 - command: layer.add
   params:
     name: Wall fill
-    color: "8"
+    color:
+      index: 8
 - command: layer.add
   params:
     name: Glazing
-    color: "5"
-    lineweight: "0.25"
+    color:
+      index: 5
+    lineweight:
+      kind: width
+      width: 25
 - command: layer.add
   params:
     name: Furniture
-    color: "7"
-    lineweight: "0.18"
+    color:
+      index: 7
+    lineweight:
+      kind: width
+      width: 18
 - command: layer.add
   params:
     name: Text
-    color: "7"
+    color:
+      index: 7
 - command: layer.add
   params:
     name: Dims
-    color: "1"
+    color:
+      index: 1
 - command: layer.setCurrent
   params:
     name: Walls
@@ -124,9 +136,9 @@ they go. The walls are a SOLID hatch between two closed polylines.
     name: Wall fill
 - command: hatch.add
   params:
-    handles:
-      - $wo.handle
-      - $wi.handle
+    ids:
+      - $wo.id
+      - $wi.id
     pattern: SOLID
   as: wf
 - command: layer.setCurrent
@@ -196,11 +208,11 @@ they go. The walls are a SOLID hatch between two closed polylines.
     base:
       - 0
       - 0
-    handles:
-      - $ws0.handle
-      - $ws1.handle
-      - $ws2.handle
-      - $ws3.handle
+    ids:
+      - $ws0.id
+      - $ws1.id
+      - $ws2.id
+      - $ws3.id
     keep: delete
     description: Desk 1600 x 800 with task chair
 - command: block.insert
@@ -212,8 +224,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
   as: a12001400
 - command: object.arrayRectangular
   params:
-    handles:
-      - $a12001400.handle
+    ids:
+      - $a12001400.id
     rows: 1
     cols: 4
     colSpacing: 1600
@@ -228,8 +240,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
   as: b12001400
 - command: object.arrayRectangular
   params:
-    handles:
-      - $b12001400.handle
+    ids:
+      - $b12001400.id
     rows: 1
     cols: 4
     colSpacing: 1600
@@ -243,8 +255,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
   as: a12005600
 - command: object.arrayRectangular
   params:
-    handles:
-      - $a12005600.handle
+    ids:
+      - $a12005600.id
     rows: 1
     cols: 4
     colSpacing: 1600
@@ -259,8 +271,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
   as: b12005600
 - command: object.arrayRectangular
   params:
-    handles:
-      - $b12005600.handle
+    ids:
+      - $b12005600.id
     rows: 1
     cols: 4
     colSpacing: 1600
@@ -283,8 +295,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
   as: chair
 - command: object.arrayPolar
   params:
-    handles:
-      - $chair.handle
+    ids:
+      - $chair.id
     center:
       - 11750
       - 6900
@@ -329,7 +341,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
       - 5200
     text: MEETING
     height: 300
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -337,7 +350,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
       - 4500
     text: OPEN OFFICE - 16 DESKS
     height: 300
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
@@ -345,7 +359,8 @@ they go. The walls are a SOLID hatch between two closed polylines.
       - 3000
     text: TEA POINT
     height: 250
-    justify: MC
+    align: center
+    verticalAlign: center
 - command: text.add
   params:
     at:
