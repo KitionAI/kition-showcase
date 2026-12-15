@@ -12,8 +12,8 @@
   "commands": 61,
   "document": {
     "name": "solar-output-bar-chart.kmotion",
-    "bytes": 33962,
-    "sha256": "b9d94c72f0e823ea71b8714250abf9609263d5a4eb161969a99468590e37b97d"
+    "bytes": 66259,
+    "sha256": "1b90a21ed19b56adf045f9427a55ceacd991196a5fa1b844df0c229feafd7064"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,6 +29,14 @@
     "bytes": 30276
   },
   "diagnostics": [
+    {
+      "code": "motion.text-covered",
+      "message": "\"Gigawatt-hours generated per quarter\" (layer 232) is drawn over \"Solar Output 2026\" at 0.00 s and hides part of it; move one of them, or put the text above it.",
+      "severity": "warning",
+      "target": {
+        "path": "comp:1/layer:169"
+      }
+    },
     {
       "code": "motion.dense-text",
       "message": "10 text layers appear together. Split the copy over multiple beats.",
@@ -110,5 +118,5 @@
       }
     }
   ],
-  "built_ms": 93
+  "built_ms": 563
 }

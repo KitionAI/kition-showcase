@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "reef-interview-lower-third.kmotion",
-    "bytes": 333383,
-    "sha256": "4493c6a431b4d52e1c9f0a95114af7d592a8f8274b39cae5e5bf8badf9af2b93"
+    "bytes": 26929,
+    "sha256": "0a7417df925374d67e38d1706ee3a47caae035f4bdcf709b32f79cf003a9a95f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -28,6 +28,15 @@
     "frames": 25,
     "bytes": 12300
   },
-  "diagnostics": [],
-  "built_ms": 10
+  "diagnostics": [
+    {
+      "code": "motion.text-covered",
+      "message": "\"Role\" (layer 371) is drawn over \"Amara Osei\" at 0.00 s and hides part of it; move one of them, or put the text above it.",
+      "severity": "warning",
+      "target": {
+        "path": "comp:1/layer:332"
+      }
+    }
+  ],
+  "built_ms": 373
 }

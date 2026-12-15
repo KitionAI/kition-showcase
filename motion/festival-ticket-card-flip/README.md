@@ -11,10 +11,10 @@ A 3D festival ticket swings round into view in front of a camera and settles at 
 
 | | |
 |---|---|
-| Document | [festival-ticket-card-flip.kmotion](festival-ticket-card-flip.kmotion) (274 KB) |
+| Document | [festival-ticket-card-flip.kmotion](festival-ticket-card-flip.kmotion) (23 KB) |
 | Contents | 6 s at 30 fps; 8 layers; 2 animated layers |
 | Features | `motion.view.3d`, `motion.camera.lights`, `motion.layer.basics`, `motion.keys.basics`, `motion.layer.styles` |
-| Built by | `kition-motion`: 24 commands in 16 ms |
+| Built by | `kition-motion`: 24 commands in 201 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Ticket Flip","duration":6}`
-- `inspect.info.layers.0`: `{"name":"Camera","type":"Camera"}`
-- `inspect.info.layers.1`: `{"name":"ADMIT ONE","animated":[{"name":"Start","times":[1.4,3.4]}]}`
-- `inspect.info.layers`: `{"count":8,"any":{"name":"Card Rig","animated":[{"name":"X Rotation"},{"name":"Y Rotation","times":[0.2,1.4,6]}]}}`
+- `inspect.comp`: `{"name":"Ticket Flip","duration":1524096000000}`
+- `inspect.info.layers.0`: `{"name":"Camera","kind":"camera"}`
+- `inspect.info.layers.1`: `{"name":"ADMIT ONE","animated":[{"name":"Start","times":[355622400000,863654400000]}]}`
+- `inspect.info.layers`: `{"count":8,"any":{"name":"Card Rig","animated":[{"name":"X Rotation"},{"name":"Y Rotation","times":[50803200000,355622400000,1524096000000]}]}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,12 +40,14 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
 - command: comp.settings
   params:
     name: Ticket Flip
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Stage Haze
-    color: "#1a0f2e"
+    color:
+      rgb: "#1a0f2e"
   as: bg
 - command: effect.apply
   params:
@@ -53,30 +55,32 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
       - $bg.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 300
       end:
         - 640
         - 1200
-      startColor: "#4a2a6e"
-      endColor: "#08040f"
+      startColor:
+        rgb: "#4a2a6e"
+      endColor:
+        rgb: "#08040f"
 - command: layer.newNull
   params:
     name: Card Rig
   as: rig
 - command: layer.newShape
   params:
-    kind: rounded
+    kind: roundedRectangle
     name: Ticket
     size:
       - 640
       - 340
     fillGradient:
-      - "#ff7a59"
-      - "#c2338f"
-      - "#5a2fb8"
+      - rgb: "#ff7a59"
+      - rgb: "#c2338f"
+      - rgb: "#5a2fb8"
     fillAngle: 135
     position:
       - 640
@@ -84,13 +88,14 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
   as: card
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Perforation
     size:
       - 4
       - 300
-    fill: "#ffffff"
-    fillOpacity: 45
+    fill:
+      rgb: "#ffffff"
+    fillOpacity: 0.45
     position:
       - 840
       - 360
@@ -101,10 +106,11 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
     position:
       - 580
       - 350
-    size: 54
-    font: Inter
+    fontSize: 54
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: title
 - command: layer.newText
@@ -113,10 +119,11 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
     position:
       - 580
       - 402
-    size: 22
-    font: Inter
+    fontSize: 22
+    fontFamily: Inter
     style: SemiBold
-    fill: "#ffe2d6"
+    fill:
+      rgb: "#ffe2d6"
     justify: center
     tracking: 120
   as: date
@@ -126,10 +133,11 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
     position:
       - 905
       - 368
-    size: 26
-    font: Inter
+    fontSize: 26
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
     tracking: 80
   as: admit
@@ -170,48 +178,55 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time: 0.2
+    time:
+      seconds: 0.2
     value: 90
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time: 1.4
+    time:
+      seconds: 1.4
     value: -16
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time: 6
+    time:
+      seconds: 6
     value: -8
 - command: keyframe.applyEase
   params:
     layer: $rig.layer
     path: transform/rotationY
     preset: cardFlip
-    from: 0.2
-    to: 1.4
+    start:
+      seconds: 0.2
+    end:
+      seconds: 1.4
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationX
-    time: 0.2
+    time:
+      seconds: 0.2
     value: 12
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationX
-    time: 1.4
+    time:
+      seconds: 1.4
     value: 6
 - command: layer.newCamera
   params:
     name: Camera
-    preset: 35mm
+    preset: lens35mm
     position:
       - 640
       - 330
       - -1150
-    poi:
+    pointOfInterest:
       - 640
       - 360
       - 0
@@ -220,18 +235,21 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
   params:
     layer: $title.layer
     preset: blurSlide
-    start: 1.1
+    start:
+      seconds: 1.1
 - command: layer.applyTextPreset
   params:
     layer: $date.layer
     preset: blurSlide
     variant: subtitle
-    start: 1.4
+    start:
+      seconds: 1.4
 - command: layer.applyTextPreset
   params:
     layer: $admit.layer
     preset: typewriter
-    start: 1.4
+    start:
+      seconds: 1.4
   as: typed
 - command: layer.style.add
   params:
@@ -239,7 +257,7 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
       - $card.layer
     style: dropShadow
     params:
-      opacity: 55
+      opacity: 0.55
       size: 40
       distance: 18
 ```

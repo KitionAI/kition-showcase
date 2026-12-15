@@ -11,10 +11,10 @@ Four quarterly bars grow from the baseline with a small overshoot while their nu
 
 | | |
 |---|---|
-| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (33 KB) |
+| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (65 KB) |
 | Contents | 6 s at 30 fps; 16 layers; 12 animated layers |
 | Features | `motion.layer.basics`, `motion.keys.basics`, `motion.keys.properties`, `motion.text.animate`, `motion.shape.paths`, `motion.layer.styles` |
-| Built by | `kition-motion`: 61 commands in 93 ms |
+| Built by | `kition-motion`: 61 commands in 563 ms |
 
 ## About
 
@@ -25,8 +25,8 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Solar Output Chart","duration":6}`
-- `inspect.info.layers`: `{"count":16,"any":{"name":"Bar Q4","type":"Shape","animated":[{"name":"Scale","times":[1.5,2.4]}]}}`
+- `inspect.comp`: `{"name":"Solar Output Chart","duration":1524096000000}`
+- `inspect.info.layers`: `{"count":16,"any":{"name":"Bar Q4","kind":"shape","animated":[{"name":"Scale","times":[381024000000,609638400000]}]}}`
 - `results.count3`: `{"preset":"countUp"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -39,12 +39,14 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: comp.settings
   params:
     name: Solar Output Chart
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Backdrop
-    color: "#0b1622"
+    color:
+      rgb: "#0b1622"
   as: bg
 - command: effect.apply
   params:
@@ -52,98 +54,108 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
       - $bg.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 380
       end:
         - 640
         - 1150
-      startColor: "#16304a"
-      endColor: "#050a10"
+      startColor:
+        rgb: "#16304a"
+      endColor:
+        rgb: "#050a10"
 - command: shape.newShape
   params:
-    kind: rect
+    kind: rectangle
     size:
       - 760
       - 3
     position:
       - 650
       - 600
-    fill: "#5d7389"
+    fill:
+      rgb: "#5d7389"
     name: Gridlines
   as: grid
 - command: shape.newShape
   params:
     layer: $grid.layer
-    kind: rect
+    kind: rectangle
     size:
       - 760
       - 2
     position:
       - 650
       - 505
-    fill: "#2a3a4f"
+    fill:
+      rgb: "#2a3a4f"
 - command: shape.newShape
   params:
     layer: $grid.layer
-    kind: rect
+    kind: rectangle
     size:
       - 760
       - 2
     position:
       - 650
       - 410
-    fill: "#2a3a4f"
+    fill:
+      rgb: "#2a3a4f"
 - command: shape.newShape
   params:
     layer: $grid.layer
-    kind: rect
+    kind: rectangle
     size:
       - 760
       - 2
     position:
       - 650
       - 315
-    fill: "#2a3a4f"
+    fill:
+      rgb: "#2a3a4f"
 - command: shape.newShape
   params:
     layer: $grid.layer
-    kind: rect
+    kind: rectangle
     size:
       - 760
       - 2
     position:
       - 650
       - 220
-    fill: "#2a3a4f"
+    fill:
+      rgb: "#2a3a4f"
 - command: layer.newText
   params:
     text: Solar Output 2026
     position:
       - 90
       - 118
-    size: 72
-    font: Inter
+    fontSize: 72
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: left
   as: title
 - command: layer.applyTextPreset
   params:
     layer: $title.layer
     preset: blurSlide
-    start: 0
+    start:
+      seconds: 0
 - command: layer.newText
   params:
     text: Gigawatt-hours generated per quarter
     position:
       - 92
       - 166
-    size: 28
-    font: Inter
+    fontSize: 28
+    fontFamily: Inter
     style: Medium
-    fill: "#7af0d4"
+    fill:
+      rgb: "#7af0d4"
     justify: left
   as: sub
 - command: layer.applyTextPreset
@@ -151,17 +163,18 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start: 0.3
+    start:
+      seconds: 0.3
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Bar Q1
     size:
       - 110
       - 160
     fillGradient:
-      - "#7af0d4"
-      - "#1f8fbf"
+      - rgb: "#7af0d4"
+      - rgb: "#1f8fbf"
     fillAngle: 90
     position:
       - 380
@@ -170,7 +183,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: prop.set
   params:
     layer: $bar0.layer
-    path: transform/anchor
+    path: transform/origin
     value:
       - 0
       - 80
@@ -187,27 +200,31 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar0.layer
     path: transform/scale
-    time: 0.6
+    time:
+      seconds: 0.6
     value:
-      - 100
+      - 1
       - 0
-      - 100
+      - 1
 - command: prop.addKey
   params:
     layer: $bar0.layer
     path: transform/scale
-    time: 1.5
+    time:
+      seconds: 1.5
     value:
-      - 100
-      - 100
-      - 100
+      - 1
+      - 1
+      - 1
 - command: keyframe.applyEase
   params:
     layer: $bar0.layer
     path: transform/scale
     preset: settle
-    from: 0.6
-    to: 1.5
+    start:
+      seconds: 0.6
+    end:
+      seconds: 1.5
 - command: layer.newText
   params:
     text: "42"
@@ -215,10 +232,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 380
       - 418
-    size: 40
-    font: Inter
+    fontSize: 40
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: val0
 - command: layer.applyTextPreset
@@ -227,21 +245,25 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 42
-    start: 0.6
-    duration: 0.9
+    start:
+      seconds: 0.6
+    duration:
+      seconds: 0.9
   as: count0
 - command: prop.addKey
   params:
     layer: $val0.layer
     path: transform/opacity
-    time: 0.6
+    time:
+      seconds: 0.6
     value: 0
 - command: prop.addKey
   params:
     layer: $val0.layer
     path: transform/opacity
-    time: 0.9
-    value: 100
+    time:
+      seconds: 0.9
+    value: 1
 - command: layer.newText
   params:
     text: Q1
@@ -249,10 +271,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 380
       - 648
-    size: 28
-    font: Inter
+    fontSize: 28
+    fontFamily: Inter
     style: SemiBold
-    fill: "#9fb3c8"
+    fill:
+      rgb: "#9fb3c8"
     justify: center
   as: lab0
 - command: layer.applyTextPreset
@@ -261,14 +284,14 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: fadeUpCharacters
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Bar Q2
     size:
       - 110
       - 220
     fillGradient:
-      - "#7af0d4"
-      - "#1f8fbf"
+      - rgb: "#7af0d4"
+      - rgb: "#1f8fbf"
     fillAngle: 90
     position:
       - 560
@@ -277,7 +300,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: prop.set
   params:
     layer: $bar1.layer
-    path: transform/anchor
+    path: transform/origin
     value:
       - 0
       - 110
@@ -294,27 +317,31 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar1.layer
     path: transform/scale
-    time: 0.9
+    time:
+      seconds: 0.9
     value:
-      - 100
+      - 1
       - 0
-      - 100
+      - 1
 - command: prop.addKey
   params:
     layer: $bar1.layer
     path: transform/scale
-    time: 1.8
+    time:
+      seconds: 1.8
     value:
-      - 100
-      - 100
-      - 100
+      - 1
+      - 1
+      - 1
 - command: keyframe.applyEase
   params:
     layer: $bar1.layer
     path: transform/scale
     preset: settle
-    from: 0.9
-    to: 1.8
+    start:
+      seconds: 0.9
+    end:
+      seconds: 1.8
 - command: layer.newText
   params:
     text: "58"
@@ -322,10 +349,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 560
       - 358
-    size: 40
-    font: Inter
+    fontSize: 40
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: val1
 - command: layer.applyTextPreset
@@ -334,21 +362,25 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 58
-    start: 0.9
-    duration: 0.9
+    start:
+      seconds: 0.9
+    duration:
+      seconds: 0.9
   as: count1
 - command: prop.addKey
   params:
     layer: $val1.layer
     path: transform/opacity
-    time: 0.9
+    time:
+      seconds: 0.9
     value: 0
 - command: prop.addKey
   params:
     layer: $val1.layer
     path: transform/opacity
-    time: 1.2
-    value: 100
+    time:
+      seconds: 1.2
+    value: 1
 - command: layer.newText
   params:
     text: Q2
@@ -356,10 +388,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 560
       - 648
-    size: 28
-    font: Inter
+    fontSize: 28
+    fontFamily: Inter
     style: SemiBold
-    fill: "#9fb3c8"
+    fill:
+      rgb: "#9fb3c8"
     justify: center
   as: lab1
 - command: layer.applyTextPreset
@@ -368,14 +401,14 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: fadeUpCharacters
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Bar Q3
     size:
       - 110
       - 270
     fillGradient:
-      - "#7af0d4"
-      - "#1f8fbf"
+      - rgb: "#7af0d4"
+      - rgb: "#1f8fbf"
     fillAngle: 90
     position:
       - 740
@@ -384,7 +417,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: prop.set
   params:
     layer: $bar2.layer
-    path: transform/anchor
+    path: transform/origin
     value:
       - 0
       - 135
@@ -401,27 +434,31 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar2.layer
     path: transform/scale
-    time: 1.2
+    time:
+      seconds: 1.2
     value:
-      - 100
+      - 1
       - 0
-      - 100
+      - 1
 - command: prop.addKey
   params:
     layer: $bar2.layer
     path: transform/scale
-    time: 2.1
+    time:
+      seconds: 2.1
     value:
-      - 100
-      - 100
-      - 100
+      - 1
+      - 1
+      - 1
 - command: keyframe.applyEase
   params:
     layer: $bar2.layer
     path: transform/scale
     preset: settle
-    from: 1.2
-    to: 2.1
+    start:
+      seconds: 1.2
+    end:
+      seconds: 2.1
 - command: layer.newText
   params:
     text: "71"
@@ -429,10 +466,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 740
       - 308
-    size: 40
-    font: Inter
+    fontSize: 40
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: val2
 - command: layer.applyTextPreset
@@ -441,21 +479,25 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 71
-    start: 1.2
-    duration: 0.9
+    start:
+      seconds: 1.2
+    duration:
+      seconds: 0.9
   as: count2
 - command: prop.addKey
   params:
     layer: $val2.layer
     path: transform/opacity
-    time: 1.2
+    time:
+      seconds: 1.2
     value: 0
 - command: prop.addKey
   params:
     layer: $val2.layer
     path: transform/opacity
-    time: 1.5
-    value: 100
+    time:
+      seconds: 1.5
+    value: 1
 - command: layer.newText
   params:
     text: Q3
@@ -463,10 +505,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 740
       - 648
-    size: 28
-    font: Inter
+    fontSize: 28
+    fontFamily: Inter
     style: SemiBold
-    fill: "#9fb3c8"
+    fill:
+      rgb: "#9fb3c8"
     justify: center
   as: lab2
 - command: layer.applyTextPreset
@@ -475,14 +518,14 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: fadeUpCharacters
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Bar Q4
     size:
       - 110
       - 353
     fillGradient:
-      - "#7af0d4"
-      - "#1f8fbf"
+      - rgb: "#7af0d4"
+      - rgb: "#1f8fbf"
     fillAngle: 90
     position:
       - 920
@@ -491,7 +534,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: prop.set
   params:
     layer: $bar3.layer
-    path: transform/anchor
+    path: transform/origin
     value:
       - 0
       - 176.5
@@ -508,27 +551,31 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar3.layer
     path: transform/scale
-    time: 1.5
+    time:
+      seconds: 1.5
     value:
-      - 100
+      - 1
       - 0
-      - 100
+      - 1
 - command: prop.addKey
   params:
     layer: $bar3.layer
     path: transform/scale
-    time: 2.4
+    time:
+      seconds: 2.4
     value:
-      - 100
-      - 100
-      - 100
+      - 1
+      - 1
+      - 1
 - command: keyframe.applyEase
   params:
     layer: $bar3.layer
     path: transform/scale
     preset: settle
-    from: 1.5
-    to: 2.4
+    start:
+      seconds: 1.5
+    end:
+      seconds: 2.4
 - command: layer.newText
   params:
     text: "93"
@@ -536,10 +583,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 920
       - 225
-    size: 40
-    font: Inter
+    fontSize: 40
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: val3
 - command: layer.applyTextPreset
@@ -548,21 +596,25 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 93
-    start: 1.5
-    duration: 0.9
+    start:
+      seconds: 1.5
+    duration:
+      seconds: 0.9
   as: count3
 - command: prop.addKey
   params:
     layer: $val3.layer
     path: transform/opacity
-    time: 1.5
+    time:
+      seconds: 1.5
     value: 0
 - command: prop.addKey
   params:
     layer: $val3.layer
     path: transform/opacity
-    time: 1.8
-    value: 100
+    time:
+      seconds: 1.8
+    value: 1
 - command: layer.newText
   params:
     text: Q4
@@ -570,10 +622,11 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     position:
       - 920
       - 648
-    size: 28
-    font: Inter
+    fontSize: 28
+    fontFamily: Inter
     style: SemiBold
-    fill: "#9fb3c8"
+    fill:
+      rgb: "#9fb3c8"
     justify: center
   as: lab3
 - command: layer.applyTextPreset
@@ -589,8 +642,9 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
       - $bar3.layer
     style: outerGlow
     params:
-      color: "#3fd6c8"
-      opacity: 45
+      color:
+        rgb: "#3fd6c8"
+      opacity: 0.45
       size: 24
 ```
 

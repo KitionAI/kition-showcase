@@ -11,10 +11,10 @@ A name plate slides in over a soft bokeh backdrop, then the name and role rise i
 
 | | |
 |---|---|
-| Document | [reef-interview-lower-third.kmotion](reef-interview-lower-third.kmotion) (326 KB) |
+| Document | [reef-interview-lower-third.kmotion](reef-interview-lower-third.kmotion) (26 KB) |
 | Contents | 6 s at 30 fps; 9 layers; 2 animated layers |
 | Features | `motion.layer.basics`, `motion.keys.basics`, `motion.text.animate`, `motion.layer.styles`, `motion.effect.apply` |
-| Built by | `kition-motion`: 23 commands in 10 ms |
+| Built by | `kition-motion`: 23 commands in 373 ms |
 
 ## About
 
@@ -26,11 +26,11 @@ bokeh discs and a vignette.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Lower Third","duration":6,"width":1280}`
+- `inspect.comp`: `{"name":"Lower Third","duration":1524096000000,"width":1280}`
 - `inspect.info.layers`: `{"count":9}`
-- `inspect.info.layers.0`: `{"name":"Role","type":"Text"}`
-- `inspect.info.layers.1`: `{"name":"Amara Osei","type":"Text"}`
-- `inspect.info.layers.3.animated`: `{"any":{"name":"Position","times":[0.3,1]}}`
+- `inspect.info.layers.0`: `{"name":"Role","kind":"text"}`
+- `inspect.info.layers.1`: `{"name":"Amara Osei","kind":"text"}`
+- `inspect.info.layers.3.animated`: `{"any":{"name":"Position","times":[76204800000,254016000000]}}`
 - `results.nameIn`: `{"preset":"blurSlide","units":"words"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -43,12 +43,14 @@ bokeh discs and a vignette.
 - command: comp.settings
   params:
     name: Lower Third
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Footage Stand-in
-    color: "#1d3b47"
+    color:
+      rgb: "#1d3b47"
   as: bg
 - command: effect.apply
   params:
@@ -59,19 +61,23 @@ bokeh discs and a vignette.
       positionsColors/point1:
         - 120
         - 80
-      positionsColors/color1: "#2f6f7a"
+      positionsColors/color1:
+        rgb: "#2f6f7a"
       positionsColors/point2:
         - 1160
         - 60
-      positionsColors/color2: "#c98a5a"
+      positionsColors/color2:
+        rgb: "#c98a5a"
       positionsColors/point3:
         - 100
         - 700
-      positionsColors/color3: "#0d1f2a"
+      positionsColors/color3:
+        rgb: "#0d1f2a"
       positionsColors/point4:
         - 1180
         - 680
-      positionsColors/color4: "#1b3a4f"
+      positionsColors/color4:
+        rgb: "#1b3a4f"
 - command: layer.newShape
   params:
     kind: ellipse
@@ -79,7 +85,8 @@ bokeh discs and a vignette.
     size:
       - 260
       - 260
-    fill: "#ffd9a8"
+    fill:
+      rgb: "#ffd9a8"
     position:
       - 980
       - 200
@@ -91,7 +98,8 @@ bokeh discs and a vignette.
     size:
       - 180
       - 180
-    fill: "#9fe3e8"
+    fill:
+      rgb: "#9fe3e8"
     position:
       - 760
       - 120
@@ -103,7 +111,8 @@ bokeh discs and a vignette.
     size:
       - 320
       - 320
-    fill: "#ffc38a"
+    fill:
+      rgb: "#ffc38a"
     position:
       - 1120
       - 420
@@ -115,7 +124,7 @@ bokeh discs and a vignette.
       - $b2.layer
       - $b3.layer
     prop: opacity
-    value: 22
+    value: 0.22
 - command: effect.apply
   params:
     layers:
@@ -135,18 +144,19 @@ bokeh discs and a vignette.
       - $vig.layer
     effect: CC Vignette
     params:
-      amount: 60
+      amount: 0.6
       center:
         - 640
         - 360
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Plate
     size:
       - 720
       - 150
-    fill: "#0e1a22"
+    fill:
+      rgb: "#0e1a22"
     position:
       - 460
       - 585
@@ -157,17 +167,18 @@ bokeh discs and a vignette.
       - $plate.layer
     style: dropShadow
     params:
-      opacity: 60
+      opacity: 0.6
       size: 30
       distance: 12
 - command: layer.newShape
   params:
-    kind: rect
+    kind: rectangle
     name: Accent
     size:
       - 14
       - 150
-    fill: "#ff6b4a"
+    fill:
+      rgb: "#ff6b4a"
     position:
       - 107
       - 585
@@ -176,7 +187,8 @@ bokeh discs and a vignette.
   params:
     layer: $plate.layer
     path: transform/position
-    time: 0.3
+    time:
+      seconds: 0.3
     value:
       - -380
       - 585
@@ -185,7 +197,8 @@ bokeh discs and a vignette.
   params:
     layer: $plate.layer
     path: transform/position
-    time: 1
+    time:
+      seconds: 1
     value:
       - 460
       - 585
@@ -195,13 +208,16 @@ bokeh discs and a vignette.
     layer: $plate.layer
     path: transform/position
     preset: snappy
-    from: 0.3
-    to: 1
+    start:
+      seconds: 0.3
+    end:
+      seconds: 1
 - command: prop.addKey
   params:
     layer: $accent.layer
     path: transform/position
-    time: 0.2
+    time:
+      seconds: 0.2
     value:
       - -20
       - 585
@@ -210,7 +226,8 @@ bokeh discs and a vignette.
   params:
     layer: $accent.layer
     path: transform/position
-    time: 0.8
+    time:
+      seconds: 0.8
     value:
       - 107
       - 585
@@ -220,18 +237,21 @@ bokeh discs and a vignette.
     layer: $accent.layer
     path: transform/position
     preset: snappy
-    from: 0.2
-    to: 0.8
+    start:
+      seconds: 0.2
+    end:
+      seconds: 0.8
 - command: layer.newText
   params:
     text: Amara Osei
     position:
       - 146
       - 584
-    size: 58
-    font: Inter
+    fontSize: 58
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: left
   as: name
 - command: layer.newText
@@ -241,10 +261,11 @@ bokeh discs and a vignette.
     position:
       - 148
       - 630
-    size: 22
-    font: Inter
+    fontSize: 22
+    fontFamily: Inter
     style: Bold
-    fill: "#ff8a6b"
+    fill:
+      rgb: "#ff8a6b"
     justify: left
     tracking: 80
   as: role
@@ -252,14 +273,16 @@ bokeh discs and a vignette.
   params:
     layer: $name.layer
     preset: blurSlide
-    start: 0.7
+    start:
+      seconds: 0.7
   as: nameIn
 - command: layer.applyTextPreset
   params:
     layer: $role.layer
     preset: blurSlide
     variant: subtitle
-    start: 0.9
+    start:
+      seconds: 0.9
   as: roleIn
 ```
 

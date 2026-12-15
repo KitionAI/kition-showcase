@@ -11,10 +11,10 @@ An event title rises letter by letter over layered ink mountains and a pale risi
 
 | | |
 |---|---|
-| Document | [mountain-tea-gathering-title.kmotion](mountain-tea-gathering-title.kmotion) (315 KB) |
+| Document | [mountain-tea-gathering-title.kmotion](mountain-tea-gathering-title.kmotion) (24 KB) |
 | Contents | 6 s at 30 fps; 7 layers; 5 animated layers |
 | Features | `motion.text.animate`, `motion.shape.paths`, `motion.keys.basics`, `motion.layer.styles`, `motion.layer.basics` |
-| Built by | `kition-motion`: 20 commands in 9 ms |
+| Built by | `kition-motion`: 20 commands in 393 ms |
 
 ## About
 
@@ -26,11 +26,11 @@ the date line follows with Tracking In.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Mountain Tea","duration":6}`
+- `inspect.comp`: `{"name":"Mountain Tea","duration":1524096000000}`
 - `inspect.info.layers`: `{"count":7}`
-- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[1.6,3.2]}}`
-- `inspect.info.layers.1`: `{"name":"Mountain Tea","type":"Text"}`
-- `inspect.info.layers.2`: `{"name":"Near Range","type":"Shape","animated":[{"name":"Position","times":[0,6]}]}`
+- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[406425600000,812851200000]}}`
+- `inspect.info.layers.1`: `{"name":"Mountain Tea","kind":"text"}`
+- `inspect.info.layers.2`: `{"name":"Near Range","kind":"shape","animated":[{"name":"Position","times":[0,1524096000000]}]}`
 - `results.titleIn`: `{"preset":"blurSlide","units":"characters"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -43,12 +43,14 @@ the date line follows with Tracking In.
 - command: comp.settings
   params:
     name: Mountain Tea
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Sky
-    color: "#e9e1cf"
+    color:
+      rgb: "#e9e1cf"
   as: sky
 - command: effect.apply
   params:
@@ -56,15 +58,17 @@ the date line follows with Tracking In.
       - $sky.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 330
       end:
         - 640
         - 1100
-      startColor: "#fbf3df"
-      endColor: "#a9b8a8"
+      startColor:
+        rgb: "#fbf3df"
+      endColor:
+        rgb: "#a9b8a8"
 - command: layer.newShape
   params:
     kind: ellipse
@@ -73,8 +77,8 @@ the date line follows with Tracking In.
       - 300
       - 300
     fillGradient:
-      - "#ffd9a0"
-      - "#f08a5d"
+      - rgb: "#ffd9a0"
+      - rgb: "#f08a5d"
     fillAngle: 90
     position:
       - 880
@@ -84,7 +88,8 @@ the date line follows with Tracking In.
   params:
     layer: $sun.layer
     path: transform/position
-    time: 0
+    time:
+      seconds: 0
     value:
       - 880
       - 400
@@ -93,7 +98,8 @@ the date line follows with Tracking In.
   params:
     layer: $sun.layer
     path: transform/position
-    time: 6
+    time:
+      seconds: 6
     value:
       - 880
       - 300
@@ -104,8 +110,8 @@ the date line follows with Tracking In.
     closed: true
     space: comp
     fillGradient:
-      - "#9fb3a6"
-      - "#c9d3c3"
+      - rgb: "#9fb3a6"
+      - rgb: "#c9d3c3"
     fillAngle: 90
     vertices:
       - - -100
@@ -139,8 +145,8 @@ the date line follows with Tracking In.
     closed: true
     space: comp
     fillGradient:
-      - "#5f7d6e"
-      - "#8ea597"
+      - rgb: "#5f7d6e"
+      - rgb: "#8ea597"
     fillAngle: 90
     vertices:
       - - -100
@@ -172,8 +178,8 @@ the date line follows with Tracking In.
     closed: true
     space: comp
     fillGradient:
-      - "#1f3229"
-      - "#3e5a4b"
+      - rgb: "#1f3229"
+      - rgb: "#3e5a4b"
     fillAngle: 90
     vertices:
       - - -100
@@ -201,7 +207,8 @@ the date line follows with Tracking In.
   params:
     layer: $far.layer
     path: transform/position
-    time: 0
+    time:
+      seconds: 0
     value:
       - 640
       - 360
@@ -210,7 +217,8 @@ the date line follows with Tracking In.
   params:
     layer: $far.layer
     path: transform/position
-    time: 6
+    time:
+      seconds: 6
     value:
       - 620
       - 360
@@ -219,7 +227,8 @@ the date line follows with Tracking In.
   params:
     layer: $mid.layer
     path: transform/position
-    time: 0
+    time:
+      seconds: 0
     value:
       - 640
       - 360
@@ -228,7 +237,8 @@ the date line follows with Tracking In.
   params:
     layer: $mid.layer
     path: transform/position
-    time: 6
+    time:
+      seconds: 6
     value:
       - 590
       - 360
@@ -237,7 +247,8 @@ the date line follows with Tracking In.
   params:
     layer: $near.layer
     path: transform/position
-    time: 0
+    time:
+      seconds: 0
     value:
       - 640
       - 360
@@ -246,7 +257,8 @@ the date line follows with Tracking In.
   params:
     layer: $near.layer
     path: transform/position
-    time: 6
+    time:
+      seconds: 6
     value:
       - 540
       - 360
@@ -257,10 +269,11 @@ the date line follows with Tracking In.
     position:
       - 370
       - 300
-    size: 92
-    font: Lora
+    fontSize: 92
+    fontFamily: Lora
     style: SemiBold
-    fill: "#1d2a24"
+    fill:
+      rgb: "#1d2a24"
     justify: center
     tracking: 20
   as: title
@@ -270,7 +283,7 @@ the date line follows with Tracking In.
       - $title.layer
     style: dropShadow
     params:
-      opacity: 25
+      opacity: 0.25
       size: 16
       distance: 4
 - command: layer.applyTextPreset
@@ -278,7 +291,8 @@ the date line follows with Tracking In.
     layer: $title.layer
     preset: blurSlide
     by: characters
-    start: 0.4
+    start:
+      seconds: 0.4
   as: titleIn
 - command: layer.newText
   params:
@@ -286,10 +300,11 @@ the date line follows with Tracking In.
     position:
       - 370
       - 368
-    size: 22
-    font: Inter
+    fontSize: 22
+    fontFamily: Inter
     style: SemiBold
-    fill: "#7a3b22"
+    fill:
+      rgb: "#7a3b22"
     justify: center
     tracking: 160
   as: sub
@@ -297,7 +312,8 @@ the date line follows with Tracking In.
   params:
     layer: $sub.layer
     preset: trackingIn
-    start: 1.6
+    start:
+      seconds: 1.6
 ```
 
 </details>
