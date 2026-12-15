@@ -126,13 +126,29 @@ function describeCheck(entry) {
   return Object.entries(entry.values ?? {}).map(([where, spec]) => `- \`${entry.actual ?? "inspect"}.${where}\`: \`${JSON.stringify(spec)}\``);
 }
 
+/** The most text of steps a sample page lists (characters of YAML). */
+const LISTED_BYTES = 200_000;
+
 export function renderSampleReadme(sample, build) {
   const kit = KITS[sample.kit];
   const picture = sample.preview ? `![${sample.title}](preview.webp)\n\n<sub>Animated preview: ${sample.preview.from ?? 0}–${sample.preview.to} s, ${build.preview.frames} frames rendered by Kition ${kit.title}. Still: [thumb.png](thumb.png)</sub>` : `![${sample.title}](thumb.png)`;
   const checks = (sample.expected ?? []).flatMap(describeCheck);
   checks.push(`- diagnostics: ${sample.diagnostics?.length ? sample.diagnostics.map((code) => `\`${code}\``).join(", ") : "none (the kit's check finds nothing wrong)"}`);
   checks.push("- the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance");
-  const steps = YAML.stringify(sample.steps, { lineWidth: 0 }).trimEnd();
+  // A recipe with a scene's meshes in it, vertex by vertex, would make a page of megabytes: past
+  // LISTED_BYTES the page lists the steps that fit and links to showcase.yaml for the rest.
+  let steps = YAML.stringify(sample.steps, { lineWidth: 0 }).trimEnd();
+  if (steps.length > LISTED_BYTES) {
+    const listed = [];
+    let size = 0;
+    for (const step of sample.steps) {
+      const text = YAML.stringify([step], { lineWidth: 0 }).trimEnd();
+      if (size + text.length > LISTED_BYTES) break;
+      listed.push(text);
+      size += text.length + 1;
+    }
+    steps = [...listed, `# ... and ${(sample.steps.length - listed.length).toLocaleString("en-US")} more steps in showcase.yaml`].join("\n");
+  }
   return [
     GENERATED,
     `# ${sample.title}`,

@@ -9,7 +9,7 @@ Each sample is a `showcase.yaml`: a list of the kit's own engine commands, and c
 
 The samples double as tests: `node tools/build.mjs --check` rebuilds every sample against the kits' current code and fails when a thumbnail moves beyond the render tolerance or a check fails.
 
-**364 samples** in 16 kits. The same gallery as a static website for https://kition.ai/showcase, a page per kit (its samples, and an Info tab on what the kit does) and per sample (search, filters, downloads): `node tools/site.mjs` builds it into `dist/`.
+**366 samples** in 16 kits. The same gallery as a static website for https://kition.ai/showcase, a page per kit (its samples, and an Info tab on what the kit does) and per sample (search, filters, downloads): `node tools/site.mjs` builds it into `dist/`.
 
 | | Kit | Samples | Categories | |
 |---|---|---:|---:|---|
@@ -18,7 +18,7 @@ The samples double as tests: `node tools/build.mjs --check` rebuilds every sampl
 | <a href="board/"><img src="board/cafe-launch-mind-map/thumb.png" width="200"></a> | **[Board](board/)** | 12 | 5 | Infinite whiteboards: shapes, sticky notes, connectors, freehand, frames and mind maps. Saved as .kboard. |
 | <a href="doc/"><img src="doc/council-public-notice/thumb.png" width="200"></a> | **[Doc](doc/)** | 36 | 6 | Word-processing documents: styles, lists, tables, headers and footers, sections, columns and fields. Saved as .docx. |
 | <a href="sheet/"><img src="sheet/cafe-chain-quarterly-rollup/thumb.png" width="200"></a> | **[Sheet](sheet/)** | 41 | 7 | Spreadsheets: formulas, number formats, styles, merged cells, tables, charts and several sheets. Saved as .xlsx. |
-| <a href="slide/"><img src="slide/kpi-dashboard-sparklines/thumb.png" width="200"></a> | **[Slide](slide/)** | 42 | 7 | Presentations: layouts, themes, shapes, text, tables, charts, transitions and animations. Saved as .pptx. |
+| <a href="slide/"><img src="slide/big-sur-poster/thumb.png" width="200"></a> | **[Slide](slide/)** | 43 | 7 | Presentations: layouts, themes, shapes, text, tables, charts, transitions and animations. Saved as .pptx. |
 | <a href="pdf/"><img src="pdf/reviewed-quarterly-report/thumb.png" width="200"></a> | **[PDF](pdf/)** | 11 | 5 | PDF documents: pages, text, annotations, forms, bookmarks, links and redaction. Saved as PDF. |
 | <a href="html/"><img src="html/coffee-roaster-landing-hero/thumb.png" width="200"></a> | **[HTML](html/)** | 11 | 6 | Web pages drawn by Kition's own HTML and CSS renderer: layout, typography, flex, grid and tables. Saved as .html. |
 | <a href="photo/"><img src="photo/autumn-sale-poster/thumb.png" width="200"></a> | **[Photo](photo/)** | 60 | 10 | Layered images: shapes, type, adjustment and fill layers, styles, masks, filters. Saved as PSD. |
@@ -28,7 +28,7 @@ The samples double as tests: `node tools/build.mjs --check` rebuilds every sampl
 | <a href="film/"><img src="film/aurora-title-card/thumb.png" width="200"></a> | **[Film](film/)** | 63 | 8 | Video edits: synthetic footage, titles, shapes, effects, keyframes, transitions and audio. Saved as .kfilm. |
 | <a href="motion/"><img src="motion/lumen-studio-logo-reveal/thumb.png" width="200"></a> | **[Motion](motion/)** | 12 | 5 | Motion graphics and visual effects: layers, shapes, text animators, keyframes and effects. Saved as .kmotion. |
 | <a href="cad/"><img src="cad/house-lighting-circuit-schematic/thumb.png" width="200"></a> | **[CAD](cad/)** | 11 | 5 | 2D drafting: lines, arcs, polylines, hatches, dimensions, layers and blocks. Saved as DXF. |
-| <a href="scene/"><img src="scene/glazed-donut-sprinkles/thumb.png" width="200"></a> | **[Scene](scene/)** | 12 | 5 | 3D scenes: primitives, modifiers, sculpting, curves, text, materials, lights and cameras. Saved as .kscene. |
+| <a href="scene/"><img src="scene/flux-recorder/thumb.png" width="200"></a> | **[Scene](scene/)** | 13 | 5 | 3D scenes: primitives, modifiers, sculpting, curves, text, materials, lights and cameras. Saved as .kscene. |
 
 ## Featured
 

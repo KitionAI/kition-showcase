@@ -3,9 +3,9 @@
 
 Presentations: layouts, themes, shapes, text, tables, charts, transitions and animations. Saved as .pptx. Every sample is built from `showcase.yaml` by the kit's own commands and drawn by its own engine (`kition-slide`).
 
-**42 samples** · 7 categories · 16 features of `kition-slide/features.yaml` · [all kits](../README.md)
+**43 samples** · 7 categories · 18 features of `kition-slide/features.yaml` · [all kits](../README.md)
 
-[Animations & Transitions](#animations--transitions) (4) · [Business Reports](#business-reports) (10) · [Charts & Tables](#charts--tables) (6) · [Education](#education) (6) · [Events & Marketing](#events--marketing) (6) · [Layouts & Themes](#layouts--themes) (4) · [Pitch Decks](#pitch-decks) (6)
+[Animations & Transitions](#animations--transitions) (4) · [Business Reports](#business-reports) (10) · [Charts & Tables](#charts--tables) (6) · [Education](#education) (6) · [Events & Marketing](#events--marketing) (7) · [Layouts & Themes](#layouts--themes) (4) · [Pitch Decks](#pitch-decks) (6)
 
 ## Animations & Transitions
 
@@ -264,6 +264,14 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <table>
 <tr>
 <td width="33%" valign="top">
+<a href="big-sur-poster/"><img src="big-sur-poster/thumb.png" alt="Big Sur Poster" width="100%"></a><br>
+<sub>Slide</sub><br>
+<b><a href="big-sur-poster/">Big Sur Poster</a></b><br>
+<sub>A sunset coast poster drawn entirely from shapes; the orange sun is the same circle that started as a plain blue ellipse on a blank slide.</sub><br>
+<sub><i>1 slide; 960 × 540 pt</i></sub><br>
+<code>poster</code> <code>shapes</code> <code>freeform</code> <code>gradient</code> <code>serif</code>
+</td>
+<td width="33%" valign="top">
 <a href="conference-agenda/"><img src="conference-agenda/thumb.png" alt="Conference Agenda" width="100%"></a><br>
 <sub>Slide</sub><br>
 <b><a href="conference-agenda/">Conference Agenda</a></b><br>
@@ -279,6 +287,8 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <sub><i>2 slides; 960 × 540 pt</i></sub><br>
 <code>launch</code> <code>theme</code> <code>dark</code> <code>glow</code> <code>gradient</code>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="speaker-introduction/"><img src="speaker-introduction/thumb.png" alt="Speaker Introduction" width="100%"></a><br>
 <sub>Slide</sub><br>
@@ -287,8 +297,6 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <sub><i>1 slide; 960 × 540 pt</i></sub><br>
 <code>event</code> <code>speaker</code> <code>shapes</code> <code>notes</code>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <a href="thank-you-closing/"><img src="thank-you-closing/thumb.png" alt="Thank-You Closing Slide" width="100%"></a><br>
 <sub>Slide</sub><br>
@@ -305,6 +313,8 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <sub><i>1 slide; 960 × 540 pt</i></sub><br>
 <code>webinar</code> <code>theme</code> <code>animation</code> <code>chart</code> <code>cta</code>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <a href="workshop-schedule/"><img src="workshop-schedule/thumb.png" alt="Weekend Workshop Schedule" width="100%"></a><br>
 <sub>Slide</sub><br>
@@ -313,6 +323,8 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 <sub><i>1 slide; 960 × 540 pt</i></sub><br>
 <code>table</code> <code>schedule</code> <code>theme</code> <code>event</code>
 </td>
+<td width="33%"></td>
+<td width="33%"></td>
 </tr>
 </table>
 
@@ -418,4 +430,4 @@ Presentations: layouts, themes, shapes, text, tables, charts, transitions and an
 
 ## Tags
 
-`agenda` 1 · `animation` 5 · `annual-report` 1 · `borders` 1 · `budget` 1 · `bullets` 3 · `callouts` 1 · `cell-fill` 3 · `chart` 10 · `chevrons` 1 · `closing` 1 · `comparison` 1 · `connectors` 4 · `cta` 1 · `dark` 2 · `dashboard` 2 · `diagram` 3 · `doughnut` 1 · `event` 4 · `finance` 1 · `flashcards` 1 · `freeform` 7 · `funnel` 1 · `glow` 2 · `gradient` 6 · `grid` 2 · `hierarchy` 1 · `history` 1 · `journey-map` 1 · `kiosk` 1 · `kpi` 6 · `launch` 1 · `layouts` 2 · `legend` 1 · `lesson` 9 · `line` 1 · `marketing` 1 · `matrix` 1 · `menu` 1 · `monospace` 1 · `morph` 1 · `motion-path` 1 · `multi-slide` 1 · `notes` 1 · `numbering` 2 · `okr` 1 · `org-chart` 1 · `percent-bar` 1 · `pitch-deck` 6 · `placeholders` 2 · `portfolio` 1 · `pricing` 1 · `progress-bars` 1 · `project-management` 1 · `pyramid` 1 · `quiz` 1 · `radar` 1 · `rag` 1 · `roadmap` 1 · `schedule` 1 · `sections` 1 · `serif` 2 · `service-design` 1 · `shapes` 20 · `slide-size` 1 · `smartart` 1 · `sparkline` 1 · `speaker` 1 · `split-layout` 1 · `stacked-column` 1 · `status` 1 · `strategy` 1 · `survey` 1 · `swot` 1 · `table` 5 · `template` 1 · `theme` 6 · `theme-colors` 6 · `theme-fonts` 2 · `timeline` 3 · `timing` 1 · `transitions` 2 · `waterfall` 1 · `webinar` 1 · `wireframes` 1 · `wordart` 1
+`agenda` 1 · `animation` 5 · `annual-report` 1 · `borders` 1 · `budget` 1 · `bullets` 3 · `callouts` 1 · `cell-fill` 3 · `chart` 10 · `chevrons` 1 · `closing` 1 · `comparison` 1 · `connectors` 4 · `cta` 1 · `dark` 2 · `dashboard` 2 · `diagram` 3 · `doughnut` 1 · `event` 4 · `finance` 1 · `flashcards` 1 · `freeform` 8 · `funnel` 1 · `glow` 2 · `gradient` 7 · `grid` 2 · `hierarchy` 1 · `history` 1 · `journey-map` 1 · `kiosk` 1 · `kpi` 6 · `launch` 1 · `layouts` 2 · `legend` 1 · `lesson` 9 · `line` 1 · `marketing` 1 · `matrix` 1 · `menu` 1 · `monospace` 1 · `morph` 1 · `motion-path` 1 · `multi-slide` 1 · `notes` 1 · `numbering` 2 · `okr` 1 · `org-chart` 1 · `percent-bar` 1 · `pitch-deck` 6 · `placeholders` 2 · `portfolio` 1 · `poster` 1 · `pricing` 1 · `progress-bars` 1 · `project-management` 1 · `pyramid` 1 · `quiz` 1 · `radar` 1 · `rag` 1 · `roadmap` 1 · `schedule` 1 · `sections` 1 · `serif` 3 · `service-design` 1 · `shapes` 21 · `slide-size` 1 · `smartart` 1 · `sparkline` 1 · `speaker` 1 · `split-layout` 1 · `stacked-column` 1 · `status` 1 · `strategy` 1 · `survey` 1 · `swot` 1 · `table` 5 · `template` 1 · `theme` 6 · `theme-colors` 6 · `theme-fonts` 2 · `timeline` 3 · `timing` 1 · `transitions` 2 · `waterfall` 1 · `webinar` 1 · `wireframes` 1 · `wordart` 1
