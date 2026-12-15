@@ -12,8 +12,8 @@
   "commands": 64,
   "document": {
     "name": "habit-app-onboarding-flow.kdesign",
-    "bytes": 7587,
-    "sha256": "f8953d9285cb56667415861e3c42f4b367ae1620c6a742773c430465e132f117"
+    "bytes": 6715,
+    "sha256": "f1815376bacb635e02de855ccdcecbb235aab1cb38aabaa4b17ecbce99a8d95f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       406
     ],
-    "sha256": "4f49dfcd55c04c6b4fa176bd003f9e5b6edbebb63b400ee96da30ea2c5424089"
+    "sha256": "9277636f274478e0ccf7ade5ac8df8bf0b1cb79eb3d4b00a22d14c6bb35d0b9d"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 18
+  "built_ms": 100
 }

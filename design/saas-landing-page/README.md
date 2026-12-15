@@ -9,10 +9,10 @@ A 1440 px marketing page — navigation, hero with a product mock, a customer st
 
 | | |
 |---|---|
-| Document | [saas-landing-page.kdesign](saas-landing-page.kdesign) (11 KB) |
+| Document | [saas-landing-page.kdesign](saas-landing-page.kdesign) (10 KB) |
 | Contents | 1 page; 73 layers; 1440 × 1435 design |
 | Features | `design.layout.auto`, `design.layout.auto-row`, `design.object.frames-shapes-text`, `design.text.format`, `design.paint.fill-stroke`, `design.paint.effects` |
-| Built by | `kition-design`: 77 commands in 54 ms |
+| Built by | `kition-design`: 77 commands in 358 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ are Bricolage Grotesque, everything else Inter.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.layers`: `73`
-- `inspect.contentBounds`: `{"width":1440,"height":1435}`
+- `inspect.contentArea`: `{"width":1440,"height":1435}`
 - `results.page`: `{"name":"Landing","height":1435,"sizing":{"vertical":"hug"},"layout":{"mode":"vertical"},"children":[{"name":"Nav"},{"name":"Hero"},{"name":"Customers"},{"name":"Features"},{"name":"CTA"}]}`
 - `results.cardRow`: `{"layout":{"mode":"horizontal","gap":24},"children":{"count":3,"all":{"sizing":{"horizontal":"fill","vertical":"hug"}}}}`
 - `results.missing.families`: `{"count":0}`
@@ -47,13 +47,14 @@ are Bricolage Grotesque, everything else Inter.
       - $initial.selection.0
     props:
       name: Landing
-      fill: "#FFFDF8"
+      fill:
+        rgb: "#FFFDF8"
       layout: vertical
       gap: 0
       sizingV: hug
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Nav
     props:
@@ -71,7 +72,7 @@ are Bricolage Grotesque, everything else Inter.
   as: nav
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $nav.id
     name: Brand
     props:
@@ -84,7 +85,7 @@ are Bricolage Grotesque, everything else Inter.
   as: brand
 - command: node.add
   params:
-    type: star
+    kind: star
     parent: $brand.id
     name: Mark
     width: 28
@@ -92,7 +93,8 @@ are Bricolage Grotesque, everything else Inter.
     props:
       pointCount: 6
       innerRadius: 0.5
-      fill: "#EA580C"
+      fill:
+        rgb: "#EA580C"
 - command: text.add
   params:
     text: Relay
@@ -104,10 +106,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 22
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $nav.id
     name: Links
     props:
@@ -128,7 +130,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#44403C"
+        - rgb: "#44403C"
 - command: text.add
   params:
     text: Pricing
@@ -140,7 +142,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#44403C"
+        - rgb: "#44403C"
 - command: text.add
   params:
     text: Customers
@@ -152,7 +154,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#44403C"
+        - rgb: "#44403C"
 - command: text.add
   params:
     text: Changelog
@@ -164,10 +166,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#44403C"
+        - rgb: "#44403C"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $nav.id
     name: Nav CTA
     props:
@@ -178,7 +180,8 @@ are Bricolage Grotesque, everything else Inter.
         - 10
         - 18
       cornerRadius: 999
-      fill: "#1C1917"
+      fill:
+        rgb: "#1C1917"
       sizingH: hug
       sizingV: hug
   as: navCta
@@ -193,10 +196,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Hero
     props:
@@ -214,7 +217,7 @@ are Bricolage Grotesque, everything else Inter.
   as: hero
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $hero.id
     name: Hero Copy
     props:
@@ -226,7 +229,7 @@ are Bricolage Grotesque, everything else Inter.
   as: heroCopy
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $heroCopy.id
     name: Eyebrow
     props:
@@ -237,7 +240,8 @@ are Bricolage Grotesque, everything else Inter.
         - 6
         - 12
       cornerRadius: 999
-      fill: "#FFEDD5"
+      fill:
+        rgb: "#FFEDD5"
       sizingH: hug
       sizingV: hug
   as: eyebrow
@@ -252,7 +256,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#9A3412"
+        - rgb: "#9A3412"
 - command: text.add
   params:
     text: Ship the work, not the status update.
@@ -264,7 +268,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 60
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
       lineHeight: 105%
       letterSpacing: -2%
       width: 560
@@ -282,13 +286,13 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Regular
       fontSize: 19
       fills:
-        - "#57534E"
+        - rgb: "#57534E"
       lineHeight: 150%
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $heroCopy.id
     name: Hero Buttons
     props:
@@ -300,7 +304,7 @@ are Bricolage Grotesque, everything else Inter.
   as: heroBtns
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $heroBtns.id
     name: Primary
     props:
@@ -311,12 +315,15 @@ are Bricolage Grotesque, everything else Inter.
         - 16
         - 26
       cornerRadius: 999
-      fill: "#C2410C"
+      fill:
+        rgb: "#C2410C"
       sizingH: hug
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#C2410C40"
+        - kind: dropShadow
+          color:
+            rgb: "#C2410C"
+            alpha: 0.251
           offset:
             - 0
             - 8
@@ -333,10 +340,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $heroBtns.id
     name: Secondary
     props:
@@ -347,8 +354,10 @@ are Bricolage Grotesque, everything else Inter.
         - 16
         - 26
       cornerRadius: 999
-      fill: "#FFFFFF"
-      stroke: "#D6D3D1"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#D6D3D1"
       strokeWeight: 1
       sizingH: hug
       sizingV: hug
@@ -364,10 +373,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $hero.id
     name: App Mock
     width: 560
@@ -375,15 +384,19 @@ are Bricolage Grotesque, everything else Inter.
       layout: vertical
       gap: 0
       cornerRadius: 18
-      fill: "#FFFFFF"
-      stroke: "#E7E5E4"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E7E5E4"
       strokeWeight: 1
       clip: true
       sizingH: fixed
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#1C19171F"
+        - kind: dropShadow
+          color:
+            rgb: "#1C1917"
+            alpha: 0.122
           offset:
             - 0
             - 24
@@ -391,7 +404,7 @@ are Bricolage Grotesque, everything else Inter.
   as: mock
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $mock.id
     name: Window Bar
     props:
@@ -403,43 +416,46 @@ are Bricolage Grotesque, everything else Inter.
         - 14
         - 16
       fills:
-        - type: linearGradient
+        - kind: linearGradient
           stops:
-            - "#FED7AA"
-            - "#FDBA74"
+            - rgb: "#FED7AA"
+            - rgb: "#FDBA74"
       sizingH: fill
       sizingV: hug
   as: bar
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $bar.id
     name: Light
     width: 11
     height: 11
     props:
-      fill: "#F87171"
+      fill:
+        rgb: "#F87171"
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $bar.id
     name: Light
     width: 11
     height: 11
     props:
-      fill: "#FBBF24"
+      fill:
+        rgb: "#FBBF24"
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $bar.id
     name: Light
     width: 11
     height: 11
     props:
-      fill: "#34D399"
+      fill:
+        rgb: "#34D399"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $mock.id
     name: Brief
     props:
@@ -461,10 +477,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 18
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $brief.id
     name: Item 1
     props:
@@ -477,13 +493,14 @@ are Bricolage Grotesque, everything else Inter.
         - 12
         - 14
       cornerRadius: 12
-      fill: "#FAFAF9"
+      fill:
+        rgb: "#FAFAF9"
       sizingH: fill
       sizingV: hug
   as: item0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $item0.id
     name: Tag
     props:
@@ -494,7 +511,9 @@ are Bricolage Grotesque, everything else Inter.
         - 3
         - 8
       cornerRadius: 6
-      fill: "#16A34A1F"
+      fill:
+        rgb: "#16A34A"
+        alpha: 0.122
       sizingH: hug
       sizingV: hug
   as: tag0
@@ -509,20 +528,21 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#16A34A"
+        - rgb: "#16A34A"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $item0.id
     name: Line
     width: 260
     height: 10
     props:
       cornerRadius: 5
-      fill: "#E7E5E4"
+      fill:
+        rgb: "#E7E5E4"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $brief.id
     name: Item 2
     props:
@@ -535,13 +555,14 @@ are Bricolage Grotesque, everything else Inter.
         - 12
         - 14
       cornerRadius: 12
-      fill: "#FAFAF9"
+      fill:
+        rgb: "#FAFAF9"
       sizingH: fill
       sizingV: hug
   as: item1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $item1.id
     name: Tag
     props:
@@ -552,7 +573,9 @@ are Bricolage Grotesque, everything else Inter.
         - 3
         - 8
       cornerRadius: 6
-      fill: "#2563EB1F"
+      fill:
+        rgb: "#2563EB"
+        alpha: 0.122
       sizingH: hug
       sizingV: hug
   as: tag1
@@ -567,20 +590,21 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#2563EB"
+        - rgb: "#2563EB"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $item1.id
     name: Line
     width: 200
     height: 10
     props:
       cornerRadius: 5
-      fill: "#E7E5E4"
+      fill:
+        rgb: "#E7E5E4"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $brief.id
     name: Item 3
     props:
@@ -593,13 +617,14 @@ are Bricolage Grotesque, everything else Inter.
         - 12
         - 14
       cornerRadius: 12
-      fill: "#FAFAF9"
+      fill:
+        rgb: "#FAFAF9"
       sizingH: fill
       sizingV: hug
   as: item2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $item2.id
     name: Tag
     props:
@@ -610,7 +635,9 @@ are Bricolage Grotesque, everything else Inter.
         - 3
         - 8
       cornerRadius: 6
-      fill: "#DC26261F"
+      fill:
+        rgb: "#DC2626"
+        alpha: 0.122
       sizingH: hug
       sizingV: hug
   as: tag2
@@ -625,20 +652,21 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#DC2626"
+        - rgb: "#DC2626"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $item2.id
     name: Line
     width: 140
     height: 10
     props:
       cornerRadius: 5
-      fill: "#E7E5E4"
+      fill:
+        rgb: "#E7E5E4"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $brief.id
     name: Item 4
     props:
@@ -651,13 +679,14 @@ are Bricolage Grotesque, everything else Inter.
         - 12
         - 14
       cornerRadius: 12
-      fill: "#FAFAF9"
+      fill:
+        rgb: "#FAFAF9"
       sizingH: fill
       sizingV: hug
   as: item3
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $item3.id
     name: Tag
     props:
@@ -668,7 +697,9 @@ are Bricolage Grotesque, everything else Inter.
         - 3
         - 8
       cornerRadius: 6
-      fill: "#16A34A1F"
+      fill:
+        rgb: "#16A34A"
+        alpha: 0.122
       sizingH: hug
       sizingV: hug
   as: tag3
@@ -683,20 +714,21 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#16A34A"
+        - rgb: "#16A34A"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $item3.id
     name: Line
     width: 230
     height: 10
     props:
       cornerRadius: 5
-      fill: "#E7E5E4"
+      fill:
+        rgb: "#E7E5E4"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Customers
     props:
@@ -708,7 +740,8 @@ are Bricolage Grotesque, everything else Inter.
         - 96
         - 28
         - 96
-      fill: "#F5F5F4"
+      fill:
+        rgb: "#F5F5F4"
       sizingH: fill
       sizingV: hug
   as: logos
@@ -723,7 +756,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#57534E"
+        - rgb: "#57534E"
 - command: text.add
   params:
     text: northwind labs
@@ -735,7 +768,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#78716C"
+        - rgb: "#78716C"
 - command: text.add
   params:
     text: PAPERCRANE
@@ -747,7 +780,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#78716C"
+        - rgb: "#78716C"
 - command: text.add
   params:
     text: Ostrava
@@ -759,7 +792,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#78716C"
+        - rgb: "#78716C"
 - command: text.add
   params:
     text: fieldnote
@@ -771,7 +804,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#78716C"
+        - rgb: "#78716C"
 - command: text.add
   params:
     text: QUILLBYTE
@@ -783,10 +816,10 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#78716C"
+        - rgb: "#78716C"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Features
     props:
@@ -812,11 +845,11 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 40
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
       letterSpacing: -1%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $features.id
     name: Cards
     props:
@@ -828,7 +861,7 @@ are Bricolage Grotesque, everything else Inter.
   as: cards
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cards.id
     name: Reads your repos
     props:
@@ -836,22 +869,25 @@ are Bricolage Grotesque, everything else Inter.
       gap: 14
       padding: 28
       cornerRadius: 20
-      fill: "#FFFFFF"
-      stroke: "#E7E5E4"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E7E5E4"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
   as: card0
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $card0.id
     name: Icon
     width: 44
     height: 44
     props:
       cornerRadius: 12
-      fill: "#FFEDD5"
+      fill:
+        rgb: "#FFEDD5"
 - command: text.add
   params:
     text: Reads your repos
@@ -863,7 +899,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 20
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: text.add
   params:
     text: Merged pull requests and their reviews become plain-language notes, grouped by project.
@@ -875,13 +911,13 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Regular
       fontSize: 16
       fills:
-        - "#57534E"
+        - rgb: "#57534E"
       lineHeight: 150%
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cards.id
     name: Listens to threads
     props:
@@ -889,22 +925,25 @@ are Bricolage Grotesque, everything else Inter.
       gap: 14
       padding: 28
       cornerRadius: 20
-      fill: "#FFFFFF"
-      stroke: "#E7E5E4"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E7E5E4"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
   as: card1
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $card1.id
     name: Icon
     width: 44
     height: 44
     props:
       cornerRadius: 12
-      fill: "#E0F2FE"
+      fill:
+        rgb: "#E0F2FE"
 - command: text.add
   params:
     text: Listens to threads
@@ -916,7 +955,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 20
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: text.add
   params:
     text: Decisions buried in chat get pulled out, linked and attributed — no more scrolling back.
@@ -928,13 +967,13 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Regular
       fontSize: 16
       fills:
-        - "#57534E"
+        - rgb: "#57534E"
       lineHeight: 150%
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cards.id
     name: Writes the brief
     props:
@@ -942,22 +981,25 @@ are Bricolage Grotesque, everything else Inter.
       gap: 14
       padding: 28
       cornerRadius: 20
-      fill: "#FFFFFF"
-      stroke: "#E7E5E4"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E7E5E4"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
   as: card2
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $card2.id
     name: Icon
     width: 44
     height: 44
     props:
       cornerRadius: 12
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
 - command: text.add
   params:
     text: Writes the brief
@@ -969,7 +1011,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 20
       fills:
-        - "#1C1917"
+        - rgb: "#1C1917"
 - command: text.add
   params:
     text: Every Friday a one-page summary lands in inboxes, tuned to what each reader cares about.
@@ -981,13 +1023,13 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Regular
       fontSize: 16
       fills:
-        - "#57534E"
+        - rgb: "#57534E"
       lineHeight: 150%
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: CTA
     props:
@@ -999,7 +1041,8 @@ are Bricolage Grotesque, everything else Inter.
         - 96
         - 72
         - 96
-      fill: "#1C1917"
+      fill:
+        rgb: "#1C1917"
       sizingH: fill
       sizingV: hug
   as: cta
@@ -1014,11 +1057,11 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Bold
       fontSize: 44
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
       letterSpacing: -1%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cta.id
     name: CTA Button
     props:
@@ -1029,7 +1072,8 @@ are Bricolage Grotesque, everything else Inter.
         - 16
         - 28
       cornerRadius: 999
-      fill: "#C2410C"
+      fill:
+        rgb: "#C2410C"
       sizingH: hug
       sizingV: hug
   as: ctaBtn
@@ -1044,7 +1088,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Free for teams up to five. No card needed.
@@ -1056,7 +1100,7 @@ are Bricolage Grotesque, everything else Inter.
       fontStyle: Regular
       fontSize: 14
       fills:
-        - "#D6D3D1"
+        - rgb: "#D6D3D1"
 - command: node.get
   params:
     id: $initial.selection.0

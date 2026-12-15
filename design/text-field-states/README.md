@@ -9,10 +9,10 @@ A text-field component set with Default, Focused, Error and Disabled variants, a
 
 | | |
 |---|---|
-| Document | [text-field-states.kdesign](text-field-states.kdesign) (7 KB) |
+| Document | [text-field-states.kdesign](text-field-states.kdesign) (6 KB) |
 | Contents | 1 page; 48 layers; 1000 × 700 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.component.button-instances`, `design.layout.auto`, `design.text.format`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 57 commands in 21 ms |
+| Built by | `kition-design`: 57 commands in 209 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ state and one hides its hint — all through `instance.setProperties`.
 ## Checks
 
 - `inspect.pages`: `{"count":1}`
-- `results.props.properties`: `[{"name":"State","type":"variant","options":["Default","Focused","Error","Disabled"]},{"name":"Label","type":"text","default":"Label"},{"name":"Show hint","type":"boolean","default":true},{"name":"Value","type":"text","default":"Value"}]`
+- `results.props.properties`: `[{"name":"State","kind":"variant","options":["Default","Focused","Error","Disabled"]},{"name":"Label","kind":"text","default":"Label"},{"name":"Show hint","kind":"boolean","default":true},{"name":"Value","kind":"text","default":"Value"}]`
 - `results.errorField.properties`: `[{"name":"State","value":"Error"},{"name":"Label","value":"Password"},{"name":"Show hint","value":true},{"name":"Value","value":"short"}]`
 - `results.labelProp`: `{"name":"Label"}`
 - `results.missing.families`: `{"count":0}`
@@ -46,7 +46,8 @@ state and one hides its hint — all through `instance.setProperties`.
       - $initial.selection.0
     props:
       name: Text Field
-      fill: "#F8FAFC"
+      fill:
+        rgb: "#F8FAFC"
 - command: text.add
   params:
     text: Text field
@@ -58,7 +59,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Bold
       fontSize: 30
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: text.add
   params:
     text: 4 states  ·  Label (text)  ·  Show hint (boolean)
@@ -70,10 +71,10 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $initial.selection.0
     name: State=Default
     x: 60
@@ -96,11 +97,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
   as: lab0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $c0.id
     name: Field
     props:
@@ -111,8 +112,10 @@ state and one hides its hint — all through `instance.setProperties`.
         - 12
         - 14
       cornerRadius: 10
-      fill: "#FFFFFF"
-      stroke: "#CBD5E1"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -128,7 +131,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: val0
 - command: text.add
   params:
@@ -141,11 +144,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
   as: hint0
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $initial.selection.0
     name: State=Focused
     x: 70
@@ -168,11 +171,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
   as: lab1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $c1.id
     name: Field
     props:
@@ -183,8 +186,10 @@ state and one hides its hint — all through `instance.setProperties`.
         - 12
         - 14
       cornerRadius: 10
-      fill: "#FFFFFF"
-      stroke: "#2563EB"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#2563EB"
       strokeWeight: 2
       sizingH: fill
       sizingV: hug
@@ -200,7 +205,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: val1
 - command: text.add
   params:
@@ -213,11 +218,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
   as: hint1
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $initial.selection.0
     name: State=Error
     x: 80
@@ -240,11 +245,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
   as: lab2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $c2.id
     name: Field
     props:
@@ -255,8 +260,10 @@ state and one hides its hint — all through `instance.setProperties`.
         - 12
         - 14
       cornerRadius: 10
-      fill: "#FEF2F2"
-      stroke: "#DC2626"
+      fill:
+        rgb: "#FEF2F2"
+      stroke:
+        rgb: "#DC2626"
       strokeWeight: 2
       sizingH: fill
       sizingV: hug
@@ -272,7 +279,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: val2
 - command: text.add
   params:
@@ -285,11 +292,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 12
       fills:
-        - "#B91C1C"
+        - rgb: "#B91C1C"
   as: hint2
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $initial.selection.0
     name: State=Disabled
     x: 90
@@ -313,11 +320,11 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
   as: lab3
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $c3.id
     name: Field
     props:
@@ -328,8 +335,10 @@ state and one hides its hint — all through `instance.setProperties`.
         - 12
         - 14
       cornerRadius: 10
-      fill: "#F1F5F9"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#F1F5F9"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -345,7 +354,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#475569"
+        - rgb: "#475569"
   as: val3
 - command: text.add
   params:
@@ -358,7 +367,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Regular
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
   as: hint3
 - command: component.combineVariants
   params:
@@ -379,8 +388,10 @@ state and one hides its hint — all through `instance.setProperties`.
       layout: vertical
       gap: 22
       padding: 28
-      fill: "#FFFFFF"
-      stroke: "#9747FF"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#9747FF"
       strokeWeight: 1
       dashes:
         - 6
@@ -392,7 +403,7 @@ state and one hides its hint — all through `instance.setProperties`.
   params:
     id: $lab0.id
     name: Label
-    type: text
+    kind: text
   as: labelProp
 - command: component.bindProperty
   params:
@@ -413,7 +424,7 @@ state and one hides its hint — all through `instance.setProperties`.
   params:
     id: $hint0.id
     name: Show hint
-    type: boolean
+    kind: boolean
   as: hintProp
 - command: component.bindProperty
   params:
@@ -434,7 +445,7 @@ state and one hides its hint — all through `instance.setProperties`.
   params:
     id: $val0.id
     name: Value
-    type: text
+    kind: text
   as: valueProp
 - command: component.bindProperty
   params:
@@ -453,7 +464,7 @@ state and one hides its hint — all through `instance.setProperties`.
     field: characters
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Sign-up Form
     x: 520
@@ -464,11 +475,14 @@ state and one hides its hint — all through `instance.setProperties`.
       gap: 18
       padding: 32
       cornerRadius: 20
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#0F172A14"
+        - kind: dropShadow
+          color:
+            rgb: "#0F172A"
+            alpha: 0.078
           offset:
             - 0
             - 16
@@ -485,7 +499,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Bold
       fontSize: 22
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: instance.add
   params:
     component: $set.id
@@ -566,7 +580,7 @@ state and one hides its hint — all through `instance.setProperties`.
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $form.id
     name: Submit
     props:
@@ -578,7 +592,8 @@ state and one hides its hint — all through `instance.setProperties`.
         - 13
         - 20
       cornerRadius: 10
-      fill: "#2563EB"
+      fill:
+        rgb: "#2563EB"
       sizingH: fill
       sizingV: hug
   as: submit
@@ -593,7 +608,7 @@ state and one hides its hint — all through `instance.setProperties`.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: component.properties
   params:
     id: $set.id

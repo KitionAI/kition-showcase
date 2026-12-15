@@ -12,8 +12,8 @@
   "commands": 77,
   "document": {
     "name": "saas-landing-page.kdesign",
-    "bytes": 11211,
-    "sha256": "5bd460ed9ef85f1fcdf796110df21e0a34728263f3609bfe45a787a3f2b86dda"
+    "bytes": 9816,
+    "sha256": "87d368a0a330c8269cbe4e56670db10f881b21e5f09d691dfbbaffebe3f88be7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       638
     ],
-    "sha256": "7db983486546ea4d804fd47ab59bf1c001e94586559053f83238a2a208f5a61c"
+    "sha256": "52913e4e584bc3cb38f151421d170c693dedc52babb1d480283a4ebea4f920a2"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 54
+  "built_ms": 358
 }

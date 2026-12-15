@@ -9,10 +9,10 @@ A design-system tokens page — colour variables with Light and Dark modes bound
 
 | | |
 |---|---|
-| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (9 KB) |
+| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (8 KB) |
 | Contents | 1 page; 60 layers; 1200 × 690 design |
 | Features | `design.variable.manage`, `design.variable.bound`, `design.style.manage`, `design.text.format`, `design.layout.auto` |
-| Built by | `kition-design`: 110 commands in 37 ms |
+| Built by | `kition-design`: 110 commands in 261 ms |
 
 ## About
 
@@ -27,7 +27,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
 - `inspect.pages`: `{"count":1}`
 - `results.vars.collections`: `{"count":1,"all":{"name":"Theme","modes":[{"name":"Light"},{"name":"Dark"}]}}`
 - `results.vars.variables`: `{"count":7,"all":{"resolvedType":"color","name":{"matches":"^color/"}},"any":{"name":"color/on-accent"}}`
-- `results.textStyles`: `{"count":4,"all":{"type":"text","style":{"fontFamily":"Inter"}}}`
+- `results.textStyles`: `{"count":4,"all":{"kind":"text","style":{"fontFamily":"Inter"}}}`
 - `results.textStyles.0`: `{"name":"Type/Display","style":{"fontSize":40,"fontStyle":"Bold"}}`
 - `results.darkInfo`: `{"name":"Dark","variableModes":{"Theme":"Dark"},"boundVariables":{"fills/0/color":{"matches":"^VariableID:"}}}`
 - `results.dup.ids`: `{"count":1}`
@@ -49,7 +49,8 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       - $initial.selection.0
     props:
       name: Tokens
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: variable.addCollection
   params:
     name: Theme
@@ -61,64 +62,78 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   params:
     collection: Theme
     name: color/background
-    type: color
+    kind: color
     values:
-      Light: "#F8FAFC"
-      Dark: "#0B1120"
+      Light:
+        rgb: "#F8FAFC"
+      Dark:
+        rgb: "#0B1120"
   as: v_background
 - command: variable.add
   params:
     collection: Theme
     name: color/surface
-    type: color
+    kind: color
     values:
-      Light: "#FFFFFF"
-      Dark: "#162032"
+      Light:
+        rgb: "#FFFFFF"
+      Dark:
+        rgb: "#162032"
   as: v_surface
 - command: variable.add
   params:
     collection: Theme
     name: color/text
-    type: color
+    kind: color
     values:
-      Light: "#0F172A"
-      Dark: "#E2E8F0"
+      Light:
+        rgb: "#0F172A"
+      Dark:
+        rgb: "#E2E8F0"
   as: v_text
 - command: variable.add
   params:
     collection: Theme
     name: color/muted
-    type: color
+    kind: color
     values:
-      Light: "#64748B"
-      Dark: "#94A3B8"
+      Light:
+        rgb: "#64748B"
+      Dark:
+        rgb: "#94A3B8"
   as: v_muted
 - command: variable.add
   params:
     collection: Theme
     name: color/accent
-    type: color
+    kind: color
     values:
-      Light: "#E11D48"
-      Dark: "#FB7185"
+      Light:
+        rgb: "#E11D48"
+      Dark:
+        rgb: "#FB7185"
   as: v_accent
 - command: variable.add
   params:
     collection: Theme
     name: color/border
-    type: color
+    kind: color
     values:
-      Light: "#E2E8F0"
-      Dark: "#26354D"
+      Light:
+        rgb: "#E2E8F0"
+      Dark:
+        rgb: "#26354D"
   as: v_border
 - command: variable.add
   params:
     collection: Theme
     name: color/on-accent
-    type: color
+    kind: color
     values:
-      Light: "#FFFFFF"
-      Dark: "#2A0A12"
+      Light:
+        rgb: "#FFFFFF"
+      Dark:
+        rgb: "#2A0A12"
   as: v_onaccent
 - command: variable.bind
   params:
@@ -137,7 +152,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Bold
       fontSize: 30
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: text.add
   params:
     text: Seven colour variables  ·  two modes  ·  four text styles
@@ -149,10 +164,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Swatches
     x: 48
@@ -166,7 +181,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: swatches
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row background
     props:
@@ -179,14 +194,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_background
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_background.id
     name: background light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_background
 - command: variable.bind
@@ -197,14 +213,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_background.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_background.id
     name: background dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_background
 - command: variable.bind
@@ -230,7 +247,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -243,10 +260,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row surface
     props:
@@ -259,14 +276,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_surface
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_surface.id
     name: surface light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_surface
 - command: variable.bind
@@ -277,14 +295,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_surface.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_surface.id
     name: surface dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_surface
 - command: variable.bind
@@ -310,7 +329,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -323,10 +342,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row text
     props:
@@ -339,14 +358,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_text
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_text.id
     name: text light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_text
 - command: variable.bind
@@ -357,14 +377,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_text.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_text.id
     name: text dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_text
 - command: variable.bind
@@ -390,7 +411,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -403,10 +424,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row muted
     props:
@@ -419,14 +440,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_muted
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_muted.id
     name: muted light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_muted
 - command: variable.bind
@@ -437,14 +459,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_muted.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_muted.id
     name: muted dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_muted
 - command: variable.bind
@@ -470,7 +493,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -483,10 +506,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row accent
     props:
@@ -499,14 +522,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_accent
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_accent.id
     name: accent light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_accent
 - command: variable.bind
@@ -517,14 +541,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_accent.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_accent.id
     name: accent dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_accent
 - command: variable.bind
@@ -550,7 +575,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -563,10 +588,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row border
     props:
@@ -579,14 +604,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_border
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_border.id
     name: border light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_border
 - command: variable.bind
@@ -597,14 +623,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_border.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_border.id
     name: border dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_border
 - command: variable.bind
@@ -630,7 +657,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -643,10 +670,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $swatches.id
     name: Row on-accent
     props:
@@ -659,14 +686,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: row_onaccent
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $row_onaccent.id
     name: on-accent light
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#CBD5E1"
+      stroke:
+        rgb: "#CBD5E1"
       strokeWeight: 1
   as: sl_onaccent
 - command: variable.bind
@@ -677,14 +705,15 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_onaccent.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row_onaccent.id
     name: on-accent dark
     width: 44
     height: 32
     props:
       cornerRadius: 8
-      stroke: "#1E293B"
+      stroke:
+        rgb: "#1E293B"
       strokeWeight: 1
   as: sd_onaccent
 - command: variable.bind
@@ -710,7 +739,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -723,10 +752,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Type Scale
     x: 48
@@ -750,11 +779,11 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 40
       lineHeight: 110%
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: t_Display
 - command: style.add
   params:
-    type: text
+    kind: text
     name: Type/Display
     from: $t_Display.id
   as: st_Display
@@ -775,11 +804,11 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 24
       lineHeight: 125%
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: t_Title
 - command: style.add
   params:
-    type: text
+    kind: text
     name: Type/Title
     from: $t_Title.id
   as: st_Title
@@ -800,11 +829,11 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 16
       lineHeight: 150%
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: t_Body
 - command: style.add
   params:
-    type: text
+    kind: text
     name: Type/Body
     from: $t_Body.id
   as: st_Body
@@ -825,11 +854,11 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 12
       lineHeight: 140%
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
   as: t_Caption
 - command: style.add
   params:
-    type: text
+    kind: text
     name: Type/Caption
     from: $t_Caption.id
   as: st_Caption
@@ -840,7 +869,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     style: $st_Caption.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Light
     x: 616
@@ -858,7 +887,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_background.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Dark
     x: 904
@@ -882,7 +911,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     mode: Dark
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $lightPanel.id
     name: Card
     x: 24
@@ -910,7 +939,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_border.id
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $card.id
     name: Avatar
     width: 44
@@ -962,7 +991,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     variable: $v_muted.id
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $card.id
     name: Button
     props:
@@ -994,7 +1023,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
   as: btnText
 - command: variable.bind
   params:
@@ -1029,7 +1058,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 12
       letterSpacing: 8%
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: text.add
   params:
     text: DARK
@@ -1042,7 +1071,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
       fontSize: 12
       letterSpacing: 8%
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: node.get
   params:
     id: $darkPanel.id
@@ -1052,7 +1081,7 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
   as: vars
 - command: style.list
   params:
-    type: text
+    kind: text
   as: textStyles
 - command: text.missingFonts
   params: {}

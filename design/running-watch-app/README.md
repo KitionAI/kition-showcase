@@ -9,10 +9,10 @@ Three smartwatch screens for a running app — activity rings from arc ellipses,
 
 | | |
 |---|---|
-| Document | [running-watch-app.kdesign](running-watch-app.kdesign) (5 KB) |
+| Document | [running-watch-app.kdesign](running-watch-app.kdesign) (4 KB) |
 | Contents | 1 page; 30 layers; 860 × 420 design |
 | Features | `design.shape.primitives`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.paint.fill-stroke`, `design.text.format` |
-| Built by | `kition-design`: 34 commands in 13 ms |
+| Built by | `kition-design`: 34 commands in 50 ms |
 
 ## About
 
@@ -26,8 +26,8 @@ document's frame, with captions under each screen.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.layers`: `30`
-- `inspect.contentBounds`: `{"width":860,"height":420}`
-- `results.moveRing`: `{"name":"Ring 2","type":"ELLIPSE","arc":{"start":-90,"inner":0.75,"sweep":250}}`
+- `inspect.contentArea`: `{"width":860,"height":420}`
+- `results.moveRing`: `{"name":"Ring 2","kind":"ellipse","arc":{"start":-90,"inner":0.75,"sweep":250}}`
 - `results.workout`: `{"name":"Workout","cornerRadius":46,"clip":true,"layout":{"mode":"vertical"},"children":{"count":4}}`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -47,10 +47,11 @@ document's frame, with captions under each screen.
       - $initial.selection.0
     props:
       name: Board
-      fill: "#16171C"
+      fill:
+        rgb: "#16171C"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Rings
     x: 70
@@ -58,10 +59,12 @@ document's frame, with captions under each screen.
     width: 198
     height: 242
     props:
-      fill: "#000000"
+      fill:
+        rgb: "#000000"
       cornerRadius: 46
       clip: true
-      stroke: "#2A2B31"
+      stroke:
+        rgb: "#2A2B31"
       strokeWeight: 6
       strokeAlign: outside
   as: w0
@@ -76,13 +79,13 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 8%
       width: 198
       textAlign: center
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Workout
     x: 331
@@ -90,10 +93,12 @@ document's frame, with captions under each screen.
     width: 198
     height: 242
     props:
-      fill: "#000000"
+      fill:
+        rgb: "#000000"
       cornerRadius: 46
       clip: true
-      stroke: "#2A2B31"
+      stroke:
+        rgb: "#2A2B31"
       strokeWeight: 6
       strokeAlign: outside
       layout: vertical
@@ -115,13 +120,13 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 8%
       width: 198
       textAlign: center
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Pace Alert
     x: 592
@@ -129,10 +134,12 @@ document's frame, with captions under each screen.
     width: 198
     height: 242
     props:
-      fill: "#000000"
+      fill:
+        rgb: "#000000"
       cornerRadius: 46
       clip: true
-      stroke: "#2A2B31"
+      stroke:
+        rgb: "#2A2B31"
       strokeWeight: 6
       strokeAlign: outside
       layout: vertical
@@ -152,7 +159,7 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 8%
       width: 198
       textAlign: center
@@ -167,10 +174,10 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Track 1
     x: 24
@@ -178,12 +185,13 @@ document's frame, with captions under each screen.
     width: 150
     height: 150
     props:
-      fill: "#FF2D55"
+      fill:
+        rgb: "#FF2D55"
       opacity: 0.22
       arcInner: 0.813
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Ring 1
     x: 24
@@ -191,14 +199,15 @@ document's frame, with captions under each screen.
     width: 150
     height: 150
     props:
-      fill: "#FF2D55"
+      fill:
+        rgb: "#FF2D55"
       arcStart: -90
       arcSweep: 300
       arcInner: 0.813
   as: ring0
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Track 2
     x: 43
@@ -206,12 +215,13 @@ document's frame, with captions under each screen.
     width: 112
     height: 112
     props:
-      fill: "#A3FF12"
+      fill:
+        rgb: "#A3FF12"
       opacity: 0.22
       arcInner: 0.75
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Ring 2
     x: 43
@@ -219,14 +229,15 @@ document's frame, with captions under each screen.
     width: 112
     height: 112
     props:
-      fill: "#A3FF12"
+      fill:
+        rgb: "#A3FF12"
       arcStart: -90
       arcSweep: 250
       arcInner: 0.75
   as: ring1
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Track 3
     x: 62
@@ -234,12 +245,13 @@ document's frame, with captions under each screen.
     width: 74
     height: 74
     props:
-      fill: "#22D3EE"
+      fill:
+        rgb: "#22D3EE"
       opacity: 0.22
       arcInner: 0.62
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $w0.id
     name: Ring 3
     x: 62
@@ -247,7 +259,8 @@ document's frame, with captions under each screen.
     width: 74
     height: 74
     props:
-      fill: "#22D3EE"
+      fill:
+        rgb: "#22D3EE"
       arcStart: -90
       arcSweep: 200
       arcInner: 0.62
@@ -263,7 +276,7 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#A3FF12"
+        - rgb: "#A3FF12"
 - command: text.add
   params:
     text: "5.42"
@@ -275,7 +288,7 @@ document's frame, with captions under each screen.
       fontStyle: Bold
       fontSize: 44
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
       features:
         tnum: true
       letterSpacing: -2%
@@ -290,11 +303,11 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 11
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 6%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $w1.id
     name: Stats
     props:
@@ -311,7 +324,7 @@ document's frame, with captions under each screen.
   as: stats
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $stats.id
     name: TIME
     props:
@@ -332,7 +345,7 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 22
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
       features:
         tnum: true
 - command: text.add
@@ -346,11 +359,11 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 10
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 6%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $stats.id
     name: BPM
     props:
@@ -371,7 +384,7 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 22
       fills:
-        - "#FF2D55"
+        - rgb: "#FF2D55"
       features:
         tnum: true
 - command: text.add
@@ -385,11 +398,11 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 10
       fills:
-        - "#8B8D98"
+        - rgb: "#8B8D98"
       letterSpacing: 6%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $w2.id
     name: Badge
     width: 44
@@ -399,7 +412,8 @@ document's frame, with captions under each screen.
       mainAlign: center
       crossAlign: center
       cornerRadius: 22
-      fill: "#FF9F0A"
+      fill:
+        rgb: "#FF9F0A"
   as: badge
 - command: text.add
   params:
@@ -412,7 +426,7 @@ document's frame, with captions under each screen.
       fontStyle: Black
       fontSize: 24
       fills:
-        - "#000000"
+        - rgb: "#000000"
 - command: text.add
   params:
     text: Pace up
@@ -424,7 +438,7 @@ document's frame, with captions under each screen.
       fontStyle: Bold
       fontSize: 20
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: You're 18 s/km behind your target
@@ -436,13 +450,13 @@ document's frame, with captions under each screen.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#C7C8CF"
+        - rgb: "#C7C8CF"
       width: 150
       textAlign: center
       textAutoResize: height
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $w2.id
     name: Dismiss
     props:
@@ -453,7 +467,8 @@ document's frame, with captions under each screen.
         - 8
         - 22
       cornerRadius: 999
-      fill: "#2A2B31"
+      fill:
+        rgb: "#2A2B31"
       sizingH: hug
       sizingV: hug
   as: dismiss
@@ -468,7 +483,7 @@ document's frame, with captions under each screen.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#FF9F0A"
+        - rgb: "#FF9F0A"
 - command: node.get
   params:
     id: $ring1.id

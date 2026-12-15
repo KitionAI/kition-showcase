@@ -12,7 +12,7 @@ A three-screen onboarding carousel wired as a prototype — Next buttons push to
 | Document | [habit-app-onboarding-flow.kdesign](habit-app-onboarding-flow.kdesign) (7 KB) |
 | Contents | 1 page; 55 layers; 1330 × 844 design |
 | Features | `design.proto.interactions`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.shape.primitives`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 64 commands in 18 ms |
+| Built by | `kition-design`: 64 commands in 100 ms |
 
 ## About
 
@@ -27,11 +27,11 @@ first screen the starting point of the "Onboarding" flow.
 
 - `inspect.pages`: `[{"id":1,"layers":3,"name":"Page 1"}]`
 - `inspect.layers`: `55`
-- `inspect.contentBounds`: `{"width":1330,"height":844}`
+- `inspect.contentArea`: `{"width":1330,"height":844}`
 - `results.flow`: `{"name":"Onboarding"}`
 - `results.link1`: `{"index":0}`
 - `results.link2`: `{"index":0}`
-- `results.next1.interactions`: `{"count":1,"all":{"trigger":{"type":"onClick"},"transition":{"type":"push","direction":"left"},"easing":"easeOut","actions":{"count":1,"all":{"type":"navigate"}}}}`
+- `results.next1.interactions`: `{"count":1,"all":{"trigger":{"kind":"onClick"},"transition":{"kind":"push","direction":"left"},"easing":{"kind":"easeOut"},"actions":{"count":1,"all":{"kind":"navigate"}}}}`
 - `results.next1.name`: `"Next Button"`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -51,11 +51,12 @@ first screen the starting point of the "Onboarding" flow.
       - $initial.selection.0
     props:
       name: Onboarding 1
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       clip: true
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Illustration
     x: 20
@@ -63,13 +64,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 350
     height: 400
     props:
-      fill: "#FFF4E6"
+      fill:
+        rgb: "#FFF4E6"
       cornerRadius: 32
       clip: true
   as: ill0
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill0.id
     name: Sun
     x: 95
@@ -77,10 +79,11 @@ first screen the starting point of the "Onboarding" flow.
     width: 160
     height: 160
     props:
-      fill: "#FF8A3D"
+      fill:
+        rgb: "#FF8A3D"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $ill0.id
     name: Pot
     x: 135
@@ -93,23 +96,25 @@ first screen the starting point of the "Onboarding" flow.
         - 6
         - 18
         - 18
-      fill: "#C2410C"
+      fill:
+        rgb: "#C2410C"
 - command: node.add
   params:
-    type: vector
+    kind: vector
     parent: $ill0.id
     name: Sprout
     x: 150
     y: 170
     path: M25 80 C25 50 25 30 25 10 M25 40 C10 40 0 28 0 14 C14 14 25 24 25 40 M25 30 C40 30 50 18 50 4 C36 4 25 14 25 30
     props:
-      stroke: "#166534"
+      stroke:
+        rgb: "#166534"
       strokeWeight: 5
       strokeCap: round
       fill: none
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Copy
     x: 32
@@ -133,7 +138,7 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 30
       letterSpacing: -2%
       fills:
-        - "#111827"
+        - rgb: "#111827"
 - command: text.add
   params:
     text: Start with two minutes a day. Small wins add up faster than big plans.
@@ -147,12 +152,12 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 16
       lineHeight: 150%
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Footer
     x: 32
@@ -167,7 +172,7 @@ first screen the starting point of the "Onboarding" flow.
   as: foot0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot0.id
     name: Dots
     props:
@@ -179,37 +184,40 @@ first screen the starting point of the "Onboarding" flow.
   as: dots0
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots0.id
     name: Dot 1
     width: 24
     height: 8
     props:
       cornerRadius: 4
-      fill: "#FF8A3D"
+      fill:
+        rgb: "#FF8A3D"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots0.id
     name: Dot 2
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots0.id
     name: Dot 3
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot0.id
     name: Next Button
     props:
@@ -220,7 +228,8 @@ first screen the starting point of the "Onboarding" flow.
         - 14
         - 26
       cornerRadius: 999
-      fill: "#111827"
+      fill:
+        rgb: "#111827"
       sizingH: hug
       sizingV: hug
   as: btn0
@@ -235,7 +244,7 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Skip
@@ -247,7 +256,7 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
   as: skip0
 - command: frame.add
   params:
@@ -257,12 +266,13 @@ first screen the starting point of the "Onboarding" flow.
     height: 844
     name: Onboarding 2
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       clip: true
   as: screen1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen1.id
     name: Illustration
     x: 20
@@ -270,13 +280,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 350
     height: 400
     props:
-      fill: "#EAF3FF"
+      fill:
+        rgb: "#EAF3FF"
       cornerRadius: 32
       clip: true
   as: ill1
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 1
     x: 33
@@ -284,12 +295,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#3B82F6"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 2
     x: 75
@@ -297,12 +310,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#3B82F6"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 3
     x: 117
@@ -310,12 +325,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#3B82F6"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 4
     x: 159
@@ -323,12 +340,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#3B82F6"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 5
     x: 201
@@ -336,12 +355,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#3B82F6"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 6
     x: 243
@@ -349,12 +370,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#FFFFFF"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill1.id
     name: Day 7
     x: 285
@@ -362,8 +385,10 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#FFFFFF"
-      stroke: "#3B82F6"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#3B82F6"
       strokeWeight: 2
 - command: text.add
   params:
@@ -378,7 +403,7 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 64
       textAlign: center
       fills:
-        - "#3B82F6"
+        - rgb: "#3B82F6"
 - command: text.add
   params:
     text: day streak
@@ -392,10 +417,10 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 18
       textAlign: center
       fills:
-        - "#1E3A8A"
+        - rgb: "#1E3A8A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen1.id
     name: Copy
     x: 32
@@ -419,7 +444,7 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 30
       letterSpacing: -2%
       fills:
-        - "#111827"
+        - rgb: "#111827"
 - command: text.add
   params:
     text: Check in each evening and watch the chain grow. Missed a day? Pick it back up.
@@ -433,12 +458,12 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 16
       lineHeight: 150%
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen1.id
     name: Footer
     x: 32
@@ -453,7 +478,7 @@ first screen the starting point of the "Onboarding" flow.
   as: foot1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot1.id
     name: Dots
     props:
@@ -465,37 +490,40 @@ first screen the starting point of the "Onboarding" flow.
   as: dots1
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots1.id
     name: Dot 1
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots1.id
     name: Dot 2
     width: 24
     height: 8
     props:
       cornerRadius: 4
-      fill: "#3B82F6"
+      fill:
+        rgb: "#3B82F6"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots1.id
     name: Dot 3
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot1.id
     name: Next Button
     props:
@@ -506,7 +534,8 @@ first screen the starting point of the "Onboarding" flow.
         - 14
         - 26
       cornerRadius: 999
-      fill: "#111827"
+      fill:
+        rgb: "#111827"
       sizingH: hug
       sizingV: hug
   as: btn1
@@ -521,7 +550,7 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Skip
@@ -533,7 +562,7 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
   as: skip1
 - command: frame.add
   params:
@@ -543,12 +572,13 @@ first screen the starting point of the "Onboarding" flow.
     height: 844
     name: Onboarding 3
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       clip: true
   as: screen2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen2.id
     name: Illustration
     x: 20
@@ -556,13 +586,14 @@ first screen the starting point of the "Onboarding" flow.
     width: 350
     height: 400
     props:
-      fill: "#EEFBF3"
+      fill:
+        rgb: "#EEFBF3"
       cornerRadius: 32
       clip: true
   as: ill2
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $ill2.id
     name: Phone
     x: 105
@@ -571,12 +602,14 @@ first screen the starting point of the "Onboarding" flow.
     height: 260
     props:
       cornerRadius: 28
-      fill: "#FFFFFF"
-      stroke: "#BBF7D0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#BBF7D0"
       strokeWeight: 3
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $ill2.id
     name: Notification
     x: 60
@@ -585,17 +618,20 @@ first screen the starting point of the "Onboarding" flow.
     height: 64
     props:
       cornerRadius: 16
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       effects:
-        - type: dropShadow
-          color: "#14532D26"
+        - kind: dropShadow
+          color:
+            rgb: "#14532D"
+            alpha: 0.149
           offset:
             - 0
             - 8
           radius: 20
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $ill2.id
     name: Badge
     x: 76
@@ -603,7 +639,8 @@ first screen the starting point of the "Onboarding" flow.
     width: 32
     height: 32
     props:
-      fill: "#22A06B"
+      fill:
+        rgb: "#22A06B"
 - command: text.add
   params:
     text: Time for a 2-minute stretch?
@@ -615,10 +652,10 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#14532D"
+        - rgb: "#14532D"
 - command: node.add
   params:
-    type: star
+    kind: star
     parent: $ill2.id
     name: Sparkle
     x: 262
@@ -628,10 +665,11 @@ first screen the starting point of the "Onboarding" flow.
     props:
       pointCount: 4
       innerRadius: 0.35
-      fill: "#FACC15"
+      fill:
+        rgb: "#FACC15"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen2.id
     name: Copy
     x: 32
@@ -655,7 +693,7 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 30
       letterSpacing: -2%
       fills:
-        - "#111827"
+        - rgb: "#111827"
 - command: text.add
   params:
     text: Reminders arrive when you usually have a moment, never at 6 a.m.
@@ -669,12 +707,12 @@ first screen the starting point of the "Onboarding" flow.
       fontSize: 16
       lineHeight: 150%
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $screen2.id
     name: Footer
     x: 32
@@ -689,7 +727,7 @@ first screen the starting point of the "Onboarding" flow.
   as: foot2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot2.id
     name: Dots
     props:
@@ -701,37 +739,40 @@ first screen the starting point of the "Onboarding" flow.
   as: dots2
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots2.id
     name: Dot 1
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots2.id
     name: Dot 2
     width: 8
     height: 8
     props:
       cornerRadius: 4
-      fill: "#D1D5DB"
+      fill:
+        rgb: "#D1D5DB"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $dots2.id
     name: Dot 3
     width: 24
     height: 8
     props:
       cornerRadius: 4
-      fill: "#22A06B"
+      fill:
+        rgb: "#22A06B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $foot2.id
     name: Get started Button
     props:
@@ -742,7 +783,8 @@ first screen the starting point of the "Onboarding" flow.
         - 14
         - 26
       cornerRadius: 999
-      fill: "#111827"
+      fill:
+        rgb: "#111827"
       sizingH: hug
       sizingV: hug
   as: btn2
@@ -757,57 +799,57 @@ first screen the starting point of the "Onboarding" flow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: proto.interaction.add
   params:
     id: $btn0.id
     trigger:
-      type: onClick
+      kind: onClick
     action:
-      type: navigate
+      kind: navigate
       dest: $screen1.id
     transition:
-      type: push
+      kind: push
       direction: left
-    durationMs: 300
+    duration: 300
     easing: easeOut
   as: link1
 - command: proto.interaction.add
   params:
     id: $btn1.id
     trigger:
-      type: onClick
+      kind: onClick
     action:
-      type: navigate
+      kind: navigate
       dest: $screen2.id
     transition:
-      type: push
+      kind: push
       direction: left
-    durationMs: 300
+    duration: 300
     easing: easeOut
   as: link2
 - command: proto.interaction.add
   params:
     id: $skip0.id
     trigger:
-      type: onClick
+      kind: onClick
     action:
-      type: navigate
+      kind: navigate
       dest: $screen2.id
     transition:
-      type: dissolve
-    durationMs: 250
+      kind: dissolve
+    duration: 250
 - command: proto.interaction.add
   params:
     id: $skip1.id
     trigger:
-      type: onClick
+      kind: onClick
     action:
-      type: navigate
+      kind: navigate
       dest: $screen2.id
     transition:
-      type: dissolve
-    durationMs: 250
+      kind: dissolve
+    duration: 250
 - command: proto.flow.add
   params:
     start: $initial.selection.0

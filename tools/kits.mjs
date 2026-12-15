@@ -165,7 +165,7 @@ export const KITS = {
     stats: (i) => [plural(i.pageCount ?? 1, "page"), plural(i.stories?.length ?? 0, "story", "stories"), plural(i.paragraphStyles?.length ?? 0, "paragraph style")].join("; "),
     tagline: "Page layout: frames, text flow, master pages, styles, colour swatches and grids. Saved as .klayout." },
   design: { repo: "kition-design", package: "kition-design-kit", title: "Design", extensions: [".kdesign"],
-    stats: (i) => [plural(i.pages?.length ?? 1, "page"), plural(Array.isArray(i.layers) ? i.layers.length : i.layers ?? 0, "layer"), i.contentBounds && `${Math.round(i.contentBounds.width)} × ${Math.round(i.contentBounds.height)} design`].filter(Boolean).join("; "),
+    stats: (i) => [plural(i.pages?.length ?? 1, "page"), plural(Array.isArray(i.layers) ? i.layers.length : i.layers ?? 0, "layer"), i.contentArea && `${Math.round(i.contentArea.width)} × ${Math.round(i.contentArea.height)} design`].filter(Boolean).join("; "),
     tagline: "Interface design and prototyping: frames, auto layout, components, variants and constraints. Saved as .kdesign." },
   html: { repo: "kition-html", package: "kition-html-kit", title: "HTML", extensions: [".html"],
     // The faces a host adds (add_font) beside the bundled Inter: serif, monospace, Chinese and emoji; a sample's fonts: replace them.

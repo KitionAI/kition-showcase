@@ -12,8 +12,8 @@
   "commands": 110,
   "document": {
     "name": "design-tokens-light-dark.kdesign",
-    "bytes": 9686,
-    "sha256": "79580c7821cf73159298a25857a30cd1691320e4a76d15a1f178e638cb4f5b74"
+    "bytes": 8460,
+    "sha256": "dad3fba9a9f4db1e100f36f558c1a083553443d15f0135a54e83775af8841865"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 37
+  "built_ms": 261
 }

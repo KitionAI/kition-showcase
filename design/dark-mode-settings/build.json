@@ -12,8 +12,8 @@
   "commands": 58,
   "document": {
     "name": "dark-mode-settings.kdesign",
-    "bytes": 7276,
-    "sha256": "08a4eb68dcb11f9c1b83754ff5233b51bbb1ce1cfd2a9303cd27859f5d38705c"
+    "bytes": 6499,
+    "sha256": "62cc0a93694aa4f528c3422392ce78f721d5747e88810df3091b9ebff560a1d9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 109
+  "built_ms": 25
 }

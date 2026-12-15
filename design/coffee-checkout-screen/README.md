@@ -9,10 +9,10 @@ A mobile checkout — cart lines with steppers, a promo field, a totals block wi
 
 | | |
 |---|---|
-| Document | [coffee-checkout-screen.kdesign](coffee-checkout-screen.kdesign) (9 KB) |
+| Document | [coffee-checkout-screen.kdesign](coffee-checkout-screen.kdesign) (8 KB) |
 | Contents | 1 page; 67 layers; 390 × 844 design |
 | Features | `design.layout.auto`, `design.vector.boolean`, `design.object.frames-shapes-text`, `design.paint.fill-stroke`, `design.paint.effects`, `design.text.format` |
-| Built by | `kition-design`: 71 commands in 113 ms |
+| Built by | `kition-design`: 71 commands in 210 ms |
 
 ## About
 
@@ -26,8 +26,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.layers`: `67`
-- `inspect.contentBounds`: `{"width":390,"height":844}`
-- `results.ringInfo`: `{"type":"BOOLEAN_OPERATION","booleanOperation":"subtract","children":[{"name":"Outer","type":"ELLIPSE"},{"name":"Inner","type":"ELLIPSE"}]}`
+- `inspect.contentArea`: `{"width":390,"height":844}`
+- `results.ringInfo`: `{"kind":"booleanOp","booleanOperation":"subtract","children":[{"name":"Outer","kind":"ellipse"},{"name":"Inner","kind":"ellipse"}]}`
 - `results.cartInfo`: `{"name":"Cart","layout":{"mode":"vertical"},"children":{"count":3,"all":{"layout":{"mode":"horizontal"},"sizing":{"horizontal":"fill","vertical":"hug"}}}}`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -47,11 +47,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       - $initial.selection.0
     props:
       name: Checkout
-      fill: "#F7F3EE"
+      fill:
+        rgb: "#F7F3EE"
       clip: true
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Content
     x: 0
@@ -70,7 +71,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: content
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Header
     props:
@@ -92,7 +93,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 28
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: Your order
@@ -104,7 +105,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 18
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: Edit
@@ -116,10 +117,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Cart
     props:
@@ -131,13 +132,14 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 4
         - 16
       cornerRadius: 18
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       sizingH: fill
       sizingV: hug
   as: cart
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cart.id
     name: Flat white
     props:
@@ -152,7 +154,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fill: none
       sizingH: fill
       sizingV: hug
-      stroke: "#F0E8E0"
+      stroke:
+        rgb: "#F0E8E0"
       strokeSides:
         - 0
         - 0
@@ -162,18 +165,19 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: row0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row0.id
     name: Thumb
     width: 52
     height: 52
     props:
       cornerRadius: 14
-      fill: "#C08A5B"
+      fill:
+        rgb: "#C08A5B"
   as: th0
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $th0.id
     name: Cup
     x: 14
@@ -181,11 +185,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 24
     height: 24
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       opacity: 0.85
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row0.id
     name: Text
     props:
@@ -206,7 +211,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: Oat milk · regular
@@ -218,10 +223,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#7A6A5E"
+        - rgb: "#7A6A5E"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $tx0.id
     name: Stepper
     props:
@@ -234,7 +239,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#F3ECE4"
+      fill:
+        rgb: "#F3ECE4"
       sizingH: hug
       sizingV: hug
   as: st0
@@ -249,7 +255,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: "1"
@@ -261,7 +267,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: +
@@ -273,7 +279,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: £3.60
@@ -285,10 +291,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cart.id
     name: Cardamom bun
     props:
@@ -303,7 +309,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fill: none
       sizingH: fill
       sizingV: hug
-      stroke: "#F0E8E0"
+      stroke:
+        rgb: "#F0E8E0"
       strokeSides:
         - 0
         - 0
@@ -313,18 +320,19 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: row1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row1.id
     name: Thumb
     width: 52
     height: 52
     props:
       cornerRadius: 14
-      fill: "#E3B47A"
+      fill:
+        rgb: "#E3B47A"
   as: th1
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $th1.id
     name: Cup
     x: 14
@@ -332,11 +340,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 24
     height: 24
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       opacity: 0.85
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row1.id
     name: Text
     props:
@@ -357,7 +366,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: Warmed
@@ -369,10 +378,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#7A6A5E"
+        - rgb: "#7A6A5E"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $tx1.id
     name: Stepper
     props:
@@ -385,7 +394,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#F3ECE4"
+      fill:
+        rgb: "#F3ECE4"
       sizingH: hug
       sizingV: hug
   as: st1
@@ -400,7 +410,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: "2"
@@ -412,7 +422,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: +
@@ -424,7 +434,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: £6.40
@@ -436,10 +446,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $cart.id
     name: Cold brew
     props:
@@ -457,18 +467,19 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: row2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row2.id
     name: Thumb
     width: 52
     height: 52
     props:
       cornerRadius: 14
-      fill: "#5B3A26"
+      fill:
+        rgb: "#5B3A26"
   as: th2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $th2.id
     name: Cup
     x: 14
@@ -476,11 +487,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 24
     height: 24
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       opacity: 0.85
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $row2.id
     name: Text
     props:
@@ -501,7 +513,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: Large · no ice
@@ -513,10 +525,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#7A6A5E"
+        - rgb: "#7A6A5E"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $tx2.id
     name: Stepper
     props:
@@ -529,7 +541,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#F3ECE4"
+      fill:
+        rgb: "#F3ECE4"
       sizingH: hug
       sizingV: hug
   as: st2
@@ -544,7 +557,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: "1"
@@ -556,7 +569,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: +
@@ -568,7 +581,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#8A4B20"
+        - rgb: "#8A4B20"
 - command: text.add
   params:
     text: £4.20
@@ -580,10 +593,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Promo
     props:
@@ -596,8 +609,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 14
         - 16
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#D9CBBE"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#D9CBBE"
       strokeWeight: 1
       dashes:
         - 5
@@ -616,7 +631,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
       letterSpacing: 8%
 - command: text.add
   params:
@@ -629,10 +644,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#2F7A4A"
+        - rgb: "#2F7A4A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Totals
     props:
@@ -649,7 +664,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: totals
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $totals.id
     name: Subtotal
     props:
@@ -670,7 +685,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#6F6055"
+        - rgb: "#6F6055"
 - command: text.add
   params:
     text: £14.20
@@ -682,10 +697,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $totals.id
     name: Promo BEANS10
     props:
@@ -706,7 +721,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#6F6055"
+        - rgb: "#6F6055"
 - command: text.add
   params:
     text: −£1.42
@@ -718,10 +733,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Medium
       fontSize: 15
       fills:
-        - "#2F7A4A"
+        - rgb: "#2F7A4A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $totals.id
     name: Total
     props:
@@ -742,7 +757,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Bold
       fontSize: 18
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: £12.78
@@ -754,7 +769,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Bold
       fontSize: 18
       fills:
-        - "#2B1D14"
+        - rgb: "#2B1D14"
 - command: text.add
   params:
     text: PAY WITH
@@ -766,28 +781,28 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#7A6A5E"
+        - rgb: "#7A6A5E"
       letterSpacing: 6%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Card
     height: 128
     props:
       cornerRadius: 18
       fills:
-        - type: linearGradient
+        - kind: linearGradient
           stops:
-            - "#3B2A20"
-            - "#8A4B20"
+            - rgb: "#3B2A20"
+            - rgb: "#8A4B20"
       sizingH: fill
       sizingV: fixed
       clip: true
   as: card
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $card.id
     name: Shine
     x: 200
@@ -795,11 +810,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 220
     height: 220
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       opacity: 0.08
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $card.id
     name: Chip
     x: 22
@@ -808,17 +824,20 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     height: 28
     props:
       cornerRadius: 6
-      fill: "#E9C46A"
+      fill:
+        rgb: "#E9C46A"
       effects:
-        - type: innerShadow
-          color: "#8A5A1A66"
+        - kind: innerShadow
+          color:
+            rgb: "#8A5A1A"
+            alpha: 0.4
           offset:
             - 0
             - 1
           radius: 2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $card.id
     name: Outer
     x: 300
@@ -826,11 +845,12 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 30
     height: 30
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
   as: outer
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $card.id
     name: Inner
     x: 306
@@ -838,7 +858,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     width: 18
     height: 18
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
   as: inner
 - command: bool.subtract
   params:
@@ -858,7 +879,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontSize: 17
       letterSpacing: 4%
       fills:
-        - "#FFF7EE"
+        - rgb: "#FFF7EE"
 - command: text.add
   params:
     text: M. ALVAREZ
@@ -871,7 +892,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontSize: 12
       letterSpacing: 8%
       fills:
-        - "#F3D9C2"
+        - rgb: "#F3D9C2"
 - command: text.add
   params:
     text: 09/29
@@ -883,10 +904,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#F3D9C2"
+        - rgb: "#F3D9C2"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Pay Bar
     x: 0
@@ -900,10 +921,13 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 20
         - 30
         - 20
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       effects:
-        - type: dropShadow
-          color: "#2B1D141A"
+        - kind: dropShadow
+          color:
+            rgb: "#2B1D14"
+            alpha: 0.102
           offset:
             - 0
             - -4
@@ -911,7 +935,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
   as: payBar
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $payBar.id
     name: Pay Button
     props:
@@ -924,7 +948,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
         - 16
         - 22
       cornerRadius: 16
-      fill: "#2B1D14"
+      fill:
+        rgb: "#2B1D14"
       sizingH: fill
       sizingV: hug
   as: pay
@@ -939,7 +964,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Semi Bold
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: £12.78
@@ -951,7 +976,7 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       fontStyle: Bold
       fontSize: 17
       fills:
-        - "#F3D9C2"
+        - rgb: "#F3D9C2"
 - command: node.get
   params:
     id: $ring.id

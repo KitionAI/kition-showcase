@@ -9,10 +9,10 @@ A 1440 × 900 desktop dashboard — sidebar navigation, KPI cards that share the
 
 | | |
 |---|---|
-| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (17 KB) |
+| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (15 KB) |
 | Contents | 1 page; 134 layers; 1440 × 900 design |
 | Features | `design.layout.auto`, `design.layout.auto-row`, `design.object.frames-shapes-text`, `design.shape.primitives`, `design.paint.fill-stroke`, `design.text.format` |
-| Built by | `kition-design`: 139 commands in 160 ms |
+| Built by | `kition-design`: 139 commands in 1808 ms |
 
 ## About
 
@@ -26,10 +26,10 @@ list is rows with space-between alignment and status pills that hug their text.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.layers`: `134`
-- `inspect.contentBounds`: `{"width":1440,"height":900}`
+- `inspect.contentArea`: `{"width":1440,"height":900}`
 - `results.kpiRow`: `{"layout":{"mode":"horizontal","gap":20},"sizing":{"horizontal":"fill"},"children":{"count":4,"all":{"sizing":{"horizontal":"fill","vertical":"hug"},"layout":{"mode":"vertical"}}}}`
-- `results.barRow`: `{"layout":{"mode":"horizontal","crossAlign":"max"},"children":{"count":12,"all":{"type":"RECTANGLE"}}}`
-- `results.arc`: `{"type":"ELLIPSE","arc":{"start":-90,"sweep":198,"inner":0.62}}`
+- `results.barRow`: `{"layout":{"mode":"horizontal","crossAlign":"max"},"children":{"count":12,"all":{"kind":"rectangle"}}}`
+- `results.arc`: `{"kind":"ellipse","arc":{"start":-90,"sweep":198,"inner":0.62}}`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -48,13 +48,14 @@ list is rows with space-between alignment and status pills that hug their text.
       - $initial.selection.0
     props:
       name: Dashboard
-      fill: "#F4F6FA"
+      fill:
+        rgb: "#F4F6FA"
       layout: horizontal
       gap: 0
       crossAlign: min
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Sidebar
     width: 240
@@ -67,13 +68,14 @@ list is rows with space-between alignment and status pills that hug their text.
         - 28
         - 20
       gap: 6
-      fill: "#0F172A"
+      fill:
+        rgb: "#0F172A"
       sizingV: fill
       sizingH: fixed
   as: side
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Logo Row
     props:
@@ -91,7 +93,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: logoRow
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $logoRow.id
     name: Mark
     width: 28
@@ -99,10 +101,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       cornerRadius: 8
       fills:
-        - type: linearGradient
+        - kind: linearGradient
           stops:
-            - "#38BDF8"
-            - "#6366F1"
+            - rgb: "#38BDF8"
+            - rgb: "#6366F1"
 - command: text.add
   params:
     text: Tallyhouse
@@ -114,10 +116,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 18
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Overview
     props:
@@ -130,20 +132,22 @@ list is rows with space-between alignment and status pills that hug their text.
         - 11
         - 12
       cornerRadius: 10
-      fill: "#1E293B"
+      fill:
+        rgb: "#1E293B"
       sizingH: fill
       sizingV: hug
   as: nav0
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav0.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#38BDF8"
+      fill:
+        rgb: "#38BDF8"
 - command: text.add
   params:
     text: Overview
@@ -155,10 +159,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Orders
     props:
@@ -177,14 +181,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: nav1
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav1.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#475569"
+      fill:
+        rgb: "#475569"
 - command: text.add
   params:
     text: Orders
@@ -196,10 +201,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#94A3B8"
+        - rgb: "#94A3B8"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Products
     props:
@@ -218,14 +223,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: nav2
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav2.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#475569"
+      fill:
+        rgb: "#475569"
 - command: text.add
   params:
     text: Products
@@ -237,10 +243,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#94A3B8"
+        - rgb: "#94A3B8"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Customers
     props:
@@ -259,14 +265,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: nav3
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav3.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#475569"
+      fill:
+        rgb: "#475569"
 - command: text.add
   params:
     text: Customers
@@ -278,10 +285,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#94A3B8"
+        - rgb: "#94A3B8"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Reports
     props:
@@ -300,14 +307,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: nav4
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav4.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#475569"
+      fill:
+        rgb: "#475569"
 - command: text.add
   params:
     text: Reports
@@ -319,10 +327,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#94A3B8"
+        - rgb: "#94A3B8"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $side.id
     name: Nav Settings
     props:
@@ -341,14 +349,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: nav5
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $nav5.id
     name: Icon
     width: 16
     height: 16
     props:
       cornerRadius: 4
-      fill: "#475569"
+      fill:
+        rgb: "#475569"
 - command: text.add
   params:
     text: Settings
@@ -360,10 +369,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#94A3B8"
+        - rgb: "#94A3B8"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Main
     props:
@@ -380,7 +389,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: main
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $main.id
     name: Top Bar
     props:
@@ -393,7 +402,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: top
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $top.id
     name: Heading
     props:
@@ -414,7 +423,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 26
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: text.add
   params:
     text: Sales across all stores  ·  last 12 months
@@ -426,10 +435,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Regular
       fontSize: 14
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $top.id
     name: Range
     props:
@@ -441,8 +450,10 @@ list is rows with space-between alignment and status pills that hug their text.
         - 9
         - 14
       cornerRadius: 10
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: hug
       sizingV: hug
@@ -458,10 +469,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $main.id
     name: KPIs
     props:
@@ -473,7 +484,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: kpis
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $kpis.id
     name: KPI Revenue
     props:
@@ -481,8 +492,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 8
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -498,7 +511,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: text.add
   params:
     text: £1.84m
@@ -510,10 +523,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 28
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $k0.id
     name: Delta
     props:
@@ -524,7 +537,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
       sizingH: hug
       sizingV: hug
   as: d0
@@ -539,10 +553,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#166534"
+        - rgb: "#166534"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $kpis.id
     name: KPI Orders
     props:
@@ -550,8 +564,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 8
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -567,7 +583,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: text.add
   params:
     text: 24,310
@@ -579,10 +595,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 28
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $k1.id
     name: Delta
     props:
@@ -593,7 +609,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
       sizingH: hug
       sizingV: hug
   as: d1
@@ -608,10 +625,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#166534"
+        - rgb: "#166534"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $kpis.id
     name: KPI Avg. order
     props:
@@ -619,8 +636,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 8
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -636,7 +655,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: text.add
   params:
     text: £75.70
@@ -648,10 +667,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 28
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $k2.id
     name: Delta
     props:
@@ -662,7 +681,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
       sizingH: hug
       sizingV: hug
   as: d2
@@ -677,10 +697,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#166534"
+        - rgb: "#166534"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $kpis.id
     name: KPI Refund rate
     props:
@@ -688,8 +708,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 8
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -705,7 +727,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#475569"
+        - rgb: "#475569"
 - command: text.add
   params:
     text: 1.6%
@@ -717,10 +739,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Bold
       fontSize: 28
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $k3.id
     name: Delta
     props:
@@ -731,7 +753,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 8
       cornerRadius: 999
-      fill: "#E0F2FE"
+      fill:
+        rgb: "#E0F2FE"
       sizingH: hug
       sizingV: hug
   as: d3
@@ -746,10 +769,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#075985"
+        - rgb: "#075985"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $main.id
     name: Charts
     props:
@@ -761,7 +784,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: charts
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $charts.id
     name: Revenue Chart
     props:
@@ -769,15 +792,17 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 16
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
   as: chart
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $chart.id
     name: Chart Head
     props:
@@ -798,7 +823,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: text.add
   params:
     text: £ thousands
@@ -810,10 +835,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $chart.id
     name: Bars
     height: 220
@@ -827,7 +852,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 0
         - 4
       fill: none
-      stroke: "#E2E8F0"
+      stroke:
+        rgb: "#E2E8F0"
       strokeSides:
         - 0
         - 0
@@ -839,7 +865,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: bars
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M1
     width: 30
@@ -850,11 +876,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M2
     width: 30
@@ -865,11 +892,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M3
     width: 30
@@ -880,11 +908,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M4
     width: 30
@@ -895,11 +924,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M5
     width: 30
@@ -910,11 +940,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M6
     width: 30
@@ -925,11 +956,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M7
     width: 30
@@ -940,11 +972,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M8
     width: 30
@@ -955,11 +988,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M9
     width: 30
@@ -970,11 +1004,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M10
     width: 30
@@ -985,11 +1020,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M11
     width: 30
@@ -1000,11 +1036,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#C7D2FE"
+      fill:
+        rgb: "#C7D2FE"
       sizingH: fill
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $bars.id
     name: M12
     width: 30
@@ -1015,11 +1052,12 @@ list is rows with space-between alignment and status pills that hug their text.
         - 6
         - 0
         - 0
-      fill: "#6366F1"
+      fill:
+        rgb: "#6366F1"
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $chart.id
     name: Months
     props:
@@ -1045,7 +1083,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: D
@@ -1057,7 +1095,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: J
@@ -1069,7 +1107,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: F
@@ -1081,7 +1119,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: M
@@ -1093,7 +1131,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: A
@@ -1105,7 +1143,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: M
@@ -1117,7 +1155,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: J
@@ -1129,7 +1167,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: J
@@ -1141,7 +1179,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: A
@@ -1153,7 +1191,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: S
@@ -1165,7 +1203,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: text.add
   params:
     text: O
@@ -1177,10 +1215,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $charts.id
     name: Channels
     width: 320
@@ -1189,8 +1227,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 16
       padding: 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fixed
       sizingV: fill
@@ -1206,10 +1246,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $channels.id
     name: Donut
     width: 280
@@ -1220,7 +1260,7 @@ list is rows with space-between alignment and status pills that hug their text.
   as: donut
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $donut.id
     name: Arc 1
     x: 65
@@ -1228,14 +1268,15 @@ list is rows with space-between alignment and status pills that hug their text.
     width: 150
     height: 150
     props:
-      fill: "#6366F1"
+      fill:
+        rgb: "#6366F1"
       arcStart: -90
       arcSweep: 198
       arcInner: 0.62
   as: arc0
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $donut.id
     name: Arc 2
     x: 65
@@ -1243,14 +1284,15 @@ list is rows with space-between alignment and status pills that hug their text.
     width: 150
     height: 150
     props:
-      fill: "#38BDF8"
+      fill:
+        rgb: "#38BDF8"
       arcStart: 108
       arcSweep: 108
       arcInner: 0.62
   as: arc1
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $donut.id
     name: Arc 3
     x: 65
@@ -1258,7 +1300,8 @@ list is rows with space-between alignment and status pills that hug their text.
     width: 150
     height: 150
     props:
-      fill: "#F59E0B"
+      fill:
+        rgb: "#F59E0B"
       arcStart: 216
       arcSweep: 54
       arcInner: 0.62
@@ -1276,10 +1319,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontSize: 24
       textAlign: center
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $channels.id
     name: Legend Online store
     props:
@@ -1292,14 +1335,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: lg0
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $lg0.id
     name: Chip
     width: 10
     height: 10
     props:
       cornerRadius: 3
-      fill: "#6366F1"
+      fill:
+        rgb: "#6366F1"
 - command: text.add
   params:
     text: Online store
@@ -1311,7 +1355,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
       sizingH: fill
 - command: text.add
   params:
@@ -1324,10 +1368,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $channels.id
     name: Legend Retail
     props:
@@ -1340,14 +1384,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: lg1
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $lg1.id
     name: Chip
     width: 10
     height: 10
     props:
       cornerRadius: 3
-      fill: "#38BDF8"
+      fill:
+        rgb: "#38BDF8"
 - command: text.add
   params:
     text: Retail
@@ -1359,7 +1404,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
       sizingH: fill
 - command: text.add
   params:
@@ -1372,10 +1417,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $channels.id
     name: Legend Wholesale
     props:
@@ -1388,14 +1433,15 @@ list is rows with space-between alignment and status pills that hug their text.
   as: lg2
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $lg2.id
     name: Chip
     width: 10
     height: 10
     props:
       cornerRadius: 3
-      fill: "#F59E0B"
+      fill:
+        rgb: "#F59E0B"
 - command: text.add
   params:
     text: Wholesale
@@ -1407,7 +1453,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#334155"
+        - rgb: "#334155"
       sizingH: fill
 - command: text.add
   params:
@@ -1420,10 +1466,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $main.id
     name: Recent Orders
     props:
@@ -1435,15 +1481,17 @@ list is rows with space-between alignment and status pills that hug their text.
         - 8
         - 20
       cornerRadius: 14
-      fill: "#FFFFFF"
-      stroke: "#E2E8F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#E2E8F0"
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
   as: orders
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Orders Head
     props:
@@ -1468,10 +1516,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Order 24310
     props:
@@ -1484,7 +1532,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 10
         - 0
       fill: none
-      stroke: "#F1F5F9"
+      stroke:
+        rgb: "#F1F5F9"
       strokeSides:
         - 1
         - 0
@@ -1505,7 +1554,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
       sizingH: fixed
       width: 120
 - command: text.add
@@ -1519,7 +1568,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -1532,12 +1581,12 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fixed
       width: 120
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $o0.id
     name: Status
     props:
@@ -1548,7 +1597,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 10
       cornerRadius: 999
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
       sizingH: hug
       sizingV: hug
   as: s0
@@ -1563,10 +1613,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#166534"
+        - rgb: "#166534"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Order 24309
     props:
@@ -1579,7 +1629,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 10
         - 0
       fill: none
-      stroke: "#F1F5F9"
+      stroke:
+        rgb: "#F1F5F9"
       strokeSides:
         - 1
         - 0
@@ -1600,7 +1651,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
       sizingH: fixed
       width: 120
 - command: text.add
@@ -1614,7 +1665,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -1627,12 +1678,12 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fixed
       width: 120
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $o1.id
     name: Status
     props:
@@ -1643,7 +1694,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 10
       cornerRadius: 999
-      fill: "#E0F2FE"
+      fill:
+        rgb: "#E0F2FE"
       sizingH: hug
       sizingV: hug
   as: s1
@@ -1658,10 +1710,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#075985"
+        - rgb: "#075985"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Order 24308
     props:
@@ -1674,7 +1726,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 10
         - 0
       fill: none
-      stroke: "#F1F5F9"
+      stroke:
+        rgb: "#F1F5F9"
       strokeSides:
         - 1
         - 0
@@ -1695,7 +1748,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
       sizingH: fixed
       width: 120
 - command: text.add
@@ -1709,7 +1762,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -1722,12 +1775,12 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fixed
       width: 120
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $o2.id
     name: Status
     props:
@@ -1738,7 +1791,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 10
       cornerRadius: 999
-      fill: "#FEF3C7"
+      fill:
+        rgb: "#FEF3C7"
       sizingH: hug
       sizingV: hug
   as: s2
@@ -1753,10 +1807,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#92400E"
+        - rgb: "#92400E"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Order 24307
     props:
@@ -1769,7 +1823,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 10
         - 0
       fill: none
-      stroke: "#F1F5F9"
+      stroke:
+        rgb: "#F1F5F9"
       strokeSides:
         - 1
         - 0
@@ -1790,7 +1845,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
       sizingH: fixed
       width: 120
 - command: text.add
@@ -1804,7 +1859,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -1817,12 +1872,12 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fixed
       width: 120
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $o3.id
     name: Status
     props:
@@ -1833,7 +1888,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 10
       cornerRadius: 999
-      fill: "#DCFCE7"
+      fill:
+        rgb: "#DCFCE7"
       sizingH: hug
       sizingV: hug
   as: s3
@@ -1848,10 +1904,10 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#166534"
+        - rgb: "#166534"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $orders.id
     name: Order 24306
     props:
@@ -1864,7 +1920,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 10
         - 0
       fill: none
-      stroke: "#F1F5F9"
+      stroke:
+        rgb: "#F1F5F9"
       strokeSides:
         - 1
         - 0
@@ -1885,7 +1942,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#64748B"
+        - rgb: "#64748B"
       sizingH: fixed
       width: 120
 - command: text.add
@@ -1899,7 +1956,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fill
 - command: text.add
   params:
@@ -1912,12 +1969,12 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#0F172A"
+        - rgb: "#0F172A"
       sizingH: fixed
       width: 120
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $o4.id
     name: Status
     props:
@@ -1928,7 +1985,8 @@ list is rows with space-between alignment and status pills that hug their text.
         - 3
         - 10
       cornerRadius: 999
-      fill: "#F1F5F9"
+      fill:
+        rgb: "#F1F5F9"
       sizingH: hug
       sizingV: hug
   as: s4
@@ -1943,7 +2001,7 @@ list is rows with space-between alignment and status pills that hug their text.
       fontStyle: Semi Bold
       fontSize: 12
       fills:
-        - "#334155"
+        - rgb: "#334155"
 - command: node.get
   params:
     id: $kpis.id

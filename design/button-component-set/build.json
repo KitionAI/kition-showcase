@@ -12,8 +12,8 @@
   "commands": 60,
   "document": {
     "name": "button-component-set.kdesign",
-    "bytes": 7060,
-    "sha256": "d7c053227d1ca248a8f678fea1022bbeb92ed3a1fb08ade67f411205e5bcc26c"
+    "bytes": 6313,
+    "sha256": "248e1183fc763e4b5ff20e4db2bebf5d9a6d7ecbdbd99e686ed20f6619683862"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       284
     ],
-    "sha256": "ae9268774333ed90be882b84cad9dbf5bb5d5007c16fb3eea780018063873fcd"
+    "sha256": "a7d70a1fae0022dbbd4adf1e11f763fb9893ff94e31d7167e2a418eccd22a699"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 100
+  "built_ms": 15
 }

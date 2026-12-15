@@ -12,8 +12,8 @@
   "commands": 71,
   "document": {
     "name": "coffee-checkout-screen.kdesign",
-    "bytes": 9201,
-    "sha256": "b84a2b17d77fb56ce01f7e5e148da61af5defddaf663728a7f84a905032135f3"
+    "bytes": 8016,
+    "sha256": "f63d4d515682703d200bb21c0491957bd39bed47f885a999c27aba8470476cf9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       296,
       640
     ],
-    "sha256": "cbb18ba32c27347c8d312dc836ebd70b02a5d39b63b001a8597fdc362a481627"
+    "sha256": "89cd6ad98e20a6c5327aef33a2cd1ae042a440104e5d4ba816a1ebb9d4298f3a"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 113
+  "built_ms": 210
 }

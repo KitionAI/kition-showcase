@@ -9,10 +9,10 @@ A button component set with nine variants — Primary, Secondary and Ghost acros
 
 | | |
 |---|---|
-| Document | [button-component-set.kdesign](button-component-set.kdesign) (7 KB) |
+| Document | [button-component-set.kdesign](button-component-set.kdesign) (6 KB) |
 | Contents | 1 page; 51 layers; 1060 × 470 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.layout.auto`, `design.text.format`, `design.paint.fill-stroke` |
-| Built by | `kition-design`: 60 commands in 100 ms |
+| Built by | `kition-design`: 60 commands in 15 ms |
 
 ## About
 
@@ -25,15 +25,15 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
 ## Checks
 
 - `inspect.pages`: `{"count":1}`
-- `results.setInfo`: `{"type":"COMPONENT_SET","name":"Button","children":{"count":9},"layout":{"mode":"grid","gridColumns":3}}`
-- `results.props.properties`: `[{"name":"Type","type":"variant","default":"Primary","options":["Primary","Secondary","Ghost"]},{"name":"State","type":"variant","default":"Default","options":["Default","Hover","Disabled"]}]`
+- `results.setInfo`: `{"kind":"componentSet","name":"Button","children":{"count":9},"layout":{"mode":"grid","gridColumns":3}}`
+- `results.props.properties`: `[{"name":"Type","kind":"variant","default":"Primary","options":["Primary","Secondary","Ghost"]},{"name":"State","kind":"variant","default":"Default","options":["Default","Hover","Disabled"]}]`
 - `results.components`: `{"count":10}`
-- `results.components.9`: `{"type":"COMPONENT_SET","name":"Button"}`
+- `results.components.9`: `{"kind":"componentSet","name":"Button"}`
 - `results.components.0`: `{"name":"Type=Primary, State=Default","instances":1}`
 - `results.components.4`: `{"name":"Type=Secondary, State=Hover","instances":0}`
 - `results.components.5`: `{"name":"Type=Secondary, State=Disabled","instances":1}`
 - `results.components.6`: `{"name":"Type=Ghost, State=Default","instances":1}`
-- `results.cancelNode`: `{"type":"INSTANCE"}`
+- `results.cancelNode`: `{"kind":"instance"}`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -52,7 +52,8 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       - $initial.selection.0
     props:
       name: Buttons
-      fill: "#F6F7FB"
+      fill:
+        rgb: "#F6F7FB"
 - command: frame.add
   params:
     x: 0
@@ -75,7 +76,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Bold
       fontSize: 32
       fills:
-        - "#111827"
+        - rgb: "#111827"
 - command: text.add
   params:
     text: 3 types × 3 states  ·  auto layout, hugs its label
@@ -87,10 +88,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Regular
       fontSize: 15
       fills:
-        - "#6B7280"
+        - rgb: "#6B7280"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Primary, State=Default
     x: 40
@@ -107,17 +108,19 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#4F46E5"
+      fill:
+        rgb: "#4F46E5"
   as: v0
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v0.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Save changes
@@ -129,10 +132,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Primary, State=Hover
     x: 50
@@ -149,17 +152,19 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#4338CA"
+      fill:
+        rgb: "#4338CA"
   as: v1
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v1.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Save changes
@@ -171,10 +176,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Primary, State=Disabled
     x: 60
@@ -191,18 +196,20 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#4F46E5"
+      fill:
+        rgb: "#4F46E5"
       opacity: 0.4
   as: v2
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v2.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Save changes
@@ -214,10 +221,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Secondary, State=Default
     x: 70
@@ -234,19 +241,22 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#FFFFFF"
-      stroke: "#C7C9F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#C7C9F0"
       strokeWeight: 1
   as: v3
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v3.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#312E81"
+      fill:
+        rgb: "#312E81"
 - command: text.add
   params:
     text: Save changes
@@ -258,10 +268,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#312E81"
+        - rgb: "#312E81"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Secondary, State=Hover
     x: 80
@@ -278,19 +288,22 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#EEF0FF"
-      stroke: "#C7C9F0"
+      fill:
+        rgb: "#EEF0FF"
+      stroke:
+        rgb: "#C7C9F0"
       strokeWeight: 1
   as: v4
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v4.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#312E81"
+      fill:
+        rgb: "#312E81"
 - command: text.add
   params:
     text: Save changes
@@ -302,10 +315,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#312E81"
+        - rgb: "#312E81"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Secondary, State=Disabled
     x: 90
@@ -322,20 +335,23 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#FFFFFF"
-      stroke: "#C7C9F0"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#C7C9F0"
       strokeWeight: 1
       opacity: 0.4
   as: v5
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v5.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#312E81"
+      fill:
+        rgb: "#312E81"
 - command: text.add
   params:
     text: Save changes
@@ -347,10 +363,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#312E81"
+        - rgb: "#312E81"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Ghost, State=Default
     x: 100
@@ -371,13 +387,14 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
   as: v6
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v6.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#4F46E5"
+      fill:
+        rgb: "#4F46E5"
 - command: text.add
   params:
     text: Save changes
@@ -389,10 +406,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#4F46E5"
+        - rgb: "#4F46E5"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Ghost, State=Hover
     x: 110
@@ -409,17 +426,19 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: hug
       sizingV: hug
       crossAlign: center
-      fill: "#EEF0FF"
+      fill:
+        rgb: "#EEF0FF"
   as: v7
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v7.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#4F46E5"
+      fill:
+        rgb: "#4F46E5"
 - command: text.add
   params:
     text: Save changes
@@ -431,10 +450,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#4F46E5"
+        - rgb: "#4F46E5"
 - command: node.add
   params:
-    type: component
+    kind: component
     parent: $board.id
     name: Type=Ghost, State=Disabled
     x: 120
@@ -456,13 +475,14 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
   as: v8
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $v8.id
     name: Icon
     width: 8
     height: 8
     props:
-      fill: "#4F46E5"
+      fill:
+        rgb: "#4F46E5"
 - command: text.add
   params:
     text: Save changes
@@ -474,7 +494,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Semi Bold
       fontSize: 15
       fills:
-        - "#4F46E5"
+        - rgb: "#4F46E5"
 - command: component.combineVariants
   params:
     ids:
@@ -502,8 +522,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       gap: 32
       crossGap: 28
       padding: 32
-      fill: "#FFFFFF"
-      stroke: "#9747FF"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#9747FF"
       strokeWeight: 1
       dashes:
         - 6
@@ -517,7 +539,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
   as: setInfo
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $board.id
     name: Dialog
     x: 732
@@ -527,12 +549,15 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       layout: vertical
       padding: 24
       gap: 12
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       cornerRadius: 16
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#1118271F"
+        - kind: dropShadow
+          color:
+            rgb: "#111827"
+            alpha: 0.122
           offset:
             - 0
             - 12
@@ -549,7 +574,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontStyle: Bold
       fontSize: 18
       fills:
-        - "#111827"
+        - rgb: "#111827"
 - command: text.add
   params:
     text: You have edits to this plan that haven't been saved yet.
@@ -563,12 +588,12 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       fontSize: 14
       lineHeight: 145%
       fills:
-        - "#4B5563"
+        - rgb: "#4B5563"
       textAutoResize: height
       sizingH: fill
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $dialog.id
     name: Actions
     props:
@@ -622,7 +647,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       characters: Save
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $board.id
     name: Toolbar
     x: 732
@@ -632,12 +657,15 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       layout: horizontal
       padding: 12
       gap: 8
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
       cornerRadius: 14
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#1118271A"
+        - kind: dropShadow
+          color:
+            rgb: "#111827"
+            alpha: 0.102
           offset:
             - 0
             - 6
@@ -699,7 +727,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       letterSpacing: 6%
       textCase: upper
       fills:
-        - "#6D28D9"
+        - rgb: "#6D28D9"
 - command: text.add
   params:
     text: Component set
@@ -713,7 +741,7 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       letterSpacing: 6%
       textCase: upper
       fills:
-        - "#6D28D9"
+        - rgb: "#6D28D9"
 - command: component.list
   params: {}
   as: components

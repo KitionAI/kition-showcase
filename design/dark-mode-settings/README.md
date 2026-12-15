@@ -9,10 +9,10 @@ A dark-theme mobile settings screen of grouped lists, built from a Toggle compon
 
 | | |
 |---|---|
-| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (7 KB) |
+| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (6 KB) |
 | Contents | 1 page; 56 layers; 588 × 844 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.text.format` |
-| Built by | `kition-design`: 58 commands in 109 ms |
+| Built by | `kition-design`: 58 commands in 25 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ and controls stay at the edges.
 - `inspect.pages`: `{"count":1}`
 - `inspect.background`: `"#232327"`
 - `inspect.layers`: `56`
-- `inspect.contentBounds`: `{"width":588,"height":844}`
-- `results.components`: `[{"name":"State=On","type":"COMPONENT","instances":4},{"name":"State=Off","type":"COMPONENT","instances":3},{"name":"Toggle","type":"COMPONENT_SET"}]`
-- `results.offToggle`: `{"type":"INSTANCE","name":"Toggle"}`
+- `inspect.contentArea`: `{"width":588,"height":844}`
+- `results.components`: `[{"name":"State=On","kind":"component","instances":4},{"name":"State=Off","kind":"component","instances":3},{"name":"Toggle","kind":"componentSet"}]`
+- `results.offToggle`: `{"kind":"instance","name":"Toggle"}`
 - `results.missing.families`: `{"count":0}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -48,7 +48,8 @@ and controls stay at the edges.
       - $initial.selection.0
     props:
       name: Settings
-      fill: "#0B0B0F"
+      fill:
+        rgb: "#0B0B0F"
       layout: vertical
       gap: 22
       padding:
@@ -58,7 +59,7 @@ and controls stay at the edges.
         - 16
 - command: node.add
   params:
-    type: component
+    kind: component
     name: State=On
     x: 440
     y: 92
@@ -68,7 +69,8 @@ and controls stay at the edges.
       mainAlign: max
       crossAlign: center
       cornerRadius: 999
-      fill: "#30D158"
+      fill:
+        rgb: "#30D158"
       width: 51
       height: 31
       sizingH: fixed
@@ -76,16 +78,17 @@ and controls stay at the edges.
   as: on
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $on.id
     name: Knob
     width: 27
     height: 27
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: component
+    kind: component
     name: State=Off
     x: 520
     y: 92
@@ -95,7 +98,8 @@ and controls stay at the edges.
       mainAlign: min
       crossAlign: center
       cornerRadius: 999
-      fill: "#39393D"
+      fill:
+        rgb: "#39393D"
       width: 51
       height: 31
       sizingH: fixed
@@ -103,13 +107,14 @@ and controls stay at the edges.
   as: off
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $off.id
     name: Knob
     width: 27
     height: 27
     props:
-      fill: "#FFFFFF"
+      fill:
+        rgb: "#FFFFFF"
 - command: component.combineVariants
   params:
     ids:
@@ -126,8 +131,10 @@ and controls stay at the edges.
       gap: 24
       padding: 20
       cornerRadius: 12
-      fill: "#1C1C1E"
-      stroke: "#9747FF"
+      fill:
+        rgb: "#1C1C1E"
+      stroke:
+        rgb: "#9747FF"
       strokeWeight: 1
       dashes:
         - 5
@@ -136,7 +143,8 @@ and controls stay at the edges.
       sizingV: hug
 - command: page.setBackground
   params:
-    color: "#232327"
+    color:
+      rgb: "#232327"
 - command: text.add
   params:
     text: Toggle component
@@ -147,7 +155,7 @@ and controls stay at the edges.
       fontStyle: Semi Bold
       fontSize: 13
       fills:
-        - "#C9A7FF"
+        - rgb: "#C9A7FF"
 - command: text.add
   params:
     text: State = On / Off
@@ -158,7 +166,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 12
       fills:
-        - "#A1A1AA"
+        - rgb: "#A1A1AA"
 - command: text.add
   params:
     text: Settings
@@ -170,10 +178,10 @@ and controls stay at the edges.
       fontStyle: Bold
       fontSize: 34
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Profile
     props:
@@ -182,26 +190,27 @@ and controls stay at the edges.
       crossAlign: center
       padding: 14
       cornerRadius: 14
-      fill: "#1C1C1E"
+      fill:
+        rgb: "#1C1C1E"
       sizingH: fill
       sizingV: hug
   as: profile
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $profile.id
     name: Avatar
     width: 54
     height: 54
     props:
       fills:
-        - type: linearGradient
+        - kind: linearGradient
           stops:
-            - "#BF5AF2"
-            - "#5E5CE6"
+            - rgb: "#BF5AF2"
+            - rgb: "#5E5CE6"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $profile.id
     name: Who
     props:
@@ -222,7 +231,7 @@ and controls stay at the edges.
       fontStyle: Semi Bold
       fontSize: 18
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Account, devices and sign-in
@@ -234,7 +243,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#98989F"
+        - rgb: "#98989F"
 - command: text.add
   params:
     text: ›
@@ -246,10 +255,10 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 22
       fills:
-        - "#98989F"
+        - rgb: "#98989F"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Notifications Group
     props:
@@ -270,11 +279,11 @@ and controls stay at the edges.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#8E8E93"
+        - rgb: "#8E8E93"
       letterSpacing: 4%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $g0.id
     name: Notifications List
     props:
@@ -282,13 +291,14 @@ and controls stay at the edges.
       gap: 0
       cornerRadius: 14
       clip: true
-      fill: "#1C1C1E"
+      fill:
+        rgb: "#1C1C1E"
       sizingH: fill
       sizingV: hug
   as: l0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l0.id
     name: Allow notifications
     props:
@@ -304,7 +314,8 @@ and controls stay at the edges.
       sizingH: fill
       sizingV: hug
       minHeight: 52
-      stroke: "#2C2C2E"
+      stroke:
+        rgb: "#2C2C2E"
       strokeSides:
         - 0
         - 0
@@ -323,7 +334,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -331,7 +342,7 @@ and controls stay at the edges.
   as: t0
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l0.id
     name: Sounds
     props:
@@ -347,7 +358,8 @@ and controls stay at the edges.
       sizingH: fill
       sizingV: hug
       minHeight: 52
-      stroke: "#2C2C2E"
+      stroke:
+        rgb: "#2C2C2E"
       strokeSides:
         - 0
         - 0
@@ -366,7 +378,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -374,7 +386,7 @@ and controls stay at the edges.
   as: t1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l0.id
     name: Show previews
     props:
@@ -402,7 +414,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -416,7 +428,7 @@ and controls stay at the edges.
       State: Off
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Appearance Group
     props:
@@ -437,11 +449,11 @@ and controls stay at the edges.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#8E8E93"
+        - rgb: "#8E8E93"
       letterSpacing: 4%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $g1.id
     name: Appearance List
     props:
@@ -449,13 +461,14 @@ and controls stay at the edges.
       gap: 0
       cornerRadius: 14
       clip: true
-      fill: "#1C1C1E"
+      fill:
+        rgb: "#1C1C1E"
       sizingH: fill
       sizingV: hug
   as: l1
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l1.id
     name: Dark mode
     props:
@@ -471,7 +484,8 @@ and controls stay at the edges.
       sizingH: fill
       sizingV: hug
       minHeight: 52
-      stroke: "#2C2C2E"
+      stroke:
+        rgb: "#2C2C2E"
       strokeSides:
         - 0
         - 0
@@ -490,7 +504,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -498,7 +512,7 @@ and controls stay at the edges.
   as: t3
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l1.id
     name: Match system
     props:
@@ -514,7 +528,8 @@ and controls stay at the edges.
       sizingH: fill
       sizingV: hug
       minHeight: 52
-      stroke: "#2C2C2E"
+      stroke:
+        rgb: "#2C2C2E"
       strokeSides:
         - 0
         - 0
@@ -533,7 +548,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -547,7 +562,7 @@ and controls stay at the edges.
       State: Off
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l1.id
     name: Text size
     props:
@@ -575,7 +590,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: Large  ›
@@ -587,10 +602,10 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#8E8E93"
+        - rgb: "#8E8E93"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Privacy Group
     props:
@@ -611,11 +626,11 @@ and controls stay at the edges.
       fontStyle: Medium
       fontSize: 12
       fills:
-        - "#8E8E93"
+        - rgb: "#8E8E93"
       letterSpacing: 4%
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $g2.id
     name: Privacy List
     props:
@@ -623,13 +638,14 @@ and controls stay at the edges.
       gap: 0
       cornerRadius: 14
       clip: true
-      fill: "#1C1C1E"
+      fill:
+        rgb: "#1C1C1E"
       sizingH: fill
       sizingV: hug
   as: l2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l2.id
     name: Share usage data
     props:
@@ -645,7 +661,8 @@ and controls stay at the edges.
       sizingH: fill
       sizingV: hug
       minHeight: 52
-      stroke: "#2C2C2E"
+      stroke:
+        rgb: "#2C2C2E"
       strokeSides:
         - 0
         - 0
@@ -664,7 +681,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -678,7 +695,7 @@ and controls stay at the edges.
       State: Off
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $l2.id
     name: Face unlock
     props:
@@ -706,7 +723,7 @@ and controls stay at the edges.
       fontStyle: Regular
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: instance.add
   params:
     component: $toggle.id
@@ -725,7 +742,7 @@ and controls stay at the edges.
       fontSize: 13
       textAlign: center
       fills:
-        - "#8E8E93"
+        - rgb: "#8E8E93"
       sizingH: fill
 - command: component.list
   params: {}

@@ -12,8 +12,8 @@
   "commands": 139,
   "document": {
     "name": "sales-analytics-dashboard.kdesign",
-    "bytes": 17869,
-    "sha256": "50ffeef9477e62e36a87d6c15a9a3bd2d2fa4b36b66901500d0e35d4b8b0630f"
+    "bytes": 15537,
+    "sha256": "fff2edfb346158001a2061cddc984dd0989115c394a20338bb1469b1ffbedbed"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 160
+  "built_ms": 1808
 }

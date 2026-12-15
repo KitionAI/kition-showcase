@@ -12,7 +12,7 @@ A mobile sign-in screen built entirely with nested auto layout — fill-width in
 | Document | [plant-care-login.kdesign](plant-care-login.kdesign) (5 KB) |
 | Contents | 1 page; 32 layers; 390 × 844 design |
 | Features | `design.layout.auto`, `design.object.frames-shapes-text`, `design.text.format`, `design.paint.fill-stroke`, `design.paint.effects` |
-| Built by | `kition-design`: 37 commands in 18 ms |
+| Built by | `kition-design`: 37 commands in 17 ms |
 
 ## About
 
@@ -27,8 +27,8 @@ flow as ordinary children of the screen.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.layers`: `32`
-- `inspect.contentBounds`: `{"width":390,"height":844}`
-- `results.screen`: `{"name":"Login","type":"FRAME","children":{"count":5}}`
+- `inspect.contentArea`: `{"width":390,"height":844}`
+- `results.screen`: `{"name":"Login","kind":"frame","children":{"count":5}}`
 - `results.screen.children.2`: `{"name":"Content","layout":{"mode":"vertical","gap":32},"sizing":{"vertical":"hug"}}`
 - `results.screen.children.2.childCount`: `3`
 - `results.button`: `{"name":"Primary Button","sizing":{"horizontal":"fill","vertical":"hug"},"layout":{"mode":"horizontal","mainAlign":"center"},"effects":{"count":1}}`
@@ -50,11 +50,12 @@ flow as ordinary children of the screen.
       - $initial.selection.0
     props:
       name: Login
-      fill: "#FBFAF6"
+      fill:
+        rgb: "#FBFAF6"
       clip: true
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $initial.selection.0
     name: Glow
     x: 200
@@ -62,11 +63,12 @@ flow as ordinary children of the screen.
     width: 300
     height: 300
     props:
-      fill: "#E4F2E8"
+      fill:
+        rgb: "#E4F2E8"
   as: glow
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $initial.selection.0
     name: Glow Small
     x: -60
@@ -74,11 +76,12 @@ flow as ordinary children of the screen.
     width: 140
     height: 140
     props:
-      fill: "#EEF6F0"
+      fill:
+        rgb: "#EEF6F0"
   as: glow2
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Content
     x: 0
@@ -97,7 +100,7 @@ flow as ordinary children of the screen.
   as: content
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Brand
     props:
@@ -109,7 +112,7 @@ flow as ordinary children of the screen.
   as: brand
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $brand.id
     name: Logo
     width: 56
@@ -117,21 +120,22 @@ flow as ordinary children of the screen.
     props:
       cornerRadius: 16
       fills:
-        - type: linearGradient
+        - kind: linearGradient
           stops:
-            - "#3FAE6A"
-            - "#1E6B4F"
+            - rgb: "#3FAE6A"
+            - rgb: "#1E6B4F"
   as: logo
 - command: node.add
   params:
-    type: vector
+    kind: vector
     parent: $logo.id
     name: Leaf
     x: 14
     y: 12
     path: M14 0 C24 6 28 18 14 32 C0 18 4 6 14 0 Z
     props:
-      fill: "#E9F7EE"
+      fill:
+        rgb: "#E9F7EE"
 - command: text.add
   params:
     text: Welcome back
@@ -144,7 +148,7 @@ flow as ordinary children of the screen.
       fontSize: 30
       letterSpacing: -2%
       fills:
-        - "#17261E"
+        - rgb: "#17261E"
 - command: text.add
   params:
     text: Sign in to keep your plants thriving.
@@ -156,10 +160,10 @@ flow as ordinary children of the screen.
       fontStyle: Regular
       fontSize: 16
       fills:
-        - "#5D6B63"
+        - rgb: "#5D6B63"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Form
     props:
@@ -171,7 +175,7 @@ flow as ordinary children of the screen.
   as: form
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $form.id
     name: Email
     props:
@@ -192,10 +196,10 @@ flow as ordinary children of the screen.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#33413A"
+        - rgb: "#33413A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $email.id
     name: Input
     props:
@@ -205,8 +209,10 @@ flow as ordinary children of the screen.
         - 16
         - 15
         - 16
-      fill: "#FFFFFF"
-      stroke: "#D5DCD7"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#D5DCD7"
       strokeWeight: 1
       cornerRadius: 12
       sizingH: fill
@@ -223,10 +229,10 @@ flow as ordinary children of the screen.
       fontStyle: Regular
       fontSize: 16
       fills:
-        - "#17261E"
+        - rgb: "#17261E"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $form.id
     name: Password
     props:
@@ -247,10 +253,10 @@ flow as ordinary children of the screen.
       fontStyle: Medium
       fontSize: 13
       fills:
-        - "#33413A"
+        - rgb: "#33413A"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $password.id
     name: Input
     props:
@@ -261,8 +267,10 @@ flow as ordinary children of the screen.
         - 15
         - 16
       mainAlign: spaceBetween
-      fill: "#FFFFFF"
-      stroke: "#3FAE6A"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#3FAE6A"
       strokeWeight: 2
       cornerRadius: 12
       sizingH: fill
@@ -280,7 +288,7 @@ flow as ordinary children of the screen.
       fontSize: 16
       letterSpacing: 10%
       fills:
-        - "#17261E"
+        - rgb: "#17261E"
 - command: text.add
   params:
     text: Show
@@ -292,7 +300,7 @@ flow as ordinary children of the screen.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#1E6B4F"
+        - rgb: "#1E6B4F"
 - command: text.add
   params:
     text: Forgot password?
@@ -304,11 +312,11 @@ flow as ordinary children of the screen.
       fontStyle: Semi Bold
       fontSize: 14
       fills:
-        - "#1E6B4F"
+        - rgb: "#1E6B4F"
   as: forgot
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $content.id
     name: Actions
     props:
@@ -321,7 +329,7 @@ flow as ordinary children of the screen.
   as: actions
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $actions.id
     name: Primary Button
     props:
@@ -332,13 +340,16 @@ flow as ordinary children of the screen.
         - 16
         - 24
       mainAlign: center
-      fill: "#1E6B4F"
+      fill:
+        rgb: "#1E6B4F"
       cornerRadius: 14
       sizingH: fill
       sizingV: hug
       effects:
-        - type: dropShadow
-          color: "#1E6B4F40"
+        - kind: dropShadow
+          color:
+            rgb: "#1E6B4F"
+            alpha: 0.251
           offset:
             - 0
             - 6
@@ -355,7 +366,7 @@ flow as ordinary children of the screen.
       fontStyle: Semi Bold
       fontSize: 17
       fills:
-        - "#FFFFFF"
+        - rgb: "#FFFFFF"
 - command: text.add
   params:
     text: or
@@ -367,10 +378,10 @@ flow as ordinary children of the screen.
       fontStyle: Regular
       fontSize: 13
       fills:
-        - "#8A968F"
+        - rgb: "#8A968F"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $actions.id
     name: Secondary Button
     props:
@@ -383,8 +394,10 @@ flow as ordinary children of the screen.
         - 24
       mainAlign: center
       crossAlign: center
-      fill: "#FFFFFF"
-      stroke: "#C9D3CD"
+      fill:
+        rgb: "#FFFFFF"
+      stroke:
+        rgb: "#C9D3CD"
       strokeWeight: 1
       cornerRadius: 14
       sizingH: fill
@@ -392,14 +405,15 @@ flow as ordinary children of the screen.
   as: secondary
 - command: node.add
   params:
-    type: ellipse
+    kind: ellipse
     parent: $secondary.id
     name: Key
     width: 14
     height: 14
     props:
       fill: none
-      stroke: "#17261E"
+      stroke:
+        rgb: "#17261E"
       strokeWeight: 2
 - command: text.add
   params:
@@ -412,7 +426,7 @@ flow as ordinary children of the screen.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#17261E"
+        - rgb: "#17261E"
 - command: text.add
   params:
     text: New here? Create an account
@@ -424,7 +438,7 @@ flow as ordinary children of the screen.
       fontStyle: Medium
       fontSize: 14
       fills:
-        - "#5D6B63"
+        - rgb: "#5D6B63"
   as: footer
 - command: text.style
   params:
@@ -433,10 +447,10 @@ flow as ordinary children of the screen.
     end: 27
     fontStyle: Semi Bold
     textFills:
-      - "#1E6B4F"
+      - rgb: "#1E6B4F"
 - command: node.add
   params:
-    type: frame
+    kind: frame
     parent: $initial.selection.0
     name: Status Bar
     x: 0
@@ -465,20 +479,21 @@ flow as ordinary children of the screen.
       fontStyle: Semi Bold
       fontSize: 16
       fills:
-        - "#17261E"
+        - rgb: "#17261E"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $status.id
     name: Battery
     width: 26
     height: 12
     props:
       cornerRadius: 3
-      fill: "#17261E"
+      fill:
+        rgb: "#17261E"
 - command: node.add
   params:
-    type: rectangle
+    kind: rectangle
     parent: $initial.selection.0
     name: Home Indicator
     x: 128
@@ -487,7 +502,8 @@ flow as ordinary children of the screen.
     height: 5
     props:
       cornerRadius: 3
-      fill: "#17261E"
+      fill:
+        rgb: "#17261E"
 - command: node.get
   params:
     id: $initial.selection.0
