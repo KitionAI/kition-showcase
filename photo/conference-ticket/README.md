@@ -12,7 +12,7 @@ An admit-one conference ticket with notched edges, a dashed perforation, a tear-
 | Document | [conference-ticket.psd](conference-ticket.psd) (800 KB) |
 | Contents | 1500 × 600 px; 26 layers; 17 type layers; 4 shape layers; 1 fill layer; 3 groups; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.layer.style-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 59 commands in 132 ms |
+| Built by | `kition-photo`: 59 commands in 1424 ms |
 
 ## About
 
@@ -24,13 +24,13 @@ layer of combined bars. The serial number is set in JetBrains Mono.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.0`: `{"name":"Stub","kind":"Group","children":{"count":4,"any":{"name":"Serial","text":{"font":"JetBrains Mono"}}}}`
-- `inspect.layers.1`: `{"name":"Perforation","kind":"Shape","shape":{"fill":null,"stroke":{"fill":"#c9bfae","width":3,"dashes":[3,2.5]}}}`
-- `inspect.layers.2`: `{"name":"Details","kind":"Group","children":{"count":10}}`
-- `inspect.layers.3`: `{"name":"Date","kind":"Group","children":{"count":4}}`
-- `inspect.layers.4`: `{"name":"Date Block","clipped":true,"shape":{"fill":{"gradient":{"stops":[[0,"#d4483b"],[1,"#b8326e"]]}}}}`
-- `inspect.layers.5`: `{"name":"Ticket","kind":"Shape","shape":{"fill":"#fff8ee"},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `inspect.layers.6`: `{"name":"Backdrop","kind":"Fill","fillContent":{"gradient":{"style":"radial"}}}`
+- `inspect.layers.0`: `{"name":"Stub","kind":"group","children":{"count":4,"any":{"name":"Serial","text":{"fontFamily":"JetBrains Mono"}}}}`
+- `inspect.layers.1`: `{"name":"Perforation","kind":"shape","shape":{"fill":{"exists":false},"stroke":{"paint":{"rgb":"#C9BFAE"},"width":3,"dashes":[3,2.5]}}}`
+- `inspect.layers.2`: `{"name":"Details","kind":"group","children":{"count":10}}`
+- `inspect.layers.3`: `{"name":"Date","kind":"group","children":{"count":4}}`
+- `inspect.layers.4`: `{"name":"Date Block","clipped":true,"shape":{"fill":{"gradient":{"stops":[[0,{"rgb":"#D4483B"}],[1,{"rgb":"#B8326E"}]]}}}}`
+- `inspect.layers.5`: `{"name":"Ticket","kind":"shape","shape":{"fill":{"rgb":"#FFF8EE"}},"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.6`: `{"name":"Backdrop","kind":"fill","fillContent":{"gradient":{"style":"radial"}}}`
 - `results.bars`: `{"name":"Barcode","path":{"subpaths":{"count":28}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -42,10 +42,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#3a3550"
-    to: "#14121d"
+    from:
+      rgb: "#3a3550"
+    to:
+      rgb: "#14121d"
     style: radial
-    angle: 90
+    angle: -90
   as: backdrop
 - command: layer.setProps
   params:
@@ -53,60 +55,62 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     name: Backdrop
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 50
-      - 60
-      - 1400
-      - 480
+    kind: roundedRectangle
+    frame:
+      x: 50
+      y: 60
+      width: 1400
+      height: 480
     radii: 22
-    fill: "#fff8ee"
+    fill:
+      rgb: "#fff8ee"
     name: Ticket
   as: ticket
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1052
-      - 32
-      - 56
-      - 56
+    frame:
+      x: 1052
+      y: 32
+      width: 56
+      height: 56
     addTo: $ticket.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1052
-      - 512
-      - 56
-      - 56
+    frame:
+      x: 1052
+      y: 512
+      width: 56
+      height: 56
     addTo: $ticket.layer
-    op: subtract
+    operation: subtract
 - command: layer.layerStyle.dropShadow
   params:
     layer: $ticket.layer
-    color: "#000000"
-    opacity: 55
+    color:
+      rgb: "#000000"
+    opacity: 0.55
     distance: 16
     size: 36
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 50
-      - 60
-      - 300
-      - 480
+    kind: rectangle
+    frame:
+      x: 50
+      y: 60
+      width: 300
+      height: 480
     fill:
       gradient:
         stops:
           - - 0
-            - "#d4483b"
+            - rgb: "#d4483b"
           - - 1
-            - "#b8326e"
-        angle: -60
+            - rgb: "#b8326e"
+        angle: 60
     name: Date Block
   as: block
 - command: layer.addClippingMask
@@ -121,11 +125,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 200
     y: 140
     text: ADMIT ONE
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 20
+    fontSize: 20
     tracking: 450
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Admit
   as: d1
@@ -134,11 +139,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 200
     y: 330
     text: "27"
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 170
+    fontSize: 170
     tracking: -40
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Day
   as: d2
@@ -147,11 +153,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 200
     y: 392
     text: MAY 2027
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
+    fontSize: 30
     tracking: 300
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Month
   as: d3
@@ -160,9 +167,10 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 200
     y: 432
     text: Thursday
-    font: Inter
-    size: 24
-    color: "#ffe1d6"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#ffe1d6"
     align: center
     name: Weekday
   as: d4
@@ -173,18 +181,19 @@ layer of combined bars. The serial number is set in JetBrains Mono.
 - command: layer.moveTo
   params:
     layer: $details.layer
-    target: $dategroup.layer
+    referenceLayer: $dategroup.layer
     position: above
 - command: text.add
   params:
     x: 400
     y: 136
     text: HARBORLIGHT DESIGN CONFERENCE
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 19
+    fontSize: 19
     tracking: 300
-    color: "#d0455f"
+    color:
+      rgb: "#d0455f"
     name: Event
   as: e1
 - command: text.add
@@ -192,11 +201,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 396
     y: 214
     text: Shapes of
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 70
+    fontSize: 70
     tracking: -20
-    color: "#1d1b2a"
+    color:
+      rgb: "#1d1b2a"
     name: Title Line 1
   as: e2
 - command: text.add
@@ -204,11 +214,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 396
     y: 284
     text: Tomorrow
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 70
+    fontSize: 70
     tracking: -20
-    color: "#1d1b2a"
+    color:
+      rgb: "#1d1b2a"
     name: Title Line 2
   as: e3
 - command: text.add
@@ -216,11 +227,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 400
     y: 370
     text: DOORS
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 300
-    color: "#4b4753"
+    color:
+      rgb: "#4b4753"
     name: Doors Label
   as: e4
 - command: text.add
@@ -228,10 +240,11 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 400
     y: 408
     text: 09:00
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
-    color: "#1d1b2a"
+    fontSize: 30
+    color:
+      rgb: "#1d1b2a"
     name: Doors
   as: e5
 - command: text.add
@@ -239,11 +252,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 600
     y: 370
     text: VENUE
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 300
-    color: "#4b4753"
+    color:
+      rgb: "#4b4753"
     name: Venue Label
   as: e6
 - command: text.add
@@ -251,10 +265,11 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 600
     y: 408
     text: Pier 3 Hall
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
-    color: "#1d1b2a"
+    fontSize: 30
+    color:
+      rgb: "#1d1b2a"
     name: Venue
   as: e7
 - command: text.add
@@ -262,11 +277,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 850
     y: 370
     text: SEAT
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 300
-    color: "#4b4753"
+    color:
+      rgb: "#4b4753"
     name: Seat Label
   as: e8
 - command: text.add
@@ -274,10 +290,11 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 850
     y: 408
     text: Row F · 14
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
-    color: "#1d1b2a"
+    fontSize: 30
+    color:
+      rgb: "#1d1b2a"
     name: Seat
   as: e9
 - command: text.add
@@ -285,9 +302,10 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 400
     y: 486
     text: Non-transferable · Please bring this ticket to the entrance
-    font: Inter
-    size: 18
-    color: "#4b4753"
+    fontFamily: Inter
+    fontSize: 18
+    color:
+      rgb: "#4b4753"
     name: Terms
   as: e10
 - command: shape.add
@@ -304,7 +322,8 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     fill: null
     stroke:
       width: 3
-      color: "#c9bfae"
+      paint:
+        rgb: "#c9bfae"
       dashes:
         - 3
         - 2.5
@@ -314,7 +333,7 @@ layer of combined bars. The serial number is set in JetBrains Mono.
 - command: layer.moveTo
   params:
     layer: $perf.layer
-    target: $details.layer
+    referenceLayer: $details.layer
     position: above
 - command: layer.new.group
   params:
@@ -325,11 +344,12 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 1265
     y: 150
     text: SEAT
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 300
-    color: "#4b4753"
+    color:
+      rgb: "#4b4753"
     align: center
     name: Stub Label
   as: s1
@@ -338,266 +358,268 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 1265
     y: 238
     text: F-14
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 84
-    color: "#d0455f"
+    fontSize: 84
+    color:
+      rgb: "#d0455f"
     align: center
     name: Stub Seat
   as: s2
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1150
-      - 300
-      - 4
-      - 120
-    fill: "#1d1b2a"
+    kind: rectangle
+    frame:
+      x: 1150
+      y: 300
+      width: 4
+      height: 120
+    fill:
+      rgb: "#1d1b2a"
     name: Barcode
   as: barcode
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1158
-      - 300
-      - 6
-      - 120
+    kind: rectangle
+    frame:
+      x: 1158
+      y: 300
+      width: 6
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1167
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1167
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1173
-      - 300
-      - 4
-      - 120
+    kind: rectangle
+    frame:
+      x: 1173
+      y: 300
+      width: 4
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1180
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1180
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1192
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1192
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1198
-      - 300
-      - 6
-      - 120
+    kind: rectangle
+    frame:
+      x: 1198
+      y: 300
+      width: 6
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1211
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1211
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1218
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1218
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1228
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1228
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1234
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1234
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1240
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1240
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1255
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1255
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1262
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1262
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1269
-      - 300
-      - 4
-      - 120
+    kind: rectangle
+    frame:
+      x: 1269
+      y: 300
+      width: 4
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1280
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1280
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1286
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1286
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1299
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1299
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1311
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1311
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1318
-      - 300
-      - 4
-      - 120
+    kind: rectangle
+    frame:
+      x: 1318
+      y: 300
+      width: 4
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1325
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1325
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1336
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1336
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1347
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1347
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1359
-      - 300
-      - 6
-      - 120
+    kind: rectangle
+    frame:
+      x: 1359
+      y: 300
+      width: 6
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1372
-      - 300
-      - 4
-      - 120
+    kind: rectangle
+    frame:
+      x: 1372
+      y: 300
+      width: 4
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1383
-      - 300
-      - 8
-      - 120
+    kind: rectangle
+    frame:
+      x: 1383
+      y: 300
+      width: 8
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1398
-      - 300
-      - 4
-      - 120
+    kind: rectangle
+    frame:
+      x: 1398
+      y: 300
+      width: 4
+      height: 120
     addTo: $barcode.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1407
-      - 300
-      - 3
-      - 120
+    kind: rectangle
+    frame:
+      x: 1407
+      y: 300
+      width: 3
+      height: 120
     addTo: $barcode.layer
   as: bars
 - command: text.add
@@ -605,10 +627,11 @@ layer of combined bars. The serial number is set in JetBrains Mono.
     x: 1280
     y: 466
     text: No. 004127
-    font: JetBrains Mono
-    size: 24
+    fontFamily: JetBrains Mono
+    fontSize: 24
     tracking: 100
-    color: "#1d1b2a"
+    color:
+      rgb: "#1d1b2a"
     align: center
     name: Serial
   as: s3

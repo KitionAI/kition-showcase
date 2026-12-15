@@ -12,7 +12,7 @@ A workshop sign whose letters show a wood texture through a clipping mask; the w
 | Document | [wood-grain-type-clipping.psd](wood-grain-type-clipping.psd) (6.0 MB) |
 | Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 shape layer; 1 fill layer; 1 object layer; 1 styled layer |
 | Features | `photo.layer.mask-basics`, `photo.filter.editable`, `photo.layer.object-layers`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 17 commands in 438 ms |
+| Built by | `kition-photo`: 17 commands in 5743 ms |
 
 ## About
 
@@ -24,9 +24,9 @@ the letters out of the dark wall. Edit the text and the wood follows.
 ## Checks
 
 - `inspect.layers`: `{"count":6}`
-- `inspect.layers.2`: `{"name":"Oak Grain","kind":"Object","clipped":true,"editableFiltersEnabled":true,"editableFilters":{"count":3,"any":{"command":"filter.blur.motionBlur","params":{"angle":90,"distance":18}}}}`
+- `inspect.layers.2`: `{"name":"Oak Grain","kind":"smart","clipped":true,"editableFiltersEnabled":true,"editableFilters":{"count":3,"any":{"command":"filter.blur.motionBlur","params":{"angle":90,"distance":18}}}}`
 - `inspect.layers.2.editableFilters.0`: `{"command":"filter.distort.wave"}`
-- `inspect.layers.3`: `{"name":"Headline","kind":"Type","clipped":false,"text":{"text":"TIMBER"},"effects":{"items":{"count":2,"any":{"kind":"Bevel & Emboss"}}}}`
+- `inspect.layers.3`: `{"name":"Headline","kind":"text","clipped":false,"text":{"text":"TIMBER"},"effects":{"items":{"count":2,"any":{"kind":"bevelEmboss"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,7 +38,8 @@ the letters out of the dark wall. Edit the text and the wood follows.
 - command: edit.fill
   params:
     contents: color
-    color: "#1f1a17"
+    color:
+      rgb: "#1f1a17"
 - command: gradient.fill.add
   params:
     from:
@@ -50,14 +51,14 @@ the letters out of the dark wall. Edit the text and the wood follows.
     style: radial
     stops:
       - - 0
-        - "#000000"
+        - rgb: "#000000"
       - - 1
-        - "#000000"
-    transparency:
+        - rgb: "#000000"
+    opacityStops:
       - - 0
         - 0
       - - 1
-        - 70
+        - 0.7
   as: vignette
 - command: layer.renameLayer
   params:
@@ -68,32 +69,34 @@ the letters out of the dark wall. Edit the text and the wood follows.
     x: 800
     y: 560
     text: TIMBER
-    font: Bricolage Grotesque
-    size: 330
+    fontFamily: Bricolage Grotesque
+    fontSize: 330
     weight: 800
     tracking: 10
-    color: "#000000"
+    color:
+      rgb: "#000000"
     align: center
     name: Headline
   as: word
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $word.layer
-    style: inner
-    depth: 120
+    style: innerBevel
+    depth: 1.2
     size: 10
     soften: 2
-    angle: 120
+    angle: -120
     altitude: 35
 - command: layer.layerStyle.dropShadow
   params:
     layer: $word.layer
     add: true
-    color: "#000000"
-    opacity: 70
+    color:
+      rgb: "#000000"
+    opacity: 0.7
     distance: 14
     size: 26
-    angle: 120
+    angle: -120
 - command: layer.new.layer
   params:
     name: Oak Grain
@@ -109,8 +112,10 @@ the letters out of the dark wall. Edit the text and the wood follows.
     variance: 24
     strength: 10
     seed: 3
-    foreground: "#5b3518"
-    background: "#c8915a"
+    foreground:
+      rgb: "#5b3518"
+    background:
+      rgb: "#c8915a"
 - command: edit.deselectAll
 - command: layer.objectLayers.convertToObjectLayer
   params:
@@ -123,7 +128,7 @@ the letters out of the dark wall. Edit the text and the wood follows.
     wavelengthMax: 420
     amplitudeMin: 8
     amplitudeMax: 22
-    type: sine
+    kind: sine
     seed: 7
 - command: filter.blur.motionBlur
   params:
@@ -131,7 +136,7 @@ the letters out of the dark wall. Edit the text and the wood follows.
     distance: 18
 - command: filter.noise.addNoise
   params:
-    amount: 3
+    amount: 0.03
     distribution: gaussian
     monochromatic: true
     seed: 5
@@ -143,11 +148,12 @@ the letters out of the dark wall. Edit the text and the wood follows.
     x: 800
     y: 700
     text: HAND-BUILT FURNITURE  ·  EST. 1987
-    font: Bricolage Grotesque
-    size: 40
+    fontFamily: Bricolage Grotesque
+    fontSize: 40
     weight: 600
     tracking: 300
-    color: "#c8915a"
+    color:
+      rgb: "#c8915a"
     align: center
     name: Tagline
 - command: shape.add
@@ -159,8 +165,9 @@ the letters out of the dark wall. Edit the text and the wood follows.
     to:
       - 1180
       - 760
-    weight: 2
-    fill: "#6d4a2c"
+    strokeWidth: 2
+    fill:
+      rgb: "#6d4a2c"
     name: Rule
 ```
 

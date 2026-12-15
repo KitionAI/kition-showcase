@@ -13,7 +13,7 @@
   "document": {
     "name": "black-white-red-filter.psd",
     "bytes": 5430809,
-    "sha256": "ee3b043044d06a5dbf2a830b76c3f04c68f41ff4a902296646de8014432a26f2"
+    "sha256": "df39c9765d00016fb186f3f383765e6765d6d34c6e339b40bd8327524efa8ef4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 353
+  "built_ms": 7652
 }

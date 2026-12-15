@@ -12,7 +12,7 @@ The same gradient disc over the same texture in twelve blend modes, from Multipl
 | Document | [blend-modes-sampler.psd](blend-modes-sampler.psd) (7.0 MB) |
 | Contents | 1600 × 1200 px; 29 layers; 14 type layers; 13 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.layer.basics`, `photo.path.shapes`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 64 commands in 380 ms |
+| Built by | `kition-photo`: 64 commands in 6267 ms |
 
 ## About
 
@@ -25,20 +25,20 @@ single shape with twelve rounded windows subtracted, and each label names its mo
 ## Checks
 
 - `inspect.layers`: `{"count":29}`
-- `inspect.layers.26`: `{"name":"Normal","kind":"Shape","blend":"Normal"}`
-- `inspect.layers.25`: `{"name":"Multiply","kind":"Shape","blend":"Multiply"}`
-- `inspect.layers.24`: `{"name":"Screen","kind":"Shape","blend":"Screen"}`
-- `inspect.layers.23`: `{"name":"Overlay","kind":"Shape","blend":"Overlay"}`
-- `inspect.layers.22`: `{"name":"Soft Light","kind":"Shape","blend":"Soft Light"}`
-- `inspect.layers.21`: `{"name":"Hard Light","kind":"Shape","blend":"Hard Light"}`
-- `inspect.layers.20`: `{"name":"Color Dodge","kind":"Shape","blend":"Color Dodge"}`
-- `inspect.layers.19`: `{"name":"Color Burn","kind":"Shape","blend":"Color Burn"}`
-- `inspect.layers.18`: `{"name":"Difference","kind":"Shape","blend":"Difference"}`
-- `inspect.layers.17`: `{"name":"Exclusion","kind":"Shape","blend":"Exclusion"}`
-- `inspect.layers.16`: `{"name":"Hue","kind":"Shape","blend":"Hue"}`
-- `inspect.layers.15`: `{"name":"Luminosity","kind":"Shape","blend":"Luminosity"}`
-- `inspect.layers.27`: `{"name":"Base Texture","kind":"Fill"}`
-- `inspect.layers.14`: `{"name":"Page","kind":"Shape"}`
+- `inspect.layers.26`: `{"name":"Normal","kind":"shape","blend":"normal"}`
+- `inspect.layers.25`: `{"name":"Multiply","kind":"shape","blend":"multiply"}`
+- `inspect.layers.24`: `{"name":"Screen","kind":"shape","blend":"screen"}`
+- `inspect.layers.23`: `{"name":"Overlay","kind":"shape","blend":"overlay"}`
+- `inspect.layers.22`: `{"name":"Soft Light","kind":"shape","blend":"softLight"}`
+- `inspect.layers.21`: `{"name":"Hard Light","kind":"shape","blend":"hardLight"}`
+- `inspect.layers.20`: `{"name":"Color Dodge","kind":"shape","blend":"colorDodge"}`
+- `inspect.layers.19`: `{"name":"Color Burn","kind":"shape","blend":"colorBurn"}`
+- `inspect.layers.18`: `{"name":"Difference","kind":"shape","blend":"difference"}`
+- `inspect.layers.17`: `{"name":"Exclusion","kind":"shape","blend":"exclusion"}`
+- `inspect.layers.16`: `{"name":"Hue","kind":"shape","blend":"hue"}`
+- `inspect.layers.15`: `{"name":"Luminosity","kind":"shape","blend":"luminosity"}`
+- `inspect.layers.27`: `{"name":"Base Texture","kind":"fill"}`
+- `inspect.layers.14`: `{"name":"Page","kind":"shape"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,8 +53,10 @@ single shape with twelve rounded windows subtracted, and each label names its mo
   as: src
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: select.rect
   params:
     x: 0
@@ -68,13 +70,13 @@ single shape with twelve rounded windows subtracted, and each label names its mo
   params:
     stops:
       - - 0
-        - "#0b132b"
+        - rgb: "#0b132b"
       - - 0.45
-        - "#1f7a7a"
+        - rgb: "#1f7a7a"
       - - 0.8
-        - "#e9b44c"
+        - rgb: "#e9b44c"
       - - 1
-        - "#fff3d6"
+        - rgb: "#fff3d6"
 - command: edit.deselectAll
 - command: gradient.fill.add
   params:
@@ -86,11 +88,11 @@ single shape with twelve rounded windows subtracted, and each label names its mo
       - 0
     stops:
       - - 0
-        - "#000000"
+        - rgb: "#000000"
       - - 1
-        - "#ffffff"
-    mode: soft-light
-    opacity: 90
+        - rgb: "#ffffff"
+    mode: softLight
+    opacity: 0.9
   as: ramp
 - command: select.rect
   params:
@@ -123,580 +125,607 @@ single shape with twelve rounded windows subtracted, and each label names its mo
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 138
-      - 200
-      - 190
-      - 190
+    frame:
+      x: 138
+      y: 200
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Normal
   as: d0
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 515
-      - 200
-      - 190
-      - 190
+    frame:
+      x: 515
+      y: 200
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Multiply
   as: d1
 - command: layer.setProps
   params:
     layer: $d1.layer
-    blend: Multiply
+    blend: multiply
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 892
-      - 200
-      - 190
-      - 190
+    frame:
+      x: 892
+      y: 200
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Screen
   as: d2
 - command: layer.setProps
   params:
     layer: $d2.layer
-    blend: Screen
+    blend: screen
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1269
-      - 200
-      - 190
-      - 190
+    frame:
+      x: 1269
+      y: 200
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Overlay
   as: d3
 - command: layer.setProps
   params:
     layer: $d3.layer
-    blend: Overlay
+    blend: overlay
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 138
-      - 530
-      - 190
-      - 190
+    frame:
+      x: 138
+      y: 530
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Soft Light
   as: d4
 - command: layer.setProps
   params:
     layer: $d4.layer
-    blend: Soft Light
+    blend: softLight
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 515
-      - 530
-      - 190
-      - 190
+    frame:
+      x: 515
+      y: 530
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Hard Light
   as: d5
 - command: layer.setProps
   params:
     layer: $d5.layer
-    blend: Hard Light
+    blend: hardLight
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 892
-      - 530
-      - 190
-      - 190
+    frame:
+      x: 892
+      y: 530
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Color Dodge
   as: d6
 - command: layer.setProps
   params:
     layer: $d6.layer
-    blend: Color Dodge
+    blend: colorDodge
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1269
-      - 530
-      - 190
-      - 190
+    frame:
+      x: 1269
+      y: 530
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Color Burn
   as: d7
 - command: layer.setProps
   params:
     layer: $d7.layer
-    blend: Color Burn
+    blend: colorBurn
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 138
-      - 860
-      - 190
-      - 190
+    frame:
+      x: 138
+      y: 860
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Difference
   as: d8
 - command: layer.setProps
   params:
     layer: $d8.layer
-    blend: Difference
+    blend: difference
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 515
-      - 860
-      - 190
-      - 190
+    frame:
+      x: 515
+      y: 860
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Exclusion
   as: d9
 - command: layer.setProps
   params:
     layer: $d9.layer
-    blend: Exclusion
+    blend: exclusion
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 892
-      - 860
-      - 190
-      - 190
+    frame:
+      x: 892
+      y: 860
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Hue
   as: d10
 - command: layer.setProps
   params:
     layer: $d10.layer
-    blend: Hue
+    blend: hue
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1269
-      - 860
-      - 190
-      - 190
+    frame:
+      x: 1269
+      y: 860
+      width: 190
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff4d6d"
+            - rgb: "#ff4d6d"
           - - 0.5
-            - "#ffb703"
+            - rgb: "#ffb703"
           - - 1
-            - "#3a86ff"
+            - rgb: "#3a86ff"
         angle: 0
     name: Luminosity
   as: d11
 - command: layer.setProps
   params:
     layer: $d11.layer
-    blend: Luminosity
+    blend: luminosity
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 1600
-      - 1200
-    fill: "#f4f1ea"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 1600
+      height: 1200
+    fill:
+      rgb: "#f4f1ea"
     name: Page
   as: page
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 170
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 170
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 437
-      - 170
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 437
+      y: 170
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 814
-      - 170
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 814
+      y: 170
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1191
-      - 170
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 1191
+      y: 170
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 500
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 500
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 437
-      - 500
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 437
+      y: 500
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 814
-      - 500
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 814
+      y: 500
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1191
-      - 500
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 1191
+      y: 500
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 830
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 830
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 437
-      - 830
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 437
+      y: 830
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 814
-      - 830
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 814
+      y: 830
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1191
-      - 830
-      - 347
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 1191
+      y: 830
+      width: 347
+      height: 250
     radii: 14
-    fill: "#f4f1ea"
+    fill:
+      rgb: "#f4f1ea"
     addTo: $page.layer
-    op: subtract
+    operation: subtract
 - command: text.add
   params:
     x: 64
     y: 458
     text: Normal
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Normal
 - command: text.add
   params:
     x: 441
     y: 458
     text: Multiply
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Multiply
 - command: text.add
   params:
     x: 818
     y: 458
     text: Screen
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Screen
 - command: text.add
   params:
     x: 1195
     y: 458
     text: Overlay
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Overlay
 - command: text.add
   params:
     x: 64
     y: 788
     text: Soft Light
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Soft Light
 - command: text.add
   params:
     x: 441
     y: 788
     text: Hard Light
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Hard Light
 - command: text.add
   params:
     x: 818
     y: 788
     text: Color Dodge
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Color Dodge
 - command: text.add
   params:
     x: 1195
     y: 788
     text: Color Burn
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Color Burn
 - command: text.add
   params:
     x: 64
     y: 1118
     text: Difference
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Difference
 - command: text.add
   params:
     x: 441
     y: 1118
     text: Exclusion
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Exclusion
 - command: text.add
   params:
     x: 818
     y: 1118
     text: Hue
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Hue
 - command: text.add
   params:
     x: 1195
     y: 1118
     text: Luminosity
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Label Luminosity
 - command: text.add
   params:
     x: 60
     y: 100
     text: Blend Modes
-    font: Inter
-    size: 64
+    fontFamily: Inter
+    fontSize: 64
     weight: 800
-    color: "#22223b"
+    color:
+      rgb: "#22223b"
     name: Title
 - command: text.add
   params:
     x: 1540
     y: 100
     text: one layer · twelve ways to mix
-    font: Inter
-    size: 30
-    color: "#6c6a7c"
+    fontFamily: Inter
+    fontSize: 30
+    color:
+      rgb: "#6c6a7c"
     align: right
     name: Subtitle
 ```

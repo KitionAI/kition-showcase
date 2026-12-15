@@ -12,7 +12,7 @@ A plant-shop sticker sheet where every sticker gets the same white die-cut borde
 | Document | [die-cut-sticker-sheet.psd](die-cut-sticker-sheet.psd) (521 KB) |
 | Contents | 1200 × 900 px; 13 layers; 5 type layers; 6 shape layers; 1 fill layer; 7 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 62 ms |
+| Built by | `kition-photo`: 23 commands in 714 ms |
 
 ## About
 
@@ -25,13 +25,13 @@ sheet.
 ## Checks
 
 - `inspect.layers`: `{"count":13}`
-- `inspect.layers.0`: `{"name":"Lettering Sticker","kind":"Type","text":{"text":"plant club"}}`
+- `inspect.layers.0`: `{"name":"Lettering Sticker","kind":"text","text":{"text":"plant club"}}`
 - `inspect.layers.0.effects.items`: `{"count":2}`
-- `inspect.layers.0.effects.items.0`: `{"key":"stroke"}`
-- `inspect.layers.0.effects.items.1`: `{"key":"dropShadow"}`
-- `inspect.layers.1`: `{"name":"Sprout Sticker","kind":"Type","text":{"text":"🌱"},"effects":{"items":{"count":2,"any":{"key":"stroke"}}}}`
+- `inspect.layers.0.effects.items.0`: `{"kind":"stroke"}`
+- `inspect.layers.0.effects.items.1`: `{"kind":"dropShadow"}`
+- `inspect.layers.1`: `{"name":"Sprout Sticker","kind":"text","text":{"text":"🌱"},"effects":{"items":{"count":2,"any":{"kind":"stroke"}}}}`
 - `inspect.layers.-3`: `{"name":"Bubble Sticker","effects":{"items":{"count":2}}}`
-- `inspect.layers.-5`: `{"name":"Heart Sticker","effects":{"items":{"count":2,"any":{"key":"stroke"}}}}`
+- `inspect.layers.-5`: `{"name":"Heart Sticker","effects":{"items":{"count":2,"any":{"kind":"stroke"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,25 +42,27 @@ sheet.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#d8eee3"
+    color:
+      rgb: "#d8eee3"
   as: backing
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 110
-      - 110
-      - 380
-      - 220
+    kind: roundedRectangle
+    frame:
+      x: 110
+      y: 110
+      width: 380
+      height: 220
     radii: 70
-    fill: "#d94f30"
+    fill:
+      rgb: "#d94f30"
     name: Bubble Sticker
   as: bubble
 - command: shape.add
   params:
     kind: path
     addTo: $bubble.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -73,36 +75,40 @@ sheet.
 - command: layer.layerStyle.stroke
   params:
     layer: $bubble.layer
-    size: 14
+    width: 14
     position: outside
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: layer.layerStyle.dropShadow
   params:
     layer: $bubble.layer
-    color: "#2f5a46"
-    opacity: 30
+    color:
+      rgb: "#2f5a46"
+    opacity: 0.3
     distance: 10
     size: 18
-    angle: 110
+    angle: -110
     add: true
 - command: text.add
   params:
     x: 300
     y: 248
     text: hello!
-    font: Bricolage Grotesque
-    size: 96
+    fontFamily: Bricolage Grotesque
+    fontSize: 96
     variations:
       wght: 800
       wdth: 100
       opsz: 96
-    color: "#fff7ef"
+    color:
+      rgb: "#fff7ef"
     align: center
     name: Bubble Text
 - command: shape.add
   params:
     kind: path
-    fill: "#ff5d8f"
+    fill:
+      rgb: "#ff5d8f"
     name: Heart Sticker
     path:
       subpaths:
@@ -140,14 +146,15 @@ sheet.
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 900
-      - 90
-      - 230
-      - 230
+    frame:
+      x: 900
+      y: 90
+      width: 230
+      height: 230
     sides: 8
     starRatio: 0.72
-    fill: "#ffd23f"
+    fill:
+      rgb: "#ffd23f"
     name: Star Sticker
   as: star
 - command: text.add
@@ -155,19 +162,21 @@ sheet.
     x: 1015
     y: 222
     text: NEW
-    font: Bricolage Grotesque
-    size: 52
+    fontFamily: Bricolage Grotesque
+    fontSize: 52
     variations:
       wght: 800
       wdth: 100
       opsz: 96
-    color: "#2f5a46"
+    color:
+      rgb: "#2f5a46"
     align: center
     name: Star Text
 - command: shape.add
   params:
     kind: path
-    fill: "#3fa36b"
+    fill:
+      rgb: "#3fa36b"
     name: Leaf Sticker
     path:
       subpaths:
@@ -206,7 +215,8 @@ sheet.
     fill: null
     stroke:
       width: 6
-      color: "#bfe7cf"
+      paint:
+        rgb: "#bfe7cf"
       cap: round
     name: Leaf Vein
     path:
@@ -227,14 +237,15 @@ sheet.
                 - 560
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 800
-      - 700
-      - 300
-      - 100
+    kind: roundedRectangle
+    frame:
+      x: 800
+      y: 700
+      width: 300
+      height: 100
     radii: 50
-    fill: "#5b6cff"
+    fill:
+      rgb: "#5b6cff"
     name: Pill Sticker
   as: pill
 - command: text.add
@@ -242,14 +253,15 @@ sheet.
     x: 950
     y: 762
     text: 100% COMPOST
-    font: Bricolage Grotesque
-    size: 32
+    fontFamily: Bricolage Grotesque
+    fontSize: 32
     variations:
       wght: 700
       wdth: 100
       opsz: 30
     tracking: 60
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Pill Text
 - command: text.add
@@ -257,8 +269,8 @@ sheet.
     x: 615
     y: 825
     text: 🌱
-    font: Noto Color Emoji
-    size: 165
+    fontFamily: Noto Color Emoji
+    fontSize: 165
     align: center
     name: Sprout Sticker
   as: sprout
@@ -267,13 +279,14 @@ sheet.
     x: 780
     y: 590
     text: plant club
-    font: Bricolage Grotesque
-    size: 120
+    fontFamily: Bricolage Grotesque
+    fontSize: 120
     variations:
       wght: 800
       wdth: 85
       opsz: 96
-    color: "#2f5a46"
+    color:
+      rgb: "#2f5a46"
     align: center
     name: Lettering Sticker
   as: lettering
@@ -281,7 +294,7 @@ sheet.
   params:
     layer: $lettering.layer
     style: arc
-    bend: 18
+    bend: 0.18
 - command: layer.layerStyle.copyLayerStyle
   params:
     layer: $bubble.layer

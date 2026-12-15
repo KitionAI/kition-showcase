@@ -12,7 +12,7 @@ A frosted-glass weather card over blurred colour blobs, made with a clipped blur
 | Document | [glassmorphism-weather-widget.psd](glassmorphism-weather-widget.psd) (3.4 MB) |
 | Contents | 1200 × 900 px; 28 layers; 14 type layers; 9 shape layers; 2 fill layers; 2 styled layers; 2 masks |
 | Features | `photo.layer.styles`, `photo.layer.masks`, `photo.filter.blur`, `photo.layer.basics` |
-| Built by | `kition-photo`: 48 commands in 308 ms |
+| Built by | `kition-photo`: 48 commands in 5372 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ style. The weather content on top is type and simple shapes; the big temperature
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Blobs","kind":"Pixel"}}`
-- `inspect.layers.-4`: `{"name":"Glass","kind":"Shape","shape":{"kind":"roundedRect","fill":"#ffffff"},"fill":{"approx":0.7,"tol":0.01},"effects":{"items":{"count":2}}}`
-- `inspect.layers.-5`: `{"name":"Frost","kind":"Pixel","clipped":true}`
-- `inspect.layers.-6`: `{"name":"Frost Tint","kind":"Fill","clipped":true,"fillContent":"#1b1f4b"}`
-- `results.tempInfo.runs.0.style`: `{"font_family":"Inter","weight":300}`
+- `inspect.layers`: `{"any":{"name":"Blobs","kind":"raster"}}`
+- `inspect.layers.-4`: `{"name":"Glass","kind":"shape","shape":{"kind":"roundedRectangle","fill":{"rgb":"#FFFFFF"}},"fillOpacity":{"approx":0.7,"tol":0.01},"effects":{"items":{"count":2}}}`
+- `inspect.layers.-5`: `{"name":"Frost","kind":"raster","clipped":true}`
+- `inspect.layers.-6`: `{"name":"Frost Tint","kind":"fill","clipped":true,"fillContent":{"rgb":"#1B1F4B"}}`
+- `results.tempInfo.runs.0.style`: `{"fontFamily":"Inter","weight":300}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,41 +39,46 @@ style. The weather content on top is type and simple shapes; the big temperature
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#1b1f4b"
-    to: "#3b1e5a"
-    angle: 135
+    from:
+      rgb: "#1b1f4b"
+    to:
+      rgb: "#3b1e5a"
+    angle: -135
   as: ground
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 180
-      - 120
-      - 420
-      - 420
-    fill: "#ff7a59"
+    frame:
+      x: 180
+      y: 120
+      width: 420
+      height: 420
+    fill:
+      rgb: "#ff7a59"
     name: Blob Coral
   as: blobA
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 650
-      - 420
-      - 440
-      - 440
-    fill: "#3fa7ff"
+    frame:
+      x: 650
+      y: 420
+      width: 440
+      height: 440
+    fill:
+      rgb: "#3fa7ff"
     name: Blob Blue
   as: blobB
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 700
-      - 80
-      - 300
-      - 300
-    fill: "#c86bff"
+    frame:
+      x: 700
+      y: 80
+      width: 300
+      height: 300
+    fill:
+      rgb: "#c86bff"
     name: Blob Violet
   as: blobC
 - command: layer.select
@@ -98,35 +103,38 @@ style. The weather content on top is type and simple shapes; the big temperature
     radius: 70
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 300
-      - 190
-      - 600
-      - 520
+    kind: roundedRectangle
+    frame:
+      x: 300
+      y: 190
+      width: 600
+      height: 520
     radii: 36
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Glass
   as: glass
 - command: layer.setProps
   params:
     layer: $glass.layer
-    fill: 0.7
+    fillOpacity: 0.7
 - command: layer.layerStyle.stroke
   params:
     layer: $glass.layer
-    size: 2
+    width: 2
     position: inside
-    color: "#ffffff"
-    opacity: 45
+    color:
+      rgb: "#ffffff"
+    opacity: 0.45
 - command: layer.layerStyle.dropShadow
   params:
     layer: $glass.layer
-    color: "#0b0820"
-    opacity: 45
+    color:
+      rgb: "#0b0820"
+    opacity: 0.45
     distance: 24
     size: 60
-    angle: 100
+    angle: -100
 - command: layer.duplicate
   params:
     layer: $merged.layer
@@ -135,7 +143,7 @@ style. The weather content on top is type and simple shapes; the big temperature
 - command: layer.moveTo
   params:
     layer: $frost.layer
-    target: $glass.layer
+    referenceLayer: $glass.layer
     position: above
 - command: layer.select
   params:
@@ -148,7 +156,8 @@ style. The weather content on top is type and simple shapes; the big temperature
     radius: 40
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#1b1f4b"
+    color:
+      rgb: "#1b1f4b"
   as: tint
 - command: layer.setProps
   params:
@@ -161,60 +170,66 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 350
     y: 270
     text: Port Alder
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: City
 - command: text.add
   params:
     x: 350
     y: 306
     text: Tuesday · Partly cloudy
-    font: Inter
-    size: 20
-    color: "#e4ddff"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#e4ddff"
     name: Conditions
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 720
-      - 236
-      - 110
-      - 110
-    fill: "#ffd25e"
+    frame:
+      x: 720
+      y: 236
+      width: 110
+      height: 110
+    fill:
+      rgb: "#ffd25e"
     name: Sun
   as: sun
 - command: layer.layerStyle.outerGlow
   params:
     layer: $sun.layer
-    color: "#ffc444"
-    opacity: 70
+    color:
+      rgb: "#ffc444"
+    opacity: 0.7
     size: 40
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 650
-      - 300
-      - 170
-      - 70
+    kind: roundedRectangle
+    frame:
+      x: 650
+      y: 300
+      width: 170
+      height: 70
     radii: 35
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Cloud
   as: cloud
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 690
-      - 262
-      - 90
-      - 90
-    fill: "#ffffff"
+    frame:
+      x: 690
+      y: 262
+      width: 90
+      height: 90
+    fill:
+      rgb: "#ffffff"
     addTo: $cloud.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $cloud.layer
@@ -224,10 +239,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 344
     y: 480
     text: 21°
-    font: Inter
-    size: 150
+    fontFamily: Inter
+    fontSize: 150
     weight: 300
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Temperature
   as: temp
 - command: text.add
@@ -235,10 +251,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 856
     y: 480
     text: H 24°  L 15°
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: right
     name: High Low
 - command: shape.add
@@ -250,8 +267,9 @@ style. The weather content on top is type and simple shapes; the big temperature
     to:
       - 850
       - 530
-    weight: 1
-    fill: "#ffffff"
+    strokeWidth: 1
+    fill:
+      rgb: "#ffffff"
     name: Divider
   as: divider
 - command: layer.setProps
@@ -263,10 +281,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 400
     y: 580
     text: Wed
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: center
     name: Day 1
 - command: text.add
@@ -274,10 +293,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 500
     y: 580
     text: Thu
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: center
     name: Day 2
 - command: text.add
@@ -285,10 +305,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 600
     y: 580
     text: Fri
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: center
     name: Day 3
 - command: text.add
@@ -296,10 +317,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 700
     y: 580
     text: Sat
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: center
     name: Day 4
 - command: text.add
@@ -307,73 +329,80 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 800
     y: 580
     text: Sun
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 500
-    color: "#e4ddff"
+    color:
+      rgb: "#e4ddff"
     align: center
     name: Day 5
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 388
-      - 598
-      - 24
-      - 24
-    fill: "#ffd25e"
+    frame:
+      x: 388
+      y: 598
+      width: 24
+      height: 24
+    fill:
+      rgb: "#ffd25e"
     name: Icon 1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 482
-      - 602
-      - 36
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 482
+      y: 602
+      width: 36
+      height: 18
     radii: 9
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Icon 2
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 582
-      - 602
-      - 36
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 582
+      y: 602
+      width: 36
+      height: 18
     radii: 9
-    fill: "#cfd8ff"
+    fill:
+      rgb: "#cfd8ff"
     name: Icon 3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 688
-      - 598
-      - 24
-      - 24
-    fill: "#ffd25e"
+    frame:
+      x: 688
+      y: 598
+      width: 24
+      height: 24
+    fill:
+      rgb: "#ffd25e"
     name: Icon 4
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 788
-      - 598
-      - 24
-      - 24
-    fill: "#ffd25e"
+    frame:
+      x: 788
+      y: 598
+      width: 24
+      height: 24
+    fill:
+      rgb: "#ffd25e"
     name: Icon 5
 - command: text.add
   params:
     x: 400
     y: 664
     text: 23°
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Temp 1
 - command: text.add
@@ -381,10 +410,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 500
     y: 664
     text: 19°
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Temp 2
 - command: text.add
@@ -392,10 +422,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 600
     y: 664
     text: 16°
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Temp 3
 - command: text.add
@@ -403,10 +434,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 700
     y: 664
     text: 20°
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Temp 4
 - command: text.add
@@ -414,10 +446,11 @@ style. The weather content on top is type and simple shapes; the big temperature
     x: 800
     y: 664
     text: 25°
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Temp 5
 - command: text.info

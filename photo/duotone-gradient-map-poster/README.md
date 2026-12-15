@@ -12,7 +12,7 @@ A palm-and-sun scene mapped to a two-color indigo and coral duotone with a Gradi
 | Document | [duotone-gradient-map-poster.psd](duotone-gradient-map-poster.psd) (6.9 MB) |
 | Contents | 1100 × 1500 px; 16 layers; 4 type layers; 6 shape layers; 1 adjustment layer; 1 fill layer; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.type.point-text`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 28 commands in 409 ms |
+| Built by | `kition-photo`: 28 commands in 7471 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
 ## Checks
 
 - `inspect.layers`: `{"count":16}`
-- `inspect.layers.3`: `{"name":"Headline","kind":"Type","text":{"text":"NIGHT SWIM"}}`
-- `inspect.layers.4`: `{"name":"Duotone Map","kind":"Adjustment","adjustmentKind":"gradientMap","adjustmentParams":{"stops":[[0,"#1d1150"],[0.5,"#b2307a"],[1,"#ffb38a"]]}}`
-- `inspect.layers.5`: `{"name":"Flare","blend":"Screen"}`
+- `inspect.layers.3`: `{"name":"Headline","kind":"text","text":{"text":"NIGHT SWIM"}}`
+- `inspect.layers.4`: `{"name":"Duotone Map","kind":"adjustment","adjustmentKind":"gradientMap","adjustmentParams":{"stops":[[0,{"rgb":"#1D1150"}],[0.5,{"rgb":"#B2307A"}],[1,{"rgb":"#FFB38A"}]]}}`
+- `inspect.layers.5`: `{"name":"Flare","blend":"screen"}`
 - `inspect.layers.8`: `{"name":"Sun Stripe 4","clipped":true}`
-- `inspect.layers.12`: `{"name":"Sun","kind":"Shape","clipped":false}`
+- `inspect.layers.12`: `{"name":"Sun","kind":"shape","clipped":false}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -43,8 +43,10 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#202020"
-    background: "#9a9a9a"
+    foreground:
+      rgb: "#202020"
+    background:
+      rgb: "#9a9a9a"
 - command: filter.render.clouds
   params:
     seed: 5
@@ -59,12 +61,12 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     style: radial
     stops:
       - - 0
-        - "#ffffff"
+        - rgb: "#ffffff"
       - - 1
-        - "#ffffff"
-    transparency:
+        - rgb: "#ffffff"
+    opacityStops:
       - - 0
-        - 85
+        - 0.85
       - - 1
         - 0
   as: glow
@@ -75,30 +77,31 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 330
-      - 420
-      - 460
-      - 460
+    frame:
+      x: 330
+      y: 420
+      width: 460
+      height: 460
     fill:
       gradient:
         stops:
           - - 0
-            - "#ffffff"
+            - rgb: "#ffffff"
           - - 1
-            - "#d8d8d8"
-        angle: 90
+            - rgb: "#d8d8d8"
+        angle: -90
     name: Sun
   as: sun
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 330
-      - 700
-      - 460
-      - 10
-    fill: "#6a6a6a"
+    kind: rectangle
+    frame:
+      x: 330
+      y: 700
+      width: 460
+      height: 10
+    fill:
+      rgb: "#6a6a6a"
     name: Sun Stripe 1
   as: stripe1
 - command: layer.addClippingMask
@@ -106,13 +109,14 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     layer: $stripe1.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 330
-      - 740
-      - 460
-      - 14
-    fill: "#6a6a6a"
+    kind: rectangle
+    frame:
+      x: 330
+      y: 740
+      width: 460
+      height: 14
+    fill:
+      rgb: "#6a6a6a"
     name: Sun Stripe 2
   as: stripe2
 - command: layer.addClippingMask
@@ -120,13 +124,14 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     layer: $stripe2.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 330
-      - 784
-      - 460
-      - 18
-    fill: "#6a6a6a"
+    kind: rectangle
+    frame:
+      x: 330
+      y: 784
+      width: 460
+      height: 18
+    fill:
+      rgb: "#6a6a6a"
     name: Sun Stripe 3
   as: stripe3
 - command: layer.addClippingMask
@@ -134,13 +139,14 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     layer: $stripe3.layer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 330
-      - 832
-      - 460
-      - 24
-    fill: "#6a6a6a"
+    kind: rectangle
+    frame:
+      x: 330
+      y: 832
+      width: 460
+      height: 24
+    fill:
+      rgb: "#6a6a6a"
     name: Sun Stripe 4
   as: stripe4
 - command: layer.addClippingMask
@@ -150,7 +156,8 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
   params:
     kind: path
     name: Hill
-    fill: "#0c0c0c"
+    fill:
+      rgb: "#0c0c0c"
     path:
       subpaths:
         - knots:
@@ -190,9 +197,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     y: 0.65
     size: 0.58
     seed: 4
-    leavesColor: "#101010"
+    leavesColor:
+      rgb: "#101010"
     customBranchColor: true
-    branchesColor: "#101010"
+    branchesColor:
+      rgb: "#101010"
     flatShading: true
 - command: filter.render.tree
   params:
@@ -201,9 +210,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     y: 0.64
     size: 0.46
     seed: 8
-    leavesColor: "#101010"
+    leavesColor:
+      rgb: "#101010"
     customBranchColor: true
-    branchesColor: "#101010"
+    branchesColor:
+      rgb: "#101010"
     flatShading: true
 - command: layer.new.layer
   params:
@@ -212,7 +223,8 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
 - command: edit.fill
   params:
     contents: color
-    color: "#000000"
+    color:
+      rgb: "#000000"
 - command: filter.render.lensFlare
   params:
     centerX: 0.6
@@ -222,16 +234,16 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
 - command: layer.setProps
   params:
     layer: $flare.layer
-    blend: Screen
+    blend: screen
 - command: layer.newAdjustmentLayer.gradientMap
   params:
     stops:
       - - 0
-        - "#1d1150"
+        - rgb: "#1d1150"
       - - 0.5
-        - "#b2307a"
+        - rgb: "#b2307a"
       - - 1
-        - "#ffb38a"
+        - rgb: "#ffb38a"
   as: map
 - command: layer.renameLayer
   params:
@@ -242,11 +254,12 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     x: 550
     y: 230
     text: NIGHT SWIM
-    font: Bricolage Grotesque
-    size: 168
+    fontFamily: Bricolage Grotesque
+    fontSize: 168
     weight: 800
     tracking: -20
-    color: "#ffb38a"
+    color:
+      rgb: "#ffb38a"
     align: center
     name: Headline
 - command: text.add
@@ -254,10 +267,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     x: 550
     y: 300
     text: a summer set by the Harbor Collective
-    font: Bricolage Grotesque
-    size: 40
+    fontFamily: Bricolage Grotesque
+    fontSize: 40
     weight: 500
-    color: "#ffd9c4"
+    color:
+      rgb: "#ffd9c4"
     align: center
     name: Tagline
 - command: text.add
@@ -265,10 +279,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     x: 550
     y: 1290
     text: AUG 21 · PIER 9 STAGE
-    font: Bricolage Grotesque
-    size: 64
+    fontFamily: Bricolage Grotesque
+    fontSize: 64
     weight: 700
-    color: "#ffb38a"
+    color:
+      rgb: "#ffb38a"
     align: center
     name: Date
 - command: text.add
@@ -276,10 +291,11 @@ sits above the map, so it keeps its own colors, picked from the same two ends.
     x: 550
     y: 1370
     text: doors 19:00  ·  free entry  ·  all ages
-    font: Bricolage Grotesque
-    size: 34
+    fontFamily: Bricolage Grotesque
+    fontSize: 34
     weight: 400
-    color: "#e7a8c3"
+    color:
+      rgb: "#e7a8c3"
     align: center
     name: Details
 ```

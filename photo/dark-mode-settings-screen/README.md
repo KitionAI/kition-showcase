@@ -12,7 +12,7 @@ A dark-theme phone settings screen at 375 × 812 pt (@2x), with grouped list car
 | Document | [dark-mode-settings-screen.psd](dark-mode-settings-screen.psd) (753 KB) |
 | Contents | 750 × 1624 px; 65 layers; 20 type layers; 43 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.point-text` |
-| Built by | `kition-photo`: 71 commands in 82 ms |
+| Built by | `kition-photo`: 71 commands in 1355 ms |
 
 ## About
 
@@ -23,11 +23,11 @@ laid out on a 104 px rhythm.
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Dark appearance Toggle","kind":"Shape","effects":{"items":[{"enabled":true,"key":"outerGlow","kind":"Outer Glow"}]}}}`
-- `inspect.layers`: `{"any":{"name":"Airplane mode Toggle","kind":"Shape","effects":{"exists":false}}}`
-- `inspect.layers`: `{"any":{"name":"Wi-Fi Value","kind":"Type","text":{"text":"Home-5G"}}}`
-- `results.t2.fill`: `"#34d399"`
-- `results.t1.fill`: `"#3a3e4a"`
+- `inspect.layers`: `{"any":{"name":"Dark appearance Toggle","kind":"shape","effects":{"items":[{"hidden":false,"kind":"outerGlow"}]}}}`
+- `inspect.layers`: `{"any":{"name":"Airplane mode Toggle","kind":"shape","effects":{"exists":false}}}`
+- `inspect.layers`: `{"any":{"name":"Wi-Fi Value","kind":"text","text":{"text":"Home-5G"}}}`
+- `results.t2.fill`: `{"rgb":"#34D399"}`
+- `results.t1.fill`: `{"rgb":"#3A3E4A"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,7 +38,8 @@ laid out on a 104 px rhythm.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#0e0f13"
+    color:
+      rgb: "#0e0f13"
   as: screen
 - command: layer.setProps
   params:
@@ -49,69 +50,75 @@ laid out on a 104 px rhythm.
     x: 64
     y: 70
     text: 10:24
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 600
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Clock
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 626
-      - 48
-      - 52
-      - 26
+    kind: roundedRectangle
+    frame:
+      x: 626
+      y: 48
+      width: 52
+      height: 26
     radii: 7
     fill: null
     stroke:
       width: 3
-      color: "#f2f3f7"
+      paint:
+        rgb: "#f2f3f7"
     name: Battery
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 631
-      - 53
-      - 26
-      - 16
+    kind: roundedRectangle
+    frame:
+      x: 631
+      y: 53
+      width: 26
+      height: 16
     radii: 3
-    fill: "#34d399"
+    fill:
+      rgb: "#34d399"
     name: Battery Level
 - command: text.add
   params:
     x: 48
     y: 210
     text: Settings
-    font: Inter
-    size: 68
+    fontFamily: Inter
+    fontSize: 68
     weight: 700
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Title
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 40
-      - 250
-      - 670
-      - 76
+    kind: roundedRectangle
+    frame:
+      x: 40
+      y: 250
+      width: 670
+      height: 76
     radii: 20
-    fill: "#1b1d24"
+    fill:
+      rgb: "#1b1d24"
     name: Search Field
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 70
-      - 274
-      - 24
-      - 24
+    frame:
+      x: 70
+      y: 274
+      width: 24
+      height: 24
     fill: null
     stroke:
       width: 4
-      color: "#9096a6"
+      paint:
+        rgb: "#9096a6"
     name: Search Icon
   as: si
 - command: shape.add
@@ -123,56 +130,60 @@ laid out on a 104 px rhythm.
     to:
       - 102
       - 306
-    weight: 4
-    fill: "#9096a6"
+    strokeWidth: 4
+    fill:
+      rgb: "#9096a6"
     addTo: $si.layer
-    op: combine
+    operation: combine
 - command: text.add
   params:
     x: 120
     y: 299
     text: Search
-    font: Inter
-    size: 30
-    color: "#9096a6"
+    fontFamily: Inter
+    fontSize: 30
+    color:
+      rgb: "#9096a6"
     name: Search Placeholder
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 40
-      - 360
-      - 670
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 40
+      y: 360
+      width: 670
+      height: 150
     radii: 28
-    fill: "#1b1d24"
+    fill:
+      rgb: "#1b1d24"
     name: Profile Card
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 72
-      - 389
-      - 92
-      - 92
+    frame:
+      x: 72
+      y: 389
+      width: 92
+      height: 92
     fill:
       gradient:
         stops:
           - - 0
-            - "#f97316"
+            - rgb: "#f97316"
           - - 1
-            - "#ec4899"
-        angle: 135
+            - rgb: "#ec4899"
+        angle: -135
     name: Avatar
 - command: text.add
   params:
     x: 118
     y: 448
     text: JM
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Avatar Initials
 - command: text.add
@@ -180,19 +191,21 @@ laid out on a 104 px rhythm.
     x: 190
     y: 428
     text: Jun Moreau
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 600
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Profile Name
 - command: text.add
   params:
     x: 190
     y: 468
     text: Account, sync and backups
-    font: Inter
-    size: 26
-    color: "#9096a6"
+    fontFamily: Inter
+    fontSize: 26
+    color:
+      rgb: "#9096a6"
     name: Profile Detail
 - command: shape.add
   params:
@@ -200,7 +213,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Profile Chevron
@@ -219,85 +233,93 @@ laid out on a 104 px rhythm.
     x: 64
     y: 560
     text: GENERAL
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     weight: 600
     tracking: 80
-    color: "#9096a6"
+    color:
+      rgb: "#9096a6"
     name: Section GENERAL
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 40
-      - 582
-      - 670
-      - 416
+    kind: roundedRectangle
+    frame:
+      x: 40
+      y: 582
+      width: 670
+      height: 416
     radii: 28
-    fill: "#1b1d24"
+    fill:
+      rgb: "#1b1d24"
     name: Card GENERAL
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 608
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 608
+      width: 52
+      height: 52
     radii: 14
-    fill: "#f59e0b"
+    fill:
+      rgb: "#f59e0b"
     name: Airplane mode Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 624
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 624
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Airplane mode Glyph
 - command: text.add
   params:
     x: 144
     y: 645
     text: Airplane mode
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Airplane mode Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 584
-      - 611
-      - 94
-      - 46
+    kind: roundedRectangle
+    frame:
+      x: 584
+      y: 611
+      width: 94
+      height: 46
     radii: 23
-    fill: "#3a3e4a"
+    fill:
+      rgb: "#3a3e4a"
     name: Airplane mode Toggle
   as: t1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 588
-      - 615
-      - 38
-      - 38
-    fill: "#ffffff"
+    frame:
+      x: 588
+      y: 615
+      width: 38
+      height: 38
+    fill:
+      rgb: "#ffffff"
     name: Airplane mode Knob
   as: k1
 - command: layer.layerStyle.dropShadow
   params:
     layer: $k1.layer
-    color: "#000000"
-    opacity: 35
+    color:
+      rgb: "#000000"
+    opacity: 0.35
     distance: 2
     size: 6
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: line
@@ -307,48 +329,53 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 686
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Airplane mode Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 712
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 712
+      width: 52
+      height: 52
     radii: 14
-    fill: "#3b82f6"
+    fill:
+      rgb: "#3b82f6"
     name: Wi-Fi Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 728
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 728
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Wi-Fi Glyph
 - command: text.add
   params:
     x: 144
     y: 749
     text: Wi-Fi
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Wi-Fi Label
 - command: text.add
   params:
     x: 650
     y: 748
     text: Home-5G
-    font: Inter
-    size: 28
-    color: "#9096a6"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#9096a6"
     align: right
     name: Wi-Fi Value
 - command: shape.add
@@ -357,7 +384,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Wi-Fi Chevron
@@ -380,48 +408,53 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 790
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Wi-Fi Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 816
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 816
+      width: 52
+      height: 52
     radii: 14
-    fill: "#3b82f6"
+    fill:
+      rgb: "#3b82f6"
     name: Bluetooth Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 832
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 832
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Bluetooth Glyph
 - command: text.add
   params:
     x: 144
     y: 853
     text: Bluetooth
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Bluetooth Label
 - command: text.add
   params:
     x: 650
     y: 852
     text: On
-    font: Inter
-    size: 28
-    color: "#9096a6"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#9096a6"
     align: right
     name: Bluetooth Value
 - command: shape.add
@@ -430,7 +463,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Bluetooth Chevron
@@ -453,39 +487,43 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 894
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Bluetooth Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 920
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 920
+      width: 52
+      height: 52
     radii: 14
-    fill: "#22c55e"
+    fill:
+      rgb: "#22c55e"
     name: Mobile data Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 936
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 936
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Mobile data Glyph
 - command: text.add
   params:
     x: 144
     y: 957
     text: Mobile data
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Mobile data Label
 - command: shape.add
   params:
@@ -493,7 +531,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Mobile data Chevron
@@ -512,90 +551,99 @@ laid out on a 104 px rhythm.
     x: 64
     y: 1068
     text: DISPLAY & SOUND
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     weight: 600
     tracking: 80
-    color: "#9096a6"
+    color:
+      rgb: "#9096a6"
     name: Section DISPLAY & SOUND
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 40
-      - 1090
-      - 670
-      - 416
+    kind: roundedRectangle
+    frame:
+      x: 40
+      y: 1090
+      width: 670
+      height: 416
     radii: 28
-    fill: "#1b1d24"
+    fill:
+      rgb: "#1b1d24"
     name: Card DISPLAY & SOUND
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 1116
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 1116
+      width: 52
+      height: 52
     radii: 14
-    fill: "#6366f1"
+    fill:
+      rgb: "#6366f1"
     name: Dark appearance Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 1132
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 1132
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Dark appearance Glyph
 - command: text.add
   params:
     x: 144
     y: 1153
     text: Dark appearance
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Dark appearance Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 584
-      - 1119
-      - 94
-      - 46
+    kind: roundedRectangle
+    frame:
+      x: 584
+      y: 1119
+      width: 94
+      height: 46
     radii: 23
-    fill: "#34d399"
+    fill:
+      rgb: "#34d399"
     name: Dark appearance Toggle
   as: t2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 636
-      - 1123
-      - 38
-      - 38
-    fill: "#ffffff"
+    frame:
+      x: 636
+      y: 1123
+      width: 38
+      height: 38
+    fill:
+      rgb: "#ffffff"
     name: Dark appearance Knob
   as: k2
 - command: layer.layerStyle.dropShadow
   params:
     layer: $k2.layer
-    color: "#000000"
-    opacity: 35
+    color:
+      rgb: "#000000"
+    opacity: 0.35
     distance: 2
     size: 6
-    angle: 90
+    angle: -90
 - command: layer.layerStyle.outerGlow
   params:
     layer: $t2.layer
-    color: "#34d399"
-    opacity: 35
+    color:
+      rgb: "#34d399"
+    opacity: 0.35
     size: 14
 - command: shape.add
   params:
@@ -606,48 +654,53 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 1194
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Dark appearance Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 1220
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 1220
+      width: 52
+      height: 52
     radii: 14
-    fill: "#8b5cf6"
+    fill:
+      rgb: "#8b5cf6"
     name: Text size Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 1236
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 1236
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Text size Glyph
 - command: text.add
   params:
     x: 144
     y: 1257
     text: Text size
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Text size Label
 - command: text.add
   params:
     x: 650
     y: 1256
     text: Large
-    font: Inter
-    size: 28
-    color: "#9096a6"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#9096a6"
     align: right
     name: Text size Value
 - command: shape.add
@@ -656,7 +709,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Text size Chevron
@@ -679,39 +733,43 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 1298
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Text size Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 1324
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 1324
+      width: 52
+      height: 52
     radii: 14
-    fill: "#ef4444"
+    fill:
+      rgb: "#ef4444"
     name: Sounds & haptics Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 1340
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 1340
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Sounds & haptics Glyph
 - command: text.add
   params:
     x: 144
     y: 1361
     text: Sounds & haptics
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Sounds & haptics Label
 - command: shape.add
   params:
@@ -719,7 +777,8 @@ laid out on a 104 px rhythm.
     fill: null
     stroke:
       width: 4
-      color: "#5c6170"
+      paint:
+        rgb: "#5c6170"
       cap: round
       join: round
     name: Sounds & haptics Chevron
@@ -742,97 +801,107 @@ laid out on a 104 px rhythm.
     to:
       - 710
       - 1402
-    weight: 2
-    fill: "#2a2d36"
+    strokeWidth: 2
+    fill:
+      rgb: "#2a2d36"
     name: Sounds & haptics Separator
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 68
-      - 1428
-      - 52
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 68
+      y: 1428
+      width: 52
+      height: 52
     radii: 14
-    fill: "#6366f1"
+    fill:
+      rgb: "#6366f1"
     name: Focus schedule Icon
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 84
-      - 1444
-      - 20
-      - 20
-    fill: "#ffffff"
+    frame:
+      x: 84
+      y: 1444
+      width: 20
+      height: 20
+    fill:
+      rgb: "#ffffff"
     name: Focus schedule Glyph
 - command: text.add
   params:
     x: 144
     y: 1465
     text: Focus schedule
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 500
-    color: "#f2f3f7"
+    color:
+      rgb: "#f2f3f7"
     name: Focus schedule Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 584
-      - 1431
-      - 94
-      - 46
+    kind: roundedRectangle
+    frame:
+      x: 584
+      y: 1431
+      width: 94
+      height: 46
     radii: 23
-    fill: "#34d399"
+    fill:
+      rgb: "#34d399"
     name: Focus schedule Toggle
   as: t3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 636
-      - 1435
-      - 38
-      - 38
-    fill: "#ffffff"
+    frame:
+      x: 636
+      y: 1435
+      width: 38
+      height: 38
+    fill:
+      rgb: "#ffffff"
     name: Focus schedule Knob
   as: k3
 - command: layer.layerStyle.dropShadow
   params:
     layer: $k3.layer
-    color: "#000000"
-    opacity: 35
+    color:
+      rgb: "#000000"
+    opacity: 0.35
     distance: 2
     size: 6
-    angle: 90
+    angle: -90
 - command: layer.layerStyle.outerGlow
   params:
     layer: $t3.layer
-    color: "#34d399"
-    opacity: 35
+    color:
+      rgb: "#34d399"
+    opacity: 0.35
     size: 14
 - command: text.add
   params:
     x: 375
     y: 1532
     text: Version 4.2 (1180)
-    font: Inter
-    size: 24
-    color: "#5c6170"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#5c6170"
     align: center
     name: Version
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 241
-      - 1584
-      - 268
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 241
+      y: 1584
+      width: 268
+      height: 10
     radii: 5
-    fill: "#f2f3f7"
+    fill:
+      rgb: "#f2f3f7"
     name: Home Indicator
 ```
 

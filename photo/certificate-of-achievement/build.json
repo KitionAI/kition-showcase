@@ -13,7 +13,7 @@
   "document": {
     "name": "certificate-of-achievement.psd",
     "bytes": 1619462,
-    "sha256": "237b32df96367ade150445df480400f1d747f50dc25f05e6b9469e995768db5d"
+    "sha256": "b5b41352c19961fd19972e5b28af3426f5979f9f342fcd263d63bf7611edd29f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 10
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 26
         }
       },
@@ -56,5 +60,5 @@
       }
     }
   ],
-  "built_ms": 113
+  "built_ms": 962
 }

@@ -13,28 +13,28 @@ description: |
 document: { name: night-walk-poem-card.psd, width: 900, height: 1200 }
 fonts: [lora/Lora-Variable.ttf, inter/Inter-Variable.ttf]
 steps:
-  - { command: layer.newFillLayer.solidColor, params: { color: "#f3ede1" }, as: paper }
-  - { command: shape.add, params: { kind: rect, rect: [40, 40, 820, 1120], fill: null, stroke: { width: 2, color: "#b9a888" }, name: Frame } }
-  - { command: shape.add, params: { kind: path, name: Far Hill, fill: { gradient: { stops: [[0, "#c9c3b6"], [1, "#f3ede1"]], angle: 270 } }, path: { subpaths: [ { knots: [[42, 930], { anchor: [260, 800], in: [160, 840], out: [330, 770] }, { anchor: [470, 860], in: [400, 820], out: [560, 900] }, { anchor: [700, 790], in: [620, 800], out: [770, 785] }, [858, 840], [858, 1158], [42, 1158]] } ] } } }
-  - { command: shape.add, params: { kind: path, name: Near Hill, fill: { gradient: { stops: [[0, "#6f6a62"], [1, "#e9e2d4"]], angle: 270 } }, path: { subpaths: [ { knots: [[42, 1010], { anchor: [200, 940], in: [120, 960], out: [280, 910] }, { anchor: [420, 990], in: [350, 950], out: [520, 1030] }, { anchor: [858, 960], in: [700, 1000] }, [858, 1158], [42, 1158]] } ] } } }
-  - { command: shape.add, params: { kind: ellipse, rect: [140, 150, 120, 120], fill: "#d8cfbd", name: Moon } }
-  - { command: text.add, params: { x: 140, y: 430, text: Walking Home, font: Lora, weight: 600, size: 64, color: "#2a2723", name: Title } }
-  - { command: text.add, params: { x: 140, y: 476, box: [140, 476, 620, 300], size: 32, font: Lora, leading: 60, color: "#2a2723", name: Poem, text: "Wind moves through the bamboo hill,\nmoonlight rests on the stone bridge.\nFar off, someone is walking home;\none lamp in the window, still awake." }, as: poem }
-  - { command: text.add, params: { x: 770, y: 110, text: "WINTER 2026 · C. R.", font: Inter, size: 18, tracking: 200, color: "#5a534c", orientation: vertical, name: Signature }, as: signature }
-  - { command: shape.add, params: { kind: roundedRect, rect: [742, 376, 56, 56], radii: 5, fill: "#b8322a", name: Seal }, as: seal }
-  - { command: text.add, params: { x: 770, y: 413, text: CR, font: Lora, weight: 700, size: 24, color: "#f6e9e2", align: center, name: Seal Text } }
+  - { command: layer.newFillLayer.solidColor, params: { color: { rgb: "#f3ede1" } }, as: paper }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 40, y: 40, width: 820, height: 1120 }, fill: null, stroke: { width: 2, paint: { rgb: "#b9a888" } }, name: Frame } }
+  - { command: shape.add, params: { kind: path, name: Far Hill, fill: { gradient: { stops: [[0, { rgb: "#c9c3b6" }], [1, { rgb: "#f3ede1" }]], angle: -270 } }, path: { subpaths: [{ knots: [[42, 930], { anchor: [260, 800], in: [160, 840], out: [330, 770] }, { anchor: [470, 860], in: [400, 820], out: [560, 900] }, { anchor: [700, 790], in: [620, 800], out: [770, 785] }, [858, 840], [858, 1158], [42, 1158]] }] } } }
+  - { command: shape.add, params: { kind: path, name: Near Hill, fill: { gradient: { stops: [[0, { rgb: "#6f6a62" }], [1, { rgb: "#e9e2d4" }]], angle: -270 } }, path: { subpaths: [{ knots: [[42, 1010], { anchor: [200, 940], in: [120, 960], out: [280, 910] }, { anchor: [420, 990], in: [350, 950], out: [520, 1030] }, { anchor: [858, 960], in: [700, 1000] }, [858, 1158], [42, 1158]] }] } } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 140, y: 150, width: 120, height: 120 }, fill: { rgb: "#d8cfbd" }, name: Moon } }
+  - { command: text.add, params: { x: 140, y: 430, text: Walking Home, fontFamily: Lora, weight: 600, fontSize: 64, color: { rgb: "#2a2723" }, name: Title } }
+  - { command: text.add, params: { x: 140, y: 476, frame: { x: 140, y: 476, width: 620, height: 300 }, fontSize: 32, fontFamily: Lora, leading: 60, color: { rgb: "#2a2723" }, name: Poem, text: "Wind moves through the bamboo hill,\nmoonlight rests on the stone bridge.\nFar off, someone is walking home;\none lamp in the window, still awake." }, as: poem }
+  - { command: text.add, params: { x: 770, y: 110, text: "WINTER 2026 · C. R.", fontFamily: Inter, fontSize: 18, tracking: 200, color: { rgb: "#5a534c" }, orientation: vertical, name: Signature }, as: signature }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 742, y: 376, width: 56, height: 56 }, radii: 5, fill: { rgb: "#b8322a" }, name: Seal }, as: seal }
+  - { command: text.add, params: { x: 770, y: 413, text: CR, fontFamily: Lora, weight: 700, fontSize: 24, color: { rgb: "#f6e9e2" }, align: center, name: Seal Text } }
   - { command: text.info, params: { layer: $poem.layer }, as: poemInfo }
   - { command: text.info, params: { layer: $signature.layer }, as: signatureInfo }
 expected:
   - actual: inspect
     values:
-      layers: { count: 11, any: { name: Title, kind: Type, text: { text: Walking Home, font: Lora } } }
-      layers.0: { name: Seal Text, kind: Type }
+      layers: { count: 11, any: { name: Title, kind: text, text: { text: Walking Home, fontFamily: Lora } } }
+      layers.0: { name: Seal Text, kind: text }
   - actual: results
     values:
-      signatureInfo.orientation: Vertical
-      poemInfo.orientation: Horizontal
+      signatureInfo.orientation: vertical
+      poemInfo.orientation: horizontal
       poemInfo.text: { contains: "one lamp in the window, still awake." }
-      poemInfo.shape.Box: { width: 620, height: 300 }
+      poemInfo.shape: { kind: box, width: 620, height: 300 }
 diagnostics: []
 since: "2026-11-09"

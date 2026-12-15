@@ -12,7 +12,7 @@ A formal landscape certificate with a navy frame, a guilloche rosette watermark,
 | Document | [certificate-of-achievement.psd](certificate-of-achievement.psd) (1.5 MB) |
 | Contents | 1414 × 1000 px; 26 layers; 10 type layers; 10 shape layers; 1 fill layer; 4 groups; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.type.point-text`, `photo.type.text`, `photo.layer.manage`, `photo.layer.basics` |
-| Built by | `kition-photo`: 36 commands in 113 ms |
+| Built by | `kition-photo`: 36 commands in 962 ms |
 
 ## About
 
@@ -25,15 +25,15 @@ and the citation is centred paragraph text.
 ## Checks
 
 - `inspect.layers`: `{"count":7}`
-- `inspect.layers.0`: `{"name":"Seal","kind":"Group","children":{"count":4}}`
-- `inspect.layers.0.children.2`: `{"name":"Seal Star","effects":{"items":{"count":2,"any":{"key":"bevelEmboss"}}}}`
-- `inspect.layers.1`: `{"name":"Signatures","kind":"Group","children":{"count":6}}`
-- `inspect.layers.2`: `{"name":"Wording","kind":"Group","children":{"count":6,"any":{"name":"Recipient","text":{"text":"Jordan Ellery","font":"Lora"}}}}`
-- `inspect.layers.3`: `{"name":"Frame","kind":"Group","children":{"count":3}}`
-- `inspect.layers.3.children.2`: `{"name":"Frame Band","shape":{"fill":"#1c2b4a"}}`
-- `inspect.layers.3.children.1`: `{"name":"Keyline","shape":{"kind":"rect","fill":null,"stroke":{"fill":"#b8923f","width":2}}}`
-- `inspect.layers.4`: `{"name":"Rosette","kind":"Shape","opacity":{"approx":0.22,"tol":0.01},"shape":{"fill":null,"stroke":{"fill":"#c9a95c"}}}`
-- `inspect.layers.5`: `{"name":"Paper","kind":"Fill","fillContent":"#fbf8f1"}`
+- `inspect.layers.0`: `{"name":"Seal","kind":"group","children":{"count":4}}`
+- `inspect.layers.0.children.2`: `{"name":"Seal Star","effects":{"items":{"count":2,"any":{"kind":"bevelEmboss"}}}}`
+- `inspect.layers.1`: `{"name":"Signatures","kind":"group","children":{"count":6}}`
+- `inspect.layers.2`: `{"name":"Wording","kind":"group","children":{"count":6,"any":{"name":"Recipient","text":{"text":"Jordan Ellery","fontFamily":"Lora"}}}}`
+- `inspect.layers.3`: `{"name":"Frame","kind":"group","children":{"count":3}}`
+- `inspect.layers.3.children.2`: `{"name":"Frame Band","shape":{"fill":{"rgb":"#1C2B4A"}}}`
+- `inspect.layers.3.children.1`: `{"name":"Keyline","shape":{"kind":"rectangle","fill":{"exists":false},"stroke":{"paint":{"rgb":"#B8923F"},"width":2}}}`
+- `inspect.layers.4`: `{"name":"Rosette","kind":"shape","opacity":{"approx":0.22,"tol":0.01},"shape":{"fill":{"exists":false},"stroke":{"paint":{"rgb":"#C9A95C"}}}}`
+- `inspect.layers.5`: `{"name":"Paper","kind":"fill","fillContent":{"rgb":"#FBF8F1"}}`
 - `results.rosette.path.subpaths`: `{"count":24}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -45,7 +45,8 @@ and the citation is centred paragraph text.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#fbf8f1"
+    color:
+      rgb: "#fbf8f1"
   as: paper
 - command: layer.setProps
   params:
@@ -971,7 +972,8 @@ and the citation is centred paragraph text.
     fill: null
     stroke:
       width: 1.5
-      color: "#c9a95c"
+      paint:
+        rgb: "#c9a95c"
     name: Rosette
   as: rosette
 - command: layer.setProps
@@ -984,79 +986,82 @@ and the citation is centred paragraph text.
   as: frame
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 30
-      - 30
-      - 1354
-      - 940
-    fill: "#1c2b4a"
+    kind: rectangle
+    frame:
+      x: 30
+      y: 30
+      width: 1354
+      height: 940
+    fill:
+      rgb: "#1c2b4a"
     name: Frame Band
   as: band
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 58
-      - 58
-      - 1298
-      - 884
+    kind: rectangle
+    frame:
+      x: 58
+      y: 58
+      width: 1298
+      height: 884
     addTo: $band.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 74
-      - 74
-      - 1266
-      - 852
+    kind: rectangle
+    frame:
+      x: 74
+      y: 74
+      width: 1266
+      height: 852
     fill: null
     stroke:
       width: 2
-      color: "#b8923f"
+      paint:
+        rgb: "#b8923f"
     name: Keyline
   as: keyline
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 60
-      - 60
-      - 28
-      - 28
+    frame:
+      x: 60
+      y: 60
+      width: 28
+      height: 28
     sides: 4
-    fill: "#b8923f"
+    fill:
+      rgb: "#b8923f"
     name: Corner Diamonds
   as: corners
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 1326
-      - 60
-      - 28
-      - 28
+    frame:
+      x: 1326
+      y: 60
+      width: 28
+      height: 28
     sides: 4
     addTo: $corners.layer
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 60
-      - 912
-      - 28
-      - 28
+    frame:
+      x: 60
+      y: 912
+      width: 28
+      height: 28
     sides: 4
     addTo: $corners.layer
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 1326
-      - 912
-      - 28
-      - 28
+    frame:
+      x: 1326
+      y: 912
+      width: 28
+      height: 28
     sides: 4
     addTo: $corners.layer
 - command: layer.new.group
@@ -1066,18 +1071,19 @@ and the citation is centred paragraph text.
 - command: layer.moveTo
   params:
     layer: $words.layer
-    target: $frame.layer
+    referenceLayer: $frame.layer
     position: above
 - command: text.add
   params:
     x: 707
     y: 210
     text: CERTIFICATE
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 80
+    fontSize: 80
     tracking: 250
-    color: "#1c2b4a"
+    color:
+      rgb: "#1c2b4a"
     align: center
     name: Title
   as: w1
@@ -1086,11 +1092,12 @@ and the citation is centred paragraph text.
     x: 707
     y: 262
     text: OF ACHIEVEMENT
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 24
+    fontSize: 24
     tracking: 700
-    color: "#9e7e36"
+    color:
+      rgb: "#9e7e36"
     align: center
     name: Subtitle
   as: w2
@@ -1099,10 +1106,11 @@ and the citation is centred paragraph text.
     x: 707
     y: 362
     text: This certificate is proudly presented to
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 30
-    color: "#4a4f5c"
+    fontSize: 30
+    color:
+      rgb: "#4a4f5c"
     align: center
     name: Presented
   as: w3
@@ -1111,11 +1119,12 @@ and the citation is centred paragraph text.
     x: 707
     y: 478
     text: Jordan Ellery
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 600
-    size: 96
-    color: "#1c2b4a"
+    fontSize: 96
+    color:
+      rgb: "#1c2b4a"
     align: center
     name: Recipient
   as: w4
@@ -1128,22 +1137,24 @@ and the citation is centred paragraph text.
     to:
       - 1007
       - 510
-    weight: 1.5
-    fill: "#b8923f"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#b8923f"
     name: Name Rule
   as: w5
 - command: text.add
   params:
-    box:
-      - 357
-      - 548
-      - 700
-      - 110
+    frame:
+      x: 357
+      y: 548
+      width: 700
+      height: 110
     text: for outstanding leadership of the Riverbend Community Garden, turning an empty lot into a harvest for two hundred neighbours.
-    font: Lora
-    size: 27
+    fontFamily: Lora
+    fontSize: 27
     leading: 40
-    color: "#4a4f5c"
+    color:
+      rgb: "#4a4f5c"
     align: center
     name: Citation
   as: w6
@@ -1154,7 +1165,7 @@ and the citation is centred paragraph text.
 - command: layer.moveTo
   params:
     layer: $sigs.layer
-    target: $words.layer
+    referenceLayer: $words.layer
     position: above
 - command: shape.add
   params:
@@ -1165,8 +1176,9 @@ and the citation is centred paragraph text.
     to:
       - 490
       - 800
-    weight: 1.5
-    fill: "#1c2b4a"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#1c2b4a"
     name: Signature Line Left
   as: s1
 - command: text.add
@@ -1174,10 +1186,11 @@ and the citation is centred paragraph text.
     x: 340
     y: 780
     text: M. Okafor
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 40
-    color: "#33415f"
+    fontSize: 40
+    color:
+      rgb: "#33415f"
     align: center
     name: Signature Left
   as: s2
@@ -1186,11 +1199,12 @@ and the citation is centred paragraph text.
     x: 340
     y: 838
     text: MAYA OKAFOR · BOARD CHAIR
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 200
-    color: "#4a4f5c"
+    color:
+      rgb: "#4a4f5c"
     align: center
     name: Signer Left
   as: s3
@@ -1203,8 +1217,9 @@ and the citation is centred paragraph text.
     to:
       - 1224
       - 800
-    weight: 1.5
-    fill: "#1c2b4a"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#1c2b4a"
     name: Signature Line Right
   as: s4
 - command: text.add
@@ -1212,10 +1227,11 @@ and the citation is centred paragraph text.
     x: 1074
     y: 780
     text: 14 June 2027
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 34
-    color: "#33415f"
+    fontSize: 34
+    color:
+      rgb: "#33415f"
     align: center
     name: Date
   as: s5
@@ -1224,11 +1240,12 @@ and the citation is centred paragraph text.
     x: 1074
     y: 838
     text: DATE AWARDED
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 16
+    fontSize: 16
     tracking: 200
-    color: "#4a4f5c"
+    color:
+      rgb: "#4a4f5c"
     align: center
     name: Date Label
   as: s6
@@ -1239,7 +1256,7 @@ and the citation is centred paragraph text.
 - command: layer.moveTo
   params:
     layer: $seal.layer
-    target: $sigs.layer
+    referenceLayer: $sigs.layer
     position: above
 - command: shape.add
   params:
@@ -1268,47 +1285,52 @@ and the citation is centred paragraph text.
               - 884
             - - 724
               - 900
-    fill: "#1c2b4a"
+    fill:
+      rgb: "#1c2b4a"
     name: Ribbons
   as: ribbons
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 622
-      - 700
-      - 170
-      - 170
+    frame:
+      x: 622
+      y: 700
+      width: 170
+      height: 170
     sides: 32
     starRatio: 0.9
-    fill: "#c9a24c"
+    fill:
+      rgb: "#c9a24c"
     name: Seal Star
   as: star
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $star.layer
-    from: "#a8802e"
-    to: "#f0d68c"
-    angle: 120
+    from:
+      rgb: "#a8802e"
+    to:
+      rgb: "#f0d68c"
+    angle: -120
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $star.layer
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 6
-    depth: 120
+    depth: 1.2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 652
-      - 730
-      - 110
-      - 110
+    frame:
+      x: 652
+      y: 730
+      width: 110
+      height: 110
     fill: null
     stroke:
       width: 2
-      color: "#7a5a1c"
+      paint:
+        rgb: "#7a5a1c"
     name: Seal Ring
   as: ring
 - command: text.add
@@ -1316,10 +1338,11 @@ and the citation is centred paragraph text.
     x: 707
     y: 800
     text: "2027"
-    font: Lora
+    fontFamily: Lora
     weight: 700
-    size: 32
-    color: "#5a3f0e"
+    fontSize: 32
+    color:
+      rgb: "#5a3f0e"
     align: center
     name: Seal Year
   as: year

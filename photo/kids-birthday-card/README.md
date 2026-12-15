@@ -12,7 +12,7 @@ A cheerful seventh-birthday card front with arched headline type, balloons, a bi
 | Document | [kids-birthday-card.psd](kids-birthday-card.psd) (1016 KB) |
 | Contents | 1000 × 1400 px; 23 layers; 4 type layers; 14 shape layers; 1 fill layer; 3 groups; 3 styled layers; 1 mask |
 | Features | `photo.type.text`, `photo.path.shapes`, `photo.layer.styles`, `photo.layer.style-basics`, `photo.layer.manage` |
-| Built by | `kition-photo`: 83 commands in 267 ms |
+| Built by | `kition-photo`: 83 commands in 4369 ms |
 
 ## About
 
@@ -24,14 +24,14 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 ## Checks
 
 - `inspect.layers`: `{"count":10}`
-- `inspect.layers.1`: `{"name":"Headline","kind":"Type","text":{"text":"HAPPY BIRTHDAY"},"effects":{"items":{"count":2,"any":{"key":"stroke"}}}}`
-- `inspect.layers.2`: `{"name":"Age","text":{"text":"7"},"effects":{"items":{"any":{"key":"bevelEmboss"}}}}`
-- `inspect.layers.4`: `{"name":"Badge","kind":"Shape","shape":{"fill":"#ffc93c","stroke":{"fill":"#ffffff","width":10}},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `inspect.layers.7`: `{"name":"Confetti","kind":"Group","children":{"count":5,"all":{"kind":"Shape"}}}`
-- `inspect.layers.7.children.0.shape.fill`: `"#b980f0"`
-- `inspect.layers.7.children.4.shape.fill`: `"#ff5d73"`
-- `inspect.layers.8`: `{"name":"Paper","kind":"Fill","fillContent":"#fff6e6"}`
-- `inspect.layers.5`: `{"name":"Balloon Right","kind":"Group","children":{"count":4}}`
+- `inspect.layers.1`: `{"name":"Headline","kind":"text","text":{"text":"HAPPY BIRTHDAY"},"effects":{"items":{"count":2,"any":{"kind":"stroke"}}}}`
+- `inspect.layers.2`: `{"name":"Age","text":{"text":"7"},"effects":{"items":{"any":{"kind":"bevelEmboss"}}}}`
+- `inspect.layers.4`: `{"name":"Badge","kind":"shape","shape":{"fill":{"rgb":"#FFC93C"},"stroke":{"paint":{"rgb":"#FFFFFF"},"width":10}},"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.7`: `{"name":"Confetti","kind":"group","children":{"count":5,"all":{"kind":"shape"}}}`
+- `inspect.layers.7.children.0.shape.fill`: `{"rgb":"#B980F0"}`
+- `inspect.layers.7.children.4.shape.fill`: `{"rgb":"#FF5D73"}`
+- `inspect.layers.8`: `{"name":"Paper","kind":"fill","fillContent":{"rgb":"#FFF6E6"}}`
+- `inspect.layers.5`: `{"name":"Balloon Right","kind":"group","children":{"count":4}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,7 +42,8 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#fff6e6"
+    color:
+      rgb: "#fff6e6"
   as: paper
 - command: layer.setProps
   params:
@@ -55,12 +56,13 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 800
-      - 943
-      - 19
-      - 19
-    fill: "#ff5d73"
+    frame:
+      x: 800
+      y: 943
+      width: 19
+      height: 19
+    fill:
+      rgb: "#ff5d73"
     name: Confetti 1
   as: conf0
 - command: shape.add
@@ -111,20 +113,20 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 520
-      - 68
-      - 20
-      - 20
+    frame:
+      x: 520
+      y: 68
+      width: 20
+      height: 20
     addTo: $conf0.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 176
-      - 71
-      - 14
-      - 14
+    frame:
+      x: 176
+      y: 71
+      width: 14
+      height: 14
     addTo: $conf0.layer
 - command: shape.add
   params:
@@ -159,42 +161,43 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 882
-      - 109
-      - 18
-      - 18
-    fill: "#ffc93c"
+    frame:
+      x: 882
+      y: 109
+      width: 18
+      height: 18
+    fill:
+      rgb: "#ffc93c"
     name: Confetti 2
   as: conf1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 126
-      - 767
-      - 17
-      - 17
+    frame:
+      x: 126
+      y: 767
+      width: 17
+      height: 17
     addTo: $conf1.layer
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 79
-      - 645
-      - 29
-      - 29
+    frame:
+      x: 79
+      y: 645
+      width: 29
+      height: 29
     sides: 5
     starRatio: 0.5
     addTo: $conf1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 754
-      - 488
-      - 17
-      - 17
+    frame:
+      x: 754
+      y: 488
+      width: 17
+      height: 17
     addTo: $conf1.layer
 - command: shape.add
   params:
@@ -244,11 +247,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 254
-      - 469
-      - 13
-      - 13
+    frame:
+      x: 254
+      y: 469
+      width: 13
+      height: 13
     addTo: $conf1.layer
 - command: shape.add
   params:
@@ -283,20 +286,20 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 427
-      - 1144
-      - 13
-      - 13
+    frame:
+      x: 427
+      y: 1144
+      width: 13
+      height: 13
     addTo: $conf1.layer
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 823
-      - 175
-      - 29
-      - 29
+    frame:
+      x: 823
+      y: 175
+      width: 29
+      height: 29
     sides: 5
     starRatio: 0.5
     addTo: $conf1.layer
@@ -314,7 +317,8 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
               - 528.1
             - - 30.9
               - 519.4
-    fill: "#4d96ff"
+    fill:
+      rgb: "#4d96ff"
     name: Confetti 3
   as: conf2
 - command: shape.add
@@ -350,11 +354,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 333
-      - 1085
-      - 17
-      - 17
+    frame:
+      x: 333
+      y: 1085
+      width: 17
+      height: 17
     addTo: $conf2.layer
 - command: shape.add
   params:
@@ -374,22 +378,22 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 267
-      - 92
-      - 29
-      - 29
+    frame:
+      x: 267
+      y: 92
+      width: 29
+      height: 29
     sides: 5
     starRatio: 0.5
     addTo: $conf2.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 202
-      - 1087
-      - 18
-      - 18
+    frame:
+      x: 202
+      y: 1087
+      width: 18
+      height: 18
     addTo: $conf2.layer
 - command: shape.add
   params:
@@ -409,11 +413,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 898
-      - 834
-      - 15
-      - 15
+    frame:
+      x: 898
+      y: 834
+      width: 15
+      height: 15
     addTo: $conf2.layer
 - command: shape.add
   params:
@@ -478,11 +482,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 826
-      - 108
-      - 17
-      - 17
+    frame:
+      x: 826
+      y: 108
+      width: 17
+      height: 17
     addTo: $conf2.layer
 - command: shape.add
   params:
@@ -498,7 +502,8 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
               - 1369.8
             - - 230.8
               - 1366.5
-    fill: "#6bcb77"
+    fill:
+      rgb: "#6bcb77"
     name: Confetti 4
   as: conf3
 - command: shape.add
@@ -549,11 +554,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 533
-      - 1087
-      - 12
-      - 12
+    frame:
+      x: 533
+      y: 1087
+      width: 12
+      height: 12
     addTo: $conf3.layer
 - command: shape.add
   params:
@@ -603,22 +608,22 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 785
-      - 873
-      - 30
-      - 30
+    frame:
+      x: 785
+      y: 873
+      width: 30
+      height: 30
     sides: 5
     starRatio: 0.5
     addTo: $conf3.layer
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 841
-      - 1356
-      - 23
-      - 23
+    frame:
+      x: 841
+      y: 1356
+      width: 23
+      height: 23
     sides: 5
     starRatio: 0.5
     addTo: $conf3.layer
@@ -640,11 +645,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 163
-      - 481
-      - 19
-      - 19
+    frame:
+      x: 163
+      y: 481
+      width: 19
+      height: 19
     addTo: $conf3.layer
 - command: shape.add
   params:
@@ -675,28 +680,29 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
               - 850.1
             - - 95.5
               - 839.7
-    fill: "#b980f0"
+    fill:
+      rgb: "#b980f0"
     name: Confetti 5
   as: conf4
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 951
-      - 780
-      - 29
-      - 29
+    frame:
+      x: 951
+      y: 780
+      width: 29
+      height: 29
     sides: 5
     starRatio: 0.5
     addTo: $conf4.layer
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 877
-      - 1088
-      - 25
-      - 25
+    frame:
+      x: 877
+      y: 1088
+      width: 25
+      height: 25
     sides: 5
     starRatio: 0.5
     addTo: $conf4.layer
@@ -733,11 +739,11 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 794
-      - 1088
-      - 26
-      - 26
+    frame:
+      x: 794
+      y: 1088
+      width: 26
+      height: 26
     sides: 5
     starRatio: 0.5
     addTo: $conf4.layer
@@ -778,7 +784,7 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: layer.moveTo
   params:
     layer: $bl.layer
-    target: $confetti.layer
+    referenceLayer: $confetti.layer
     position: above
 - command: shape.add
   params:
@@ -817,7 +823,8 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
     fill: null
     stroke:
       width: 3
-      color: "#8a7f72"
+      paint:
+        rgb: "#8a7f72"
       cap: round
     name: String
   as: bl1
@@ -833,29 +840,32 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
               - 806
             - - 205
               - 786
-    fill: "#e0485e"
+    fill:
+      rgb: "#e0485e"
     name: Knot
   as: bl2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 110
-      - 560
-      - 190
-      - 235
-    fill: "#ff5d73"
+    frame:
+      x: 110
+      y: 560
+      width: 190
+      height: 235
+    fill:
+      rgb: "#ff5d73"
     name: Balloon
   as: bl3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 148
-      - 595
-      - 36
-      - 60
-    fill: "#ffffff"
+    frame:
+      x: 148
+      y: 595
+      width: 36
+      height: 60
+    fill:
+      rgb: "#ffffff"
     name: Shine
   as: bl4
 - command: layer.setProps
@@ -869,7 +879,7 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: layer.moveTo
   params:
     layer: $br.layer
-    target: $bl.layer
+    referenceLayer: $bl.layer
     position: above
 - command: shape.add
   params:
@@ -908,7 +918,8 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
     fill: null
     stroke:
       width: 3
-      color: "#8a7f72"
+      paint:
+        rgb: "#8a7f72"
       cap: round
     name: String
   as: br1
@@ -924,29 +935,32 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
               - 766
             - - 805
               - 746
-    fill: "#3a7ee0"
+    fill:
+      rgb: "#3a7ee0"
     name: Knot
   as: br2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 710
-      - 520
-      - 190
-      - 235
-    fill: "#4d96ff"
+    frame:
+      x: 710
+      y: 520
+      width: 190
+      height: 235
+    fill:
+      rgb: "#4d96ff"
     name: Balloon
   as: br3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 748
-      - 555
-      - 36
-      - 60
-    fill: "#ffffff"
+    frame:
+      x: 748
+      y: 555
+      width: 36
+      height: 60
+    fill:
+      rgb: "#ffffff"
     name: Shine
   as: br4
 - command: layer.setProps
@@ -956,40 +970,44 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 320
-      - 560
-      - 360
-      - 360
-    fill: "#ffc93c"
+    frame:
+      x: 320
+      y: 560
+      width: 360
+      height: 360
+    fill:
+      rgb: "#ffc93c"
     stroke:
       width: 10
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
     name: Badge
   as: badge
 - command: layer.moveTo
   params:
     layer: $badge.layer
-    target: $br.layer
+    referenceLayer: $br.layer
     position: above
 - command: layer.layerStyle.dropShadow
   params:
     layer: $badge.layer
-    color: "#c98a00"
-    opacity: 40
+    color:
+      rgb: "#c98a00"
+    opacity: 0.4
     distance: 12
     size: 20
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 500
     y: 650
     text: TODAY YOU ARE
-    font: Inter
+    fontFamily: Inter
     weight: 800
-    size: 24
+    fontSize: 24
     tracking: 250
-    color: "#7a4b00"
+    color:
+      rgb: "#7a4b00"
     align: center
     name: Badge Caption
 - command: text.add
@@ -997,31 +1015,33 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
     x: 500
     y: 860
     text: "7"
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 260
-    color: "#ff5d73"
+    fontSize: 260
+    color:
+      rgb: "#ff5d73"
     align: center
     name: Age
   as: age
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $age.layer
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 8
-    depth: 150
+    depth: 1.5
     soften: 2
 - command: text.add
   params:
     x: 500
     y: 380
     text: HAPPY BIRTHDAY
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 118
+    fontSize: 118
     tracking: -10
-    color: "#ff5d73"
+    color:
+      rgb: "#ff5d73"
     align: center
     name: Headline
   as: headline
@@ -1029,32 +1049,35 @@ highlight and a bezier string; the badge number has a Bevel & Emboss.
   params:
     layer: $headline.layer
     style: arc
-    bend: 28
+    bend: 0.28
 - command: layer.layerStyle.stroke
   params:
     layer: $headline.layer
-    size: 8
+    width: 8
     position: outside
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: layer.layerStyle.dropShadow
   params:
     layer: $headline.layer
     add: true
-    color: "#b03a4c"
-    opacity: 35
+    color:
+      rgb: "#b03a4c"
+    opacity: 0.35
     distance: 8
     size: 10
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 500
     y: 1240
     text: Have the best day, Milo!
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 600
-    size: 64
-    color: "#3a2f5b"
+    fontSize: 64
+    color:
+      rgb: "#3a2f5b"
     align: center
     name: Wish
 ```

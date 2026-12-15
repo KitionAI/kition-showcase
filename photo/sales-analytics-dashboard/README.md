@@ -12,7 +12,7 @@ A store analytics dashboard with KPI tiles, a grouped weekly revenue chart and c
 | Document | [sales-analytics-dashboard.psd](sales-analytics-dashboard.psd) (1.2 MB) |
 | Contents | 1600 × 1000 px; 78 layers; 51 type layers; 25 shape layers; 1 fill layer; 6 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.type.point-text`, `photo.type.styles`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 112 commands in 195 ms |
+| Built by | `kition-photo`: 112 commands in 2973 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Bars This Year","kind":"Shape"}}`
-- `inspect.layers.0`: `{"name":"Channel Bars","kind":"Shape"}`
+- `inspect.layers`: `{"any":{"name":"Bars This Year","kind":"shape"}}`
+- `inspect.layers.0`: `{"name":"Channel Bars","kind":"shape"}`
 - `results.thisYear.path.subpaths`: `{"count":8}`
-- `results.thisYear.fill`: `"#2a78d6"`
+- `results.thisYear.fill`: `{"rgb":"#2A78D6"}`
 - `results.lastYear.path.subpaths`: `{"count":8}`
-- `results.lastYear.fill`: `"#eb6834"`
+- `results.lastYear.fill`: `{"rgb":"#EB6834"}`
 - `results.channels.path.subpaths`: `{"count":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,233 +40,253 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f4f5f7"
+    color:
+      rgb: "#f4f5f7"
   as: page
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 240
-      - 1000
-    fill: "#111827"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 240
+      height: 1000
+    fill:
+      rgb: "#111827"
     name: Sidebar
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 32
-      - 36
-      - 36
-      - 36
+    kind: roundedRectangle
+    frame:
+      x: 32
+      y: 36
+      width: 36
+      height: 36
     radii: 10
     fill:
       gradient:
         stops:
           - - 0
-            - "#2a78d6"
+            - rgb: "#2a78d6"
           - - 1
-            - "#1baf7a"
-        angle: 135
+            - rgb: "#1baf7a"
+        angle: -135
     name: Logo Mark
 - command: text.add
   params:
     x: 82
     y: 63
     text: Tallyhouse
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Logo Word
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 16
-      - 116
-      - 208
-      - 48
+    kind: roundedRectangle
+    frame:
+      x: 16
+      y: 116
+      width: 208
+      height: 48
     radii: 10
-    fill: "#1f2a3d"
+    fill:
+      rgb: "#1f2a3d"
     name: Nav Active
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 129
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 129
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
     name: Nav Icon Overview
 - command: text.add
   params:
     x: 70
     y: 144
     text: Overview
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Nav Overview
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 185
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 185
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#7c8597"
+      paint:
+        rgb: "#7c8597"
     name: Nav Icon Orders
 - command: text.add
   params:
     x: 70
     y: 200
     text: Orders
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 500
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
     name: Nav Orders
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 241
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 241
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#7c8597"
+      paint:
+        rgb: "#7c8597"
     name: Nav Icon Products
 - command: text.add
   params:
     x: 70
     y: 256
     text: Products
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 500
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
     name: Nav Products
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 297
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 297
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#7c8597"
+      paint:
+        rgb: "#7c8597"
     name: Nav Icon Customers
 - command: text.add
   params:
     x: 70
     y: 312
     text: Customers
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 500
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
     name: Nav Customers
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 353
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 353
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#7c8597"
+      paint:
+        rgb: "#7c8597"
     name: Nav Icon Reports
 - command: text.add
   params:
     x: 70
     y: 368
     text: Reports
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 500
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
     name: Nav Reports
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 36
-      - 409
-      - 18
-      - 18
+    kind: roundedRectangle
+    frame:
+      x: 36
+      y: 409
+      width: 18
+      height: 18
     radii: 5
     fill: null
     stroke:
       width: 2
-      color: "#7c8597"
+      paint:
+        rgb: "#7c8597"
     name: Nav Icon Settings
 - command: text.add
   params:
     x: 70
     y: 424
     text: Settings
-    font: Inter
-    size: 17
+    fontFamily: Inter
+    fontSize: 17
     weight: 500
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
     name: Nav Settings
 - command: text.add
   params:
     x: 290
     y: 78
     text: Overview
-    font: Inter
-    size: 32
+    fontFamily: Inter
+    fontSize: 32
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Page Title
 - command: text.add
   params:
     x: 290
     y: 108
     text: Store performance, 1 Sep – 26 Oct
-    font: Inter
-    size: 16
-    color: "#52514e"
+    fontFamily: Inter
+    fontSize: 16
+    color:
+      rgb: "#52514e"
     name: Page Subtitle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1340
-      - 50
-      - 210
-      - 44
+    kind: roundedRectangle
+    frame:
+      x: 1340
+      y: 50
+      width: 210
+      height: 44
     radii: 10
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 1
-      color: "#dcdfe5"
+      paint:
+        rgb: "#dcdfe5"
       align: inside
     name: Range Picker
 - command: text.add
@@ -274,10 +294,11 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1436
     y: 78
     text: Last 8 weeks
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: center
     name: Range Label
 - command: shape.add
@@ -292,57 +313,63 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
               - 67
             - - 1500
               - 74
-    fill: "#0b0b0b"
+    fill:
+      rgb: "#0b0b0b"
     name: Range Chevron
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 290
-      - 140
-      - 300
-      - 140
+    kind: roundedRectangle
+    frame:
+      x: 290
+      y: 140
+      width: 300
+      height: 140
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: KPI Revenue
   as: kpi0
 - command: layer.layerStyle.dropShadow
   params:
     layer: $kpi0.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 314
     y: 178
     text: Revenue
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Revenue Label
 - command: text.add
   params:
     x: 314
     y: 228
     text: $$84.2k
-    font: Inter
-    size: 38
+    fontFamily: Inter
+    fontSize: 38
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: KPI Revenue Value
 - command: text.add
   params:
     x: 314
     y: 260
     text: ▲ 12.4%  vs last period
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Revenue Delta
   as: kd0
 - command: text.setStyle
@@ -351,57 +378,63 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 7
-    color: "#086b08"
+    color:
+      rgb: "#086b08"
     weight: 600
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 610
-      - 140
-      - 300
-      - 140
+    kind: roundedRectangle
+    frame:
+      x: 610
+      y: 140
+      width: 300
+      height: 140
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: KPI Orders
   as: kpi1
 - command: layer.layerStyle.dropShadow
   params:
     layer: $kpi1.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 634
     y: 178
     text: Orders
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Orders Label
 - command: text.add
   params:
     x: 634
     y: 228
     text: 1,284
-    font: Inter
-    size: 38
+    fontFamily: Inter
+    fontSize: 38
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: KPI Orders Value
 - command: text.add
   params:
     x: 634
     y: 260
     text: ▲ 6.1%  vs last period
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Orders Delta
   as: kd1
 - command: text.setStyle
@@ -410,57 +443,63 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 6
-    color: "#086b08"
+    color:
+      rgb: "#086b08"
     weight: 600
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 930
-      - 140
-      - 300
-      - 140
+    kind: roundedRectangle
+    frame:
+      x: 930
+      y: 140
+      width: 300
+      height: 140
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: KPI Avg. order
   as: kpi2
 - command: layer.layerStyle.dropShadow
   params:
     layer: $kpi2.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 954
     y: 178
     text: Avg. order
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Avg. order Label
 - command: text.add
   params:
     x: 954
     y: 228
     text: $$65.60
-    font: Inter
-    size: 38
+    fontFamily: Inter
+    fontSize: 38
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: KPI Avg. order Value
 - command: text.add
   params:
     x: 954
     y: 260
     text: ▲ 5.9%  vs last period
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Avg. order Delta
   as: kd2
 - command: text.setStyle
@@ -469,57 +508,63 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 6
-    color: "#086b08"
+    color:
+      rgb: "#086b08"
     weight: 600
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1250
-      - 140
-      - 300
-      - 140
+    kind: roundedRectangle
+    frame:
+      x: 1250
+      y: 140
+      width: 300
+      height: 140
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: KPI Refund rate
   as: kpi3
 - command: layer.layerStyle.dropShadow
   params:
     layer: $kpi3.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 1274
     y: 178
     text: Refund rate
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Refund rate Label
 - command: text.add
   params:
     x: 1274
     y: 228
     text: 1.8%
-    font: Inter
-    size: 38
+    fontFamily: Inter
+    fontSize: 38
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: KPI Refund rate Value
 - command: text.add
   params:
     x: 1274
     y: 260
     text: ▼ 0.4 pt  lower is better
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 500
-    color: "#52514e"
+    color:
+      rgb: "#52514e"
     name: KPI Refund rate Delta
   as: kd3
 - command: text.setStyle
@@ -528,95 +573,105 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     range:
       - 0
       - 8
-    color: "#086b08"
+    color:
+      rgb: "#086b08"
     weight: 600
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 290
-      - 310
-      - 900
-      - 640
+    kind: roundedRectangle
+    frame:
+      x: 290
+      y: 310
+      width: 900
+      height: 640
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: Revenue Card
   as: chartCard
 - command: layer.layerStyle.dropShadow
   params:
     layer: $chartCard.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 322
     y: 356
     text: Weekly revenue
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Chart Title
 - command: text.add
   params:
     x: 322
     y: 382
     text: Thousands of dollars, this year against last year
-    font: Inter
-    size: 14
-    color: "#52514e"
+    fontFamily: Inter
+    fontSize: 14
+    color:
+      rgb: "#52514e"
     name: Chart Subtitle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 940
-      - 344
-      - 12
-      - 12
+    kind: roundedRectangle
+    frame:
+      x: 940
+      y: 344
+      width: 12
+      height: 12
     radii: 3
-    fill: "#2a78d6"
+    fill:
+      rgb: "#2a78d6"
     name: Legend Swatch This Year
 - command: text.add
   params:
     x: 960
     y: 356
     text: This year
-    font: Inter
-    size: 14
-    color: "#52514e"
+    fontFamily: Inter
+    fontSize: 14
+    color:
+      rgb: "#52514e"
     name: Legend This Year
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1050
-      - 344
-      - 12
-      - 12
+    kind: roundedRectangle
+    frame:
+      x: 1050
+      y: 344
+      width: 12
+      height: 12
     radii: 3
-    fill: "#eb6834"
+    fill:
+      rgb: "#eb6834"
     name: Legend Swatch Last Year
 - command: text.add
   params:
     x: 1070
     y: 356
     text: Last year
-    font: Inter
-    size: 14
-    color: "#52514e"
+    fontFamily: Inter
+    fontSize: 14
+    color:
+      rgb: "#52514e"
     name: Legend Last Year
 - command: text.add
   params:
     x: 356
     y: 885
     text: "0"
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: right
     name: Y Tick 0
 - command: text.add
@@ -624,9 +679,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 356
     y: 738.333
     text: "5"
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: right
     name: Y Tick 5
 - command: text.add
@@ -634,9 +690,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 356
     y: 591.667
     text: "10"
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: right
     name: Y Tick 10
 - command: text.add
@@ -644,9 +701,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 356
     y: 445
     text: "15"
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: right
     name: Y Tick 15
 - command: shape.add
@@ -655,7 +713,8 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     fill: null
     stroke:
       width: 1
-      color: "#ecebe8"
+      paint:
+        rgb: "#ecebe8"
     name: Gridlines
     path:
       subpaths:
@@ -686,17 +745,19 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     to:
       - 1150
       - 880
-    weight: 1
-    fill: "#c9c8c3"
+    strokeWidth: 1
+    fill:
+      rgb: "#c9c8c3"
     name: Baseline
 - command: text.add
   params:
     x: 418.75
     y: 906
     text: W1
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W1
 - command: text.add
@@ -704,9 +765,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 516.25
     y: 906
     text: W2
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W2
 - command: text.add
@@ -714,9 +776,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 613.75
     y: 906
     text: W3
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W3
 - command: text.add
@@ -724,9 +787,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 711.25
     y: 906
     text: W4
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W4
 - command: text.add
@@ -734,9 +798,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 808.75
     y: 906
     text: W5
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W5
 - command: text.add
@@ -744,9 +809,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 906.25
     y: 906
     text: W6
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W6
 - command: text.add
@@ -754,9 +820,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1003.75
     y: 906
     text: W7
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W7
 - command: text.add
@@ -764,322 +831,332 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1101.25
     y: 906
     text: W8
-    font: Inter
-    size: 13
-    color: "#575652"
+    fontFamily: Inter
+    fontSize: 13
+    color:
+      rgb: "#575652"
     align: center
     name: X Tick W8
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 419.75
-      - 668.8
-      - 30
-      - 211.2
+    kind: roundedRectangle
+    frame:
+      x: 419.75
+      y: 668.8
+      width: 30
+      height: 211.2
     radii:
       - 4
       - 4
       - 0
       - 0
-    fill: "#eb6834"
+    fill:
+      rgb: "#eb6834"
     name: Bars Last Year
   as: BarsLastYear
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 517.25
-      - 648.267
-      - 30
-      - 231.733
+    kind: roundedRectangle
+    frame:
+      x: 517.25
+      y: 648.267
+      width: 30
+      height: 231.733
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 614.75
-      - 633.6
-      - 30
-      - 246.4
+    kind: roundedRectangle
+    frame:
+      x: 614.75
+      y: 633.6
+      width: 30
+      height: 246.4
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 712.25
-      - 642.4
-      - 30
-      - 237.6
+    kind: roundedRectangle
+    frame:
+      x: 712.25
+      y: 642.4
+      width: 30
+      height: 237.6
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 809.75
-      - 598.4
-      - 30
-      - 281.6
+    kind: roundedRectangle
+    frame:
+      x: 809.75
+      y: 598.4
+      width: 30
+      height: 281.6
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 907.25
-      - 616
-      - 30
-      - 264
+    kind: roundedRectangle
+    frame:
+      x: 907.25
+      y: 616
+      width: 30
+      height: 264
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1004.75
-      - 580.8
-      - 30
-      - 299.2
+    kind: roundedRectangle
+    frame:
+      x: 1004.75
+      y: 580.8
+      width: 30
+      height: 299.2
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1102.25
-      - 563.2
-      - 30
-      - 316.8
+    kind: roundedRectangle
+    frame:
+      x: 1102.25
+      y: 563.2
+      width: 30
+      height: 316.8
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsLastYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 387.75
-      - 642.4
-      - 30
-      - 237.6
+    kind: roundedRectangle
+    frame:
+      x: 387.75
+      y: 642.4
+      width: 30
+      height: 237.6
     radii:
       - 4
       - 4
       - 0
       - 0
-    fill: "#2a78d6"
+    fill:
+      rgb: "#2a78d6"
     name: Bars This Year
   as: BarsThisYear
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 485.25
-      - 604.267
-      - 30
-      - 275.733
+    kind: roundedRectangle
+    frame:
+      x: 485.25
+      y: 604.267
+      width: 30
+      height: 275.733
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 582.75
-      - 621.867
-      - 30
-      - 258.133
+    kind: roundedRectangle
+    frame:
+      x: 582.75
+      y: 621.867
+      width: 30
+      height: 258.133
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 680.25
-      - 569.067
-      - 30
-      - 310.933
+    kind: roundedRectangle
+    frame:
+      x: 680.25
+      y: 569.067
+      width: 30
+      height: 310.933
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 777.75
-      - 551.467
-      - 30
-      - 328.533
+    kind: roundedRectangle
+    frame:
+      x: 777.75
+      y: 551.467
+      width: 30
+      height: 328.533
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 875.25
-      - 583.733
-      - 30
-      - 296.267
+    kind: roundedRectangle
+    frame:
+      x: 875.25
+      y: 583.733
+      width: 30
+      height: 296.267
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 972.75
-      - 516.267
-      - 30
-      - 363.733
+    kind: roundedRectangle
+    frame:
+      x: 972.75
+      y: 516.267
+      width: 30
+      height: 363.733
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1070.25
-      - 481.067
-      - 30
-      - 398.933
+    kind: roundedRectangle
+    frame:
+      x: 1070.25
+      y: 481.067
+      width: 30
+      height: 398.933
     radii:
       - 4
       - 4
       - 0
       - 0
     addTo: $BarsThisYear.layer
-    op: combine
+    operation: combine
 - command: text.add
   params:
     x: 1085.25
     y: 471.067
     text: "13.6"
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: center
     name: Peak Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1220
-      - 310
-      - 330
-      - 640
+    kind: roundedRectangle
+    frame:
+      x: 1220
+      y: 310
+      width: 330
+      height: 640
     radii: 14
-    fill: "#fcfcfb"
+    fill:
+      rgb: "#fcfcfb"
     name: Channels Card
   as: chCard
 - command: layer.layerStyle.dropShadow
   params:
     layer: $chCard.layer
-    color: "#1d2433"
-    opacity: 8
+    color:
+      rgb: "#1d2433"
+    opacity: 0.08
     distance: 2
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 1252
     y: 356
     text: Revenue by channel
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channels Title
 - command: text.add
   params:
     x: 1252
     y: 382
     text: Share of the last 8 weeks
-    font: Inter
-    size: 14
-    color: "#52514e"
+    fontFamily: Inter
+    fontSize: 14
+    color:
+      rgb: "#52514e"
     name: Channels Subtitle
 - command: text.add
   params:
     x: 1252
     y: 440
     text: Online store
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channel Online store
 - command: text.add
   params:
     x: 1518
     y: 440
     text: 46%
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: right
     name: Channel Online store Value
 - command: text.add
@@ -1087,20 +1164,22 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1252
     y: 536
     text: Marketplace
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channel Marketplace
 - command: text.add
   params:
     x: 1518
     y: 536
     text: 27%
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: right
     name: Channel Marketplace Value
 - command: text.add
@@ -1108,20 +1187,22 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1252
     y: 632
     text: Wholesale
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channel Wholesale
 - command: text.add
   params:
     x: 1518
     y: 632
     text: 15%
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: right
     name: Channel Wholesale Value
 - command: text.add
@@ -1129,20 +1210,22 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1252
     y: 728
     text: Pop-up events
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channel Pop-up events
 - command: text.add
   params:
     x: 1518
     y: 728
     text: 8%
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: right
     name: Channel Pop-up events Value
 - command: text.add
@@ -1150,134 +1233,138 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
     x: 1252
     y: 824
     text: Other
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     name: Channel Other
 - command: text.add
   params:
     x: 1518
     y: 824
     text: 4%
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
-    color: "#0b0b0b"
+    color:
+      rgb: "#0b0b0b"
     align: right
     name: Channel Other Value
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 456
-      - 266
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 456
+      width: 266
+      height: 10
     radii: 5
-    fill: "#ecebe8"
+    fill:
+      rgb: "#ecebe8"
     name: Channel Tracks
   as: tracks
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 552
-      - 266
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 552
+      width: 266
+      height: 10
     radii: 5
     addTo: $tracks.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 648
-      - 266
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 648
+      width: 266
+      height: 10
     radii: 5
     addTo: $tracks.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 744
-      - 266
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 744
+      width: 266
+      height: 10
     radii: 5
     addTo: $tracks.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 840
-      - 266
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 840
+      width: 266
+      height: 10
     radii: 5
     addTo: $tracks.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 456
-      - 244.7
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 456
+      width: 244.7
+      height: 10
     radii: 5
-    fill: "#2a78d6"
+    fill:
+      rgb: "#2a78d6"
     name: Channel Bars
   as: chbars
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 552
-      - 143.6
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 552
+      width: 143.6
+      height: 10
     radii: 5
     addTo: $chbars.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 648
-      - 79.8
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 648
+      width: 79.8
+      height: 10
     radii: 5
     addTo: $chbars.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 744
-      - 42.6
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 744
+      width: 42.6
+      height: 10
     radii: 5
     addTo: $chbars.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1252
-      - 840
-      - 21.3
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 1252
+      y: 840
+      width: 21.3
+      height: 10
     radii: 5
     addTo: $chbars.layer
-    op: combine
+    operation: combine
 - command: shape.info
   params:
     layer: $BarsThisYear.layer

@@ -13,7 +13,7 @@
   "document": {
     "name": "variable-font-axes-poster.psd",
     "bytes": 587951,
-    "sha256": "01545f4b8c1d9a8fed3286ead8210a1c0087a09d37c03c5c987e099385253130"
+    "sha256": "1d2ea2ac68daff9396a354c3dc903a55ac8f87105df7503da0ae8ca3843a546a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 16
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 18
         }
       },
@@ -56,5 +60,5 @@
       }
     }
   ],
-  "built_ms": 49
+  "built_ms": 696
 }

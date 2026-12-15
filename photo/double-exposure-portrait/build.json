@@ -13,7 +13,7 @@
   "document": {
     "name": "double-exposure-portrait.psd",
     "bytes": 3423868,
-    "sha256": "278bfe4e012a43df117d48c1c8444f4663c94085c730c587b74379310ac70896"
+    "sha256": "eda748d3b78f7f51428954c16ea3aa1d770d53c631c2772f320c192e17b3d464"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 13
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 172
+  "built_ms": 2852
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "glassmorphism-weather-widget.psd",
     "bytes": 3601413,
-    "sha256": "1217a811ea648cf48e0b82083d823fd52a23c87a5f085e4408e7300e1964a319"
+    "sha256": "00c1609ffb7612b4377d54e750173eef1764a815a0784b69c09c34059733bcf2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 7,
-          "visible": false
+          "hidden": true,
+          "layer": 7
         }
       },
       "message": "Layer \"Glass\" forms a visible rectangular backdrop behind \"City\". Widen its fade or replace it with a full-width gradient.",
@@ -41,5 +41,5 @@
       }
     }
   ],
-  "built_ms": 308
+  "built_ms": 5372
 }

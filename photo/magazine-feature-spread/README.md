@@ -12,7 +12,7 @@ A travel feature with an illustrated opener, a serif headline and two justified,
 | Document | [magazine-feature-spread.psd](magazine-feature-spread.psd) (991 KB) |
 | Contents | 1600 × 1000 px; 19 layers; 9 type layers; 8 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.path.shapes` |
-| Built by | `kition-photo`: 20 commands in 109 ms |
+| Built by | `kition-photo`: 20 commands in 2323 ms |
 
 ## About
 
@@ -23,15 +23,15 @@ illustration on the left page is made of gradient-filled shapes.
 
 ## Checks
 
-- `inspect.layers`: `{"count":19,"any":{"name":"Headline","kind":"Type","text":{"text":"Six Hours on the Slow Ferry","font":"Lora"}}}`
-- `inspect.layers.-2`: `{"kind":"Fill","fillContent":"#faf7f1"}`
-- `results.col1Info.paragraphs.0.style`: `{"align":"JustifyLeft","hyphenate":true,"space_after_pt":6}`
+- `inspect.layers`: `{"count":19,"any":{"name":"Headline","kind":"text","text":{"text":"Six Hours on the Slow Ferry","fontFamily":"Lora"}}}`
+- `inspect.layers.-2`: `{"kind":"fill","fillContent":{"rgb":"#FAF7F1"}}`
+- `results.col1Info.paragraphs.0.style`: `{"align":"justify","alignLast":{"exists":false},"hyphenate":true,"spaceAfter":6}`
 - `results.col1Info.text`: `{"contains":"\nFor the first hour"}`
 - `results.col1Info.lines`: `{"min":20}`
 - `results.col1Info.lines.0`: `{"start":0,"end":46}`
-- `results.col1Info.runs.0`: `{"start":0,"end":23,"style":{"caps":"SmallCaps","weight":700}}`
-- `results.col1Info.runs.1.style`: `{"caps":"Normal"}`
-- `results.col1Info.shape.Box`: `{"width":315,"height":640}`
+- `results.col1Info.runs.0`: `{"start":0,"end":23,"style":{"caps":"smallCaps","weight":700}}`
+- `results.col1Info.runs.1.style`: `{"caps":"normal"}`
+- `results.col1Info.shape`: `{"kind":"box","width":315,"height":640}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,42 +42,45 @@ illustration on the left page is made of gradient-filled shapes.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#faf7f1"
+    color:
+      rgb: "#faf7f1"
   as: paper
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 800
-      - 1000
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 800
+      height: 1000
     fill:
       gradient:
         stops:
           - - 0
-            - "#f3b27a"
+            - rgb: "#f3b27a"
           - - 0.55
-            - "#f7d9b0"
+            - rgb: "#f7d9b0"
           - - 1
-            - "#fbeedd"
-        angle: 90
+            - rgb: "#fbeedd"
+        angle: -90
     name: Sky
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 470
-      - 300
-      - 180
-      - 180
-    fill: "#fff3dc"
+    frame:
+      x: 470
+      y: 300
+      width: 180
+      height: 180
+    fill:
+      rgb: "#fff3dc"
     name: Sun
 - command: shape.add
   params:
     kind: path
     name: Far Ridge
-    fill: "#c98b7a"
+    fill:
+      rgb: "#c98b7a"
     path:
       subpaths:
         - knots:
@@ -103,7 +106,8 @@ illustration on the left page is made of gradient-filled shapes.
   params:
     kind: path
     name: Near Ridge
-    fill: "#8c5a63"
+    fill:
+      rgb: "#8c5a63"
     path:
       subpaths:
         - knots:
@@ -127,26 +131,27 @@ illustration on the left page is made of gradient-filled shapes.
               - 1000
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 780
-      - 800
-      - 220
+    kind: rectangle
+    frame:
+      x: 0
+      y: 780
+      width: 800
+      height: 220
     fill:
       gradient:
         stops:
           - - 0
-            - "#4d6a7a"
+            - rgb: "#4d6a7a"
           - - 1
-            - "#2c3e50"
-        angle: 90
+            - rgb: "#2c3e50"
+        angle: -90
     name: Water
 - command: shape.add
   params:
     kind: path
     name: Ferry
-    fill: "#2c3e50"
+    fill:
+      rgb: "#2c3e50"
     path:
       subpaths:
         - knots:
@@ -172,41 +177,45 @@ illustration on the left page is made of gradient-filled shapes.
     x: 60
     y: 90
     text: TRAVEL · THE NORTHERN ISLANDS
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
     tracking: 250
-    color: "#5a3a3f"
+    color:
+      rgb: "#5a3a3f"
     name: Section
 - command: text.add
   params:
     x: 60
     y: 950
     text: "Illustration: the six o’clock ferry leaving Varrø harbour"
-    font: Lora
-    size: 15
+    fontFamily: Lora
+    fontSize: 15
     italic: true
-    color: "#f3e6d6"
+    color:
+      rgb: "#f3e6d6"
     name: Caption
 - command: text.add
   params:
     x: 880
     y: 150
     text: Six Hours on the Slow Ferry
-    font: Lora
-    size: 50
+    fontFamily: Lora
+    fontSize: 50
     weight: 700
-    color: "#2c2a29"
+    color:
+      rgb: "#2c2a29"
     name: Headline
 - command: text.add
   params:
     x: 880
     y: 205
     text: Where the timetable is a suggestion and the sea sets the pace.
-    font: Lora
-    size: 22
+    fontFamily: Lora
+    fontSize: 22
     italic: true
-    color: "#674249"
+    color:
+      rgb: "#674249"
     name: Standfirst
 - command: shape.add
   params:
@@ -217,22 +226,24 @@ illustration on the left page is made of gradient-filled shapes.
     to:
       - 1540
       - 240
-    weight: 1
-    fill: "#cbbfae"
+    strokeWidth: 1
+    fill:
+      rgb: "#cbbfae"
     name: Rule
 - command: text.add
   params:
     x: 880
     y: 270
-    box:
-      - 880
-      - 270
-      - 315
-      - 640
-    font: Lora
-    size: 15
+    frame:
+      x: 880
+      y: 270
+      width: 315
+      height: 640
+    fontFamily: Lora
+    fontSize: 15
     leading: 22
-    color: "#2f2b28"
+    color:
+      rgb: "#2f2b28"
     align: justify
     hyphenate: true
     spaceAfter: 6
@@ -256,15 +267,16 @@ illustration on the left page is made of gradient-filled shapes.
   params:
     x: 1225
     y: 270
-    box:
-      - 1225
-      - 270
-      - 315
-      - 400
-    font: Lora
-    size: 15
+    frame:
+      x: 1225
+      y: 270
+      width: 315
+      height: 400
+    fontFamily: Lora
+    fontSize: 15
     leading: 22
-    color: "#2f2b28"
+    color:
+      rgb: "#2f2b28"
     align: justify
     hyphenate: true
     spaceAfter: 6
@@ -283,34 +295,37 @@ illustration on the left page is made of gradient-filled shapes.
     to:
       - 1540
       - 700
-    weight: 3
-    fill: "#c4703f"
+    strokeWidth: 3
+    fill:
+      rgb: "#c4703f"
     name: Quote Rule
 - command: text.add
   params:
     x: 1225
     y: 728
-    box:
-      - 1225
-      - 728
-      - 315
-      - 200
+    frame:
+      x: 1225
+      y: 728
+      width: 315
+      height: 200
     text: “It is the quiet of having handed your afternoon to someone else.”
-    font: Lora
-    size: 26
+    fontFamily: Lora
+    fontSize: 26
     leading: 34
     italic: true
-    color: "#c4703f"
+    color:
+      rgb: "#c4703f"
     name: Pull Quote
 - command: text.add
   params:
     x: 1540
     y: 955
     text: "47"
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 600
-    color: "#4c4742"
+    color:
+      rgb: "#4c4742"
     align: right
     name: Folio
 - command: text.add
@@ -318,11 +333,12 @@ illustration on the left page is made of gradient-filled shapes.
     x: 880
     y: 955
     text: WANDER QUARTERLY  ·  WINTER ISSUE
-    font: Inter
-    size: 12
+    fontFamily: Inter
+    fontSize: 12
     weight: 500
     tracking: 200
-    color: "#4c4742"
+    color:
+      rgb: "#4c4742"
     name: Running Foot
 - command: text.info
   params:

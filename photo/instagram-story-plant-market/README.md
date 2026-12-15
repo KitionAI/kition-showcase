@@ -12,7 +12,7 @@ A vertical story for a weekend plant market, with an arched window, a bezier-lea
 | Document | [instagram-story-plant-market.psd](instagram-story-plant-market.psd) (672 KB) |
 | Contents | 900 × 1600 px; 19 layers; 8 type layers; 7 shape layers; 1 fill layer; 2 groups; 2 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.mask-basics`, `photo.layer.style-basics`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 24 commands in 78 ms |
+| Built by | `kition-photo`: 24 commands in 512 ms |
 
 ## About
 
@@ -25,13 +25,13 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
 ## Checks
 
 - `inspect.layers`: `{"count":11}`
-- `inspect.layers.3`: `{"name":"Where","kind":"Type","text":{"text":{"contains":"📍"}}}`
-- `inspect.layers.-2`: `{"name":"Sage","kind":"Fill","fillContent":"#e6eddf"}`
-- `inspect.layers.4`: `{"name":"Sticker","kind":"Group","children":{"count":3}}`
-- `inspect.layers.5`: `{"name":"Illustration","kind":"Group","children":{"count":5}}`
+- `inspect.layers.3`: `{"name":"Where","kind":"text","text":{"text":{"contains":"📍"}}}`
+- `inspect.layers.-2`: `{"name":"Sage","kind":"fill","fillContent":{"rgb":"#E6EDDF"}}`
+- `inspect.layers.4`: `{"name":"Sticker","kind":"group","children":{"count":3}}`
+- `inspect.layers.5`: `{"name":"Illustration","kind":"group","children":{"count":5}}`
 - `inspect.layers.5.children.3`: `{"name":"Sun","clipped":true}`
-- `inspect.layers.5.children.1`: `{"name":"Pot","shape":{"fill":"#c8693f"},"effects":{"items":{"any":{"key":"innerShadow"}}}}`
-- `inspect.layers.5.children.4`: `{"name":"Arch","shape":{"kind":"roundedRect","fill":{"gradient":{"stops":[[0,"#f6b98f"],[1,"#fbe8cc"]]}}}}`
+- `inspect.layers.5.children.1`: `{"name":"Pot","shape":{"fill":{"rgb":"#C8693F"}},"effects":{"items":{"any":{"kind":"innerShadow"}}}}`
+- `inspect.layers.5.children.4`: `{"name":"Arch","shape":{"kind":"roundedRectangle","fill":{"gradient":{"stops":[[0,{"rgb":"#F6B98F"}],[1,{"rgb":"#FBE8CC"}]]}}}}`
 - `results.leaves`: `{"kind":"path","path":{"subpaths":{"count":7}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -43,7 +43,8 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#e6eddf"
+    color:
+      rgb: "#e6eddf"
   as: bg
 - command: layer.setProps
   params:
@@ -54,11 +55,12 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 140
     text: SAT & SUN · 10:00–16:00
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 26
+    fontSize: 26
     tracking: 300
-    color: "#4f6b55"
+    color:
+      rgb: "#4f6b55"
     align: center
     name: When
 - command: text.add
@@ -66,11 +68,12 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 270
     text: Weekend
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 112
-    color: "#c8693f"
+    fontSize: 112
+    color:
+      rgb: "#c8693f"
     align: center
     name: Title Script
 - command: text.add
@@ -78,11 +81,12 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 390
     text: Plant Market
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 116
+    fontSize: 116
     tracking: -30
-    color: "#1f3d2b"
+    color:
+      rgb: "#1f3d2b"
     align: center
     name: Title
 - command: layer.new.group
@@ -91,12 +95,12 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
   as: illo
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 150
-      - 470
-      - 600
-      - 760
+    kind: roundedRectangle
+    frame:
+      x: 150
+      y: 470
+      width: 600
+      height: 760
     radii:
       - 300
       - 300
@@ -106,21 +110,22 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
       gradient:
         stops:
           - - 0
-            - "#f6b98f"
+            - rgb: "#f6b98f"
           - - 1
-            - "#fbe8cc"
-        angle: -90
+            - rgb: "#fbe8cc"
+        angle: 90
     name: Arch
   as: arch
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 330
-      - 600
-      - 240
-      - 240
-    fill: "#fff3dc"
+    frame:
+      x: 330
+      y: 600
+      width: 240
+      height: 240
+    fill:
+      rgb: "#fff3dc"
     name: Sun
   as: sun
 - command: layer.addClippingMask
@@ -275,10 +280,10 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
       gradient:
         stops:
           - - 0
-            - "#2f6b45"
+            - rgb: "#2f6b45"
           - - 1
-            - "#6fae6a"
-        angle: 90
+            - rgb: "#6fae6a"
+        angle: -90
     name: Leaves
   as: leaves
 - command: shape.add
@@ -295,27 +300,30 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
               - 1200
             - - 378
               - 1200
-    fill: "#c8693f"
+    fill:
+      rgb: "#c8693f"
     name: Pot
   as: pot
 - command: layer.layerStyle.innerShadow
   params:
     layer: $pot.layer
-    color: "#7a3418"
-    opacity: 45
+    color:
+      rgb: "#7a3418"
+    opacity: 0.45
     distance: 10
     size: 18
-    angle: 180
+    angle: -180
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 330
-      - 990
-      - 240
-      - 44
+    kind: roundedRectangle
+    frame:
+      x: 330
+      y: 990
+      width: 240
+      height: 44
     radii: 10
-    fill: "#b25732"
+    fill:
+      rgb: "#b25732"
     name: Pot Rim
   as: rim
 - command: layer.new.group
@@ -325,26 +333,28 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
 - command: layer.moveTo
   params:
     layer: $sticker.layer
-    target: $illo.layer
+    referenceLayer: $illo.layer
     position: above
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 600
-      - 470
-      - 210
-      - 210
+    frame:
+      x: 600
+      y: 470
+      width: 210
+      height: 210
     sides: 14
     starRatio: 0.84
-    fill: "#d9542c"
+    fill:
+      rgb: "#d9542c"
     name: Badge
   as: badge
 - command: layer.layerStyle.dropShadow
   params:
     layer: $badge.layer
-    color: "#7a3418"
-    opacity: 30
+    color:
+      rgb: "#7a3418"
+    opacity: 0.3
     distance: 8
     size: 14
 - command: text.add
@@ -352,10 +362,11 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 705
     y: 568
     text: FREE
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 46
-    color: "#ffffff"
+    fontSize: 46
+    color:
+      rgb: "#ffffff"
     align: center
     name: Badge Line 1
   as: b1
@@ -364,11 +375,12 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 705
     y: 606
     text: ENTRY
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
+    fontSize: 24
     tracking: 200
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Badge Line 2
   as: b2
@@ -377,28 +389,30 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 1320
     text: 📍 Old Tram Depot · Riverside
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 30
-    color: "#1f3d2b"
+    fontSize: 30
+    color:
+      rgb: "#1f3d2b"
     align: center
     name: Where
   as: where
 - command: layer.moveTo
   params:
     layer: $where.layer
-    target: $sticker.layer
+    referenceLayer: $sticker.layer
     position: above
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 230
-      - 1380
-      - 440
-      - 96
+    kind: roundedRectangle
+    frame:
+      x: 230
+      y: 1380
+      width: 440
+      height: 96
     radii: 48
-    fill: "#1f3d2b"
+    fill:
+      rgb: "#1f3d2b"
     name: Button
   as: button
 - command: text.add
@@ -406,10 +420,11 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 1440
     text: Get directions  →
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 32
-    color: "#ffffff"
+    fontSize: 32
+    color:
+      rgb: "#ffffff"
     align: center
     name: Button Label
 - command: text.add
@@ -417,9 +432,10 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
     x: 450
     y: 1540
     text: "@greenhouse.collective"
-    font: Inter
-    size: 24
-    color: "#6c8571"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#6c8571"
     align: center
     name: Handle
 ```

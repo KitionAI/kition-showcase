@@ -13,7 +13,7 @@
   "document": {
     "name": "podcast-cover-art.psd",
     "bytes": 4773299,
-    "sha256": "830e402226a9de8a78ce328f51d76a4daff57692765e0eca55cad7b7c82edc4d"
+    "sha256": "dac0030dff50eec328e07f4d1e76fa5c2c3111aaaf78fef7a590e71833b62eaf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 7
         }
       },
@@ -63,8 +65,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 9,
-          "visible": false
+          "hidden": true,
+          "layer": 9
         }
       },
       "message": "Layer \"Episode Pill\" forms a visible rectangular backdrop behind \"Episode Label\". Widen its fade or replace it with a full-width gradient.",
@@ -74,5 +76,5 @@
       }
     }
   ],
-  "built_ms": 714
+  "built_ms": 9203
 }

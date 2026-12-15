@@ -12,7 +12,7 @@ Six procedural materials (walnut, marble, kraft paper, brushed steel, concrete, 
 | Document | [material-texture-swatches.psd](material-texture-swatches.psd) (6.5 MB) |
 | Contents | 1600 × 1000 px; 28 layers; 14 type layers; 6 shape layers; 1 fill layer; 6 styled layers |
 | Features | `photo.filter.noise-sharpen`, `photo.filter.gallery`, `photo.filter.blur`, `photo.layer.mask-basics` |
-| Built by | `kition-photo`: 78 commands in 425 ms |
+| Built by | `kition-photo`: 78 commands in 6250 ms |
 
 ## About
 
@@ -26,11 +26,11 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
 ## Checks
 
 - `inspect.layers`: `{"count":28}`
-- `inspect.layers.2`: `{"name":"Cracked Leather","kind":"Pixel","clipped":true}`
-- `inspect.layers.10`: `{"name":"Steel Sheen","kind":"Fill","clipped":true,"blend":"Soft Light"}`
-- `inspect.layers.19`: `{"name":"Carrara Marble","kind":"Pixel","clipped":true}`
-- `inspect.layers.20`: `{"name":"Carrara Marble Swatch","kind":"Shape","clipped":false,"effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
-- `inspect.layers.23`: `{"name":"Walnut","kind":"Pixel","clipped":true}`
+- `inspect.layers.2`: `{"name":"Cracked Leather","kind":"raster","clipped":true}`
+- `inspect.layers.10`: `{"name":"Steel Sheen","kind":"fill","clipped":true,"blend":"softLight"}`
+- `inspect.layers.19`: `{"name":"Carrara Marble","kind":"raster","clipped":true}`
+- `inspect.layers.20`: `{"name":"Carrara Marble Swatch","kind":"shape","clipped":false,"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.23`: `{"name":"Walnut","kind":"raster","clipped":true}`
 - `results.walnutTone.0`: `{"min":0.25,"max":0.6}`
 - `results.walnutTone.2`: `{"max":0.25}`
 - `results.leatherTone.0`: `{"min":0.2,"max":0.55}`
@@ -46,47 +46,52 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
 - command: edit.fill
   params:
     contents: color
-    color: "#ece8e1"
+    color:
+      rgb: "#ece8e1"
 - command: text.add
   params:
     x: 70
     y: 100
     text: Material Library
-    font: Inter
-    size: 54
+    fontFamily: Inter
+    fontSize: 54
     weight: 800
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Title
 - command: text.add
   params:
     x: 1530
     y: 100
     text: procedural textures · no photographs
-    font: Inter
-    size: 26
-    color: "#7d766c"
+    fontFamily: Inter
+    fontSize: 26
+    color:
+      rgb: "#7d766c"
     align: right
     name: Subtitle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 70
-      - 150
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 70
+      y: 150
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Walnut Swatch
   as: walnutS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $walnutS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Walnut
@@ -102,8 +107,10 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     variance: 22
     strength: 7
     seed: 14
-    foreground: "#3b2213"
-    background: "#94603a"
+    foreground:
+      rgb: "#3b2213"
+    background:
+      rgb: "#94603a"
 - command: filter.blur.motionBlur
   params:
     angle: 90
@@ -117,41 +124,45 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 70
     y: 488
     text: Walnut
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Walnut Label
 - command: text.add
   params:
     x: 510
     y: 488
     text: fibers, motion blur
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Walnut Recipe
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 580
-      - 150
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 580
+      y: 150
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Carrara Marble Swatch
   as: marbleS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $marbleS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Carrara Marble
@@ -164,8 +175,10 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     height: 300
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: filter.render.clouds
   params:
     seed: 101
@@ -186,11 +199,11 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
   params:
     stops:
       - - 0
-        - "#596070"
+        - rgb: "#596070"
       - - 0.55
-        - "#c4c8ce"
+        - rgb: "#c4c8ce"
       - - 1
-        - "#f7f6f2"
+        - rgb: "#f7f6f2"
 - command: edit.deselectAll
 - command: layer.addClippingMask
   params:
@@ -200,41 +213,45 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 580
     y: 488
     text: Carrara Marble
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Carrara Marble Label
 - command: text.add
   params:
     x: 1020
     y: 488
     text: difference clouds
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Carrara Marble Recipe
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1090
-      - 150
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 1090
+      y: 150
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Kraft Paper Swatch
   as: kraftS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $kraftS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Kraft Paper
@@ -248,10 +265,11 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
 - command: edit.fill
   params:
     contents: color
-    color: "#b48a5a"
+    color:
+      rgb: "#b48a5a"
 - command: filter.noise.addNoise
   params:
-    amount: 10
+    amount: 0.1
     distribution: gaussian
     monochromatic: true
     seed: 21
@@ -270,41 +288,45 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 1090
     y: 488
     text: Kraft Paper
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Kraft Paper Label
 - command: text.add
   params:
     x: 1530
     y: 488
     text: noise, texturizer
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Kraft Paper Recipe
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 70
-      - 540
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 70
+      y: 540
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Brushed Steel Swatch
   as: steelS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $steelS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Brushed Steel
@@ -318,10 +340,11 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
 - command: edit.fill
   params:
     contents: color
-    color: "#9ea4aa"
+    color:
+      rgb: "#9ea4aa"
 - command: filter.noise.addNoise
   params:
-    amount: 35
+    amount: 0.35
     distribution: uniform
     monochromatic: true
     seed: 31
@@ -343,13 +366,13 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
       - 840
     stops:
       - - 0
-        - "#ffffff"
+        - rgb: "#ffffff"
       - - 0.5
-        - "#3a3f45"
+        - rgb: "#3a3f45"
       - - 1
-        - "#ffffff"
-    mode: soft-light
-    opacity: 80
+        - rgb: "#ffffff"
+    mode: softLight
+    opacity: 0.8
   as: sheen
 - command: layer.setProps
   params:
@@ -361,41 +384,45 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 70
     y: 878
     text: Brushed Steel
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Brushed Steel Label
 - command: text.add
   params:
     x: 510
     y: 878
     text: streaked noise
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Brushed Steel Recipe
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 580
-      - 540
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 580
+      y: 540
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Concrete Swatch
   as: concreteS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $concreteS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Concrete
@@ -408,14 +435,16 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     height: 300
 - command: tool.setColors
   params:
-    foreground: "#7f7e7a"
-    background: "#b9b7b1"
+    foreground:
+      rgb: "#7f7e7a"
+    background:
+      rgb: "#b9b7b1"
 - command: filter.render.clouds
   params:
     seed: 41
 - command: filter.noise.addNoise
   params:
-    amount: 8
+    amount: 0.08
     distribution: gaussian
     monochromatic: true
     seed: 42
@@ -433,41 +462,45 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 580
     y: 878
     text: Concrete
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Concrete Label
 - command: text.add
   params:
     x: 1020
     y: 878
     text: clouds, noise, speckle grain
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Concrete Recipe
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1090
-      - 540
-      - 440
-      - 300
+    kind: roundedRectangle
+    frame:
+      x: 1090
+      y: 540
+      width: 440
+      height: 300
     radii: 16
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Cracked Leather Swatch
   as: leatherS
 - command: layer.layerStyle.dropShadow
   params:
     layer: $leatherS.layer
-    color: "#3a3128"
-    opacity: 30
+    color:
+      rgb: "#3a3128"
+    opacity: 0.3
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Cracked Leather
@@ -481,10 +514,11 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
 - command: edit.fill
   params:
     contents: color
-    color: "#6e3523"
+    color:
+      rgb: "#6e3523"
 - command: filter.noise.addNoise
   params:
-    amount: 6
+    amount: 0.06
     distribution: gaussian
     monochromatic: true
     seed: 51
@@ -502,19 +536,21 @@ for concrete; and Craquelure for leather. The recipe is printed under each swatc
     x: 1090
     y: 878
     text: Cracked Leather
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
-    color: "#24211d"
+    color:
+      rgb: "#24211d"
     name: Cracked Leather Label
 - command: text.add
   params:
     x: 1530
     y: 878
     text: craquelure
-    font: Inter
-    size: 20
-    color: "#58534d"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#58534d"
     align: right
     name: Cracked Leather Recipe
 - command: file.sampleColor

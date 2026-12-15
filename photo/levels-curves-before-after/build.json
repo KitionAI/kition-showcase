@@ -13,7 +13,7 @@
   "document": {
     "name": "levels-curves-before-after.psd",
     "bytes": 3456871,
-    "sha256": "07eec1c70870ed8e6f706accb4a21f8f3b4ee564b8506dba191ec4600870d76f"
+    "sha256": "ab725d6a2a505ff257fdcbf39f6ed1eff9d75bcd53806beaca1490912f5d6be3"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 12,
-          "visible": false
+          "hidden": true,
+          "layer": 12
         }
       },
       "message": "Layer \"Before Pill\" forms a visible rectangular backdrop behind \"Before Label\". Widen its fade or replace it with a full-width gradient.",
@@ -63,8 +63,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 14,
-          "visible": false
+          "hidden": true,
+          "layer": 14
         }
       },
       "message": "Layer \"After Pill\" forms a visible rectangular backdrop behind \"After Label\". Widen its fade or replace it with a full-width gradient.",
@@ -74,5 +74,5 @@
       }
     }
   ],
-  "built_ms": 78
+  "built_ms": 1364
 }

@@ -13,33 +13,33 @@ description: |
 document: { name: black-friday-web-banner.psd, width: 1600, height: 500 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
-  - { command: layer.newFillLayer.solidColor, params: { color: "#0e0e10" }, as: bg }
+  - { command: layer.newFillLayer.solidColor, params: { color: { rgb: "#0e0e10" } }, as: bg }
   - { command: layer.setProps, params: { layer: $bg.layer, name: Night } }
   - { command: layer.new.layer, params: { name: Grain }, as: grain }
-  - { command: edit.fill, params: { contents: color, color: "#808080" } }
-  - { command: filter.noise.addNoise, params: { amount: 18, distribution: gaussian, monochromatic: true, seed: 11 } }
-  - { command: layer.setProps, params: { layer: $grain.layer, blend: Overlay, opacity: 0.5 } }
-  - { command: shape.add, params: { kind: path, path: { subpaths: [{ closed: true, knots: [[1130, 0], [1600, 0], [1600, 500], [960, 500]] }] }, fill: { gradient: { stops: [[0, "#f7d774"], [1, "#c8901e"]], angle: -60 } }, name: Gold Panel }, as: panel }
-  - { command: shape.add, params: { kind: path, path: { subpaths: [{ closed: true, knots: [[1070, 0], [1100, 0], [930, 500], [900, 500]] }] }, fill: "#e0b04a", name: Accent Stripe }, as: stripe }
-  - { command: text.add, params: { x: 1355, y: 295, text: "-60%", font: Bricolage Grotesque, weight: 800, size: 180, tracking: -30, color: "#1a1408", align: center, name: Discount }, as: discount }
-  - { command: layer.layerStyle.innerShadow, params: { layer: $discount.layer, color: "#000000", opacity: 35, distance: 4, size: 6, angle: 90 } }
-  - { command: text.add, params: { x: 1355, y: 365, text: ON EVERYTHING, font: Inter, weight: 700, size: 30, tracking: 380, color: "#1a1408", align: center, name: Discount Note } }
-  - { command: text.add, params: { x: 90, y: 128, text: THIS WEEKEND ONLY, font: Inter, weight: 600, size: 24, tracking: 450, color: "#e7bd55", name: Kicker } }
-  - { command: text.add, params: { x: 84, y: 262, text: BLACK FRIDAY, font: Bricolage Grotesque, weight: 800, size: 136, tracking: -20, color: "#ffffff", name: Headline }, as: headline }
-  - { command: layer.layerStyle.gradientOverlay, params: { layer: $headline.layer, from: "#ffffff", to: "#c9c9cf", angle: 90 } }
-  - { command: text.add, params: { x: 90, y: 318, text: "Fri 27 – Mon 30 November · online and in every store", font: Inter, size: 28, color: "#a9a9b2", name: Dates } }
+  - { command: edit.fill, params: { contents: color, color: { rgb: "#808080" } } }
+  - { command: filter.noise.addNoise, params: { amount: 0.18, distribution: gaussian, monochromatic: true, seed: 11 } }
+  - { command: layer.setProps, params: { layer: $grain.layer, blend: overlay, opacity: 0.5 } }
+  - { command: shape.add, params: { kind: path, path: { subpaths: [{ closed: true, knots: [[1130, 0], [1600, 0], [1600, 500], [960, 500]] }] }, fill: { gradient: { stops: [[0, { rgb: "#f7d774" }], [1, { rgb: "#c8901e" }]], angle: 60 } }, name: Gold Panel }, as: panel }
+  - { command: shape.add, params: { kind: path, path: { subpaths: [{ closed: true, knots: [[1070, 0], [1100, 0], [930, 500], [900, 500]] }] }, fill: { rgb: "#e0b04a" }, name: Accent Stripe }, as: stripe }
+  - { command: text.add, params: { x: 1355, y: 295, text: "-60%", fontFamily: Bricolage Grotesque, weight: 800, fontSize: 180, tracking: -30, color: { rgb: "#1a1408" }, align: center, name: Discount }, as: discount }
+  - { command: layer.layerStyle.innerShadow, params: { layer: $discount.layer, color: { rgb: "#000000" }, opacity: 0.35, distance: 4, size: 6, angle: -90 } }
+  - { command: text.add, params: { x: 1355, y: 365, text: ON EVERYTHING, fontFamily: Inter, weight: 700, fontSize: 30, tracking: 380, color: { rgb: "#1a1408" }, align: center, name: Discount Note } }
+  - { command: text.add, params: { x: 90, y: 128, text: THIS WEEKEND ONLY, fontFamily: Inter, weight: 600, fontSize: 24, tracking: 450, color: { rgb: "#e7bd55" }, name: Kicker } }
+  - { command: text.add, params: { x: 84, y: 262, text: BLACK FRIDAY, fontFamily: Bricolage Grotesque, weight: 800, fontSize: 136, tracking: -20, color: { rgb: "#ffffff" }, name: Headline }, as: headline }
+  - { command: layer.layerStyle.gradientOverlay, params: { layer: $headline.layer, from: { rgb: "#ffffff" }, to: { rgb: "#c9c9cf" }, angle: -90 } }
+  - { command: text.add, params: { x: 90, y: 318, text: "Fri 27 – Mon 30 November · online and in every store", fontFamily: Inter, fontSize: 28, color: { rgb: "#a9a9b2" }, name: Dates } }
   - { command: layer.new.group, params: { name: Button }, as: button }
-  - { command: shape.add, params: { kind: roundedRect, rect: [90, 368, 290, 72], radii: 36, fill: "#e7bd55", name: Button Shape }, as: btn }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $btn.layer, color: "#e7bd55", opacity: 35, distance: 0, size: 24, blend: screen } }
-  - { command: text.add, params: { x: 235, y: 413, text: SHOP THE SALE, font: Inter, weight: 700, size: 24, tracking: 120, color: "#1a1408", align: center, name: Button Label }, as: label }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 90, y: 368, width: 290, height: 72 }, radii: 36, fill: { rgb: "#e7bd55" }, name: Button Shape }, as: btn }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $btn.layer, color: { rgb: "#e7bd55" }, opacity: 0.35, distance: 0, size: 24, blend: screen } }
+  - { command: text.add, params: { x: 235, y: 413, text: SHOP THE SALE, fontFamily: Inter, weight: 700, fontSize: 24, tracking: 120, color: { rgb: "#1a1408" }, align: center, name: Button Label }, as: label }
 expected:
   - actual: inspect
     values:
       layers: { count: 11 }
-      layers.0: { name: Button, kind: Group, children: { count: 2 } }
-      layers.0.children.1: { name: Button Shape, kind: Shape, effects: { items: { any: { key: dropShadow } } } }
-      layers.2: { name: Headline, kind: Type, text: { text: BLACK FRIDAY }, effects: { items: { any: { key: gradientOverlay } } } }
-      layers.5: { name: Discount, text: { text: "-60%" }, effects: { items: { any: { key: innerShadow } } } }
-      layers.8: { name: Grain, blend: Overlay, opacity: { approx: 0.5, tol: 0.01 } }
+      layers.0: { name: Button, kind: group, children: { count: 2 } }
+      layers.0.children.1: { name: Button Shape, kind: shape, effects: { items: { any: { kind: dropShadow } } } }
+      layers.2: { name: Headline, kind: text, text: { text: BLACK FRIDAY }, effects: { items: { any: { kind: gradientOverlay } } } }
+      layers.5: { name: Discount, text: { text: "-60%" }, effects: { items: { any: { kind: innerShadow } } } }
+      layers.8: { name: Grain, blend: overlay, opacity: { approx: 0.5, tol: 0.01 } }
 diagnostics: []
 since: "2026-11-09"

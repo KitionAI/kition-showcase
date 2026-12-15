@@ -13,7 +13,7 @@
   "document": {
     "name": "dark-mode-settings-screen.psd",
     "bytes": 771394,
-    "sha256": "5b7b227a33a2e8b5b0c4d4cefd2672a80dd9321fae300bd9b17d2e79b1e5e80f"
+    "sha256": "cf29ab53a10df7ee7d95056335bb768219ae4c5ab77c700e60297aabb2e9804e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 7,
-          "visible": false
+          "hidden": true,
+          "layer": 7
         }
       },
       "message": "Layer \"Search Field\" forms a visible rectangular backdrop behind \"Search Placeholder\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 12
         }
       },
@@ -60,8 +62,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 10,
-          "visible": false
+          "hidden": true,
+          "layer": 10
         }
       },
       "message": "Layer \"Profile Card\" forms a visible rectangular backdrop behind \"Profile Name\". Widen its fade or replace it with a full-width gradient.",
@@ -75,8 +77,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 17,
-          "visible": false
+          "hidden": true,
+          "layer": 17
         }
       },
       "message": "Layer \"Card GENERAL\" forms a visible rectangular backdrop behind \"Airplane mode Label\". Widen its fade or replace it with a full-width gradient.",
@@ -90,8 +92,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 41,
-          "visible": false
+          "hidden": true,
+          "layer": 41
         }
       },
       "message": "Layer \"Card DISPLAY & SOUND\" forms a visible rectangular backdrop behind \"Dark appearance Label\". Widen its fade or replace it with a full-width gradient.",
@@ -105,7 +107,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 64
         }
       },
@@ -116,5 +120,5 @@
       }
     }
   ],
-  "built_ms": 82
+  "built_ms": 1355
 }

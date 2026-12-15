@@ -13,7 +13,7 @@
   "document": {
     "name": "mobile-app-login-screen.psd",
     "bytes": 683946,
-    "sha256": "3a472eaabf24af5b0d064b09a4eca98b9dc60875925bd21037dc30d4e2faff18"
+    "sha256": "7af6b57da69ef3c5620ed2102dc853e1a0407b302c25336e30b9079d7dabd1f5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 12
         }
       },
@@ -45,8 +47,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 14,
-          "visible": false
+          "hidden": true,
+          "layer": 14
         }
       },
       "message": "Layer \"Email Field\" forms a visible rectangular backdrop behind \"Email Value\". Widen its fade or replace it with a full-width gradient.",
@@ -60,8 +62,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 18,
-          "visible": false
+          "hidden": true,
+          "layer": 18
         }
       },
       "message": "Layer \"Password Field\" forms a visible rectangular backdrop behind \"Password Dots\". Widen its fade or replace it with a full-width gradient.",
@@ -75,7 +77,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 20
         }
       },
@@ -90,7 +94,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 21
         }
       },
@@ -105,7 +111,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 25
         }
       },
@@ -120,7 +128,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 29
         }
       },
@@ -135,8 +145,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 30,
-          "visible": false
+          "hidden": true,
+          "layer": 30
         }
       },
       "message": "Layer \"Passkey Button\" forms a visible rectangular backdrop behind \"Passkey Label\". Widen its fade or replace it with a full-width gradient.",
@@ -150,8 +160,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 31,
-          "visible": false
+          "hidden": true,
+          "layer": 31
         }
       },
       "message": "Layer \"Magic Link Button\" forms a visible rectangular backdrop behind \"Magic Link Label\". Widen its fade or replace it with a full-width gradient.",
@@ -165,7 +175,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 37
         }
       },
@@ -176,5 +188,5 @@
       }
     }
   ],
-  "built_ms": 74
+  "built_ms": 1168
 }

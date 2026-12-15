@@ -12,7 +12,7 @@ One harbor scene cut into six bands, each run through a different filter, from G
 | Document | [filter-strip-comparison.psd](filter-strip-comparison.psd) (3.7 MB) |
 | Contents | 1620 × 1000 px; 15 layers; 12 type layers; 2 shape layers |
 | Features | `photo.filter.blur`, `photo.filter.stylize`, `photo.select.make`, `photo.layer.basics` |
-| Built by | `kition-photo`: 54 commands in 996 ms |
+| Built by | `kition-photo`: 54 commands in 22057 ms |
 
 ## About
 
@@ -24,8 +24,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
 ## Checks
 
 - `inspect.layers`: `{"count":15}`
-- `inspect.layers.-1`: `{"name":"Harbor Scene","kind":"Pixel"}`
-- `inspect.layers.12`: `{"name":"Dividers","kind":"Shape","opacity":{"approx":0.6,"tol":0.01}}`
+- `inspect.layers.-1`: `{"name":"Harbor Scene","kind":"raster"}`
+- `inspect.layers.12`: `{"name":"Dividers","kind":"shape","opacity":{"approx":0.6,"tol":0.01}}`
 - `inspect.history`: `{"contains":"Merge Visible"}`
 - `inspect.history`: `{"contains":"Gaussian Blur"}`
 - `inspect.history`: `{"contains":"Mosaic"}`
@@ -50,11 +50,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
       - 600
     stops:
       - - 0
-        - "#3d348b"
+        - rgb: "#3d348b"
       - - 0.55
-        - "#e76f51"
+        - rgb: "#e76f51"
       - - 1
-        - "#f4a261"
+        - rgb: "#f4a261"
   as: sky
 - command: layer.new.layer
   params:
@@ -62,8 +62,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffd6a5"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffd6a5"
 - command: filter.render.clouds
   params:
     seed: 90
@@ -77,42 +79,44 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Screen
+    blend: screen
     opacity: 0.7
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 825
-      - 380
-      - 240
-      - 240
-    fill: "#ffd166"
+    frame:
+      x: 825
+      y: 380
+      width: 240
+      height: 240
+    fill:
+      rgb: "#ffd166"
     name: Sun
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 560
-      - 1620
-      - 440
+    kind: rectangle
+    frame:
+      x: 0
+      y: 560
+      width: 1620
+      height: 440
     fill:
       gradient:
         stops:
           - - 0
-            - "#f4a261"
+            - rgb: "#f4a261"
           - - 0.3
-            - "#9c4f6b"
+            - rgb: "#9c4f6b"
           - - 1
-            - "#1d1b4b"
-        angle: -90
+            - rgb: "#1d1b4b"
+        angle: 90
     name: Sea
 - command: shape.add
   params:
     kind: path
     name: Boat 1
-    fill: "#2b2d42"
+    fill:
+      rgb: "#2b2d42"
     path:
       subpaths:
         - knots:
@@ -137,7 +141,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
   params:
     kind: path
     name: Sail 1
-    fill: "#fdf0d5"
+    fill:
+      rgb: "#fdf0d5"
     path:
       subpaths:
         - knots:
@@ -156,19 +161,21 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
               - 608
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 51
-      - 649
-      - 198
-      - 6
-    fill: "#2b2d42"
+    kind: rectangle
+    frame:
+      x: 51
+      y: 649
+      width: 198
+      height: 6
+    fill:
+      rgb: "#2b2d42"
     name: Ripple 1
 - command: shape.add
   params:
     kind: path
     name: Boat 2
-    fill: "#2b2d42"
+    fill:
+      rgb: "#2b2d42"
     path:
       subpaths:
         - knots:
@@ -193,7 +200,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
   params:
     kind: path
     name: Sail 2
-    fill: "#fdf0d5"
+    fill:
+      rgb: "#fdf0d5"
     path:
       subpaths:
         - knots:
@@ -212,19 +220,21 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
               - 638
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 514
-      - 685
-      - 252
-      - 6
-    fill: "#2b2d42"
+    kind: rectangle
+    frame:
+      x: 514
+      y: 685
+      width: 252
+      height: 6
+    fill:
+      rgb: "#2b2d42"
     name: Ripple 2
 - command: shape.add
   params:
     kind: path
     name: Boat 3
-    fill: "#2b2d42"
+    fill:
+      rgb: "#2b2d42"
     path:
       subpaths:
         - knots:
@@ -249,7 +259,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
   params:
     kind: path
     name: Sail 3
-    fill: "#fdf0d5"
+    fill:
+      rgb: "#fdf0d5"
     path:
       subpaths:
         - knots:
@@ -268,19 +279,21 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
               - 618
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1105
-      - 662
-      - 220
-      - 6
-    fill: "#2b2d42"
+    kind: rectangle
+    frame:
+      x: 1105
+      y: 662
+      width: 220
+      height: 6
+    fill:
+      rgb: "#2b2d42"
     name: Ripple 3
 - command: shape.add
   params:
     kind: path
     name: Boat 4
-    fill: "#2b2d42"
+    fill:
+      rgb: "#2b2d42"
     path:
       subpaths:
         - knots:
@@ -305,7 +318,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
   params:
     kind: path
     name: Sail 4
-    fill: "#fdf0d5"
+    fill:
+      rgb: "#fdf0d5"
     path:
       subpaths:
         - knots:
@@ -324,13 +338,14 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
               - 588
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1408
-      - 625
-      - 164
-      - 6
-    fill: "#2b2d42"
+    kind: rectangle
+    frame:
+      x: 1408
+      y: 625
+      width: 164
+      height: 6
+    fill:
+      rgb: "#2b2d42"
     name: Ripple 4
 - command: shape.add
   params:
@@ -339,7 +354,8 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     fill: null
     stroke:
       width: 5
-      color: "#2b2d42"
+      paint:
+        rgb: "#2b2d42"
       cap: round
       join: round
     path:
@@ -420,9 +436,9 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     height: 860
 - command: filter.stylize.emboss
   params:
-    angle: 135
+    angle: -135
     height: 4
-    amount: 160
+    amount: 1.6
 - command: select.rect
   params:
     x: 1350
@@ -438,69 +454,75 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
 - command: edit.deselectAll
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 860
-      - 1620
-      - 140
-    fill: "#14132b"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 860
+      width: 1620
+      height: 140
+    fill:
+      rgb: "#14132b"
     name: Label Bar
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 269
-      - 0
-      - 2
-      - 860
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 269
+      y: 0
+      width: 2
+      height: 860
+    fill:
+      rgb: "#ffffff"
     name: Dividers
   as: div
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 539
-      - 0
-      - 2
-      - 860
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 539
+      y: 0
+      width: 2
+      height: 860
+    fill:
+      rgb: "#ffffff"
     addTo: $div.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 809
-      - 0
-      - 2
-      - 860
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 809
+      y: 0
+      width: 2
+      height: 860
+    fill:
+      rgb: "#ffffff"
     addTo: $div.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1079
-      - 0
-      - 2
-      - 860
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 1079
+      y: 0
+      width: 2
+      height: 860
+    fill:
+      rgb: "#ffffff"
     addTo: $div.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 1349
-      - 0
-      - 2
-      - 860
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 1349
+      y: 0
+      width: 2
+      height: 860
+    fill:
+      rgb: "#ffffff"
     addTo: $div.layer
-    op: combine
+    operation: combine
 - command: layer.setProps
   params:
     layer: $div.layer
@@ -510,10 +532,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 135
     y: 922
     text: Original
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Original Label
 - command: text.add
@@ -521,9 +544,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 135
     y: 958
     text: no filter
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Original Setting
 - command: text.add
@@ -531,10 +555,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 405
     y: 922
     text: Gaussian Blur
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Gaussian Blur Label
 - command: text.add
@@ -542,9 +567,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 405
     y: 958
     text: radius 12 px
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Gaussian Blur Setting
 - command: text.add
@@ -552,10 +578,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 675
     y: 922
     text: Mosaic
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Mosaic Label
 - command: text.add
@@ -563,9 +590,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 675
     y: 958
     text: cell 30 px
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Mosaic Setting
 - command: text.add
@@ -573,10 +601,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 945
     y: 922
     text: Color Halftone
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Color Halftone Label
 - command: text.add
@@ -584,9 +613,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 945
     y: 958
     text: max radius 10 px
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Color Halftone Setting
 - command: text.add
@@ -594,10 +624,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 1215
     y: 922
     text: Emboss
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Emboss Label
 - command: text.add
@@ -605,9 +636,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 1215
     y: 958
     text: height 4 px
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Emboss Setting
 - command: text.add
@@ -615,10 +647,11 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 1485
     y: 922
     text: Oil Paint
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 700
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Oil Paint Label
 - command: text.add
@@ -626,9 +659,10 @@ Halftone, Emboss and Oil Paint. The labels underneath name the filter and its ma
     x: 1485
     y: 958
     text: stylization 6
-    font: Inter
-    size: 20
-    color: "#a5a3c9"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#a5a3c9"
     align: center
     name: Oil Paint Setting
 ```

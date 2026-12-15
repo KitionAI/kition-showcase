@@ -13,7 +13,7 @@
   "document": {
     "name": "cinematic-color-grade.psd",
     "bytes": 8330565,
-    "sha256": "100196f863d1654eef54f925bb9aa9a954c2c93d5782ea51ff888dfc1db10568"
+    "sha256": "453b76893f46349b36556c0f52de94045a81dc16b63fc41b683b37a315b96f05"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -44,5 +44,5 @@
       }
     }
   ],
-  "built_ms": 497
+  "built_ms": 6730
 }

@@ -12,7 +12,7 @@ A vector landscape turned into a gouache-style postcard by three smart filters o
 | Document | [painted-lavender-postcard.psd](painted-lavender-postcard.psd) (15.5 MB) |
 | Contents | 1500 × 1000 px; 8 layers; 3 type layers; 3 shape layers; 1 object layer; 1 styled layer |
 | Features | `photo.filter.editable`, `photo.layer.object-layers`, `photo.filter.gallery`, `photo.path.shapes` |
-| Built by | `kition-photo`: 47 commands in 846 ms |
+| Built by | `kition-photo`: 47 commands in 11117 ms |
 
 ## About
 
@@ -26,12 +26,12 @@ and a caption make it a postcard.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.6`: `{"name":"Painting","kind":"Object","editableFiltersEnabled":true,"editableFilters":{"count":3}}`
-- `inspect.layers.6.editableFilters.0`: `{"command":"filter.gallery.spatter","visible":true}`
+- `inspect.layers.6`: `{"name":"Painting","kind":"smart","editableFiltersEnabled":true,"editableFilters":{"count":3}}`
+- `inspect.layers.6.editableFilters.0`: `{"command":"filter.gallery.spatter","hidden":false}`
 - `inspect.layers.6.editableFilters.1`: `{"command":"filter.gallery.fresco","params":{"brushSize":3}}`
 - `inspect.layers.6.editableFilters.2`: `{"command":"filter.gallery.texturizer","params":{"texture":"canvas"}}`
-- `inspect.layers.4`: `{"name":"Stamp","kind":"Shape","effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
-- `inspect.layers.0`: `{"name":"Place","kind":"Type","text":{"text":"the Lavender Coast"}}`
+- `inspect.layers.4`: `{"name":"Stamp","kind":"shape","effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.0`: `{"name":"Place","kind":"text","text":{"text":"the Lavender Coast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,11 +50,11 @@ and a caption make it a postcard.
       - 600
     stops:
       - - 0
-        - "#8fb8de"
+        - rgb: "#8fb8de"
       - - 0.7
-        - "#f7d9b9"
+        - rgb: "#f7d9b9"
       - - 1
-        - "#fbe7c6"
+        - rgb: "#fbe7c6"
   as: sky
 - command: layer.renameLayer
   params:
@@ -63,18 +63,20 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1020
-      - 230
-      - 170
-      - 170
-    fill: "#fbd17a"
+    frame:
+      x: 1020
+      y: 230
+      width: 170
+      height: 170
+    fill:
+      rgb: "#fbd17a"
     name: Sun
 - command: shape.add
   params:
     kind: path
     name: Far Hills
-    fill: "#9fa8c9"
+    fill:
+      rgb: "#9fa8c9"
     path:
       subpaths:
         - knots:
@@ -120,7 +122,8 @@ and a caption make it a postcard.
   params:
     kind: path
     name: Green Hill
-    fill: "#9cbf73"
+    fill:
+      rgb: "#9cbf73"
     path:
       subpaths:
         - knots:
@@ -153,7 +156,8 @@ and a caption make it a postcard.
   params:
     kind: path
     name: Lavender Rows
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     path:
       subpaths:
         - knots:
@@ -167,9 +171,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -182,9 +187,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -197,9 +203,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -212,9 +219,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -227,9 +235,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -242,9 +251,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -257,9 +267,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -272,9 +283,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -287,9 +299,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -302,9 +315,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -317,9 +331,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -332,9 +347,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -347,9 +363,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -362,9 +379,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -377,9 +395,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -392,9 +411,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -407,9 +427,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -422,9 +443,10 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: path
-    fill: "#8e6bbf"
+    fill:
+      rgb: "#8e6bbf"
     addTo: $rows.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -437,22 +459,24 @@ and a caption make it a postcard.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 255
-      - 470
-      - 110
-      - 130
-    fill: "#4f7a4a"
+    frame:
+      x: 255
+      y: 470
+      width: 110
+      height: 130
+    fill:
+      rgb: "#4f7a4a"
     name: Tree Crown
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 304
-      - 590
-      - 12
-      - 30
-    fill: "#5b4636"
+    kind: rectangle
+    frame:
+      x: 304
+      y: 590
+      width: 12
+      height: 30
+    fill:
+      rgb: "#5b4636"
     name: Tree Trunk
 - command: layer.new.layer
   params:
@@ -460,8 +484,10 @@ and a caption make it a postcard.
   as: wash
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: select.rect
   params:
     x: 0
@@ -473,7 +499,7 @@ and a caption make it a postcard.
     seed: 12
 - command: filter.noise.addNoise
   params:
-    amount: 20
+    amount: 0.2
     distribution: gaussian
     monochromatic: true
     seed: 13
@@ -484,7 +510,7 @@ and a caption make it a postcard.
 - command: layer.setProps
   params:
     layer: $wash.layer
-    blend: Soft Light
+    blend: softLight
     opacity: 0.6
 - command: select.allLayers
 - command: layer.objectLayers.convertToObjectLayer
@@ -512,7 +538,8 @@ and a caption make it a postcard.
   params:
     kind: path
     name: Card Border
-    fill: "#fbf8f2"
+    fill:
+      rgb: "#fbf8f2"
     path:
       subpaths:
         - knots:
@@ -524,7 +551,7 @@ and a caption make it a postcard.
               - 1000
             - - 0
               - 1000
-        - op: subtract
+        - operation: subtract
           knots:
             - - 40
               - 40
@@ -536,17 +563,19 @@ and a caption make it a postcard.
               - 960
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1290
-      - 80
-      - 130
-      - 160
+    kind: roundedRectangle
+    frame:
+      x: 1290
+      y: 80
+      width: 130
+      height: 160
     radii: 6
-    fill: "#fbf8f2"
+    fill:
+      rgb: "#fbf8f2"
     stroke:
       width: 4
-      color: "#8e6bbf"
+      paint:
+        rgb: "#8e6bbf"
       dashes:
         - 2
         - 1.5
@@ -556,30 +585,33 @@ and a caption make it a postcard.
 - command: layer.layerStyle.dropShadow
   params:
     layer: $stamp.layer
-    color: "#3b2a55"
-    opacity: 30
+    color:
+      rgb: "#3b2a55"
+    opacity: 0.3
     distance: 4
     size: 8
-    angle: 120
+    angle: -120
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1318
-      - 120
-      - 74
-      - 74
-    fill: "#8e6bbf"
+    frame:
+      x: 1318
+      y: 120
+      width: 74
+      height: 74
+    fill:
+      rgb: "#8e6bbf"
     name: Stamp Motif
 - command: text.add
   params:
     x: 1355
     y: 222
     text: 45c
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 700
-    color: "#3b2a55"
+    color:
+      rgb: "#3b2a55"
     align: center
     name: Stamp Value
 - command: text.add
@@ -587,21 +619,23 @@ and a caption make it a postcard.
     x: 100
     y: 170
     text: Greetings from
-    font: Lora
-    size: 56
+    fontFamily: Lora
+    fontSize: 56
     italic: true
-    color: "#2f2a4a"
+    color:
+      rgb: "#2f2a4a"
     name: Greeting
 - command: text.add
   params:
     x: 100
     y: 270
     text: the Lavender Coast
-    font: Lora
-    size: 84
+    fontFamily: Lora
+    fontSize: 84
     weight: 700
     italic: true
-    color: "#2f2a4a"
+    color:
+      rgb: "#2f2a4a"
     name: Place
 ```
 

@@ -13,7 +13,7 @@
   "document": {
     "name": "wedding-invitation.psd",
     "bytes": 1051037,
-    "sha256": "5923bae7e30676286d59e60e9041e12986e62ac3d3efe46d3086f981f32581c4"
+    "sha256": "e1b4ad0e32d6422aadab6d54c6cf2b801d8c12f55c61a4595beb29b05f791d96"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 22
         }
       },
@@ -56,5 +60,5 @@
       }
     }
   ],
-  "built_ms": 79
+  "built_ms": 1069
 }

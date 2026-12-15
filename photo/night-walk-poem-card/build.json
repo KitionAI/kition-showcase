@@ -13,7 +13,7 @@
   "document": {
     "name": "night-walk-poem-card.psd",
     "bytes": 604217,
-    "sha256": "8d110d5026d13a6ee89490184737815190af90b79d7bc6072026b3767609d846"
+    "sha256": "fc459df495efb1f5c9b738d6ff2f8ce06e2356969a98953ee0ae07362701732f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 10,
-          "visible": false
+          "hidden": true,
+          "layer": 10
         }
       },
       "message": "Layer \"Seal\" forms a visible rectangular backdrop behind \"Seal Text\". Widen its fade or replace it with a full-width gradient.",
@@ -41,5 +41,5 @@
       }
     }
   ],
-  "built_ms": 69
+  "built_ms": 1059
 }

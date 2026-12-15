@@ -12,7 +12,7 @@ A one-page specimen for a serif family, with a display glyph, a weight ladder, a
 | Document | [lora-type-specimen.psd](lora-type-specimen.psd) (733 KB) |
 | Contents | 1200 × 900 px; 23 layers; 17 type layers; 4 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.point-text`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 24 commands in 64 ms |
+| Built by | `kition-photo`: 24 commands in 458 ms |
 
 ## About
 
@@ -22,11 +22,11 @@ is paragraph text wrapping inside a box. Everything stays live type.
 
 ## Checks
 
-- `inspect.layers`: `{"count":23,"any":{"name":"Display Glyph","kind":"Type","text":{"text":"Aa"}}}`
-- `inspect.layers.0`: `{"kind":"Type","name":"Character Set","text":{"font":"Lora","sizePt":26}}`
-- `inspect.layers.-1`: `{"name":"Background","kind":"Pixel"}`
-- `results.boldInfo.runs.0.style`: `{"font_family":"Lora","weight":700,"size_pt":34}`
-- `results.charsetInfo.shape.Box`: `{"width":640,"height":150}`
+- `inspect.layers`: `{"count":23,"any":{"name":"Display Glyph","kind":"text","text":{"text":"Aa"}}}`
+- `inspect.layers.0`: `{"kind":"text","name":"Character Set","text":{"fontFamily":"Lora","fontSize":26}}`
+- `inspect.layers.-1`: `{"name":"Background","kind":"raster"}`
+- `results.boldInfo.runs.0.style`: `{"fontFamily":"Lora","weight":700,"fontSize":34}`
+- `results.charsetInfo.shape`: `{"kind":"box","width":640,"height":150}`
 - `results.charsetInfo.lines`: `{"min":3}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -38,38 +38,42 @@ is paragraph text wrapping inside a box. Everything stays live type.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f4efe6"
+    color:
+      rgb: "#f4efe6"
   as: paper
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 440
-      - 900
-    fill: "#1f2a44"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 440
+      height: 900
+    fill:
+      rgb: "#1f2a44"
     name: Panel
 - command: text.add
   params:
     x: 60
     y: 92
     text: SPECIMEN · No. 04
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 600
     tracking: 200
-    color: "#e9c46a"
+    color:
+      rgb: "#e9c46a"
     name: Kicker
 - command: text.add
   params:
     x: 220
     y: 520
     text: Aa
-    font: Lora
-    size: 300
+    fontFamily: Lora
+    fontSize: 300
     weight: 500
-    color: "#f4efe6"
+    color:
+      rgb: "#f4efe6"
     align: center
     name: Display Glyph
   as: glyph
@@ -78,19 +82,21 @@ is paragraph text wrapping inside a box. Everything stays live type.
     x: 60
     y: 700
     text: Lora
-    font: Lora
-    size: 64
+    fontFamily: Lora
+    fontSize: 64
     weight: 700
-    color: "#f4efe6"
+    color:
+      rgb: "#f4efe6"
     name: Family Name
 - command: text.add
   params:
     x: 60
     y: 752
     text: Contemporary serif · variable wght 400–700
-    font: Inter
-    size: 15
-    color: "#aab4c8"
+    fontFamily: Inter
+    fontSize: 15
+    color:
+      rgb: "#aab4c8"
     name: Family Notes
 - command: shape.add
   params:
@@ -101,59 +107,65 @@ is paragraph text wrapping inside a box. Everything stays live type.
     to:
       - 380
       - 800
-    weight: 2
-    fill: "#e9c46a"
+    strokeWidth: 2
+    fill:
+      rgb: "#e9c46a"
     name: Accent Rule
 - command: text.add
   params:
     x: 500
     y: 92
     text: WEIGHTS
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 700
     tracking: 250
-    color: "#585145"
+    color:
+      rgb: "#585145"
     name: Weights Label
 - command: text.add
   params:
     x: 500
     y: 150
     text: Regular 400 — Quiet harbour light
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 400
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
     name: Weight 400
 - command: text.add
   params:
     x: 500
     y: 200
     text: Medium 500 — Quiet harbour light
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 500
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
     name: Weight 500
 - command: text.add
   params:
     x: 500
     y: 250
     text: SemiBold 600 — Quiet harbour light
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 600
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
     name: Weight 600
 - command: text.add
   params:
     x: 500
     y: 300
     text: Bold 700 — Quiet harbour light
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 700
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
     name: Weight 700
   as: bold
 - command: shape.add
@@ -165,64 +177,71 @@ is paragraph text wrapping inside a box. Everything stays live type.
     to:
       - 1140
       - 340
-    weight: 1
-    fill: "#cfc6b4"
+    strokeWidth: 1
+    fill:
+      rgb: "#cfc6b4"
     name: Divider 1
 - command: text.add
   params:
     x: 500
     y: 384
     text: WATERFALL
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 700
     tracking: 250
-    color: "#585145"
+    color:
+      rgb: "#585145"
     name: Waterfall Label
 - command: text.add
   params:
     x: 500
     y: 460
     text: Rivers bend
-    font: Lora
-    size: 72
-    color: "#1f2a44"
+    fontFamily: Lora
+    fontSize: 72
+    color:
+      rgb: "#1f2a44"
     name: Size 72
 - command: text.add
   params:
     x: 500
     y: 520
     text: Rivers bend toward the sea
-    font: Lora
-    size: 44
-    color: "#1f2a44"
+    fontFamily: Lora
+    fontSize: 44
+    color:
+      rgb: "#1f2a44"
     name: Size 44
 - command: text.add
   params:
     x: 500
     y: 562
     text: Rivers bend toward the sea in the slow autumn
-    font: Lora
-    size: 26
-    color: "#1f2a44"
+    fontFamily: Lora
+    fontSize: 26
+    color:
+      rgb: "#1f2a44"
     name: Size 26
 - command: text.add
   params:
     x: 500
     y: 592
     text: Rivers bend toward the sea in the slow autumn light of the northern coast
-    font: Lora
-    size: 18
-    color: "#1f2a44"
+    fontFamily: Lora
+    fontSize: 18
+    color:
+      rgb: "#1f2a44"
     name: Size 18
 - command: text.add
   params:
     x: 500
     y: 618
     text: Rivers bend toward the sea in the slow autumn light of the northern coast, past the mills
-    font: Lora
-    size: 14
-    color: "#1f2a44"
+    fontFamily: Lora
+    fontSize: 14
+    color:
+      rgb: "#1f2a44"
     name: Size 14
 - command: shape.add
   params:
@@ -233,34 +252,37 @@ is paragraph text wrapping inside a box. Everything stays live type.
     to:
       - 1140
       - 650
-    weight: 1
-    fill: "#cfc6b4"
+    strokeWidth: 1
+    fill:
+      rgb: "#cfc6b4"
     name: Divider 2
 - command: text.add
   params:
     x: 500
     y: 694
     text: CHARACTER SET
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 700
     tracking: 250
-    color: "#585145"
+    color:
+      rgb: "#585145"
     name: Charset Label
 - command: text.add
   params:
     x: 500
     y: 712
-    box:
-      - 500
-      - 712
-      - 640
-      - 150
+    frame:
+      x: 500
+      y: 712
+      width: 640
+      height: 150
     text: "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 & ! ? @ # % ( ) [ ] { } “ ” ‘ ’ — – · … fi fl ß æ œ ç é ñ ü"
-    font: Lora
-    size: 26
+    fontFamily: Lora
+    fontSize: 26
     leading: 38
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
     name: Character Set
   as: charset
 - command: text.info

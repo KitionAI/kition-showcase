@@ -12,7 +12,7 @@ A dusk seascape graded like a film still with a stack of curves, color balance, 
 | Document | [cinematic-color-grade.psd](cinematic-color-grade.psd) (7.9 MB) |
 | Contents | 1600 × 900 px; 16 layers; 1 type layer; 5 shape layers; 4 adjustment layers; 2 fill layers; 1 styled layer; 5 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.adjustment-basics`, `photo.filter.blur` |
-| Built by | `kition-photo`: 37 commands in 497 ms |
+| Built by | `kition-photo`: 37 commands in 6730 ms |
 
 ## About
 
@@ -25,13 +25,13 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
 ## Checks
 
 - `inspect.layers`: `{"count":16}`
-- `inspect.layers.6`: `{"kind":"Adjustment","adjustmentKind":"curves","name":"Contrast S-Curve"}`
-- `inspect.layers.5`: `{"kind":"Adjustment","adjustmentKind":"colorBalance","adjustmentParams":{"shadows":[-22,0,18],"highlights":[22,0,-26]}}`
-- `inspect.layers.4`: `{"kind":"Adjustment","name":"Cooler Blues","adjustmentKind":"selectiveColor","adjustmentParams":{"blues":[30,0,-10,10],"yellows":[0,10,15,0]}}`
-- `inspect.layers.3`: `{"kind":"Adjustment","adjustmentKind":"vibrance"}`
-- `inspect.layers.-3`: `{"name":"Clouds","blend":"Overlay","hasMask":true}`
-- `inspect.layers.-5`: `{"name":"Sea Tone","kind":"Fill","blend":"Soft Light"}`
-- `inspect.layers.-6`: `{"name":"Sun Flare","blend":"Screen"}`
+- `inspect.layers.6`: `{"kind":"adjustment","adjustmentKind":"curves","name":"Contrast S-Curve"}`
+- `inspect.layers.5`: `{"kind":"adjustment","adjustmentKind":"colorBalance","adjustmentParams":{"shadows":[-22,0,18],"highlights":[22,0,-26]}}`
+- `inspect.layers.4`: `{"kind":"adjustment","name":"Cooler Blues","adjustmentKind":"selectiveColor","adjustmentParams":{"blues":[0.3,0,-0.1,0.1],"yellows":[0,0.1,0.15,0]}}`
+- `inspect.layers.3`: `{"kind":"adjustment","adjustmentKind":"vibrance"}`
+- `inspect.layers.-3`: `{"name":"Clouds","blend":"overlay","hasMask":true}`
+- `inspect.layers.-5`: `{"name":"Sea Tone","kind":"fill","blend":"softLight"}`
+- `inspect.layers.-6`: `{"name":"Sun Flare","blend":"screen"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -50,11 +50,11 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
       - 560
     stops:
       - - 0
-        - "#2c4a5f"
+        - rgb: "#2c4a5f"
       - - 0.55
-        - "#9c9a92"
+        - rgb: "#9c9a92"
       - - 1
-        - "#f2c48d"
+        - rgb: "#f2c48d"
   as: sky
 - command: layer.renameLayer
   params:
@@ -66,8 +66,10 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: filter.render.clouds
   params:
     seed: 11
@@ -78,7 +80,7 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Overlay
+    blend: overlay
     opacity: 0.7
 - command: select.rect
   params:
@@ -104,10 +106,11 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
 - command: edit.fill
   params:
     contents: color
-    color: "#5d6f7a"
+    color:
+      rgb: "#5d6f7a"
 - command: filter.noise.addNoise
   params:
-    amount: 40
+    amount: 0.4
     distribution: gaussian
     monochromatic: true
     seed: 3
@@ -126,12 +129,12 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
       - 900
     stops:
       - - 0
-        - "#f4c58c"
+        - rgb: "#f4c58c"
       - - 0.4
-        - "#6d7f8a"
+        - rgb: "#6d7f8a"
       - - 1
-        - "#22323d"
-    mode: soft-light
+        - rgb: "#22323d"
+    mode: softLight
   as: seaTone
 - command: layer.renameLayer
   params:
@@ -144,7 +147,8 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
 - command: edit.fill
   params:
     contents: color
-    color: "#000000"
+    color:
+      rgb: "#000000"
 - command: filter.render.lensFlare
   params:
     centerX: 0.62
@@ -154,12 +158,13 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
 - command: layer.setProps
   params:
     layer: $flare.layer
-    blend: Screen
+    blend: screen
 - command: shape.add
   params:
     kind: path
     name: Cliff
-    fill: "#141b20"
+    fill:
+      rgb: "#141b20"
     path:
       subpaths:
         - knots:
@@ -189,7 +194,8 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
   params:
     kind: path
     name: Lighthouse
-    fill: "#141b20"
+    fill:
+      rgb: "#141b20"
     path:
       subpaths:
         - knots:
@@ -228,20 +234,22 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
               - 326
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 238
-      - 330
-      - 26
-      - 18
-    fill: "#ffe2a8"
+    kind: rectangle
+    frame:
+      x: 238
+      y: 330
+      width: 26
+      height: 18
+    fill:
+      rgb: "#ffe2a8"
     name: Lamp
   as: lamp
 - command: layer.layerStyle.outerGlow
   params:
     layer: $lamp.layer
-    color: "#ffd38a"
-    opacity: 90
+    color:
+      rgb: "#ffd38a"
+    opacity: 0.9
     size: 40
 - command: layer.newAdjustmentLayer.curves
   params:
@@ -284,14 +292,14 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
   params:
     method: relative
     blues:
-      - 30
+      - 0.3
       - 0
-      - -10
-      - 10
+      - -0.1
+      - 0.1
     yellows:
       - 0
-      - 10
-      - 15
+      - 0.1
+      - 0.15
       - 0
   as: selective
 - command: layer.renameLayer
@@ -300,7 +308,7 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
     name: Cooler Blues
 - command: layer.newAdjustmentLayer.vibrance
   params:
-    vibrance: 25
+    vibrance: 0.25
     saturation: 0
   as: vibrance
 - command: layer.renameLayer
@@ -309,32 +317,35 @@ yellows (two ranges in one layer), and a touch of Vibrance. Letterbox bars crop 
     name: Vibrance
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 1600
-      - 115
-    fill: "#000000"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 1600
+      height: 115
+    fill:
+      rgb: "#000000"
     name: Letterbox Top
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 785
-      - 1600
-      - 115
-    fill: "#000000"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 785
+      width: 1600
+      height: 115
+    fill:
+      rgb: "#000000"
     name: Letterbox Bottom
 - command: text.add
   params:
     x: 800
     y: 852
     text: T H E   L A S T   L I G H T
-    font: Inter
-    size: 30
-    color: "#e9d8c4"
+    fontFamily: Inter
+    fontSize: 30
+    color:
+      rgb: "#e9d8c4"
     align: center
     name: Title
 ```

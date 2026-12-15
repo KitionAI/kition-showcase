@@ -12,7 +12,7 @@ A hazy desert scene corrected with Levels, Curves and Vibrance layers masked to 
 | Document | [levels-curves-before-after.psd](levels-curves-before-after.psd) (3.3 MB) |
 | Contents | 1600 × 1000 px; 15 layers; 2 type layers; 7 shape layers; 3 adjustment layers; 2 fill layers; 4 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.select.make` |
-| Built by | `kition-photo`: 23 commands in 78 ms |
+| Built by | `kition-photo`: 23 commands in 1364 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ labels finish the comparison.
 ## Checks
 
 - `inspect.layers`: `{"count":15}`
-- `inspect.layers.5`: `{"name":"Vibrance","kind":"Adjustment","adjustmentKind":"vibrance","hasMask":true}`
-- `inspect.layers.6`: `{"name":"Contrast & Warmth","kind":"Adjustment","adjustmentKind":"curves","hasMask":true}`
-- `inspect.layers.7`: `{"name":"Set Black & White Points","kind":"Adjustment","adjustmentKind":"levels","adjustmentParams":{"inBlack":92,"inWhite":246}}`
-- `inspect.layers.8`: `{"name":"Haze","kind":"Fill","opacity":{"approx":0.42,"tol":0.01}}`
+- `inspect.layers.5`: `{"name":"Vibrance","kind":"adjustment","adjustmentKind":"vibrance","hasMask":true}`
+- `inspect.layers.6`: `{"name":"Contrast & Warmth","kind":"adjustment","adjustmentKind":"curves","hasMask":true}`
+- `inspect.layers.7`: `{"name":"Set Black & White Points","kind":"adjustment","adjustmentKind":"levels","adjustmentParams":{"inBlack":92,"inWhite":246}}`
+- `inspect.layers.8`: `{"name":"Haze","kind":"fill","opacity":{"approx":0.42,"tol":0.01}}`
 - `results.beforeSand.2`: `{"min":0.55}`
 - `results.afterSand.2`: `{"max":0.42}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -49,9 +49,9 @@ labels finish the comparison.
       - 560
     stops:
       - - 0
-        - "#5d93c4"
+        - rgb: "#5d93c4"
       - - 1
-        - "#f1d6b4"
+        - rgb: "#f1d6b4"
   as: sky
 - command: layer.renameLayer
   params:
@@ -60,12 +60,13 @@ labels finish the comparison.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1180
-      - 250
-      - 110
-      - 110
-    fill: "#fff3d6"
+    frame:
+      x: 1180
+      y: 250
+      width: 110
+      height: 110
+    fill:
+      rgb: "#fff3d6"
     name: Sun
 - command: shape.add
   params:
@@ -75,9 +76,9 @@ labels finish the comparison.
       gradient:
         stops:
           - - 0
-            - "#e8ab72"
+            - rgb: "#e8ab72"
           - - 1
-            - "#b8693a"
+            - rgb: "#b8693a"
         angle: 0
     path:
       subpaths:
@@ -128,11 +129,11 @@ labels finish the comparison.
       gradient:
         stops:
           - - 0
-            - "#c47544"
+            - rgb: "#c47544"
           - - 0.45
-            - "#f0b97f"
+            - rgb: "#f0b97f"
           - - 1
-            - "#c97c47"
+            - rgb: "#c97c47"
         angle: 0
     path:
       subpaths:
@@ -183,10 +184,10 @@ labels finish the comparison.
       gradient:
         stops:
           - - 0
-            - "#f3c08a"
+            - rgb: "#f3c08a"
           - - 1
-            - "#d99158"
-        angle: -90
+            - rgb: "#d99158"
+        angle: 90
     path:
       subpaths:
         - knots:
@@ -217,7 +218,8 @@ labels finish the comparison.
               - 1000
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#e9e4dc"
+    color:
+      rgb: "#e9e4dc"
   as: haze
 - command: layer.setProps
   params:
@@ -272,8 +274,8 @@ labels finish the comparison.
     name: Contrast & Warmth
 - command: layer.newAdjustmentLayer.vibrance
   params:
-    vibrance: 30
-    saturation: -5
+    vibrance: 0.3
+    saturation: -0.05
   as: vibrance
 - command: layer.renameLayer
   params:
@@ -282,66 +284,71 @@ labels finish the comparison.
 - command: edit.deselectAll
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 798
-      - 0
-      - 4
-      - 1000
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 798
+      y: 0
+      width: 4
+      height: 1000
+    fill:
+      rgb: "#ffffff"
     name: Divider
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 40
-      - 40
-      - 190
-      - 56
+    kind: roundedRectangle
+    frame:
+      x: 40
+      y: 40
+      width: 190
+      height: 56
     radii: 28
     fill:
-      - 0
-      - 0
-      - 0
-      - 0.45
+      rgbFloat:
+        - 0
+        - 0
+        - 0
+      alpha: 0.45
     name: Before Pill
 - command: text.add
   params:
     x: 135
     y: 79
     text: BEFORE
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
     tracking: 120
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Before Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1390
-      - 40
-      - 170
-      - 56
+    kind: roundedRectangle
+    frame:
+      x: 1390
+      y: 40
+      width: 170
+      height: 56
     radii: 28
     fill:
-      - 0
-      - 0
-      - 0
-      - 0.45
+      rgbFloat:
+        - 0
+        - 0
+        - 0
+      alpha: 0.45
     name: After Pill
 - command: text.add
   params:
     x: 1475
     y: 79
     text: AFTER
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 700
     tracking: 120
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: After Label
 - command: file.sampleColor

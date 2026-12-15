@@ -12,7 +12,7 @@ A short poem set in Lora on a paragraph text box, with an ink-wash hill, a pale 
 | Document | [night-walk-poem-card.psd](night-walk-poem-card.psd) (590 KB) |
 | Contents | 900 × 1200 px; 11 layers; 4 type layers; 5 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.features`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 12 commands in 69 ms |
+| Built by | `kition-photo`: 12 commands in 1059 ms |
 
 ## About
 
@@ -22,12 +22,12 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
 
 ## Checks
 
-- `inspect.layers`: `{"count":11,"any":{"name":"Title","kind":"Type","text":{"text":"Walking Home","font":"Lora"}}}`
-- `inspect.layers.0`: `{"name":"Seal Text","kind":"Type"}`
-- `results.signatureInfo.orientation`: `"Vertical"`
-- `results.poemInfo.orientation`: `"Horizontal"`
+- `inspect.layers`: `{"count":11,"any":{"name":"Title","kind":"text","text":{"text":"Walking Home","fontFamily":"Lora"}}}`
+- `inspect.layers.0`: `{"name":"Seal Text","kind":"text"}`
+- `results.signatureInfo.orientation`: `"vertical"`
+- `results.poemInfo.orientation`: `"horizontal"`
 - `results.poemInfo.text`: `{"contains":"one lamp in the window, still awake."}`
-- `results.poemInfo.shape.Box`: `{"width":620,"height":300}`
+- `results.poemInfo.shape`: `{"kind":"box","width":620,"height":300}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,20 +38,22 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f3ede1"
+    color:
+      rgb: "#f3ede1"
   as: paper
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 40
-      - 40
-      - 820
-      - 1120
+    kind: rectangle
+    frame:
+      x: 40
+      y: 40
+      width: 820
+      height: 1120
     fill: null
     stroke:
       width: 2
-      color: "#b9a888"
+      paint:
+        rgb: "#b9a888"
     name: Frame
 - command: shape.add
   params:
@@ -61,10 +63,10 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
       gradient:
         stops:
           - - 0
-            - "#c9c3b6"
+            - rgb: "#c9c3b6"
           - - 1
-            - "#f3ede1"
-        angle: 270
+            - rgb: "#f3ede1"
+        angle: -270
     path:
       subpaths:
         - knots:
@@ -111,10 +113,10 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
       gradient:
         stops:
           - - 0
-            - "#6f6a62"
+            - rgb: "#6f6a62"
           - - 1
-            - "#e9e2d4"
-        angle: 270
+            - rgb: "#e9e2d4"
+        angle: -270
     path:
       subpaths:
         - knots:
@@ -151,36 +153,39 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 140
-      - 150
-      - 120
-      - 120
-    fill: "#d8cfbd"
+    frame:
+      x: 140
+      y: 150
+      width: 120
+      height: 120
+    fill:
+      rgb: "#d8cfbd"
     name: Moon
 - command: text.add
   params:
     x: 140
     y: 430
     text: Walking Home
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 64
-    color: "#2a2723"
+    fontSize: 64
+    color:
+      rgb: "#2a2723"
     name: Title
 - command: text.add
   params:
     x: 140
     y: 476
-    box:
-      - 140
-      - 476
-      - 620
-      - 300
-    size: 32
-    font: Lora
+    frame:
+      x: 140
+      y: 476
+      width: 620
+      height: 300
+    fontSize: 32
+    fontFamily: Lora
     leading: 60
-    color: "#2a2723"
+    color:
+      rgb: "#2a2723"
     name: Poem
     text: |-
       Wind moves through the bamboo hill,
@@ -193,23 +198,25 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
     x: 770
     y: 110
     text: WINTER 2026 · C. R.
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     tracking: 200
-    color: "#5a534c"
+    color:
+      rgb: "#5a534c"
     orientation: vertical
     name: Signature
   as: signature
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 742
-      - 376
-      - 56
-      - 56
+    kind: roundedRectangle
+    frame:
+      x: 742
+      y: 376
+      width: 56
+      height: 56
     radii: 5
-    fill: "#b8322a"
+    fill:
+      rgb: "#b8322a"
     name: Seal
   as: seal
 - command: text.add
@@ -217,10 +224,11 @@ is a red rounded square with the poet's initials, and the hills are soft gradien
     x: 770
     y: 413
     text: CR
-    font: Lora
+    fontFamily: Lora
     weight: 700
-    size: 24
-    color: "#f6e9e2"
+    fontSize: 24
+    color:
+      rgb: "#f6e9e2"
     align: center
     name: Seal Text
 - command: text.info

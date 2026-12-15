@@ -13,29 +13,29 @@ description: |
 document: { name: wood-grain-type-clipping.psd, width: 1600, height: 900 }
 fonts: [bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
-  - { command: edit.fill, params: { contents: color, color: "#1f1a17" } }
-  - { command: gradient.fill.add, params: { from: [800, 420], to: [800, 1100], style: radial, stops: [[0, "#000000"], [1, "#000000"]], transparency: [[0, 0], [1, 70]] }, as: vignette }
+  - { command: edit.fill, params: { contents: color, color: { rgb: "#1f1a17" } } }
+  - { command: gradient.fill.add, params: { from: [800, 420], to: [800, 1100], style: radial, stops: [[0, { rgb: "#000000" }], [1, { rgb: "#000000" }]], opacityStops: [[0, 0], [1, 0.7]] }, as: vignette }
   - { command: layer.renameLayer, params: { layer: $vignette.layer, name: Vignette } }
-  - { command: text.add, params: { x: 800, y: 560, text: TIMBER, font: Bricolage Grotesque, size: 330, weight: 800, tracking: 10, color: "#000000", align: center, name: Headline }, as: word }
-  - { command: layer.layerStyle.bevelEmboss, params: { layer: $word.layer, style: inner, depth: 120, size: 10, soften: 2, angle: 120, altitude: 35 } }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $word.layer, add: true, color: "#000000", opacity: 70, distance: 14, size: 26, angle: 120 } }
+  - { command: text.add, params: { x: 800, y: 560, text: TIMBER, fontFamily: Bricolage Grotesque, fontSize: 330, weight: 800, tracking: 10, color: { rgb: "#000000" }, align: center, name: Headline }, as: word }
+  - { command: layer.layerStyle.bevelEmboss, params: { layer: $word.layer, style: innerBevel, depth: 1.2, size: 10, soften: 2, angle: -120, altitude: 35 } }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $word.layer, add: true, color: { rgb: "#000000" }, opacity: 0.7, distance: 14, size: 26, angle: -120 } }
   - { command: layer.new.layer, params: { name: Oak Grain }, as: wood }
   - { command: select.rect, params: { x: 220, y: 300, width: 1160, height: 300 } }
-  - { command: filter.render.fibers, params: { variance: 24, strength: 10, seed: 3, foreground: "#5b3518", background: "#c8915a" } }
+  - { command: filter.render.fibers, params: { variance: 24, strength: 10, seed: 3, foreground: { rgb: "#5b3518" }, background: { rgb: "#c8915a" } } }
   - { command: edit.deselectAll }
   - { command: layer.objectLayers.convertToObjectLayer, params: { layer: $wood.layer }, as: woodSo }
-  - { command: filter.distort.wave, params: { generators: 3, wavelengthMin: 200, wavelengthMax: 420, amplitudeMin: 8, amplitudeMax: 22, type: sine, seed: 7 } }
+  - { command: filter.distort.wave, params: { generators: 3, wavelengthMin: 200, wavelengthMax: 420, amplitudeMin: 8, amplitudeMax: 22, kind: sine, seed: 7 } }
   - { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } }
-  - { command: filter.noise.addNoise, params: { amount: 3, distribution: gaussian, monochromatic: true, seed: 5 } }
+  - { command: filter.noise.addNoise, params: { amount: 0.03, distribution: gaussian, monochromatic: true, seed: 5 } }
   - { command: layer.addClippingMask, params: { layer: $woodSo.layer } }
-  - { command: text.add, params: { x: 800, y: 700, text: "HAND-BUILT FURNITURE  ·  EST. 1987", font: Bricolage Grotesque, size: 40, weight: 600, tracking: 300, color: "#c8915a", align: center, name: Tagline } }
-  - { command: shape.add, params: { kind: line, from: [420, 760], to: [1180, 760], weight: 2, fill: "#6d4a2c", name: Rule } }
+  - { command: text.add, params: { x: 800, y: 700, text: "HAND-BUILT FURNITURE  ·  EST. 1987", fontFamily: Bricolage Grotesque, fontSize: 40, weight: 600, tracking: 300, color: { rgb: "#c8915a" }, align: center, name: Tagline } }
+  - { command: shape.add, params: { kind: line, from: [420, 760], to: [1180, 760], strokeWidth: 2, fill: { rgb: "#6d4a2c" }, name: Rule } }
 expected:
   - actual: inspect
     values:
       layers: { count: 6 }
-      layers.2: { name: Oak Grain, kind: Object, clipped: true, editableFiltersEnabled: true, editableFilters: { count: 3, any: { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } } } }
+      layers.2: { name: Oak Grain, kind: smart, clipped: true, editableFiltersEnabled: true, editableFilters: { count: 3, any: { command: filter.blur.motionBlur, params: { angle: 90, distance: 18 } } } }
       layers.2.editableFilters.0: { command: filter.distort.wave }
-      layers.3: { name: Headline, kind: Type, clipped: false, text: { text: TIMBER }, effects: { items: { count: 2, any: { kind: Bevel & Emboss } } } }
+      layers.3: { name: Headline, kind: text, clipped: false, text: { text: TIMBER }, effects: { items: { count: 2, any: { kind: bevelEmboss } } } }
 diagnostics: []
 since: "2026-11-09"

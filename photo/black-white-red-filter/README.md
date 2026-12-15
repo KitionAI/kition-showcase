@@ -12,7 +12,7 @@ A colorful farm landscape turned into a dramatic monochrome print with a Black &
 | Document | [black-white-red-filter.psd](black-white-red-filter.psd) (5.2 MB) |
 | Contents | 1500 × 1100 px; 14 layers; 2 type layers; 7 shape layers; 1 adjustment layer; 1 fill layer; 2 masks |
 | Features | `photo.layer.adjustment`, `photo.filter.blur`, `photo.path.shapes` |
-| Built by | `kition-photo`: 24 commands in 353 ms |
+| Built by | `kition-photo`: 24 commands in 7652 ms |
 
 ## About
 
@@ -24,10 +24,10 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
 
 ## Checks
 
-- `inspect.layers`: `{"count":14,"any":{"name":"Barn","kind":"Shape"}}`
-- `inspect.layers.3`: `{"name":"Red Filter Mix","kind":"Adjustment","adjustmentKind":"blackWhite","adjustmentParams":{"reds":80,"yellows":95,"blues":-50,"cyans":-30,"tint":false}}`
-- `inspect.layers.2`: `{"name":"Mat","kind":"Shape"}`
-- `inspect.layers.-3`: `{"name":"Clouds","blend":"Screen","hasMask":true}`
+- `inspect.layers`: `{"count":14,"any":{"name":"Barn","kind":"shape"}}`
+- `inspect.layers.3`: `{"name":"Red Filter Mix","kind":"adjustment","adjustmentKind":"blackWhite","adjustmentParams":{"reds":0.8,"yellows":0.95,"blues":-0.5,"cyans":-0.3,"tint":false}}`
+- `inspect.layers.2`: `{"name":"Mat","kind":"shape"}`
+- `inspect.layers.-3`: `{"name":"Clouds","blend":"screen","hasMask":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -46,9 +46,9 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
       - 640
     stops:
       - - 0
-        - "#1f5fb8"
+        - rgb: "#1f5fb8"
       - - 1
-        - "#9fd0f2"
+        - rgb: "#9fd0f2"
   as: sky
 - command: layer.renameLayer
   params:
@@ -60,8 +60,10 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: filter.render.clouds
   params:
     seed: 21
@@ -73,7 +75,7 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Screen
+    blend: screen
 - command: select.rect
   params:
     x: 0
@@ -89,7 +91,8 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   params:
     kind: path
     name: Far Hills
-    fill: "#5f9a5a"
+    fill:
+      rgb: "#5f9a5a"
     path:
       subpaths:
         - knots:
@@ -135,7 +138,8 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   params:
     kind: path
     name: Golden Field
-    fill: "#e2b23a"
+    fill:
+      rgb: "#e2b23a"
     path:
       subpaths:
         - knots:
@@ -168,7 +172,8 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   params:
     kind: path
     name: Near Meadow
-    fill: "#3f7d3a"
+    fill:
+      rgb: "#3f7d3a"
     path:
       subpaths:
         - knots:
@@ -199,21 +204,23 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
               - 1100
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 880
-      - 560
-      - 170
-      - 110
-    fill: "#b8322a"
+    kind: rectangle
+    frame:
+      x: 880
+      y: 560
+      width: 170
+      height: 110
+    fill:
+      rgb: "#b8322a"
     name: Barn
   as: barn
 - command: shape.add
   params:
     kind: path
-    fill: "#b8322a"
+    fill:
+      rgb: "#b8322a"
     addTo: $barn.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -227,7 +234,8 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   params:
     kind: path
     name: Barn Roof
-    fill: "#4a3a33"
+    fill:
+      rgb: "#4a3a33"
     path:
       subpaths:
         - knots:
@@ -245,13 +253,14 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
               - 572
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 945
-      - 600
-      - 40
-      - 70
-    fill: "#f2efe6"
+    kind: rectangle
+    frame:
+      x: 945
+      y: 600
+      width: 40
+      height: 70
+    fill:
+      rgb: "#f2efe6"
     name: Barn Door
 - command: layer.new.layer
   params:
@@ -266,12 +275,12 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
     seed: 5
 - command: layer.newAdjustmentLayer.blackWhite
   params:
-    reds: 80
-    yellows: 95
-    greens: 45
-    cyans: -30
-    blues: -50
-    magentas: 60
+    reds: 0.8
+    yellows: 0.95
+    greens: 0.45
+    cyans: -0.3
+    blues: -0.5
+    magentas: 0.6
   as: bw
 - command: layer.renameLayer
   params:
@@ -281,7 +290,8 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
   params:
     kind: path
     name: Mat
-    fill: "#f7f5f0"
+    fill:
+      rgb: "#f7f5f0"
     path:
       subpaths:
         - knots:
@@ -293,7 +303,7 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
               - 1100
             - - 0
               - 1100
-        - op: subtract
+        - operation: subtract
           knots:
             - - 70
               - 70
@@ -308,19 +318,21 @@ shape with an even-odd hole makes the white mat and the caption sits underneath.
     x: 70
     y: 1020
     text: Highland Barn, Late Summer
-    font: Lora
-    size: 36
+    fontFamily: Lora
+    fontSize: 36
     italic: true
-    color: "#2b2b2b"
+    color:
+      rgb: "#2b2b2b"
     name: Caption
 - command: text.add
   params:
     x: 1430
     y: 1020
     text: Black & White · Red filter mix
-    font: Inter
-    size: 24
-    color: "#7a7a7a"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#7a7a7a"
     align: right
     name: Note
 ```

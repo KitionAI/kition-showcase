@@ -13,7 +13,7 @@
   "document": {
     "name": "button-states-component-sheet.psd",
     "bytes": 803653,
-    "sha256": "77e6cff58e93c0b099bbfeed555ed2bda20feb08c4dc80020efb6207ad35ffd6"
+    "sha256": "3810d7398811183d9918627794bc31d174d86c029aefe79537a314d154f26ef2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 4,
-          "visible": false
+          "hidden": true,
+          "layer": 4
         }
       },
       "message": "Layer \"Version Pill\" forms a visible rectangular backdrop behind \"Version\". Widen its fade or replace it with a full-width gradient.",
@@ -45,8 +45,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 7,
-          "visible": false
+          "hidden": true,
+          "layer": 7
         }
       },
       "message": "Layer \"Board\" forms a visible rectangular backdrop behind \"Column Default\". Widen its fade or replace it with a full-width gradient.",
@@ -60,8 +60,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 15,
-          "visible": false
+          "hidden": true,
+          "layer": 15
         }
       },
       "message": "Layer \"Primary Default\" forms a visible rectangular backdrop behind \"Primary Default Label\". Widen its fade or replace it with a full-width gradient.",
@@ -75,8 +75,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 17,
-          "visible": false
+          "hidden": true,
+          "layer": 17
         }
       },
       "message": "Layer \"Primary Hover\" forms a visible rectangular backdrop behind \"Primary Hover Label\". Widen its fade or replace it with a full-width gradient.",
@@ -90,8 +90,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 19,
-          "visible": false
+          "hidden": true,
+          "layer": 19
         }
       },
       "message": "Layer \"Primary Pressed\" forms a visible rectangular backdrop behind \"Primary Pressed Label\". Widen its fade or replace it with a full-width gradient.",
@@ -105,8 +105,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 21,
-          "visible": false
+          "hidden": true,
+          "layer": 21
         }
       },
       "message": "Layer \"Primary Focused\" forms a visible rectangular backdrop behind \"Primary Focused Label\". Widen its fade or replace it with a full-width gradient.",
@@ -120,8 +120,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 23,
-          "visible": false
+          "hidden": true,
+          "layer": 23
         }
       },
       "message": "Layer \"Primary Disabled\" forms a visible rectangular backdrop behind \"Primary Disabled Label\". Widen its fade or replace it with a full-width gradient.",
@@ -135,7 +135,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 24
         }
       },
@@ -150,8 +152,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 28,
-          "visible": false
+          "hidden": true,
+          "layer": 28
         }
       },
       "message": "Layer \"Secondary Hover\" forms a visible rectangular backdrop behind \"Secondary Hover Label\". Widen its fade or replace it with a full-width gradient.",
@@ -165,8 +167,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 30,
-          "visible": false
+          "hidden": true,
+          "layer": 30
         }
       },
       "message": "Layer \"Secondary Pressed\" forms a visible rectangular backdrop behind \"Secondary Pressed Label\". Widen its fade or replace it with a full-width gradient.",
@@ -180,8 +182,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 34,
-          "visible": false
+          "hidden": true,
+          "layer": 34
         }
       },
       "message": "Layer \"Secondary Disabled\" forms a visible rectangular backdrop behind \"Secondary Disabled Label\". Widen its fade or replace it with a full-width gradient.",
@@ -195,7 +197,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 35
         }
       },
@@ -210,8 +214,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 39,
-          "visible": false
+          "hidden": true,
+          "layer": 39
         }
       },
       "message": "Layer \"Ghost Hover\" forms a visible rectangular backdrop behind \"Ghost Hover Label\". Widen its fade or replace it with a full-width gradient.",
@@ -225,8 +229,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 41,
-          "visible": false
+          "hidden": true,
+          "layer": 41
         }
       },
       "message": "Layer \"Ghost Pressed\" forms a visible rectangular backdrop behind \"Ghost Pressed Label\". Widen its fade or replace it with a full-width gradient.",
@@ -240,7 +244,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 46
         }
       },
@@ -255,8 +261,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 48,
-          "visible": false
+          "hidden": true,
+          "layer": 48
         }
       },
       "message": "Layer \"Destructive Default\" forms a visible rectangular backdrop behind \"Destructive Default Label\". Widen its fade or replace it with a full-width gradient.",
@@ -270,8 +276,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 50,
-          "visible": false
+          "hidden": true,
+          "layer": 50
         }
       },
       "message": "Layer \"Destructive Hover\" forms a visible rectangular backdrop behind \"Destructive Hover Label\". Widen its fade or replace it with a full-width gradient.",
@@ -285,8 +291,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 52,
-          "visible": false
+          "hidden": true,
+          "layer": 52
         }
       },
       "message": "Layer \"Destructive Pressed\" forms a visible rectangular backdrop behind \"Destructive Pressed Label\". Widen its fade or replace it with a full-width gradient.",
@@ -300,8 +306,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 54,
-          "visible": false
+          "hidden": true,
+          "layer": 54
         }
       },
       "message": "Layer \"Destructive Focused\" forms a visible rectangular backdrop behind \"Destructive Focused Label\". Widen its fade or replace it with a full-width gradient.",
@@ -315,8 +321,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 56,
-          "visible": false
+          "hidden": true,
+          "layer": 56
         }
       },
       "message": "Layer \"Destructive Disabled\" forms a visible rectangular backdrop behind \"Destructive Disabled Label\". Widen its fade or replace it with a full-width gradient.",
@@ -330,7 +336,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 57
         }
       },
@@ -359,5 +367,5 @@
       }
     }
   ],
-  "built_ms": 89
+  "built_ms": 1047
 }

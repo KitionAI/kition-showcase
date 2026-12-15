@@ -12,8 +12,8 @@
   "commands": 83,
   "document": {
     "name": "kids-birthday-card.psd",
-    "bytes": 1040220,
-    "sha256": "673227c165ba6bba477d8fe54fa22d9a1a1d2c6d3e11ca6c1d71d8201e4c73ad"
+    "bytes": 1040160,
+    "sha256": "64bc0f7f6b96e2c28efb9a359c9b92d0b6484acb9174fb62a7a2004afda42364"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 20
         }
       },
@@ -71,7 +73,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 22
         }
       },
@@ -82,5 +86,5 @@
       }
     }
   ],
-  "built_ms": 267
+  "built_ms": 4369
 }

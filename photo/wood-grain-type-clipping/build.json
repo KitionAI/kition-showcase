@@ -13,7 +13,7 @@
   "document": {
     "name": "wood-grain-type-clipping.psd",
     "bytes": 6332644,
-    "sha256": "b62c3621228b5a6806b8f70d6da898f96c836304678ff3b47fc0ed49402d3f4f"
+    "sha256": "ada03854127b1db9f17771e619abde3f2746e9379edc0ec0a9f0981b45314dc0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 3
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 438
+  "built_ms": 5743
 }

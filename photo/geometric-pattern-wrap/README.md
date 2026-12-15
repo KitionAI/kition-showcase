@@ -12,7 +12,7 @@ Four mid-century motifs drawn as shapes, saved with Define Pattern and repeated 
 | Document | [geometric-pattern-wrap.psd](geometric-pattern-wrap.psd) (784 KB) |
 | Contents | 1600 × 1000 px; 6 layers; 3 type layers; 1 shape layer; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.path.shapes`, `photo.edit.define`, `photo.layer.solid-fill`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 77 ms |
+| Built by | `kition-photo`: 23 commands in 1499 ms |
 
 ## About
 
@@ -25,8 +25,8 @@ and a hang tag sit on top.
 ## Checks
 
 - `inspect.layers`: `{"count":6,"none":{"name":{"matches":"^Tile"}}}`
-- `inspect.layers.3`: `{"name":"Label Card","kind":"Shape","effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
-- `inspect.layers.4`: `{"name":"Wrap Pattern","kind":"Fill"}`
+- `inspect.layers.3`: `{"name":"Label Card","kind":"shape","effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.4`: `{"name":"Wrap Pattern","kind":"fill"}`
 - `results.repeat.pattern`: `{"matches":"^[0-9a-f-]+$"}`
 - `results.repeatA.0`: `{"approx":0.949,"tol":0.02}`
 - `results.repeatA.1`: `{"approx":0.694,"tol":0.02}`
@@ -42,20 +42,22 @@ and a hang tag sit on top.
 ```yaml
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 200
-      - 200
-    fill: "#1d3557"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 200
+      height: 200
+    fill:
+      rgb: "#1d3557"
     name: Tile A
   as: tA
 - command: shape.add
   params:
     kind: path
     name: Tile A Quarter
-    fill: "#f2b134"
+    fill:
+      rgb: "#f2b134"
     path:
       subpaths:
         - knots:
@@ -76,28 +78,31 @@ and a hang tag sit on top.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 20
-      - 140
-      - 40
-      - 40
-    fill: "#f4ead5"
+    frame:
+      x: 20
+      y: 140
+      width: 40
+      height: 40
+    fill:
+      rgb: "#f4ead5"
     name: Tile A Dot
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 200
-      - 0
-      - 200
-      - 200
-    fill: "#f4ead5"
+    kind: rectangle
+    frame:
+      x: 200
+      y: 0
+      width: 200
+      height: 200
+    fill:
+      rgb: "#f4ead5"
     name: Tile B
 - command: shape.add
   params:
     kind: path
     name: Tile B Half
-    fill: "#1d3557"
+    fill:
+      rgb: "#1d3557"
     path:
       subpaths:
         - knots:
@@ -125,28 +130,31 @@ and a hang tag sit on top.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 265
-      - 30
-      - 70
-      - 70
-    fill: "#e63946"
+    frame:
+      x: 265
+      y: 30
+      width: 70
+      height: 70
+    fill:
+      rgb: "#e63946"
     name: Tile B Sun
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 200
-      - 200
-      - 200
-    fill: "#e63946"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 200
+      width: 200
+      height: 200
+    fill:
+      rgb: "#e63946"
     name: Tile C
 - command: shape.add
   params:
     kind: path
     name: Tile C Triangle
-    fill: "#f4ead5"
+    fill:
+      rgb: "#f4ead5"
     path:
       subpaths:
         - knots:
@@ -158,19 +166,21 @@ and a hang tag sit on top.
               - 400
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 200
-      - 200
-      - 200
-      - 200
-    fill: "#f2b134"
+    kind: rectangle
+    frame:
+      x: 200
+      y: 200
+      width: 200
+      height: 200
+    fill:
+      rgb: "#f2b134"
     name: Tile D
 - command: shape.add
   params:
     kind: path
     name: Tile D Half Moon
-    fill: "#1d3557"
+    fill:
+      rgb: "#1d3557"
     path:
       subpaths:
         - knots:
@@ -198,21 +208,22 @@ and a hang tag sit on top.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 282
-      - 330
-      - 36
-      - 36
-    fill: "#e63946"
+    frame:
+      x: 282
+      y: 330
+      width: 36
+      height: 36
+    fill:
+      rgb: "#e63946"
     name: Tile D Dot
 - command: edit.definePattern
   params:
     name: Midcentury Repeat
-    rect:
-      - 0
-      - 0
-      - 400
-      - 400
+    area:
+      x: 0
+      y: 0
+      width: 400
+      height: 400
   as: repeat
 - command: select.findLayers
   params:
@@ -221,7 +232,7 @@ and a hang tag sit on top.
 - command: layer.newFillLayer.pattern
   params:
     pattern: $repeat.pattern
-    scale: 100
+    scale: 1
   as: wrap
 - command: layer.renameLayer
   params:
@@ -229,37 +240,41 @@ and a hang tag sit on top.
     name: Wrap Pattern
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 520
-      - 330
-      - 560
-      - 340
+    kind: roundedRectangle
+    frame:
+      x: 520
+      y: 330
+      width: 560
+      height: 340
     radii: 24
-    fill: "#f4ead5"
+    fill:
+      rgb: "#f4ead5"
     stroke:
       width: 6
-      color: "#1d3557"
+      paint:
+        rgb: "#1d3557"
       align: inside
     name: Label Card
   as: card
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card.layer
-    color: "#0b1626"
-    opacity: 45
+    color:
+      rgb: "#0b1626"
+    opacity: 0.45
     distance: 14
     size: 30
-    angle: 110
+    angle: -110
 - command: text.add
   params:
     x: 800
     y: 470
     text: Form & Color
-    font: Bricolage Grotesque
-    size: 76
+    fontFamily: Bricolage Grotesque
+    fontSize: 76
     weight: 800
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     align: center
     name: Collection
 - command: text.add
@@ -267,11 +282,12 @@ and a hang tag sit on top.
     x: 800
     y: 530
     text: GIFT WRAP · SHEET 03
-    font: Bricolage Grotesque
-    size: 28
+    fontFamily: Bricolage Grotesque
+    fontSize: 28
     weight: 600
     tracking: 250
-    color: "#e63946"
+    color:
+      rgb: "#e63946"
     align: center
     name: Sheet
 - command: text.add
@@ -279,10 +295,11 @@ and a hang tag sit on top.
     x: 800
     y: 600
     text: 70 × 100 cm  ·  recycled paper
-    font: Bricolage Grotesque
-    size: 24
+    fontFamily: Bricolage Grotesque
+    fontSize: 24
     weight: 400
-    color: "#5b6b80"
+    color:
+      rgb: "#5b6b80"
     align: center
     name: Specs
 - command: file.sampleColor

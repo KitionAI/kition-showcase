@@ -12,7 +12,7 @@ A sign-in screen for a fictional budgeting app at 375 × 812 pt (@2x), with fiel
 | Document | [mobile-app-login-screen.psd](mobile-app-login-screen.psd) (668 KB) |
 | Contents | 750 × 1624 px; 38 layers; 14 type layers; 16 shape layers; 1 fill layer; 6 groups; 3 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.layer.manage`, `photo.type.point-text` |
-| Built by | `kition-photo`: 60 commands in 74 ms |
+| Built by | `kition-photo`: 60 commands in 1168 ms |
 
 ## About
 
@@ -26,15 +26,15 @@ grouped from selected layers, the other sections are made as groups and filled i
 
 - `inspect.width`: `750`
 - `inspect.height`: `1624`
-- `inspect.layers`: `{"count":8,"all":{"kind":{"oneOf":["Group","Fill","Pixel"]}}}`
-- `inspect.layers.0`: `{"name":"Footer Area","kind":"Group","children":{"count":2}}`
-- `inspect.layers.1`: `{"name":"Other Sign-In Options","kind":"Group","children":{"count":9}}`
-- `inspect.layers.2`: `{"name":"Sign In","kind":"Group","children":{"count":2}}`
-- `inspect.layers.4`: `{"name":"Header","kind":"Group","children":{"count":4}}`
-- `inspect.layers.-3`: `{"name":"Status Bar","kind":"Group","children":{"count":4}}`
-- `inspect.layers.-2`: `{"name":"Screen","kind":"Fill","fillContent":"#f7f8fc"}`
-- `inspect.layers.3`: `{"name":"Form","kind":"Group","children":{"count":9,"any":{"name":"Email Field","kind":"Shape","shape":{"stroke":{"fill":"#6a5cff","align":"inside"}},"effects":{"items":{"any":{"key":"outerGlow"}}}}}}`
-- `inspect.layers.2.children.1`: `{"name":"Sign In Button","shape":{"fill":{"gradient":{"stops":[[0,"#6a5cff"],[1,"#4f8dff"]]}}},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
+- `inspect.layers`: `{"count":8,"all":{"kind":{"oneOf":["group","fill","raster"]}}}`
+- `inspect.layers.0`: `{"name":"Footer Area","kind":"group","children":{"count":2}}`
+- `inspect.layers.1`: `{"name":"Other Sign-In Options","kind":"group","children":{"count":9}}`
+- `inspect.layers.2`: `{"name":"Sign In","kind":"group","children":{"count":2}}`
+- `inspect.layers.4`: `{"name":"Header","kind":"group","children":{"count":4}}`
+- `inspect.layers.-3`: `{"name":"Status Bar","kind":"group","children":{"count":4}}`
+- `inspect.layers.-2`: `{"name":"Screen","kind":"fill","fillContent":{"rgb":"#F7F8FC"}}`
+- `inspect.layers.3`: `{"name":"Form","kind":"group","children":{"count":9,"any":{"name":"Email Field","kind":"shape","shape":{"stroke":{"paint":{"rgb":"#6A5CFF"},"align":"inside"}},"effects":{"items":{"any":{"kind":"outerGlow"}}}}}}`
+- `inspect.layers.2.children.1`: `{"name":"Sign In Button","shape":{"fill":{"gradient":{"stops":[[0,{"rgb":"#6A5CFF"}],[1,{"rgb":"#4F8DFF"}]]}}},"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -45,7 +45,8 @@ grouped from selected layers, the other sections are made as groups and filled i
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f7f8fc"
+    color:
+      rgb: "#f7f8fc"
   as: screen
 - command: layer.setProps
   params:
@@ -56,87 +57,94 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 64
     y: 70
     text: 10:24
-    font: Inter
-    size: 30
+    fontFamily: Inter
+    fontSize: 30
     weight: 600
-    color: "#11142d"
+    color:
+      rgb: "#11142d"
     name: Clock
   as: clock
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 626
-      - 48
-      - 52
-      - 26
+    kind: roundedRectangle
+    frame:
+      x: 626
+      y: 48
+      width: 52
+      height: 26
     radii: 7
     fill: null
     stroke:
       width: 3
-      color: "#11142d"
+      paint:
+        rgb: "#11142d"
     name: Battery
   as: battery
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 631
-      - 53
-      - 34
-      - 16
+    kind: roundedRectangle
+    frame:
+      x: 631
+      y: 53
+      width: 34
+      height: 16
     radii: 3
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     name: Battery Level
   as: level
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 566
-      - 52
-      - 8
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 566
+      y: 52
+      width: 8
+      height: 20
     radii: 2
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     name: Signal
   as: signal
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 554
-      - 58
-      - 8
-      - 14
+    kind: roundedRectangle
+    frame:
+      x: 554
+      y: 58
+      width: 8
+      height: 14
     radii: 2
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     addTo: $signal.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 578
-      - 46
-      - 8
-      - 26
+    kind: roundedRectangle
+    frame:
+      x: 578
+      y: 46
+      width: 8
+      height: 26
     radii: 2
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     addTo: $signal.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 590
-      - 40
-      - 8
-      - 32
+    kind: roundedRectangle
+    frame:
+      x: 590
+      y: 40
+      width: 8
+      height: 32
     radii: 2
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     addTo: $signal.layer
-    op: combine
+    operation: combine
 - command: layer.select
   params:
     layer: $clock.layer
@@ -163,80 +171,85 @@ grouped from selected layers, the other sections are made as groups and filled i
 - command: layer.moveTo
   params:
     layer: $header.layer
-    target: $statusBar.layer
+    referenceLayer: $statusBar.layer
     position: above
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 64
-      - 210
-      - 120
-      - 120
+    kind: roundedRectangle
+    frame:
+      x: 64
+      y: 210
+      width: 120
+      height: 120
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#6a5cff"
+            - rgb: "#6a5cff"
           - - 1
-            - "#2ec5ff"
-        angle: 135
+            - rgb: "#2ec5ff"
+        angle: -135
     name: App Mark
   as: mark
 - command: layer.layerStyle.dropShadow
   params:
     layer: $mark.layer
-    color: "#5b4dff"
-    opacity: 35
+    color:
+      rgb: "#5b4dff"
+    opacity: 0.35
     distance: 12
     size: 28
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 94
-      - 272
-      - 16
-      - 28
+    kind: roundedRectangle
+    frame:
+      x: 94
+      y: 272
+      width: 16
+      height: 28
     radii: 5
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Mark Glyph
   as: glyph
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 116
-      - 256
-      - 16
-      - 44
+    kind: roundedRectangle
+    frame:
+      x: 116
+      y: 256
+      width: 16
+      height: 44
     radii: 5
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     addTo: $glyph.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 138
-      - 238
-      - 16
-      - 62
+    kind: roundedRectangle
+    frame:
+      x: 138
+      y: 238
+      width: 16
+      height: 62
     radii: 5
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     addTo: $glyph.layer
-    op: combine
+    operation: combine
 - command: text.add
   params:
     x: 64
     y: 430
     text: Welcome back
-    font: Inter
-    size: 56
+    fontFamily: Inter
+    fontSize: 56
     weight: 600
-    color: "#11142d"
+    color:
+      rgb: "#11142d"
     name: Heading
   as: heading
 - command: text.add
@@ -244,9 +257,10 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 64
     y: 482
     text: Sign in to keep your budget on track.
-    font: Inter
-    size: 28
-    color: "#6b7090"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#6b7090"
     name: Subheading
   as: sub
 - command: text.add
@@ -254,38 +268,42 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 64
     y: 590
     text: Email
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#3a3f5c"
+    color:
+      rgb: "#3a3f5c"
     name: Email Label
   as: emailLabel
 - command: layer.moveTo
   params:
     layer: $emailLabel.layer
-    target: $header.layer
+    referenceLayer: $header.layer
     position: above
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 64
-      - 610
-      - 622
-      - 104
+    kind: roundedRectangle
+    frame:
+      x: 64
+      y: 610
+      width: 622
+      height: 104
     radii: 22
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 3
-      color: "#6a5cff"
+      paint:
+        rgb: "#6a5cff"
       align: inside
     name: Email Field
   as: emailField
 - command: layer.layerStyle.outerGlow
   params:
     layer: $emailField.layer
-    color: "#6a5cff"
-    opacity: 30
+    color:
+      rgb: "#6a5cff"
+    opacity: 0.3
     size: 14
     blend: normal
 - command: text.add
@@ -293,20 +311,22 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 100
     y: 674
     text: rowan.ellis@example.com
-    font: Inter
-    size: 30
-    color: "#11142d"
+    fontFamily: Inter
+    fontSize: 30
+    color:
+      rgb: "#11142d"
     name: Email Value
   as: emailValue
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 472
-      - 646
-      - 3
-      - 38
-    fill: "#6a5cff"
+    kind: rectangle
+    frame:
+      x: 472
+      y: 646
+      width: 3
+      height: 38
+    fill:
+      rgb: "#6a5cff"
     name: Caret
   as: caret
 - command: text.add
@@ -314,25 +334,28 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 64
     y: 790
     text: Password
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#3a3f5c"
+    color:
+      rgb: "#3a3f5c"
     name: Password Label
   as: pwLabel
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 64
-      - 810
-      - 622
-      - 104
+    kind: roundedRectangle
+    frame:
+      x: 64
+      y: 810
+      width: 622
+      height: 104
     radii: 22
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 2
-      color: "#dfe2ef"
+      paint:
+        rgb: "#dfe2ef"
       align: inside
     name: Password Field
   as: pwField
@@ -341,10 +364,11 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 100
     y: 878
     text: ••••••••••
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     tracking: 200
-    color: "#11142d"
+    color:
+      rgb: "#11142d"
     name: Password Dots
   as: dots
 - command: text.add
@@ -352,10 +376,11 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 650
     y: 873
     text: Show
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 600
-    color: "#6a5cff"
+    color:
+      rgb: "#6a5cff"
     align: right
     name: Show Toggle
   as: show
@@ -364,10 +389,11 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 686
     y: 976
     text: Forgot password?
-    font: Inter
-    size: 26
+    fontFamily: Inter
+    fontSize: 26
     weight: 600
-    color: "#6a5cff"
+    color:
+      rgb: "#6a5cff"
     align: right
     name: Forgot Link
   as: forgot
@@ -389,44 +415,46 @@ grouped from selected layers, the other sections are made as groups and filled i
 - command: layer.moveTo
   params:
     layer: $signIn.layer
-    target: $form.layer
+    referenceLayer: $form.layer
     position: above
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 64
-      - 1040
-      - 622
-      - 112
+    kind: roundedRectangle
+    frame:
+      x: 64
+      y: 1040
+      width: 622
+      height: 112
     radii: 24
     fill:
       gradient:
         stops:
           - - 0
-            - "#6a5cff"
+            - rgb: "#6a5cff"
           - - 1
-            - "#4f8dff"
+            - rgb: "#4f8dff"
         angle: 0
     name: Sign In Button
   as: button
 - command: layer.layerStyle.dropShadow
   params:
     layer: $button.layer
-    color: "#5b4dff"
-    opacity: 40
+    color:
+      rgb: "#5b4dff"
+    opacity: 0.4
     distance: 14
     size: 30
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 375
     y: 1107
     text: Sign in
-    font: Inter
-    size: 32
+    fontFamily: Inter
+    fontSize: 32
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Button Label
 - command: layer.new.group
@@ -436,7 +464,7 @@ grouped from selected layers, the other sections are made as groups and filled i
 - command: layer.moveTo
   params:
     layer: $options.layer
-    target: $signIn.layer
+    referenceLayer: $signIn.layer
     position: above
 - command: shape.add
   params:
@@ -447,8 +475,9 @@ grouped from selected layers, the other sections are made as groups and filled i
     to:
       - 250
       - 1240
-    weight: 2
-    fill: "#dfe2ef"
+    strokeWidth: 2
+    fill:
+      rgb: "#dfe2ef"
     name: Divider Left
 - command: shape.add
   params:
@@ -459,104 +488,114 @@ grouped from selected layers, the other sections are made as groups and filled i
     to:
       - 686
       - 1240
-    weight: 2
-    fill: "#dfe2ef"
+    strokeWidth: 2
+    fill:
+      rgb: "#dfe2ef"
     name: Divider Right
 - command: text.add
   params:
     x: 375
     y: 1249
     text: or continue with
-    font: Inter
-    size: 24
-    color: "#717799"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#717799"
     align: center
     name: Divider Text
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 64
-      - 1300
-      - 298
-      - 100
+    kind: roundedRectangle
+    frame:
+      x: 64
+      y: 1300
+      width: 298
+      height: 100
     radii: 22
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 2
-      color: "#dfe2ef"
+      paint:
+        rgb: "#dfe2ef"
       align: inside
     name: Passkey Button
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 388
-      - 1300
-      - 298
-      - 100
+    kind: roundedRectangle
+    frame:
+      x: 388
+      y: 1300
+      width: 298
+      height: 100
     radii: 22
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 2
-      color: "#dfe2ef"
+      paint:
+        rgb: "#dfe2ef"
       align: inside
     name: Magic Link Button
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 118
-      - 1334
-      - 28
-      - 28
+    frame:
+      x: 118
+      y: 1334
+      width: 28
+      height: 28
     fill: null
     stroke:
       width: 4
-      color: "#11142d"
+      paint:
+        rgb: "#11142d"
     name: Key Icon
   as: key
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 144
-      - 1346
-      - 26
-      - 5
-    fill: "#11142d"
+    kind: rectangle
+    frame:
+      x: 144
+      y: 1346
+      width: 26
+      height: 5
+    fill:
+      rgb: "#11142d"
     addTo: $key.layer
-    op: combine
+    operation: combine
 - command: text.add
   params:
     x: 186
     y: 1359
     text: Passkey
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#11142d"
+    color:
+      rgb: "#11142d"
     name: Passkey Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 430
-      - 1334
-      - 40
-      - 30
+    kind: roundedRectangle
+    frame:
+      x: 430
+      y: 1334
+      width: 40
+      height: 30
     radii: 5
     fill: null
     stroke:
       width: 4
-      color: "#11142d"
+      paint:
+        rgb: "#11142d"
     name: Mail Icon
   as: mail
 - command: shape.add
   params:
     kind: path
     addTo: $mail.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - closed: false
@@ -572,10 +611,11 @@ grouped from selected layers, the other sections are made as groups and filled i
     x: 486
     y: 1359
     text: Email link
-    font: Inter
-    size: 28
+    fontFamily: Inter
+    fontSize: 28
     weight: 600
-    color: "#11142d"
+    color:
+      rgb: "#11142d"
     name: Magic Link Label
 - command: layer.new.group
   params:
@@ -584,16 +624,17 @@ grouped from selected layers, the other sections are made as groups and filled i
 - command: layer.moveTo
   params:
     layer: $footerArea.layer
-    target: $options.layer
+    referenceLayer: $options.layer
     position: above
 - command: text.add
   params:
     x: 375
     y: 1500
     text: New here? Create an account
-    font: Inter
-    size: 26
-    color: "#6b7090"
+    fontFamily: Inter
+    fontSize: 26
+    color:
+      rgb: "#6b7090"
     align: center
     name: Footer
   as: footer
@@ -604,17 +645,19 @@ grouped from selected layers, the other sections are made as groups and filled i
       - 10
       - 27
     weight: 600
-    color: "#6a5cff"
+    color:
+      rgb: "#6a5cff"
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 241
-      - 1584
-      - 268
-      - 10
+    kind: roundedRectangle
+    frame:
+      x: 241
+      y: 1584
+      width: 268
+      height: 10
     radii: 5
-    fill: "#11142d"
+    fill:
+      rgb: "#11142d"
     name: Home Indicator
 ```
 

@@ -12,7 +12,7 @@ A synthwave title card whose 3D extrusion is five stacked Drop Shadows on one li
 | Document | [retro-80s-extruded-title.psd](retro-80s-extruded-title.psd) (1.3 MB) |
 | Contents | 1400 × 900 px; 8 layers; 2 type layers; 4 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.type.point-text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 22 commands in 79 ms |
+| Built by | `kition-photo`: 22 commands in 956 ms |
 
 ## About
 
@@ -24,10 +24,10 @@ subtracted from it, and the floor is a single stroked shape of grid lines with a
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.2`: `{"name":"Headline","kind":"Type","text":{"text":"SUNSET DRIVE"},"effects":{"items":{"count":7}}}`
-- `inspect.layers.2.effects.items`: `{"any":{"key":"gradientOverlay"},"none":{"key":"bevelEmboss"}}`
-- `inspect.layers.1`: `{"name":"Tagline Pill","kind":"Shape"}`
-- `inspect.layers.-3`: `{"name":"Sun","kind":"Shape"}`
+- `inspect.layers.2`: `{"name":"Headline","kind":"text","text":{"text":"SUNSET DRIVE"},"effects":{"items":{"count":7}}}`
+- `inspect.layers.2.effects.items`: `{"any":{"kind":"gradientOverlay"},"none":{"kind":"bevelEmboss"}}`
+- `inspect.layers.1`: `{"name":"Tagline Pill","kind":"shape"}`
+- `inspect.layers.-3`: `{"name":"Sun","kind":"shape"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,90 +38,93 @@ subtracted from it, and the floor is a single stroked shape of grid lines with a
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#ff7e5f"
-    to: "#1a0638"
-    angle: 90
+    from:
+      rgb: "#ff7e5f"
+    to:
+      rgb: "#1a0638"
+    angle: -90
   as: sky
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 480
-      - 140
-      - 440
-      - 440
+    frame:
+      x: 480
+      y: 140
+      width: 440
+      height: 440
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff3d81"
+            - rgb: "#ff3d81"
           - - 1
-            - "#ffd23f"
-        angle: 90
+            - rgb: "#ffd23f"
+        angle: -90
     name: Sun
   as: sun
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 470
-      - 420
-      - 460
-      - 10
+    kind: rectangle
+    frame:
+      x: 470
+      y: 420
+      width: 460
+      height: 10
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 470
-      - 456
-      - 460
-      - 14
+    kind: rectangle
+    frame:
+      x: 470
+      y: 456
+      width: 460
+      height: 14
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 470
-      - 496
-      - 460
-      - 18
+    kind: rectangle
+    frame:
+      x: 470
+      y: 496
+      width: 460
+      height: 18
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 470
-      - 538
-      - 460
-      - 22
+    kind: rectangle
+    frame:
+      x: 470
+      y: 538
+      width: 460
+      height: 22
     addTo: $sun.layer
-    op: subtract
+    operation: subtract
 - command: layer.layerStyle.outerGlow
   params:
     layer: $sun.layer
-    color: "#ff3d81"
-    opacity: 60
+    color:
+      rgb: "#ff3d81"
+    opacity: 0.6
     size: 60
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 560
-      - 1400
-      - 340
+    kind: rectangle
+    frame:
+      x: 0
+      y: 560
+      width: 1400
+      height: 340
     fill:
       gradient:
         stops:
           - - 0
-            - "#0d0221"
+            - rgb: "#0d0221"
           - - 1
-            - "#2a0a4a"
-        angle: 90
+            - rgb: "#2a0a4a"
+        angle: -90
     name: Floor
 - command: shape.add
   params:
@@ -129,7 +132,8 @@ subtracted from it, and the floor is a single stroked shape of grid lines with a
     fill: null
     stroke:
       width: 2
-      color: "#ff4fd8"
+      paint:
+        rgb: "#ff4fd8"
     name: Grid
     path:
       subpaths:
@@ -311,133 +315,148 @@ subtracted from it, and the floor is a single stroked shape of grid lines with a
 - command: layer.layerStyle.outerGlow
   params:
     layer: $grid.layer
-    color: "#ff4fd8"
-    opacity: 70
+    color:
+      rgb: "#ff4fd8"
+    opacity: 0.7
     size: 10
 - command: text.add
   params:
     x: 700
     y: 450
     text: SUNSET DRIVE
-    font: Bricolage Grotesque
-    size: 170
+    fontFamily: Bricolage Grotesque
+    fontSize: 170
     variations:
       wght: 800
       wdth: 100
       opsz: 96
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Headline
   as: title
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $title.layer
-    from: "#3b8bff"
-    to: "#f4fbff"
-    angle: 90
+    from:
+      rgb: "#3b8bff"
+    to:
+      rgb: "#f4fbff"
+    angle: -90
     style: linear
 - command: layer.layerStyle.stroke
   params:
     layer: $title.layer
-    size: 3
+    width: 3
     position: outside
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: layer.layerStyle.dropShadow
   params:
     layer: $title.layer
-    color: "#ff3d81"
-    opacity: 100
+    color:
+      rgb: "#ff3d81"
+    opacity: 1
     blend: normal
     distance: 6
     size: 0
-    angle: 135
+    angle: -135
     useGlobalLight: false
 - command: layer.layerStyle.dropShadow
   params:
     layer: $title.layer
-    color: "#e0307a"
-    opacity: 100
+    color:
+      rgb: "#e0307a"
+    opacity: 1
     blend: normal
     distance: 12
     size: 0
-    angle: 135
+    angle: -135
     useGlobalLight: false
     add: true
 - command: layer.layerStyle.dropShadow
   params:
     layer: $title.layer
-    color: "#bf2573"
-    opacity: 100
+    color:
+      rgb: "#bf2573"
+    opacity: 1
     blend: normal
     distance: 18
     size: 0
-    angle: 135
+    angle: -135
     useGlobalLight: false
     add: true
 - command: layer.layerStyle.dropShadow
   params:
     layer: $title.layer
-    color: "#9c1a6b"
-    opacity: 100
+    color:
+      rgb: "#9c1a6b"
+    opacity: 1
     blend: normal
     distance: 24
     size: 0
-    angle: 135
+    angle: -135
     useGlobalLight: false
     add: true
 - command: layer.layerStyle.dropShadow
   params:
     layer: $title.layer
-    color: "#2a0a4a"
-    opacity: 80
+    color:
+      rgb: "#2a0a4a"
+    opacity: 0.8
     blend: multiply
     distance: 36
     size: 20
-    angle: 135
+    angle: -135
     useGlobalLight: false
     add: true
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 390
-      - 652
-      - 620
-      - 72
+    kind: roundedRectangle
+    frame:
+      x: 390
+      y: 652
+      width: 620
+      height: 72
     radii: 36
-    fill: "#12032b"
+    fill:
+      rgb: "#12032b"
     stroke:
       width: 3
-      color: "#5ef2ff"
+      paint:
+        rgb: "#5ef2ff"
     name: Tagline Pill
   as: pill
 - command: layer.layerStyle.outerGlow
   params:
     layer: $pill.layer
-    color: "#25d9ff"
-    opacity: 75
+    color:
+      rgb: "#25d9ff"
+    opacity: 0.75
     size: 18
 - command: text.add
   params:
     x: 700
     y: 700
     text: MIDNIGHT  ·  RADIO  ·  1986
-    font: Bricolage Grotesque
-    size: 28
+    fontFamily: Bricolage Grotesque
+    fontSize: 28
     variations:
       wght: 600
       wdth: 100
       opsz: 30
     tracking: 300
-    color: "#5ef2ff"
+    color:
+      rgb: "#5ef2ff"
     align: center
     name: Tagline
   as: tagline
 - command: layer.layerStyle.outerGlow
   params:
     layer: $tagline.layer
-    color: "#25d9ff"
-    opacity: 80
+    color:
+      rgb: "#25d9ff"
+    opacity: 0.8
     size: 16
 ```
 

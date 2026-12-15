@@ -13,7 +13,7 @@
   "document": {
     "name": "cafe-loyalty-card.psd",
     "bytes": 3885755,
-    "sha256": "68cca841d5c570d000287d9c82d1fc1f1d84a8f3fda1383c971c5888cbd2b6c4"
+    "sha256": "d394528fa59c943c8fdf5f355da34f0819eedb67e148c5fc56f889fca76d934b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -44,5 +44,5 @@
       }
     }
   ],
-  "built_ms": 178
+  "built_ms": 2752
 }

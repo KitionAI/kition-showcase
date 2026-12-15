@@ -12,7 +12,7 @@ A for-sale property flyer with an illustrated modern house hero, a price, a four
 | Document | [real-estate-flyer.psd](real-estate-flyer.psd) (1.8 MB) |
 | Contents | 1000 × 1300 px; 38 layers; 17 type layers; 16 shape layers; 3 groups; 1 styled layer |
 | Features | `photo.path.shapes`, `photo.filter.stylize`, `photo.select.make`, `photo.layer.manage`, `photo.type.point-text`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 49 commands in 205 ms |
+| Built by | `kition-photo`: 49 commands in 3379 ms |
 
 ## About
 
@@ -24,13 +24,13 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
 ## Checks
 
 - `inspect.layers`: `{"count":9}`
-- `inspect.layers.0`: `{"name":"Agent Bar","kind":"Group","children":{"count":7}}`
-- `inspect.layers.1`: `{"name":"Specs","kind":"Group","children":{"count":9}}`
-- `inspect.layers.1.children.-1`: `{"name":"Spec Rules","shape":{"fill":"#d9dee4"}}`
-- `inspect.layers.2`: `{"name":"Price","kind":"Type","text":{"text":"$1,250,000"}}`
-- `inspect.layers.-2`: `{"name":"Hero","kind":"Group","children":{"count":13,"any":{"name":"Clouds","kind":"Pixel","blend":"Screen"}}}`
-- `inspect.layers.-2.children`: `{"any":{"name":"Living Glazing","shape":{"fill":{"gradient":{"stops":{"count":3}}},"stroke":{"fill":"#2b2f36","align":"inside"}}}}`
-- `inspect.layers.-3`: `{"name":"Sale Tag","kind":"Shape","shape":{"fill":"#e4572e"}}`
+- `inspect.layers.0`: `{"name":"Agent Bar","kind":"group","children":{"count":7}}`
+- `inspect.layers.1`: `{"name":"Specs","kind":"group","children":{"count":9}}`
+- `inspect.layers.1.children.-1`: `{"name":"Spec Rules","shape":{"fill":{"rgb":"#D9DEE4"}}}`
+- `inspect.layers.2`: `{"name":"Price","kind":"text","text":{"text":"$1,250,000"}}`
+- `inspect.layers.-2`: `{"name":"Hero","kind":"group","children":{"count":13,"any":{"name":"Clouds","kind":"raster","blend":"screen"}}}`
+- `inspect.layers.-2.children`: `{"any":{"name":"Living Glazing","shape":{"fill":{"gradient":{"stops":{"count":3}}},"stroke":{"paint":{"rgb":"#2B2F36"},"align":"inside"}}}}`
+- `inspect.layers.-3`: `{"name":"Sale Tag","kind":"shape","shape":{"fill":{"rgb":"#E4572E"}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -45,20 +45,20 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
   as: hero
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 0
-      - 1000
-      - 640
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 1000
+      height: 640
     fill:
       gradient:
         stops:
           - - 0
-            - "#cfe6f5"
+            - rgb: "#cfe6f5"
           - - 1
-            - "#6fa8dc"
-        angle: 90
+            - rgb: "#6fa8dc"
+        angle: -90
     name: Sky
   as: h1
 - command: layer.new.layer
@@ -67,8 +67,10 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
   as: h2
 - command: tool.setColors
   params:
-    foreground: "#6fa8dc"
-    background: "#ffffff"
+    foreground:
+      rgb: "#6fa8dc"
+    background:
+      rgb: "#ffffff"
 - command: select.rect
   params:
     x: 0
@@ -83,7 +85,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
 - command: layer.setProps
   params:
     layer: $h2.layer
-    blend: Screen
+    blend: screen
     opacity: 0.6
 - command: shape.add
   params:
@@ -103,177 +105,191 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
               - 640
             - - 0
               - 640
-    fill: "#6a9a4c"
+    fill:
+      rgb: "#6a9a4c"
     name: Lawn
   as: h3
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 190
-      - 300
-      - 620
-      - 230
-    fill: "#f4f1ea"
+    kind: rectangle
+    frame:
+      x: 190
+      y: 300
+      width: 620
+      height: 230
+    fill:
+      rgb: "#f4f1ea"
     name: House Body
   as: h4
 - command: layer.layerStyle.dropShadow
   params:
     layer: $h4.layer
-    color: "#2c3e2a"
-    opacity: 35
+    color:
+      rgb: "#2c3e2a"
+    opacity: 0.35
     distance: 10
     size: 20
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 470
-      - 210
-      - 380
-      - 110
-    fill: "#f4f1ea"
+    kind: rectangle
+    frame:
+      x: 470
+      y: 210
+      width: 380
+      height: 110
+    fill:
+      rgb: "#f4f1ea"
     name: Upper Floor
   as: h5
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 455
-      - 196
-      - 410
-      - 20
-    fill: "#2b2f36"
+    kind: rectangle
+    frame:
+      x: 455
+      y: 196
+      width: 410
+      height: 20
+    fill:
+      rgb: "#2b2f36"
     name: Upper Roof
   as: h6
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 175
-      - 290
-      - 310
-      - 18
-    fill: "#2b2f36"
+    kind: rectangle
+    frame:
+      x: 175
+      y: 290
+      width: 310
+      height: 18
+    fill:
+      rgb: "#2b2f36"
     name: Lower Roof
   as: h7
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 210
-      - 330
-      - 120
-      - 200
-    fill: "#b07a4f"
+    kind: rectangle
+    frame:
+      x: 210
+      y: 330
+      width: 120
+      height: 200
+    fill:
+      rgb: "#b07a4f"
     name: Cladding
   as: h8
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 350
-      - 350
-      - 330
-      - 150
+    kind: rectangle
+    frame:
+      x: 350
+      y: 350
+      width: 330
+      height: 150
     fill:
       gradient:
         stops:
           - - 0
-            - "#9cc3dd"
+            - rgb: "#9cc3dd"
           - - 0.5
-            - "#3c5b74"
+            - rgb: "#3c5b74"
           - - 1
-            - "#22313f"
-        angle: -60
+            - rgb: "#22313f"
+        angle: 60
     stroke:
       width: 6
-      color: "#2b2f36"
+      paint:
+        rgb: "#2b2f36"
       align: inside
     name: Living Glazing
   as: h9
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 500
-      - 232
-      - 320
-      - 70
+    kind: rectangle
+    frame:
+      x: 500
+      y: 232
+      width: 320
+      height: 70
     fill:
       gradient:
         stops:
           - - 0
-            - "#a9cde3"
+            - rgb: "#a9cde3"
           - - 1
-            - "#2c4458"
-        angle: -60
+            - rgb: "#2c4458"
+        angle: 60
     stroke:
       width: 5
-      color: "#2b2f36"
+      paint:
+        rgb: "#2b2f36"
       align: inside
     name: Upper Glazing
   as: h10
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 700
-      - 380
-      - 80
-      - 150
-    fill: "#2b2f36"
+    kind: rectangle
+    frame:
+      x: 700
+      y: 380
+      width: 80
+      height: 150
+    fill:
+      rgb: "#2b2f36"
     name: Door
   as: h11
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 850
-      - 330
-      - 140
-      - 180
-    fill: "#4f7f3a"
+    frame:
+      x: 850
+      y: 330
+      width: 140
+      height: 180
+    fill:
+      rgb: "#4f7f3a"
     name: Shrub
   as: h12
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 914
-      - 490
-      - 12
-      - 60
-    fill: "#5a4030"
+    kind: rectangle
+    frame:
+      x: 914
+      y: 490
+      width: 12
+      height: 60
+    fill:
+      rgb: "#5a4030"
     name: Shrub Trunk
   as: h13
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 60
-      - 600
-      - 250
-      - 76
-    fill: "#e4572e"
+    kind: rectangle
+    frame:
+      x: 60
+      y: 600
+      width: 250
+      height: 76
+    fill:
+      rgb: "#e4572e"
     name: Sale Tag
   as: tag
 - command: layer.moveTo
   params:
     layer: $tag.layer
-    target: $hero.layer
+    referenceLayer: $hero.layer
     position: above
 - command: text.add
   params:
     x: 185
     y: 650
     text: FOR SALE
-    font: Inter
+    fontFamily: Inter
     weight: 800
-    size: 32
+    fontSize: 32
     tracking: 300
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Sale Label
 - command: text.add
@@ -281,30 +297,33 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 60
     y: 780
     text: Light-filled family home
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 58
+    fontSize: 58
     tracking: -20
-    color: "#1f2933"
+    color:
+      rgb: "#1f2933"
     name: Headline
 - command: text.add
   params:
     x: 62
     y: 830
     text: 27 Larkspur Avenue, Westbrook
-    font: Inter
-    size: 28
-    color: "#535f6b"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#535f6b"
     name: Address
 - command: text.add
   params:
     x: 940
     y: 780
     text: $$1,250,000
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 54
-    color: "#e4572e"
+    fontSize: 54
+    color:
+      rgb: "#e4572e"
     align: right
     name: Price
 - command: layer.new.group
@@ -320,8 +339,9 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     to:
       - 940
       - 880
-    weight: 1
-    fill: "#d9dee4"
+    strokeWidth: 1
+    fill:
+      rgb: "#d9dee4"
     name: Spec Rules
   as: sp0
 - command: shape.add
@@ -333,7 +353,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     to:
       - 940
       - 1030
-    weight: 1
+    strokeWidth: 1
     addTo: $sp0.layer
 - command: shape.add
   params:
@@ -344,7 +364,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     to:
       - 280
       - 1005
-    weight: 1
+    strokeWidth: 1
     addTo: $sp0.layer
 - command: shape.add
   params:
@@ -355,7 +375,7 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     to:
       - 500
       - 1005
-    weight: 1
+    strokeWidth: 1
     addTo: $sp0.layer
 - command: shape.add
   params:
@@ -366,17 +386,18 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     to:
       - 720
       - 1005
-    weight: 1
+    strokeWidth: 1
     addTo: $sp0.layer
 - command: text.add
   params:
     x: 170
     y: 965
     text: "4"
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 60
-    color: "#1f2933"
+    fontSize: 60
+    color:
+      rgb: "#1f2933"
     align: center
     name: Beds
   as: sp1
@@ -385,11 +406,12 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 170
     y: 1000
     text: BEDROOMS
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 17
+    fontSize: 17
     tracking: 250
-    color: "#535f6b"
+    color:
+      rgb: "#535f6b"
     align: center
     name: Beds Label
   as: sp2
@@ -398,10 +420,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 390
     y: 965
     text: "3"
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 60
-    color: "#1f2933"
+    fontSize: 60
+    color:
+      rgb: "#1f2933"
     align: center
     name: Baths
   as: sp3
@@ -410,11 +433,12 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 390
     y: 1000
     text: BATHROOMS
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 17
+    fontSize: 17
     tracking: 250
-    color: "#535f6b"
+    color:
+      rgb: "#535f6b"
     align: center
     name: Baths Label
   as: sp4
@@ -423,10 +447,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 610
     y: 965
     text: 2,150
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 60
-    color: "#1f2933"
+    fontSize: 60
+    color:
+      rgb: "#1f2933"
     align: center
     name: Area
   as: sp5
@@ -435,11 +460,12 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 610
     y: 1000
     text: SQUARE FEET
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 17
+    fontSize: 17
     tracking: 250
-    color: "#535f6b"
+    color:
+      rgb: "#535f6b"
     align: center
     name: Area Label
   as: sp6
@@ -448,10 +474,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 830
     y: 965
     text: "0.3"
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 60
-    color: "#1f2933"
+    fontSize: 60
+    color:
+      rgb: "#1f2933"
     align: center
     name: Lot
   as: sp7
@@ -460,11 +487,12 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 830
     y: 1000
     text: ACRE GARDEN
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 17
+    fontSize: 17
     tracking: 250
-    color: "#535f6b"
+    color:
+      rgb: "#535f6b"
     align: center
     name: Lot Label
   as: sp8
@@ -475,28 +503,30 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
 - command: layer.moveTo
   params:
     layer: $agent.layer
-    target: $specs.layer
+    referenceLayer: $specs.layer
     position: above
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 0
-      - 1090
-      - 1000
-      - 210
-    fill: "#1f2933"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 1090
+      width: 1000
+      height: 210
+    fill:
+      rgb: "#1f2933"
     name: Bar
   as: a1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 60
-      - 1135
-      - 120
-      - 120
-    fill: "#e4572e"
+    frame:
+      x: 60
+      y: 1135
+      width: 120
+      height: 120
+    fill:
+      rgb: "#e4572e"
     name: Avatar
   as: a2
 - command: text.add
@@ -504,10 +534,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 120
     y: 1213
     text: DW
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 46
-    color: "#ffffff"
+    fontSize: 46
+    color:
+      rgb: "#ffffff"
     align: center
     name: Initials
   as: a3
@@ -516,10 +547,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 210
     y: 1185
     text: Dana Whitfield
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 700
-    size: 40
-    color: "#ffffff"
+    fontSize: 40
+    color:
+      rgb: "#ffffff"
     name: Agent Name
   as: a4
 - command: text.add
@@ -527,9 +559,10 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 212
     y: 1225
     text: Senior Agent · Harbour Homes
-    font: Inter
-    size: 24
-    color: "#9aa5b1"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#9aa5b1"
     name: Agent Role
   as: a5
 - command: text.add
@@ -537,10 +570,11 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 940
     y: 1185
     text: 555 0199
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 34
-    color: "#ffffff"
+    fontSize: 34
+    color:
+      rgb: "#ffffff"
     align: right
     name: Phone
   as: a6
@@ -549,9 +583,10 @@ hierarchy, the spec row is divided by thin rules, and the agent bar is its own g
     x: 940
     y: 1225
     text: harbourhomes.example
-    font: Inter
-    size: 24
-    color: "#f39b7f"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#f39b7f"
     align: right
     name: Website
   as: a7

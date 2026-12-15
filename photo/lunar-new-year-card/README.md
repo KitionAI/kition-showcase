@@ -12,7 +12,7 @@ A red-and-gold Lunar New Year card with hanging lanterns, a diamond year panel, 
 | Document | [lunar-new-year-card.psd](lunar-new-year-card.psd) (1.7 MB) |
 | Contents | 1000 × 1400 px; 26 layers; 6 type layers; 14 shape layers; 1 fill layer; 3 groups; 5 styled layers; 1 mask |
 | Features | `photo.type.point-text`, `photo.type.features`, `photo.layer.styles`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.manage` |
-| Built by | `kition-photo`: 29 commands in 74 ms |
+| Built by | `kition-photo`: 29 commands in 1298 ms |
 
 ## About
 
@@ -24,16 +24,16 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
 ## Checks
 
 - `inspect.layers`: `{"count":11}`
-- `inspect.layers.0`: `{"name":"Wishes","kind":"Type","text":{"font":"Inter"}}`
-- `inspect.layers.2`: `{"name":"Greeting","kind":"Type","text":{"text":"Happy New Year","font":"Lora"},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `inspect.layers.3`: `{"name":"Couplet Right","kind":"Type","text":{"text":"PLENTY"}}`
-- `inspect.layers.5`: `{"name":"Year Panel","kind":"Group","children":{"count":3,"any":{"name":"Year Numerals","text":{"text":"2027"},"effects":{"items":{"any":{"key":"gradientOverlay"}}}}}}`
-- `inspect.layers.6`: `{"name":"Lantern Right","kind":"Group","children":{"count":6}}`
-- `inspect.layers.7`: `{"name":"Lantern Left","kind":"Group","children":{"count":6,"any":{"name":"Body","shape":{"kind":"ellipse","fill":{"gradient":{"style":"radial"}},"stroke":{"fill":"#e8c26a"}}}}}`
-- `inspect.layers.5.children.2`: `{"name":"Diamond","shape":{"fill":"#c4141c","stroke":{"fill":"#e8c26a","width":10,"align":"inside"}}}`
-- `inspect.layers.8`: `{"name":"Border","kind":"Pixel"}`
-- `inspect.layers.9`: `{"name":"Crimson","kind":"Fill","fillContent":{"gradient":{"style":"radial","stops":[[0,"#d8302c"],[1,"#7d0c12"]]}}}`
-- `results.coupletInfo.orientation`: `"Vertical"`
+- `inspect.layers.0`: `{"name":"Wishes","kind":"text","text":{"fontFamily":"Inter"}}`
+- `inspect.layers.2`: `{"name":"Greeting","kind":"text","text":{"text":"Happy New Year","fontFamily":"Lora"},"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.3`: `{"name":"Couplet Right","kind":"text","text":{"text":"PLENTY"}}`
+- `inspect.layers.5`: `{"name":"Year Panel","kind":"group","children":{"count":3,"any":{"name":"Year Numerals","text":{"text":"2027"},"effects":{"items":{"any":{"kind":"gradientOverlay"}}}}}}`
+- `inspect.layers.6`: `{"name":"Lantern Right","kind":"group","children":{"count":6}}`
+- `inspect.layers.7`: `{"name":"Lantern Left","kind":"group","children":{"count":6,"any":{"name":"Body","shape":{"kind":"ellipse","fill":{"gradient":{"style":"radial"}},"stroke":{"paint":{"rgb":"#E8C26A"}}}}}}`
+- `inspect.layers.5.children.2`: `{"name":"Diamond","shape":{"fill":{"rgb":"#C4141C"},"stroke":{"paint":{"rgb":"#E8C26A"},"width":10,"align":"inside"}}}`
+- `inspect.layers.8`: `{"name":"Border","kind":"raster"}`
+- `inspect.layers.9`: `{"name":"Crimson","kind":"fill","fillContent":{"gradient":{"style":"radial","stops":[[0,{"rgb":"#D8302C"}],[1,{"rgb":"#7D0C12"}]]}}}`
+- `results.coupletInfo.orientation`: `"vertical"`
 - `results.coupletInfo.text`: `"PLENTY"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -45,10 +45,12 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#d8302c"
-    to: "#7d0c12"
+    from:
+      rgb: "#d8302c"
+    to:
+      rgb: "#7d0c12"
     style: radial
-    angle: 90
+    angle: -90
   as: bg
 - command: layer.setProps
   params:
@@ -60,10 +62,13 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
   as: border
 - command: filter.render.pictureFrame
   params:
-    frame: doubleLine
-    vineColor: "#e8c26a"
-    flowerColor: "#e8c26a"
-    leafColor: "#e8c26a"
+    frameStyle: doubleLine
+    vineColor:
+      rgb: "#e8c26a"
+    flowerColor:
+      rgb: "#e8c26a"
+    leafColor:
+      rgb: "#e8c26a"
     margin: 3
     thickness: 30
 - command: layer.new.group
@@ -79,86 +84,93 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
     to:
       - 170
       - 130
-    weight: 3
-    fill: "#e8c26a"
+    strokeWidth: 3
+    fill:
+      rgb: "#e8c26a"
     name: String
   as: l1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 130
-      - 122
-      - 80
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 130
+      y: 122
+      width: 80
+      height: 20
     radii: 4
-    fill: "#e8c26a"
+    fill:
+      rgb: "#e8c26a"
     name: Cap
   as: l2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 90
-      - 136
-      - 160
-      - 190
+    frame:
+      x: 90
+      y: 136
+      width: 160
+      height: 190
     fill:
       gradient:
         stops:
           - - 0
-            - "#ff5a3c"
+            - rgb: "#ff5a3c"
           - - 1
-            - "#b8111a"
+            - rgb: "#b8111a"
         style: radial
     stroke:
       width: 3
-      color: "#e8c26a"
+      paint:
+        rgb: "#e8c26a"
     name: Body
   as: l3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 130
-      - 136
-      - 80
-      - 190
+    frame:
+      x: 130
+      y: 136
+      width: 80
+      height: 190
     fill: null
     stroke:
       width: 2
-      color: "#e8c26a"
-      opacity: 80
+      paint:
+        rgb: "#e8c26a"
+      opacity: 0.8
     name: Ribs
   as: l4
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 130
-      - 318
-      - 80
-      - 20
+    kind: roundedRectangle
+    frame:
+      x: 130
+      y: 318
+      width: 80
+      height: 20
     radii: 4
-    fill: "#e8c26a"
+    fill:
+      rgb: "#e8c26a"
     name: Base
   as: l5
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 158
-      - 338
-      - 24
-      - 70
-    fill: "#e8c26a"
+    kind: rectangle
+    frame:
+      x: 158
+      y: 338
+      width: 24
+      height: 70
+    fill:
+      rgb: "#e8c26a"
     name: Tassel
   as: l6
 - command: layer.layerStyle.outerGlow
   params:
     layer: $l3.layer
-    color: "#ffb347"
-    opacity: 55
+    color:
+      rgb: "#ffb347"
+    opacity: 0.55
     size: 40
 - command: layer.duplicate
   params:
@@ -177,45 +189,49 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
 - command: layer.moveTo
   params:
     layer: $fu.layer
-    target: $lanternR.layer
+    referenceLayer: $lanternR.layer
     position: above
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 260
-      - 380
-      - 480
-      - 480
+    frame:
+      x: 260
+      y: 380
+      width: 480
+      height: 480
     sides: 4
-    fill: "#c4141c"
+    fill:
+      rgb: "#c4141c"
     stroke:
       width: 10
-      color: "#e8c26a"
+      paint:
+        rgb: "#e8c26a"
       align: inside
     name: Diamond
   as: diamond
 - command: layer.layerStyle.dropShadow
   params:
     layer: $diamond.layer
-    color: "#3d0006"
-    opacity: 50
+    color:
+      rgb: "#3d0006"
+    opacity: 0.5
     distance: 14
     size: 30
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 300
-      - 420
-      - 400
-      - 400
+    frame:
+      x: 300
+      y: 420
+      width: 400
+      height: 400
     sides: 4
     fill: null
     stroke:
       width: 2
-      color: "#e8c26a"
+      paint:
+        rgb: "#e8c26a"
     name: Inner Diamond
   as: inner
 - command: text.add
@@ -223,48 +239,53 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
     x: 500
     y: 660
     text: "2027"
-    font: Lora
+    fontFamily: Lora
     weight: 700
-    size: 116
-    color: "#f3d27a"
+    fontSize: 116
+    color:
+      rgb: "#f3d27a"
     align: center
     name: Year Numerals
   as: fuchar
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $fuchar.layer
-    from: "#c99a3e"
-    to: "#ffe7a3"
-    angle: 90
+    from:
+      rgb: "#c99a3e"
+    to:
+      rgb: "#ffe7a3"
+    angle: -90
 - command: text.add
   params:
     x: 150
     y: 492
     text: PEACE
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 56
+    fontSize: 56
     tracking: 200
     orientation: vertical
-    color: "#f3d27a"
+    color:
+      rgb: "#f3d27a"
     name: Couplet Left
   as: coupletL
 - command: layer.moveTo
   params:
     layer: $coupletL.layer
-    target: $fu.layer
+    referenceLayer: $fu.layer
     position: above
 - command: text.add
   params:
     x: 850
     y: 470
     text: PLENTY
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 56
+    fontSize: 56
     tracking: 200
     orientation: vertical
-    color: "#f3d27a"
+    color:
+      rgb: "#f3d27a"
     name: Couplet Right
   as: coupletR
 - command: text.add
@@ -272,31 +293,34 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
     x: 500
     y: 1030
     text: Happy New Year
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 92
-    color: "#f3d27a"
+    fontSize: 92
+    color:
+      rgb: "#f3d27a"
     align: center
     name: Greeting
   as: greeting
 - command: layer.layerStyle.dropShadow
   params:
     layer: $greeting.layer
-    color: "#3d0006"
-    opacity: 45
+    color:
+      rgb: "#3d0006"
+    opacity: 0.45
     distance: 5
     size: 8
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 500
     y: 1112
     text: YEAR OF THE GOAT
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 30
+    fontSize: 30
     tracking: 350
-    color: "#ffd9a8"
+    color:
+      rgb: "#ffd9a8"
     align: center
     name: Year
 - command: text.add
@@ -304,11 +328,12 @@ the gold double-rule border comes from Render > Picture Frame on its own layer.
     x: 500
     y: 1196
     text: WISHING YOU PEACE & PLENTY
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 22
+    fontSize: 22
     tracking: 400
-    color: "#f3d27a"
+    color:
+      rgb: "#f3d27a"
     align: center
     name: Wishes
 - command: text.info

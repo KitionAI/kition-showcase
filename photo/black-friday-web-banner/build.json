@@ -13,7 +13,7 @@
   "document": {
     "name": "black-friday-web-banner.psd",
     "bytes": 4144178,
-    "sha256": "8d980e73928da67a48c1815ef0467b628373b39b887c8e2a3dfe976ea952df1a"
+    "sha256": "5a8c8440b721f6751f1cc550840e3eb5009d442541e85f1dc6940362e026676c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 9
         }
       },
@@ -45,8 +47,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 12,
-          "visible": false
+          "hidden": true,
+          "layer": 12
         }
       },
       "message": "Layer \"Button Shape\" forms a visible rectangular backdrop behind \"Button Label\". Widen its fade or replace it with a full-width gradient.",
@@ -56,5 +58,5 @@
       }
     }
   ],
-  "built_ms": 132
+  "built_ms": 2187
 }

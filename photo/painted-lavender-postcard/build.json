@@ -13,7 +13,7 @@
   "document": {
     "name": "painted-lavender-postcard.psd",
     "bytes": 16250761,
-    "sha256": "5006787df9c2bd627c0ec0e2a81af98841f76b98fe50cddc9623fb0226802e69"
+    "sha256": "81e782802b950db6c2b7aa72274838c4ee8480373ce7dbc9a34cc9bc57c208ba"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 13,
-          "visible": false
+          "hidden": true,
+          "layer": 13
         }
       },
       "message": "Layer \"Stamp\" forms a visible rectangular backdrop behind \"Stamp Value\". Widen its fade or replace it with a full-width gradient.",
@@ -41,5 +41,5 @@
       }
     }
   ],
-  "built_ms": 846
+  "built_ms": 11117
 }

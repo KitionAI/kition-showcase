@@ -12,7 +12,7 @@ A minimalist International Typographic Style poster with a red circle, a strict 
 | Document | [swiss-lecture-poster.psd](swiss-lecture-poster.psd) (545 KB) |
 | Contents | 1000 × 1400 px; 16 layers; 10 type layers; 3 shape layers; 1 fill layer; 1 group; 1 mask |
 | Features | `photo.layer.solid-fill`, `photo.path.shapes`, `photo.type.point-text`, `photo.layer.basics`, `photo.layer.manage` |
-| Built by | `kition-photo`: 17 commands in 46 ms |
+| Built by | `kition-photo`: 17 commands in 828 ms |
 
 ## About
 
@@ -23,11 +23,11 @@ font) set big with negative tracking. The small information blocks hang from a t
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.0`: `{"name":"Information","kind":"Group","children":{"count":8,"all":{"kind":"Type"}}}`
-- `inspect.layers.1`: `{"name":"Headline 2","kind":"Type","text":{"text":"systems","sizePt":230}}`
-- `inspect.layers.1.bounds.2`: `{"min":850}`
-- `inspect.layers.3`: `{"name":"Circle","kind":"Shape","blend":"Multiply","shape":{"kind":"ellipse","fill":"#e2321c"}}`
-- `inspect.layers.-2`: `{"name":"Paper","kind":"Fill","fillContent":"#efebe2"}`
+- `inspect.layers.0`: `{"name":"Information","kind":"group","children":{"count":8,"all":{"kind":"text"}}}`
+- `inspect.layers.1`: `{"name":"Headline 2","kind":"text","text":{"text":"systems","fontSize":230}}`
+- `inspect.layers.1.area.width`: `{"min":850}`
+- `inspect.layers.3`: `{"name":"Circle","kind":"shape","blend":"multiply","shape":{"kind":"ellipse","fill":{"rgb":"#E2321C"}}}`
+- `inspect.layers.-2`: `{"name":"Paper","kind":"fill","fillContent":{"rgb":"#EFEBE2"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,7 +38,8 @@ font) set big with negative tracking. The small information blocks hang from a t
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#efebe2"
+    color:
+      rgb: "#efebe2"
   as: paper
 - command: layer.setProps
   params:
@@ -46,51 +47,55 @@ font) set big with negative tracking. The small information blocks hang from a t
     name: Paper
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 60
-      - 700
-      - 880
-      - 22
-    fill: "#111111"
+    kind: rectangle
+    frame:
+      x: 60
+      y: 700
+      width: 880
+      height: 22
+    fill:
+      rgb: "#111111"
     name: Rule
   as: rule
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 60
-      - 722
-      - 22
-      - 120
-    fill: "#111111"
+    kind: rectangle
+    frame:
+      x: 60
+      y: 722
+      width: 22
+      height: 120
+    fill:
+      rgb: "#111111"
     name: Stem
   as: stem
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 420
-      - 140
-      - 720
-      - 720
-    fill: "#e2321c"
+    frame:
+      x: 420
+      y: 140
+      width: 720
+      height: 720
+    fill:
+      rgb: "#e2321c"
     name: Circle
   as: circle
 - command: layer.setProps
   params:
     layer: $circle.layer
-    blend: Multiply
+    blend: multiply
 - command: text.add
   params:
     x: 52
     y: 1040
     text: grid
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 230
+    fontSize: 230
     tracking: -60
-    color: "#111111"
+    color:
+      rgb: "#111111"
     name: Headline 1
   as: h1
 - command: text.add
@@ -98,11 +103,12 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 52
     y: 1230
     text: systems
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 230
+    fontSize: 230
     tracking: -60
-    color: "#111111"
+    color:
+      rgb: "#111111"
     name: Headline 2
   as: h2
 - command: layer.new.group
@@ -114,10 +120,11 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 60
     y: 110
     text: Lecture 04
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 26
-    color: "#111111"
+    fontSize: 26
+    color:
+      rgb: "#111111"
     name: Series
   as: t1
 - command: text.add
@@ -125,9 +132,10 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 60
     y: 144
     text: Typographic Week
-    font: Inter
-    size: 26
-    color: "#111111"
+    fontFamily: Inter
+    fontSize: 26
+    color:
+      rgb: "#111111"
     name: Event
   as: t2
 - command: text.add
@@ -135,10 +143,11 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 60
     y: 1320
     text: 12.05.2027
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
-    color: "#111111"
+    fontSize: 24
+    color:
+      rgb: "#111111"
     name: Date
   as: t3
 - command: text.add
@@ -146,9 +155,10 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 60
     y: 1352
     text: 18:00–20:00
-    font: Inter
-    size: 24
-    color: "#111111"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#111111"
     name: Time
   as: t4
 - command: text.add
@@ -156,10 +166,11 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 360
     y: 1320
     text: Hall 2
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
-    color: "#111111"
+    fontSize: 24
+    color:
+      rgb: "#111111"
     name: Venue
   as: t5
 - command: text.add
@@ -167,9 +178,10 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 360
     y: 1352
     text: North Arts Centre
-    font: Inter
-    size: 24
-    color: "#111111"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#111111"
     name: Address
   as: t6
 - command: text.add
@@ -177,10 +189,11 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 660
     y: 1320
     text: Free entry
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
-    color: "#e2321c"
+    fontSize: 24
+    color:
+      rgb: "#e2321c"
     name: Entry
   as: t7
 - command: text.add
@@ -188,9 +201,10 @@ font) set big with negative tracking. The small information blocks hang from a t
     x: 660
     y: 1352
     text: No booking needed
-    font: Inter
-    size: 24
-    color: "#111111"
+    fontFamily: Inter
+    fontSize: 24
+    color:
+      rgb: "#111111"
     name: Booking
   as: t8
 ```

@@ -12,7 +12,7 @@ One woven texture shown in four colorways, each made by a Hue/Saturation layer m
 | Document | [fabric-colorway-variants.psd](fabric-colorway-variants.psd) (7.2 MB) |
 | Contents | 1600 × 1000 px; 16 layers; 10 type layers; 1 shape layer; 3 adjustment layers; 1 styled layer; 3 masks |
 | Features | `photo.layer.adjustment`, `photo.layer.mask-basics`, `photo.filter.gallery` |
-| Built by | `kition-photo`: 34 commands in 455 ms |
+| Built by | `kition-photo`: 34 commands in 8375 ms |
 
 ## About
 
@@ -25,11 +25,11 @@ change a layer's hue to try another colorway without touching the texture.
 ## Checks
 
 - `inspect.layers`: `{"count":16}`
-- `inspect.layers.8`: `{"name":"Ochre","kind":"Adjustment","adjustmentKind":"hueSaturation","clipped":true,"hasMask":true,"adjustmentParams":{"hue":22}}`
-- `inspect.layers.9`: `{"name":"Indigo","kind":"Adjustment","adjustmentKind":"hueSaturation","clipped":true,"adjustmentParams":{"hue":-150}}`
-- `inspect.layers.10`: `{"name":"Sage","kind":"Adjustment","adjustmentKind":"hueSaturation","clipped":true,"adjustmentParams":{"hue":70}}`
-- `inspect.layers.11`: `{"name":"Linen Texture","kind":"Pixel","clipped":true}`
-- `inspect.layers.12`: `{"name":"Swatches","kind":"Shape","clipped":false,"effects":{"items":{"any":{"kind":"Drop Shadow"}}}}`
+- `inspect.layers.8`: `{"name":"Ochre","kind":"adjustment","adjustmentKind":"hueSaturation","clipped":true,"hasMask":true,"adjustmentParams":{"hue":22}}`
+- `inspect.layers.9`: `{"name":"Indigo","kind":"adjustment","adjustmentKind":"hueSaturation","clipped":true,"adjustmentParams":{"hue":-150}}`
+- `inspect.layers.10`: `{"name":"Sage","kind":"adjustment","adjustmentKind":"hueSaturation","clipped":true,"adjustmentParams":{"hue":70}}`
+- `inspect.layers.11`: `{"name":"Linen Texture","kind":"raster","clipped":true}`
+- `inspect.layers.12`: `{"name":"Swatches","kind":"shape","clipped":false,"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
 - `results.terracotta.0`: `{"min":0.6}`
 - `results.terracotta.2`: `{"max":0.3}`
 - `results.indigoSample.0`: `{"max":0.35}`
@@ -45,82 +45,90 @@ change a layer's hue to try another colorway without touching the texture.
 - command: edit.fill
   params:
     contents: color
-    color: "#f3efe8"
+    color:
+      rgb: "#f3efe8"
 - command: text.add
   params:
     x: 100
     y: 150
     text: Linen Collection
-    font: Lora
-    size: 64
+    fontFamily: Lora
+    fontSize: 64
     weight: 600
-    color: "#2d2a26"
+    color:
+      rgb: "#2d2a26"
     name: Title
 - command: text.add
   params:
     x: 102
     y: 205
     text: Washed linen · 4 colorways · 280 gsm
-    font: Inter
-    size: 26
-    color: "#7b746b"
+    fontFamily: Inter
+    fontSize: 26
+    color:
+      rgb: "#7b746b"
     name: Subtitle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 100
-      - 270
-      - 320
-      - 520
+    kind: roundedRectangle
+    frame:
+      x: 100
+      y: 270
+      width: 320
+      height: 520
     radii: 18
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Swatches
   as: swatches
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 460
-      - 270
-      - 320
-      - 520
+    kind: roundedRectangle
+    frame:
+      x: 460
+      y: 270
+      width: 320
+      height: 520
     radii: 18
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     addTo: $swatches.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 820
-      - 270
-      - 320
-      - 520
+    kind: roundedRectangle
+    frame:
+      x: 820
+      y: 270
+      width: 320
+      height: 520
     radii: 18
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     addTo: $swatches.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1180
-      - 270
-      - 320
-      - 520
+    kind: roundedRectangle
+    frame:
+      x: 1180
+      y: 270
+      width: 320
+      height: 520
     radii: 18
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     addTo: $swatches.layer
-    op: combine
+    operation: combine
 - command: layer.layerStyle.dropShadow
   params:
     layer: $swatches.layer
-    color: "#5a4a3a"
-    opacity: 30
+    color:
+      rgb: "#5a4a3a"
+    opacity: 0.3
     distance: 10
     size: 24
-    angle: 90
+    angle: -90
 - command: layer.new.layer
   params:
     name: Linen Texture
@@ -128,10 +136,11 @@ change a layer's hue to try another colorway without touching the texture.
 - command: edit.fill
   params:
     contents: color
-    color: "#b65a3c"
+    color:
+      rgb: "#b65a3c"
 - command: filter.noise.addNoise
   params:
-    amount: 18
+    amount: 0.18
     distribution: gaussian
     monochromatic: true
     seed: 12
@@ -157,8 +166,8 @@ change a layer's hue to try another colorway without touching the texture.
 - command: layer.newAdjustmentLayer.hueSaturation
   params:
     hue: 70
-    saturation: -50
-    lightness: 6
+    saturation: -0.5
+    lightness: 0.06
   as: sage
 - command: layer.setProps
   params:
@@ -174,8 +183,8 @@ change a layer's hue to try another colorway without touching the texture.
 - command: layer.newAdjustmentLayer.hueSaturation
   params:
     hue: -150
-    saturation: -28
-    lightness: -16
+    saturation: -0.28
+    lightness: -0.16
   as: indigo
 - command: layer.setProps
   params:
@@ -191,8 +200,8 @@ change a layer's hue to try another colorway without touching the texture.
 - command: layer.newAdjustmentLayer.hueSaturation
   params:
     hue: 22
-    saturation: 5
-    lightness: 10
+    saturation: 0.05
+    lightness: 0.1
   as: ochre
 - command: layer.setProps
   params:
@@ -205,76 +214,84 @@ change a layer's hue to try another colorway without touching the texture.
     x: 100
     y: 850
     text: Terracotta
-    font: Lora
-    size: 34
-    color: "#2d2a26"
+    fontFamily: Lora
+    fontSize: 34
+    color:
+      rgb: "#2d2a26"
     name: Name 1
 - command: text.add
   params:
     x: 100
     y: 890
     text: LN-01
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     tracking: 80
-    color: "#58534d"
+    color:
+      rgb: "#58534d"
     name: Code 1
 - command: text.add
   params:
     x: 460
     y: 850
     text: Sage
-    font: Lora
-    size: 34
-    color: "#2d2a26"
+    fontFamily: Lora
+    fontSize: 34
+    color:
+      rgb: "#2d2a26"
     name: Name 2
 - command: text.add
   params:
     x: 460
     y: 890
     text: LN-02
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     tracking: 80
-    color: "#58534d"
+    color:
+      rgb: "#58534d"
     name: Code 2
 - command: text.add
   params:
     x: 820
     y: 850
     text: Indigo
-    font: Lora
-    size: 34
-    color: "#2d2a26"
+    fontFamily: Lora
+    fontSize: 34
+    color:
+      rgb: "#2d2a26"
     name: Name 3
 - command: text.add
   params:
     x: 820
     y: 890
     text: LN-03
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     tracking: 80
-    color: "#58534d"
+    color:
+      rgb: "#58534d"
     name: Code 3
 - command: text.add
   params:
     x: 1180
     y: 850
     text: Ochre
-    font: Lora
-    size: 34
-    color: "#2d2a26"
+    fontFamily: Lora
+    fontSize: 34
+    color:
+      rgb: "#2d2a26"
     name: Name 4
 - command: text.add
   params:
     x: 1180
     y: 890
     text: LN-04
-    font: Inter
-    size: 22
+    fontFamily: Inter
+    fontSize: 22
     tracking: 80
-    color: "#58534d"
+    color:
+      rgb: "#58534d"
     name: Code 4
 - command: file.sampleColor
   params:

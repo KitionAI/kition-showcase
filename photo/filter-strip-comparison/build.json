@@ -13,7 +13,7 @@
   "document": {
     "name": "filter-strip-comparison.psd",
     "bytes": 3869758,
-    "sha256": "df1161a49dc1f8cace248ea9c74db39eba3889cd61ffd5fc6f1a872cc10cdd99"
+    "sha256": "989a1db92c03814357d990f7b7fafffd80634023f6532da9dbd295524aa80420"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -134,5 +134,5 @@
       }
     }
   ],
-  "built_ms": 996
+  "built_ms": 22057
 }

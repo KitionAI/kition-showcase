@@ -13,7 +13,7 @@
   "document": {
     "name": "bistro-menu.psd",
     "bytes": 9157790,
-    "sha256": "84134a46a719655283127d391dbe3322943b95d0c02b77b50e8e8a6f4e828268"
+    "sha256": "9d6c9cffdc856bd38434e579d5aef623e4c429a58c10b6b65b5d6809c085f7aa"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 28
         }
       },
@@ -60,7 +64,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 42
         }
       },
@@ -71,5 +77,5 @@
       }
     }
   ],
-  "built_ms": 430
+  "built_ms": 4149
 }

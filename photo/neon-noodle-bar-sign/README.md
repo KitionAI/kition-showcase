@@ -12,7 +12,7 @@ A glowing neon sign on a brick wall, built from type and stroked shapes with out
 | Document | [neon-noodle-bar-sign.psd](neon-noodle-bar-sign.psd) (1.8 MB) |
 | Contents | 1400 × 900 px; 8 layers; 2 type layers; 3 shape layers; 2 fill layers; 5 styled layers; 2 masks |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 18 commands in 58 ms |
+| Built by | `kition-photo`: 18 commands in 925 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.1`: `{"name":"Neon Lettering","kind":"Type","text":{"text":"noodle bar"},"effects":{"items":{"count":2}}}`
-- `inspect.layers.1.effects.items.0`: `{"key":"outerGlow","enabled":true}`
-- `inspect.layers.1.effects.items.1`: `{"key":"innerGlow","enabled":true}`
-- `inspect.layers.3`: `{"name":"Frame Tube","kind":"Shape","effects":{"items":{"count":2}}}`
-- `inspect.layers.5`: `{"name":"Bricks","effects":{"items":{"any":{"key":"bevelEmboss"}}}}`
-- `inspect.layers.4`: `{"name":"Light Spill","blend":"Screen"}`
+- `inspect.layers.1`: `{"name":"Neon Lettering","kind":"text","text":{"text":"noodle bar"},"effects":{"items":{"count":2}}}`
+- `inspect.layers.1.effects.items.0`: `{"kind":"outerGlow","hidden":false}`
+- `inspect.layers.1.effects.items.1`: `{"kind":"innerGlow","hidden":false}`
+- `inspect.layers.3`: `{"name":"Frame Tube","kind":"shape","effects":{"items":{"count":2}}}`
+- `inspect.layers.5`: `{"name":"Bricks","effects":{"items":{"any":{"kind":"bevelEmboss"}}}}`
+- `inspect.layers.4`: `{"name":"Light Spill","blend":"screen"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,12 +40,14 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#120d14"
+    color:
+      rgb: "#120d14"
   as: mortar
 - command: shape.add
   params:
     kind: path
-    fill: "#2b1c22"
+    fill:
+      rgb: "#2b1c22"
     name: Bricks
     path:
       subpaths:
@@ -1655,60 +1657,66 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $bricks.layer
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 4
-    depth: 80
-    angle: 120
+    depth: 0.8
+    angle: -120
     altitude: 30
 - command: layer.layerStyle.innerShadow
   params:
     layer: $bricks.layer
-    color: "#000000"
-    opacity: 50
+    color:
+      rgb: "#000000"
+    opacity: 0.5
     distance: 3
     size: 8
-    angle: 120
+    angle: -120
 - command: layer.newFillLayer.gradient
   params:
-    from: "#4a1640"
-    to: "#000000"
-    angle: 90
+    from:
+      rgb: "#4a1640"
+    to:
+      rgb: "#000000"
+    angle: -90
     style: radial
   as: spill
 - command: layer.setProps
   params:
     layer: $spill.layer
-    blend: Screen
+    blend: screen
     opacity: 0.8
     name: Light Spill
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 250
-      - 170
-      - 900
-      - 560
+    kind: roundedRectangle
+    frame:
+      x: 250
+      y: 170
+      width: 900
+      height: 560
     radii: 60
     fill: null
     stroke:
       width: 8
-      color: "#d6fbff"
+      paint:
+        rgb: "#d6fbff"
     name: Frame Tube
   as: frame
 - command: layer.layerStyle.outerGlow
   params:
     layer: $frame.layer
-    color: "#22d3ee"
-    opacity: 95
+    color:
+      rgb: "#22d3ee"
+    opacity: 0.95
     size: 30
-    spread: 10
+    spread: 0.1
 - command: layer.layerStyle.innerGlow
   params:
     layer: $frame.layer
-    color: "#22d3ee"
-    opacity: 90
+    color:
+      rgb: "#22d3ee"
+    opacity: 0.9
     size: 3
     source: edge
 - command: shape.add
@@ -1717,7 +1725,8 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
     fill: null
     stroke:
       width: 8
-      color: "#d6fbff"
+      paint:
+        rgb: "#d6fbff"
       cap: round
       join: round
     name: Bowl Tube
@@ -1760,15 +1769,17 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
 - command: layer.layerStyle.outerGlow
   params:
     layer: $bowl.layer
-    color: "#22d3ee"
-    opacity: 95
+    color:
+      rgb: "#22d3ee"
+    opacity: 0.95
     size: 30
-    spread: 10
+    spread: 0.1
 - command: layer.layerStyle.innerGlow
   params:
     layer: $bowl.layer
-    color: "#22d3ee"
-    opacity: 90
+    color:
+      rgb: "#22d3ee"
+    opacity: 0.9
     size: 3
     source: edge
 - command: text.add
@@ -1776,28 +1787,31 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
     x: 700
     y: 540
     text: noodle bar
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 500
       wdth: 90
       opsz: 96
-    color: "#ffe3f6"
+    color:
+      rgb: "#ffe3f6"
     align: center
     name: Neon Lettering
   as: lettering
 - command: layer.layerStyle.outerGlow
   params:
     layer: $lettering.layer
-    color: "#ff2fb3"
-    opacity: 100
+    color:
+      rgb: "#ff2fb3"
+    opacity: 1
     size: 42
-    spread: 12
+    spread: 0.12
 - command: layer.layerStyle.innerGlow
   params:
     layer: $lettering.layer
-    color: "#ff2fb3"
-    opacity: 85
+    color:
+      rgb: "#ff2fb3"
+    opacity: 0.85
     size: 6
     source: edge
 - command: text.add
@@ -1805,29 +1819,32 @@ layer of 178 sub-paths with a Bevel & Emboss and an Inner Shadow.
     x: 700
     y: 650
     text: OPEN  LATE
-    font: Bricolage Grotesque
-    size: 54
+    fontFamily: Bricolage Grotesque
+    fontSize: 54
     variations:
       wght: 600
       wdth: 100
       opsz: 30
     tracking: 300
-    color: "#fff6c8"
+    color:
+      rgb: "#fff6c8"
     align: center
     name: Open Late
   as: open
 - command: layer.layerStyle.outerGlow
   params:
     layer: $open.layer
-    color: "#ffc533"
-    opacity: 95
+    color:
+      rgb: "#ffc533"
+    opacity: 0.95
     size: 28
-    spread: 10
+    spread: 0.1
 - command: layer.layerStyle.innerGlow
   params:
     layer: $open.layer
-    color: "#ffb000"
-    opacity: 80
+    color:
+      rgb: "#ffb000"
+    opacity: 0.8
     size: 4
     source: edge
 ```

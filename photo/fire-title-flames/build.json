@@ -13,7 +13,7 @@
   "document": {
     "name": "fire-title-flames.psd",
     "bytes": 4288149,
-    "sha256": "d77ecc2b8e6cb9a66591a17432ef53bb79f99046ac7f43ce2cc85ecb6473bf93"
+    "sha256": "de757efeb636295310179d8ef9dc0c70243828ca7fbe41c469d0fb8370daf8cf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 3
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 440
+  "built_ms": 8263
 }

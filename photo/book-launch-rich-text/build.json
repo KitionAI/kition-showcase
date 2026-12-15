@@ -13,7 +13,7 @@
   "document": {
     "name": "book-launch-rich-text.psd",
     "bytes": 824891,
-    "sha256": "9828e7f0798d9bd656f8136d654ba171f9b0330c26c7df777e41c74cc79cf8dd"
+    "sha256": "1e3aabaa72c3085947f1b4d3d742e9f227771277f5544fc1dc6a707a69663cbd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 159
+  "built_ms": 1591
 }

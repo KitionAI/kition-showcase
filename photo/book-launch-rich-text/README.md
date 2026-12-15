@@ -12,7 +12,7 @@ A bookshop invitation whose whole message is one text layer with bold, italic, c
 | Document | [book-launch-rich-text.psd](book-launch-rich-text.psd) (806 KB) |
 | Contents | 1200 × 900 px; 14 layers; 4 type layers; 8 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.path.shapes` |
-| Built by | `kition-photo`: 25 commands in 159 ms |
+| Built by | `kition-photo`: 25 commands in 1591 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
 
 ## Checks
 
-- `inspect.layers`: `{"count":14,"any":{"name":"Invitation","kind":"Type"}}`
-- `inspect.layers.0`: `{"name":"Invitation","text":{"font":"Lora"}}`
+- `inspect.layers`: `{"count":14,"any":{"name":"Invitation","kind":"text"}}`
+- `inspect.layers.0`: `{"name":"Invitation","text":{"fontFamily":"Lora"}}`
 - `results.info.runs`: `{"min":12,"any":{"start":151,"end":154,"style":{"strikethrough":true}}}`
-- `results.info.runs.0`: `{"start":0,"end":15,"style":{"caps":"SmallCaps","weight":700}}`
+- `results.info.runs.0`: `{"start":0,"end":15,"style":{"caps":"smallCaps","weight":700}}`
 - `results.info.text`: `{"contains":"RSVP by 28 November."}`
-- `results.info.runs`: `{"any":{"start":169,"end":170,"style":{"baseline_shift_pt":12,"size_pt":18}}}`
+- `results.info.runs`: `{"any":{"start":169,"end":170,"style":{"baselineShift":12,"fontSize":18}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,118 +39,129 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#efe9df"
+    color:
+      rgb: "#efe9df"
   as: paper
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 110
-      - 140
-      - 400
-      - 600
+    kind: rectangle
+    frame:
+      x: 110
+      y: 140
+      width: 400
+      height: 600
     fill:
       gradient:
         stops:
           - - 0
-            - "#123a3a"
+            - rgb: "#123a3a"
           - - 1
-            - "#1f5c55"
-        angle: 90
+            - rgb: "#1f5c55"
+        angle: -90
     name: Cover
   as: cover
 - command: layer.layerStyle.dropShadow
   params:
     layer: $cover.layer
-    color: "#3d2f22"
-    opacity: 40
+    color:
+      rgb: "#3d2f22"
+    opacity: 0.4
     distance: 22
     size: 36
-    angle: 125
+    angle: -125
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 110
-      - 140
-      - 18
-      - 600
-    fill: "#0c2a2a"
+    kind: rectangle
+    frame:
+      x: 110
+      y: 140
+      width: 18
+      height: 600
+    fill:
+      rgb: "#0c2a2a"
     name: Spine Edge
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 230
-      - 300
-      - 160
-      - 160
-    fill: "#f2b84b"
+    frame:
+      x: 230
+      y: 300
+      width: 160
+      height: 160
+    fill:
+      rgb: "#f2b84b"
     name: Lantern Glow
   as: glow
 - command: layer.layerStyle.outerGlow
   params:
     layer: $glow.layer
-    color: "#f7c96b"
-    opacity: 70
+    color:
+      rgb: "#f7c96b"
+    opacity: 0.7
     size: 70
     spread: 0
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 286
-      - 276
-      - 48
-      - 56
+    frame:
+      x: 286
+      y: 276
+      width: 48
+      height: 56
     fill: null
     stroke:
       width: 6
-      color: "#0c2a2a"
+      paint:
+        rgb: "#0c2a2a"
     name: Lantern Handle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 270
-      - 330
-      - 80
-      - 110
+    kind: roundedRectangle
+    frame:
+      x: 270
+      y: 330
+      width: 80
+      height: 110
     radii: 14
-    fill: "#fff1c9"
+    fill:
+      rgb: "#fff1c9"
     stroke:
       width: 6
-      color: "#0c2a2a"
+      paint:
+        rgb: "#0c2a2a"
     name: Lantern
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 292
-      - 312
-      - 36
-      - 18
-    fill: "#0c2a2a"
+    kind: rectangle
+    frame:
+      x: 292
+      y: 312
+      width: 36
+      height: 18
+    fill:
+      rgb: "#0c2a2a"
     name: Lantern Cap
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 300
-      - 362
-      - 20
-      - 46
-    fill: "#f08a24"
+    frame:
+      x: 300
+      y: 362
+      width: 20
+      height: 46
+    fill:
+      rgb: "#f08a24"
     name: Flame
 - command: text.add
   params:
     x: 318
     y: 560
     text: The Lantern Keeper
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 700
-    color: "#f6efe2"
+    color:
+      rgb: "#f6efe2"
     align: center
     name: Cover Title
 - command: text.add
@@ -158,11 +169,12 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
     x: 318
     y: 680
     text: MIRA OKONEDO-HALE
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 600
     tracking: 300
-    color: "#f2b84b"
+    color:
+      rgb: "#f2b84b"
     align: center
     name: Cover Author
 - command: text.add
@@ -170,11 +182,12 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
     x: 600
     y: 190
     text: AN EVENING AT FOLIO & FERN
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
     tracking: 300
-    color: "#1f5c55"
+    color:
+      rgb: "#1f5c55"
     name: Eyebrow
 - command: shape.add
   params:
@@ -185,23 +198,25 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
     to:
       - 680
       - 215
-    weight: 3
-    fill: "#c0612b"
+    strokeWidth: 3
+    fill:
+      rgb: "#c0612b"
     name: Eyebrow Rule
 - command: text.add
   params:
     x: 600
     y: 250
-    box:
-      - 600
-      - 250
-      - 500
-      - 520
-    font: Lora
-    size: 30
+    frame:
+      x: 600
+      y: 250
+      width: 500
+      height: 520
+    fontFamily: Lora
+    fontSize: 30
     leading: 44
     spaceAfter: 18
-    color: "#2b2622"
+    color:
+      rgb: "#2b2622"
     name: Invitation
     text: |-
       You are invited to the launch of The Lantern Keeper, the debut novel by Mira Okonedo-Hale.
@@ -218,7 +233,8 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
     caps: small
     weight: 700
     tracking: 30
-    color: "#1f5c55"
+    color:
+      rgb: "#1f5c55"
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -226,7 +242,8 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
       - 33
       - 51
     italic: true
-    color: "#c0612b"
+    color:
+      rgb: "#c0612b"
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -241,7 +258,8 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
       - 91
       - 116
     weight: 700
-    color: "#1f5c55"
+    color:
+      rgb: "#1f5c55"
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -249,7 +267,8 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
       - 151
       - 154
     strikethrough: true
-    color: "#9a8f83"
+    color:
+      rgb: "#9a8f83"
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -257,7 +276,8 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
       - 155
       - 157
     weight: 700
-    color: "#c0612b"
+    color:
+      rgb: "#c0612b"
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -265,7 +285,7 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
       - 169
       - 170
     baselineShift: 12
-    size: 18
+    fontSize: 18
 - command: text.setStyle
   params:
     layer: $invite.layer
@@ -280,9 +300,10 @@ a smaller footnote paragraph. The book cover on the left is drawn with shapes.
     range:
       - 218
       - 250
-    size: 18
+    fontSize: 18
     italic: true
-    color: "#7d7268"
+    color:
+      rgb: "#7d7268"
 - command: text.info
   params:
     layer: $invite.layer

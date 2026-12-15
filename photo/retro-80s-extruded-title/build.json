@@ -13,7 +13,7 @@
   "document": {
     "name": "retro-80s-extruded-title.psd",
     "bytes": 1415491,
-    "sha256": "263cb7201f87ac26740b153045f53649ceaecdbd3fcfb03529f7d5f7d8fff3a0"
+    "sha256": "76cdebbaafc8744e1d83889aa15ddae395677682bace0aa8731d781f547daa79"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 6
         }
       },
@@ -45,8 +47,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 7,
-          "visible": false
+          "hidden": true,
+          "layer": 7
         }
       },
       "message": "Layer \"Tagline Pill\" forms a visible rectangular backdrop behind \"Tagline\". Widen its fade or replace it with a full-width gradient.",
@@ -56,5 +58,5 @@
       }
     }
   ],
-  "built_ms": 79
+  "built_ms": 956
 }

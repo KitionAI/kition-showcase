@@ -12,31 +12,31 @@ description: |
 document: { name: swiss-lecture-poster.psd, width: 1000, height: 1400 }
 fonts: [inter/Inter-Variable.ttf]
 steps:
-  - { command: layer.newFillLayer.solidColor, params: { color: "#efebe2" }, as: paper }
+  - { command: layer.newFillLayer.solidColor, params: { color: { rgb: "#efebe2" } }, as: paper }
   - { command: layer.setProps, params: { layer: $paper.layer, name: Paper } }
-  - { command: shape.add, params: { kind: rect, rect: [60, 700, 880, 22], fill: "#111111", name: Rule }, as: rule }
-  - { command: shape.add, params: { kind: rect, rect: [60, 722, 22, 120], fill: "#111111", name: Stem }, as: stem }
-  - { command: shape.add, params: { kind: ellipse, rect: [420, 140, 720, 720], fill: "#e2321c", name: Circle }, as: circle }
-  - { command: layer.setProps, params: { layer: $circle.layer, blend: Multiply } }
-  - { command: text.add, params: { x: 52, y: 1040, text: grid, font: Inter, weight: 700, size: 230, tracking: -60, color: "#111111", name: Headline 1 }, as: h1 }
-  - { command: text.add, params: { x: 52, y: 1230, text: systems, font: Inter, weight: 700, size: 230, tracking: -60, color: "#111111", name: Headline 2 }, as: h2 }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 60, y: 700, width: 880, height: 22 }, fill: { rgb: "#111111" }, name: Rule }, as: rule }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 60, y: 722, width: 22, height: 120 }, fill: { rgb: "#111111" }, name: Stem }, as: stem }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 420, y: 140, width: 720, height: 720 }, fill: { rgb: "#e2321c" }, name: Circle }, as: circle }
+  - { command: layer.setProps, params: { layer: $circle.layer, blend: multiply } }
+  - { command: text.add, params: { x: 52, y: 1040, text: grid, fontFamily: Inter, weight: 700, fontSize: 230, tracking: -60, color: { rgb: "#111111" }, name: Headline 1 }, as: h1 }
+  - { command: text.add, params: { x: 52, y: 1230, text: systems, fontFamily: Inter, weight: 700, fontSize: 230, tracking: -60, color: { rgb: "#111111" }, name: Headline 2 }, as: h2 }
   - { command: layer.new.group, params: { name: Information }, as: info }
-  - { command: text.add, params: { x: 60, y: 110, text: Lecture 04, font: Inter, weight: 700, size: 26, color: "#111111", name: Series }, as: t1 }
-  - { command: text.add, params: { x: 60, y: 144, text: Typographic Week, font: Inter, size: 26, color: "#111111", name: Event }, as: t2 }
-  - { command: text.add, params: { x: 60, y: 1320, text: "12.05.2027", font: Inter, weight: 700, size: 24, color: "#111111", name: Date }, as: t3 }
-  - { command: text.add, params: { x: 60, y: 1352, text: "18:00–20:00", font: Inter, size: 24, color: "#111111", name: Time }, as: t4 }
-  - { command: text.add, params: { x: 360, y: 1320, text: Hall 2, font: Inter, weight: 700, size: 24, color: "#111111", name: Venue }, as: t5 }
-  - { command: text.add, params: { x: 360, y: 1352, text: North Arts Centre, font: Inter, size: 24, color: "#111111", name: Address }, as: t6 }
-  - { command: text.add, params: { x: 660, y: 1320, text: Free entry, font: Inter, weight: 700, size: 24, color: "#e2321c", name: Entry }, as: t7 }
-  - { command: text.add, params: { x: 660, y: 1352, text: No booking needed, font: Inter, size: 24, color: "#111111", name: Booking }, as: t8 }
+  - { command: text.add, params: { x: 60, y: 110, text: Lecture 04, fontFamily: Inter, weight: 700, fontSize: 26, color: { rgb: "#111111" }, name: Series }, as: t1 }
+  - { command: text.add, params: { x: 60, y: 144, text: Typographic Week, fontFamily: Inter, fontSize: 26, color: { rgb: "#111111" }, name: Event }, as: t2 }
+  - { command: text.add, params: { x: 60, y: 1320, text: "12.05.2027", fontFamily: Inter, weight: 700, fontSize: 24, color: { rgb: "#111111" }, name: Date }, as: t3 }
+  - { command: text.add, params: { x: 60, y: 1352, text: "18:00–20:00", fontFamily: Inter, fontSize: 24, color: { rgb: "#111111" }, name: Time }, as: t4 }
+  - { command: text.add, params: { x: 360, y: 1320, text: Hall 2, fontFamily: Inter, weight: 700, fontSize: 24, color: { rgb: "#111111" }, name: Venue }, as: t5 }
+  - { command: text.add, params: { x: 360, y: 1352, text: North Arts Centre, fontFamily: Inter, fontSize: 24, color: { rgb: "#111111" }, name: Address }, as: t6 }
+  - { command: text.add, params: { x: 660, y: 1320, text: Free entry, fontFamily: Inter, weight: 700, fontSize: 24, color: { rgb: "#e2321c" }, name: Entry }, as: t7 }
+  - { command: text.add, params: { x: 660, y: 1352, text: No booking needed, fontFamily: Inter, fontSize: 24, color: { rgb: "#111111" }, name: Booking }, as: t8 }
 expected:
   - actual: inspect
     values:
       layers: { count: 8 }
-      layers.0: { name: Information, kind: Group, children: { count: 8, all: { kind: Type } } }
-      layers.1: { name: Headline 2, kind: Type, text: { text: systems, sizePt: 230 } }
-      layers.1.bounds.2: { min: 850 }
-      layers.3: { name: Circle, kind: Shape, blend: Multiply, shape: { kind: ellipse, fill: "#e2321c" } }
-      layers.-2: { name: Paper, kind: Fill, fillContent: "#efebe2" }
+      layers.0: { name: Information, kind: group, children: { count: 8, all: { kind: text } } }
+      layers.1: { name: Headline 2, kind: text, text: { text: systems, fontSize: 230 } }
+      layers.1.area.width: { min: 850 }
+      layers.3: { name: Circle, kind: shape, blend: multiply, shape: { kind: ellipse, fill: { rgb: "#E2321C" } } }
+      layers.-2: { name: Paper, kind: fill, fillContent: { rgb: "#EFEBE2" } }
 diagnostics: []
 since: "2026-11-09"

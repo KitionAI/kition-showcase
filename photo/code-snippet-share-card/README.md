@@ -12,7 +12,7 @@ A syntax-highlighted Rust snippet in a dark editor window, set in JetBrains Mono
 | Document | [code-snippet-share-card.psd](code-snippet-share-card.psd) (1.2 MB) |
 | Contents | 1400 × 1000 px; 10 layers; 3 type layers; 5 shape layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.styles`, `photo.layer.style-basics` |
-| Built by | `kition-photo`: 44 commands in 1183 ms |
+| Built by | `kition-photo`: 44 commands in 23874 ms |
 
 ## About
 
@@ -23,11 +23,11 @@ shadow on a gradient fill layer.
 
 ## Checks
 
-- `inspect.layers`: `{"count":10,"any":{"name":"Code","kind":"Type","text":{"font":"JetBrains Mono","sizePt":22}}}`
+- `inspect.layers`: `{"count":10,"any":{"name":"Code","kind":"text","text":{"fontFamily":"JetBrains Mono","fontSize":22}}}`
 - `inspect.layers.-3`: `{"name":"Window","effects":{"items":{"count":2}}}`
 - `results.codeInfo.runs`: `{"min":40}`
 - `results.codeInfo.lines`: `{"count":16}`
-- `results.codeInfo.runs.0.style`: `{"italic":true,"font_family":"JetBrains Mono"}`
+- `results.codeInfo.runs.0.style`: `{"italic":true,"fontFamily":"JetBrains Mono"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,91 +38,101 @@ shadow on a gradient fill layer.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#5b4bdb"
-    to: "#e86fa8"
-    angle: 135
+    from:
+      rgb: "#5b4bdb"
+    to:
+      rgb: "#e86fa8"
+    angle: -135
     style: linear
   as: backdrop
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 140
-      - 110
-      - 1120
-      - 780
+    kind: roundedRectangle
+    frame:
+      x: 140
+      y: 110
+      width: 1120
+      height: 780
     radii: 20
-    fill: "#1b1e2b"
+    fill:
+      rgb: "#1b1e2b"
     name: Window
   as: window
 - command: layer.layerStyle.dropShadow
   params:
     layer: $window.layer
-    color: "#1a0b3d"
-    opacity: 55
+    color:
+      rgb: "#1a0b3d"
+    opacity: 0.55
     distance: 30
     size: 60
-    angle: 100
+    angle: -100
 - command: layer.layerStyle.stroke
   params:
     layer: $window.layer
-    size: 1
+    width: 1
     position: inside
-    color: "#3a3f58"
+    color:
+      rgb: "#3a3f58"
   as: windowStroke
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 140
-      - 110
-      - 1120
-      - 64
+    kind: roundedRectangle
+    frame:
+      x: 140
+      y: 110
+      width: 1120
+      height: 64
     radii:
       - 20
       - 20
       - 0
       - 0
-    fill: "#232738"
+    fill:
+      rgb: "#232738"
     name: Title Bar
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 172
-      - 134
-      - 16
-      - 16
-    fill: "#ff6b6b"
+    frame:
+      x: 172
+      y: 134
+      width: 16
+      height: 16
+    fill:
+      rgb: "#ff6b6b"
     name: Dot Close
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 200
-      - 134
-      - 16
-      - 16
-    fill: "#ffd166"
+    frame:
+      x: 200
+      y: 134
+      width: 16
+      height: 16
+    fill:
+      rgb: "#ffd166"
     name: Dot Minimise
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 228
-      - 134
-      - 16
-      - 16
-    fill: "#4cd18a"
+    frame:
+      x: 228
+      y: 134
+      width: 16
+      height: 16
+    fill:
+      rgb: "#4cd18a"
     name: Dot Zoom
 - command: text.add
   params:
     x: 700
     y: 149
     text: src/net/retry.rs
-    font: JetBrains Mono
-    size: 17
-    color: "#8a91b4"
+    fontFamily: JetBrains Mono
+    fontSize: 17
+    color:
+      rgb: "#8a91b4"
     align: center
     name: File Name
 - command: text.add
@@ -146,10 +156,11 @@ shadow on a gradient fill layer.
       14
       15
       16
-    font: JetBrains Mono
-    size: 22
+    fontFamily: JetBrains Mono
+    fontSize: 22
     leading: 38
-    color: "#4a5072"
+    color:
+      rgb: "#4a5072"
     align: right
     name: Line Numbers
 - command: text.add
@@ -173,10 +184,11 @@ shadow on a gradient fill layer.
           }
           unreachable!()
       }
-    font: JetBrains Mono
-    size: 22
+    fontFamily: JetBrains Mono
+    fontSize: 22
     leading: 38
-    color: "#d6deeb"
+    color:
+      rgb: "#d6deeb"
     name: Code
   as: code
 - command: text.setStyle
@@ -185,217 +197,248 @@ shadow on a gradient fill layer.
     range:
       - 0
       - 50
-    color: "#8b93b8"
+    color:
+      rgb: "#8b93b8"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 51
       - 53
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 54
       - 70
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 77
       - 80
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 89
       - 92
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 97
       - 103
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 104
       - 110
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 112
       - 117
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 125
       - 128
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 129
       - 132
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 141
       - 149
-    color: "#ffcb6b"
+    color:
+      rgb: "#ffcb6b"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 151
       - 162
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 163
       - 166
-    color: "#f78c6c"
+    color:
+      rgb: "#f78c6c"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 173
       - 176
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 185
       - 187
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 188
       - 189
-    color: "#f78c6c"
+    color:
+      rgb: "#f78c6c"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 208
       - 213
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 220
       - 223
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 243
       - 245
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 255
       - 261
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 262
       - 264
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 284
       - 287
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 293
       - 295
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 338
       - 343
-    color: "#89ddff"
+    color:
+      rgb: "#89ddff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 344
       - 377
-    color: "#c3e88d"
+    color:
+      rgb: "#c3e88d"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 396
       - 401
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 435
       - 436
-    color: "#f78c6c"
+    color:
+      rgb: "#f78c6c"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 464
       - 467
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 476
       - 482
-    color: "#c792ea"
+    color:
+      rgb: "#c792ea"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 483
       - 486
-    color: "#82aaff"
+    color:
+      rgb: "#82aaff"
 - command: text.setStyle
   params:
     layer: $code.layer
     range:
       - 513
       - 525
-    color: "#89ddff"
+    color:
+      rgb: "#89ddff"
 - command: text.setStyle
   params:
     layer: $code.layer

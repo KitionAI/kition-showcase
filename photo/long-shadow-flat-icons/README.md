@@ -12,7 +12,7 @@ Four flat app icons with fading 45° long shadows, each a Multiply shape with a 
 | Document | [long-shadow-flat-icons.psd](long-shadow-flat-icons.psd) (408 KB) |
 | Contents | 1400 × 620 px; 25 layers; 6 type layers; 17 shape layers; 1 fill layer; 4 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.masks`, `photo.layer.basics` |
-| Built by | `kition-photo`: 33 commands in 58 ms |
+| Built by | `kition-photo`: 33 commands in 798 ms |
 
 ## About
 
@@ -24,8 +24,8 @@ the angle and the length stay editable.
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Video Long Shadow","kind":"Shape","clipped":true,"blend":"Multiply","effects":{"items":[{"enabled":true,"key":"gradientOverlay","kind":"Gradient Overlay"}]}}}`
-- `inspect.layers.0`: `{"name":"Messages Label","kind":"Type"}`
+- `inspect.layers`: `{"any":{"name":"Video Long Shadow","kind":"shape","clipped":true,"blend":"multiply","effects":{"items":[{"hidden":false,"kind":"gradientOverlay"}]}}}`
+- `inspect.layers.0`: `{"name":"Messages Label","kind":"text"}`
 - `inspect.layers`: `{"count":25}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -37,34 +37,38 @@ the angle and the length stay editable.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f6f2ea"
+    color:
+      rgb: "#f6f2ea"
   as: paper
 - command: text.add
   params:
     x: 700
     y: 110
     text: Long Shadow Icon Set
-    font: Inter
-    size: 34
+    fontFamily: Inter
+    fontSize: 34
     weight: 600
-    color: "#2d2a26"
+    color:
+      rgb: "#2d2a26"
     align: center
     name: Title
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 130
-      - 200
-      - 240
-      - 240
-    fill: "#ef6f53"
+    frame:
+      x: 130
+      y: 200
+      width: 240
+      height: 240
+    fill:
+      rgb: "#ef6f53"
     name: Mail Circle
   as: c0
 - command: shape.add
   params:
     kind: path
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Mail Long Shadow
     path:
       subpaths:
@@ -86,25 +90,28 @@ the angle and the length stay editable.
   params:
     layer: $s0.layer
     opacity: 0.45
-    blend: Multiply
+    blend: multiply
     clipped: true
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $s0.layer
-    from: "#3a3a3a"
-    to: "#ffffff"
-    angle: -45
+    from:
+      rgb: "#3a3a3a"
+    to:
+      rgb: "#ffffff"
+    angle: 45
     style: linear
-    scale: 100
+    scale: 1
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 186
-      - 276
-      - 128
-      - 88
-    fill: "#ffffff"
+    kind: rectangle
+    frame:
+      x: 186
+      y: 276
+      width: 128
+      height: 88
+    fill:
+      rgb: "#ffffff"
     name: Mail Glyph
   as: g0
 - command: shape.add
@@ -113,7 +120,8 @@ the angle and the length stay editable.
     fill: null
     stroke:
       width: 8
-      color: "#ef6f53"
+      paint:
+        rgb: "#ef6f53"
       join: round
       cap: round
     name: Mail Flap
@@ -132,27 +140,30 @@ the angle and the length stay editable.
     x: 250
     y: 510
     text: Mail
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 500
-    color: "#5a544c"
+    color:
+      rgb: "#5a544c"
     align: center
     name: Mail Label
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 430
-      - 200
-      - 240
-      - 240
-    fill: "#2bb3a3"
+    frame:
+      x: 430
+      y: 200
+      width: 240
+      height: 240
+    fill:
+      rgb: "#2bb3a3"
     name: Calendar Circle
   as: c1
 - command: shape.add
   params:
     kind: path
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Calendar Long Shadow
     path:
       subpaths:
@@ -222,52 +233,57 @@ the angle and the length stay editable.
   params:
     layer: $s1.layer
     opacity: 0.45
-    blend: Multiply
+    blend: multiply
     clipped: true
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $s1.layer
-    from: "#3a3a3a"
-    to: "#ffffff"
-    angle: -45
+    from:
+      rgb: "#3a3a3a"
+    to:
+      rgb: "#ffffff"
+    angle: 45
     style: linear
-    scale: 100
+    scale: 1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 492
-      - 262
-      - 116
-      - 116
+    kind: roundedRectangle
+    frame:
+      x: 492
+      y: 262
+      width: 116
+      height: 116
     radii: 10
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Calendar Glyph
   as: g1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 492
-      - 262
-      - 116
-      - 30
+    kind: roundedRectangle
+    frame:
+      x: 492
+      y: 262
+      width: 116
+      height: 30
     radii:
       - 10
       - 10
       - 0
       - 0
-    fill: "#1f6f66"
+    fill:
+      rgb: "#1f6f66"
     name: Calendar Header
 - command: text.add
   params:
     x: 550
     y: 364
     text: "14"
-    font: Inter
-    size: 50
+    fontFamily: Inter
+    fontSize: 50
     weight: 600
-    color: "#2bb3a3"
+    color:
+      rgb: "#2bb3a3"
     align: center
     name: Calendar Date
 - command: text.add
@@ -275,27 +291,30 @@ the angle and the length stay editable.
     x: 550
     y: 510
     text: Calendar
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 500
-    color: "#5a544c"
+    color:
+      rgb: "#5a544c"
     align: center
     name: Calendar Label
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 730
-      - 200
-      - 240
-      - 240
-    fill: "#5b6cff"
+    frame:
+      x: 730
+      y: 200
+      width: 240
+      height: 240
+    fill:
+      rgb: "#5b6cff"
     name: Video Circle
   as: c2
 - command: shape.add
   params:
     kind: path
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Video Long Shadow
     path:
       subpaths:
@@ -315,20 +334,23 @@ the angle and the length stay editable.
   params:
     layer: $s2.layer
     opacity: 0.45
-    blend: Multiply
+    blend: multiply
     clipped: true
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $s2.layer
-    from: "#3a3a3a"
-    to: "#ffffff"
-    angle: -45
+    from:
+      rgb: "#3a3a3a"
+    to:
+      rgb: "#ffffff"
+    angle: 45
     style: linear
-    scale: 100
+    scale: 1
 - command: shape.add
   params:
     kind: path
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Video Glyph
     path:
       subpaths:
@@ -345,27 +367,30 @@ the angle and the length stay editable.
     x: 850
     y: 510
     text: Video
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 500
-    color: "#5a544c"
+    color:
+      rgb: "#5a544c"
     align: center
     name: Video Label
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1030
-      - 200
-      - 240
-      - 240
-    fill: "#f2a93b"
+    frame:
+      x: 1030
+      y: 200
+      width: 240
+      height: 240
+    fill:
+      rgb: "#f2a93b"
     name: Messages Circle
   as: c3
 - command: shape.add
   params:
     kind: path
-    fill: "#000000"
+    fill:
+      rgb: "#000000"
     name: Messages Long Shadow
     path:
       subpaths:
@@ -427,33 +452,36 @@ the angle and the length stay editable.
   params:
     layer: $s3.layer
     opacity: 0.45
-    blend: Multiply
+    blend: multiply
     clipped: true
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $s3.layer
-    from: "#3a3a3a"
-    to: "#ffffff"
-    angle: -45
+    from:
+      rgb: "#3a3a3a"
+    to:
+      rgb: "#ffffff"
+    angle: 45
     style: linear
-    scale: 100
+    scale: 1
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1086
-      - 272
-      - 128
-      - 84
+    kind: roundedRectangle
+    frame:
+      x: 1086
+      y: 272
+      width: 128
+      height: 84
     radii: 18
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Messages Glyph
   as: g3
 - command: shape.add
   params:
     kind: path
     addTo: $g3.layer
-    op: combine
+    operation: combine
     path:
       subpaths:
         - knots:
@@ -466,42 +494,46 @@ the angle and the length stay editable.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1112
-      - 306
-      - 16
-      - 16
-    fill: "#f2a93b"
+    frame:
+      x: 1112
+      y: 306
+      width: 16
+      height: 16
+    fill:
+      rgb: "#f2a93b"
     name: Messages Dot 1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1142
-      - 306
-      - 16
-      - 16
-    fill: "#f2a93b"
+    frame:
+      x: 1142
+      y: 306
+      width: 16
+      height: 16
+    fill:
+      rgb: "#f2a93b"
     name: Messages Dot 2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1172
-      - 306
-      - 16
-      - 16
-    fill: "#f2a93b"
+    frame:
+      x: 1172
+      y: 306
+      width: 16
+      height: 16
+    fill:
+      rgb: "#f2a93b"
     name: Messages Dot 3
 - command: text.add
   params:
     x: 1150
     y: 510
     text: Messages
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 500
-    color: "#5a544c"
+    color:
+      rgb: "#5a544c"
     align: center
     name: Messages Label
 ```

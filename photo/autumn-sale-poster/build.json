@@ -13,7 +13,7 @@
   "document": {
     "name": "autumn-sale-poster.psd",
     "bytes": 579987,
-    "sha256": "f4719bafdb17670799ffa15272c10468d1963adb0ba044dfe28bf6b35c361623"
+    "sha256": "eb5f7a8ee4d662317e97a89b85f72e18ea5ac39cf9d3ae8088a2d3abc257ade0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 3,
-          "visible": false
+          "hidden": true,
+          "layer": 3
         }
       },
       "message": "Layer \"Card\" forms a visible rectangular backdrop behind \"Headline\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 7
         }
       },
@@ -56,5 +58,5 @@
       }
     }
   ],
-  "built_ms": 199
+  "built_ms": 626
 }

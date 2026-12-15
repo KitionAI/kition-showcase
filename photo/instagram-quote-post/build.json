@@ -13,7 +13,7 @@
   "document": {
     "name": "instagram-quote-post.psd",
     "bytes": 1653143,
-    "sha256": "a9f26094bea35abc27ad2b794e5cf743599deac1bc4834ee94077df9898a03ee"
+    "sha256": "d269be4b1dedf4aecaedb46004f0eb1012183298795c8314d40d9b88f7c55245"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -38,7 +38,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 5
         }
       },
@@ -53,7 +55,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 8
         }
       },
@@ -64,5 +68,5 @@
       }
     }
   ],
-  "built_ms": 136
+  "built_ms": 2240
 }

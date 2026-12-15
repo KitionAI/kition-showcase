@@ -13,7 +13,7 @@
   "document": {
     "name": "conference-ticket.psd",
     "bytes": 819102,
-    "sha256": "a9d4f14ef429c344e141f4c020fe2f76aa8e1c4f4c0b21e85b1a62716b79bdec"
+    "sha256": "b019877273d70945f4f1f505f3bb19a9c1483b605a36d7906be794343cff70f3"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 3,
-          "visible": false
+          "hidden": true,
+          "layer": 3
         }
       },
       "message": "Layer \"Ticket\" forms a visible rectangular backdrop behind \"Admit\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 9
         }
       },
@@ -60,7 +62,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 11
         }
       },
@@ -75,7 +79,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 24
         }
       },
@@ -86,5 +92,5 @@
       }
     }
   ],
-  "built_ms": 132
+  "built_ms": 1424
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "code-snippet-share-card.psd",
     "bytes": 1267147,
-    "sha256": "3bb3189ad3b8422ab210851af46db0a7c09fd390143dd0a5fa9609b0674a0419"
+    "sha256": "e48110b1d1486e3bb67e43b00bc612336db983efc9239401eaa2b34d27ecca1a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 4,
-          "visible": false
+          "hidden": true,
+          "layer": 4
         }
       },
       "message": "Layer \"Title Bar\" forms a visible rectangular backdrop behind \"File Name\". Widen its fade or replace it with a full-width gradient.",
@@ -45,8 +45,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 3,
-          "visible": false
+          "hidden": true,
+          "layer": 3
         }
       },
       "message": "Layer \"Window\" forms a visible rectangular backdrop behind \"Line Numbers\". Widen its fade or replace it with a full-width gradient.",
@@ -60,7 +60,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 9
         }
       },
@@ -71,5 +73,5 @@
       }
     }
   ],
-  "built_ms": 1183
+  "built_ms": 23874
 }

@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "brushed-gold-anniversary-badge.psd",
-    "bytes": 993446,
-    "sha256": "6ab21382d6a640b711132d9b0d857ef918553c30e59c3ef7672ab22d3b836b27"
+    "bytes": 992898,
+    "sha256": "6103d211bcddd05338473eb8fd574a61001424ecead943395ee0cb9a1788c7d1"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       640
     ],
-    "sha256": "5676cf33537899e66ff64de5d8ee7dcabb4f8c804843405d168e0a25a01eccb8"
+    "sha256": "13ec64791a9ffa876a4f9269fffd8b07fbb4b7c8fbbd8efc8d0bd467432b6ed7"
   },
   "preview": null,
   "diagnostics": [
@@ -42,5 +42,5 @@
       }
     }
   ],
-  "built_ms": 48
+  "built_ms": 865
 }

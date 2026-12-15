@@ -13,7 +13,7 @@
   "document": {
     "name": "summer-sale-wave-banner.psd",
     "bytes": 1473236,
-    "sha256": "e757fa1b40945cf3bb6605cedcda80532bcb23245308de8388e41dbb40cd6878"
+    "sha256": "a2a6e362321479f1ecaf124a7454c97da12cba35a9e319aebb37ba80966531d3"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 12
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -60,8 +64,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 15,
-          "visible": false
+          "hidden": true,
+          "layer": 15
         }
       },
       "message": "Layer \"Online Pill\" forms a visible rectangular backdrop behind \"Online Label\". Widen its fade or replace it with a full-width gradient.",
@@ -71,5 +75,5 @@
       }
     }
   ],
-  "built_ms": 301
+  "built_ms": 4344
 }

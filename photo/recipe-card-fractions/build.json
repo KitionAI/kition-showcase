@@ -13,7 +13,7 @@
   "document": {
     "name": "recipe-card-fractions.psd",
     "bytes": 962156,
-    "sha256": "ecc8d647d456013150f277de27c7e83d78b28bb3f8a8f4e158213d19d1aca4b7"
+    "sha256": "fcc886098665b204ba5802895eae5fdb622a01bb118a8991cb7de066a3bd7a3e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 4,
-          "visible": false
+          "hidden": true,
+          "layer": 4
         }
       },
       "message": "Layer \"Art Panel\" forms a visible rectangular backdrop behind \"Yield\". Widen its fade or replace it with a full-width gradient.",
@@ -45,8 +45,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 3,
-          "visible": false
+          "hidden": true,
+          "layer": 3
         }
       },
       "message": "Layer \"Card\" forms a visible rectangular backdrop behind \"Eyebrow\". Widen its fade or replace it with a full-width gradient.",
@@ -60,8 +60,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 21,
-          "visible": false
+          "hidden": true,
+          "layer": 21
         }
       },
       "message": "Layer \"Note Box\" forms a visible rectangular backdrop behind \"Note\". Widen its fade or replace it with a full-width gradient.",
@@ -71,5 +71,5 @@
       }
     }
   ],
-  "built_ms": 96
+  "built_ms": 949
 }

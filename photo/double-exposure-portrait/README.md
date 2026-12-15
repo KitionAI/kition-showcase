@@ -12,7 +12,7 @@ A forest at dusk seen through a profile silhouette, built from layers clipped to
 | Document | [double-exposure-portrait.psd](double-exposure-portrait.psd) (3.3 MB) |
 | Contents | 1100 × 1400 px; 13 layers; 2 type layers; 7 shape layers; 2 fill layers |
 | Features | `photo.layer.mask-basics`, `photo.path.shapes`, `photo.paint.gradients`, `photo.type.point-text` |
-| Built by | `kition-photo`: 26 commands in 172 ms |
+| Built by | `kition-photo`: 26 commands in 2852 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
 
 - `inspect.layers`: `{"count":13}`
 - `inspect.layers.2`: `{"name":"Escaping Birds","clipped":false}`
-- `inspect.layers.3`: `{"name":"Birds","kind":"Shape","clipped":true}`
-- `inspect.layers.8`: `{"name":"Clouds","kind":"Pixel","blend":"Screen","clipped":true}`
-- `inspect.layers.10`: `{"name":"Dusk Sky","kind":"Fill","clipped":true}`
-- `inspect.layers.11`: `{"name":"Profile","kind":"Shape","clipped":false}`
+- `inspect.layers.3`: `{"name":"Birds","kind":"shape","clipped":true}`
+- `inspect.layers.8`: `{"name":"Clouds","kind":"raster","blend":"screen","clipped":true}`
+- `inspect.layers.10`: `{"name":"Dusk Sky","kind":"fill","clipped":true}`
+- `inspect.layers.11`: `{"name":"Profile","kind":"shape","clipped":false}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,12 +40,14 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
 - command: edit.fill
   params:
     contents: color
-    color: "#efe9df"
+    color:
+      rgb: "#efe9df"
 - command: shape.add
   params:
     kind: path
     name: Profile
-    fill: "#1d2b3a"
+    fill:
+      rgb: "#1d2b3a"
     path:
       subpaths:
         - knots:
@@ -296,11 +298,11 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
       - 1250
     stops:
       - - 0
-        - "#f6d5b8"
+        - rgb: "#f6d5b8"
       - - 0.55
-        - "#d98c7a"
+        - rgb: "#d98c7a"
       - - 1
-        - "#3c4f6b"
+        - rgb: "#3c4f6b"
   as: sky
 - command: layer.setProps
   params:
@@ -310,12 +312,13 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 470
-      - 470
-      - 150
-      - 150
-    fill: "#fff6e6"
+    frame:
+      x: 470
+      y: 470
+      width: 150
+      height: 150
+    fill:
+      rgb: "#fff6e6"
     name: Moon
   as: moon
 - command: layer.setProps
@@ -328,8 +331,10 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
   as: clouds
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: select.rect
   params:
     x: 240
@@ -347,14 +352,15 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
 - command: layer.setProps
   params:
     layer: $clouds.layer
-    blend: Screen
+    blend: screen
     opacity: 0.5
     clipped: true
 - command: shape.add
   params:
     kind: path
     name: Far Pines
-    fill: "#8d7f97"
+    fill:
+      rgb: "#8d7f97"
     path:
       subpaths:
         - knots:
@@ -542,14 +548,14 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
       - 1000
     stops:
       - - 0
-        - "#f3d1c0"
+        - rgb: "#f3d1c0"
       - - 1
-        - "#f3d1c0"
-    transparency:
+        - rgb: "#f3d1c0"
+    opacityStops:
       - - 0
         - 0
       - - 1
-        - 75
+        - 0.75
   as: mist
 - command: layer.setProps
   params:
@@ -560,7 +566,8 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
   params:
     kind: path
     name: Mid Pines
-    fill: "#4e5672"
+    fill:
+      rgb: "#4e5672"
     path:
       subpaths:
         - knots:
@@ -700,7 +707,8 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
   params:
     kind: path
     name: Near Pines
-    fill: "#1c2438"
+    fill:
+      rgb: "#1c2438"
     path:
       subpaths:
         - knots:
@@ -815,7 +823,8 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
     fill: null
     stroke:
       width: 5
-      color: "#2a2f45"
+      paint:
+        rgb: "#2a2f45"
       cap: round
       join: round
     path:
@@ -868,7 +877,8 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
     fill: null
     stroke:
       width: 5
-      color: "#1d2b3a"
+      paint:
+        rgb: "#1d2b3a"
       cap: round
       join: round
     path:
@@ -914,11 +924,12 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
     x: 550
     y: 180
     text: Wild Within
-    font: Lora
-    size: 92
+    fontFamily: Lora
+    fontSize: 92
     italic: true
     weight: 500
-    color: "#1d2b3a"
+    color:
+      rgb: "#1d2b3a"
     align: center
     name: Title
 - command: text.add
@@ -926,10 +937,11 @@ outside the head (three more birds, unclipped, fly free of it), and the cream pa
     x: 550
     y: 240
     text: A NOVEL OF THE NORTHERN WOODS
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     tracking: 300
-    color: "#7a6a62"
+    color:
+      rgb: "#7a6a62"
     align: center
     name: Subtitle
 ```

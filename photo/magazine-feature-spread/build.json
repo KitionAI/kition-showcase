@@ -13,7 +13,7 @@
   "document": {
     "name": "magazine-feature-spread.psd",
     "bytes": 1014492,
-    "sha256": "f795a4fb46b3f25263aad7f8e49b92229ca63ee39360f0da0b5142481ff12753"
+    "sha256": "c0b72a4d07d14556d16398c1bd14026bd14206c2db57faa58fbfdae048d67d11"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -84,7 +84,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 17
         }
       },
@@ -131,5 +133,5 @@
       }
     }
   ],
-  "built_ms": 109
+  "built_ms": 2323
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "real-estate-flyer.psd",
     "bytes": 1892147,
-    "sha256": "c51e59aafb5615143f299bd3ada3ee1f493f8c958941414c5facd3db5400d03e"
+    "sha256": "2f0baad857b14ed6c97418193237cb7f3cb5a035b67a5437d46ea0bcc139de3c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 16,
-          "visible": false
+          "hidden": true,
+          "layer": 16
         }
       },
       "message": "Layer \"Sale Tag\" forms a visible rectangular backdrop behind \"Sale Label\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 17
         }
       },
@@ -60,7 +62,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 20
         }
       },
@@ -75,7 +79,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 34
         }
       },
@@ -86,5 +92,5 @@
       }
     }
   ],
-  "built_ms": 205
+  "built_ms": 3379
 }

@@ -12,7 +12,7 @@ Square podcast artwork with a halftone-textured gradient, a dark disc, a gradien
 | Document | [podcast-cover-art.psd](podcast-cover-art.psd) (4.6 MB) |
 | Contents | 1400 × 1400 px; 10 layers; 4 type layers; 3 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.layer.adjustment`, `photo.path.shapes`, `photo.layer.styles`, `photo.filter.stylize`, `photo.type.point-text` |
-| Built by | `kition-photo`: 43 commands in 714 ms |
+| Built by | `kition-photo`: 43 commands in 9203 ms |
 
 ## About
 
@@ -24,10 +24,10 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
 ## Checks
 
 - `inspect.layers`: `{"count":10}`
-- `inspect.layers.5`: `{"name":"Waveform","kind":"Shape","effects":{"items":{"any":{"key":"gradientOverlay"}}}}`
-- `inspect.layers.6`: `{"name":"Disc","effects":{"items":{"any":{"key":"outerGlow"}}}}`
-- `inspect.layers.7`: `{"name":"Halftone","kind":"Pixel","blend":"Soft Light","opacity":{"approx":0.45,"tol":0.01}}`
-- `inspect.layers.4`: `{"name":"Kicker","kind":"Type"}`
+- `inspect.layers.5`: `{"name":"Waveform","kind":"shape","effects":{"items":{"any":{"kind":"gradientOverlay"}}}}`
+- `inspect.layers.6`: `{"name":"Disc","effects":{"items":{"any":{"kind":"outerGlow"}}}}`
+- `inspect.layers.7`: `{"name":"Halftone","kind":"raster","blend":"softLight","opacity":{"approx":0.45,"tol":0.01}}`
+- `inspect.layers.4`: `{"name":"Kicker","kind":"text"}`
 - `results.wavelast.path.subpaths`: `{"count":27}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -39,9 +39,11 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#ff3d6e"
-    to: "#ff8a3d"
-    angle: 45
+    from:
+      rgb: "#ff3d6e"
+    to:
+      rgb: "#ff8a3d"
+    angle: -45
     style: linear
   as: bg
 - command: layer.setProps
@@ -50,8 +52,10 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
     name: Gradient
 - command: tool.setColors
   params:
-    foreground: "#000000"
-    background: "#ffffff"
+    foreground:
+      rgb: "#000000"
+    background:
+      rgb: "#ffffff"
 - command: layer.new.layer
   params:
     name: Halftone
@@ -66,315 +70,321 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
 - command: layer.setProps
   params:
     layer: $halftone.layer
-    blend: Soft Light
+    blend: softLight
     opacity: 0.45
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 300
-      - 200
-      - 800
-      - 800
-    fill: "#1b1030"
+    frame:
+      x: 300
+      y: 200
+      width: 800
+      height: 800
+    fill:
+      rgb: "#1b1030"
     name: Disc
   as: disc
 - command: layer.layerStyle.outerGlow
   params:
     layer: $disc.layer
-    color: "#ffb347"
-    opacity: 45
+    color:
+      rgb: "#ffb347"
+    opacity: 0.45
     size: 80
     spread: 0
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 364.4
-      - 580
-      - 16
-      - 40
+    kind: roundedRectangle
+    frame:
+      x: 364.4
+      y: 580
+      width: 16
+      height: 40
     radii: 8
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
     name: Waveform
   as: wave
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 389.6
-      - 546
-      - 16
-      - 108
+    kind: roundedRectangle
+    frame:
+      x: 389.6
+      y: 546
+      width: 16
+      height: 108
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 414.8
-      - 513
-      - 16
-      - 174
+    kind: roundedRectangle
+    frame:
+      x: 414.8
+      y: 513
+      width: 16
+      height: 174
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 440
-      - 500.5
-      - 16
-      - 199
+    kind: roundedRectangle
+    frame:
+      x: 440
+      y: 500.5
+      width: 16
+      height: 199
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 465.2
-      - 474
-      - 16
-      - 252
+    kind: roundedRectangle
+    frame:
+      x: 465.2
+      y: 474
+      width: 16
+      height: 252
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 490.4
-      - 475.5
-      - 16
-      - 249
+    kind: roundedRectangle
+    frame:
+      x: 490.4
+      y: 475.5
+      width: 16
+      height: 249
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 515.6
-      - 469.5
-      - 16
-      - 261
+    kind: roundedRectangle
+    frame:
+      x: 515.6
+      y: 469.5
+      width: 16
+      height: 261
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 540.8
-      - 475
-      - 16
-      - 250
+    kind: roundedRectangle
+    frame:
+      x: 540.8
+      y: 475
+      width: 16
+      height: 250
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 566
-      - 510
-      - 16
-      - 180
+    kind: roundedRectangle
+    frame:
+      x: 566
+      y: 510
+      width: 16
+      height: 180
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 591.2
-      - 535.5
-      - 16
-      - 129
+    kind: roundedRectangle
+    frame:
+      x: 591.2
+      y: 535.5
+      width: 16
+      height: 129
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 616.4
-      - 574.5
-      - 16
-      - 51
+    kind: roundedRectangle
+    frame:
+      x: 616.4
+      y: 574.5
+      width: 16
+      height: 51
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 641.6
-      - 527
-      - 16
-      - 146
+    kind: roundedRectangle
+    frame:
+      x: 641.6
+      y: 527
+      width: 16
+      height: 146
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 666.8
-      - 481.5
-      - 16
-      - 237
+    kind: roundedRectangle
+    frame:
+      x: 666.8
+      y: 481.5
+      width: 16
+      height: 237
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 692
-      - 461.5
-      - 16
-      - 277
+    kind: roundedRectangle
+    frame:
+      x: 692
+      y: 461.5
+      width: 16
+      height: 277
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 717.2
-      - 432.5
-      - 16
-      - 335
+    kind: roundedRectangle
+    frame:
+      x: 717.2
+      y: 432.5
+      width: 16
+      height: 335
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 742.4
-      - 434
-      - 16
-      - 332
+    kind: roundedRectangle
+    frame:
+      x: 742.4
+      y: 434
+      width: 16
+      height: 332
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 767.6
-      - 429.5
-      - 16
-      - 341
+    kind: roundedRectangle
+    frame:
+      x: 767.6
+      y: 429.5
+      width: 16
+      height: 341
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 792.8
-      - 437
-      - 16
-      - 326
+    kind: roundedRectangle
+    frame:
+      x: 792.8
+      y: 437
+      width: 16
+      height: 326
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 818
-      - 473.5
-      - 16
-      - 253
+    kind: roundedRectangle
+    frame:
+      x: 818
+      y: 473.5
+      width: 16
+      height: 253
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 843.2
-      - 497.5
-      - 16
-      - 205
+    kind: roundedRectangle
+    frame:
+      x: 843.2
+      y: 497.5
+      width: 16
+      height: 205
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 868.4
-      - 542.5
-      - 16
-      - 115
+    kind: roundedRectangle
+    frame:
+      x: 868.4
+      y: 542.5
+      width: 16
+      height: 115
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 893.6
-      - 567.5
-      - 16
-      - 65
+    kind: roundedRectangle
+    frame:
+      x: 893.6
+      y: 567.5
+      width: 16
+      height: 65
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 918.8
-      - 543.5
-      - 16
-      - 113
+    kind: roundedRectangle
+    frame:
+      x: 918.8
+      y: 543.5
+      width: 16
+      height: 113
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 944
-      - 537
-      - 16
-      - 126
+    kind: roundedRectangle
+    frame:
+      x: 944
+      y: 537
+      width: 16
+      height: 126
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 969.2
-      - 523.5
-      - 16
-      - 153
+    kind: roundedRectangle
+    frame:
+      x: 969.2
+      y: 523.5
+      width: 16
+      height: 153
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 994.4
-      - 543
-      - 16
-      - 114
+    kind: roundedRectangle
+    frame:
+      x: 994.4
+      y: 543
+      width: 16
+      height: 114
     radii: 8
     addTo: $wave.layer
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1019.6
-      - 572.5
-      - 16
-      - 55
+    kind: roundedRectangle
+    frame:
+      x: 1019.6
+      y: 572.5
+      width: 16
+      height: 55
     radii: 8
     addTo: $wave.layer
   as: wavelast
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $wave.layer
-    from: "#ff3d6e"
-    to: "#ffd166"
+    from:
+      rgb: "#ff3d6e"
+    to:
+      rgb: "#ffd166"
     angle: 0
 - command: text.add
   params:
     x: 700
     y: 130
     text: A PODCAST ABOUT MAKING THINGS
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
+    fontSize: 30
     tracking: 300
-    color: "#1b1030"
+    color:
+      rgb: "#1b1030"
     align: center
     name: Kicker
 - command: text.add
@@ -382,11 +392,12 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
     x: 100
     y: 1180
     text: THE LONG
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 200
+    fontSize: 200
     tracking: -30
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Title Line 1
   as: t1
 - command: text.add
@@ -394,34 +405,37 @@ disc with an Outer Glow; the title words stack in Bricolage Grotesque.
     x: 100
     y: 1340
     text: SIGNAL
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 200
+    fontSize: 200
     tracking: -30
-    color: "#1b1030"
+    color:
+      rgb: "#1b1030"
     name: Title Line 2
   as: t2
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1020
-      - 1250
-      - 280
-      - 80
+    kind: roundedRectangle
+    frame:
+      x: 1020
+      y: 1250
+      width: 280
+      height: 80
     radii: 40
-    fill: "#1b1030"
+    fill:
+      rgb: "#1b1030"
     name: Episode Pill
 - command: text.add
   params:
     x: 1160
     y: 1303
     text: WEEKLY
-    font: Inter
+    fontFamily: Inter
     weight: 800
-    size: 30
+    fontSize: 30
     tracking: 250
-    color: "#ffd166"
+    color:
+      rgb: "#ffd166"
     align: center
     name: Episode Label
 ```

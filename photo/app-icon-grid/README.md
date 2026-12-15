@@ -12,7 +12,7 @@ Twelve rounded-square app icons for a fictional suite, with gradient fills, soft
 | Document | [app-icon-grid.psd](app-icon-grid.psd) (789 KB) |
 | Contents | 1200 × 900 px; 55 layers; 14 type layers; 39 shape layers; 1 fill layer; 12 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.paint.gradients`, `photo.layer.style-basics`, `photo.layer.basics` |
-| Built by | `kition-photo`: 72 commands in 284 ms |
+| Built by | `kition-photo`: 72 commands in 1124 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ the waves) and type. The wallpaper is a gradient fill layer.
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Tools Icon","kind":"Shape","effects":{"items":[{"enabled":true,"key":"dropShadow","kind":"Drop Shadow"}]}}}`
-- `inspect.layers`: `{"any":{"name":"Wallpaper","kind":"Fill"}}`
-- `inspect.layers`: `{"any":{"name":"Budget Glyph","kind":"Type","text":{"font":"Inter","weight":700}}}`
-- `inspect.layers`: `{"any":{"name":"Budget Label","kind":"Type","text":{"weight":500}}}`
-- `inspect.layers`: `{"all":{"kind":{"oneOf":["Shape","Type","Fill","Pixel"]}}}`
-- `results.toolsTile.fill.gradient.stops`: `[[0,"#52667f"],[1,"#9fb3c8"]]`
+- `inspect.layers`: `{"any":{"name":"Tools Icon","kind":"shape","effects":{"items":[{"hidden":false,"kind":"dropShadow"}]}}}`
+- `inspect.layers`: `{"any":{"name":"Wallpaper","kind":"fill"}}`
+- `inspect.layers`: `{"any":{"name":"Budget Glyph","kind":"text","text":{"fontFamily":"Inter","weight":700}}}`
+- `inspect.layers`: `{"any":{"name":"Budget Label","kind":"text","text":{"weight":500}}}`
+- `inspect.layers`: `{"all":{"kind":{"oneOf":["shape","text","fill","raster"]}}}`
+- `results.toolsTile.fill.gradient.stops`: `[[0,{"rgb":"#52667F"}],[1,{"rgb":"#9FB3C8"}]]`
 - `results.cog.path.subpaths`: `{"count":2}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,9 +40,11 @@ the waves) and type. The wallpaper is a gradient fill layer.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#14213d"
-    to: "#3d2c6b"
-    angle: 120
+    from:
+      rgb: "#14213d"
+    to:
+      rgb: "#3d2c6b"
+    angle: -120
   as: wallpaper
 - command: layer.setProps
   params:
@@ -50,60 +52,64 @@ the waves) and type. The wallpaper is a gradient fill layer.
     name: Wallpaper
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 135
-      - 120
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 135
+      y: 120
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#1c9a8f"
+            - rgb: "#1c9a8f"
           - - 1
-            - "#4fd1c5"
-        angle: 90
+            - rgb: "#4fd1c5"
+        angle: -90
     name: Journal Icon
   as: i0
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i0.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 175
-      - 152
-      - 74
-      - 88
+    kind: roundedRectangle
+    frame:
+      x: 175
+      y: 152
+      width: 74
+      height: 88
     radii:
       - 6
       - 14
       - 14
       - 6
-    fill: "#f4fffd"
+    fill:
+      rgb: "#f4fffd"
     name: Journal Glyph
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 175
-      - 152
-      - 12
-      - 88
-    fill: "#127a71"
+    kind: rectangle
+    frame:
+      x: 175
+      y: 152
+      width: 12
+      height: 88
+    fill:
+      rgb: "#127a71"
     name: Journal Spine
 - command: shape.add
   params:
     kind: path
-    fill: "#ff7a59"
+    fill:
+      rgb: "#ff7a59"
     name: Journal Ribbon
     path:
       subpaths:
@@ -123,46 +129,49 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 210
     y: 306
     text: Journal
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Journal Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 395
-      - 120
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 395
+      y: 120
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#2563eb"
+            - rgb: "#2563eb"
           - - 1
-            - "#7fd3ff"
-        angle: 90
+            - rgb: "#7fd3ff"
+        angle: -90
     name: Tides Icon
   as: i1
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i1.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     fill: null
     stroke:
       width: 8
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
       cap: round
       join: round
     name: Tides Glyph
@@ -257,39 +266,41 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 470
     y: 306
     text: Tides
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Tides Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 655
-      - 120
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 655
+      y: 120
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#f0632a"
+            - rgb: "#f0632a"
           - - 1
-            - "#ffb35c"
-        angle: 90
+            - rgb: "#ffb35c"
+        angle: -90
     name: Radio Icon
   as: i2
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i2.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: line
@@ -299,117 +310,125 @@ the waves) and type. The wallpaper is a gradient fill layer.
     to:
       - 755
       - 146
-    weight: 6
-    fill: "#ffffff"
+    strokeWidth: 6
+    fill:
+      rgb: "#ffffff"
     name: Radio Antenna
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 683
-      - 172
-      - 94
-      - 66
+    kind: roundedRectangle
+    frame:
+      x: 683
+      y: 172
+      width: 94
+      height: 66
     radii: 14
-    fill: "#fff6ec"
+    fill:
+      rgb: "#fff6ec"
     name: Radio Glyph
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 697
-      - 184
-      - 42
-      - 42
-    fill: "#f0632a"
+    frame:
+      x: 697
+      y: 184
+      width: 42
+      height: 42
+    fill:
+      rgb: "#f0632a"
     name: Radio Speaker
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 747
-      - 186
-      - 18
-      - 8
+    kind: roundedRectangle
+    frame:
+      x: 747
+      y: 186
+      width: 18
+      height: 8
     radii: 4
-    fill: "#f0632a"
+    fill:
+      rgb: "#f0632a"
     name: Radio Dial
   as: dial
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 747
-      - 202
-      - 18
-      - 8
+    kind: roundedRectangle
+    frame:
+      x: 747
+      y: 202
+      width: 18
+      height: 8
     radii: 4
     addTo: $dial.layer
-    op: combine
+    operation: combine
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 747
-      - 218
-      - 18
-      - 8
+    kind: roundedRectangle
+    frame:
+      x: 747
+      y: 218
+      width: 18
+      height: 8
     radii: 4
     addTo: $dial.layer
-    op: combine
+    operation: combine
 - command: text.add
   params:
     x: 730
     y: 306
     text: Radio
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Radio Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 915
-      - 120
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 915
+      y: 120
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#e2466b"
+            - rgb: "#e2466b"
           - - 1
-            - "#ff8f8f"
-        angle: 90
+            - rgb: "#ff8f8f"
+        angle: -90
     name: Gallery Icon
   as: i3
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i3.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 943
-      - 156
-      - 94
-      - 78
+    kind: roundedRectangle
+    frame:
+      x: 943
+      y: 156
+      width: 94
+      height: 78
     radii: 12
-    fill: "#fff3f3"
+    fill:
+      rgb: "#fff3f3"
     name: Gallery Frame
 - command: shape.add
   params:
     kind: path
-    fill: "#e2466b"
+    fill:
+      rgb: "#e2466b"
     name: Gallery Glyph
     path:
       subpaths:
@@ -427,58 +446,62 @@ the waves) and type. The wallpaper is a gradient fill layer.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1005
-      - 166
-      - 18
-      - 18
-    fill: "#ffb35c"
+    frame:
+      x: 1005
+      y: 166
+      width: 18
+      height: 18
+    fill:
+      rgb: "#ffb35c"
     name: Gallery Sun
 - command: text.add
   params:
     x: 990
     y: 306
     text: Gallery
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Gallery Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 135
-      - 380
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 135
+      y: 380
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#2f9e5b"
+            - rgb: "#2f9e5b"
           - - 1
-            - "#9be27a"
-        angle: 90
+            - rgb: "#9be27a"
+        angle: -90
     name: Trails Icon
   as: i4
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i4.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
     fill: null
     stroke:
       width: 8
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
       cap: round
       join: round
       dashes:
@@ -505,7 +528,8 @@ the waves) and type. The wallpaper is a gradient fill layer.
 - command: shape.add
   params:
     kind: path
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Trails Glyph
     path:
       subpaths:
@@ -525,87 +549,96 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 210
     y: 566
     text: Trails
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Trails Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 395
-      - 380
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 395
+      y: 380
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#141a2e"
+            - rgb: "#141a2e"
           - - 1
-            - "#334166"
-        angle: 90
+            - rgb: "#334166"
+        angle: -90
     name: Budget Icon
   as: i5
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i5.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 433
-      - 472
-      - 74
-      - 30
-    fill: "#ffcb52"
+    frame:
+      x: 433
+      y: 472
+      width: 74
+      height: 30
+    fill:
+      rgb: "#ffcb52"
     stroke:
       width: 3
-      color: "#c98a12"
+      paint:
+        rgb: "#c98a12"
     name: Budget Coin 1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 433
-      - 452
-      - 74
-      - 30
-    fill: "#ffcb52"
+    frame:
+      x: 433
+      y: 452
+      width: 74
+      height: 30
+    fill:
+      rgb: "#ffcb52"
     stroke:
       width: 3
-      color: "#c98a12"
+      paint:
+        rgb: "#c98a12"
     name: Budget Coin 2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 433
-      - 432
-      - 74
-      - 30
-    fill: "#ffcb52"
+    frame:
+      x: 433
+      y: 432
+      width: 74
+      height: 30
+    fill:
+      rgb: "#ffcb52"
     stroke:
       width: 3
-      color: "#c98a12"
+      paint:
+        rgb: "#c98a12"
     name: Budget Coin 3
 - command: text.add
   params:
     x: 470
     y: 455
     text: $$
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 700
-    color: "#9a6608"
+    color:
+      rgb: "#9a6608"
     align: center
     name: Budget Glyph
 - command: text.add
@@ -613,51 +646,54 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 470
     y: 566
     text: Budget
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Budget Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 655
-      - 380
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 655
+      y: 380
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#8ccf2e"
+            - rgb: "#8ccf2e"
           - - 1
-            - "#e2f86b"
-        angle: 90
+            - rgb: "#e2f86b"
+        angle: -90
     name: Habits Icon
   as: i6
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i6.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 684
-      - 409
-      - 92
-      - 92
+    frame:
+      x: 684
+      y: 409
+      width: 92
+      height: 92
     fill: null
     stroke:
       width: 9
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
     name: Habits Ring
 - command: shape.add
   params:
@@ -665,7 +701,8 @@ the waves) and type. The wallpaper is a gradient fill layer.
     fill: null
     stroke:
       width: 10
-      color: "#2f5d12"
+      paint:
+        rgb: "#2f5d12"
       cap: round
       join: round
     name: Habits Glyph
@@ -684,43 +721,46 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 730
     y: 566
     text: Habits
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Habits Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 915
-      - 380
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 915
+      y: 380
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#4a5cf0"
+            - rgb: "#4a5cf0"
           - - 1
-            - "#8fb8ff"
-        angle: 90
+            - rgb: "#8fb8ff"
+        angle: -90
     name: Inbox Icon
   as: i7
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i7.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: path
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Inbox Glyph
     path:
       subpaths:
@@ -737,7 +777,7 @@ the waves) and type. The wallpaper is a gradient fill layer.
               - 492
             - - 949
               - 492
-        - op: subtract
+        - operation: subtract
           knots:
             - - 957
               - 460
@@ -760,74 +800,79 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 990
     y: 566
     text: Inbox
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Inbox Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 135
-      - 640
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 135
+      y: 640
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#6d3df0"
+            - rgb: "#6d3df0"
           - - 1
-            - "#b18cff"
-        angle: 90
+            - rgb: "#b18cff"
+        angle: -90
     name: Planner Icon
   as: i8
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i8.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 165
-      - 674
-      - 90
-      - 84
+    kind: roundedRectangle
+    frame:
+      x: 165
+      y: 674
+      width: 90
+      height: 84
     radii: 14
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Planner Page
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 165
-      - 674
-      - 90
-      - 22
+    kind: roundedRectangle
+    frame:
+      x: 165
+      y: 674
+      width: 90
+      height: 22
     radii:
       - 14
       - 14
       - 0
       - 0
-    fill: "#2e1a73"
+    fill:
+      rgb: "#2e1a73"
     name: Planner Header
 - command: text.add
   params:
     x: 210
     y: 746
     text: "17"
-    font: Inter
-    size: 42
+    fontFamily: Inter
+    fontSize: 42
     weight: 600
-    color: "#6d3df0"
+    color:
+      rgb: "#6d3df0"
     align: center
     name: Planner Glyph
 - command: text.add
@@ -835,49 +880,52 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 210
     y: 826
     text: Planner
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Planner Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 395
-      - 640
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 395
+      y: 640
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#b832c9"
+            - rgb: "#b832c9"
           - - 1
-            - "#ff8ad8"
-        angle: 90
+            - rgb: "#ff8ad8"
+        angle: -90
     name: Voice Icon
   as: i9
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i9.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 454
-      - 668
-      - 32
-      - 58
+    kind: roundedRectangle
+    frame:
+      x: 454
+      y: 668
+      width: 32
+      height: 58
     radii: 16
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Voice Glyph
 - command: shape.add
   params:
@@ -885,7 +933,8 @@ the waves) and type. The wallpaper is a gradient fill layer.
     fill: null
     stroke:
       width: 7
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
       cap: round
     name: Voice Stand
     path:
@@ -915,64 +964,69 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 470
     y: 826
     text: Voice
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Voice Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 655
-      - 640
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 655
+      y: 640
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#f59e0b"
+            - rgb: "#f59e0b"
           - - 1
-            - "#ffd36b"
-        angle: 90
+            - rgb: "#ffd36b"
+        angle: -90
     name: Focus Icon
   as: i10
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i10.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 686
-      - 679
-      - 88
-      - 88
-    fill: "#fffaf0"
+    frame:
+      x: 686
+      y: 679
+      width: 88
+      height: 88
+    fill:
+      rgb: "#fffaf0"
     name: Focus Dial
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 718
-      - 659
-      - 24
-      - 12
+    kind: roundedRectangle
+    frame:
+      x: 718
+      y: 659
+      width: 24
+      height: 12
     radii: 4
-    fill: "#fffaf0"
+    fill:
+      rgb: "#fffaf0"
     name: Focus Button
 - command: shape.add
   params:
     kind: path
-    fill: "#f59e0b"
+    fill:
+      rgb: "#f59e0b"
     name: Focus Glyph
     path:
       subpaths:
@@ -992,71 +1046,75 @@ the waves) and type. The wallpaper is a gradient fill layer.
     x: 730
     y: 826
     text: Focus
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Focus Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 915
-      - 640
-      - 150
-      - 150
+    kind: roundedRectangle
+    frame:
+      x: 915
+      y: 640
+      width: 150
+      height: 150
     radii: 34
     fill:
       gradient:
         stops:
           - - 0
-            - "#52667f"
+            - rgb: "#52667f"
           - - 1
-            - "#9fb3c8"
-        angle: 90
+            - rgb: "#9fb3c8"
+        angle: -90
     name: Tools Icon
   as: i11
 - command: layer.layerStyle.dropShadow
   params:
     layer: $i11.layer
-    color: "#070414"
-    opacity: 35
+    color:
+      rgb: "#070414"
+    opacity: 0.35
     distance: 8
     size: 18
-    angle: 90
+    angle: -90
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 940
-      - 665
-      - 100
-      - 100
+    frame:
+      x: 940
+      y: 665
+      width: 100
+      height: 100
     sides: 8
     starRatio: 0.78
-    fill: "#f2f5f9"
+    fill:
+      rgb: "#f2f5f9"
     name: Tools Glyph
   as: g11
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 972
-      - 697
-      - 36
-      - 36
+    frame:
+      x: 972
+      y: 697
+      width: 36
+      height: 36
     addTo: $g11.layer
-    op: subtract
+    operation: subtract
 - command: text.add
   params:
     x: 990
     y: 826
     text: Tools
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     weight: 500
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Tools Label
 - command: shape.info

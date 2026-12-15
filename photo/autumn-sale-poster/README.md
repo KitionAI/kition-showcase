@@ -12,7 +12,7 @@ A retail poster with a gradient fill layer, a shadowed card, a star badge and ty
 | Document | [autumn-sale-poster.psd](autumn-sale-poster.psd) (566 KB) |
 | Contents | 1200 × 800 px; 9 layers; 4 type layers; 3 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.paint.gradients`, `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.point-text` |
-| Built by | `kition-photo`: 10 commands in 199 ms |
+| Built by | `kition-photo`: 10 commands in 626 ms |
 
 ## About
 
@@ -21,8 +21,8 @@ live shapes, the shadow and stroke are layer styles, and every line of text is a
 
 ## Checks
 
-- `inspect.layers`: `{"count":9,"any":{"name":"Headline","kind":"Type","text":{"text":"Fall Sale"}}}`
-- `inspect.layers.0`: `{"kind":"Type","name":"Dates"}`
+- `inspect.layers`: `{"count":9,"any":{"name":"Headline","kind":"text","text":{"text":"Fall Sale"}}}`
+- `inspect.layers.0`: `{"kind":"text","name":"Dates"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -33,58 +33,65 @@ live shapes, the shadow and stroke are layer styles, and every line of text is a
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#f6d365"
-    to: "#fda085"
-    angle: 135
+    from:
+      rgb: "#f6d365"
+    to:
+      rgb: "#fda085"
+    angle: -135
     style: linear
   as: background
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 110
-      - 130
-      - 560
-      - 540
+    kind: roundedRectangle
+    frame:
+      x: 110
+      y: 130
+      width: 560
+      height: 540
     radii: 28
-    fill: "#fffaf2"
+    fill:
+      rgb: "#fffaf2"
     name: Card
   as: card
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card.layer
-    color: "#7a3410"
-    opacity: 35
+    color:
+      rgb: "#7a3410"
+    opacity: 0.35
     distance: 18
     size: 40
-    angle: 120
+    angle: -120
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 800
-      - 150
-      - 280
-      - 280
+    frame:
+      x: 800
+      y: 150
+      width: 280
+      height: 280
     sides: 12
     starRatio: 0.82
-    fill: "#c0392b"
+    fill:
+      rgb: "#c0392b"
     name: Badge
   as: badge
 - command: layer.layerStyle.stroke
   params:
     layer: $badge.layer
-    size: 6
+    width: 6
     position: outside
-    color: "#fffaf2"
+    color:
+      rgb: "#fffaf2"
 - command: text.add
   params:
     x: 940
     y: 312
     text: -30%
-    font: Inter
-    size: 64
-    color: "#fffaf2"
+    fontFamily: Inter
+    fontSize: 64
+    color:
+      rgb: "#fffaf2"
     align: center
     name: Discount
 - command: text.add
@@ -92,19 +99,21 @@ live shapes, the shadow and stroke are layer styles, and every line of text is a
     x: 160
     y: 330
     text: Fall Sale
-    font: Inter
-    size: 112
+    fontFamily: Inter
+    fontSize: 112
     weight: 700
-    color: "#3b1f0e"
+    color:
+      rgb: "#3b1f0e"
     name: Headline
 - command: text.add
   params:
     x: 164
     y: 430
     text: Autumn Collection 2026
-    font: Inter
-    size: 40
-    color: "#a0522d"
+    fontFamily: Inter
+    fontSize: 40
+    color:
+      rgb: "#a0522d"
     name: Subtitle
 - command: shape.add
   params:
@@ -115,17 +124,19 @@ live shapes, the shadow and stroke are layer styles, and every line of text is a
     to:
       - 520
       - 480
-    weight: 3
-    fill: "#a0522d"
+    strokeWidth: 3
+    fill:
+      rgb: "#a0522d"
     name: Rule
 - command: text.add
   params:
     x: 164
     y: 600
     text: Nov 11 – Nov 30 · All stores
-    font: Inter
-    size: 30
-    color: "#3b1f0e"
+    fontFamily: Inter
+    fontSize: 30
+    color:
+      rgb: "#3b1f0e"
     name: Dates
 ```
 

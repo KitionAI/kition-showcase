@@ -13,7 +13,7 @@
   "document": {
     "name": "swiss-lecture-poster.psd",
     "bytes": 557590,
-    "sha256": "f13adf90f5820bca2bdb9085fd0cad30930e72a7d7ec40b93baf03aa989e6b3f"
+    "sha256": "a619eaec5acb013025e9a09ffccb0cb21b7ea8a687d2365b00a14f79b1038c77"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -66,7 +66,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 15
         }
       },
@@ -95,5 +97,5 @@
       }
     }
   ],
-  "built_ms": 46
+  "built_ms": 828
 }

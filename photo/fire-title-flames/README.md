@@ -12,7 +12,7 @@ A barbecue festival title set ablaze with the Flame render filter run along the 
 | Document | [fire-title-flames.psd](fire-title-flames.psd) (4.1 MB) |
 | Contents | 1600 × 900 px; 6 layers; 2 type layers; 1 fill layer; 1 styled layer; 1 mask |
 | Features | `photo.filter.stylize`, `photo.type.point-text`, `photo.layer.style-basics`, `photo.paint.gradients` |
-| Built by | `kition-photo`: 24 commands in 440 ms |
+| Built by | `kition-photo`: 24 commands in 8263 ms |
 
 ## About
 
@@ -24,14 +24,14 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
 ## Checks
 
 - `inspect.layers`: `{"count":6}`
-- `inspect.layers.0`: `{"name":"Headline","kind":"Type","text":{"text":"GRILL FEST"},"effects":{"items":{"count":3,"any":{"kind":"Gradient Overlay"}}}}`
-- `inspect.layers.2`: `{"name":"Sparks","blend":"Screen","hasMask":true}`
-- `inspect.layers.3`: `{"name":"Flames","kind":"Pixel"}`
+- `inspect.layers.0`: `{"name":"Headline","kind":"text","text":{"text":"GRILL FEST"},"effects":{"items":{"count":3,"any":{"kind":"gradientOverlay"}}}}`
+- `inspect.layers.2`: `{"name":"Sparks","blend":"screen","hasMask":true}`
+- `inspect.layers.3`: `{"name":"Flames","kind":"raster"}`
 - `results.fire.usedPath`: `true`
 - `results.fire.truncated`: `false`
-- `results.fire.bounds.0`: `{"max":260}`
-- `results.fire.bounds.1`: `{"max":300}`
-- `results.fire.bounds.2`: `{"min":1080}`
+- `results.fire.area.x`: `{"max":260}`
+- `results.fire.area.y`: `{"max":300}`
+- `results.fire.area.width`: `{"min":1080}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -43,7 +43,8 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
 - command: edit.fill
   params:
     contents: color
-    color: "#0d0605"
+    color:
+      rgb: "#0d0605"
 - command: gradient.fill.add
   params:
     from:
@@ -55,9 +56,9 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
     style: radial
     stops:
       - - 0
-        - "#7a1e05"
+        - rgb: "#7a1e05"
       - - 1
-        - "#0d0605"
+        - rgb: "#0d0605"
   as: ember
 - command: layer.renameLayer
   params:
@@ -68,11 +69,12 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
     x: 800
     y: 560
     text: GRILL FEST
-    font: Bricolage Grotesque
-    size: 230
+    fontFamily: Bricolage Grotesque
+    fontSize: 230
     weight: 800
     tracking: 0
-    color: "#ffb02e"
+    color:
+      rgb: "#ffb02e"
     align: center
     name: Headline
   as: word
@@ -86,7 +88,7 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
 - command: layer.moveTo
   params:
     layer: $flames.layer
-    target: $word.layer
+    referenceLayer: $word.layer
     position: below
 - command: layer.select
   params:
@@ -110,24 +112,28 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $word.layer
-    from: "#d93a00"
-    to: "#ffe27a"
-    angle: 90
+    from:
+      rgb: "#d93a00"
+    to:
+      rgb: "#ffe27a"
+    angle: -90
 - command: layer.layerStyle.stroke
   params:
     layer: $word.layer
     add: true
-    size: 3
+    width: 3
     position: outside
-    color: "#3a0a00"
+    color:
+      rgb: "#3a0a00"
 - command: layer.layerStyle.outerGlow
   params:
     layer: $word.layer
     add: true
-    color: "#ff6a00"
-    opacity: 55
+    color:
+      rgb: "#ff6a00"
+    opacity: 0.55
     size: 28
-    spread: 4
+    spread: 0.04
 - command: layer.new.layer
   params:
     name: Sparks
@@ -135,10 +141,11 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
 - command: edit.fill
   params:
     contents: color
-    color: "#000000"
+    color:
+      rgb: "#000000"
 - command: filter.noise.addNoise
   params:
-    amount: 112
+    amount: 1.12
     distribution: gaussian
     monochromatic: true
     seed: 66
@@ -151,18 +158,18 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
     preserve: roundness
 - command: filter.blur.motionBlur
   params:
-    angle: 80
+    angle: -80
     distance: 14
 - command: image.adjustments.hueSaturation
   params:
     colorize: true
     hue: 28
-    saturation: 100
+    saturation: 1
     lightness: 0
 - command: layer.setProps
   params:
     layer: $sparks.layer
-    blend: Screen
+    blend: screen
 - command: select.rect
   params:
     x: 0
@@ -179,11 +186,12 @@ ember glow and sparks (thresholded noise, streaked, colorized and screened) fini
     x: 800
     y: 700
     text: SMOKE · FIRE · MUSIC   —   AUGUST 14–16
-    font: Bricolage Grotesque
-    size: 38
+    fontFamily: Bricolage Grotesque
+    fontSize: 38
     weight: 600
     tracking: 200
-    color: "#ffcf8a"
+    color:
+      rgb: "#ffcf8a"
     align: center
     name: Details
 ```

@@ -12,7 +12,7 @@ A metal anniversary emblem whose gold comes entirely from stacked Gradient Overl
 | Document | [brushed-gold-anniversary-badge.psd](brushed-gold-anniversary-badge.psd) (970 KB) |
 | Contents | 1000 × 1000 px; 9 layers; 4 type layers; 3 shape layers; 1 fill layer; 5 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.path.shapes`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 48 ms |
+| Built by | `kition-photo`: 23 commands in 865 ms |
 
 ## About
 
@@ -24,14 +24,14 @@ gradient, and the ribbon has a darker bevel with embossed lettering.
 ## Checks
 
 - `inspect.layers`: `{"count":9}`
-- `inspect.layers.-3`: `{"name":"Rim","kind":"Shape","effects":{"enabled":true,"items":{"count":4,"all":{"enabled":true}}}}`
-- `inspect.layers.-3.effects.items.0.key`: `"gradientOverlay"`
-- `inspect.layers.-3.effects.items.1.key`: `"bevelEmboss"`
-- `inspect.layers.-3.effects.items.2.key`: `"satin"`
-- `inspect.layers.-3.effects.items.3.key`: `"dropShadow"`
-- `inspect.layers.-4`: `{"name":"Inner Disc","effects":{"items":{"any":{"key":"innerShadow"}}}}`
-- `inspect.layers.3`: `{"name":"Numerals","kind":"Type","text":{"text":"25","font":"Lora"}}`
-- `inspect.layers.0`: `{"name":"Ribbon Text","effects":{"items":{"count":1,"all":{"key":"bevelEmboss"}}}}`
+- `inspect.layers.-3`: `{"name":"Rim","kind":"shape","effects":{"hidden":false,"items":{"count":4,"all":{"hidden":false}}}}`
+- `inspect.layers.-3.effects.items.0.kind`: `"gradientOverlay"`
+- `inspect.layers.-3.effects.items.1.kind`: `"bevelEmboss"`
+- `inspect.layers.-3.effects.items.2.kind`: `"satin"`
+- `inspect.layers.-3.effects.items.3.kind`: `"dropShadow"`
+- `inspect.layers.-4`: `{"name":"Inner Disc","effects":{"items":{"any":{"kind":"innerShadow"}}}}`
+- `inspect.layers.3`: `{"name":"Numerals","kind":"text","text":{"text":"25","fontFamily":"Lora"}}`
+- `inspect.layers.0`: `{"name":"Ribbon Text","effects":{"items":{"count":1,"all":{"kind":"bevelEmboss"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,100 +42,114 @@ gradient, and the ribbon has a darker bevel with embossed lettering.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#23324a"
-    to: "#0d1420"
-    angle: 90
+    from:
+      rgb: "#23324a"
+    to:
+      rgb: "#0d1420"
+    angle: -90
     style: radial
   as: backdrop
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 190
-      - 150
-      - 620
-      - 620
+    frame:
+      x: 190
+      y: 150
+      width: 620
+      height: 620
     sides: 28
     starRatio: 0.93
-    fill: "#c9a24a"
+    fill:
+      rgb: "#c9a24a"
     name: Rim
   as: rim
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $rim.layer
-    from: "#8a6420"
-    to: "#ffe9a8"
-    angle: 60
+    from:
+      rgb: "#8a6420"
+    to:
+      rgb: "#ffe9a8"
+    angle: -60
     style: reflected
-    scale: 120
+    scale: 1.2
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $rim.layer
-    style: inner
+    style: innerBevel
     technique: chiselHard
     size: 16
-    depth: 220
-    angle: 120
+    depth: 2.2
+    angle: -120
     altitude: 35
 - command: layer.layerStyle.satin
   params:
     layer: $rim.layer
-    color: "#5a3e10"
-    opacity: 40
+    color:
+      rgb: "#5a3e10"
+    opacity: 0.4
     distance: 26
     size: 40
-    angle: 20
+    angle: -20
 - command: layer.layerStyle.dropShadow
   params:
     layer: $rim.layer
-    color: "#000000"
-    opacity: 60
+    color:
+      rgb: "#000000"
+    opacity: 0.6
     distance: 16
     size: 30
-    angle: 110
+    angle: -110
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 290
-      - 250
-      - 420
-      - 420
-    fill: "#2a2216"
+    frame:
+      x: 290
+      y: 250
+      width: 420
+      height: 420
+    fill:
+      rgb: "#2a2216"
     name: Inner Disc
   as: disc
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $disc.layer
-    from: "#1c160d"
-    to: "#4a3a1e"
-    angle: 90
+    from:
+      rgb: "#1c160d"
+    to:
+      rgb: "#4a3a1e"
+    angle: -90
 - command: layer.layerStyle.innerShadow
   params:
     layer: $disc.layer
-    color: "#000000"
-    opacity: 75
+    color:
+      rgb: "#000000"
+    opacity: 0.75
     distance: 10
     size: 22
-    angle: 120
+    angle: -120
 - command: layer.layerStyle.stroke
   params:
     layer: $disc.layer
-    size: 6
+    width: 6
     position: outside
-    from: "#7a5a1c"
-    to: "#f4d98a"
-    angle: 120
+    from:
+      rgb: "#7a5a1c"
+    to:
+      rgb: "#f4d98a"
+    angle: -120
 - command: text.add
   params:
     x: 500
     y: 335
     text: ★  EST. 2001  ★
-    font: Lora
-    size: 22
+    fontFamily: Lora
+    fontSize: 22
     weight: 700
     tracking: 200
-    color: "#d9b867"
+    color:
+      rgb: "#d9b867"
     align: center
     name: Est Line
 - command: text.add
@@ -143,53 +157,59 @@ gradient, and the ribbon has a darker bevel with embossed lettering.
     x: 500
     y: 540
     text: "25"
-    font: Lora
-    size: 220
+    fontFamily: Lora
+    fontSize: 220
     weight: 700
-    color: "#d4af37"
+    color:
+      rgb: "#d4af37"
     align: center
     name: Numerals
   as: numerals
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $numerals.layer
-    from: "#9a7224"
-    to: "#fff1b8"
-    angle: 90
+    from:
+      rgb: "#9a7224"
+    to:
+      rgb: "#fff1b8"
+    angle: -90
     style: linear
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $numerals.layer
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 8
-    depth: 180
-    angle: 120
+    depth: 1.8
+    angle: -120
     altitude: 40
 - command: layer.layerStyle.dropShadow
   params:
     layer: $numerals.layer
-    color: "#000000"
-    opacity: 70
+    color:
+      rgb: "#000000"
+    opacity: 0.7
     distance: 6
     size: 10
-    angle: 120
+    angle: -120
 - command: text.add
   params:
     x: 500
     y: 600
     text: YEARS
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 700
     tracking: 500
-    color: "#e8cf87"
+    color:
+      rgb: "#e8cf87"
     align: center
     name: Years
 - command: shape.add
   params:
     kind: path
-    fill: "#7d1f24"
+    fill:
+      rgb: "#7d1f24"
     name: Ribbon
     path:
       subpaths:
@@ -228,37 +248,41 @@ gradient, and the ribbon has a darker bevel with embossed lettering.
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $ribbon.layer
-    style: inner
+    style: innerBevel
     technique: smooth
     size: 6
-    depth: 120
-    angle: 120
+    depth: 1.2
+    angle: -120
     altitude: 30
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $ribbon.layer
-    from: "#5c1418"
-    to: "#a8323a"
-    angle: 90
-    opacity: 80
+    from:
+      rgb: "#5c1418"
+    to:
+      rgb: "#a8323a"
+    angle: -90
+    opacity: 0.8
 - command: layer.layerStyle.dropShadow
   params:
     layer: $ribbon.layer
-    color: "#000000"
-    opacity: 55
+    color:
+      rgb: "#000000"
+    opacity: 0.55
     distance: 10
     size: 18
-    angle: 110
+    angle: -110
 - command: text.add
   params:
     x: 500
     y: 728
     text: LANTERN HILL BAKERY
-    font: Lora
-    size: 34
+    fontFamily: Lora
+    fontSize: 34
     weight: 700
     tracking: 120
-    color: "#f6dfa0"
+    color:
+      rgb: "#f6dfa0"
     align: center
     name: Ribbon Text
   as: ribbonText
@@ -266,15 +290,15 @@ gradient, and the ribbon has a darker bevel with embossed lettering.
   params:
     layer: $ribbonText.layer
     style: arc
-    bend: 10
+    bend: 0.1
 - command: layer.layerStyle.bevelEmboss
   params:
     layer: $ribbonText.layer
     style: emboss
     technique: smooth
     size: 2
-    depth: 100
-    angle: 120
+    depth: 1
+    angle: -120
     altitude: 30
 ```
 

@@ -13,7 +13,7 @@
   "document": {
     "name": "instagram-story-plant-market.psd",
     "bytes": 688227,
-    "sha256": "cfdeb698e5703c670a753b3afc36a0cda7738f3c608cf441a6a4a751de75de46"
+    "sha256": "460f3384748bfb545cc61e581bb04f2d019a762ce76e0dfbe3406a9292b8b345"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 3
         }
       },
@@ -45,7 +47,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 4
         }
       },
@@ -60,7 +64,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 14
         }
       },
@@ -75,7 +81,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 15
         }
       },
@@ -90,8 +98,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 17,
-          "visible": false
+          "hidden": true,
+          "layer": 17
         }
       },
       "message": "Layer \"Button\" forms a visible rectangular backdrop behind \"Button Label\". Widen its fade or replace it with a full-width gradient.",
@@ -105,7 +113,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 19
         }
       },
@@ -116,5 +126,5 @@
       }
     }
   ],
-  "built_ms": 78
+  "built_ms": 512
 }

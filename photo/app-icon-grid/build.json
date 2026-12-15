@@ -13,7 +13,7 @@
   "document": {
     "name": "app-icon-grid.psd",
     "bytes": 808366,
-    "sha256": "7cee2d59eed7a78b488d588a369cdad70ca5a81f7ff933f6af520b6f9b918145"
+    "sha256": "9f2512386a3fdb561a386347c4d6907716d5be94734605e905026d67fcfab285"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 30
         }
       },
@@ -45,8 +47,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 40,
-          "visible": false
+          "hidden": true,
+          "layer": 40
         }
       },
       "message": "Layer \"Planner Page\" forms a visible rectangular backdrop behind \"Planner Glyph\". Widen its fade or replace it with a full-width gradient.",
@@ -56,5 +58,5 @@
       }
     }
   ],
-  "built_ms": 284
+  "built_ms": 1124
 }

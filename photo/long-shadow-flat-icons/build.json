@@ -13,7 +13,7 @@
   "document": {
     "name": "long-shadow-flat-icons.psd",
     "bytes": 417723,
-    "sha256": "d98d91ce26506dd2979e7cdeed05426edf6ce8bf96bbcc0342817de428f6920c"
+    "sha256": "a13d5b1c6e631d9336594bad4a0c4f94e84c723dade170b5a4618c4c4d584f78"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 11,
-          "visible": false
+          "hidden": true,
+          "layer": 11
         }
       },
       "message": "Layer \"Calendar Glyph\" forms a visible rectangular backdrop behind \"Calendar Date\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 13
         }
       },
@@ -56,5 +58,5 @@
       }
     }
   ],
-  "built_ms": 58
+  "built_ms": 798
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "duotone-gradient-map-poster.psd",
     "bytes": 7214009,
-    "sha256": "0f50399f6aa75f12cb40925318a0e969145dfbe01df2f4a48e3538de466584c9"
+    "sha256": "3843be8887af2910740be1937eebba7e23999865b0a64ebd259012d6287a6216"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#ffffff",
+          "color": {
+            "rgb": "#FFFFFF"
+          },
           "layer": 13
         }
       },
@@ -49,5 +51,5 @@
       }
     }
   ],
-  "built_ms": 409
+  "built_ms": 7471
 }

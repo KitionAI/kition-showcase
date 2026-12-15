@@ -12,7 +12,7 @@ A design-week poster that steps one word through the weight and width axes of a 
 | Document | [variable-font-axes-poster.psd](variable-font-axes-poster.psd) (574 KB) |
 | Contents | 900 × 1200 px; 22 layers; 18 type layers; 2 shape layers; 1 fill layer; 1 mask |
 | Features | `photo.type.features`, `photo.type.point-text` |
-| Built by | `kition-photo`: 23 commands in 49 ms |
+| Built by | `kition-photo`: 23 commands in 696 ms |
 
 ## About
 
@@ -22,12 +22,12 @@ as a caption. The colours walk from peach to plum down the stack.
 
 ## Checks
 
-- `inspect.layers`: `{"count":22,"any":{"name":"SHIFT wght 800","kind":"Type","text":{"font":"Bricolage Grotesque","text":"SHIFT"}}}`
-- `inspect.layers.-2`: `{"kind":"Fill","fillContent":"#1d1530"}`
+- `inspect.layers`: `{"count":22,"any":{"name":"SHIFT wght 800","kind":"text","text":{"fontFamily":"Bricolage Grotesque","text":"SHIFT"}}}`
+- `inspect.layers.-2`: `{"kind":"fill","fillContent":{"rgb":"#1D1530"}}`
 - `results.thin.runs.0.style.variations`: `{"any":{"axis":"wght","value":200}}`
 - `results.heavy.runs.0.style.variations`: `{"count":3,"any":{"axis":"wdth","value":100}}`
-- `results.heavy.bounds.2`: `{"min":340}`
-- `results.thin.bounds.2`: `{"max":220}`
+- `results.heavy.area.width`: `{"min":340}`
+- `results.thin.area.width`: `{"max":220}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,27 +38,30 @@ as a caption. The colours walk from peach to plum down the stack.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#1d1530"
+    color:
+      rgb: "#1d1530"
   as: ground
 - command: text.add
   params:
     x: 80
     y: 120
     text: TYPE IN MOTION
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 600
     tracking: 300
-    color: "#ffd6a5"
+    color:
+      rgb: "#ffd6a5"
     name: Eyebrow
 - command: text.add
   params:
     x: 820
     y: 120
     text: Design Week · Hall C
-    font: Inter
-    size: 18
-    color: "#c9bfd6"
+    fontFamily: Inter
+    fontSize: 18
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Venue
 - command: shape.add
@@ -70,21 +73,23 @@ as a caption. The colours walk from peach to plum down the stack.
     to:
       - 820
       - 150
-    weight: 2
-    fill: "#3b2f55"
+    strokeWidth: 2
+    fill:
+      rgb: "#3b2f55"
     name: Top Rule
 - command: text.add
   params:
     x: 80
     y: 290
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 200
       wdth: 75
       opsz: 96
-    color: "#ffd6a5"
+    color:
+      rgb: "#ffd6a5"
     name: SHIFT wght 200
   as: w200
 - command: text.add
@@ -92,10 +97,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 228
     text: wght 200  wdth 75
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 200
 - command: text.add
@@ -103,13 +109,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 408
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 300
       wdth: 79.2
       opsz: 96
-    color: "#ffb38a"
+    color:
+      rgb: "#ffb38a"
     name: SHIFT wght 300
   as: w300
 - command: text.add
@@ -117,10 +124,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 346
     text: wght 300  wdth 79.2
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 300
 - command: text.add
@@ -128,13 +136,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 526
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 400
       wdth: 83.3
       opsz: 96
-    color: "#ff8f70"
+    color:
+      rgb: "#ff8f70"
     name: SHIFT wght 400
   as: w400
 - command: text.add
@@ -142,10 +151,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 464
     text: wght 400  wdth 83.3
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 400
 - command: text.add
@@ -153,13 +163,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 644
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 500
       wdth: 87.5
       opsz: 96
-    color: "#f76a6a"
+    color:
+      rgb: "#f76a6a"
     name: SHIFT wght 500
   as: w500
 - command: text.add
@@ -167,10 +178,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 582
     text: wght 500  wdth 87.5
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 500
 - command: text.add
@@ -178,13 +190,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 762
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 600
       wdth: 91.7
       opsz: 96
-    color: "#e04f7c"
+    color:
+      rgb: "#e04f7c"
     name: SHIFT wght 600
   as: w600
 - command: text.add
@@ -192,10 +205,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 700
     text: wght 600  wdth 91.7
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 600
 - command: text.add
@@ -203,13 +217,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 880
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 700
       wdth: 95.8
       opsz: 96
-    color: "#b23a8a"
+    color:
+      rgb: "#b23a8a"
     name: SHIFT wght 700
   as: w700
 - command: text.add
@@ -217,10 +232,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 818
     text: wght 700  wdth 95.8
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 700
 - command: text.add
@@ -228,13 +244,14 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 80
     y: 998
     text: SHIFT
-    font: Bricolage Grotesque
-    size: 150
+    fontFamily: Bricolage Grotesque
+    fontSize: 150
     variations:
       wght: 800
       wdth: 100
       opsz: 96
-    color: "#a347bf"
+    color:
+      rgb: "#a347bf"
     name: SHIFT wght 800
   as: w800
 - command: text.add
@@ -242,10 +259,11 @@ as a caption. The colours walk from peach to plum down the stack.
     x: 820
     y: 936
     text: wght 800  wdth 100
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 500
-    color: "#c9bfd6"
+    color:
+      rgb: "#c9bfd6"
     align: right
     name: Axis Label 800
 - command: shape.add
@@ -257,31 +275,34 @@ as a caption. The colours walk from peach to plum down the stack.
     to:
       - 820
       - 1050
-    weight: 2
-    fill: "#3b2f55"
+    strokeWidth: 2
+    fill:
+      rgb: "#3b2f55"
     name: Bottom Rule
 - command: text.add
   params:
     x: 80
     y: 1110
     text: One font file. Every weight in between.
-    font: Bricolage Grotesque
-    size: 30
+    fontFamily: Bricolage Grotesque
+    fontSize: 30
     variations:
       wght: 600
       wdth: 100
       opsz: 30
-    color: "#f4eefb"
+    color:
+      rgb: "#f4eefb"
     name: Tagline
 - command: text.add
   params:
     x: 820
     y: 1110
     text: 12–16 MAR
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#ffb38a"
+    color:
+      rgb: "#ffb38a"
     align: right
     name: Dates
 - command: text.info

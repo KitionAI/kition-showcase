@@ -13,7 +13,7 @@
   "document": {
     "name": "geometric-pattern-wrap.psd",
     "bytes": 803311,
-    "sha256": "2c3577acf45f5a66da064c0997763cff86f55349044d130544801fba0a16d791"
+    "sha256": "e188c49d769a98ce1021785f113e1d915400c76d1f8525ca85d4387af89cd2d8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,8 +30,8 @@
       "fix": {
         "command": "layer.setProps",
         "params": {
-          "layer": 14,
-          "visible": false
+          "hidden": true,
+          "layer": 14
         }
       },
       "message": "Layer \"Label Card\" forms a visible rectangular backdrop behind \"Collection\". Widen its fade or replace it with a full-width gradient.",
@@ -45,7 +45,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 16
         }
       },
@@ -60,7 +62,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 17
         }
       },
@@ -71,5 +75,5 @@
       }
     }
   ],
-  "built_ms": 77
+  "built_ms": 1499
 }

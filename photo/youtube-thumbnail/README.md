@@ -12,7 +12,7 @@ A bold build-vlog thumbnail with outlined headline type, a rendered tree, a glow
 | Document | [youtube-thumbnail.psd](youtube-thumbnail.psd) (705 KB) |
 | Contents | 1280 × 720 px; 16 layers; 3 type layers; 9 shape layers; 1 fill layer; 1 group; 4 styled layers; 1 mask |
 | Features | `photo.layer.styles`, `photo.layer.style-basics`, `photo.path.shapes`, `photo.filter.stylize`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 25 commands in 130 ms |
+| Built by | `kition-photo`: 25 commands in 764 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ and the red arrow is a single custom path with a white stroke.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.2`: `{"name":"Hook","kind":"Type","text":{"text":"30 DAYS"},"effects":{"items":{"count":3,"any":{"key":"stroke"}}}}`
+- `inspect.layers.2`: `{"name":"Hook","kind":"text","text":{"text":"30 DAYS"},"effects":{"items":{"count":3,"any":{"kind":"stroke"}}}}`
 - `inspect.layers.3`: `{"name":"Headline","effects":{"items":{"count":2}}}`
-- `inspect.layers.4`: `{"name":"Arrow","kind":"Shape","shape":{"fill":"#e8262b","stroke":{"fill":"#ffffff","width":6,"align":"outside"}},"effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `inspect.layers.5`: `{"name":"Scene","kind":"Group","children":{"count":8,"any":{"name":"Oak","kind":"Pixel"}}}`
-- `inspect.layers.5.children.0`: `{"name":"Window","shape":{"fill":"#ffd76a"},"effects":{"items":{"any":{"key":"outerGlow"}}}}`
-- `inspect.layers.6`: `{"name":"Sky","kind":"Fill","fillContent":{"gradient":{"angle":90,"stops":[[0,"#ffb46b"],[1,"#3b5fc4"]]}}}`
+- `inspect.layers.4`: `{"name":"Arrow","kind":"shape","shape":{"fill":{"rgb":"#E8262B"},"stroke":{"paint":{"rgb":"#FFFFFF"},"width":6,"align":"outside"}},"effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.5`: `{"name":"Scene","kind":"group","children":{"count":8,"any":{"name":"Oak","kind":"raster"}}}`
+- `inspect.layers.5.children.0`: `{"name":"Window","shape":{"fill":{"rgb":"#FFD76A"}},"effects":{"items":{"any":{"kind":"outerGlow"}}}}`
+- `inspect.layers.6`: `{"name":"Sky","kind":"fill","fillContent":{"gradient":{"angle":-90,"stops":[[0,{"rgb":"#FFB46B"}],[1,{"rgb":"#3B5FC4"}]]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,9 +40,11 @@ and the red arrow is a single custom path with a white stroke.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#ffb46b"
-    to: "#3b5fc4"
-    angle: 90
+    from:
+      rgb: "#ffb46b"
+    to:
+      rgb: "#3b5fc4"
+    angle: -90
     style: linear
   as: sky
 - command: layer.setProps
@@ -81,7 +83,8 @@ and the red arrow is a single custom path with a white stroke.
               - 720
             - - 0
               - 720
-    fill: "#5a6fb8"
+    fill:
+      rgb: "#5a6fb8"
     name: Far Ridge
   as: far
 - command: shape.add
@@ -106,7 +109,8 @@ and the red arrow is a single custom path with a white stroke.
               - 720
             - - 0
               - 720
-    fill: "#34478a"
+    fill:
+      rgb: "#34478a"
     name: Near Ridge
   as: near
 - command: shape.add
@@ -127,7 +131,8 @@ and the red arrow is a single custom path with a white stroke.
               - 720
             - - 0
               - 720
-    fill: "#1f3b2c"
+    fill:
+      rgb: "#1f3b2c"
     name: Meadow
   as: meadow
 - command: layer.new.layer
@@ -144,13 +149,14 @@ and the red arrow is a single custom path with a white stroke.
     seed: 3
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 850
-      - 470
-      - 260
-      - 160
-    fill: "#7a4a2b"
+    kind: rectangle
+    frame:
+      x: 850
+      y: 470
+      width: 260
+      height: 160
+    fill:
+      rgb: "#7a4a2b"
     name: Cabin Walls
   as: walls
 - command: shape.add
@@ -165,37 +171,41 @@ and the red arrow is a single custom path with a white stroke.
               - 360
             - - 1140
               - 480
-    fill: "#3a2418"
+    fill:
+      rgb: "#3a2418"
     name: Roof
   as: roof
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 890
-      - 540
-      - 50
-      - 90
-    fill: "#3a2418"
+    kind: rectangle
+    frame:
+      x: 890
+      y: 540
+      width: 50
+      height: 90
+    fill:
+      rgb: "#3a2418"
     name: Door
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 990
-      - 520
-      - 80
-      - 60
-    fill: "#ffd76a"
+    kind: rectangle
+    frame:
+      x: 990
+      y: 520
+      width: 80
+      height: 60
+    fill:
+      rgb: "#ffd76a"
     name: Window
   as: window
 - command: layer.layerStyle.outerGlow
   params:
     layer: $window.layer
-    color: "#ffc24a"
-    opacity: 85
+    color:
+      rgb: "#ffc24a"
+    opacity: 0.85
     size: 40
-    spread: 10
+    spread: 0.1
 - command: shape.add
   params:
     kind: path
@@ -216,10 +226,12 @@ and the red arrow is a single custom path with a white stroke.
               - 580
             - - 640
               - 580
-    fill: "#e8262b"
+    fill:
+      rgb: "#e8262b"
     stroke:
       width: 6
-      color: "#ffffff"
+      paint:
+        rgb: "#ffffff"
       align: outside
       join: round
     name: Arrow
@@ -227,13 +239,14 @@ and the red arrow is a single custom path with a white stroke.
 - command: layer.moveTo
   params:
     layer: $arrow.layer
-    target: $scene.layer
+    referenceLayer: $scene.layer
     position: above
 - command: layer.layerStyle.dropShadow
   params:
     layer: $arrow.layer
-    color: "#000000"
-    opacity: 60
+    color:
+      rgb: "#000000"
+    opacity: 0.6
     distance: 6
     size: 8
 - command: text.add
@@ -241,74 +254,83 @@ and the red arrow is a single custom path with a white stroke.
     x: 56
     y: 190
     text: TINY CABIN
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 130
+    fontSize: 130
     tracking: -20
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Headline
   as: headline
 - command: layer.layerStyle.stroke
   params:
     layer: $headline.layer
-    size: 10
+    width: 10
     position: outside
-    color: "#111111"
+    color:
+      rgb: "#111111"
 - command: layer.layerStyle.dropShadow
   params:
     layer: $headline.layer
     add: true
-    color: "#000000"
-    opacity: 70
+    color:
+      rgb: "#000000"
+    opacity: 0.7
     distance: 10
     size: 0
-    spread: 100
-    angle: 135
+    spread: 1
+    angle: -135
 - command: text.add
   params:
     x: 50
     y: 400
     text: 30 DAYS
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 220
+    fontSize: 220
     tracking: -30
-    color: "#ffd23f"
+    color:
+      rgb: "#ffd23f"
     name: Hook
   as: hook
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $hook.layer
-    from: "#ffe46b"
-    to: "#ffb11f"
-    angle: 90
+    from:
+      rgb: "#ffe46b"
+    to:
+      rgb: "#ffb11f"
+    angle: -90
 - command: layer.layerStyle.stroke
   params:
     layer: $hook.layer
     add: true
-    size: 12
+    width: 12
     position: outside
-    color: "#111111"
+    color:
+      rgb: "#111111"
 - command: layer.layerStyle.dropShadow
   params:
     layer: $hook.layer
     add: true
-    color: "#000000"
-    opacity: 70
+    color:
+      rgb: "#000000"
+    opacity: 0.7
     distance: 12
     size: 0
-    spread: 100
-    angle: 135
+    spread: 1
+    angle: -135
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 460
-      - 300
-      - 64
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 460
+      width: 300
+      height: 64
     radii: 12
-    fill: "#e8262b"
+    fill:
+      rgb: "#e8262b"
     name: Tag
   as: tag
 - command: text.add
@@ -316,11 +338,12 @@ and the red arrow is a single custom path with a white stroke.
     x: 210
     y: 505
     text: SOLO BUILD
-    font: Inter
+    fontFamily: Inter
     weight: 800
-    size: 34
+    fontSize: 34
     tracking: 100
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Tag Label
 ```

@@ -13,7 +13,7 @@
   "document": {
     "name": "lora-type-specimen.psd",
     "bytes": 750746,
-    "sha256": "d186a753907078668bff2f7090077184fad6ab4a78afc9889fdbe30a2ed5bdfb"
+    "sha256": "fbe83945269f08ea032f8416313eb8b850391c6c9bb383a47c304edeca68b28a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -44,5 +44,5 @@
       }
     }
   ],
-  "built_ms": 64
+  "built_ms": 458
 }

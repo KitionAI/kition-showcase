@@ -12,7 +12,7 @@ A square quote card with soft blurred colour blobs, oversized quotation marks an
 | Document | [instagram-quote-post.psd](instagram-quote-post.psd) (1.6 MB) |
 | Contents | 1080 × 1080 px; 8 layers; 4 type layers; 1 shape layer; 1 fill layer; 1 mask |
 | Features | `photo.type.text`, `photo.type.point-text`, `photo.filter.blur`, `photo.select.make`, `photo.layer.adjustment` |
-| Built by | `kition-photo`: 19 commands in 136 ms |
+| Built by | `kition-photo`: 19 commands in 2240 ms |
 
 ## About
 
@@ -24,10 +24,10 @@ and the giant quotation mark is a faded Lora glyph behind it.
 ## Checks
 
 - `inspect.layers`: `{"count":8}`
-- `inspect.layers.3`: `{"name":"Quote","kind":"Type","text":{"font":"Lora","text":{"matches":"begin with the first"}}}`
+- `inspect.layers.3`: `{"name":"Quote","kind":"text","text":{"fontFamily":"Lora","text":{"matches":"begin with the first"}}}`
 - `inspect.layers.4`: `{"name":"Quote Mark","opacity":{"approx":0.7,"tol":0.01}}`
-- `inspect.layers.5`: `{"name":"Blobs","kind":"Pixel","opacity":{"approx":0.75,"tol":0.01}}`
-- `inspect.layers.6`: `{"name":"Wash","kind":"Fill"}`
+- `inspect.layers.5`: `{"name":"Blobs","kind":"raster","opacity":{"approx":0.75,"tol":0.01}}`
+- `inspect.layers.6`: `{"name":"Wash","kind":"fill"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,9 +38,11 @@ and the giant quotation mark is a faded Lora glyph behind it.
 ```yaml
 - command: layer.newFillLayer.gradient
   params:
-    from: "#fde2cf"
-    to: "#e7dcf7"
-    angle: 135
+    from:
+      rgb: "#fde2cf"
+    to:
+      rgb: "#e7dcf7"
+    angle: -135
     style: linear
   as: wash
 - command: layer.setProps
@@ -61,7 +63,8 @@ and the giant quotation mark is a faded Lora glyph behind it.
 - command: edit.fill
   params:
     contents: color
-    color: "#ffb38a"
+    color:
+      rgb: "#ffb38a"
 - command: select.rect
   params:
     x: 700
@@ -72,7 +75,8 @@ and the giant quotation mark is a faded Lora glyph behind it.
 - command: edit.fill
   params:
     contents: color
-    color: "#b9a3f0"
+    color:
+      rgb: "#b9a3f0"
 - command: select.rect
   params:
     x: 760
@@ -83,7 +87,8 @@ and the giant quotation mark is a faded Lora glyph behind it.
 - command: edit.fill
   params:
     contents: color
-    color: "#ffd98a"
+    color:
+      rgb: "#ffd98a"
 - command: edit.deselectAll
 - command: filter.blur.gaussianBlur
   params:
@@ -97,10 +102,11 @@ and the giant quotation mark is a faded Lora glyph behind it.
     x: 540
     y: 470
     text: “
-    font: Lora
+    fontFamily: Lora
     weight: 700
-    size: 420
-    color: "#ffffff"
+    fontSize: 420
+    color:
+      rgb: "#ffffff"
     align: center
     name: Quote Mark
   as: mark
@@ -110,17 +116,18 @@ and the giant quotation mark is a faded Lora glyph behind it.
     opacity: 0.7
 - command: text.add
   params:
-    box:
-      - 140
-      - 400
-      - 800
-      - 380
+    frame:
+      x: 140
+      y: 400
+      width: 800
+      height: 380
     text: You don’t have to see the whole staircase. Just begin with the first quiet step.
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 62
+    fontSize: 62
     leading: 82
-    color: "#3b2a4a"
+    color:
+      rgb: "#3b2a4a"
     align: center
     name: Quote
   as: quote
@@ -130,7 +137,8 @@ and the giant quotation mark is a faded Lora glyph behind it.
     range:
       - 48
       - 53
-    color: "#c4502a"
+    color:
+      rgb: "#c4502a"
 - command: shape.add
   params:
     kind: line
@@ -140,19 +148,21 @@ and the giant quotation mark is a faded Lora glyph behind it.
     to:
       - 580
       - 720
-    weight: 3
-    fill: "#e0663c"
+    strokeWidth: 3
+    fill:
+      rgb: "#e0663c"
     name: Divider
 - command: text.add
   params:
     x: 540
     y: 780
     text: MORNING NOTES
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
+    fontSize: 24
     tracking: 400
-    color: "#3b2a4a"
+    color:
+      rgb: "#3b2a4a"
     align: center
     name: Series
 - command: text.add
@@ -160,10 +170,11 @@ and the giant quotation mark is a faded Lora glyph behind it.
     x: 540
     y: 1000
     text: "@slowmornings.journal"
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 24
-    color: "#7a6a8a"
+    fontSize: 24
+    color:
+      rgb: "#7a6a8a"
     align: center
     name: Handle
 ```

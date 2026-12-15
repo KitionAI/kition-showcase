@@ -12,7 +12,7 @@ A wide e-commerce banner with a red rising sun over a pattern of overlapping wav
 | Document | [summer-sale-wave-banner.psd](summer-sale-wave-banner.psd) (1.4 MB) |
 | Contents | 1500 × 600 px; 17 layers; 5 type layers; 9 shape layers; 1 fill layer; 1 group; 2 masks |
 | Features | `photo.path.shapes`, `photo.type.point-text`, `photo.type.styles`, `photo.layer.mask-basics`, `photo.layer.manage`, `photo.select.make` |
-| Built by | `kition-photo`: 64 commands in 301 ms |
+| Built by | `kition-photo`: 64 commands in 4344 ms |
 
 ## About
 
@@ -24,13 +24,13 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
 ## Checks
 
 - `inspect.layers`: `{"count":10}`
-- `inspect.layers.3`: `{"name":"Discount","kind":"Type","text":{"text":"UP TO 50% OFF"}}`
-- `inspect.layers.4`: `{"name":"Headline","text":{"text":"Summer Sale","font":"Bricolage Grotesque"}}`
-- `inspect.layers.6`: `{"name":"Waves","kind":"Group","hasMask":true,"children":{"count":7,"all":{"kind":"Shape"}}}`
-- `inspect.layers.6.children.0`: `{"name":"Wave Row 7","shape":{"fill":"#1d3769","stroke":{"fill":"#f4efe3","align":"inside"}}}`
+- `inspect.layers.3`: `{"name":"Discount","kind":"text","text":{"text":"UP TO 50% OFF"}}`
+- `inspect.layers.4`: `{"name":"Headline","text":{"text":"Summer Sale","fontFamily":"Bricolage Grotesque"}}`
+- `inspect.layers.6`: `{"name":"Waves","kind":"group","hasMask":true,"children":{"count":7,"all":{"kind":"shape"}}}`
+- `inspect.layers.6.children.0`: `{"name":"Wave Row 7","shape":{"fill":{"rgb":"#1D3769"},"stroke":{"paint":{"rgb":"#F4EFE3"},"align":"inside"}}}`
 - `inspect.layers.6.children.-1`: `{"name":"Wave Row 1"}`
-- `inspect.layers.7`: `{"name":"Rising Sun","kind":"Shape","shape":{"kind":"ellipse","fill":{"gradient":{"stops":[[0,"#ef5a3c"],[1,"#d23a2c"]]}}}}`
-- `inspect.layers.8`: `{"name":"Washi","kind":"Fill","fillContent":"#f6f0e3"}`
+- `inspect.layers.7`: `{"name":"Rising Sun","kind":"shape","shape":{"kind":"ellipse","fill":{"gradient":{"stops":[[0,{"rgb":"#EF5A3C"}],[1,{"rgb":"#D23A2C"}]]}}}}`
+- `inspect.layers.8`: `{"name":"Washi","kind":"fill","fillContent":{"rgb":"#F6F0E3"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -41,7 +41,8 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f6f0e3"
+    color:
+      rgb: "#f6f0e3"
   as: paper
 - command: layer.setProps
   params:
@@ -50,19 +51,19 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 960
-      - 70
-      - 380
-      - 380
+    frame:
+      x: 960
+      y: 70
+      width: 380
+      height: 380
     fill:
       gradient:
         stops:
           - - 0
-            - "#ef5a3c"
+            - rgb: "#ef5a3c"
           - - 1
-            - "#d23a2c"
-        angle: -90
+            - rgb: "#d23a2c"
+        angle: 90
     name: Rising Sun
   as: sun
 - command: layer.new.group
@@ -72,332 +73,334 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 580
-      - 395
-      - 120
-      - 120
-    fill: "#1d3769"
+    frame:
+      x: 580
+      y: 395
+      width: 120
+      height: 120
+    fill:
+      rgb: "#1d3769"
     stroke:
       width: 3
-      color: "#f4efe3"
+      paint:
+        rgb: "#f4efe3"
       align: inside
     name: Wave Row 1
   as: row1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 596
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 596
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 612
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 612
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 628
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 628
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 700
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 700
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 716
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 716
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 732
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 732
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 748
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 748
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 820
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 820
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 836
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 836
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 852
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 852
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 868
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 868
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 940
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 940
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 956
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 956
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 972
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 972
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 988
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 988
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1060
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 1060
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1076
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 1076
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1092
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 1092
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1108
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 1108
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1180
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 1180
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1196
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 1196
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1212
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 1212
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1228
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 1228
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1300
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 1300
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1316
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 1316
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1332
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 1332
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1348
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 1348
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1420
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 1420
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1436
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 1436
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1452
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 1452
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1468
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 1468
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1540
-      - 395
-      - 120
-      - 120
+    frame:
+      x: 1540
+      y: 395
+      width: 120
+      height: 120
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1556
-      - 411
-      - 88
-      - 88
+    frame:
+      x: 1556
+      y: 411
+      width: 88
+      height: 88
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1572
-      - 427
-      - 56
-      - 56
+    frame:
+      x: 1572
+      y: 427
+      width: 56
+      height: 56
     addTo: $row1.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 1588
-      - 443
-      - 24
-      - 24
+    frame:
+      x: 1588
+      y: 443
+      width: 24
+      height: 24
     addTo: $row1.layer
 - command: layer.duplicate
   params:
@@ -475,38 +478,41 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
     x: 92
     y: 118
     text: LIMITED TIME · 2027
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
+    fontSize: 24
     tracking: 500
-    color: "#d23a2c"
+    color:
+      rgb: "#d23a2c"
     name: Kicker
   as: kicker
 - command: layer.moveTo
   params:
     layer: $kicker.layer
-    target: $waves.layer
+    referenceLayer: $waves.layer
     position: above
 - command: text.add
   params:
     x: 84
     y: 262
     text: Summer Sale
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 140
+    fontSize: 140
     tracking: -10
-    color: "#1d3769"
+    color:
+      rgb: "#1d3769"
     name: Headline
 - command: text.add
   params:
     x: 88
     y: 418
     text: UP TO 50% OFF
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 40
-    color: "#d23a2c"
+    fontSize: 40
+    color:
+      rgb: "#d23a2c"
     name: Discount
   as: discount
 - command: text.setStyle
@@ -515,39 +521,41 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
     range:
       - 6
       - 9
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 150
+    fontSize: 150
 - command: text.setStyle
   params:
     layer: $discount.layer
     range:
       - 9
       - 13
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 96
+    fontSize: 96
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 92
-      - 466
-      - 232
-      - 58
+    kind: roundedRectangle
+    frame:
+      x: 92
+      y: 466
+      width: 232
+      height: 58
     radii: 29
-    fill: "#1d3769"
+    fill:
+      rgb: "#1d3769"
     name: Online Pill
 - command: text.add
   params:
     x: 208
     y: 504
     text: ONLINE ONLY
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 22
+    fontSize: 22
     tracking: 120
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
     name: Online Label
 - command: text.add
@@ -555,10 +563,11 @@ fonts: "Up to" in Inter and the figure in Bricolage Grotesque.
     x: 350
     y: 506
     text: Jul 20 – Aug 31
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 34
-    color: "#1d3769"
+    fontSize: 34
+    color:
+      rgb: "#1d3769"
     name: Dates
 ```
 

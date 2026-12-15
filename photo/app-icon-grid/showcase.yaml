@@ -12,98 +12,98 @@ description: |
   the waves) and type. The wallpaper is a gradient fill layer.
 document: { name: app-icon-grid.psd, width: 1200, height: 900 }
 steps:
-  - { command: layer.newFillLayer.gradient, params: { from: "#14213d", to: "#3d2c6b", angle: 120 }, as: wallpaper }
+  - { command: layer.newFillLayer.gradient, params: { from: { rgb: "#14213d" }, to: { rgb: "#3d2c6b" }, angle: -120 }, as: wallpaper }
   - { command: layer.setProps, params: { layer: $wallpaper.layer, name: Wallpaper } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [135, 120, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#1c9a8f"], [1, "#4fd1c5"]], angle: 90 } }, name: "Journal Icon" }, as: i0 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i0.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [175, 152, 74, 88], radii: [6, 14, 14, 6], fill: "#f4fffd", name: "Journal Glyph" } }
-  - { command: shape.add, params: { kind: rect, rect: [175, 152, 12, 88], fill: "#127a71", name: "Journal Spine" } }
-  - { command: shape.add, params: { kind: path, fill: "#ff7a59", name: "Journal Ribbon", path: { subpaths: [{ knots: [[227, 152], [239, 152], [239, 186], [233, 180], [227, 186]] }] } } }
-  - { command: text.add, params: { x: 210.0, y: 306, text: Journal, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Journal Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [395, 120, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#2563eb"], [1, "#7fd3ff"]], angle: 90 } }, name: "Tides Icon" }, as: i1 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i1.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 8, color: "#ffffff", cap: round, join: round }, name: "Tides Glyph", path: { subpaths: [{ closed: false, knots: [[425, 174], { anchor: [455, 174], in: [437, 162], out: [467, 186] }, { anchor: [485, 174], in: [473, 162], out: [497, 186] }, { anchor: [515, 174], in: [503, 162] }] }, { closed: false, knots: [[425, 198], { anchor: [455, 198], in: [437, 186], out: [467, 210] }, { anchor: [485, 198], in: [473, 186], out: [497, 210] }, { anchor: [515, 198], in: [503, 186] }] }, { closed: false, knots: [[425, 222], { anchor: [455, 222], in: [437, 210], out: [467, 234] }, { anchor: [485, 222], in: [473, 210], out: [497, 234] }, { anchor: [515, 222], in: [503, 210] }] }] } } }
-  - { command: text.add, params: { x: 470.0, y: 306, text: Tides, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Tides Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [655, 120, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#f0632a"], [1, "#ffb35c"]], angle: 90 } }, name: "Radio Icon" }, as: i2 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i2.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: line, from: [707, 172], to: [755, 146], weight: 6, fill: "#ffffff", name: "Radio Antenna" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [683, 172, 94, 66], radii: 14, fill: "#fff6ec", name: "Radio Glyph" } }
-  - { command: shape.add, params: { kind: ellipse, rect: [697, 184, 42, 42], fill: "#f0632a", name: "Radio Speaker" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [747, 186, 18, 8], radii: 4, fill: "#f0632a", name: "Radio Dial" }, as: dial }
-  - { command: shape.add, params: { kind: roundedRect, rect: [747, 202, 18, 8], radii: 4, addTo: $dial.layer, op: combine } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [747, 218, 18, 8], radii: 4, addTo: $dial.layer, op: combine } }
-  - { command: text.add, params: { x: 730.0, y: 306, text: Radio, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Radio Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [915, 120, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#e2466b"], [1, "#ff8f8f"]], angle: 90 } }, name: "Gallery Icon" }, as: i3 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i3.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [943, 156, 94, 78], radii: 12, fill: "#fff3f3", name: "Gallery Frame" } }
-  - { command: shape.add, params: { kind: path, fill: "#e2466b", name: "Gallery Glyph", path: { subpaths: [{ knots: [[951, 226], [977, 190], [995, 212], [1009, 198], [1029, 226]] }] } } }
-  - { command: shape.add, params: { kind: ellipse, rect: [1005, 166, 18, 18], fill: "#ffb35c", name: "Gallery Sun" } }
-  - { command: text.add, params: { x: 990.0, y: 306, text: Gallery, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Gallery Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [135, 380, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#2f9e5b"], [1, "#9be27a"]], angle: 90 } }, name: "Trails Icon" }, as: i4 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i4.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 8, color: "#ffffff", cap: round, join: round, dashes: [1.6, 1.6] }, name: "Trails Route", path: { subpaths: [{ closed: false, knots: [[169, 498], { anchor: [210, 464], in: [175, 464], out: [245, 464] }, [243, 436]] }] } } }
-  - { command: shape.add, params: { kind: path, fill: "#ffffff", name: "Trails Glyph", path: { subpaths: [{ knots: [[235, 440], [235, 404], [259, 412], [241, 420], [241, 440]] }] } } }
-  - { command: text.add, params: { x: 210.0, y: 566, text: Trails, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Trails Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [395, 380, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#141a2e"], [1, "#334166"]], angle: 90 } }, name: "Budget Icon" }, as: i5 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i5.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: ellipse, rect: [433, 472, 74, 30], fill: "#ffcb52", stroke: { width: 3, color: "#c98a12" }, name: "Budget Coin 1" } }
-  - { command: shape.add, params: { kind: ellipse, rect: [433, 452, 74, 30], fill: "#ffcb52", stroke: { width: 3, color: "#c98a12" }, name: "Budget Coin 2" } }
-  - { command: shape.add, params: { kind: ellipse, rect: [433, 432, 74, 30], fill: "#ffcb52", stroke: { width: 3, color: "#c98a12" }, name: "Budget Coin 3" } }
-  - { command: text.add, params: { x: 470.0, y: 455, text: "$$", font: Inter, size: 20, weight: 700, color: "#9a6608", align: center, name: "Budget Glyph" } }
-  - { command: text.add, params: { x: 470.0, y: 566, text: Budget, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Budget Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [655, 380, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#8ccf2e"], [1, "#e2f86b"]], angle: 90 } }, name: "Habits Icon" }, as: i6 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i6.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: ellipse, rect: [684.0, 409.0, 92, 92], fill: null, stroke: { width: 9, color: "#ffffff" }, name: "Habits Ring" } }
-  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 10, color: "#2f5d12", cap: round, join: round }, name: "Habits Glyph", path: { subpaths: [{ closed: false, knots: [[708.0, 457.0], [724.0, 473.0], [754.0, 439.0]] }] } } }
-  - { command: text.add, params: { x: 730.0, y: 566, text: Habits, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Habits Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [915, 380, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#4a5cf0"], [1, "#8fb8ff"]], angle: 90 } }, name: "Inbox Icon" }, as: i7 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i7.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: path, fill: "#ffffff", name: "Inbox Glyph", path: { subpaths: [{ knots: [[949, 460], [963, 422], [1017, 422], [1031, 460], [1031, 492], [949, 492]] }, { op: subtract, knots: [[957, 460], [967, 430], [1013, 430], [1023, 460], [1007, 460], [1001, 472], [979, 472], [973, 460]] }] } } }
-  - { command: text.add, params: { x: 990.0, y: 566, text: Inbox, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Inbox Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [135, 640, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#6d3df0"], [1, "#b18cff"]], angle: 90 } }, name: "Planner Icon" }, as: i8 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i8.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [165, 674, 90, 84], radii: 14, fill: "#ffffff", name: "Planner Page" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [165, 674, 90, 22], radii: [14, 14, 0, 0], fill: "#2e1a73", name: "Planner Header" } }
-  - { command: text.add, params: { x: 210.0, y: 746, text: "17", font: Inter, size: 42, weight: 600, color: "#6d3df0", align: center, name: "Planner Glyph" } }
-  - { command: text.add, params: { x: 210.0, y: 826, text: Planner, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Planner Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [395, 640, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#b832c9"], [1, "#ff8ad8"]], angle: 90 } }, name: "Voice Icon" }, as: i9 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i9.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [454.0, 668, 32, 58], radii: 16, fill: "#ffffff", name: "Voice Glyph" } }
-  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 7, color: "#ffffff", cap: round }, name: "Voice Stand", path: { subpaths: [{ closed: false, knots: [{ anchor: [438.0, 708], out: [438.0, 748] }, { anchor: [502.0, 708], in: [502.0, 748] }] }, { closed: false, knots: [[470.0, 738], [470.0, 760]] }] } } }
-  - { command: text.add, params: { x: 470.0, y: 826, text: Voice, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Voice Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [655, 640, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#f59e0b"], [1, "#ffd36b"]], angle: 90 } }, name: "Focus Icon" }, as: i10 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i10.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: ellipse, rect: [686.0, 679.0, 88, 88], fill: "#fffaf0", name: "Focus Dial" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [718.0, 659.0, 24, 12], radii: 4, fill: "#fffaf0", name: "Focus Button" } }
-  - { command: shape.add, params: { kind: path, fill: "#f59e0b", name: "Focus Glyph", path: { subpaths: [{ knots: [[730.0, 723.0], [730.0, 687.0], { anchor: [766.0, 723.0], in: [750.0, 687.0] }] }] } } }
-  - { command: text.add, params: { x: 730.0, y: 826, text: Focus, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Focus Label" } }
-  - { command: shape.add, params: { kind: roundedRect, rect: [915, 640, 150, 150], radii: 34, fill: { gradient: { stops: [[0, "#52667f"], [1, "#9fb3c8"]], angle: 90 } }, name: "Tools Icon" }, as: i11 }
-  - { command: layer.layerStyle.dropShadow, params: { layer: $i11.layer, color: "#070414", opacity: 35, distance: 8, size: 18, angle: 90 } }
-  - { command: shape.add, params: { kind: star, rect: [940.0, 665.0, 100, 100], sides: 8, starRatio: 0.78, fill: "#f2f5f9", name: "Tools Glyph" }, as: g11 }
-  - { command: shape.add, params: { kind: ellipse, rect: [972.0, 697.0, 36, 36], addTo: $g11.layer, op: subtract } }
-  - { command: text.add, params: { x: 990.0, y: 826, text: Tools, font: Inter, size: 20, weight: 500, color: "#ffffff", align: center, name: "Tools Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 135, y: 120, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#1c9a8f" }], [1, { rgb: "#4fd1c5" }]], angle: -90 } }, name: "Journal Icon" }, as: i0 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i0.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 175, y: 152, width: 74, height: 88 }, radii: [6, 14, 14, 6], fill: { rgb: "#f4fffd" }, name: "Journal Glyph" } }
+  - { command: shape.add, params: { kind: rectangle, frame: { x: 175, y: 152, width: 12, height: 88 }, fill: { rgb: "#127a71" }, name: "Journal Spine" } }
+  - { command: shape.add, params: { kind: path, fill: { rgb: "#ff7a59" }, name: "Journal Ribbon", path: { subpaths: [{ knots: [[227, 152], [239, 152], [239, 186], [233, 180], [227, 186]] }] } } }
+  - { command: text.add, params: { x: 210, y: 306, text: Journal, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Journal Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 395, y: 120, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#2563eb" }], [1, { rgb: "#7fd3ff" }]], angle: -90 } }, name: "Tides Icon" }, as: i1 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i1.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 8, paint: { rgb: "#ffffff" }, cap: round, join: round }, name: "Tides Glyph", path: { subpaths: [{ closed: false, knots: [[425, 174], { anchor: [455, 174], in: [437, 162], out: [467, 186] }, { anchor: [485, 174], in: [473, 162], out: [497, 186] }, { anchor: [515, 174], in: [503, 162] }] }, { closed: false, knots: [[425, 198], { anchor: [455, 198], in: [437, 186], out: [467, 210] }, { anchor: [485, 198], in: [473, 186], out: [497, 210] }, { anchor: [515, 198], in: [503, 186] }] }, { closed: false, knots: [[425, 222], { anchor: [455, 222], in: [437, 210], out: [467, 234] }, { anchor: [485, 222], in: [473, 210], out: [497, 234] }, { anchor: [515, 222], in: [503, 210] }] }] } } }
+  - { command: text.add, params: { x: 470, y: 306, text: Tides, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Tides Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 655, y: 120, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#f0632a" }], [1, { rgb: "#ffb35c" }]], angle: -90 } }, name: "Radio Icon" }, as: i2 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i2.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: line, from: [707, 172], to: [755, 146], strokeWidth: 6, fill: { rgb: "#ffffff" }, name: "Radio Antenna" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 683, y: 172, width: 94, height: 66 }, radii: 14, fill: { rgb: "#fff6ec" }, name: "Radio Glyph" } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 697, y: 184, width: 42, height: 42 }, fill: { rgb: "#f0632a" }, name: "Radio Speaker" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 747, y: 186, width: 18, height: 8 }, radii: 4, fill: { rgb: "#f0632a" }, name: "Radio Dial" }, as: dial }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 747, y: 202, width: 18, height: 8 }, radii: 4, addTo: $dial.layer, operation: combine } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 747, y: 218, width: 18, height: 8 }, radii: 4, addTo: $dial.layer, operation: combine } }
+  - { command: text.add, params: { x: 730, y: 306, text: Radio, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Radio Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 915, y: 120, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#e2466b" }], [1, { rgb: "#ff8f8f" }]], angle: -90 } }, name: "Gallery Icon" }, as: i3 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i3.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 943, y: 156, width: 94, height: 78 }, radii: 12, fill: { rgb: "#fff3f3" }, name: "Gallery Frame" } }
+  - { command: shape.add, params: { kind: path, fill: { rgb: "#e2466b" }, name: "Gallery Glyph", path: { subpaths: [{ knots: [[951, 226], [977, 190], [995, 212], [1009, 198], [1029, 226]] }] } } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 1005, y: 166, width: 18, height: 18 }, fill: { rgb: "#ffb35c" }, name: "Gallery Sun" } }
+  - { command: text.add, params: { x: 990, y: 306, text: Gallery, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Gallery Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 135, y: 380, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#2f9e5b" }], [1, { rgb: "#9be27a" }]], angle: -90 } }, name: "Trails Icon" }, as: i4 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i4.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 8, paint: { rgb: "#ffffff" }, cap: round, join: round, dashes: [1.6, 1.6] }, name: "Trails Route", path: { subpaths: [{ closed: false, knots: [[169, 498], { anchor: [210, 464], in: [175, 464], out: [245, 464] }, [243, 436]] }] } } }
+  - { command: shape.add, params: { kind: path, fill: { rgb: "#ffffff" }, name: "Trails Glyph", path: { subpaths: [{ knots: [[235, 440], [235, 404], [259, 412], [241, 420], [241, 440]] }] } } }
+  - { command: text.add, params: { x: 210, y: 566, text: Trails, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Trails Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 395, y: 380, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#141a2e" }], [1, { rgb: "#334166" }]], angle: -90 } }, name: "Budget Icon" }, as: i5 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i5.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 433, y: 472, width: 74, height: 30 }, fill: { rgb: "#ffcb52" }, stroke: { width: 3, paint: { rgb: "#c98a12" } }, name: "Budget Coin 1" } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 433, y: 452, width: 74, height: 30 }, fill: { rgb: "#ffcb52" }, stroke: { width: 3, paint: { rgb: "#c98a12" } }, name: "Budget Coin 2" } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 433, y: 432, width: 74, height: 30 }, fill: { rgb: "#ffcb52" }, stroke: { width: 3, paint: { rgb: "#c98a12" } }, name: "Budget Coin 3" } }
+  - { command: text.add, params: { x: 470, y: 455, text: "$$", fontFamily: Inter, fontSize: 20, weight: 700, color: { rgb: "#9a6608" }, align: center, name: "Budget Glyph" } }
+  - { command: text.add, params: { x: 470, y: 566, text: Budget, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Budget Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 655, y: 380, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#8ccf2e" }], [1, { rgb: "#e2f86b" }]], angle: -90 } }, name: "Habits Icon" }, as: i6 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i6.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 684, y: 409, width: 92, height: 92 }, fill: null, stroke: { width: 9, paint: { rgb: "#ffffff" } }, name: "Habits Ring" } }
+  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 10, paint: { rgb: "#2f5d12" }, cap: round, join: round }, name: "Habits Glyph", path: { subpaths: [{ closed: false, knots: [[708, 457], [724, 473], [754, 439]] }] } } }
+  - { command: text.add, params: { x: 730, y: 566, text: Habits, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Habits Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 915, y: 380, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#4a5cf0" }], [1, { rgb: "#8fb8ff" }]], angle: -90 } }, name: "Inbox Icon" }, as: i7 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i7.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: path, fill: { rgb: "#ffffff" }, name: "Inbox Glyph", path: { subpaths: [{ knots: [[949, 460], [963, 422], [1017, 422], [1031, 460], [1031, 492], [949, 492]] }, { operation: subtract, knots: [[957, 460], [967, 430], [1013, 430], [1023, 460], [1007, 460], [1001, 472], [979, 472], [973, 460]] }] } } }
+  - { command: text.add, params: { x: 990, y: 566, text: Inbox, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Inbox Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 135, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#6d3df0" }], [1, { rgb: "#b18cff" }]], angle: -90 } }, name: "Planner Icon" }, as: i8 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i8.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 165, y: 674, width: 90, height: 84 }, radii: 14, fill: { rgb: "#ffffff" }, name: "Planner Page" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 165, y: 674, width: 90, height: 22 }, radii: [14, 14, 0, 0], fill: { rgb: "#2e1a73" }, name: "Planner Header" } }
+  - { command: text.add, params: { x: 210, y: 746, text: "17", fontFamily: Inter, fontSize: 42, weight: 600, color: { rgb: "#6d3df0" }, align: center, name: "Planner Glyph" } }
+  - { command: text.add, params: { x: 210, y: 826, text: Planner, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Planner Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 395, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#b832c9" }], [1, { rgb: "#ff8ad8" }]], angle: -90 } }, name: "Voice Icon" }, as: i9 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i9.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 454, y: 668, width: 32, height: 58 }, radii: 16, fill: { rgb: "#ffffff" }, name: "Voice Glyph" } }
+  - { command: shape.add, params: { kind: path, fill: null, stroke: { width: 7, paint: { rgb: "#ffffff" }, cap: round }, name: "Voice Stand", path: { subpaths: [{ closed: false, knots: [{ anchor: [438, 708], out: [438, 748] }, { anchor: [502, 708], in: [502, 748] }] }, { closed: false, knots: [[470, 738], [470, 760]] }] } } }
+  - { command: text.add, params: { x: 470, y: 826, text: Voice, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Voice Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 655, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#f59e0b" }], [1, { rgb: "#ffd36b" }]], angle: -90 } }, name: "Focus Icon" }, as: i10 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i10.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 686, y: 679, width: 88, height: 88 }, fill: { rgb: "#fffaf0" }, name: "Focus Dial" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 718, y: 659, width: 24, height: 12 }, radii: 4, fill: { rgb: "#fffaf0" }, name: "Focus Button" } }
+  - { command: shape.add, params: { kind: path, fill: { rgb: "#f59e0b" }, name: "Focus Glyph", path: { subpaths: [{ knots: [[730, 723], [730, 687], { anchor: [766, 723], in: [750, 687] }] }] } } }
+  - { command: text.add, params: { x: 730, y: 826, text: Focus, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Focus Label" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 915, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#52667f" }], [1, { rgb: "#9fb3c8" }]], angle: -90 } }, name: "Tools Icon" }, as: i11 }
+  - { command: layer.layerStyle.dropShadow, params: { layer: $i11.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
+  - { command: shape.add, params: { kind: star, frame: { x: 940, y: 665, width: 100, height: 100 }, sides: 8, starRatio: 0.78, fill: { rgb: "#f2f5f9" }, name: "Tools Glyph" }, as: g11 }
+  - { command: shape.add, params: { kind: ellipse, frame: { x: 972, y: 697, width: 36, height: 36 }, addTo: $g11.layer, operation: subtract } }
+  - { command: text.add, params: { x: 990, y: 826, text: Tools, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Tools Label" } }
   - { command: shape.info, params: { layer: $i11.layer }, as: toolsTile }
   - { command: shape.info, params: { layer: $g11.layer }, as: cog }
 expected:
   - actual: inspect
     values:
-      layers: { any: { name: Tools Icon, kind: Shape, effects: { items: [{ enabled: true, key: dropShadow, kind: Drop Shadow }] } } }
+      layers: { any: { name: Tools Icon, kind: shape, effects: { items: [{ hidden: false, kind: dropShadow }] } } }
   - actual: inspect
     values:
-      layers: { any: { name: Wallpaper, kind: Fill } }
+      layers: { any: { name: Wallpaper, kind: fill } }
   - actual: inspect
     values:
       # the dollar glyph is bold, the labels medium
-      layers: { any: { name: Budget Glyph, kind: Type, text: { font: Inter, weight: 700 } } }
+      layers: { any: { name: Budget Glyph, kind: text, text: { fontFamily: Inter, weight: 700 } } }
   - actual: inspect
     values:
-      layers: { any: { name: Budget Label, kind: Type, text: { weight: 500 } } }
+      layers: { any: { name: Budget Label, kind: text, text: { weight: 500 } } }
   - actual: inspect
     values:
-      layers: { all: { kind: { oneOf: [Shape, Type, Fill, Pixel] } } }
+      layers: { all: { kind: { oneOf: [shape, text, fill, raster] } } }
   - actual: results
     values:
-      toolsTile.fill.gradient.stops: [[0, "#52667f"], [1, "#9fb3c8"]]
+      toolsTile.fill.gradient.stops: [[0, { rgb: "#52667F" }], [1, { rgb: "#9FB3C8" }]]
       cog.path.subpaths: { count: 2 }
 diagnostics: []
 since: "2026-11-09"

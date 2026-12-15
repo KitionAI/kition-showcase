@@ -12,7 +12,7 @@ A three-tier pricing section for a web page, with a highlighted middle plan, a b
 | Document | [saas-pricing-table.psd](saas-pricing-table.psd) (1.1 MB) |
 | Contents | 1600 × 1000 px; 49 layers; 32 type layers; 15 shape layers; 1 fill layer; 4 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.style-basics`, `photo.type.styles`, `photo.type.point-text` |
-| Built by | `kition-photo`: 56 commands in 98 ms |
+| Built by | `kition-photo`: 56 commands in 1334 ms |
 
 ## About
 
@@ -23,11 +23,11 @@ style, and each card's checkmarks are a single stroked path.
 
 ## Checks
 
-- `inspect.layers`: `{"any":{"name":"Studio Card","kind":"Shape","effects":{"items":{"any":{"key":"dropShadow"}}}}}`
-- `inspect.layers`: `{"any":{"name":"Popular Label","kind":"Type","text":{"text":"MOST POPULAR"}}}`
+- `inspect.layers`: `{"any":{"name":"Studio Card","kind":"shape","effects":{"items":{"any":{"kind":"dropShadow"}}}}}`
+- `inspect.layers`: `{"any":{"name":"Popular Label","kind":"text","text":{"text":"MOST POPULAR"}}}`
 - `results.studioPrice.text`: `"$24 /month"`
-- `results.studioPrice.runs.0.style.size_pt`: `60`
-- `results.studioPrice.runs.1`: `{"start":3,"end":10,"style":{"size_pt":18,"weight":500}}`
+- `results.studioPrice.runs.0.style.fontSize`: `60`
+- `results.studioPrice.runs.1`: `{"start":3,"end":10,"style":{"fontSize":18,"weight":500}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,18 +38,20 @@ style, and each card's checkmarks are a single stroked path.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f6f5fb"
+    color:
+      rgb: "#f6f5fb"
   as: page
 - command: text.add
   params:
     x: 800
     y: 118
     text: PRICING
-    font: Inter
-    size: 15
+    fontFamily: Inter
+    fontSize: 15
     weight: 600
     tracking: 300
-    color: "#481cff"
+    color:
+      rgb: "#481cff"
     align: center
     name: Eyebrow
 - command: text.add
@@ -57,10 +59,11 @@ style, and each card's checkmarks are a single stroked path.
     x: 800
     y: 182
     text: Plans that grow with your studio
-    font: Inter
-    size: 50
+    fontFamily: Inter
+    fontSize: 50
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     align: center
     name: Heading
 - command: text.add
@@ -68,51 +71,56 @@ style, and each card's checkmarks are a single stroked path.
     x: 800
     y: 226
     text: Start free. Upgrade when your team does. Cancel any time.
-    font: Inter
-    size: 20
-    color: "#504d63"
+    fontFamily: Inter
+    fontSize: 20
+    color:
+      rgb: "#504d63"
     align: center
     name: Subheading
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 660
-      - 262
-      - 280
-      - 52
+    kind: roundedRectangle
+    frame:
+      x: 660
+      y: 262
+      width: 280
+      height: 52
     radii: 26
-    fill: "#e9e6f5"
+    fill:
+      rgb: "#e9e6f5"
     name: Billing Toggle
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 666
-      - 268
-      - 132
-      - 40
+    kind: roundedRectangle
+    frame:
+      x: 666
+      y: 268
+      width: 132
+      height: 40
     radii: 20
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Toggle Thumb
   as: thumb
 - command: layer.layerStyle.dropShadow
   params:
     layer: $thumb.layer
-    color: "#2b1d6b"
-    opacity: 15
+    color:
+      rgb: "#2b1d6b"
+    opacity: 0.15
     distance: 2
     size: 6
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 732
     y: 294
     text: Monthly
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     align: center
     name: Toggle Monthly
 - command: text.add
@@ -120,64 +128,71 @@ style, and each card's checkmarks are a single stroked path.
     x: 868
     y: 294
     text: Yearly −20%
-    font: Inter
-    size: 16
+    fontFamily: Inter
+    fontSize: 16
     weight: 500
-    color: "#504d63"
+    color:
+      rgb: "#504d63"
     align: center
     name: Toggle Yearly
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 170
-      - 360
-      - 380
-      - 560
+    kind: roundedRectangle
+    frame:
+      x: 170
+      y: 360
+      width: 380
+      height: 560
     radii: 24
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 1
-      color: "#e4e0f2"
+      paint:
+        rgb: "#e4e0f2"
       align: inside
     name: Starter Card
   as: card0
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card0.layer
-    color: "#2b1d6b"
-    opacity: 8
+    color:
+      rgb: "#2b1d6b"
+    opacity: 0.08
     distance: 8
     size: 24
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 206
     y: 424
     text: Starter
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     name: Starter Name
 - command: text.add
   params:
     x: 206
     y: 454
     text: For trying things out
-    font: Inter
-    size: 16
-    color: "#504d63"
+    fontFamily: Inter
+    fontSize: 16
+    color:
+      rgb: "#504d63"
     name: Starter Blurb
 - command: text.add
   params:
     x: 206
     y: 538
     text: $$0 /month
-    font: Inter
-    size: 60
+    fontFamily: Inter
+    fontSize: 60
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     name: Starter Price
   as: price0
 - command: text.setStyle
@@ -186,9 +201,10 @@ style, and each card's checkmarks are a single stroked path.
     range:
       - 2
       - 9
-    size: 18
+    fontSize: 18
     weight: 500
-    color: "#504d63"
+    color:
+      rgb: "#504d63"
 - command: shape.add
   params:
     kind: line
@@ -198,44 +214,49 @@ style, and each card's checkmarks are a single stroked path.
     to:
       - 514
       - 572
-    weight: 1
-    fill: "#ece9f5"
+    strokeWidth: 1
+    fill:
+      rgb: "#ece9f5"
     name: Starter Rule
 - command: text.add
   params:
     x: 240
     y: 618
     text: 1 project
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Starter Feature 1
 - command: text.add
   params:
     x: 240
     y: 662
     text: 2 GB of storage
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Starter Feature 2
 - command: text.add
   params:
     x: 240
     y: 706
     text: Community support
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Starter Feature 3
 - command: text.add
   params:
     x: 240
     y: 750
     text: Export to PNG and PDF
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Starter Feature 4
 - command: shape.add
   params:
@@ -243,7 +264,8 @@ style, and each card's checkmarks are a single stroked path.
     fill: null
     stroke:
       width: 3
-      color: "#6d4aff"
+      paint:
+        rgb: "#6d4aff"
       cap: round
       join: round
     name: Starter Checks
@@ -283,17 +305,19 @@ style, and each card's checkmarks are a single stroked path.
               - 737
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 206
-      - 824
-      - 308
-      - 60
+    kind: roundedRectangle
+    frame:
+      x: 206
+      y: 824
+      width: 308
+      height: 60
     radii: 14
-    fill: "#f1eefc"
+    fill:
+      rgb: "#f1eefc"
     stroke:
       width: 1
-      color: "#d9d2f7"
+      paint:
+        rgb: "#d9d2f7"
       align: inside
     name: Starter Button
 - command: text.add
@@ -301,70 +325,75 @@ style, and each card's checkmarks are a single stroked path.
     x: 360
     y: 861
     text: Start for free
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 600
-    color: "#4b2fd0"
+    color:
+      rgb: "#4b2fd0"
     align: center
     name: Starter Button Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 610
-      - 340
-      - 380
-      - 600
+    kind: roundedRectangle
+    frame:
+      x: 610
+      y: 340
+      width: 380
+      height: 600
     radii: 24
     fill:
       gradient:
         stops:
           - - 0
-            - "#2a1b6e"
+            - rgb: "#2a1b6e"
           - - 1
-            - "#4b2fd0"
-        angle: 270
+            - rgb: "#4b2fd0"
+        angle: -270
     name: Studio Card
   as: card1
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card1.layer
-    color: "#4b2fd0"
-    opacity: 35
+    color:
+      rgb: "#4b2fd0"
+    opacity: 0.35
     distance: 24
     size: 50
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 646
     y: 404
     text: Studio
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Studio Name
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 820
-      - 376
-      - 134
-      - 34
+    kind: roundedRectangle
+    frame:
+      x: 820
+      y: 376
+      width: 134
+      height: 34
     radii: 17
-    fill: "#9be7c4"
+    fill:
+      rgb: "#9be7c4"
     name: Popular Badge
 - command: text.add
   params:
     x: 887
     y: 399
     text: MOST POPULAR
-    font: Inter
-    size: 12
+    fontFamily: Inter
+    fontSize: 12
     weight: 700
     tracking: 100
-    color: "#123d2b"
+    color:
+      rgb: "#123d2b"
     align: center
     name: Popular Label
 - command: text.add
@@ -372,19 +401,21 @@ style, and each card's checkmarks are a single stroked path.
     x: 646
     y: 434
     text: For freelancers and small studios
-    font: Inter
-    size: 16
-    color: "#cfc6ff"
+    fontFamily: Inter
+    fontSize: 16
+    color:
+      rgb: "#cfc6ff"
     name: Studio Blurb
 - command: text.add
   params:
     x: 646
     y: 518
     text: $$24 /month
-    font: Inter
-    size: 60
+    fontFamily: Inter
+    fontSize: 60
     weight: 600
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Studio Price
   as: price1
 - command: text.setStyle
@@ -393,9 +424,10 @@ style, and each card's checkmarks are a single stroked path.
     range:
       - 3
       - 10
-    size: 18
+    fontSize: 18
     weight: 500
-    color: "#cfc6ff"
+    color:
+      rgb: "#cfc6ff"
 - command: shape.add
   params:
     kind: line
@@ -405,53 +437,59 @@ style, and each card's checkmarks are a single stroked path.
     to:
       - 954
       - 552
-    weight: 1
-    fill: "#5a45c9"
+    strokeWidth: 1
+    fill:
+      rgb: "#5a45c9"
     name: Studio Rule
 - command: text.add
   params:
     x: 680
     y: 598
     text: Unlimited projects
-    font: Inter
-    size: 17
-    color: "#ffffff"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#ffffff"
     name: Studio Feature 1
 - command: text.add
   params:
     x: 680
     y: 642
     text: 100 GB of storage
-    font: Inter
-    size: 17
-    color: "#ffffff"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#ffffff"
     name: Studio Feature 2
 - command: text.add
   params:
     x: 680
     y: 686
     text: Priority email support
-    font: Inter
-    size: 17
-    color: "#ffffff"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#ffffff"
     name: Studio Feature 3
 - command: text.add
   params:
     x: 680
     y: 730
     text: Version history, 90 days
-    font: Inter
-    size: 17
-    color: "#ffffff"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#ffffff"
     name: Studio Feature 4
 - command: text.add
   params:
     x: 680
     y: 774
     text: Brand kits and templates
-    font: Inter
-    size: 17
-    color: "#ffffff"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#ffffff"
     name: Studio Feature 5
 - command: shape.add
   params:
@@ -459,7 +497,8 @@ style, and each card's checkmarks are a single stroked path.
     fill: null
     stroke:
       width: 3
-      color: "#9be7c4"
+      paint:
+        rgb: "#9be7c4"
       cap: round
       join: round
     name: Studio Checks
@@ -507,78 +546,86 @@ style, and each card's checkmarks are a single stroked path.
               - 761
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 646
-      - 844
-      - 308
-      - 60
+    kind: roundedRectangle
+    frame:
+      x: 646
+      y: 844
+      width: 308
+      height: 60
     radii: 14
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     name: Studio Button
 - command: text.add
   params:
     x: 800
     y: 881
     text: Start 14-day trial
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 600
-    color: "#2a1b6e"
+    color:
+      rgb: "#2a1b6e"
     align: center
     name: Studio Button Label
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1050
-      - 360
-      - 380
-      - 560
+    kind: roundedRectangle
+    frame:
+      x: 1050
+      y: 360
+      width: 380
+      height: 560
     radii: 24
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     stroke:
       width: 1
-      color: "#e4e0f2"
+      paint:
+        rgb: "#e4e0f2"
       align: inside
     name: Team Card
   as: card2
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card2.layer
-    color: "#2b1d6b"
-    opacity: 8
+    color:
+      rgb: "#2b1d6b"
+    opacity: 0.08
     distance: 8
     size: 24
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 1086
     y: 424
     text: Team
-    font: Inter
-    size: 24
+    fontFamily: Inter
+    fontSize: 24
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     name: Team Name
 - command: text.add
   params:
     x: 1086
     y: 454
     text: For teams who ship together
-    font: Inter
-    size: 16
-    color: "#504d63"
+    fontFamily: Inter
+    fontSize: 16
+    color:
+      rgb: "#504d63"
     name: Team Blurb
 - command: text.add
   params:
     x: 1086
     y: 538
     text: $$59 /month
-    font: Inter
-    size: 60
+    fontFamily: Inter
+    fontSize: 60
     weight: 600
-    color: "#15122b"
+    color:
+      rgb: "#15122b"
     name: Team Price
   as: price2
 - command: text.setStyle
@@ -587,9 +634,10 @@ style, and each card's checkmarks are a single stroked path.
     range:
       - 3
       - 10
-    size: 18
+    fontSize: 18
     weight: 500
-    color: "#504d63"
+    color:
+      rgb: "#504d63"
 - command: shape.add
   params:
     kind: line
@@ -599,53 +647,59 @@ style, and each card's checkmarks are a single stroked path.
     to:
       - 1394
       - 572
-    weight: 1
-    fill: "#ece9f5"
+    strokeWidth: 1
+    fill:
+      rgb: "#ece9f5"
     name: Team Rule
 - command: text.add
   params:
     x: 1120
     y: 618
     text: Everything in Studio
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Team Feature 1
 - command: text.add
   params:
     x: 1120
     y: 662
     text: 1 TB of shared storage
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Team Feature 2
 - command: text.add
   params:
     x: 1120
     y: 706
     text: Roles and permissions
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Team Feature 3
 - command: text.add
   params:
     x: 1120
     y: 750
     text: Single sign-on
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Team Feature 4
 - command: text.add
   params:
     x: 1120
     y: 794
     text: Dedicated success manager
-    font: Inter
-    size: 17
-    color: "#15122b"
+    fontFamily: Inter
+    fontSize: 17
+    color:
+      rgb: "#15122b"
     name: Team Feature 5
 - command: shape.add
   params:
@@ -653,7 +707,8 @@ style, and each card's checkmarks are a single stroked path.
     fill: null
     stroke:
       width: 3
-      color: "#6d4aff"
+      paint:
+        rgb: "#6d4aff"
       cap: round
       join: round
     name: Team Checks
@@ -701,17 +756,19 @@ style, and each card's checkmarks are a single stroked path.
               - 781
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 1086
-      - 824
-      - 308
-      - 60
+    kind: roundedRectangle
+    frame:
+      x: 1086
+      y: 824
+      width: 308
+      height: 60
     radii: 14
-    fill: "#f1eefc"
+    fill:
+      rgb: "#f1eefc"
     stroke:
       width: 1
-      color: "#d9d2f7"
+      paint:
+        rgb: "#d9d2f7"
       align: inside
     name: Team Button
 - command: text.add
@@ -719,10 +776,11 @@ style, and each card's checkmarks are a single stroked path.
     x: 1240
     y: 861
     text: Talk to sales
-    font: Inter
-    size: 18
+    fontFamily: Inter
+    fontSize: 18
     weight: 600
-    color: "#4b2fd0"
+    color:
+      rgb: "#4b2fd0"
     align: center
     name: Team Button Label
 - command: text.info

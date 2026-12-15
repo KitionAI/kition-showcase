@@ -12,7 +12,7 @@ A wide hero banner for a weekend sale, with a slanted gold panel, a gradient-fil
 | Document | [black-friday-web-banner.psd](black-friday-web-banner.psd) (4.0 MB) |
 | Contents | 1600 × 500 px; 13 layers; 6 type layers; 3 shape layers; 1 fill layer; 1 group; 3 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.layer.styles`, `photo.type.point-text`, `photo.filter.noise-sharpen`, `photo.layer.manage` |
-| Built by | `kition-photo`: 19 commands in 132 ms |
+| Built by | `kition-photo`: 19 commands in 2187 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ layer gives the black background a printed grain.
 ## Checks
 
 - `inspect.layers`: `{"count":11}`
-- `inspect.layers.0`: `{"name":"Button","kind":"Group","children":{"count":2}}`
-- `inspect.layers.0.children.1`: `{"name":"Button Shape","kind":"Shape","effects":{"items":{"any":{"key":"dropShadow"}}}}`
-- `inspect.layers.2`: `{"name":"Headline","kind":"Type","text":{"text":"BLACK FRIDAY"},"effects":{"items":{"any":{"key":"gradientOverlay"}}}}`
-- `inspect.layers.5`: `{"name":"Discount","text":{"text":"-60%"},"effects":{"items":{"any":{"key":"innerShadow"}}}}`
-- `inspect.layers.8`: `{"name":"Grain","blend":"Overlay","opacity":{"approx":0.5,"tol":0.01}}`
+- `inspect.layers.0`: `{"name":"Button","kind":"group","children":{"count":2}}`
+- `inspect.layers.0.children.1`: `{"name":"Button Shape","kind":"shape","effects":{"items":{"any":{"kind":"dropShadow"}}}}`
+- `inspect.layers.2`: `{"name":"Headline","kind":"text","text":{"text":"BLACK FRIDAY"},"effects":{"items":{"any":{"kind":"gradientOverlay"}}}}`
+- `inspect.layers.5`: `{"name":"Discount","text":{"text":"-60%"},"effects":{"items":{"any":{"kind":"innerShadow"}}}}`
+- `inspect.layers.8`: `{"name":"Grain","blend":"overlay","opacity":{"approx":0.5,"tol":0.01}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,7 +39,8 @@ layer gives the black background a printed grain.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#0e0e10"
+    color:
+      rgb: "#0e0e10"
   as: bg
 - command: layer.setProps
   params:
@@ -52,17 +53,18 @@ layer gives the black background a printed grain.
 - command: edit.fill
   params:
     contents: color
-    color: "#808080"
+    color:
+      rgb: "#808080"
 - command: filter.noise.addNoise
   params:
-    amount: 18
+    amount: 0.18
     distribution: gaussian
     monochromatic: true
     seed: 11
 - command: layer.setProps
   params:
     layer: $grain.layer
-    blend: Overlay
+    blend: overlay
     opacity: 0.5
 - command: shape.add
   params:
@@ -83,10 +85,10 @@ layer gives the black background a printed grain.
       gradient:
         stops:
           - - 0
-            - "#f7d774"
+            - rgb: "#f7d774"
           - - 1
-            - "#c8901e"
-        angle: -60
+            - rgb: "#c8901e"
+        angle: 60
     name: Gold Panel
   as: panel
 - command: shape.add
@@ -104,7 +106,8 @@ layer gives the black background a printed grain.
               - 500
             - - 900
               - 500
-    fill: "#e0b04a"
+    fill:
+      rgb: "#e0b04a"
     name: Accent Stripe
   as: stripe
 - command: text.add
@@ -112,32 +115,35 @@ layer gives the black background a printed grain.
     x: 1355
     y: 295
     text: -60%
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 180
+    fontSize: 180
     tracking: -30
-    color: "#1a1408"
+    color:
+      rgb: "#1a1408"
     align: center
     name: Discount
   as: discount
 - command: layer.layerStyle.innerShadow
   params:
     layer: $discount.layer
-    color: "#000000"
-    opacity: 35
+    color:
+      rgb: "#000000"
+    opacity: 0.35
     distance: 4
     size: 6
-    angle: 90
+    angle: -90
 - command: text.add
   params:
     x: 1355
     y: 365
     text: ON EVERYTHING
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 30
+    fontSize: 30
     tracking: 380
-    color: "#1a1408"
+    color:
+      rgb: "#1a1408"
     align: center
     name: Discount Note
 - command: text.add
@@ -145,38 +151,43 @@ layer gives the black background a printed grain.
     x: 90
     y: 128
     text: THIS WEEKEND ONLY
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 24
+    fontSize: 24
     tracking: 450
-    color: "#e7bd55"
+    color:
+      rgb: "#e7bd55"
     name: Kicker
 - command: text.add
   params:
     x: 84
     y: 262
     text: BLACK FRIDAY
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 136
+    fontSize: 136
     tracking: -20
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     name: Headline
   as: headline
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $headline.layer
-    from: "#ffffff"
-    to: "#c9c9cf"
-    angle: 90
+    from:
+      rgb: "#ffffff"
+    to:
+      rgb: "#c9c9cf"
+    angle: -90
 - command: text.add
   params:
     x: 90
     y: 318
     text: Fri 27 – Mon 30 November · online and in every store
-    font: Inter
-    size: 28
-    color: "#a9a9b2"
+    fontFamily: Inter
+    fontSize: 28
+    color:
+      rgb: "#a9a9b2"
     name: Dates
 - command: layer.new.group
   params:
@@ -184,21 +195,23 @@ layer gives the black background a printed grain.
   as: button
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 90
-      - 368
-      - 290
-      - 72
+    kind: roundedRectangle
+    frame:
+      x: 90
+      y: 368
+      width: 290
+      height: 72
     radii: 36
-    fill: "#e7bd55"
+    fill:
+      rgb: "#e7bd55"
     name: Button Shape
   as: btn
 - command: layer.layerStyle.dropShadow
   params:
     layer: $btn.layer
-    color: "#e7bd55"
-    opacity: 35
+    color:
+      rgb: "#e7bd55"
+    opacity: 0.35
     distance: 0
     size: 24
     blend: screen
@@ -207,11 +220,12 @@ layer gives the black background a printed grain.
     x: 235
     y: 413
     text: SHOP THE SALE
-    font: Inter
+    fontFamily: Inter
     weight: 700
-    size: 24
+    fontSize: 24
     tracking: 120
-    color: "#1a1408"
+    color:
+      rgb: "#1a1408"
     align: center
     name: Button Label
   as: label

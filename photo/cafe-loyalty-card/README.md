@@ -12,7 +12,7 @@ A kraft-paper coffee loyalty card with ten stamp spots, four already stamped and
 | Document | [cafe-loyalty-card.psd](cafe-loyalty-card.psd) (3.7 MB) |
 | Contents | 1050 × 600 px; 14 layers; 6 type layers; 4 shape layers; 1 fill layer; 1 group; 2 styled layers; 1 mask |
 | Features | `photo.path.shapes`, `photo.filter.stylize`, `photo.filter.noise-sharpen`, `photo.type.point-text`, `photo.layer.manage` |
-| Built by | `kition-photo`: 26 commands in 178 ms |
+| Built by | `kition-photo`: 26 commands in 2752 ms |
 
 ## About
 
@@ -25,12 +25,12 @@ look.
 ## Checks
 
 - `inspect.layers`: `{"count":9}`
-- `inspect.layers.0`: `{"name":"Stamps","kind":"Group","children":{"count":5}}`
-- `inspect.layers.0.children.3`: `{"name":"Stamps","kind":"Shape","shape":{"fill":"#7a2e1c"},"effects":{"items":{"any":{"key":"innerShadow"}}}}`
-- `inspect.layers.0.children.4`: `{"name":"Empty Stamps","kind":"Shape","shape":{"fill":null,"stroke":{"fill":"#5a3a24","dashes":[2,1.5],"cap":"round"}}}`
-- `inspect.layers.1`: `{"name":"Terms","kind":"Type"}`
-- `inspect.layers.-2`: `{"name":"Kraft","kind":"Pixel"}`
-- `inspect.layers.-3`: `{"name":"Tone","kind":"Fill","fillContent":"#d8bb92","opacity":{"approx":0.55,"tol":0.01}}`
+- `inspect.layers.0`: `{"name":"Stamps","kind":"group","children":{"count":5}}`
+- `inspect.layers.0.children.3`: `{"name":"Stamps","kind":"shape","shape":{"fill":{"rgb":"#7A2E1C"}},"effects":{"items":{"any":{"kind":"innerShadow"}}}}`
+- `inspect.layers.0.children.4`: `{"name":"Empty Stamps","kind":"shape","shape":{"fill":{"exists":false},"stroke":{"paint":{"rgb":"#5A3A24"},"dashes":[2,1.5],"cap":"round"}}}`
+- `inspect.layers.1`: `{"name":"Terms","kind":"text"}`
+- `inspect.layers.-2`: `{"name":"Kraft","kind":"raster"}`
+- `inspect.layers.-3`: `{"name":"Tone","kind":"fill","fillContent":{"rgb":"#D8BB92"},"opacity":{"approx":0.55,"tol":0.01}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -41,8 +41,10 @@ look.
 ```yaml
 - command: tool.setColors
   params:
-    foreground: "#b48f63"
-    background: "#d2b088"
+    foreground:
+      rgb: "#b48f63"
+    background:
+      rgb: "#d2b088"
 - command: layer.new.layer
   params:
     name: Kraft
@@ -54,13 +56,14 @@ look.
     seed: 9
 - command: filter.noise.addNoise
   params:
-    amount: 6
+    amount: 0.06
     distribution: gaussian
     monochromatic: true
     seed: 2
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#d8bb92"
+    color:
+      rgb: "#d8bb92"
   as: tone
 - command: layer.setProps
   params:
@@ -72,31 +75,34 @@ look.
     x: 70
     y: 130
     text: Little Ember
-    font: Lora
+    fontFamily: Lora
     weight: 700
-    size: 62
-    color: "#3b2416"
+    fontSize: 62
+    color:
+      rgb: "#3b2416"
     name: Brand
 - command: text.add
   params:
     x: 74
     y: 170
     text: COFFEE ROASTERS
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 18
+    fontSize: 18
     tracking: 450
-    color: "#5a2215"
+    color:
+      rgb: "#5a2215"
     name: Brand Line
 - command: text.add
   params:
     x: 980
     y: 126
     text: Loyalty card
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 34
-    color: "#3b2416"
+    fontSize: 34
+    color:
+      rgb: "#3b2416"
     align: right
     name: Card Type
 - command: text.add
@@ -104,10 +110,11 @@ look.
     x: 980
     y: 166
     text: Nº 0318
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     tracking: 100
-    color: "#422b1b"
+    color:
+      rgb: "#422b1b"
     align: right
     name: Card Number
 - command: text.add
@@ -115,10 +122,11 @@ look.
     x: 525
     y: 564
     text: Buy nine drinks and the tenth is on us  ·  stamps never expire
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 21
-    color: "#3b2416"
+    fontSize: 21
+    color:
+      rgb: "#3b2416"
     align: center
     name: Terms
 - command: layer.new.group
@@ -128,15 +136,16 @@ look.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 838
-      - 238
-      - 124
-      - 124
+    frame:
+      x: 838
+      y: 238
+      width: 124
+      height: 124
     fill: null
     stroke:
       width: 3
-      color: "#5a3a24"
+      paint:
+        rgb: "#5a3a24"
       dashes:
         - 2
         - 1.5
@@ -146,76 +155,77 @@ look.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 88
-      - 390
-      - 124
-      - 124
+    frame:
+      x: 88
+      y: 390
+      width: 124
+      height: 124
     addTo: $empties.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 275.5
-      - 390
-      - 124
-      - 124
+    frame:
+      x: 275.5
+      y: 390
+      width: 124
+      height: 124
     addTo: $empties.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 463
-      - 390
-      - 124
-      - 124
+    frame:
+      x: 463
+      y: 390
+      width: 124
+      height: 124
     addTo: $empties.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 650.5
-      - 390
-      - 124
-      - 124
+    frame:
+      x: 650.5
+      y: 390
+      width: 124
+      height: 124
     addTo: $empties.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 88
-      - 238
-      - 124
-      - 124
-    fill: "#7a2e1c"
+    frame:
+      x: 88
+      y: 238
+      width: 124
+      height: 124
+    fill:
+      rgb: "#7a2e1c"
     name: Stamps
   as: stamps
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 275.5
-      - 238
-      - 124
-      - 124
+    frame:
+      x: 275.5
+      y: 238
+      width: 124
+      height: 124
     addTo: $stamps.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 463
-      - 238
-      - 124
-      - 124
+    frame:
+      x: 463
+      y: 238
+      width: 124
+      height: 124
     addTo: $stamps.layer
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 650.5
-      - 238
-      - 124
-      - 124
+    frame:
+      x: 650.5
+      y: 238
+      width: 124
+      height: 124
     addTo: $stamps.layer
 - command: shape.add
   params:
@@ -257,7 +267,8 @@ look.
     fill: null
     stroke:
       width: 9
-      color: "#f6e7d2"
+      paint:
+        rgb: "#f6e7d2"
       cap: round
       join: round
     name: Checkmarks
@@ -265,12 +276,13 @@ look.
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 838
-      - 390
-      - 124
-      - 124
-    fill: "#e0a43a"
+    frame:
+      x: 838
+      y: 390
+      width: 124
+      height: 124
+    fill:
+      rgb: "#e0a43a"
     name: Free Stamp
   as: free
 - command: text.add
@@ -278,29 +290,32 @@ look.
     x: 900
     y: 464
     text: FREE
-    font: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     weight: 800
-    size: 36
-    color: "#3b2416"
+    fontSize: 36
+    color:
+      rgb: "#3b2416"
     align: center
     name: Free Label
   as: freelabel
 - command: layer.layerStyle.innerShadow
   params:
     layer: $stamps.layer
-    color: "#2a120a"
-    opacity: 50
+    color:
+      rgb: "#2a120a"
+    opacity: 0.5
     distance: 3
     size: 6
-    angle: 120
+    angle: -120
 - command: layer.layerStyle.innerShadow
   params:
     layer: $free.layer
-    color: "#6b4510"
-    opacity: 45
+    color:
+      rgb: "#6b4510"
+    opacity: 0.45
     distance: 3
     size: 6
-    angle: 120
+    angle: -120
 ```
 
 </details>

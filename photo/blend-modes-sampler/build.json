@@ -13,7 +13,7 @@
   "document": {
     "name": "blend-modes-sampler.psd",
     "bytes": 7367002,
-    "sha256": "24d620ffac6f1b92968c8845ea8edebee22c62f93c5c5a55435682c55fb78737"
+    "sha256": "8388c8a98187e98f981cd5dead1a63dfb1a40c113e23e49d764eeade5bbfa05b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -120,7 +120,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 31
         }
       },
@@ -131,5 +133,5 @@
       }
     }
   ],
-  "built_ms": 380
+  "built_ms": 6267
 }

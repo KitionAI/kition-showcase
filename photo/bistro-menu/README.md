@@ -12,7 +12,7 @@ A printed dinner menu on fibre-textured paper, with serif headings, dotted price
 | Document | [bistro-menu.psd](bistro-menu.psd) (8.7 MB) |
 | Contents | 1000 × 1414 px; 51 layers; 31 type layers; 13 shape layers; 1 fill layer; 4 groups; 1 mask |
 | Features | `photo.type.point-text`, `photo.path.shapes`, `photo.filter.stylize`, `photo.layer.manage`, `photo.layer.solid-fill` |
-| Built by | `kition-photo`: 66 commands in 430 ms |
+| Built by | `kition-photo`: 66 commands in 4149 ms |
 
 ## About
 
@@ -25,14 +25,14 @@ Each course is its own group of names, leaders, prices and notes.
 ## Checks
 
 - `inspect.layers`: `{"count":10}`
-- `inspect.layers.0`: `{"name":"Footer","kind":"Type"}`
-- `inspect.layers.1`: `{"name":"Desserts","kind":"Group","children":{"count":9}}`
-- `inspect.layers.2`: `{"name":"Mains","kind":"Group","children":{"count":13,"any":{"name":"Leader 4","kind":"Shape"}}}`
-- `inspect.layers.3`: `{"name":"Starters","children":{"count":13,"any":{"name":"Burrata & roasted peaches","kind":"Type","text":{"font":"Lora"}}}}`
-- `inspect.layers.4`: `{"name":"Masthead","kind":"Group","children":{"any":{"name":"Restaurant","text":{"text":"Maison Olive"}}}}`
-- `inspect.layers.3.children`: `{"any":{"name":"Leader 1","kind":"Shape","bounds":[{"min":479,"max":486},444,{"min":330,"max":340},4],"shape":{"fill":null,"stroke":{"cap":"round","dashes":[0,3]}}}}`
-- `inspect.layers.-3`: `{"name":"Paper Fibres","kind":"Pixel","blend":"Multiply","opacity":{"approx":0.4,"tol":0.01}}`
-- `inspect.layers.-2`: `{"name":"Paper","kind":"Fill","fillContent":"#f6efe2"}`
+- `inspect.layers.0`: `{"name":"Footer","kind":"text"}`
+- `inspect.layers.1`: `{"name":"Desserts","kind":"group","children":{"count":9}}`
+- `inspect.layers.2`: `{"name":"Mains","kind":"group","children":{"count":13,"any":{"name":"Leader 4","kind":"shape"}}}`
+- `inspect.layers.3`: `{"name":"Starters","children":{"count":13,"any":{"name":"Burrata & roasted peaches","kind":"text","text":{"fontFamily":"Lora"}}}}`
+- `inspect.layers.4`: `{"name":"Masthead","kind":"group","children":{"any":{"name":"Restaurant","text":{"text":"Maison Olive"}}}}`
+- `inspect.layers.3.children`: `{"any":{"name":"Leader 1","kind":"shape","area":{"x":{"min":479,"max":486},"y":444,"width":{"min":330,"max":340},"height":4},"shape":{"fill":{"exists":false},"stroke":{"cap":"round","dashes":[0,3]}}}}`
+- `inspect.layers.-3`: `{"name":"Paper Fibres","kind":"raster","blend":"multiply","opacity":{"approx":0.4,"tol":0.01}}`
+- `inspect.layers.-2`: `{"name":"Paper","kind":"fill","fillContent":{"rgb":"#F6EFE2"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -43,7 +43,8 @@ Each course is its own group of names, leaders, prices and notes.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#f6efe2"
+    color:
+      rgb: "#f6efe2"
   as: paper
 - command: layer.setProps
   params:
@@ -51,8 +52,10 @@ Each course is its own group of names, leaders, prices and notes.
     name: Paper
 - command: tool.setColors
   params:
-    foreground: "#e2d3b5"
-    background: "#f6efe2"
+    foreground:
+      rgb: "#e2d3b5"
+    background:
+      rgb: "#f6efe2"
 - command: layer.new.layer
   params:
     name: Paper Fibres
@@ -65,33 +68,35 @@ Each course is its own group of names, leaders, prices and notes.
 - command: layer.setProps
   params:
     layer: $fibres.layer
-    blend: Multiply
+    blend: multiply
     opacity: 0.4
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 40
-      - 40
-      - 920
-      - 1334
+    kind: rectangle
+    frame:
+      x: 40
+      y: 40
+      width: 920
+      height: 1334
     fill: null
     stroke:
       width: 2
-      color: "#5d6b33"
+      paint:
+        rgb: "#5d6b33"
     name: Border Outer
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 52
-      - 52
-      - 896
-      - 1310
+    kind: rectangle
+    frame:
+      x: 52
+      y: 52
+      width: 896
+      height: 1310
     fill: null
     stroke:
       width: 1
-      color: "#5d6b33"
+      paint:
+        rgb: "#5d6b33"
     name: Border Inner
 - command: layer.new.group
   params:
@@ -102,10 +107,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 500
     y: 170
     text: Maison Olive
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 96
-    color: "#2f3a17"
+    fontSize: 96
+    color:
+      rgb: "#2f3a17"
     align: center
     name: Restaurant
   as: m1
@@ -114,11 +120,12 @@ Each course is its own group of names, leaders, prices and notes.
     x: 500
     y: 220
     text: BISTRO · WINE BAR · EST. 2014
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 18
+    fontSize: 18
     tracking: 400
-    color: "#5a4e3a"
+    color:
+      rgb: "#5a4e3a"
     align: center
     name: Tagline
   as: m2
@@ -131,20 +138,22 @@ Each course is its own group of names, leaders, prices and notes.
     to:
       - 470
       - 268
-    weight: 1.5
-    fill: "#5d6b33"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#5d6b33"
     name: Rule Left
   as: m3
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 490
-      - 258
-      - 20
-      - 20
+    frame:
+      x: 490
+      y: 258
+      width: 20
+      height: 20
     sides: 4
-    fill: "#5d6b33"
+    fill:
+      rgb: "#5d6b33"
     name: Diamond
   as: m4
 - command: shape.add
@@ -156,8 +165,9 @@ Each course is its own group of names, leaders, prices and notes.
     to:
       - 670
       - 268
-    weight: 1.5
-    fill: "#5d6b33"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#5d6b33"
     name: Rule Right
   as: m5
 - command: text.add
@@ -165,10 +175,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 500
     y: 314
     text: Autumn dinner menu
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 28
-    color: "#5a4e3a"
+    fontSize: 28
+    color:
+      rgb: "#5a4e3a"
     align: center
     name: Season
   as: m6
@@ -179,18 +190,19 @@ Each course is its own group of names, leaders, prices and notes.
 - command: layer.moveTo
   params:
     layer: $starters.layer
-    target: $mast.layer
+    referenceLayer: $mast.layer
     position: above
 - command: text.add
   params:
     x: 500
     y: 390
     text: Starters
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 40
-    color: "#5d6b33"
+    fontSize: 40
+    color:
+      rgb: "#5d6b33"
     align: center
     name: Starters Heading
   as: startersh
@@ -199,10 +211,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 450
     text: Burrata & roasted peaches
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Burrata & roasted peaches
   as: i1
 - command: shape.add
@@ -212,14 +225,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i1.bounds.2
+            - - $i1.area.width
               - 446
             - - 690
               - 446
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -237,10 +251,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 450
     text: "14"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 1
   as: p1
@@ -249,9 +264,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 482
     text: basil oil, toasted hazelnuts, sourdough crisp
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 1
   as: d1
 - command: text.add
@@ -259,10 +275,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 534
     text: Chilled pea velouté
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Chilled pea velouté
   as: i2
 - command: shape.add
@@ -272,14 +289,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i2.bounds.2
+            - - $i2.area.width
               - 530
             - - 690
               - 530
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -297,10 +315,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 534
     text: "11"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 2
   as: p2
@@ -309,9 +328,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 566
     text: mint crème fraîche, lemon zest
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 2
   as: d2
 - command: text.add
@@ -319,10 +339,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 618
     text: Beef tartare
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Beef tartare
   as: i3
 - command: shape.add
@@ -332,14 +353,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i3.bounds.2
+            - - $i3.area.width
               - 614
             - - 690
               - 614
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -357,10 +379,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 618
     text: "16"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 3
   as: p3
@@ -369,9 +392,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 650
     text: cornichons, shallot, quail egg yolk
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 3
   as: d3
 - command: layer.new.group
@@ -381,18 +405,19 @@ Each course is its own group of names, leaders, prices and notes.
 - command: layer.moveTo
   params:
     layer: $mains.layer
-    target: $starters.layer
+    referenceLayer: $starters.layer
     position: above
 - command: text.add
   params:
     x: 500
     y: 730
     text: Mains
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 40
-    color: "#5d6b33"
+    fontSize: 40
+    color:
+      rgb: "#5d6b33"
     align: center
     name: Mains Heading
   as: mainsh
@@ -401,10 +426,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 790
     text: Slow-roast lamb shoulder
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Slow-roast lamb shoulder
   as: i4
 - command: shape.add
@@ -414,14 +440,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i4.bounds.2
+            - - $i4.area.width
               - 786
             - - 690
               - 786
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -439,10 +466,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 790
     text: "29"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 4
   as: p4
@@ -451,9 +479,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 822
     text: smoked aubergine, pomegranate, flatbread
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 4
   as: d4
 - command: text.add
@@ -461,10 +490,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 874
     text: Line-caught sea bream
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Line-caught sea bream
   as: i5
 - command: shape.add
@@ -474,14 +504,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i5.bounds.2
+            - - $i5.area.width
               - 870
             - - 690
               - 870
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -499,10 +530,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 874
     text: "27"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 5
   as: p5
@@ -511,9 +543,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 906
     text: fennel, saffron broth, aioli
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 5
   as: d5
 - command: text.add
@@ -521,10 +554,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 958
     text: Wild mushroom risotto
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Wild mushroom risotto
   as: i6
 - command: shape.add
@@ -534,14 +568,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i6.bounds.2
+            - - $i6.area.width
               - 954
             - - 690
               - 954
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -559,10 +594,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 958
     text: "22"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 6
   as: p6
@@ -571,9 +607,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 990
     text: aged parmesan, thyme butter
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 6
   as: d6
 - command: layer.new.group
@@ -583,18 +620,19 @@ Each course is its own group of names, leaders, prices and notes.
 - command: layer.moveTo
   params:
     layer: $desserts.layer
-    target: $mains.layer
+    referenceLayer: $mains.layer
     position: above
 - command: text.add
   params:
     x: 500
     y: 1070
     text: Desserts
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 40
-    color: "#5d6b33"
+    fontSize: 40
+    color:
+      rgb: "#5d6b33"
     align: center
     name: Desserts Heading
   as: dessertsh
@@ -603,10 +641,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 1130
     text: Olive oil cake
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Olive oil cake
   as: i7
 - command: shape.add
@@ -616,14 +655,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i7.bounds.2
+            - - $i7.area.width
               - 1126
             - - 690
               - 1126
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -641,10 +681,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 1130
     text: "10"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 7
   as: p7
@@ -653,9 +694,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 1162
     text: blood orange, mascarpone
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 7
   as: d7
 - command: text.add
@@ -663,10 +705,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 1214
     text: Dark chocolate pot
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     name: Dark chocolate pot
   as: i8
 - command: shape.add
@@ -676,14 +719,15 @@ Each course is its own group of names, leaders, prices and notes.
       subpaths:
         - closed: false
           knots:
-            - - $i8.bounds.2
+            - - $i8.area.width
               - 1210
             - - 690
               - 1210
     fill: null
     stroke:
       width: 3
-      color: "#b4a585"
+      paint:
+        rgb: "#b4a585"
       dashes:
         - 0
         - 3
@@ -701,10 +745,11 @@ Each course is its own group of names, leaders, prices and notes.
     x: 870
     y: 1214
     text: "9"
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 28
-    color: "#2f3a17"
+    fontSize: 28
+    color:
+      rgb: "#2f3a17"
     align: right
     name: Price 8
   as: p8
@@ -713,9 +758,10 @@ Each course is its own group of names, leaders, prices and notes.
     x: 130
     y: 1246
     text: sea salt, almond tuile
-    font: Inter
-    size: 19
-    color: "#5a4e3a"
+    fontFamily: Inter
+    fontSize: 19
+    color:
+      rgb: "#5a4e3a"
     name: Note 8
   as: d8
 - command: text.add
@@ -723,16 +769,17 @@ Each course is its own group of names, leaders, prices and notes.
     x: 500
     y: 1316
     text: Please tell your server about any allergies · A discretionary 12% service charge applies
-    font: Inter
-    size: 16
-    color: "#594f3d"
+    fontFamily: Inter
+    fontSize: 16
+    color:
+      rgb: "#594f3d"
     align: center
     name: Footer
   as: footer
 - command: layer.moveTo
   params:
     layer: $footer.layer
-    target: $desserts.layer
+    referenceLayer: $desserts.layer
     position: above
 ```
 

@@ -12,8 +12,8 @@
   "commands": 78,
   "document": {
     "name": "material-texture-swatches.psd",
-    "bytes": 6842648,
-    "sha256": "6fcad74b611cb471554f060ed11dbd9dbfde56287065cff4c1d5eb76f22b087c"
+    "bytes": 6842645,
+    "sha256": "7f36a76828f1efc0c19eaedc6ddf1d91a7567b67c7715e301a19ee1703f59361"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       400
     ],
-    "sha256": "e6f56f953017fdad52a8437d03414467db69838086db910e0b7bb27b68861515"
+    "sha256": "63b65e43ed72c84cf91eb9125934afa9ea0085f5662fa4cee025982587fec6c2"
   },
   "preview": null,
   "diagnostics": [
@@ -48,7 +48,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 3
         }
       },
@@ -59,5 +61,5 @@
       }
     }
   ],
-  "built_ms": 425
+  "built_ms": 6250
 }

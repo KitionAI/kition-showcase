@@ -13,7 +13,7 @@
   "document": {
     "name": "fabric-colorway-variants.psd",
     "bytes": 7513610,
-    "sha256": "e26e96104bf7d750c5de81a91d4d4f59cd73f53b90b1782003133ec7ea1cecdc"
+    "sha256": "1e321aadd57e395ca4b50eee205f8bfada64c9bb7c19308c6a2f704b5134fb19"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,9 @@
       "fix": {
         "command": "text.setStyle",
         "params": {
-          "color": "#000000",
+          "color": {
+            "rgb": "#000000"
+          },
           "layer": 3
         }
       },
@@ -41,5 +43,5 @@
       }
     }
   ],
-  "built_ms": 455
+  "built_ms": 8375
 }

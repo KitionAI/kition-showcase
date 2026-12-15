@@ -12,7 +12,7 @@ A pear galette recipe card where typed 1/2 and 3/4 become true fractions with th
 | Document | [recipe-card-fractions.psd](recipe-card-fractions.psd) (940 KB) |
 | Contents | 1200 × 900 px; 22 layers; 8 type layers; 12 shape layers; 1 fill layer; 2 styled layers; 1 mask |
 | Features | `photo.type.features`, `photo.type.text`, `photo.path.shapes` |
-| Built by | `kition-photo`: 28 commands in 96 ms |
+| Built by | `kition-photo`: 28 commands in 949 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ of shapes with a soft drop shadow.
 
 ## Checks
 
-- `inspect.layers`: `{"count":22,"any":{"name":"Ingredients","kind":"Type","text":{"font":"Lora"}}}`
-- `inspect.layers.-3`: `{"name":"Card","effects":{"items":{"count":1,"any":{"key":"dropShadow"}}}}`
+- `inspect.layers`: `{"count":22,"any":{"name":"Ingredients","kind":"text","text":{"fontFamily":"Lora"}}}`
+- `inspect.layers.-3`: `{"name":"Card","effects":{"items":{"count":1,"any":{"kind":"dropShadow"}}}}`
 - `results.ingredientsInfo.text`: `{"contains":"1 1/2 cups flour"}`
 - `results.ingredientsInfo.runs`: `{"all":{"style":{"features":{"any":{"tag":"frac"}}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -37,148 +37,162 @@ of shapes with a soft drop shadow.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#e9e1d3"
+    color:
+      rgb: "#e9e1d3"
   as: table
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 60
-      - 1080
-      - 780
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 60
+      width: 1080
+      height: 780
     radii: 18
-    fill: "#fffaf1"
+    fill:
+      rgb: "#fffaf1"
     name: Card
   as: card
 - command: layer.layerStyle.dropShadow
   params:
     layer: $card.layer
-    color: "#6b5a43"
-    opacity: 25
+    color:
+      rgb: "#6b5a43"
+    opacity: 0.25
     distance: 10
     size: 30
-    angle: 110
+    angle: -110
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 760
-      - 60
-      - 380
-      - 780
+    kind: roundedRectangle
+    frame:
+      x: 760
+      y: 60
+      width: 380
+      height: 780
     radii:
       - 0
       - 18
       - 18
       - 0
-    fill: "#f4dcc4"
+    fill:
+      rgb: "#f4dcc4"
     name: Art Panel
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 60
-      - 60
-      - 1080
-      - 780
+    kind: roundedRectangle
+    frame:
+      x: 60
+      y: 60
+      width: 1080
+      height: 780
     radii: 18
     fill: null
     stroke:
       width: 2
-      color: "#e2d3bd"
+      paint:
+        rgb: "#e2d3bd"
       align: inside
     name: Card Edge
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 800
-      - 280
-      - 300
-      - 300
-    fill: "#ecebe7"
+    frame:
+      x: 800
+      y: 280
+      width: 300
+      height: 300
+    fill:
+      rgb: "#ecebe7"
     name: Plate
   as: plate
 - command: layer.layerStyle.dropShadow
   params:
     layer: $plate.layer
-    color: "#8a5a3a"
-    opacity: 30
+    color:
+      rgb: "#8a5a3a"
+    opacity: 0.3
     distance: 8
     size: 20
-    angle: 110
+    angle: -110
 - command: shape.add
   params:
     kind: star
-    rect:
-      - 826
-      - 306
-      - 248
-      - 248
+    frame:
+      x: 826
+      y: 306
+      width: 248
+      height: 248
     sides: 16
     starRatio: 0.9
-    fill: "#d9954f"
+    fill:
+      rgb: "#d9954f"
     name: Crust
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 868
-      - 348
-      - 164
-      - 164
-    fill: "#f2c97d"
+    frame:
+      x: 868
+      y: 348
+      width: 164
+      height: 164
+    fill:
+      rgb: "#f2c97d"
     name: Filling
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 905
-      - 360
-      - 36
-      - 70
-    fill: "#e7a94a"
+    frame:
+      x: 905
+      y: 360
+      width: 36
+      height: 70
+    fill:
+      rgb: "#e7a94a"
     name: Pear Slice 1
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 955
-      - 362
-      - 36
-      - 70
-    fill: "#e7a94a"
+    frame:
+      x: 955
+      y: 362
+      width: 36
+      height: 70
+    fill:
+      rgb: "#e7a94a"
     name: Pear Slice 2
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 905
-      - 430
-      - 36
-      - 70
-    fill: "#e7a94a"
+    frame:
+      x: 905
+      y: 430
+      width: 36
+      height: 70
+    fill:
+      rgb: "#e7a94a"
     name: Pear Slice 3
 - command: shape.add
   params:
     kind: ellipse
-    rect:
-      - 955
-      - 432
-      - 36
-      - 70
-    fill: "#e7a94a"
+    frame:
+      x: 955
+      y: 432
+      width: 36
+      height: 70
+    fill:
+      rgb: "#e7a94a"
     name: Pear Slice 4
 - command: text.add
   params:
     x: 950
     y: 660
     text: Serves 6 · 1 hr 10 min
-    font: Lora
-    size: 22
+    fontFamily: Lora
+    fontSize: 22
     italic: true
-    color: "#66422b"
+    color:
+      rgb: "#66422b"
     align: center
     name: Yield
 - command: text.add
@@ -186,21 +200,23 @@ of shapes with a soft drop shadow.
     x: 110
     y: 140
     text: WEEKEND BAKING · CARD 12
-    font: Inter
-    size: 14
+    fontFamily: Inter
+    fontSize: 14
     weight: 600
     tracking: 250
-    color: "#864a2b"
+    color:
+      rgb: "#864a2b"
     name: Eyebrow
 - command: text.add
   params:
     x: 110
     y: 205
     text: Brown Butter Pear Galette
-    font: Lora
-    size: 46
+    fontFamily: Lora
+    fontSize: 46
     weight: 700
-    color: "#3a2a1e"
+    color:
+      rgb: "#3a2a1e"
     name: Title
 - command: shape.add
   params:
@@ -211,33 +227,36 @@ of shapes with a soft drop shadow.
     to:
       - 700
       - 240
-    weight: 1
-    fill: "#e2d3bd"
+    strokeWidth: 1
+    fill:
+      rgb: "#e2d3bd"
     name: Title Rule
 - command: text.add
   params:
     x: 110
     y: 284
     text: INGREDIENTS
-    font: Inter
-    size: 13
+    fontFamily: Inter
+    fontSize: 13
     weight: 700
     tracking: 250
-    color: "#665747"
+    color:
+      rgb: "#665747"
     name: Ingredients Label
 - command: text.add
   params:
     x: 110
     y: 300
-    box:
-      - 110
-      - 300
-      - 260
-      - 480
-    font: Lora
-    size: 21
+    frame:
+      x: 110
+      y: 300
+      width: 260
+      height: 480
+    fontFamily: Lora
+    fontSize: 21
     leading: 36
-    color: "#3a2a1e"
+    color:
+      rgb: "#3a2a1e"
     name: Ingredients
     text: |-
       1 1/2 cups flour
@@ -259,26 +278,28 @@ of shapes with a soft drop shadow.
     x: 400
     y: 284
     text: METHOD
-    font: Inter
-    size: 13
+    fontFamily: Inter
+    fontSize: 13
     weight: 700
     tracking: 250
-    color: "#665747"
+    color:
+      rgb: "#665747"
     name: Method Label
 - command: text.add
   params:
     x: 400
     y: 300
-    box:
-      - 400
-      - 300
-      - 310
-      - 500
-    font: Lora
-    size: 17
+    frame:
+      x: 400
+      y: 300
+      width: 310
+      height: 500
+    fontFamily: Lora
+    fontSize: 17
     leading: 25
     spaceAfter: 12
-    color: "#4a3a2e"
+    color:
+      rgb: "#4a3a2e"
     name: Method
     text: |-
       1. Rub the butter into the flour and salt until pea-sized, then bring together with the ice water. Chill 30 minutes.
@@ -292,28 +313,30 @@ of shapes with a soft drop shadow.
     on: true
 - command: shape.add
   params:
-    kind: roundedRect
-    rect:
-      - 110
-      - 680
-      - 600
-      - 104
+    kind: roundedRectangle
+    frame:
+      x: 110
+      y: 680
+      width: 600
+      height: 104
     radii: 12
-    fill: "#f6ecdc"
+    fill:
+      rgb: "#f6ecdc"
     name: Note Box
 - command: text.add
   params:
     x: 134
     y: 702
-    box:
-      - 134
-      - 702
-      - 552
-      - 70
-    font: Lora
-    size: 17
+    frame:
+      x: 134
+      y: 702
+      width: 552
+      height: 70
+    fontFamily: Lora
+    fontSize: 17
     leading: 25
-    color: "#5c4432"
+    color:
+      rgb: "#5c4432"
     name: Note
     text: "Baker’s note: swap 1/2 of the pears for sliced figs in late summer, and add 1/4 tsp cardamom to the sugar."
   as: note
@@ -328,7 +351,8 @@ of shapes with a soft drop shadow.
       - 0
       - 13
     weight: 700
-    color: "#864a2b"
+    color:
+      rgb: "#864a2b"
 - command: text.info
   params:
     layer: $ingredients.layer

@@ -12,7 +12,7 @@ A formal ivory invitation in Lora with a gold double frame, corner diamonds and 
 | Document | [wedding-invitation.psd](wedding-invitation.psd) (1.0 MB) |
 | Contents | 1000 × 1400 px; 22 layers; 11 type layers; 7 shape layers; 1 fill layer; 2 groups; 1 styled layer; 1 mask |
 | Features | `photo.type.point-text`, `photo.path.shapes`, `photo.layer.styles`, `photo.layer.manage`, `photo.layer.solid-fill` |
-| Built by | `kition-photo`: 29 commands in 79 ms |
+| Built by | `kition-photo`: 29 commands in 1069 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ centred ampersand in gold.
 ## Checks
 
 - `inspect.layers`: `{"count":4}`
-- `inspect.layers.0`: `{"name":"Wording","kind":"Group","children":{"count":11,"all":{"kind":"Type"}}}`
-- `inspect.layers.0.children`: `{"any":{"name":"Name One","text":{"text":"Amelia Rowe","font":"Lora"}}}`
-- `inspect.layers.1`: `{"name":"Ornaments","kind":"Group","children":{"count":7,"all":{"kind":"Shape"}},"effects":{"items":{"any":{"key":"gradientOverlay"}}}}`
-- `inspect.layers.1.children.-1`: `{"name":"Frame Outer","shape":{"kind":"rect","fill":null,"stroke":{"fill":"#b39557","width":3}}}`
-- `inspect.layers.2`: `{"name":"Ivory Stock","kind":"Fill","fillContent":"#fbf7ef"}`
+- `inspect.layers.0`: `{"name":"Wording","kind":"group","children":{"count":11,"all":{"kind":"text"}}}`
+- `inspect.layers.0.children`: `{"any":{"name":"Name One","text":{"text":"Amelia Rowe","fontFamily":"Lora"}}}`
+- `inspect.layers.1`: `{"name":"Ornaments","kind":"group","children":{"count":7,"all":{"kind":"shape"}},"effects":{"items":{"any":{"kind":"gradientOverlay"}}}}`
+- `inspect.layers.1.children.-1`: `{"name":"Frame Outer","shape":{"kind":"rectangle","fill":{"exists":false},"stroke":{"paint":{"rgb":"#B39557"},"width":3}}}`
+- `inspect.layers.2`: `{"name":"Ivory Stock","kind":"fill","fillContent":{"rgb":"#FBF7EF"}}`
 - `results.leaves.path.subpaths`: `{"count":26}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,7 +40,8 @@ centred ampersand in gold.
 ```yaml
 - command: layer.newFillLayer.solidColor
   params:
-    color: "#fbf7ef"
+    color:
+      rgb: "#fbf7ef"
   as: paper
 - command: layer.setProps
   params:
@@ -52,74 +53,77 @@ centred ampersand in gold.
   as: orn
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 50
-      - 50
-      - 900
-      - 1300
+    kind: rectangle
+    frame:
+      x: 50
+      y: 50
+      width: 900
+      height: 1300
     fill: null
     stroke:
       width: 3
-      color: "#b39557"
+      paint:
+        rgb: "#b39557"
       align: center
     name: Frame Outer
   as: f1
 - command: shape.add
   params:
-    kind: rect
-    rect:
-      - 68
-      - 68
-      - 864
-      - 1264
+    kind: rectangle
+    frame:
+      x: 68
+      y: 68
+      width: 864
+      height: 1264
     fill: null
     stroke:
       width: 1
-      color: "#b39557"
+      paint:
+        rgb: "#b39557"
       align: center
     name: Frame Inner
   as: f2
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 48
-      - 48
-      - 40
-      - 40
+    frame:
+      x: 48
+      y: 48
+      width: 40
+      height: 40
     sides: 4
-    fill: "#b39557"
+    fill:
+      rgb: "#b39557"
     name: Corner Diamonds
   as: corners
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 912
-      - 48
-      - 40
-      - 40
+    frame:
+      x: 912
+      y: 48
+      width: 40
+      height: 40
     sides: 4
     addTo: $corners.layer
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 48
-      - 1312
-      - 40
-      - 40
+    frame:
+      x: 48
+      y: 1312
+      width: 40
+      height: 40
     sides: 4
     addTo: $corners.layer
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 912
-      - 1312
-      - 40
-      - 40
+    frame:
+      x: 912
+      y: 1312
+      width: 40
+      height: 40
     sides: 4
     addTo: $corners.layer
 - command: shape.add
@@ -162,7 +166,8 @@ centred ampersand in gold.
     fill: null
     stroke:
       width: 2
-      color: "#b39557"
+      paint:
+        rgb: "#b39557"
       cap: round
       join: round
     name: Laurel Stems
@@ -692,19 +697,21 @@ centred ampersand in gold.
               out:
                 - 729.4
                 - 224.3
-    fill: "#b39557"
+    fill:
+      rgb: "#b39557"
     name: Laurel Leaves
   as: leaves
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 488
-      - 222
-      - 24
-      - 24
+    frame:
+      x: 488
+      y: 222
+      width: 24
+      height: 24
     sides: 4
-    fill: "#b39557"
+    fill:
+      rgb: "#b39557"
     name: Laurel Diamond
   as: ldiamond
 - command: shape.add
@@ -716,8 +723,9 @@ centred ampersand in gold.
     to:
       - 480
       - 905
-    weight: 1.5
-    fill: "#b39557"
+    strokeWidth: 1.5
+    fill:
+      rgb: "#b39557"
     name: Divider
   as: divider
 - command: shape.add
@@ -729,24 +737,26 @@ centred ampersand in gold.
     to:
       - 640
       - 905
-    weight: 1.5
+    strokeWidth: 1.5
     addTo: $divider.layer
 - command: shape.add
   params:
     kind: polygon
-    rect:
-      - 492
-      - 897
-      - 16
-      - 16
+    frame:
+      x: 492
+      y: 897
+      width: 16
+      height: 16
     sides: 4
     addTo: $divider.layer
 - command: layer.layerStyle.gradientOverlay
   params:
     layer: $orn.layer
-    from: "#9c7a3c"
-    to: "#e2c98f"
-    angle: 45
+    from:
+      rgb: "#9c7a3c"
+    to:
+      rgb: "#e2c98f"
+    angle: -45
     style: reflected
 - command: layer.new.group
   params:
@@ -755,18 +765,19 @@ centred ampersand in gold.
 - command: layer.moveTo
   params:
     layer: $words.layer
-    target: $orn.layer
+    referenceLayer: $orn.layer
     position: above
 - command: text.add
   params:
     x: 500
     y: 352
     text: TOGETHER WITH THEIR FAMILIES
-    font: Inter
+    fontFamily: Inter
     weight: 500
-    size: 19
+    fontSize: 19
     tracking: 400
-    color: "#6c5b3b"
+    color:
+      rgb: "#6c5b3b"
     align: center
     name: Opening
   as: w1
@@ -775,11 +786,12 @@ centred ampersand in gold.
     x: 500
     y: 490
     text: Amelia Rowe
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 104
-    color: "#3d3326"
+    fontSize: 104
+    color:
+      rgb: "#3d3326"
     align: center
     name: Name One
   as: w2
@@ -788,10 +800,11 @@ centred ampersand in gold.
     x: 500
     y: 590
     text: "&"
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 80
-    color: "#b39557"
+    fontSize: 80
+    color:
+      rgb: "#b39557"
     align: center
     name: Ampersand
   as: w3
@@ -800,11 +813,12 @@ centred ampersand in gold.
     x: 500
     y: 700
     text: Theodore Marsh
-    font: Lora
+    fontFamily: Lora
     italic: true
     weight: 500
-    size: 104
-    color: "#3d3326"
+    fontSize: 104
+    color:
+      rgb: "#3d3326"
     align: center
     name: Name Two
   as: w4
@@ -813,9 +827,10 @@ centred ampersand in gold.
     x: 500
     y: 790
     text: request the pleasure of your company
-    font: Lora
-    size: 30
-    color: "#5a4c36"
+    fontFamily: Lora
+    fontSize: 30
+    color:
+      rgb: "#5a4c36"
     align: center
     name: Request 1
   as: w5
@@ -824,9 +839,10 @@ centred ampersand in gold.
     x: 500
     y: 834
     text: at the celebration of their marriage
-    font: Lora
-    size: 30
-    color: "#5a4c36"
+    fontFamily: Lora
+    fontSize: 30
+    color:
+      rgb: "#5a4c36"
     align: center
     name: Request 2
   as: w6
@@ -835,11 +851,12 @@ centred ampersand in gold.
     x: 500
     y: 985
     text: SATURDAY, THE TWELFTH OF JUNE
-    font: Inter
+    fontFamily: Inter
     weight: 600
-    size: 22
+    fontSize: 22
     tracking: 300
-    color: "#3d3326"
+    color:
+      rgb: "#3d3326"
     align: center
     name: Date
   as: w7
@@ -848,10 +865,11 @@ centred ampersand in gold.
     x: 500
     y: 1025
     text: TWO THOUSAND TWENTY-SEVEN · FOUR O’CLOCK
-    font: Inter
-    size: 20
+    fontFamily: Inter
+    fontSize: 20
     tracking: 300
-    color: "#5a4c36"
+    color:
+      rgb: "#5a4c36"
     align: center
     name: Year and Time
   as: w8
@@ -860,10 +878,11 @@ centred ampersand in gold.
     x: 500
     y: 1120
     text: Willowmere Orchard
-    font: Lora
+    fontFamily: Lora
     weight: 600
-    size: 42
-    color: "#3d3326"
+    fontSize: 42
+    color:
+      rgb: "#3d3326"
     align: center
     name: Venue
   as: w9
@@ -872,10 +891,11 @@ centred ampersand in gold.
     x: 500
     y: 1164
     text: Hollow Lane, Ashby Green
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 28
-    color: "#5a4c36"
+    fontSize: 28
+    color:
+      rgb: "#5a4c36"
     align: center
     name: Address
   as: w10
@@ -884,10 +904,11 @@ centred ampersand in gold.
     x: 500
     y: 1262
     text: Dinner and dancing to follow
-    font: Lora
+    fontFamily: Lora
     italic: true
-    size: 28
-    color: "#9c7a3c"
+    fontSize: 28
+    color:
+      rgb: "#9c7a3c"
     align: center
     name: Reception
   as: w11
