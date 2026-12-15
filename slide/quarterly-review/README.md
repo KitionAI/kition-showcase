@@ -12,7 +12,7 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 | Document | [quarterly-review.pptx](quarterly-review.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.text.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 20 commands in 61 ms |
+| Built by | `kition-slide`: 20 commands in 50 ms |
 
 ## Checks
 
@@ -33,35 +33,36 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
     gradient:
       stops:
-        - - 0
-          - "#0f172a"
-        - - 1
-          - "#1e3a5f"
+        - position: 0
+          color:
+            rgb: "#0F172A"
+        - position: 1
+          color:
+            rgb: "#1E3A5F"
       angle: 135
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 40
-      - 620
-      - 60
+    frame:
+      x: 56
+      y: 40
+      width: 620
+      height: 60
     text: Q3 Business Review
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 36
+    fontSize: 36
 - command: format.bold
   params:
     ids:
@@ -70,34 +71,36 @@ A results slide with a gradient background, three KPI cards and a clustered colu
   params:
     ids:
       - $title.id
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 96
-      - 620
-      - 30
+    frame:
+      x: 56
+      y: 96
+      width: 620
+      height: 30
     text: Revenue grew in every region; the north overtook the coast for the first time.
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 156
-      - 250
-      - 96
+    frame:
+      x: 56
+      y: 156
+      width: 250
+      height: 96
     text: |-
       $$4.82M
       Revenue · +12%
@@ -105,11 +108,11 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 270
-      - 250
-      - 96
+    frame:
+      x: 56
+      y: 270
+      width: 250
+      height: 96
     text: |-
       38.4%
       Gross margin · +1.6 pt
@@ -117,11 +120,11 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 384
-      - 250
-      - 96
+    frame:
+      x: 56
+      y: 384
+      width: 250
+      height: 96
     text: |-
       1,920
       New customers · +240
@@ -132,15 +135,17 @@ A results slide with a gradient background, three KPI cards and a clustered colu
       - $kpi1.id
       - $kpi2.id
       - $kpi3.id
-    color: "#f8fafc"
-    transparency: 0.9
+    color:
+      rgb: "#F8FAFC"
+    opacity: 0.1
 - command: shape.line
   params:
     ids:
       - $kpi1.id
       - $kpi2.id
       - $kpi3.id
-    color: "#38bdf8"
+    color:
+      rgb: "#38BDF8"
     width: 1
 - command: format.color
   params:
@@ -148,7 +153,8 @@ A results slide with a gradient background, three KPI cards and a clustered colu
       - $kpi1.id
       - $kpi2.id
       - $kpi3.id
-    color: "#e2e8f0"
+    color:
+      rgb: "#E2E8F0"
 - command: format.align
   params:
     ids:
@@ -158,12 +164,12 @@ A results slide with a gradient background, three KPI cards and a clustered colu
     align: left
 - command: chart.insert
   params:
-    type: column
-    rect:
-      - 340
-      - 150
-      - 570
-      - 340
+    kind: column
+    frame:
+      x: 340
+      y: 150
+      width: 570
+      height: 340
     categories:
       - North
       - Coast
@@ -187,7 +193,7 @@ A results slide with a gradient background, three KPI cards and a clustered colu
 - command: chart.options
   params:
     id: $chart.id
-    legend: b
+    legend: bottom
     dataLabels: false
     gridlines: true
 ```

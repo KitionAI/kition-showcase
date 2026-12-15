@@ -12,7 +12,7 @@ A design studio's selected-work grid in a custom theme colour scheme, six projec
 | Document | [studio-portfolio-grid.pptx](studio-portfolio-grid.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 166 commands in 139 ms |
+| Built by | `kition-slide`: 166 commands in 1346 ms |
 
 ## About
 
@@ -24,8 +24,10 @@ chevrons stand in for the projects.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.grid.shapes.2.fill`: `"#E4572E"`
-- `results.grid.shapes`: `{"any":{"fill":"#17BEBB"},"all":{"kind":{"oneOf":["shape","textBox"]}}}`
+- `results.grid.shapes.2.fill`: `{"color":{"theme":"accent1"}}`
+- `results.palette.colors.accent1`: `{"rgb":"#E4572E"}`
+- `results.palette.colors.accent2`: `{"rgb":"#17BEBB"}`
+- `results.grid.shapes`: `{"any":{"fill":{"color":{"theme":"accent2"}}},"all":{"kind":{"oneOf":["shape","textBox"]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,18 +39,31 @@ chevrons stand in for the projects.
 - command: theme.colors
   params:
     colors:
-      dk1: "#1c1917"
-      lt1: "#ffffff"
-      dk2: "#292524"
-      lt2: "#f5f0e8"
-      accent1: "#e4572e"
-      accent2: "#17bebb"
-      accent3: "#ffc914"
-      accent4: "#2e282a"
-      accent5: "#76b041"
-      accent6: "#7e6bc4"
-      hlink: "#e4572e"
-      folHlink: "#7e6bc4"
+      dark1:
+        rgb: "#1C1917"
+      light1:
+        rgb: "#FFFFFF"
+      dark2:
+        rgb: "#292524"
+      light2:
+        rgb: "#F5F0E8"
+      accent1:
+        rgb: "#E4572E"
+      accent2:
+        rgb: "#17BEBB"
+      accent3:
+        rgb: "#FFC914"
+      accent4:
+        rgb: "#2E282A"
+      accent5:
+        rgb: "#76B041"
+      accent6:
+        rgb: "#7E6BC4"
+      hyperlink:
+        rgb: "#E4572E"
+      followedHyperlink:
+        rgb: "#7E6BC4"
+  as: palette
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -56,29 +71,29 @@ chevrons stand in for the projects.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f5f0e8"
+    color:
+      rgb: "#F5F0E8"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 34
-      - 420
-      - 50
+    frame:
+      x: 48
+      y: 34
+      width: 420
+      height: 50
     text: Selected work
   as: t
 - command: format.fontName
   params:
     ids:
       - $t.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $t.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -87,21 +102,22 @@ chevrons stand in for the projects.
   params:
     ids:
       - $t.id
-    color: tx1
+    color:
+      theme: text1
 - command: textBox.insert
   params:
-    rect:
-      - 500
-      - 46
-      - 412
-      - 30
+    frame:
+      x: 500
+      y: 46
+      width: 412
+      height: 30
     text: Fieldnote Studio  ·  identity, packaging, wayfinding
   as: s
 - command: format.fontSize
   params:
     ids:
       - $s.id
-    size: 13
+    fontSize: 13
 - command: format.align
   params:
     ids:
@@ -111,15 +127,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $s.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 48
-      - 96
-      - 272
-      - 150
+    frame:
+      x: 48
+      y: 96
+      width: 272
+      height: 150
   as: tile0
 - command: shape.line
   params:
@@ -130,21 +147,23 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile0.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 218
-      - 120
-      - 64
-      - 64
+    frame:
+      x: 218
+      y: 120
+      width: 64
+      height: 64
   as: a0
 - command: shape.fill
   params:
     ids:
       - $a0.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.line
   params:
     ids:
@@ -153,18 +172,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: wave
-    rect:
-      - 48
-      - 166
-      - 272
-      - 30
+    frame:
+      x: 48
+      y: 166
+      width: 272
+      height: 30
   as: wv0
 - command: shape.fill
   params:
     ids:
       - $wv0.id
-    color: "#ffffff"
-    transparency: 0.25
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.75
 - command: shape.line
   params:
     ids:
@@ -173,18 +193,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: wave
-    rect:
-      - 48
-      - 190
-      - 272
-      - 30
+    frame:
+      x: 48
+      y: 190
+      width: 272
+      height: 30
   as: wv1
 - command: shape.fill
   params:
     ids:
       - $wv1.id
-    color: "#ffffff"
-    transparency: 0.5
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.5
 - command: shape.line
   params:
     ids:
@@ -193,18 +214,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: wave
-    rect:
-      - 48
-      - 214
-      - 272
-      - 30
+    frame:
+      x: 48
+      y: 214
+      width: 272
+      height: 30
   as: wv2
 - command: shape.fill
   params:
     ids:
       - $wv2.id
-    color: "#ffffff"
-    transparency: 0.75
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.25
 - command: shape.line
   params:
     ids:
@@ -212,27 +234,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 44
-      - 250
-      - 272
-      - 22
+    frame:
+      x: 44
+      y: 250
+      width: 272
+      height: 22
     text: Harbour Ferries
   as: n0
 - command: textBox.insert
   params:
-    rect:
-      - 170
-      - 251
-      - 150
-      - 22
+    frame:
+      x: 170
+      y: 251
+      width: 150
+      height: 22
     text: Wayfinding
   as: m0
 - command: format.fontSize
   params:
     ids:
       - $n0.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -241,12 +263,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n0.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m0.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -256,15 +279,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m0.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 340
-      - 96
-      - 272
-      - 150
+    frame:
+      x: 340
+      y: 96
+      width: 272
+      height: 150
   as: tile1
 - command: shape.line
   params:
@@ -275,15 +299,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile1.id
-    color: accent2
+    color:
+      theme: accent2
 - command: shape.insert
   params:
     preset: trapezoid
-    rect:
-      - 436
-      - 140
-      - 80
-      - 82
+    frame:
+      x: 436
+      y: 140
+      width: 80
+      height: 82
   as: cup
 - command: shape.flip
   params:
@@ -294,7 +319,8 @@ chevrons stand in for the projects.
   params:
     ids:
       - $cup.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -303,17 +329,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 432
-      - 132
-      - 88
-      - 12
+    frame:
+      x: 432
+      y: 132
+      width: 88
+      height: 12
   as: lid
 - command: shape.fill
   params:
     ids:
       - $lid.id
-    color: accent4
+    color:
+      theme: accent4
 - command: shape.line
   params:
     ids:
@@ -322,17 +349,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 444
-      - 170
-      - 64
-      - 22
+    frame:
+      x: 444
+      y: 170
+      width: 64
+      height: 22
   as: band
 - command: shape.fill
   params:
     ids:
       - $band.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.line
   params:
     ids:
@@ -340,27 +368,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 336
-      - 250
-      - 272
-      - 22
+    frame:
+      x: 336
+      y: 250
+      width: 272
+      height: 22
     text: Oddbird Coffee
   as: n1
 - command: textBox.insert
   params:
-    rect:
-      - 462
-      - 251
-      - 150
-      - 22
+    frame:
+      x: 462
+      y: 251
+      width: 150
+      height: 22
     text: Packaging
   as: m1
 - command: format.fontSize
   params:
     ids:
       - $n1.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -369,12 +397,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n1.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m1.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -384,15 +413,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m1.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 632
-      - 96
-      - 272
-      - 150
+    frame:
+      x: 632
+      y: 96
+      width: 272
+      height: 150
   as: tile2
 - command: shape.line
   params:
@@ -403,25 +433,27 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile2.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.insert
   params:
     preset: blockArc
-    rect:
-      - 698
-      - 126
-      - 140
-      - 140
-    adj:
-      - 10800000
-      - 0
-      - 18000
+    frame:
+      x: 698
+      y: 126
+      width: 140
+      height: 140
+    adjust:
+      adj1: 10800000
+      adj2: 0
+      adj3: 18000
   as: arc0
 - command: shape.fill
   params:
     ids:
       - $arc0.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.line
   params:
     ids:
@@ -430,21 +462,22 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: blockArc
-    rect:
-      - 718
-      - 146
-      - 100
-      - 100
-    adj:
-      - 10800000
-      - 0
-      - 18000
+    frame:
+      x: 718
+      y: 146
+      width: 100
+      height: 100
+    adjust:
+      adj1: 10800000
+      adj2: 0
+      adj3: 18000
   as: arc1
 - command: shape.fill
   params:
     ids:
       - $arc1.id
-    color: accent4
+    color:
+      theme: accent4
 - command: shape.line
   params:
     ids:
@@ -453,21 +486,22 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: blockArc
-    rect:
-      - 738
-      - 166
-      - 60
-      - 60
-    adj:
-      - 10800000
-      - 0
-      - 18000
+    frame:
+      x: 738
+      y: 166
+      width: 60
+      height: 60
+    adjust:
+      adj1: 10800000
+      adj2: 0
+      adj3: 18000
   as: arc2
 - command: shape.fill
   params:
     ids:
       - $arc2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -475,27 +509,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 628
-      - 250
-      - 272
-      - 22
+    frame:
+      x: 628
+      y: 250
+      width: 272
+      height: 22
     text: Kiln Week
   as: n2
 - command: textBox.insert
   params:
-    rect:
-      - 754
-      - 251
-      - 150
-      - 22
+    frame:
+      x: 754
+      y: 251
+      width: 150
+      height: 22
     text: Festival identity
   as: m2
 - command: format.fontSize
   params:
     ids:
       - $n2.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -504,12 +538,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n2.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m2.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -519,15 +554,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m2.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 48
-      - 298
-      - 272
-      - 150
+    frame:
+      x: 48
+      y: 298
+      width: 272
+      height: 150
   as: tile3
 - command: shape.line
   params:
@@ -538,21 +574,23 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile3.id
-    color: accent4
+    color:
+      theme: accent4
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 94
-      - 354
-      - 20
-      - 70
+    frame:
+      x: 94
+      y: 354
+      width: 20
+      height: 70
   as: bk0
 - command: shape.fill
   params:
     ids:
       - $bk0.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.line
   params:
     ids:
@@ -561,17 +599,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 120
-      - 337
-      - 20
-      - 87
+    frame:
+      x: 120
+      y: 337
+      width: 20
+      height: 87
   as: bk1
 - command: shape.fill
   params:
     ids:
       - $bk1.id
-    color: accent2
+    color:
+      theme: accent2
 - command: shape.line
   params:
     ids:
@@ -580,17 +619,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 146
-      - 320
-      - 20
-      - 104
+    frame:
+      x: 146
+      y: 320
+      width: 20
+      height: 104
   as: bk2
 - command: shape.fill
   params:
     ids:
       - $bk2.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.line
   params:
     ids:
@@ -599,17 +639,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 172
-      - 343
-      - 20
-      - 81
+    frame:
+      x: 172
+      y: 343
+      width: 20
+      height: 81
   as: bk3
 - command: shape.fill
   params:
     ids:
       - $bk3.id
-    color: accent5
+    color:
+      theme: accent5
 - command: shape.line
   params:
     ids:
@@ -618,17 +659,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 198
-      - 326
-      - 20
-      - 98
+    frame:
+      x: 198
+      y: 326
+      width: 20
+      height: 98
   as: bk4
 - command: shape.fill
   params:
     ids:
       - $bk4.id
-    color: accent6
+    color:
+      theme: accent6
 - command: shape.line
   params:
     ids:
@@ -637,17 +679,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 224
-      - 349
-      - 20
-      - 75
+    frame:
+      x: 224
+      y: 349
+      width: 20
+      height: 75
   as: bk5
 - command: shape.fill
   params:
     ids:
       - $bk5.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -656,17 +699,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 250
-      - 332
-      - 20
-      - 92
+    frame:
+      x: 250
+      y: 332
+      width: 20
+      height: 92
   as: bk6
 - command: shape.fill
   params:
     ids:
       - $bk6.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.line
   params:
     ids:
@@ -675,17 +719,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 84
-      - 424
-      - 200
-      - 4
+    frame:
+      x: 84
+      y: 424
+      width: 200
+      height: 4
   as: shelf
 - command: shape.fill
   params:
     ids:
       - $shelf.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -693,27 +738,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 44
-      - 452
-      - 272
-      - 22
+    frame:
+      x: 44
+      y: 452
+      width: 272
+      height: 22
     text: Northlight Library
   as: n3
 - command: textBox.insert
   params:
-    rect:
-      - 170
-      - 453
-      - 150
-      - 22
+    frame:
+      x: 170
+      y: 453
+      width: 150
+      height: 22
     text: Signage
   as: m3
 - command: format.fontSize
   params:
     ids:
       - $n3.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -722,12 +767,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n3.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m3.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -737,15 +783,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m3.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 340
-      - 298
-      - 272
-      - 150
+    frame:
+      x: 340
+      y: 298
+      width: 272
+      height: 150
   as: tile4
 - command: shape.line
   params:
@@ -756,26 +803,28 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile4.id
-    color: accent5
+    color:
+      theme: accent5
 - command: shape.insert
   params:
     preset: teardrop
-    rect:
-      - 392
-      - 346
-      - 34
-      - 34
+    frame:
+      x: 392
+      y: 346
+      width: 34
+      height: 34
   as: sd0
 - command: shape.rotate
   params:
     ids:
       - $sd0.id
-    deg: -45
+    rotation: -45
 - command: shape.fill
   params:
     ids:
       - $sd0.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.line
   params:
     ids:
@@ -784,22 +833,23 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: teardrop
-    rect:
-      - 436
-      - 346
-      - 34
-      - 34
+    frame:
+      x: 436
+      y: 346
+      width: 34
+      height: 34
   as: sd1
 - command: shape.rotate
   params:
     ids:
       - $sd1.id
-    deg: 45
+    rotation: 45
 - command: shape.fill
   params:
     ids:
       - $sd1.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -808,22 +858,23 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: teardrop
-    rect:
-      - 480
-      - 346
-      - 34
-      - 34
+    frame:
+      x: 480
+      y: 346
+      width: 34
+      height: 34
   as: sd2
 - command: shape.rotate
   params:
     ids:
       - $sd2.id
-    deg: 135
+    rotation: 135
 - command: shape.fill
   params:
     ids:
       - $sd2.id
-    color: accent3
+    color:
+      theme: accent3
 - command: shape.line
   params:
     ids:
@@ -832,22 +883,23 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: teardrop
-    rect:
-      - 524
-      - 346
-      - 34
-      - 34
+    frame:
+      x: 524
+      y: 346
+      width: 34
+      height: 34
   as: sd3
 - command: shape.rotate
   params:
     ids:
       - $sd3.id
-    deg: 225
+    rotation: 225
 - command: shape.fill
   params:
     ids:
       - $sd3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -856,17 +908,18 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 392
-      - 398
-      - 166
-      - 4
+    frame:
+      x: 392
+      y: 398
+      width: 166
+      height: 4
   as: row
 - command: shape.fill
   params:
     ids:
       - $row.id
-    color: accent4
+    color:
+      theme: accent4
 - command: shape.line
   params:
     ids:
@@ -874,27 +927,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 336
-      - 452
-      - 272
-      - 22
+    frame:
+      x: 336
+      y: 452
+      width: 272
+      height: 22
     text: Groundwork Seeds
   as: n4
 - command: textBox.insert
   params:
-    rect:
-      - 462
-      - 453
-      - 150
-      - 22
+    frame:
+      x: 462
+      y: 453
+      width: 150
+      height: 22
     text: Packaging
   as: m4
 - command: format.fontSize
   params:
     ids:
       - $n4.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -903,12 +956,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n4.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m4.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -918,15 +972,16 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m4.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 632
-      - 298
-      - 272
-      - 150
+    frame:
+      x: 632
+      y: 298
+      width: 272
+      height: 150
   as: tile5
 - command: shape.line
   params:
@@ -937,22 +992,24 @@ chevrons stand in for the projects.
   params:
     ids:
       - $tile5.id
-    color: accent6
+    color:
+      theme: accent6
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 672
-      - 343
-      - 56
-      - 60
+    frame:
+      x: 672
+      y: 343
+      width: 56
+      height: 60
   as: cv0
 - command: shape.fill
   params:
     ids:
       - $cv0.id
-    color: "#ffffff"
-    transparency: 0.6
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.4
 - command: shape.line
   params:
     ids:
@@ -961,18 +1018,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 720
-      - 343
-      - 56
-      - 60
+    frame:
+      x: 720
+      y: 343
+      width: 56
+      height: 60
   as: cv1
 - command: shape.fill
   params:
     ids:
       - $cv1.id
-    color: "#ffffff"
-    transparency: 0.39999999999999997
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.6
 - command: shape.line
   params:
     ids:
@@ -981,18 +1039,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 768
-      - 343
-      - 56
-      - 60
+    frame:
+      x: 768
+      y: 343
+      width: 56
+      height: 60
   as: cv2
 - command: shape.fill
   params:
     ids:
       - $cv2.id
-    color: "#ffffff"
-    transparency: 0.19999999999999996
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.8
 - command: shape.line
   params:
     ids:
@@ -1001,18 +1060,19 @@ chevrons stand in for the projects.
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 816
-      - 343
-      - 56
-      - 60
+    frame:
+      x: 816
+      y: 343
+      width: 56
+      height: 60
   as: cv3
 - command: shape.fill
   params:
     ids:
       - $cv3.id
-    color: "#ffffff"
-    transparency: -1.1102230246251565e-16
+    color:
+      rgb: "#FFFFFF"
+    opacity: 1
 - command: shape.line
   params:
     ids:
@@ -1020,27 +1080,27 @@ chevrons stand in for the projects.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 628
-      - 452
-      - 272
-      - 22
+    frame:
+      x: 628
+      y: 452
+      width: 272
+      height: 22
     text: Tempo Run Club
   as: n5
 - command: textBox.insert
   params:
-    rect:
-      - 754
-      - 453
-      - 150
-      - 22
+    frame:
+      x: 754
+      y: 453
+      width: 150
+      height: 22
     text: Identity
   as: m5
 - command: format.fontSize
   params:
     ids:
       - $n5.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -1049,12 +1109,13 @@ chevrons stand in for the projects.
   params:
     ids:
       - $n5.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.fontSize
   params:
     ids:
       - $m5.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -1064,7 +1125,8 @@ chevrons stand in for the projects.
   params:
     ids:
       - $m5.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: slide.inspect
   params:
     index: 0

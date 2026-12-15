@@ -13,76 +13,76 @@ document: { name: paper-plane-motion-path.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
   - { command: theme.fonts, params: { major: Bricolage Grotesque, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: slide.background, params: { gradient: { stops: [[0, "#bfe3ff"], [1, "#fff4e6"]], angle: 90 } } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [790, -60, 220, 220] }, as: sun }
-  - { command: shape.fill, params: { ids: [$sun.id], gradient: { stops: [[0, "#fff1b8"], [0.7, "#ffb347"]], kind: radial } } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: slide.background, params: { gradient: { stops: [{ position: 0, color: { rgb: "#BFE3FF" } }, { position: 1, color: { rgb: "#FFF4E6" } }], angle: 90 } } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 790, y: -60, width: 220, height: 220 } }, as: sun }
+  - { command: shape.fill, params: { ids: ["$sun.id"], gradient: { stops: [{ position: 0, color: { rgb: "#FFF1B8" } }, { position: 0.7, color: { rgb: "#FFB347" } }], path: "circle" } } }
   - { command: shape.line, params: { ids: [$sun.id], none: true } }
-  - { command: shape.insert, params: { preset: cloud, rect: [600, 120, 150, 70] }, as: cloud1 }
-  - { command: shape.insert, params: { preset: cloud, rect: [80, 240, 110, 52] }, as: cloud2 }
-  - { command: shape.insert, params: { preset: cloud, rect: [470, 250, 90, 44] }, as: cloud3 }
-  - { command: shape.fill, params: { ids: [$cloud1.id, $cloud2.id, $cloud3.id], color: "#ffffff", transparency: 0.1 } }
+  - { command: shape.insert, params: { preset: cloud, frame: { x: 600, y: 120, width: 150, height: 70 } }, as: cloud1 }
+  - { command: shape.insert, params: { preset: cloud, frame: { x: 80, y: 240, width: 110, height: 52 } }, as: cloud2 }
+  - { command: shape.insert, params: { preset: cloud, frame: { x: 470, y: 250, width: 90, height: 44 } }, as: cloud3 }
+  - { command: shape.fill, params: { ids: ["$cloud1.id", "$cloud2.id", "$cloud3.id"], color: { rgb: "#FFFFFF" }, opacity: 0.9 } }
   - { command: shape.line, params: { ids: [$cloud1.id, $cloud2.id, $cloud3.id], none: true } }
-  - { command: textBox.insert, params: { rect: [60, 56, 520, 24], text: "SPRING SALE  ·  THREE DAYS ONLY" }, as: kicker }
-  - { command: format.fontSize, params: { ids: [$kicker.id], size: 12 } }
+  - { command: textBox.insert, params: { frame: { x: 60, y: 56, width: 520, height: 24 }, text: "SPRING SALE  ·  THREE DAYS ONLY" }, as: kicker }
+  - { command: format.fontSize, params: { ids: [$kicker.id], fontSize: 12 } }
   - { command: format.bold, params: { ids: [$kicker.id] } }
-  - { command: format.spacing, params: { ids: [$kicker.id], pt: 2 } }
-  - { command: format.color, params: { ids: [$kicker.id], color: "#e2553f" } }
-  - { command: textBox.insert, params: { rect: [60, 84, 560, 130], text: "Fly to 40 cities\nfrom $79" }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Bricolage Grotesque } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 50 } }
+  - { command: format.spacing, params: { ids: [$kicker.id], spacing: 2 } }
+  - { command: format.color, params: { ids: ["$kicker.id"], color: { rgb: "#E2553F" } } }
+  - { command: textBox.insert, params: { frame: { x: 60, y: 84, width: 560, height: 130 }, text: "Fly to 40 cities\nfrom $79" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 50 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#0b3a5b" } }
-  - { command: format.lineSpacing, params: { ids: [$title.id], lines: 0.95 } }
-  - { command: textBox.insert, params: { rect: [60, 210, 420, 30], text: "One-way fares on every route out of Harbor City." }, as: sub }
-  - { command: format.fontSize, params: { ids: [$sub.id], size: 16 } }
-  - { command: format.color, params: { ids: [$sub.id], color: "#335c7a" } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#0B3A5B" } } }
+  - { command: format.lineSpacing, params: { ids: [$title.id], lineSpacing: 0.95 } }
+  - { command: textBox.insert, params: { frame: { x: 60, y: 210, width: 420, height: 30 }, text: "One-way fares on every route out of Harbor City." }, as: sub }
+  - { command: format.fontSize, params: { ids: [$sub.id], fontSize: 16 } }
+  - { command: format.color, params: { ids: ["$sub.id"], color: { rgb: "#335C7A" } } }
   # route: the same curve as two Arcs paths (each 0.25 of the slide wide)
   - { command: shape.freeform, params: { points: [[150, 420], [194, 382], [270, 369], [346, 382], [390, 420], [434, 382], [510, 369], [586, 382], [630, 420]], smooth: true }, as: trail }
-  - { command: shape.line, params: { ids: [$trail.id], color: "#0b3a5b", width: 2, dash: dash } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [142, 412, 16, 16] }, as: origin }
-  - { command: shape.fill, params: { ids: [$origin.id], color: "#0b3a5b" } }
-  - { command: shape.line, params: { ids: [$origin.id], color: "#ffffff", width: 3 } }
-  - { command: textBox.insert, params: { rect: [100, 440, 120, 22], text: Harbor City }, as: from }
-  - { command: shape.insert, params: { preset: teardrop, rect: [636, 366, 44, 44] }, as: pin }
-  - { command: shape.rotate, params: { ids: [$pin.id], deg: 135 } }
-  - { command: shape.fill, params: { ids: [$pin.id], color: "#e2553f" } }
+  - { command: shape.line, params: { ids: ["$trail.id"], color: { rgb: "#0B3A5B" }, width: 2, dash: "dash" } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 142, y: 412, width: 16, height: 16 } }, as: origin }
+  - { command: shape.fill, params: { ids: ["$origin.id"], color: { rgb: "#0B3A5B" } } }
+  - { command: shape.line, params: { ids: ["$origin.id"], color: { rgb: "#FFFFFF" }, width: 3 } }
+  - { command: textBox.insert, params: { frame: { x: 100, y: 440, width: 120, height: 22 }, text: "Harbor City" }, as: from }
+  - { command: shape.insert, params: { preset: teardrop, frame: { x: 636, y: 366, width: 44, height: 44 } }, as: pin }
+  - { command: shape.rotate, params: { ids: [$pin.id], rotation: 135 } }
+  - { command: shape.fill, params: { ids: ["$pin.id"], color: { rgb: "#E2553F" } } }
   - { command: shape.line, params: { ids: [$pin.id], none: true } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [651, 381, 14, 14] }, as: pinDot }
-  - { command: shape.fill, params: { ids: [$pinDot.id], color: "#ffffff" } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 651, y: 381, width: 14, height: 14 } }, as: pinDot }
+  - { command: shape.fill, params: { ids: ["$pinDot.id"], color: { rgb: "#FFFFFF" } } }
   - { command: shape.line, params: { ids: [$pinDot.id], none: true } }
-  - { command: textBox.insert, params: { rect: [598, 432, 120, 22], text: 40 destinations }, as: to }
-  - { command: format.fontSize, params: { ids: [$from.id, $to.id], size: 12 } }
+  - { command: textBox.insert, params: { frame: { x: 598, y: 432, width: 120, height: 22 }, text: "40 destinations" }, as: to }
+  - { command: format.fontSize, params: { ids: [$from.id, $to.id], fontSize: 12 } }
   - { command: format.bold, params: { ids: [$from.id, $to.id] } }
   - { command: format.align, params: { ids: [$from.id, $to.id], align: center } }
-  - { command: format.color, params: { ids: [$from.id, $to.id], color: "#0b3a5b" } }
+  - { command: format.color, params: { ids: ["$from.id", "$to.id"], color: { rgb: "#0B3A5B" } } }
   # the plane
   - { command: shape.freeform, params: { points: [[124, 404], [190, 384], [150, 412], [146, 428], [140, 410]], closed: true }, as: plane }
-  - { command: shape.fill, params: { ids: [$plane.id], color: "#ffffff" } }
-  - { command: shape.line, params: { ids: [$plane.id], color: "#0b3a5b", width: 1.5, join: round } }
-  - { command: shape.effects, params: { ids: [$plane.id], shadow: { color: "#0b3a5b", blur: 6, dist: 4, dir: 90 } } }
+  - { command: shape.fill, params: { ids: ["$plane.id"], color: { rgb: "#FFFFFF" } } }
+  - { command: shape.line, params: { ids: ["$plane.id"], color: { rgb: "#0B3A5B" }, width: 1.5, join: "round" } }
+  - { command: shape.effects, params: { ids: ["$plane.id"], shadow: { color: { rgb: "#0B3A5B" }, blur: 6, distance: 4, angle: 90 } } }
   - { command: shape.rename, params: { id: $plane.id, name: Paper plane } }
   # ticket card
-  - { command: shape.insert, params: { preset: roundRect, rect: [724, 300, 196, 170] }, as: ticket }
-  - { command: shape.fill, params: { ids: [$ticket.id], color: "#0b3a5b" } }
+  - { command: shape.insert, params: { preset: roundRect, frame: { x: 724, y: 300, width: 196, height: 170 } }, as: ticket }
+  - { command: shape.fill, params: { ids: ["$ticket.id"], color: { rgb: "#0B3A5B" } } }
   - { command: shape.line, params: { ids: [$ticket.id], none: true } }
   - { command: shape.adjust, params: { ids: [$ticket.id], index: 0, value: 8000 } }
-  - { command: textBox.insert, params: { rect: [742, 316, 168, 140], text: "Book by\n31 March\nCode SPRING79" }, as: tix }
-  - { command: format.color, params: { ids: [$tix.id], color: "#ffffff" } }
-  - { command: format.fontSize, params: { ids: [$tix.id], size: 14 } }
-  - { command: format.anchor, params: { ids: [$tix.id], anchor: middle } }
+  - { command: textBox.insert, params: { frame: { x: 742, y: 316, width: 168, height: 140 }, text: "Book by\n31 March\nCode SPRING79" }, as: tix }
+  - { command: format.color, params: { ids: ["$tix.id"], color: { rgb: "#FFFFFF" } } }
+  - { command: format.fontSize, params: { ids: [$tix.id], fontSize: 14 } }
+  - { command: format.verticalAlign, params: { ids: [$tix.id], verticalAlign: center } }
   - { command: text.edit, params: { id: $tix.id, at: [1, 0] } }
   - { command: text.select, params: { anchor: [1, 0], caret: [1, 8] } }
-  - { command: format.fontSize, params: { size: 28 } }
+  - { command: format.fontSize, params: { fontSize: 28 } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#ffd08a" } }
+  - { command: format.color, params: { color: { rgb: "#FFD08A" } } }
   - { command: text.exit, params: {} }
   # animations
   - { command: animation.add, params: { effect: fade, ids: [$title.id], start: withPrevious, duration: 700 } }
-  - { command: animation.add, params: { effect: arcs, class: path, option: right, ids: [$plane.id], start: onClick, duration: 1500 } }
-  - { command: animation.add, params: { effect: arcs, class: path, option: right, ids: [$plane.id], start: afterPrevious, duration: 1500 } }
-  - { command: animation.add, params: { effect: pulse, class: emphasis, ids: [$pin.id], start: afterPrevious, duration: 600 } }
-  - { command: animation.get, params: { slide: 0 }, as: anims }
+  - { command: animation.add, params: { effect: arcs, category: path, option: right, ids: [$plane.id], start: onClick, duration: 1500 } }
+  - { command: animation.add, params: { effect: arcs, category: path, option: right, ids: [$plane.id], start: afterPrevious, duration: 1500 } }
+  - { command: animation.add, params: { effect: pulse, category: emphasis, ids: [$pin.id], start: afterPrevious, duration: 600 } }
+  - { command: animation.get, params: {}, as: anims }
 expected:
   - actual: inspect
     values:
@@ -90,8 +90,8 @@ expected:
   - actual: results
     values:
       anims: { count: 4 }
-      anims.1: { class: path, effect: arcs, option: right, start: onClick, path: { matches: "^M 0 0 C" } }
-      anims.2: { class: path, effect: arcs, start: afterPrevious }
-      anims.3: { class: emphasis, effect: pulse }
+      anims.1: { category: path, effect: arcs, option: right, start: onClick, path: { matches: "^M 0 0 C" } }
+      anims.2: { category: path, effect: arcs, start: afterPrevious }
+      anims.3: { category: emphasis, effect: pulse }
 diagnostics: []
 since: "2026-11-09"

@@ -12,7 +12,7 @@ A three-level organisation chart, with a chief executive, three department heads
 | Document | [company-org-chart.pptx](company-org-chart.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.text.edit` |
-| Built by | `kition-slide`: 131 commands in 77 ms |
+| Built by | `kition-slide`: 131 commands in 212 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ the child. Each department keeps one colour from its head down to its teams.
 
 - `inspect.slides`: `{"count":1}`
 - `results.slide.shapes`: `{"count":22}`
-- `results.link.shape.geom`: `{"kind":"custom"}`
+- `results.link.shape.geometry`: `{"preset":{"exists":false},"paths":{"min":1}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -37,24 +37,24 @@ the child. Each department keeps one colour from its head down to its teams.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 30
-      - 600
-      - 46
+    frame:
+      x: 40
+      y: 30
+      width: 600
+      height: 46
     text: Leadership and teams
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -63,45 +63,48 @@ the child. Each department keeps one colour from its head down to its teams.
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 72
-      - 600
-      - 26
+    frame:
+      x: 40
+      y: 72
+      width: 600
+      height: 26
     text: Harbourline Freight · 52 people · as of the autumn reorganisation
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 128
-      - 200
-      - 66
+    frame:
+      x: 380
+      y: 128
+      width: 200
+      height: 66
     text: |-
       Ada Mensah
       Chief Executive
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: ceo
 - command: shape.fill
   params:
     ids:
       - $ceo.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: shape.line
   params:
     ids:
@@ -111,12 +114,13 @@ the child. Each department keeps one colour from its head down to its teams.
   params:
     ids:
       - $ceo.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $ceo.id
-    size: 12
+    fontSize: 12
 - command: text.edit
   params:
     id: $ceo.id
@@ -130,7 +134,7 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: text.exit
@@ -138,22 +142,23 @@ the child. Each department keeps one colour from its head down to its teams.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 75
-      - 248
-      - 200
-      - 66
+    frame:
+      x: 75
+      y: 248
+      width: 200
+      height: 66
     text: |-
       Leo Brandt
       VP Product
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: vp1
 - command: shape.fill
   params:
     ids:
       - $vp1.id
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
 - command: shape.line
   params:
     ids:
@@ -163,12 +168,13 @@ the child. Each department keeps one colour from its head down to its teams.
   params:
     ids:
       - $vp1.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $vp1.id
-    size: 12
+    fontSize: 12
 - command: text.edit
   params:
     id: $vp1.id
@@ -182,7 +188,7 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: text.exit
@@ -190,22 +196,23 @@ the child. Each department keeps one colour from its head down to its teams.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 248
-      - 200
-      - 66
+    frame:
+      x: 380
+      y: 248
+      width: 200
+      height: 66
     text: |-
       Sofia Herrera
       VP Operations
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: vp2
 - command: shape.fill
   params:
     ids:
       - $vp2.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: shape.line
   params:
     ids:
@@ -215,12 +222,13 @@ the child. Each department keeps one colour from its head down to its teams.
   params:
     ids:
       - $vp2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $vp2.id
-    size: 12
+    fontSize: 12
 - command: text.edit
   params:
     id: $vp2.id
@@ -234,7 +242,7 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: text.exit
@@ -242,22 +250,23 @@ the child. Each department keeps one colour from its head down to its teams.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 685
-      - 248
-      - 200
-      - 66
+    frame:
+      x: 685
+      y: 248
+      width: 200
+      height: 66
     text: |-
       Kenji Watanabe
       VP Revenue
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: vp3
 - command: shape.fill
   params:
     ids:
       - $vp3.id
-    color: "#be185d"
+    color:
+      rgb: "#BE185D"
 - command: shape.line
   params:
     ids:
@@ -267,12 +276,13 @@ the child. Each department keeps one colour from its head down to its teams.
   params:
     ids:
       - $vp3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $vp3.id
-    size: 12
+    fontSize: 12
 - command: text.edit
   params:
     id: $vp3.id
@@ -286,7 +296,7 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: text.exit
@@ -294,38 +304,41 @@ the child. Each department keeps one colour from its head down to its teams.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 29
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 29
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Design
       Mira Kowalski · 6
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t11
 - command: shape.fill
   params:
     ids:
       - $t11.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t11.id
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t11.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t11.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t11.id
@@ -339,49 +352,53 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 185
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 185
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Engineering
       Omar Haddad · 14
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t12
 - command: shape.fill
   params:
     ids:
       - $t12.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t12.id
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t12.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t12.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t12.id
@@ -395,49 +412,53 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 334
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 334
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Logistics
       Ines Duarte · 9
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t21
 - command: shape.fill
   params:
     ids:
       - $t21.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t21.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t21.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t21.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t21.id
@@ -451,49 +472,53 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 490
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 490
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Support
       Femi Adeyemi · 7
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t22
 - command: shape.fill
   params:
     ids:
       - $t22.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t22.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t22.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t22.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t22.id
@@ -507,49 +532,53 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 639
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 639
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Sales
       Hana Novak · 8
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t31
 - command: shape.fill
   params:
     ids:
       - $t31.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t31.id
-    color: "#be185d"
+    color:
+      rgb: "#BE185D"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t31.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t31.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t31.id
@@ -563,49 +592,53 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#be185d"
+    color:
+      rgb: "#BE185D"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 795
-      - 378
-      - 136
-      - 60
+    frame:
+      x: 795
+      y: 378
+      width: 136
+      height: 60
     text: |-
       Marketing
       Ruth Calloway · 5
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: t32
 - command: shape.fill
   params:
     ids:
       - $t32.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $t32.id
-    color: "#be185d"
+    color:
+      rgb: "#BE185D"
     width: 1.5
 - command: format.color
   params:
     ids:
       - $t32.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.fontSize
   params:
     ids:
       - $t32.id
-    size: 11
+    fontSize: 11
 - command: text.edit
   params:
     id: $t32.id
@@ -619,12 +652,13 @@ the child. Each department keeps one colour from its head down to its teams.
       - 0
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#be185d"
+    color:
+      rgb: "#BE185D"
 - command: text.exit
   params: {}
 - command: shape.freeform
@@ -747,7 +781,8 @@ the child. Each department keeps one colour from its head down to its teams.
       - $c_t22.id
       - $c_t31.id
       - $c_t32.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
     width: 1.5
     join: round
 - command: arrange.sendToBack
@@ -764,23 +799,24 @@ the child. Each department keeps one colour from its head down to its teams.
       - $c_t32.id
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 480
-      - 880
-      - 24
+    frame:
+      x: 40
+      y: 480
+      width: 880
+      height: 24
     text: Team boxes show the team lead and headcount.
   as: foot
 - command: format.fontSize
   params:
     ids:
       - $foot.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $foot.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: shape.inspect
   params:
     id: $c_t32.id

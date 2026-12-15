@@ -12,7 +12,7 @@ A pitch-deck comparison slide with a radar chart of the product against a legacy
 | Document | [why-we-win-radar.pptx](why-we-win-radar.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.format.paragraph` |
-| Built by | `kition-slide`: 39 commands in 65 ms |
+| Built by | `kition-slide`: 39 commands in 136 ms |
 
 ## About
 
@@ -23,8 +23,9 @@ alternatives sit quietly behind it; the left column turns the chart into three s
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"kind":"radar","series":{"count":3},"categories":{"count":6}}`
-- `results.c.shape.kind.series.0.name`: `"Brightloop"`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"radar","series":{"count":3},"categories":{"count":6}}`
+- `results.c.shape.chart.series.0.name`: `"Brightloop"`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -37,9 +38,12 @@ alternatives sit quietly behind it; the left column turns the chart into three s
 - command: theme.colors
   params:
     colors:
-      accent1: "#0891b2"
-      accent2: "#a8a29e"
-      accent3: "#e7a33e"
+      accent1:
+        rgb: "#0891B2"
+      accent2:
+        rgb: "#A8A29E"
+      accent3:
+        rgb: "#E7A33E"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -47,24 +51,24 @@ alternatives sit quietly behind it; the left column turns the chart into three s
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fafaf9"
+    color:
+      rgb: "#FAFAF9"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 44
-      - 360
-      - 22
+    frame:
+      x: 48
+      y: 44
+      width: 360
+      height: 22
     text: WHY TEAMS SWITCH
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -73,31 +77,32 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params:
     ids:
       - $eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 68
-      - 380
-      - 100
+    frame:
+      x: 48
+      y: 68
+      width: 380
+      height: 100
     text: Wider on every spoke that buyers rank first
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -106,14 +111,15 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params:
     ids:
       - $title.id
-    color: "#1c1917"
+    color:
+      rgb: "#1C1917"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 196
-      - 360
-      - 300
+    frame:
+      x: 48
+      y: 196
+      width: 360
+      height: 300
     text: |-
       Live in a day
       Import the old schedule and go; no consultant, no six-week rollout.
@@ -126,12 +132,13 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params:
     ids:
       - $body.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $body.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: format.paragraph
   params:
     ids:
@@ -153,10 +160,11 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params: {}
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: text.selectParagraph
   params:
     at:
@@ -166,10 +174,11 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params: {}
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: text.selectParagraph
   params:
     at:
@@ -179,42 +188,45 @@ alternatives sit quietly behind it; the left column turns the chart into three s
   params: {}
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 448
-      - 40
-      - 480
-      - 464
-    adj:
-      - 4000
+    frame:
+      x: 448
+      y: 40
+      width: 480
+      height: 464
+    adjust:
+      adj: 4000
   as: card
 - command: shape.fill
   params:
     ids:
       - $card.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $card.id
-    color: "#e7e5e4"
+    color:
+      rgb: "#E7E5E4"
     width: 1
 - command: chart.insert
   params:
-    type: radar
-    rect:
-      - 460
-      - 52
-      - 456
-      - 440
+    kind: radar
+    frame:
+      x: 460
+      y: 52
+      width: 456
+      height: 440
     categories:
       - Setup time
       - Price
@@ -252,7 +264,7 @@ alternatives sit quietly behind it; the left column turns the chart into three s
 - command: chart.options
   params:
     id: $chart.id
-    legend: b
+    legend: bottom
     dataLabels: false
 - command: shape.inspect
   params:

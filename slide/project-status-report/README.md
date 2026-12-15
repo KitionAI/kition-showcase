@@ -12,7 +12,7 @@ A programme status slide with a red-amber-green summary strip and a six-workstre
 | Document | [project-status-report.pptx](project-status-report.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 99 commands in 246 ms |
+| Built by | `kition-slide`: 99 commands in 666 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ take the state's tint and text colour, so the one red row is found before anythi
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.state`: `{"rows":7,"cols":5}`
+- `results.state`: `{"rows":7,"columns":5}`
 - `results.slide.shapes`: `{"any":{"kind":"table","table":{"cells":{"contains":["Reporting dashboards","A. Kaur","Off track","Rebuild sales cube","Dec 12"]}}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -37,21 +37,20 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 28
-      - 620
-      - 44
+    frame:
+      x: 40
+      y: 28
+      width: 620
+      height: 44
     text: ERP replacement · week 46 status
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -60,74 +59,79 @@ take the state's tint and text colour, so the one red row is found before anythi
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 68
-      - 620
-      - 24
+    frame:
+      x: 40
+      y: 68
+      width: 620
+      height: 24
     text: Steering committee, 13 November · go-live stays 2 February
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 40
-      - 108
-      - 284
-      - 70
-    adj:
-      - 10000
+    frame:
+      x: 40
+      y: 108
+      width: 284
+      height: 70
+    adjust:
+      adj: 10000
   as: g
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 338
-      - 108
-      - 284
-      - 70
-    adj:
-      - 10000
+    frame:
+      x: 338
+      y: 108
+      width: 284
+      height: 70
+    adjust:
+      adj: 10000
   as: y
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 636
-      - 108
-      - 284
-      - 70
-    adj:
-      - 10000
+    frame:
+      x: 636
+      y: 108
+      width: 284
+      height: 70
+    adjust:
+      adj: 10000
   as: r
 - command: shape.fill
   params:
     ids:
       - $g.id
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: shape.fill
   params:
     ids:
       - $y.id
-    color: "#fef3c7"
+    color:
+      rgb: "#FEF3C7"
 - command: shape.fill
   params:
     ids:
       - $r.id
-    color: "#fee2e2"
+    color:
+      rgb: "#FEE2E2"
 - command: shape.line
   params:
     ids:
@@ -137,45 +141,45 @@ take the state's tint and text colour, so the one red row is found before anythi
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 116
-      - 260
-      - 54
+    frame:
+      x: 56
+      y: 116
+      width: 260
+      height: 54
     text: 3  on track
   as: gt
 - command: textBox.insert
   params:
-    rect:
-      - 354
-      - 116
-      - 260
-      - 54
+    frame:
+      x: 354
+      y: 116
+      width: 260
+      height: 54
     text: 1  at risk · vendor access
   as: yt
 - command: textBox.insert
   params:
-    rect:
-      - 652
-      - 116
-      - 260
-      - 54
+    frame:
+      x: 652
+      y: 116
+      width: 260
+      height: 54
     text: 1  off track · sales cube
   as: rt
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $gt.id
       - $yt.id
       - $rt.id
-    anchor: middle
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $gt.id
       - $yt.id
       - $rt.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -186,17 +190,20 @@ take the state's tint and text colour, so the one red row is found before anythi
   params:
     ids:
       - $gt.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     ids:
       - $yt.id
-    color: "#92400e"
+    color:
+      rgb: "#92400E"
 - command: format.color
   params:
     ids:
       - $rt.id
-    color: "#991b1b"
+    color:
+      rgb: "#991B1B"
 - command: text.edit
   params:
     id: $gt.id
@@ -213,7 +220,7 @@ take the state's tint and text colour, so the one red row is found before anythi
       - 1
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.edit
   params:
     id: $yt.id
@@ -230,7 +237,7 @@ take the state's tint and text colour, so the one red row is found before anythi
       - 1
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.edit
   params:
     id: $rt.id
@@ -247,18 +254,18 @@ take the state's tint and text colour, so the one red row is found before anythi
       - 1
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.exit
   params: {}
 - command: table.insert
   params:
     rows: 7
-    cols: 5
-    rect:
-      - 40
-      - 196
-      - 880
-      - 300
+    columns: 5
+    frame:
+      x: 40
+      y: 196
+      width: 880
+      height: 300
     data:
       - - Workstream
         - Owner
@@ -303,41 +310,42 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFormat
   params:
     id: $tb.id
-    anchor: center
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $tb.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $tb.id
-    color: "#1e293b"
+    color:
+      rgb: "#1E293B"
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 0
+    column: 0
     width: 260
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 1
+    column: 1
     width: 160
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 2
+    column: 2
     width: 140
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 3
+    column: 3
     width: 220
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 4
+    column: 4
     width: 100
 - command: table.rowHeight
   params:
@@ -386,15 +394,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#1e293b"
+    fill:
+      color:
+        rgb: "#1E293B"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -417,7 +428,8 @@ take the state's tint and text colour, so the one red row is found before anythi
       - 1
 - command: format.color
   params:
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -454,15 +466,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -475,15 +490,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#fef3c7"
+    fill:
+      color:
+        rgb: "#FEF3C7"
 - command: format.color
   params:
-    color: "#92400e"
+    color:
+      rgb: "#92400E"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -496,15 +514,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -517,15 +538,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#fee2e2"
+    fill:
+      color:
+        rgb: "#FEE2E2"
 - command: format.color
   params:
-    color: "#991b1b"
+    color:
+      rgb: "#991B1B"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -538,15 +562,18 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -559,20 +586,24 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#f1f5f9"
+    fill:
+      color:
+        rgb: "#F1F5F9"
 - command: format.color
   params:
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.bold
   params: {}
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.border
   params:
     id: $tb.id
-    edges: insideH
-    color: "#e2e8f0"
+    edges: insideHorizontal
+    color:
+      rgb: "#E2E8F0"
     width: 1
     from:
       - 1
@@ -584,7 +615,8 @@ take the state's tint and text colour, so the one red row is found before anythi
   params:
     id: $tb.id
     edges: bottom
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
     width: 1
     from:
       - 6
@@ -595,8 +627,9 @@ take the state's tint and text colour, so the one red row is found before anythi
 - command: table.border
   params:
     id: $tb.id
-    edges: insideV
-    color: "#ffffff"
+    edges: insideVertical
+    color:
+      rgb: "#FFFFFF"
     width: 3
     from:
       - 1

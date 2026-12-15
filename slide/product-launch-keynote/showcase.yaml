@@ -18,50 +18,50 @@ steps:
   - { command: slide.inspect, params: { index: 0 }, as: opener }
   - { command: text.set, params: { id: $opener.shapes.0.id, text: "Light that follows your day." } }
   - { command: text.set, params: { id: $opener.shapes.1.id, text: "Fernwood Halo adjusts its warmth from sunrise to midnight, all on its own." } }
-  - { command: shape.setBounds, params: { ids: [$opener.shapes.0.id], x: 64, y: 150, w: 470, h: 150 } }
-  - { command: shape.setBounds, params: { ids: [$opener.shapes.1.id], x: 64, y: 304, w: 420, h: 60 } }
+  - { command: shape.setFrame, params: { frame: { x: 64, y: 150, width: 470, height: 150 }, ids: [$opener.shapes.0.id] } }
+  - { command: shape.setFrame, params: { frame: { x: 64, y: 304, width: 420, height: 60 }, ids: [$opener.shapes.1.id] } }
   - { command: format.align, params: { ids: [$opener.shapes.0.id, $opener.shapes.1.id], align: left } }
-  - { command: format.anchor, params: { ids: [$opener.shapes.0.id], anchor: bottom } }
-  - { command: format.anchor, params: { ids: [$opener.shapes.1.id], anchor: top } }
-  - { command: format.fontSize, params: { ids: [$opener.shapes.0.id], size: 50 } }
+  - { command: format.verticalAlign, params: { ids: [$opener.shapes.0.id], verticalAlign: bottom } }
+  - { command: format.verticalAlign, params: { ids: [$opener.shapes.1.id], verticalAlign: top } }
+  - { command: format.fontSize, params: { ids: [$opener.shapes.0.id], fontSize: 50 } }
   - { command: format.bold, params: { ids: [$opener.shapes.0.id], on: true } }
-  - { command: format.lineSpacing, params: { ids: [$opener.shapes.0.id], lines: 0.95 } }
-  - { command: format.fontSize, params: { ids: [$opener.shapes.1.id], size: 16 } }
-  - { command: format.color, params: { ids: [$opener.shapes.1.id], color: "#a5b0c8" } }
-  - { command: textBox.insert, params: { rect: [64, 112, 420, 24], text: "LAUNCH EVENT  ·  12 MARCH 2027  ·  LIVE" }, as: kicker }
-  - { command: format.fontSize, params: { ids: [$kicker.id], size: 12 } }
+  - { command: format.lineSpacing, params: { ids: [$opener.shapes.0.id], lineSpacing: 0.95 } }
+  - { command: format.fontSize, params: { ids: [$opener.shapes.1.id], fontSize: 16 } }
+  - { command: format.color, params: { ids: ["$opener.shapes.1.id"], color: { rgb: "#A5B0C8" } } }
+  - { command: textBox.insert, params: { frame: { x: 64, y: 112, width: 420, height: 24 }, text: "LAUNCH EVENT  ·  12 MARCH 2027  ·  LIVE" }, as: kicker }
+  - { command: format.fontSize, params: { ids: [$kicker.id], fontSize: 12 } }
   - { command: format.bold, params: { ids: [$kicker.id] } }
-  - { command: format.spacing, params: { ids: [$kicker.id], pt: 2 } }
-  - { command: format.color, params: { ids: [$kicker.id], color: accent2 } }
-  - { command: shape.insert, params: { preset: roundRect, rect: [64, 392, 210, 46], text: "Watch the livestream  →" }, as: cta }
+  - { command: format.spacing, params: { ids: [$kicker.id], spacing: 2 } }
+  - { command: format.color, params: { ids: [$kicker.id], color: { theme: accent2 } } }
+  - { command: shape.insert, params: { preset: "roundRect", frame: { x: 64, y: 392, width: 210, height: 46 }, text: "Watch the livestream  →" }, as: cta }
   - { command: shape.adjust, params: { ids: [$cta.id], index: 0, value: 50000 } }
-  - { command: shape.fill, params: { ids: [$cta.id], color: accent1 } }
+  - { command: shape.fill, params: { ids: [$cta.id], color: { theme: accent1 } } }
   - { command: shape.line, params: { ids: [$cta.id], none: true } }
-  - { command: format.fontSize, params: { ids: [$cta.id], size: 14 } }
+  - { command: format.fontSize, params: { ids: [$cta.id], fontSize: 14 } }
   - { command: format.bold, params: { ids: [$cta.id] } }
-  - { command: format.color, params: { ids: [$cta.id], color: "#ffffff" } }
-  - { command: textBox.insert, params: { rect: [292, 403, 240, 24], text: "fernwood.example/halo" }, as: url }
-  - { command: format.fontSize, params: { ids: [$url.id], size: 13 } }
-  - { command: format.color, params: { ids: [$url.id], color: "#7d879c" } }
+  - { command: format.color, params: { ids: ["$cta.id"], color: { rgb: "#FFFFFF" } } }
+  - { command: textBox.insert, params: { frame: { x: 292, y: 403, width: 240, height: 24 }, text: "fernwood.example/halo" }, as: url }
+  - { command: format.fontSize, params: { ids: [$url.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$url.id"], color: { rgb: "#7D879C" } } }
   # the product: a glowing ring
-  - { command: shape.insert, params: { preset: ellipse, rect: [560, 70, 400, 400] }, as: halo }
-  - { command: shape.fill, params: { ids: [$halo.id], gradient: { stops: [[0, "#7C5CFF"], [0.35, "#3a2b8f"], [0.7, "#121826"]], kind: radial } } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 560, y: 70, width: 400, height: 400 } }, as: halo }
+  - { command: shape.fill, params: { ids: ["$halo.id"], gradient: { stops: [{ position: 0, color: { rgb: "#7C5CFF" } }, { position: 0.35, color: { rgb: "#3A2B8F" } }, { position: 0.7, color: { rgb: "#121826" } }], path: "circle" } } }
   - { command: shape.line, params: { ids: [$halo.id], none: true } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [650, 160, 220, 220] }, as: ring }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 650, y: 160, width: 220, height: 220 } }, as: ring }
   - { command: shape.fill, params: { ids: [$ring.id], none: true } }
-  - { command: shape.line, params: { ids: [$ring.id], color: "#FF6B9A", width: 16 } }
-  - { command: shape.effects, params: { ids: [$ring.id], glow: { color: "#FF6B9A", radius: 14 } } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [690, 200, 140, 140] }, as: inner }
+  - { command: shape.line, params: { ids: ["$ring.id"], color: { rgb: "#FF6B9A" }, width: 16 } }
+  - { command: shape.effects, params: { ids: ["$ring.id"], glow: { color: { rgb: "#FF6B9A" }, size: 14 } } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 690, y: 200, width: 140, height: 140 } }, as: inner }
   - { command: shape.fill, params: { ids: [$inner.id], none: true } }
-  - { command: shape.line, params: { ids: [$inner.id], color: "#FFC53D", width: 2 } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [740, 250, 40, 40] }, as: dot }
-  - { command: shape.fill, params: { ids: [$dot.id], color: "#FFC53D" } }
+  - { command: shape.line, params: { ids: ["$inner.id"], color: { rgb: "#FFC53D" }, width: 2 } }
+  - { command: shape.insert, params: { preset: ellipse, frame: { x: 740, y: 250, width: 40, height: 40 } }, as: dot }
+  - { command: shape.fill, params: { ids: ["$dot.id"], color: { rgb: "#FFC53D" } } }
   - { command: shape.line, params: { ids: [$dot.id], none: true } }
-  - { command: shape.effects, params: { ids: [$dot.id], glow: { color: "#FFC53D", radius: 12 } } }
-  - { command: textBox.insert, params: { rect: [640, 470, 240, 22], text: "2700 K  ·  4000 K  ·  6500 K" }, as: temps }
-  - { command: format.fontSize, params: { ids: [$temps.id], size: 11 } }
+  - { command: shape.effects, params: { ids: ["$dot.id"], glow: { color: { rgb: "#FFC53D" }, size: 12 } } }
+  - { command: textBox.insert, params: { frame: { x: 640, y: 470, width: 240, height: 22 }, text: "2700 K  ·  4000 K  ·  6500 K" }, as: temps }
+  - { command: format.fontSize, params: { ids: [$temps.id], fontSize: 11 } }
   - { command: format.align, params: { ids: [$temps.id], align: center } }
-  - { command: format.color, params: { ids: [$temps.id], color: "#7d879c" } }
+  - { command: format.color, params: { ids: ["$temps.id"], color: { rgb: "#7D879C" } } }
   # slide 2: running order
   - { command: slide.new, params: { layout: titleOnly } }
   - { command: slide.inspect, params: { index: 1 }, as: order }
@@ -70,8 +70,8 @@ steps:
   - command: table.insert
     params:
       rows: 5
-      cols: 3
-      rect: [60, 150, 840, 300]
+      columns: 3
+      frame: { x: 60, y: 150, width: 840, height: 300 }
       data:
         - [Time, Session, Host]
         - ["18:00", Doors open and demo tables, Product team]
@@ -79,17 +79,18 @@ steps:
         - ["19:10", Design deep dive, Industrial design lead]
         - ["19:40", Questions and first orders, Everyone]
     as: table
-  - { command: table.style, params: { id: $table.id, style: medium2-accent1 } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#1E2638", cells: [[1, 0], [1, 1], [1, 2], [3, 0], [3, 1], [3, 2]] } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#262f45", cells: [[2, 0], [2, 1], [2, 2], [4, 0], [4, 1], [4, 2]] } }
-  - { command: table.border, params: { id: $table.id, edges: all, color: "#121826", width: 1.5 } }
-  - { command: table.cellFormat, params: { id: $table.id, anchor: center, margins: [14, 14, 6, 6] } }
-  - { command: format.color, params: { ids: [$table.id], color: "#e5e9f2" } }
-  - { command: format.fontSize, params: { ids: [$table.id], size: 16 } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 0, width: 140 } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 1, width: 440 } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 2, width: 260 } }
-  - { command: transition.set, params: { kind: fade, index: 1, duration: 700 } }
+  - { command: table.style, params: { id: $table.id, style: medium2Accent1 } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#1E2638" } }, cells: [[1, 0], [1, 1], [1, 2], [3, 0], [3, 1], [3, 2]] } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#262F45" } }, cells: [[2, 0], [2, 1], [2, 2], [4, 0], [4, 1], [4, 2]] } }
+  - { command: table.border, params: { id: "$table.id", edges: "all", color: { rgb: "#121826" }, width: 1.5 } }
+  - { command: table.cellFormat, params: { id: $table.id, verticalAlign: center, insets: { left: 14, right: 14, top: 6, bottom: 6 } } }
+  - { command: format.color, params: { ids: ["$table.id"], color: { rgb: "#E5E9F2" } } }
+  - { command: format.fontSize, params: { ids: [$table.id], fontSize: 16 } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 0, width: 140 } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 1, width: 440 } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 2, width: 260 } }
+  - { command: file.inspect, params: {}, as: slideIds }
+  - { command: transition.set, params: { kind: fade, ids: [$slideIds.slides.1.id], duration: 700 } }
   - { command: file.inspect, params: {}, as: deck }
 expected:
   - actual: inspect
@@ -99,7 +100,7 @@ expected:
     values:
       deck.theme: Nocturne
       deck.fonts: { major: Bricolage Grotesque, minor: Inter }
-      opener.layout: Title Slide
+      opener.layout: title
       deck.slides.1.transition: fade
 diagnostics: []
 since: "2026-11-09"

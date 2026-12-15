@@ -12,7 +12,7 @@ A four-quarter product roadmap with tinted swimlanes for platform, mobile and in
 | Document | [product-roadmap-timeline.pptx](product-roadmap-timeline.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.arrange.objects` |
-| Built by | `kition-slide`: 73 commands in 86 ms |
+| Built by | `kition-slide`: 73 commands in 242 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.slide.shapes`: `{"any":{"preset":"homePlate","text":"Open API v2","fill":"#B45309"}}`
+- `results.slide.shapes`: `{"any":{"geometry":{"preset":"homePlate"},"text":"Open API v2","fill":{"color":{"rgb":"#B45309"}}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,21 +40,20 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 34
-      - 560
-      - 50
+    frame:
+      x: 56
+      y: 34
+      width: 560
+      height: 50
     text: Product roadmap 2027
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 32
+    fontSize: 32
 - command: format.bold
   params:
     ids:
@@ -63,60 +62,62 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 80
-      - 600
-      - 26
+    frame:
+      x: 56
+      y: 80
+      width: 600
+      height: 26
     text: Three teams, nine bets. Dates are quarters, not promises.
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: textBox.insert
   params:
-    rect:
-      - 200
-      - 124
-      - 180
-      - 24
+    frame:
+      x: 200
+      y: 124
+      width: 180
+      height: 24
     text: Q1 2027
   as: q0
 - command: textBox.insert
   params:
-    rect:
-      - 380
-      - 124
-      - 180
-      - 24
+    frame:
+      x: 380
+      y: 124
+      width: 180
+      height: 24
     text: Q2 2027
   as: q1
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 124
-      - 180
-      - 24
+    frame:
+      x: 560
+      y: 124
+      width: 180
+      height: 24
     text: Q3 2027
   as: q2
 - command: textBox.insert
   params:
-    rect:
-      - 740
-      - 124
-      - 180
-      - 24
+    frame:
+      x: 740
+      y: 124
+      width: 180
+      height: 24
     text: Q4 2027
   as: q3
 - command: format.fontSize
@@ -126,7 +127,7 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $q1.id
       - $q2.id
       - $q3.id
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     ids:
@@ -141,7 +142,8 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $q1.id
       - $q2.id
       - $q3.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.align
   params:
     ids:
@@ -180,24 +182,26 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $g1.id
       - $g2.id
       - $g3.id
-    color: "#e2e8f0"
+    color:
+      rgb: "#E2E8F0"
     width: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 156
-      - 864
-      - 106
-    adj:
-      - 6000
+    frame:
+      x: 56
+      y: 156
+      width: 864
+      height: 106
+    adjust:
+      adj: 6000
   as: lane0
 - command: shape.fill
   params:
     ids:
       - $lane0.id
-    color: "#eef2ff"
+    color:
+      rgb: "#EEF2FF"
 - command: shape.line
   params:
     ids:
@@ -209,18 +213,18 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $lane0.id
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 170
-      - 130
-      - 30
+    frame:
+      x: 70
+      y: 170
+      width: 130
+      height: 30
     text: Platform
   as: ln0
 - command: format.fontSize
   params:
     ids:
       - $ln0.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -229,25 +233,26 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $ln0.id
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 204
-      - 170
-      - 298
-      - 34
+    frame:
+      x: 204
+      y: 170
+      width: 298
+      height: 34
     text: Usage-based billing
   as: b00
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 528
-      - 214
-      - 388
-      - 34
+    frame:
+      x: 528
+      y: 214
+      width: 388
+      height: 34
     text: Multi-region hosting
   as: b01
 - command: shape.fill
@@ -255,23 +260,25 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
     ids:
       - $b00.id
       - $b01.id
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 270
-      - 864
-      - 106
-    adj:
-      - 6000
+    frame:
+      x: 56
+      y: 270
+      width: 864
+      height: 106
+    adjust:
+      adj: 6000
   as: lane1
 - command: shape.fill
   params:
     ids:
       - $lane1.id
-    color: "#f0fdfa"
+    color:
+      rgb: "#F0FDFA"
 - command: shape.line
   params:
     ids:
@@ -283,18 +290,18 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $lane1.id
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 284
-      - 130
-      - 30
+    frame:
+      x: 70
+      y: 284
+      width: 130
+      height: 30
     text: Mobile
   as: ln1
 - command: format.fontSize
   params:
     ids:
       - $ln1.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -303,35 +310,36 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $ln1.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 222
-      - 284
-      - 190
-      - 34
+    frame:
+      x: 222
+      y: 284
+      width: 190
+      height: 34
     text: Offline mode
   as: b10
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 438
-      - 328
-      - 208
-      - 34
+    frame:
+      x: 438
+      y: 328
+      width: 208
+      height: 34
     text: Tablet layout
   as: b11
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 672
-      - 284
-      - 244
-      - 34
+    frame:
+      x: 672
+      y: 284
+      width: 244
+      height: 34
     text: Field photo capture
   as: b12
 - command: shape.fill
@@ -340,23 +348,25 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $b10.id
       - $b11.id
       - $b12.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 56
-      - 384
-      - 864
-      - 106
-    adj:
-      - 6000
+    frame:
+      x: 56
+      y: 384
+      width: 864
+      height: 106
+    adjust:
+      adj: 6000
   as: lane2
 - command: shape.fill
   params:
     ids:
       - $lane2.id
-    color: "#fffbeb"
+    color:
+      rgb: "#FFFBEB"
 - command: shape.line
   params:
     ids:
@@ -368,18 +378,18 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $lane2.id
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 398
-      - 130
-      - 30
+    frame:
+      x: 70
+      y: 398
+      width: 130
+      height: 30
     text: Integrations
   as: ln2
 - command: format.fontSize
   params:
     ids:
       - $ln2.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -388,35 +398,36 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $ln2.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 204
-      - 398
-      - 172
-      - 34
+    frame:
+      x: 204
+      y: 398
+      width: 172
+      height: 34
     text: Accounting sync
   as: b20
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 402
-      - 442
-      - 316
-      - 34
+    frame:
+      x: 402
+      y: 442
+      width: 316
+      height: 34
     text: Open API v2
   as: b21
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 744
-      - 398
-      - 172
-      - 34
+    frame:
+      x: 744
+      y: 398
+      width: 172
+      height: 34
     text: Partner marketplace
   as: b22
 - command: shape.fill
@@ -425,7 +436,8 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $b20.id
       - $b21.id
       - $b22.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.line
   params:
     ids:
@@ -449,7 +461,7 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $b20.id
       - $b21.id
       - $b22.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -472,7 +484,8 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $b20.id
       - $b21.id
       - $b22.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.align
   params:
     ids:
@@ -485,7 +498,7 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
       - $b21.id
       - $b22.id
     align: left
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b00.id
@@ -509,7 +522,8 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $today.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
     width: 2
     dash: dash
 - command: arrange.reorder
@@ -519,20 +533,21 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 272
-      - 498
-      - 54
-      - 20
+    frame:
+      x: 272
+      y: 498
+      width: 54
+      height: 20
     text: Today
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: todayl
 - command: shape.fill
   params:
     ids:
       - $todayl.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: shape.line
   params:
     ids:
@@ -542,7 +557,7 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $todayl.id
-    size: 10
+    fontSize: 10
 - command: format.bold
   params:
     ids:
@@ -551,8 +566,9 @@ marker are freeform lines; the lanes are sent to the back so the bars sit on the
   params:
     ids:
       - $todayl.id
-    color: "#ffffff"
-- command: format.margins
+    color:
+      rgb: "#FFFFFF"
+- command: format.insets
   params:
     ids:
       - $todayl.id

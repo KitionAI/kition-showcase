@@ -12,7 +12,7 @@ A dark quarterly OKR check-in with three objective cards, nine key results as pr
 | Document | [okr-progress-dashboard.pptx](okr-progress-dashboard.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.design.themes` |
-| Built by | `kition-slide`: 122 commands in 138 ms |
+| Built by | `kition-slide`: 122 commands in 341 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.slide.background`: `"#0B1120"`
-- `results.slide.shapes`: `{"count":51,"any":{"text":"At risk","fill":"#FDE68A"}}`
+- `results.slide.background`: `{"color":{"rgb":"#0B1120"}}`
+- `results.slide.shapes`: `{"count":51,"any":{"text":"At risk","fill":{"color":{"rgb":"#FDE68A"}}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -41,29 +41,29 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#0b1120"
+    color:
+      rgb: "#0B1120"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 30
-      - 600
-      - 46
+    frame:
+      x: 40
+      y: 30
+      width: 600
+      height: 46
     text: Q4 OKRs · week 6 check-in
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -72,33 +72,35 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $title.id
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 74
-      - 600
-      - 24
+    frame:
+      x: 40
+      y: 74
+      width: 600
+      height: 24
     text: Product and engineering · scores are share of target reached
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: textBox.insert
   params:
-    rect:
-      - 640
-      - 36
-      - 280
-      - 60
+    frame:
+      x: 640
+      y: 36
+      width: 280
+      height: 60
     text: |-
       63%
       overall progress
@@ -112,12 +114,13 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $overall.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $overall.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: text.edit
   params:
     id: $overall.id
@@ -131,118 +134,123 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - 0
 - command: format.fontSize
   params:
-    size: 28
+    fontSize: 28
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 40
-      - 118
-      - 284
-      - 388
-    adj:
-      - 4000
+    frame:
+      x: 40
+      y: 118
+      width: 284
+      height: 388
+    adjust:
+      adj: 4000
   as: card0
 - command: textBox.insert
   params:
-    rect:
-      - 58
-      - 136
-      - 80
-      - 24
+    frame:
+      x: 58
+      y: 136
+      width: 80
+      height: 24
     text: O1
   as: code0
 - command: format.color
   params:
     ids:
       - $code0.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 228
-      - 138
-      - 78
-      - 22
+    frame:
+      x: 228
+      y: 138
+      width: 78
+      height: 22
     text: On track
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: st0
 - command: shape.fill
   params:
     ids:
       - $st0.id
-    color: "#bbf7d0"
+    color:
+      rgb: "#BBF7D0"
 - command: format.color
   params:
     ids:
       - $st0.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: textBox.insert
   params:
-    rect:
-      - 58
-      - 166
-      - 250
-      - 60
+    frame:
+      x: 58
+      y: 166
+      width: 250
+      height: 60
     text: Make onboarding effortless
   as: head0
 - command: textBox.insert
   params:
-    rect:
-      - 58
-      - 246
-      - 200
-      - 44
+    frame:
+      x: 58
+      y: 246
+      width: 200
+      height: 44
     text: Time to first value under 10 minutes
   as: kr00
 - command: textBox.insert
   params:
-    rect:
-      - 246
-      - 246
-      - 60
-      - 24
+    frame:
+      x: 246
+      y: 246
+      width: 60
+      height: 24
     text: 80%
   as: pc00
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 298
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 298
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr00
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 298
-      - 186
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 298
+      width: 186
+      height: 8
+    adjust:
+      adj: 50000
   as: bar00
 - command: shape.fill
   params:
     ids:
       - $bar00.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: shape.line
   params:
     ids:
@@ -252,52 +260,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc00.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: textBox.insert
   params:
-    rect:
-      - 58
-      - 330
-      - 200
-      - 44
+    frame:
+      x: 58
+      y: 330
+      width: 200
+      height: 44
     text: Activation rate from 41% to 55%
   as: kr01
 - command: textBox.insert
   params:
-    rect:
-      - 246
-      - 330
-      - 60
-      - 24
+    frame:
+      x: 246
+      y: 330
+      width: 60
+      height: 24
     text: 64%
   as: pc01
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 382
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 382
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr01
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 382
-      - 148
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 382
+      width: 148
+      height: 8
+    adjust:
+      adj: 50000
   as: bar01
 - command: shape.fill
   params:
     ids:
       - $bar01.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: shape.line
   params:
     ids:
@@ -307,52 +317,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc01.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: textBox.insert
   params:
-    rect:
-      - 58
-      - 414
-      - 200
-      - 44
+    frame:
+      x: 58
+      y: 414
+      width: 200
+      height: 44
     text: Support tickets per new account down 30%
   as: kr02
 - command: textBox.insert
   params:
-    rect:
-      - 246
-      - 414
-      - 60
-      - 24
+    frame:
+      x: 246
+      y: 414
+      width: 60
+      height: 24
     text: 45%
   as: pc02
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 466
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 466
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr02
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 66
-      - 466
-      - 104
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 66
+      y: 466
+      width: 104
+      height: 8
+    adjust:
+      adj: 50000
   as: bar02
 - command: shape.fill
   params:
     ids:
       - $bar02.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: shape.line
   params:
     ids:
@@ -362,108 +374,113 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc02.id
-    color: "#22d3ee"
+    color:
+      rgb: "#22D3EE"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 338
-      - 118
-      - 284
-      - 388
-    adj:
-      - 4000
+    frame:
+      x: 338
+      y: 118
+      width: 284
+      height: 388
+    adjust:
+      adj: 4000
   as: card1
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 136
-      - 80
-      - 24
+    frame:
+      x: 356
+      y: 136
+      width: 80
+      height: 24
     text: O2
   as: code1
 - command: format.color
   params:
     ids:
       - $code1.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 526
-      - 138
-      - 78
-      - 22
+    frame:
+      x: 526
+      y: 138
+      width: 78
+      height: 22
     text: On track
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: st1
 - command: shape.fill
   params:
     ids:
       - $st1.id
-    color: "#bbf7d0"
+    color:
+      rgb: "#BBF7D0"
 - command: format.color
   params:
     ids:
       - $st1.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 166
-      - 250
-      - 60
+    frame:
+      x: 356
+      y: 166
+      width: 250
+      height: 60
     text: Grow expansion revenue
   as: head1
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 246
-      - 200
-      - 44
+    frame:
+      x: 356
+      y: 246
+      width: 200
+      height: 44
     text: Net revenue retention at 115%
   as: kr10
 - command: textBox.insert
   params:
-    rect:
-      - 544
-      - 246
-      - 60
-      - 24
+    frame:
+      x: 544
+      y: 246
+      width: 60
+      height: 24
     text: 72%
   as: pc10
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 298
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 298
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr10
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 298
-      - 167
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 298
+      width: 167
+      height: 8
+    adjust:
+      adj: 50000
   as: bar10
 - command: shape.fill
   params:
     ids:
       - $bar10.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: shape.line
   params:
     ids:
@@ -473,52 +490,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc10.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 330
-      - 200
-      - 44
+    frame:
+      x: 356
+      y: 330
+      width: 200
+      height: 44
     text: Launch three usage add-ons
   as: kr11
 - command: textBox.insert
   params:
-    rect:
-      - 544
-      - 330
-      - 60
-      - 24
+    frame:
+      x: 544
+      y: 330
+      width: 60
+      height: 24
     text: 100%
   as: pc11
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 382
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 382
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr11
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 382
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 382
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: bar11
 - command: shape.fill
   params:
     ids:
       - $bar11.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: shape.line
   params:
     ids:
@@ -528,52 +547,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc11.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 414
-      - 200
-      - 44
+    frame:
+      x: 356
+      y: 414
+      width: 200
+      height: 44
     text: Twenty enterprise plan upgrades
   as: kr12
 - command: textBox.insert
   params:
-    rect:
-      - 544
-      - 414
-      - 60
-      - 24
+    frame:
+      x: 544
+      y: 414
+      width: 60
+      height: 24
     text: 35%
   as: pc12
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 466
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 466
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr12
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 364
-      - 466
-      - 81
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 364
+      y: 466
+      width: 81
+      height: 8
+    adjust:
+      adj: 50000
   as: bar12
 - command: shape.fill
   params:
     ids:
       - $bar12.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: shape.line
   params:
     ids:
@@ -583,108 +604,113 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc12.id
-    color: "#a3e635"
+    color:
+      rgb: "#A3E635"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 636
-      - 118
-      - 284
-      - 388
-    adj:
-      - 4000
+    frame:
+      x: 636
+      y: 118
+      width: 284
+      height: 388
+    adjust:
+      adj: 4000
   as: card2
 - command: textBox.insert
   params:
-    rect:
-      - 654
-      - 136
-      - 80
-      - 24
+    frame:
+      x: 654
+      y: 136
+      width: 80
+      height: 24
     text: O3
   as: code2
 - command: format.color
   params:
     ids:
       - $code2.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 824
-      - 138
-      - 78
-      - 22
+    frame:
+      x: 824
+      y: 138
+      width: 78
+      height: 22
     text: At risk
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: st2
 - command: shape.fill
   params:
     ids:
       - $st2.id
-    color: "#fde68a"
+    color:
+      rgb: "#FDE68A"
 - command: format.color
   params:
     ids:
       - $st2.id
-    color: "#92400e"
+    color:
+      rgb: "#92400E"
 - command: textBox.insert
   params:
-    rect:
-      - 654
-      - 166
-      - 250
-      - 60
+    frame:
+      x: 654
+      y: 166
+      width: 250
+      height: 60
     text: Run a platform customers trust
   as: head2
 - command: textBox.insert
   params:
-    rect:
-      - 654
-      - 246
-      - 200
-      - 44
+    frame:
+      x: 654
+      y: 246
+      width: 200
+      height: 44
     text: 99.95% uptime every month
   as: kr20
 - command: textBox.insert
   params:
-    rect:
-      - 842
-      - 246
-      - 60
-      - 24
+    frame:
+      x: 842
+      y: 246
+      width: 60
+      height: 24
     text: 90%
   as: pc20
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 298
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 298
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr20
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 298
-      - 209
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 298
+      width: 209
+      height: 8
+    adjust:
+      adj: 50000
   as: bar20
 - command: shape.fill
   params:
     ids:
       - $bar20.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: shape.line
   params:
     ids:
@@ -694,52 +720,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc20.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: textBox.insert
   params:
-    rect:
-      - 654
-      - 330
-      - 200
-      - 44
+    frame:
+      x: 654
+      y: 330
+      width: 200
+      height: 44
     text: P1 incidents resolved within 2 hours
   as: kr21
 - command: textBox.insert
   params:
-    rect:
-      - 842
-      - 330
-      - 60
-      - 24
+    frame:
+      x: 842
+      y: 330
+      width: 60
+      height: 24
     text: 58%
   as: pc21
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 382
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 382
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr21
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 382
-      - 135
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 382
+      width: 135
+      height: 8
+    adjust:
+      adj: 50000
   as: bar21
 - command: shape.fill
   params:
     ids:
       - $bar21.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: shape.line
   params:
     ids:
@@ -749,52 +777,54 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc21.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: textBox.insert
   params:
-    rect:
-      - 654
-      - 414
-      - 200
-      - 44
+    frame:
+      x: 654
+      y: 414
+      width: 200
+      height: 44
     text: Billing moved to the new ledger
   as: kr22
 - command: textBox.insert
   params:
-    rect:
-      - 842
-      - 414
-      - 60
-      - 24
+    frame:
+      x: 842
+      y: 414
+      width: 60
+      height: 24
     text: 20%
   as: pc22
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 466
-      - 232
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 466
+      width: 232
+      height: 8
+    adjust:
+      adj: 50000
   as: tr22
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 662
-      - 466
-      - 46
-      - 8
-    adj:
-      - 50000
+    frame:
+      x: 662
+      y: 466
+      width: 46
+      height: 8
+    adjust:
+      adj: 50000
   as: bar22
 - command: shape.fill
   params:
     ids:
       - $bar22.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: shape.line
   params:
     ids:
@@ -804,21 +834,24 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
   params:
     ids:
       - $pc22.id
-    color: "#f472b6"
+    color:
+      rgb: "#F472B6"
 - command: shape.fill
   params:
     ids:
       - $card0.id
       - $card1.id
       - $card2.id
-    color: "#151c2e"
+    color:
+      rgb: "#151C2E"
 - command: shape.line
   params:
     ids:
       - $card0.id
       - $card1.id
       - $card2.id
-    color: "#26304a"
+    color:
+      rgb: "#26304A"
     width: 1
 - command: shape.fill
   params:
@@ -832,7 +865,8 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $tr20.id
       - $tr21.id
       - $tr22.id
-    color: "#2a3450"
+    color:
+      rgb: "#2A3450"
 - command: shape.line
   params:
     ids:
@@ -855,7 +889,7 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $st0.id
       - $st1.id
       - $st2.id
-    size: 10
+    fontSize: 10
 - command: format.bold
   params:
     ids:
@@ -877,7 +911,7 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $pc20.id
       - $pc21.id
       - $pc22.id
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $st0.id
@@ -893,28 +927,29 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $code0.id
       - $code1.id
       - $code2.id
-    size: 13
+    fontSize: 13
 - command: format.spacing
   params:
     ids:
       - $code0.id
       - $code1.id
       - $code2.id
-    pt: 2
+    spacing: 2
 - command: format.fontSize
   params:
     ids:
       - $head0.id
       - $head1.id
       - $head2.id
-    size: 19
+    fontSize: 19
 - command: format.color
   params:
     ids:
       - $head0.id
       - $head1.id
       - $head2.id
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: format.fontSize
   params:
     ids:
@@ -927,7 +962,7 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $kr20.id
       - $kr21.id
       - $kr22.id
-    size: 12.5
+    fontSize: 12.5
 - command: format.color
   params:
     ids:
@@ -940,7 +975,8 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $kr20.id
       - $kr21.id
       - $kr22.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: format.fontSize
   params:
     ids:
@@ -953,7 +989,7 @@ sized to the progress. Status pills in green and amber make the at-risk objectiv
       - $pc20.id
       - $pc21.id
       - $pc22.id
-    size: 15
+    fontSize: 15
 - command: format.align
   params:
     ids:

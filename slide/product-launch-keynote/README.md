@@ -9,10 +9,10 @@ A dark keynote opener in the built-in Nocturne theme, with a glowing product rin
 
 | | |
 |---|---|
-| Document | [product-launch-keynote.pptx](product-launch-keynote.pptx) (29 KB) |
+| Document | [product-launch-keynote.pptx](product-launch-keynote.pptx) (30 KB) |
 | Contents | 2 slides; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 65 commands in 101 ms |
+| Built by | `kition-slide`: 66 commands in 350 ms |
 
 ## About
 
@@ -25,14 +25,14 @@ over a blurred halo. The second slide carries the event's running order.
 - `inspect.slides`: `{"count":2}`
 - `results.deck.theme`: `"Nocturne"`
 - `results.deck.fonts`: `{"major":"Bricolage Grotesque","minor":"Inter"}`
-- `results.opener.layout`: `"Title Slide"`
+- `results.opener.layout`: `"title"`
 - `results.deck.slides.1.transition`: `"fade"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>65 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>66 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.set
@@ -54,43 +54,45 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     id: $opener.shapes.1.id
     text: Fernwood Halo adjusts its warmth from sunrise to midnight, all on its own.
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 64
+      y: 150
+      width: 470
+      height: 150
     ids:
       - $opener.shapes.0.id
-    x: 64
-    y: 150
-    w: 470
-    h: 150
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 64
+      y: 304
+      width: 420
+      height: 60
     ids:
       - $opener.shapes.1.id
-    x: 64
-    y: 304
-    w: 420
-    h: 60
 - command: format.align
   params:
     ids:
       - $opener.shapes.0.id
       - $opener.shapes.1.id
     align: left
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $opener.shapes.0.id
-    anchor: bottom
-- command: format.anchor
+    verticalAlign: bottom
+- command: format.verticalAlign
   params:
     ids:
       - $opener.shapes.1.id
-    anchor: top
+    verticalAlign: top
 - command: format.fontSize
   params:
     ids:
       - $opener.shapes.0.id
-    size: 50
+    fontSize: 50
 - command: format.bold
   params:
     ids:
@@ -100,31 +102,32 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $opener.shapes.0.id
-    lines: 0.95
+    lineSpacing: 0.95
 - command: format.fontSize
   params:
     ids:
       - $opener.shapes.1.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $opener.shapes.1.id
-    color: "#a5b0c8"
+    color:
+      rgb: "#A5B0C8"
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 112
-      - 420
-      - 24
+    frame:
+      x: 64
+      y: 112
+      width: 420
+      height: 24
     text: LAUNCH EVENT  ·  12 MARCH 2027  ·  LIVE
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -133,20 +136,21 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: accent2
+    color:
+      theme: accent2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 64
-      - 392
-      - 210
-      - 46
+    frame:
+      x: 64
+      y: 392
+      width: 210
+      height: 46
     text: Watch the livestream  →
   as: cta
 - command: shape.adjust
@@ -159,7 +163,8 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $cta.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.line
   params:
     ids:
@@ -169,7 +174,7 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $cta.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -178,34 +183,36 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $cta.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 292
-      - 403
-      - 240
-      - 24
+    frame:
+      x: 292
+      y: 403
+      width: 240
+      height: 24
     text: fernwood.example/halo
   as: url
 - command: format.fontSize
   params:
     ids:
       - $url.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $url.id
-    color: "#7d879c"
+    color:
+      rgb: "#7D879C"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 560
-      - 70
-      - 400
-      - 400
+    frame:
+      x: 560
+      y: 70
+      width: 400
+      height: 400
   as: halo
 - command: shape.fill
   params:
@@ -213,13 +220,16 @@ over a blurred halo. The second slide carries the event's running order.
       - $halo.id
     gradient:
       stops:
-        - - 0
-          - "#7C5CFF"
-        - - 0.35
-          - "#3a2b8f"
-        - - 0.7
-          - "#121826"
-      kind: radial
+        - position: 0
+          color:
+            rgb: "#7C5CFF"
+        - position: 0.35
+          color:
+            rgb: "#3A2B8F"
+        - position: 0.7
+          color:
+            rgb: "#121826"
+      path: circle
 - command: shape.line
   params:
     ids:
@@ -228,11 +238,11 @@ over a blurred halo. The second slide carries the event's running order.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 650
-      - 160
-      - 220
-      - 220
+    frame:
+      x: 650
+      y: 160
+      width: 220
+      height: 220
   as: ring
 - command: shape.fill
   params:
@@ -243,23 +253,25 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $ring.id
-    color: "#FF6B9A"
+    color:
+      rgb: "#FF6B9A"
     width: 16
 - command: shape.effects
   params:
     ids:
       - $ring.id
     glow:
-      color: "#FF6B9A"
-      radius: 14
+      color:
+        rgb: "#FF6B9A"
+      size: 14
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 690
-      - 200
-      - 140
-      - 140
+    frame:
+      x: 690
+      y: 200
+      width: 140
+      height: 140
   as: inner
 - command: shape.fill
   params:
@@ -270,22 +282,24 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $inner.id
-    color: "#FFC53D"
+    color:
+      rgb: "#FFC53D"
     width: 2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 740
-      - 250
-      - 40
-      - 40
+    frame:
+      x: 740
+      y: 250
+      width: 40
+      height: 40
   as: dot
 - command: shape.fill
   params:
     ids:
       - $dot.id
-    color: "#FFC53D"
+    color:
+      rgb: "#FFC53D"
 - command: shape.line
   params:
     ids:
@@ -296,22 +310,23 @@ over a blurred halo. The second slide carries the event's running order.
     ids:
       - $dot.id
     glow:
-      color: "#FFC53D"
-      radius: 12
+      color:
+        rgb: "#FFC53D"
+      size: 12
 - command: textBox.insert
   params:
-    rect:
-      - 640
-      - 470
-      - 240
-      - 22
+    frame:
+      x: 640
+      y: 470
+      width: 240
+      height: 22
     text: 2700 K  ·  4000 K  ·  6500 K
   as: temps
 - command: format.fontSize
   params:
     ids:
       - $temps.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -321,7 +336,8 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     ids:
       - $temps.id
-    color: "#7d879c"
+    color:
+      rgb: "#7D879C"
 - command: slide.new
   params:
     layout: titleOnly
@@ -341,12 +357,12 @@ over a blurred halo. The second slide carries the event's running order.
 - command: table.insert
   params:
     rows: 5
-    cols: 3
-    rect:
-      - 60
-      - 150
-      - 840
-      - 300
+    columns: 3
+    frame:
+      x: 60
+      y: 150
+      width: 840
+      height: 300
     data:
       - - Time
         - Session
@@ -367,11 +383,13 @@ over a blurred halo. The second slide carries the event's running order.
 - command: table.style
   params:
     id: $table.id
-    style: medium2-accent1
+    style: medium2Accent1
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#1E2638"
+    fill:
+      color:
+        rgb: "#1E2638"
     cells:
       - - 1
         - 0
@@ -388,7 +406,9 @@ over a blurred halo. The second slide carries the event's running order.
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#262f45"
+    fill:
+      color:
+        rgb: "#262F45"
     cells:
       - - 2
         - 0
@@ -406,46 +426,52 @@ over a blurred halo. The second slide carries the event's running order.
   params:
     id: $table.id
     edges: all
-    color: "#121826"
+    color:
+      rgb: "#121826"
     width: 1.5
 - command: table.cellFormat
   params:
     id: $table.id
-    anchor: center
-    margins:
-      - 14
-      - 14
-      - 6
-      - 6
+    verticalAlign: center
+    insets:
+      left: 14
+      right: 14
+      top: 6
+      bottom: 6
 - command: format.color
   params:
     ids:
       - $table.id
-    color: "#e5e9f2"
+    color:
+      rgb: "#E5E9F2"
 - command: format.fontSize
   params:
     ids:
       - $table.id
-    size: 16
+    fontSize: 16
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 0
+    column: 0
     width: 140
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 1
+    column: 1
     width: 440
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 2
+    column: 2
     width: 260
+- command: file.inspect
+  params: {}
+  as: slideIds
 - command: transition.set
   params:
     kind: fade
-    index: 1
+    ids:
+      - $slideIds.slides.1.id
     duration: 700
 - command: file.inspect
   params: {}

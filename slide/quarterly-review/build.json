@@ -12,8 +12,8 @@
   "commands": 20,
   "document": {
     "name": "quarterly-review.pptx",
-    "bytes": 31449,
-    "sha256": "bd72038c38fcb122b400d928d25126bf8da494f47b122e9aae17e69943ab589a"
+    "bytes": 31490,
+    "sha256": "a5b75d099ec420900fb12ef9f420c01f5aaf4ea1a262e89b017c13a259aed6b3"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a17576549ecb4e1808b86ea4",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 61
+  "built_ms": 50
 }

@@ -12,7 +12,7 @@ An employee survey shown as 100% stacked bars, five answers per statement in a r
 | Document | [survey-results-likert.pptx](survey-results-likert.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 38 commands in 65 ms |
+| Built by | `kition-slide`: 38 commands in 394 ms |
 
 ## About
 
@@ -24,8 +24,9 @@ weakest statement.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"kind":"percentBar","series":{"count":5},"categories":{"count":5}}`
-- `results.c.shape.kind.series.4`: `{"name":"Strongly agree","values":[7,19,31,22,38]}`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"bar","grouping":"percentStacked","series":{"count":5},"categories":{"count":5}}`
+- `results.c.shape.chart.series.4`: `{"name":"Strongly agree","values":[7,19,31,22,38]}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -38,11 +39,16 @@ weakest statement.
 - command: theme.colors
   params:
     colors:
-      accent1: "#b91c1c"
-      accent2: "#f87171"
-      accent3: "#d4d4d8"
-      accent4: "#60a5fa"
-      accent5: "#1d4ed8"
+      accent1:
+        rgb: "#B91C1C"
+      accent2:
+        rgb: "#F87171"
+      accent3:
+        rgb: "#D4D4D8"
+      accent4:
+        rgb: "#60A5FA"
+      accent5:
+        rgb: "#1D4ED8"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -50,26 +56,25 @@ weakest statement.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 30
-      - 880
-      - 46
+    frame:
+      x: 40
+      y: 30
+      width: 880
+      height: 46
     text: People know the goal; meetings get in the way
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -78,34 +83,36 @@ weakest statement.
   params:
     ids:
       - $title.id
-    color: "#18181b"
+    color:
+      rgb: "#18181B"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 72
-      - 880
-      - 24
+    frame:
+      x: 40
+      y: 72
+      width: 880
+      height: 24
     text: Autumn engagement survey · 412 responses, 86% of staff · share of answers per statement
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#71717a"
+    color:
+      rgb: "#71717A"
 - command: chart.insert
   params:
-    type: percentBar
-    rect:
-      - 32
-      - 108
-      - 640
-      - 410
+    kind: percentBar
+    frame:
+      x: 32
+      y: 108
+      width: 640
+      height: 410
     categories:
       - Meetings are a good use of my time
       - I see a future for myself here
@@ -153,41 +160,43 @@ weakest statement.
   params:
     id: $chart.id
     title: null
-    legend: t
+    legend: top
     dataLabels: false
     gridlines: true
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 700
-      - 120
-      - 220
-      - 170
-    adj:
-      - 7000
+    frame:
+      x: 700
+      y: 120
+      width: 220
+      height: 170
+    adjust:
+      adj: 7000
   as: good
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 700
-      - 306
-      - 220
-      - 170
-    adj:
-      - 7000
+    frame:
+      x: 700
+      y: 306
+      width: 220
+      height: 170
+    adjust:
+      adj: 7000
   as: bad
 - command: shape.fill
   params:
     ids:
       - $good.id
-    color: "#eff6ff"
+    color:
+      rgb: "#EFF6FF"
 - command: shape.fill
   params:
     ids:
       - $bad.id
-    color: "#fef2f2"
+    color:
+      rgb: "#FEF2F2"
 - command: shape.line
   params:
     ids:
@@ -196,22 +205,22 @@ weakest statement.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 134
-      - 190
-      - 146
+    frame:
+      x: 716
+      y: 134
+      width: 190
+      height: 146
     text: |-
       80% agree
       they know what is expected of them, up 6 points on spring.
   as: gt
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 320
-      - 190
-      - 146
+    frame:
+      x: 716
+      y: 320
+      width: 190
+      height: 146
     text: |-
       47% disagree
       that meetings are a good use of time. Action: meeting-free Wednesdays.
@@ -221,13 +230,14 @@ weakest statement.
     ids:
       - $gt.id
       - $bt.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $gt.id
       - $bt.id
-    color: "#3f3f46"
+    color:
+      rgb: "#3F3F46"
 - command: format.paragraph
   params:
     ids:
@@ -248,15 +258,16 @@ weakest statement.
       - 0
 - command: format.fontSize
   params:
-    size: 26
+    fontSize: 26
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: text.edit
   params:
     id: $bt.id
@@ -270,15 +281,16 @@ weakest statement.
       - 0
 - command: format.fontSize
   params:
-    size: 26
+    fontSize: 26
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: text.exit
   params: {}
 - command: shape.inspect

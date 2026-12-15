@@ -12,8 +12,8 @@
   "commands": 53,
   "document": {
     "name": "traction-growth-line.pptx",
-    "bytes": 31797,
-    "sha256": "c03d5b4923575654993026e2a164cb1b909b14d7420edac946a103ab2a940d4e"
+    "bytes": 31883,
+    "sha256": "f2c2457c859a51fb434ccae1ae30b15ea7c67ef83b3c2fb6b1aaeb9c482a8287"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 4\", \"TextBox 5\", \"TextBox 6\", \"TextBox 7\", \"Speech Bubble 9\", \"Speech Bubble 10\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a405713c8b295eb49da2a844",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 81
+  "built_ms": 209
 }

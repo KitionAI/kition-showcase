@@ -12,7 +12,7 @@ A pitch-deck traction slide with twelve months of recurring revenue as a line wi
 | Document | [traction-growth-line.pptx](traction-growth-line.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 53 commands in 81 ms |
+| Built by | `kition-slide`: 53 commands in 209 ms |
 
 ## About
 
@@ -23,9 +23,10 @@ curve, and a dark rail on the left carries the numbers worth remembering.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"kind":"lineMarkers","legend":null}`
-- `results.c.shape.kind.series.0.values`: `{"count":12}`
-- `results.slide.shapes`: `{"any":{"preset":"wedgeRoundRectCallout"}}`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"lineMarkers","legend":{"exists":false}}`
+- `results.c.shape.chart.series.0.values`: `{"count":12}`
+- `results.slide.shapes`: `{"any":{"geometry":{"preset":"wedgeRoundRectCallout"}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -38,7 +39,8 @@ curve, and a dark rail on the left carries the numbers worth remembering.
 - command: theme.colors
   params:
     colors:
-      accent1: "#ea580c"
+      accent1:
+        rgb: "#EA580C"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -46,21 +48,21 @@ curve, and a dark rail on the left carries the numbers worth remembering.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 280
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 280
+      height: 540
   as: rail
 - command: shape.fill
   params:
     ids:
       - $rail.id
-    color: "#1c1917"
+    color:
+      rgb: "#1C1917"
 - command: shape.line
   params:
     ids:
@@ -68,18 +70,18 @@ curve, and a dark rail on the left carries the numbers worth remembering.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 40
-      - 220
-      - 22
+    frame:
+      x: 36
+      y: 40
+      width: 220
+      height: 22
     text: TRACTION
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -88,31 +90,32 @@ curve, and a dark rail on the left carries the numbers worth remembering.
   params:
     ids:
       - $eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#fb923c"
+    color:
+      rgb: "#FB923C"
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 64
-      - 220
-      - 100
+    frame:
+      x: 36
+      y: 64
+      width: 220
+      height: 100
     text: Compounding every single month
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 26
+    fontSize: 26
 - command: format.bold
   params:
     ids:
@@ -121,36 +124,37 @@ curve, and a dark rail on the left carries the numbers worth remembering.
   params:
     ids:
       - $title.id
-    color: "#fafaf9"
+    color:
+      rgb: "#FAFAF9"
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 196
-      - 220
-      - 80
+    frame:
+      x: 36
+      y: 196
+      width: 220
+      height: 80
     text: |-
       $$186K
       monthly recurring revenue
   as: s1
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 290
-      - 220
-      - 80
+    frame:
+      x: 36
+      y: 290
+      width: 220
+      height: 80
     text: |-
       20%
       average monthly growth
   as: s2
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 384
-      - 220
-      - 80
+    frame:
+      x: 36
+      y: 384
+      width: 220
+      height: 80
     text: |-
       132%
       net revenue retention
@@ -161,14 +165,15 @@ curve, and a dark rail on the left carries the numbers worth remembering.
       - $s1.id
       - $s2.id
       - $s3.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $s1.id
       - $s2.id
       - $s3.id
-    color: "#d6d3d1"
+    color:
+      rgb: "#D6D3D1"
 - command: text.edit
   params:
     id: $s1.id
@@ -182,15 +187,16 @@ curve, and a dark rail on the left carries the numbers worth remembering.
       - 0
 - command: format.fontSize
   params:
-    size: 34
+    fontSize: 34
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#fb923c"
+    color:
+      rgb: "#FB923C"
 - command: text.edit
   params:
     id: $s2.id
@@ -204,15 +210,16 @@ curve, and a dark rail on the left carries the numbers worth remembering.
       - 0
 - command: format.fontSize
   params:
-    size: 34
+    fontSize: 34
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#fafaf9"
+    color:
+      rgb: "#FAFAF9"
 - command: text.edit
   params:
     id: $s3.id
@@ -226,44 +233,46 @@ curve, and a dark rail on the left carries the numbers worth remembering.
       - 0
 - command: format.fontSize
   params:
-    size: 34
+    fontSize: 34
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#fafaf9"
+    color:
+      rgb: "#FAFAF9"
 - command: text.exit
   params: {}
 - command: textBox.insert
   params:
-    rect:
-      - 36
-      - 486
-      - 220
-      - 24
+    frame:
+      x: 36
+      y: 486
+      width: 220
+      height: 24
     text: Parcelwise · Series A, November 2026
   as: foot
 - command: format.fontSize
   params:
     ids:
       - $foot.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $foot.id
-    color: "#a8a29e"
+    color:
+      rgb: "#A8A29E"
 - command: chart.insert
   params:
-    type: lineMarkers
-    rect:
-      - 312
-      - 96
-      - 616
-      - 412
+    kind: lineMarkers
+    frame:
+      x: 312
+      y: 96
+      width: 616
+      height: 412
     categories:
       - Oct
       - Nov
@@ -303,56 +312,59 @@ curve, and a dark rail on the left carries the numbers worth remembering.
 - command: shape.insert
   params:
     preset: wedgeRoundRectCallout
-    rect:
-      - 440
-      - 296
-      - 150
-      - 52
+    frame:
+      x: 440
+      y: 296
+      width: 150
+      height: 52
     text: "Mar: self-serve checkout goes live"
-    adj:
-      - 58667
-      - 103846
-      - 16667
+    adjust:
+      adj1: 58667
+      adj2: 103846
+      adj3: 16667
   as: m1
 - command: shape.insert
   params:
     preset: wedgeRoundRectCallout
-    rect:
-      - 640
-      - 166
-      - 160
-      - 52
+    frame:
+      x: 640
+      y: 166
+      width: 160
+      height: 52
     text: "Jul: first carrier integration"
-    adj:
-      - 46875
-      - 115385
-      - 16667
+    adjust:
+      adj1: 46875
+      adj2: 115385
+      adj3: 16667
   as: m2
 - command: shape.fill
   params:
     ids:
       - $m1.id
       - $m2.id
-    color: "#fff7ed"
+    color:
+      rgb: "#FFF7ED"
 - command: shape.line
   params:
     ids:
       - $m1.id
       - $m2.id
-    color: "#fb923c"
+    color:
+      rgb: "#FB923C"
     width: 1
 - command: format.fontSize
   params:
     ids:
       - $m1.id
       - $m2.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $m1.id
       - $m2.id
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: shape.inspect
   params:
     id: $chart.id

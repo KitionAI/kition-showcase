@@ -12,7 +12,7 @@ A free-webinar promo slide in the built-in Coral Reef theme, with a dashboard mo
 | Document | [webinar-promo.pptx](webinar-promo.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.design.themes`, `slide.animations.set`, `slide.charts.edit` |
-| Built by | `kition-slide`: 86 commands in 83 ms |
+| Built by | `kition-slide`: 86 commands in 529 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - `inspect.slides`: `{"count":1}`
 - `results.deck.theme`: `"Coral Reef"`
 - `results.anims`: `{"count":1}`
-- `results.anims.0`: `{"class":"emphasis","effect":"pulse","start":"afterPrevious","repeat":3,"delayMs":500}`
+- `results.anims.0`: `{"category":"emphasis","effect":"pulse","start":"afterPrevious","repeat":3,"delay":500}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,25 +44,26 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#FDF1EC"
+    color:
+      rgb: "#FDF1EC"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 560
-      - -120
-      - 520
-      - 520
+    frame:
+      x: 560
+      y: -120
+      width: 520
+      height: 520
   as: blob
 - command: shape.fill
   params:
     ids:
       - $blob.id
-    color: "#FF6F59"
-    transparency: 0.82
+    color:
+      rgb: "#FF6F59"
+    opacity: 0.18
 - command: shape.line
   params:
     ids:
@@ -71,11 +72,11 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 70
-      - 130
-      - 28
+    frame:
+      x: 60
+      y: 70
+      width: 130
+      height: 28
     text: FREE WEBINAR
   as: pill
 - command: shape.adjust
@@ -88,7 +89,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $pill.id
-    color: "#254441"
+    color:
+      rgb: "#254441"
 - command: shape.line
   params:
     ids:
@@ -98,7 +100,7 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $pill.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -107,8 +109,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $pill.id
-    pt: 1.5
-- command: format.margins
+    spacing: 1.5
+- command: format.insets
   params:
     ids:
       - $pill.id
@@ -118,14 +120,15 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $pill.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 112
-      - 480
-      - 110
+    frame:
+      x: 60
+      y: 112
+      width: 480
+      height: 110
     text: |-
       From spreadsheet
       to dashboard in 45 min
@@ -134,12 +137,12 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 40
+    fontSize: 40
 - command: format.bold
   params:
     ids:
@@ -148,53 +151,55 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $title.id
-    color: tx1
+    color:
+      theme: text1
 - command: format.lineSpacing
   params:
     ids:
       - $title.id
-    lines: 0.95
+    lineSpacing: 0.95
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 236
-      - 420
-      - 50
+    frame:
+      x: 60
+      y: 236
+      width: 420
+      height: 50
     text: "A live walkthrough for small-business owners: clean the data, pick the right chart, share it with your team."
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#3f5b63"
+    color:
+      rgb: "#3F5B63"
 - command: format.lineSpacing
   params:
     ids:
       - $lede.id
-    lines: 1.2
+    lineSpacing: 1.2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 334
-      - 16
-      - 16
+    frame:
+      x: 60
+      y: 334
+      width: 16
+      height: 16
   as: icoCal
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 250
-      - 334
-      - 16
-      - 16
+    frame:
+      x: 250
+      y: 334
+      width: 16
+      height: 16
   as: icoClock
 - command: shape.fill
   params:
@@ -207,24 +212,25 @@ three times after the slide appears, and the mock dashboard is a real line chart
     ids:
       - $icoCal.id
       - $icoClock.id
-    color: "#FF6F59"
+    color:
+      rgb: "#FF6F59"
     width: 2
 - command: textBox.insert
   params:
-    rect:
-      - 82
-      - 330
-      - 160
-      - 24
+    frame:
+      x: 82
+      y: 330
+      width: 160
+      height: 24
     text: Wed 24 February
   as: date
 - command: textBox.insert
   params:
-    rect:
-      - 272
-      - 330
-      - 200
-      - 24
+    frame:
+      x: 272
+      y: 330
+      width: 200
+      height: 24
     text: 17:00 – 17:45 CET
   as: time
 - command: format.fontSize
@@ -232,7 +238,7 @@ three times after the slide appears, and the mock dashboard is a real line chart
     ids:
       - $date.id
       - $time.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -243,15 +249,16 @@ three times after the slide appears, and the mock dashboard is a real line chart
     ids:
       - $date.id
       - $time.id
-    color: tx1
+    color:
+      theme: text1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 392
-      - 200
-      - 52
+    frame:
+      x: 60
+      y: 392
+      width: 200
+      height: 52
     text: Save my seat
   as: cta
 - command: shape.adjust
@@ -264,7 +271,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $cta.id
-    color: accent1
+    color:
+      theme: accent1
 - command: shape.line
   params:
     ids:
@@ -275,15 +283,16 @@ three times after the slide appears, and the mock dashboard is a real line chart
     ids:
       - $cta.id
     shadow:
-      color: "#FF6F59"
+      color:
+        rgb: "#FF6F59"
       blur: 16
-      dist: 6
-      dir: 90
+      distance: 6
+      angle: 90
 - command: format.fontSize
   params:
     ids:
       - $cta.id
-    size: 17
+    fontSize: 17
 - command: format.bold
   params:
     ids:
@@ -292,14 +301,15 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $cta.id
-    color: "#0F2A33"
+    color:
+      rgb: "#0F2A33"
 - command: textBox.insert
   params:
-    rect:
-      - 278
-      - 398
-      - 220
-      - 40
+    frame:
+      x: 278
+      y: 398
+      width: 220
+      height: 40
     text: |-
       Hosted by the Ledgerlight team
       412 people registered
@@ -308,20 +318,21 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $host.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $host.id
-    color: "#3f5b63"
+    color:
+      rgb: "#3F5B63"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 548
-      - 92
-      - 360
-      - 360
+    frame:
+      x: 548
+      y: 92
+      width: 360
+      height: 360
   as: board
 - command: shape.adjust
   params:
@@ -333,7 +344,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
   params:
     ids:
       - $board.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -344,36 +356,37 @@ three times after the slide appears, and the mock dashboard is a real line chart
     ids:
       - $board.id
     shadow:
-      color: "#0F2A33"
+      color:
+        rgb: "#0F2A33"
       blur: 30
-      dist: 10
-      dir: 90
+      distance: 10
+      angle: 90
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 566
-      - 108
-      - 9
-      - 9
+    frame:
+      x: 566
+      y: 108
+      width: 9
+      height: 9
   as: w1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 580
-      - 108
-      - 9
-      - 9
+    frame:
+      x: 580
+      y: 108
+      width: 9
+      height: 9
   as: w2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 594
-      - 108
-      - 9
-      - 9
+    frame:
+      x: 594
+      y: 108
+      width: 9
+      height: 9
   as: w3
 - command: shape.fill
   params:
@@ -381,7 +394,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - $w1.id
       - $w2.id
       - $w3.id
-    color: "#f3d9cf"
+    color:
+      rgb: "#F3D9CF"
 - command: shape.line
   params:
     ids:
@@ -392,11 +406,11 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 566
-      - 132
-      - 104
-      - 64
+    frame:
+      x: 566
+      y: 132
+      width: 104
+      height: 64
     text: |-
       $$18.4k
       Revenue
@@ -404,11 +418,11 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 676
-      - 132
-      - 104
-      - 64
+    frame:
+      x: 676
+      y: 132
+      width: 104
+      height: 64
     text: |-
       312
       Orders
@@ -416,11 +430,11 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 786
-      - 132
-      - 104
-      - 64
+    frame:
+      x: 786
+      y: 132
+      width: 104
+      height: 64
     text: |-
       4.8
       Rating
@@ -431,7 +445,8 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - $m1.id
       - $m2.id
       - $m3.id
-    color: "#FDF1EC"
+    color:
+      rgb: "#FDF1EC"
 - command: shape.line
   params:
     ids:
@@ -445,14 +460,15 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - $m1.id
       - $m2.id
       - $m3.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $m1.id
       - $m2.id
       - $m3.id
-    color: "#3f5b63"
+    color:
+      rgb: "#3F5B63"
 - command: format.align
   params:
     ids:
@@ -473,13 +489,14 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#0F2A33"
+    color:
+      rgb: "#0F2A33"
 - command: text.edit
   params:
     id: $m2.id
@@ -493,13 +510,14 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#0F2A33"
+    color:
+      rgb: "#0F2A33"
 - command: text.edit
   params:
     id: $m3.id
@@ -513,23 +531,24 @@ three times after the slide appears, and the mock dashboard is a real line chart
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#0F2A33"
+    color:
+      rgb: "#0F2A33"
 - command: text.exit
   params: {}
 - command: chart.insert
   params:
-    type: line
-    rect:
-      - 560
-      - 206
-      - 336
-      - 236
+    kind: line
+    frame:
+      x: 560
+      y: 206
+      width: 336
+      height: 236
     categories:
       - Jan
       - Feb
@@ -559,13 +578,13 @@ three times after the slide appears, and the mock dashboard is a real line chart
 - command: chart.options
   params:
     id: $chart.id
-    legend: b
+    legend: bottom
     gridlines: true
     dataLabels: false
 - command: animation.add
   params:
     effect: pulse
-    class: emphasis
+    category: emphasis
     ids:
       - $cta.id
     start: afterPrevious
@@ -576,8 +595,7 @@ three times after the slide appears, and the mock dashboard is a real line chart
     index: 0
     repeat: 3
 - command: animation.get
-  params:
-    slide: 0
+  params: {}
   as: anims
 - command: file.inspect
   params: {}

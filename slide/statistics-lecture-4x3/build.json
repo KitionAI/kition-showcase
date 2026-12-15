@@ -12,8 +12,8 @@
   "commands": 88,
   "document": {
     "name": "statistics-lecture-4x3.pptx",
-    "bytes": 32141,
-    "sha256": "52017c13adfeec8cb96bd83e4aeaad16c253112b558f62f3acfd8de2ccbb9d2b"
+    "bytes": 32414,
+    "sha256": "48329c2758fa9b7b7806f63bbcf998c625142a9ddbd024535d6387d44232ffdc"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 71 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +38,11 @@
       "message": "Slide 1. \"TextBox 3\", \"TextBox 5\", \"TextBox 6\", \"TextBox 7\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\", \"TextBox 12\", \"TextBox 25\", \"TextBox 26\", \"TextBox 27\", \"TextBox 30\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a30c77a6b4eec7f142fcea22",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 109
+  "built_ms": 715
 }

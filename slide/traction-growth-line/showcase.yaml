@@ -12,65 +12,65 @@ description: |
 document: { name: traction-growth-line.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
-  - { command: theme.colors, params: { colors: { accent1: "#ea580c" } } }
+  - { command: theme.colors, params: { colors: { accent1: { rgb: "#EA580C" } } } }
   - { command: theme.fonts, params: { major: Bricolage Grotesque, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: shape.insert, params: { preset: rect, rect: [0, 0, 280, 540] }, as: rail }
-  - { command: shape.fill, params: { ids: [$rail.id], color: "#1c1917" } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 0, y: 0, width: 280, height: 540 } }, as: rail }
+  - { command: shape.fill, params: { ids: ["$rail.id"], color: { rgb: "#1C1917" } } }
   - { command: shape.line, params: { ids: [$rail.id], none: true } }
-  - { command: textBox.insert, params: { rect: [36, 40, 220, 22], text: TRACTION }, as: eyebrow }
-  - { command: format.fontSize, params: { ids: [$eyebrow.id], size: 12 } }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 40, width: 220, height: 22 }, text: TRACTION }, as: eyebrow }
+  - { command: format.fontSize, params: { ids: [$eyebrow.id], fontSize: 12 } }
   - { command: format.bold, params: { ids: [$eyebrow.id] } }
-  - { command: format.spacing, params: { ids: [$eyebrow.id], pt: 3 } }
-  - { command: format.color, params: { ids: [$eyebrow.id], color: "#fb923c" } }
-  - { command: textBox.insert, params: { rect: [36, 64, 220, 100], text: Compounding every single month }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Bricolage Grotesque } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 26 } }
+  - { command: format.spacing, params: { ids: [$eyebrow.id], spacing: 3 } }
+  - { command: format.color, params: { ids: ["$eyebrow.id"], color: { rgb: "#FB923C" } } }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 64, width: 220, height: 100 }, text: "Compounding every single month" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 26 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#fafaf9" } }
-  - { command: textBox.insert, params: { rect: [36, 196, 220, 80], text: "$$186K\nmonthly recurring revenue" }, as: s1 }
-  - { command: textBox.insert, params: { rect: [36, 290, 220, 80], text: "20%\naverage monthly growth" }, as: s2 }
-  - { command: textBox.insert, params: { rect: [36, 384, 220, 80], text: "132%\nnet revenue retention" }, as: s3 }
-  - { command: format.fontSize, params: { ids: [$s1.id, $s2.id, $s3.id], size: 13 } }
-  - { command: format.color, params: { ids: [$s1.id, $s2.id, $s3.id], color: "#d6d3d1" } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#FAFAF9" } } }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 196, width: 220, height: 80 }, text: "$$186K\nmonthly recurring revenue" }, as: s1 }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 290, width: 220, height: 80 }, text: "20%\naverage monthly growth" }, as: s2 }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 384, width: 220, height: 80 }, text: "132%\nnet revenue retention" }, as: s3 }
+  - { command: format.fontSize, params: { ids: [$s1.id, $s2.id, $s3.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$s1.id", "$s2.id", "$s3.id"], color: { rgb: "#D6D3D1" } } }
   - { command: text.edit, params: { id: $s1.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 34 } }
+  - { command: format.fontSize, params: { fontSize: 34 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#fb923c" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#FB923C" } } }
   - { command: text.edit, params: { id: $s2.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 34 } }
+  - { command: format.fontSize, params: { fontSize: 34 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#fafaf9" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#FAFAF9" } } }
   - { command: text.edit, params: { id: $s3.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 34 } }
+  - { command: format.fontSize, params: { fontSize: 34 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#fafaf9" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#FAFAF9" } } }
   - { command: text.exit, params: {} }
-  - { command: textBox.insert, params: { rect: [36, 486, 220, 24], text: "Parcelwise · Series A, November 2026" }, as: foot }
-  - { command: format.fontSize, params: { ids: [$foot.id], size: 10 } }
-  - { command: format.color, params: { ids: [$foot.id], color: "#a8a29e" } }
+  - { command: textBox.insert, params: { frame: { x: 36, y: 486, width: 220, height: 24 }, text: "Parcelwise · Series A, November 2026" }, as: foot }
+  - { command: format.fontSize, params: { ids: [$foot.id], fontSize: 10 } }
+  - { command: format.color, params: { ids: ["$foot.id"], color: { rgb: "#A8A29E" } } }
   - command: chart.insert
     params:
-      type: lineMarkers
-      rect: [312, 96, 616, 412]
+      kind: lineMarkers
+      frame: { x: 312, y: 96, width: 616, height: 412 }
       categories: [Oct, Nov, Dec, Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep]
       series:
         - { name: "MRR ($K)", values: [26, 30, 35, 41, 47, 58, 72, 86, 101, 128, 154, 186] }
       title: "Monthly recurring revenue, $K"
     as: chart
   - { command: chart.options, params: { id: $chart.id, legend: null, dataLabels: false, gridlines: true } }
-  - { command: shape.insert, params: { preset: wedgeRoundRectCallout, rect: [440, 296, 150, 52], text: "Mar: self-serve checkout goes live", adj: [58667, 103846, 16667] }, as: m1 }
-  - { command: shape.insert, params: { preset: wedgeRoundRectCallout, rect: [640, 166, 160, 52], text: "Jul: first carrier integration", adj: [46875, 115385, 16667] }, as: m2 }
-  - { command: shape.fill, params: { ids: [$m1.id, $m2.id], color: "#fff7ed" } }
-  - { command: shape.line, params: { ids: [$m1.id, $m2.id], color: "#fb923c", width: 1 } }
-  - { command: format.fontSize, params: { ids: [$m1.id, $m2.id], size: 12 } }
-  - { command: format.color, params: { ids: [$m1.id, $m2.id], color: "#7c2d12" } }
+  - { command: shape.insert, params: { preset: "wedgeRoundRectCallout", frame: { x: 440, y: 296, width: 150, height: 52 }, text: "Mar: self-serve checkout goes live", adjust: { adj1: 58667, adj2: 103846, adj3: 16667 } }, as: m1 }
+  - { command: shape.insert, params: { preset: "wedgeRoundRectCallout", frame: { x: 640, y: 166, width: 160, height: 52 }, text: "Jul: first carrier integration", adjust: { adj1: 46875, adj2: 115385, adj3: 16667 } }, as: m2 }
+  - { command: shape.fill, params: { ids: ["$m1.id", "$m2.id"], color: { rgb: "#FFF7ED" } } }
+  - { command: shape.line, params: { ids: ["$m1.id", "$m2.id"], color: { rgb: "#FB923C" }, width: 1 } }
+  - { command: format.fontSize, params: { ids: [$m1.id, $m2.id], fontSize: 12 } }
+  - { command: format.color, params: { ids: ["$m1.id", "$m2.id"], color: { rgb: "#7C2D12" } } }
   - { command: shape.inspect, params: { id: $chart.id }, as: c }
   - { command: slide.inspect, params: { index: 0 }, as: slide }
 expected:
@@ -79,9 +79,10 @@ expected:
       slides: { count: 1 }
   - actual: results
     values:
-      c.shape.kind: { kind: lineMarkers, legend: null }
-      c.shape.kind.series.0.values: { count: 12 }
-      slide.shapes: { any: { preset: wedgeRoundRectCallout } }
+      c.shape.kind: chart
+      c.shape.chart: { kind: lineMarkers, legend: { exists: false } }
+      c.shape.chart.series.0.values: { count: 12 }
+      slide.shapes: { any: { geometry: { preset: wedgeRoundRectCallout } } }
       slide.design: { none: { code: design.low-contrast } }
 diagnostics: []
 since: "2026-11-09"

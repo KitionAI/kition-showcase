@@ -12,8 +12,8 @@
   "commands": 131,
   "document": {
     "name": "company-org-chart.pptx",
-    "bytes": 28584,
-    "sha256": "35346adc15a37777e0d4a474544cf61d34e28b31f3c8e7464c5278e90932bb32"
+    "bytes": 28743,
+    "sha256": "651783906b38a127a10c9b5abcec43e24819839c53d27329d11dbf9923298948"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,9 +30,9 @@
       "message": "Slide 1, Rectangle 3. Left-align the multi-line card copy.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369ddd71c493aabf5a535b537b",
-        "path": "shape:274",
-        "slide": 1
+        "objectId": "shape:4767afddd9a07398aa541ec24e41c87b",
+        "part": "slide:257",
+        "path": "shape:4767afddd9a07398aa541ec24e41c87b"
       }
     },
     {
@@ -40,9 +40,9 @@
       "message": "Slide 1, Rectangle 4. Left-align the multi-line card copy.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369de1752dbeec8a552c1af822",
-        "path": "shape:275",
-        "slide": 1
+        "objectId": "shape:db4bc6e3260e7333ae54d55d6e1f1a20",
+        "part": "slide:257",
+        "path": "shape:db4bc6e3260e7333ae54d55d6e1f1a20"
       }
     },
     {
@@ -50,9 +50,9 @@
       "message": "Slide 1, Rectangle 5. Left-align the multi-line card copy.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369de57385ac6cb7a68bfc557d",
-        "path": "shape:276",
-        "slide": 1
+        "objectId": "shape:4e0fb9f641d47f5b9e1d96539a302536",
+        "part": "slide:257",
+        "path": "shape:4e0fb9f641d47f5b9e1d96539a302536"
       }
     },
     {
@@ -60,9 +60,9 @@
       "message": "Slide 1, Rectangle 6. Left-align the multi-line card copy.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369de87329a6d72af97d2eeb32",
-        "path": "shape:277",
-        "slide": 1
+        "objectId": "shape:fb0b30760c197fdfa3eeb0dcdd11080f",
+        "part": "slide:257",
+        "path": "shape:fb0b30760c197fdfa3eeb0dcdd11080f"
       }
     },
     {
@@ -70,11 +70,11 @@
       "message": "Slide 1. \"TextBox 2\", \"Rectangle 3\", \"Rectangle 4\", \"Rectangle 5\", \"Rectangle 6\", \"Rectangle 7\", \"Rectangle 8\", \"Rectangle 9\", \"Rectangle 10\", \"Rectangle 11\", \"Rectangle 12\", \"TextBox 22\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369ddb735da54f5080c7125d50",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 77
+  "built_ms": 212
 }

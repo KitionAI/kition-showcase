@@ -12,7 +12,7 @@ A three-tier pricing table with a highlighted recommended column, a "Most popula
 | Document | [pricing-plan-comparison.pptx](pricing-plan-comparison.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 82 commands in 173 ms |
+| Built by | `kition-slide`: 82 commands in 498 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.state`: `{"rows":7,"cols":4,"style":"none"}`
-- `results.slide.shapes`: `{"any":{"kind":"table","table":{"rows":7,"cols":4,"widths":[252,204,204,204]}}}`
+- `results.state`: `{"rows":7,"columns":4,"style":"none"}`
+- `results.slide.shapes`: `{"any":{"kind":"table","table":{"rows":7,"columns":4,"widths":[252,204,204,204]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,29 +40,29 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 30
-      - 560
-      - 46
+    frame:
+      x: 48
+      y: 30
+      width: 560
+      height: 46
     text: Pricing that grows with your team
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -71,35 +71,37 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
   params:
     ids:
       - $title.id
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 74
-      - 560
-      - 24
+    frame:
+      x: 48
+      y: 74
+      width: 560
+      height: 24
     text: Per seat, billed annually. Every plan starts with a 30-day trial.
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: table.insert
   params:
     rows: 7
-    cols: 4
-    rect:
-      - 48
-      - 128
-      - 864
-      - 380
+    columns: 4
+    frame:
+      x: 48
+      y: 128
+      width: 864
+      height: 380
     data:
       - - ""
         - |-
@@ -148,22 +150,22 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 0
+    column: 0
     width: 252
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 1
+    column: 1
     width: 204
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 2
+    column: 2
     width: 204
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 3
+    column: 3
     width: 204
 - command: table.rowHeight
   params:
@@ -203,17 +205,18 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 - command: table.cellFormat
   params:
     id: $tb.id
-    anchor: center
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $tb.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $tb.id
-    color: "#374151"
+    color:
+      rgb: "#374151"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -237,10 +240,11 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
       - 3
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -252,12 +256,13 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
       - 3
 - command: format.fontSize
   params:
-    size: 18
+    fontSize: 18
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -272,7 +277,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
     on: false
 - command: format.color
   params:
-    color: "#c7cbd3"
+    color:
+      rgb: "#C7CBD3"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -287,7 +293,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
     on: false
 - command: format.color
   params:
-    color: "#c7cbd3"
+    color:
+      rgb: "#C7CBD3"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -302,7 +309,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
     on: false
 - command: format.color
   params:
-    color: "#c7cbd3"
+    color:
+      rgb: "#C7CBD3"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -317,7 +325,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
     on: false
 - command: format.color
   params:
-    color: "#c7cbd3"
+    color:
+      rgb: "#C7CBD3"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -330,7 +339,9 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#eef2ff"
+    fill:
+      color:
+        rgb: "#EEF2FF"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -343,15 +354,19 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#4f46e5"
+    fill:
+      color:
+        rgb: "#4F46E5"
 - command: format.color
   params:
-    color: "#e0e7ff"
+    color:
+      rgb: "#E0E7FF"
 - command: table.border
   params:
     id: $tb.id
-    edges: insideH
-    color: "#e5e7eb"
+    edges: insideHorizontal
+    color:
+      rgb: "#E5E7EB"
     width: 1
     from:
       - 0
@@ -363,7 +378,8 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
   params:
     id: $tb.id
     edges: bottom
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
     width: 1
     from:
       - 6
@@ -387,12 +403,13 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: text.edit
   params:
     id: $tb.id
@@ -409,12 +426,13 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: text.edit
   params:
     id: $tb.id
@@ -431,42 +449,45 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 550
-      - 114
-      - 104
-      - 24
+    frame:
+      x: 550
+      y: 114
+      width: 104
+      height: 24
     text: MOST POPULAR
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: badge
 - command: shape.fill
   params:
     ids:
       - $badge.id
-    color: "#f59e0b"
+    color:
+      rgb: "#F59E0B"
 - command: shape.line
   params:
     ids:
       - $badge.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 2
 - command: format.fontSize
   params:
     ids:
       - $badge.id
-    size: 9
+    fontSize: 9
 - command: format.bold
   params:
     ids:
@@ -475,13 +496,14 @@ thin horizontal rules separate the features. A pill-shaped badge sits on the hig
   params:
     ids:
       - $badge.id
-    pt: 1
+    spacing: 1
 - command: format.color
   params:
     ids:
       - $badge.id
-    color: "#451a03"
-- command: format.margins
+    color:
+      rgb: "#451A03"
+- command: format.insets
   params:
     ids:
       - $badge.id

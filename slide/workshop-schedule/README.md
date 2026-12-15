@@ -12,7 +12,7 @@ A two-day ceramics workshop timetable in the Meadow theme, a table with a merged
 | Document | [workshop-schedule.pptx](workshop-schedule.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.design.themes`, `slide.format.character` |
-| Built by | `kition-slide`: 60 commands in 110 ms |
+| Built by | `kition-slide`: 60 commands in 642 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
 - `inspect.slides`: `{"count":1}`
 - `results.deck.theme`: `"Meadow"`
 - `results.deck.fonts`: `{"major":"Lora","minor":"Inter"}`
-- `results.tstate`: `{"rows":7,"cols":3,"style":"none"}`
+- `results.tstate`: `{"rows":7,"columns":3,"style":"none"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,24 +44,24 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f4f7f1"
+    color:
+      rgb: "#F4F7F1"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 40
-      - 560
-      - 24
+    frame:
+      x: 60
+      y: 40
+      width: 560
+      height: 24
     text: CLAYWORKS STUDIO  ·  WEEKEND INTENSIVE
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -70,31 +70,32 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: accent3
+    color:
+      theme: accent3
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 64
-      - 600
-      - 52
+    frame:
+      x: 60
+      y: 64
+      width: 600
+      height: 52
     text: Wheel-throwing weekend
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -103,21 +104,22 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
   params:
     ids:
       - $title.id
-    color: "#14281D"
+    color:
+      rgb: "#14281D"
 - command: textBox.insert
   params:
-    rect:
-      - 640
-      - 74
-      - 260
-      - 40
+    frame:
+      x: 640
+      y: 74
+      width: 260
+      height: 40
     text: 6 – 7 March  ·  max. 10 people
   as: when
 - command: format.fontSize
   params:
     ids:
       - $when.id
-    size: 13
+    fontSize: 13
 - command: format.align
   params:
     ids:
@@ -127,16 +129,17 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
   params:
     ids:
       - $when.id
-    color: "#2D4A37"
+    color:
+      rgb: "#2D4A37"
 - command: table.insert
   params:
     rows: 7
-    cols: 3
-    rect:
-      - 60
-      - 130
-      - 840
-      - 330
+    columns: 3
+    frame:
+      x: 60
+      y: 130
+      width: 840
+      height: 330
     data:
       - - ""
         - Saturday
@@ -176,26 +179,30 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 0
+    column: 0
     width: 100
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 1
+    column: 1
     width: 370
 - command: table.columnWidth
   params:
     id: $table.id
-    col: 2
+    column: 2
     width: 370
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#ffffff"
+    fill:
+      color:
+        rgb: "#FFFFFF"
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#2F6F4E"
+    fill:
+      color:
+        rgb: "#2F6F4E"
     cells:
       - - 0
         - 0
@@ -206,7 +213,9 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#e3efdc"
+    fill:
+      color:
+        rgb: "#E3EFDC"
     cells:
       - - 1
         - 1
@@ -225,21 +234,27 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#fbf1d9"
+    fill:
+      color:
+        rgb: "#FBF1D9"
     cells:
       - - 4
         - 2
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#f6e1da"
+    fill:
+      color:
+        rgb: "#F6E1DA"
     cells:
       - - 6
         - 2
 - command: table.cellFill
   params:
     id: $table.id
-    color: "#f4f7f1"
+    fill:
+      color:
+        rgb: "#F4F7F1"
     cells:
       - - 3
         - 1
@@ -247,27 +262,29 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
   params:
     id: $table.id
     edges: all
-    color: "#f4f7f1"
+    color:
+      rgb: "#F4F7F1"
     width: 3
 - command: table.cellFormat
   params:
     id: $table.id
-    anchor: center
-    margins:
-      - 14
-      - 10
-      - 4
-      - 4
+    verticalAlign: center
+    insets:
+      left: 14
+      right: 10
+      top: 4
+      bottom: 4
 - command: format.fontSize
   params:
     ids:
       - $table.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $table.id
-    color: "#14281D"
+    color:
+      rgb: "#14281D"
 - command: table.selectCells
   params:
     id: $table.id
@@ -282,7 +299,8 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
     on: true
 - command: format.color
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: table.selectCells
   params:
     id: $table.id
@@ -297,7 +315,8 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
     on: true
 - command: format.color
   params:
-    color: "#2F6F4E"
+    color:
+      rgb: "#2F6F4E"
 - command: table.selectCells
   params:
     id: $table.id
@@ -312,94 +331,99 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
     on: true
 - command: format.color
   params:
-    color: "#5b6b5f"
+    color:
+      rgb: "#5B6B5F"
 - command: format.align
   params:
     align: center
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 60
-      - 484
-      - 14
-      - 14
+    frame:
+      x: 60
+      y: 484
+      width: 14
+      height: 14
   as: k1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 200
-      - 484
-      - 14
-      - 14
+    frame:
+      x: 200
+      y: 484
+      width: 14
+      height: 14
   as: k2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 360
-      - 484
-      - 14
-      - 14
+    frame:
+      x: 360
+      y: 484
+      width: 14
+      height: 14
   as: k3
 - command: shape.fill
   params:
     ids:
       - $k1.id
-    color: "#e3efdc"
+    color:
+      rgb: "#E3EFDC"
 - command: shape.fill
   params:
     ids:
       - $k2.id
-    color: "#fbf1d9"
+    color:
+      rgb: "#FBF1D9"
 - command: shape.fill
   params:
     ids:
       - $k3.id
-    color: "#f6e1da"
+    color:
+      rgb: "#F6E1DA"
 - command: shape.line
   params:
     ids:
       - $k1.id
       - $k2.id
       - $k3.id
-    color: "#c9d6c3"
+    color:
+      rgb: "#C9D6C3"
     width: 0.75
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 480
-      - 110
-      - 22
+    frame:
+      x: 80
+      y: 480
+      width: 110
+      height: 22
     text: Hands-on
   as: l1
 - command: textBox.insert
   params:
-    rect:
-      - 220
-      - 480
-      - 130
-      - 22
+    frame:
+      x: 220
+      y: 480
+      width: 130
+      height: 22
     text: Demonstration
   as: l2
 - command: textBox.insert
   params:
-    rect:
-      - 380
-      - 480
-      - 110
-      - 22
+    frame:
+      x: 380
+      y: 480
+      width: 110
+      height: 22
     text: Firing
   as: l3
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 480
-      - 340
-      - 22
+    frame:
+      x: 560
+      y: 480
+      width: 340
+      height: 22
     text: Aprons, clay and tools provided
   as: note
 - command: format.fontSize
@@ -409,7 +433,7 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
       - $l2.id
       - $l3.id
       - $note.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
@@ -417,7 +441,8 @@ Meadow supplies the greens; Lora and Inter replace its fonts.
       - $l2.id
       - $l3.id
       - $note.id
-    color: "#2D4A37"
+    color:
+      rgb: "#2D4A37"
 - command: format.align
   params:
     ids:

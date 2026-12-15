@@ -14,27 +14,27 @@ fonts: [inter/Inter-Variable.ttf, lora/Lora-Variable.ttf]
 steps:
   - { command: theme.set, params: { name: Meadow } }
   - { command: theme.fonts, params: { major: Lora, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: slide.background, params: { color: "#f4f7f1" } }
-  - { command: textBox.insert, params: { rect: [60, 40, 560, 24], text: "CLAYWORKS STUDIO  ·  WEEKEND INTENSIVE" }, as: kicker }
-  - { command: format.fontSize, params: { ids: [$kicker.id], size: 11 } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: slide.background, params: { color: { rgb: "#F4F7F1" } } }
+  - { command: textBox.insert, params: { frame: { x: 60, y: 40, width: 560, height: 24 }, text: "CLAYWORKS STUDIO  ·  WEEKEND INTENSIVE" }, as: kicker }
+  - { command: format.fontSize, params: { ids: [$kicker.id], fontSize: 11 } }
   - { command: format.bold, params: { ids: [$kicker.id] } }
-  - { command: format.spacing, params: { ids: [$kicker.id], pt: 2 } }
-  - { command: format.color, params: { ids: [$kicker.id], color: accent3 } }
-  - { command: textBox.insert, params: { rect: [60, 64, 600, 52], text: "Wheel-throwing weekend" }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Lora } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 34 } }
+  - { command: format.spacing, params: { ids: [$kicker.id], spacing: 2 } }
+  - { command: format.color, params: { ids: [$kicker.id], color: { theme: accent3 } } }
+  - { command: textBox.insert, params: { frame: { x: 60, y: 64, width: 600, height: 52 }, text: "Wheel-throwing weekend" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: Lora } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 34 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#14281D" } }
-  - { command: textBox.insert, params: { rect: [640, 74, 260, 40], text: "6 – 7 March  ·  max. 10 people" }, as: when }
-  - { command: format.fontSize, params: { ids: [$when.id], size: 13 } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#14281D" } } }
+  - { command: textBox.insert, params: { frame: { x: 640, y: 74, width: 260, height: 40 }, text: "6 – 7 March  ·  max. 10 people" }, as: when }
+  - { command: format.fontSize, params: { ids: [$when.id], fontSize: 13 } }
   - { command: format.align, params: { ids: [$when.id], align: right } }
-  - { command: format.color, params: { ids: [$when.id], color: "#2D4A37" } }
+  - { command: format.color, params: { ids: ["$when.id"], color: { rgb: "#2D4A37" } } }
   - command: table.insert
     params:
       rows: 7
-      cols: 3
-      rect: [60, 130, 840, 330]
+      columns: 3
+      frame: { x: 60, y: 130, width: 840, height: 330 }
       data:
         - ["", Saturday, Sunday]
         - ["09:30", "Welcome and wedging clay", "Trimming yesterday's pots"]
@@ -46,43 +46,43 @@ steps:
     as: table
   - { command: table.style, params: { id: $table.id, style: none } }
   - { command: table.merge, params: { id: $table.id, from: [3, 1], to: [3, 2] } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 0, width: 100 } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 1, width: 370 } }
-  - { command: table.columnWidth, params: { id: $table.id, col: 2, width: 370 } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#ffffff" } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#2F6F4E", cells: [[0, 0], [0, 1], [0, 2]] } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#e3efdc", cells: [[1, 1], [1, 2], [2, 1], [2, 2], [4, 1], [5, 1], [5, 2]] } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#fbf1d9", cells: [[4, 2]] } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#f6e1da", cells: [[6, 2]] } }
-  - { command: table.cellFill, params: { id: $table.id, color: "#f4f7f1", cells: [[3, 1]] } }
-  - { command: table.border, params: { id: $table.id, edges: all, color: "#f4f7f1", width: 3 } }
-  - { command: table.cellFormat, params: { id: $table.id, anchor: center, margins: [14, 10, 4, 4] } }
-  - { command: format.fontSize, params: { ids: [$table.id], size: 14 } }
-  - { command: format.color, params: { ids: [$table.id], color: "#14281D" } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 0, width: 100 } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 1, width: 370 } }
+  - { command: table.columnWidth, params: { id: $table.id, column: 2, width: 370 } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#FFFFFF" } } } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#2F6F4E" } }, cells: [[0, 0], [0, 1], [0, 2]] } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#E3EFDC" } }, cells: [[1, 1], [1, 2], [2, 1], [2, 2], [4, 1], [5, 1], [5, 2]] } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#FBF1D9" } }, cells: [[4, 2]] } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#F6E1DA" } }, cells: [[6, 2]] } }
+  - { command: table.cellFill, params: { id: "$table.id", fill: { color: { rgb: "#F4F7F1" } }, cells: [[3, 1]] } }
+  - { command: table.border, params: { id: "$table.id", edges: "all", color: { rgb: "#F4F7F1" }, width: 3 } }
+  - { command: table.cellFormat, params: { id: $table.id, verticalAlign: center, insets: { left: 14, right: 10, top: 4, bottom: 4 } } }
+  - { command: format.fontSize, params: { ids: [$table.id], fontSize: 14 } }
+  - { command: format.color, params: { ids: ["$table.id"], color: { rgb: "#14281D" } } }
   - { command: table.selectCells, params: { id: $table.id, from: [0, 0], to: [0, 2] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#ffffff" } }
+  - { command: format.color, params: { color: { rgb: "#FFFFFF" } } }
   - { command: table.selectCells, params: { id: $table.id, from: [1, 0], to: [6, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#2F6F4E" } }
+  - { command: format.color, params: { color: { rgb: "#2F6F4E" } } }
   - { command: table.selectCells, params: { id: $table.id, from: [3, 1], to: [3, 1] } }
   - { command: format.italic, params: { on: true } }
-  - { command: format.color, params: { color: "#5b6b5f" } }
+  - { command: format.color, params: { color: { rgb: "#5B6B5F" } } }
   - { command: format.align, params: { align: center } }
   # legend
-  - { command: shape.insert, params: { preset: rect, rect: [60, 484, 14, 14] }, as: k1 }
-  - { command: shape.insert, params: { preset: rect, rect: [200, 484, 14, 14] }, as: k2 }
-  - { command: shape.insert, params: { preset: rect, rect: [360, 484, 14, 14] }, as: k3 }
-  - { command: shape.fill, params: { ids: [$k1.id], color: "#e3efdc" } }
-  - { command: shape.fill, params: { ids: [$k2.id], color: "#fbf1d9" } }
-  - { command: shape.fill, params: { ids: [$k3.id], color: "#f6e1da" } }
-  - { command: shape.line, params: { ids: [$k1.id, $k2.id, $k3.id], color: "#c9d6c3", width: 0.75 } }
-  - { command: textBox.insert, params: { rect: [80, 480, 110, 22], text: Hands-on }, as: l1 }
-  - { command: textBox.insert, params: { rect: [220, 480, 130, 22], text: Demonstration }, as: l2 }
-  - { command: textBox.insert, params: { rect: [380, 480, 110, 22], text: Firing }, as: l3 }
-  - { command: textBox.insert, params: { rect: [560, 480, 340, 22], text: "Aprons, clay and tools provided" }, as: note }
-  - { command: format.fontSize, params: { ids: [$l1.id, $l2.id, $l3.id, $note.id], size: 12 } }
-  - { command: format.color, params: { ids: [$l1.id, $l2.id, $l3.id, $note.id], color: "#2D4A37" } }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 60, y: 484, width: 14, height: 14 } }, as: k1 }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 200, y: 484, width: 14, height: 14 } }, as: k2 }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 360, y: 484, width: 14, height: 14 } }, as: k3 }
+  - { command: shape.fill, params: { ids: ["$k1.id"], color: { rgb: "#E3EFDC" } } }
+  - { command: shape.fill, params: { ids: ["$k2.id"], color: { rgb: "#FBF1D9" } } }
+  - { command: shape.fill, params: { ids: ["$k3.id"], color: { rgb: "#F6E1DA" } } }
+  - { command: shape.line, params: { ids: ["$k1.id", "$k2.id", "$k3.id"], color: { rgb: "#C9D6C3" }, width: 0.75 } }
+  - { command: textBox.insert, params: { frame: { x: 80, y: 480, width: 110, height: 22 }, text: Hands-on }, as: l1 }
+  - { command: textBox.insert, params: { frame: { x: 220, y: 480, width: 130, height: 22 }, text: Demonstration }, as: l2 }
+  - { command: textBox.insert, params: { frame: { x: 380, y: 480, width: 110, height: 22 }, text: Firing }, as: l3 }
+  - { command: textBox.insert, params: { frame: { x: 560, y: 480, width: 340, height: 22 }, text: "Aprons, clay and tools provided" }, as: note }
+  - { command: format.fontSize, params: { ids: [$l1.id, $l2.id, $l3.id, $note.id], fontSize: 12 } }
+  - { command: format.color, params: { ids: ["$l1.id", "$l2.id", "$l3.id", "$note.id"], color: { rgb: "#2D4A37" } } }
   - { command: format.align, params: { ids: [$note.id], align: right } }
   - { command: table.state, params: { id: $table.id }, as: tstate }
   - { command: file.inspect, params: {}, as: deck }
@@ -94,6 +94,6 @@ expected:
     values:
       deck.theme: Meadow
       deck.fonts: { major: Lora, minor: Inter }
-      tstate: { rows: 7, cols: 3, style: none }
+      tstate: { rows: 7, columns: 3, style: none }
 diagnostics: []
 since: "2026-11-09"

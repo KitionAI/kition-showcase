@@ -12,7 +12,7 @@ A quarterly operating budget table with right-aligned monospaced figures, green 
 | Document | [budget-variance-table.pptx](budget-variance-table.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.tables.edit`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 68 commands in 105 ms |
+| Built by | `kition-slide`: 68 commands in 301 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.state`: `{"rows":8,"cols":5,"style":"medium2-accent1","options":{"headerRow":true,"totalRow":true}}`
+- `results.state`: `{"rows":8,"columns":5,"style":"medium2Accent1","options":{"headerRow":true,"totalRow":true}}`
 - `results.slide.shapes`: `{"any":{"kind":"table","table":{"cells":{"contains":["Total","3,600","3,566","+34","+0.9%"]}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -36,28 +36,29 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: theme.colors
   params:
     colors:
-      accent1: "#1e40af"
+      accent1:
+        rgb: "#1E40AF"
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f8fafc"
+    color:
+      rgb: "#F8FAFC"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 30
-      - 600
-      - 46
+    frame:
+      x: 48
+      y: 30
+      width: 600
+      height: 46
     text: Q3 operating budget vs actual
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -66,35 +67,37 @@ get a red fill and underspends a green one, and the total row is bold with a hea
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 74
-      - 600
-      - 24
+    frame:
+      x: 48
+      y: 74
+      width: 600
+      height: 24
     text: Thousands of dollars · July to September · positive variance is under budget
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: table.insert
   params:
     rows: 8
-    cols: 5
-    rect:
-      - 48
-      - 120
-      - 600
-      - 368
+    columns: 5
+    frame:
+      x: 48
+      y: 120
+      width: 600
+      height: 368
     data:
       - - Department
         - Budget
@@ -140,7 +143,7 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.style
   params:
     id: $tb.id
-    style: medium2-accent1
+    style: medium2Accent1
 - command: table.options
   params:
     id: $tb.id
@@ -150,37 +153,37 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 0
+    column: 0
     width: 184
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 1
+    column: 1
     width: 104
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 2
+    column: 2
     width: 104
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 3
+    column: 3
     width: 104
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 4
+    column: 4
     width: 104
 - command: table.cellFormat
   params:
     id: $tb.id
-    anchor: center
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $tb.id
-    size: 14
+    fontSize: 14
 - command: table.selectCells
   params:
     id: $tb.id
@@ -204,10 +207,10 @@ get a red fill and underspends a green one, and the total row is bold with a hea
       - 4
 - command: format.fontName
   params:
-    family: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: table.selectCells
   params:
     id: $tb.id
@@ -220,10 +223,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -236,10 +242,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -252,10 +261,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#dcfce7"
+    fill:
+      color:
+        rgb: "#DCFCE7"
 - command: format.color
   params:
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -268,10 +280,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#fee2e2"
+    fill:
+      color:
+        rgb: "#FEE2E2"
 - command: format.color
   params:
-    color: "#991b1b"
+    color:
+      rgb: "#991B1B"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -284,10 +299,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: table.cellFill
   params:
     id: $tb.id
-    color: "#fee2e2"
+    fill:
+      color:
+        rgb: "#FEE2E2"
 - command: format.color
   params:
-    color: "#991b1b"
+    color:
+      rgb: "#991B1B"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -303,7 +321,8 @@ get a red fill and underspends a green one, and the total row is bold with a hea
   params:
     id: $tb.id
     edges: top
-    color: "#172554"
+    color:
+      rgb: "#172554"
     width: 2
     from:
       - 7
@@ -314,35 +333,37 @@ get a red fill and underspends a green one, and the total row is bold with a hea
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 680
-      - 120
-      - 232
-      - 170
-    adj:
-      - 6000
+    frame:
+      x: 680
+      y: 120
+      width: 232
+      height: 170
+    adjust:
+      adj: 6000
   as: card1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 680
-      - 310
-      - 232
-      - 178
-    adj:
-      - 6000
+    frame:
+      x: 680
+      y: 310
+      width: 232
+      height: 178
+    adjust:
+      adj: 6000
   as: card2
 - command: shape.fill
   params:
     ids:
       - $card1.id
-    color: "#172554"
+    color:
+      rgb: "#172554"
 - command: shape.fill
   params:
     ids:
       - $card2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -352,26 +373,27 @@ get a red fill and underspends a green one, and the total row is bold with a hea
   params:
     ids:
       - $card2.id
-    color: "#fecaca"
+    color:
+      rgb: "#FECACA"
     width: 1.5
 - command: textBox.insert
   params:
-    rect:
-      - 698
-      - 136
-      - 200
-      - 140
+    frame:
+      x: 698
+      y: 136
+      width: 200
+      height: 140
     text: |-
       $$34K
       under budget for the quarter, 0.9% of plan
   as: v1
 - command: textBox.insert
   params:
-    rect:
-      - 698
-      - 326
-      - 200
-      - 150
+    frame:
+      x: 698
+      y: 326
+      width: 200
+      height: 150
     text: |-
       2 teams over
       Sales ran a trade-show quarter; support hired ahead of the October launch.
@@ -381,17 +403,19 @@ get a red fill and underspends a green one, and the total row is bold with a hea
     ids:
       - $v1.id
       - $v2.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $v1.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: format.color
   params:
     ids:
       - $v2.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.paragraph
   params:
     ids:
@@ -412,12 +436,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
       - 0
 - command: format.fontSize
   params:
-    size: 40
+    fontSize: 40
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#4ade80"
+    color:
+      rgb: "#4ADE80"
 - command: text.edit
   params:
     id: $v2.id
@@ -431,12 +456,13 @@ get a red fill and underspends a green one, and the total row is bold with a hea
       - 0
 - command: format.fontSize
   params:
-    size: 26
+    fontSize: 26
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: text.exit
   params: {}
 - command: table.state

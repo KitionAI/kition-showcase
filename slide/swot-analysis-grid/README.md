@@ -12,7 +12,7 @@ A strengths, weaknesses, opportunities and threats grid for a family bakery's ex
 | Document | [swot-analysis-grid.pptx](swot-analysis-grid.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 58 commands in 101 ms |
+| Built by | `kition-slide`: 58 commands in 489 ms |
 
 ## About
 
@@ -40,29 +40,29 @@ reads at a glance.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fcfbf7"
+    color:
+      rgb: "#FCFBF7"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 30
-      - 600
-      - 46
+    frame:
+      x: 48
+      y: 30
+      width: 600
+      height: 46
     text: "Expansion review: SWOT"
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -71,26 +71,28 @@ reads at a glance.
   params:
     ids:
       - $title.id
-    color: "#1c1917"
+    color:
+      rgb: "#1C1917"
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 40
-      - 352
-      - 30
+    frame:
+      x: 560
+      y: 40
+      width: 352
+      height: 30
     text: Northfield Bakehouse · Board pack, March
   as: tag
 - command: format.fontSize
   params:
     ids:
       - $tag.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $tag.id
-    color: "#78716c"
+    color:
+      rgb: "#78716C"
 - command: format.align
   params:
     ids:
@@ -99,42 +101,45 @@ reads at a glance.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 48
-      - 108
-      - 424
-      - 196
-    adj:
-      - 5000
+    frame:
+      x: 48
+      y: 108
+      width: 424
+      height: 196
+    adjust:
+      adj: 5000
   as: card0
 - command: shape.fill
   params:
     ids:
       - $card0.id
-    color: "#f0fdf4"
+    color:
+      rgb: "#F0FDF4"
 - command: shape.line
   params:
     ids:
       - $card0.id
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
     width: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 68
-      - 128
-      - 52
-      - 52
+    frame:
+      x: 68
+      y: 128
+      width: 52
+      height: 52
     text: S
-    adj:
-      - 18000
+    adjust:
+      adj: 18000
   as: badge0
 - command: shape.fill
   params:
     ids:
       - $badge0.id
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: shape.line
   params:
     ids:
@@ -142,25 +147,26 @@ reads at a glance.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 132
-      - 136
-      - 300
-      - 36
+    frame:
+      x: 132
+      y: 136
+      width: 300
+      height: 36
     text: Strengths
   as: head0
 - command: format.color
   params:
     ids:
       - $head0.id
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: textBox.insert
   params:
-    rect:
-      - 68
-      - 192
-      - 390
-      - 104
+    frame:
+      x: 68
+      y: 192
+      width: 390
+      height: 104
     text: |-
       Loyal breakfast trade: 62% of daily sales
       Own flour mill keeps costs 8% below peers
@@ -169,42 +175,45 @@ reads at a glance.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 488
-      - 108
-      - 424
-      - 196
-    adj:
-      - 5000
+    frame:
+      x: 488
+      y: 108
+      width: 424
+      height: 196
+    adjust:
+      adj: 5000
   as: card1
 - command: shape.fill
   params:
     ids:
       - $card1.id
-    color: "#fffbeb"
+    color:
+      rgb: "#FFFBEB"
 - command: shape.line
   params:
     ids:
       - $card1.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
     width: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 508
-      - 128
-      - 52
-      - 52
+    frame:
+      x: 508
+      y: 128
+      width: 52
+      height: 52
     text: W
-    adj:
-      - 18000
+    adjust:
+      adj: 18000
   as: badge1
 - command: shape.fill
   params:
     ids:
       - $badge1.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.line
   params:
     ids:
@@ -212,25 +221,26 @@ reads at a glance.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 572
-      - 136
-      - 300
-      - 36
+    frame:
+      x: 572
+      y: 136
+      width: 300
+      height: 36
     text: Weaknesses
   as: head1
 - command: format.color
   params:
     ids:
       - $head1.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: textBox.insert
   params:
-    rect:
-      - 508
-      - 192
-      - 390
-      - 104
+    frame:
+      x: 508
+      y: 192
+      width: 390
+      height: 104
     text: |-
       Three ovens past their service life
       No online ordering or delivery
@@ -239,42 +249,45 @@ reads at a glance.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 48
-      - 320
-      - 424
-      - 196
-    adj:
-      - 5000
+    frame:
+      x: 48
+      y: 320
+      width: 424
+      height: 196
+    adjust:
+      adj: 5000
   as: card2
 - command: shape.fill
   params:
     ids:
       - $card2.id
-    color: "#eff6ff"
+    color:
+      rgb: "#EFF6FF"
 - command: shape.line
   params:
     ids:
       - $card2.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
     width: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 68
-      - 340
-      - 52
-      - 52
+    frame:
+      x: 68
+      y: 340
+      width: 52
+      height: 52
     text: O
-    adj:
-      - 18000
+    adjust:
+      adj: 18000
   as: badge2
 - command: shape.fill
   params:
     ids:
       - $badge2.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
@@ -282,25 +295,26 @@ reads at a glance.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 132
-      - 348
-      - 300
-      - 36
+    frame:
+      x: 132
+      y: 348
+      width: 300
+      height: 36
     text: Opportunities
   as: head2
 - command: format.color
   params:
     ids:
       - $head2.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: textBox.insert
   params:
-    rect:
-      - 68
-      - 404
-      - 390
-      - 104
+    frame:
+      x: 68
+      y: 404
+      width: 390
+      height: 104
     text: |-
       Office park opening next to the Elm St shop
       Wholesale demand from four local cafés
@@ -309,42 +323,45 @@ reads at a glance.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 488
-      - 320
-      - 424
-      - 196
-    adj:
-      - 5000
+    frame:
+      x: 488
+      y: 320
+      width: 424
+      height: 196
+    adjust:
+      adj: 5000
   as: card3
 - command: shape.fill
   params:
     ids:
       - $card3.id
-    color: "#fff1f2"
+    color:
+      rgb: "#FFF1F2"
 - command: shape.line
   params:
     ids:
       - $card3.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
     width: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 508
-      - 340
-      - 52
-      - 52
+    frame:
+      x: 508
+      y: 340
+      width: 52
+      height: 52
     text: T
-    adj:
-      - 18000
+    adjust:
+      adj: 18000
   as: badge3
 - command: shape.fill
   params:
     ids:
       - $badge3.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: shape.line
   params:
     ids:
@@ -352,25 +369,26 @@ reads at a glance.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 572
-      - 348
-      - 300
-      - 36
+    frame:
+      x: 572
+      y: 348
+      width: 300
+      height: 36
     text: Threats
   as: head3
 - command: format.color
   params:
     ids:
       - $head3.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: textBox.insert
   params:
-    rect:
-      - 508
-      - 404
-      - 390
-      - 104
+    frame:
+      x: 508
+      y: 404
+      width: 390
+      height: 104
     text: |-
       Butter prices up 19% this year
       A national chain is scouting the high street
@@ -387,7 +405,7 @@ reads at a glance.
       - $head1.id
       - $head2.id
       - $head3.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
@@ -395,7 +413,7 @@ reads at a glance.
       - $badge1.id
       - $badge2.id
       - $badge3.id
-    size: 28
+    fontSize: 28
 - command: format.fontSize
   params:
     ids:
@@ -403,7 +421,7 @@ reads at a glance.
       - $head1.id
       - $head2.id
       - $head3.id
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     ids:
@@ -422,7 +440,8 @@ reads at a glance.
       - $badge1.id
       - $badge2.id
       - $badge3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
@@ -430,7 +449,7 @@ reads at a glance.
       - $body1.id
       - $body2.id
       - $body3.id
-    size: 15.5
+    fontSize: 15.5
 - command: format.color
   params:
     ids:
@@ -438,7 +457,8 @@ reads at a glance.
       - $body1.id
       - $body2.id
       - $body3.id
-    color: "#374151"
+    color:
+      rgb: "#374151"
 - command: format.bullets
   params:
     ids:

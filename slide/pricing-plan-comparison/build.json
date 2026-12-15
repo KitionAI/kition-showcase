@@ -12,8 +12,8 @@
   "commands": 82,
   "document": {
     "name": "pricing-plan-comparison.pptx",
-    "bytes": 28404,
-    "sha256": "ec495d5446abdd3421d1855acd59a02180c669e6852a5fd47468f8526ce553e1"
+    "bytes": 28425,
+    "sha256": "65664c5c72683729b339ba0a8a0643fe6082e34f4c45a52fe5abdfa1d4064320"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\", \"Rectangle 4\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a0a070b7b0d85e7ef2930ce1",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 173
+  "built_ms": 498
 }

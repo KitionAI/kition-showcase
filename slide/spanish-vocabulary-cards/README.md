@@ -12,7 +12,7 @@ Six Spanish flashcards with part-of-speech tags and pronunciation, whose English
 | Document | [spanish-vocabulary-cards.pptx](spanish-vocabulary-cards.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 130 commands in 143 ms |
+| Built by | `kition-slide`: 130 commands in 631 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ entrances on click let the class guess before each answer appears.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.anims`: `{"count":6,"all":{"effect":"wipe","option":"b","start":"onClick"}}`
+- `results.anims`: `{"count":6,"all":{"effect":"wipe","option":"bottom","start":"onClick"}}`
 - `results.deck.shapes`: `{"any":{"text":"la cocina"},"all":{"kind":{"oneOf":["shape","textBox"]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,24 +40,24 @@ entrances on click let the class guess before each answer appears.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#eef2f6"
+    color:
+      rgb: "#EEF2F6"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 34
-      - 520
-      - 22
+    frame:
+      x: 60
+      y: 34
+      width: 520
+      height: 22
     text: SPANISH 1  ·  UNIT 5  ·  AROUND TOWN
   as: k
 - command: format.fontSize
   params:
     ids:
       - $k.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -66,31 +66,32 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $k.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $k.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 56
-      - 560
-      - 50
+    frame:
+      x: 60
+      y: 56
+      width: 560
+      height: 50
     text: Vocabulary flashcards
   as: t
 - command: format.fontName
   params:
     ids:
       - $t.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $t.id
-    size: 32
+    fontSize: 32
 - command: format.bold
   params:
     ids:
@@ -99,21 +100,22 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $t.id
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 66
-      - 340
-      - 40
+    frame:
+      x: 560
+      y: 66
+      width: 340
+      height: 40
     text: Say it aloud, then click to check
   as: hint
 - command: format.fontSize
   params:
     ids:
       - $hint.id
-    size: 13
+    fontSize: 13
 - command: format.align
   params:
     ids:
@@ -127,68 +129,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $hint.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 124
-      - 268
-      - 178
+    frame:
+      x: 60
+      y: 124
+      width: 268
+      height: 178
   as: c0
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 76
-      - 140
-      - 50
-      - 20
+    frame:
+      x: 76
+      y: 140
+      width: 50
+      height: 20
     text: noun
   as: g0
 - command: shape.fill
   params:
     ids:
       - $g0.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 170
-      - 248
-      - 46
+    frame:
+      x: 70
+      y: 170
+      width: 248
+      height: 46
     text: la cocina
   as: w0
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 214
-      - 248
-      - 22
+    frame:
+      x: 70
+      y: 214
+      width: 248
+      height: 22
     text: / lah koh-THEE-nah /
   as: p0
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 60
-      - 252
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 60
+      y: 252
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s0
 - command: shape.fill
   params:
     ids:
       - $s0.id
-    color: "#0e7490"
-    transparency: 0.88
+    color:
+      rgb: "#0E7490"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -196,31 +201,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 252
-      - 268
-      - 50
+    frame:
+      x: 60
+      y: 252
+      width: 268
+      height: 50
     text: the kitchen
   as: e0
 - command: format.autofit
   params:
     ids:
       - $e0.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 60
+      y: 252
+      width: 268
+      height: 50
+    ids:
+      - $e0.id
+- command: format.verticalAlign
   params:
     ids:
       - $e0.id
-    x: 60
-    y: 252
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e0.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -230,68 +236,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e0.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 346
-      - 124
-      - 268
-      - 178
+    frame:
+      x: 346
+      y: 124
+      width: 268
+      height: 178
   as: c1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 362
-      - 140
-      - 50
-      - 20
+    frame:
+      x: 362
+      y: 140
+      width: 50
+      height: 20
     text: noun
   as: g1
 - command: shape.fill
   params:
     ids:
       - $g1.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 170
-      - 248
-      - 46
+    frame:
+      x: 356
+      y: 170
+      width: 248
+      height: 46
     text: el mercado
   as: w1
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 214
-      - 248
-      - 22
+    frame:
+      x: 356
+      y: 214
+      width: 248
+      height: 22
     text: / ehl mehr-KAH-doh /
   as: p1
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 346
-      - 252
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 346
+      y: 252
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s1
 - command: shape.fill
   params:
     ids:
       - $s1.id
-    color: "#0e7490"
-    transparency: 0.88
+    color:
+      rgb: "#0E7490"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -299,31 +308,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 346
-      - 252
-      - 268
-      - 50
+    frame:
+      x: 346
+      y: 252
+      width: 268
+      height: 50
     text: the market
   as: e1
 - command: format.autofit
   params:
     ids:
       - $e1.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 346
+      y: 252
+      width: 268
+      height: 50
+    ids:
+      - $e1.id
+- command: format.verticalAlign
   params:
     ids:
       - $e1.id
-    x: 346
-    y: 252
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e1.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -333,68 +343,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e1.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 632
-      - 124
-      - 268
-      - 178
+    frame:
+      x: 632
+      y: 124
+      width: 268
+      height: 178
   as: c2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 648
-      - 140
-      - 50
-      - 20
+    frame:
+      x: 648
+      y: 140
+      width: 50
+      height: 20
     text: verb
   as: g2
 - command: shape.fill
   params:
     ids:
       - $g2.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: textBox.insert
   params:
-    rect:
-      - 642
-      - 170
-      - 248
-      - 46
+    frame:
+      x: 642
+      y: 170
+      width: 248
+      height: 46
     text: caminar
   as: w2
 - command: textBox.insert
   params:
-    rect:
-      - 642
-      - 214
-      - 248
-      - 22
+    frame:
+      x: 642
+      y: 214
+      width: 248
+      height: 22
     text: / kah-mee-NAHR /
   as: p2
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 632
-      - 252
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 632
+      y: 252
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s2
 - command: shape.fill
   params:
     ids:
       - $s2.id
-    color: "#be123c"
-    transparency: 0.88
+    color:
+      rgb: "#BE123C"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -402,31 +415,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 632
-      - 252
-      - 268
-      - 50
+    frame:
+      x: 632
+      y: 252
+      width: 268
+      height: 50
     text: to walk
   as: e2
 - command: format.autofit
   params:
     ids:
       - $e2.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 632
+      y: 252
+      width: 268
+      height: 50
+    ids:
+      - $e2.id
+- command: format.verticalAlign
   params:
     ids:
       - $e2.id
-    x: 632
-    y: 252
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e2.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -436,68 +450,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e2.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 320
-      - 268
-      - 178
+    frame:
+      x: 60
+      y: 320
+      width: 268
+      height: 178
   as: c3
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 76
-      - 336
-      - 64
-      - 20
+    frame:
+      x: 76
+      y: 336
+      width: 64
+      height: 20
     text: adverb
   as: g3
 - command: shape.fill
   params:
     ids:
       - $g3.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 366
-      - 248
-      - 46
+    frame:
+      x: 70
+      y: 366
+      width: 248
+      height: 46
     text: despacio
   as: w3
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 410
-      - 248
-      - 22
+    frame:
+      x: 70
+      y: 410
+      width: 248
+      height: 22
     text: / dehs-PAH-syoh /
   as: p3
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 60
-      - 448
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 60
+      y: 448
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s3
 - command: shape.fill
   params:
     ids:
       - $s3.id
-    color: "#7c3aed"
-    transparency: 0.88
+    color:
+      rgb: "#7C3AED"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -505,31 +522,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 448
-      - 268
-      - 50
+    frame:
+      x: 60
+      y: 448
+      width: 268
+      height: 50
     text: slowly
   as: e3
 - command: format.autofit
   params:
     ids:
       - $e3.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 60
+      y: 448
+      width: 268
+      height: 50
+    ids:
+      - $e3.id
+- command: format.verticalAlign
   params:
     ids:
       - $e3.id
-    x: 60
-    y: 448
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e3.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -539,68 +557,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e3.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 346
-      - 320
-      - 268
-      - 178
+    frame:
+      x: 346
+      y: 320
+      width: 268
+      height: 178
   as: c4
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 362
-      - 336
-      - 50
-      - 20
+    frame:
+      x: 362
+      y: 336
+      width: 50
+      height: 20
     text: noun
   as: g4
 - command: shape.fill
   params:
     ids:
       - $g4.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 366
-      - 248
-      - 46
+    frame:
+      x: 356
+      y: 366
+      width: 248
+      height: 46
     text: la llave
   as: w4
 - command: textBox.insert
   params:
-    rect:
-      - 356
-      - 410
-      - 248
-      - 22
+    frame:
+      x: 356
+      y: 410
+      width: 248
+      height: 22
     text: / lah YAH-beh /
   as: p4
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 346
-      - 448
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 346
+      y: 448
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s4
 - command: shape.fill
   params:
     ids:
       - $s4.id
-    color: "#0e7490"
-    transparency: 0.88
+    color:
+      rgb: "#0E7490"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -608,31 +629,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 346
-      - 448
-      - 268
-      - 50
+    frame:
+      x: 346
+      y: 448
+      width: 268
+      height: 50
     text: the key
   as: e4
 - command: format.autofit
   params:
     ids:
       - $e4.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 346
+      y: 448
+      width: 268
+      height: 50
+    ids:
+      - $e4.id
+- command: format.verticalAlign
   params:
     ids:
       - $e4.id
-    x: 346
-    y: 448
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e4.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -642,68 +664,71 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e4.id
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 632
-      - 320
-      - 268
-      - 178
+    frame:
+      x: 632
+      y: 320
+      width: 268
+      height: 178
   as: c5
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 648
-      - 336
-      - 85
-      - 20
+    frame:
+      x: 648
+      y: 336
+      width: 85
+      height: 20
     text: adjective
   as: g5
 - command: shape.fill
   params:
     ids:
       - $g5.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: textBox.insert
   params:
-    rect:
-      - 642
-      - 366
-      - 248
-      - 46
+    frame:
+      x: 642
+      y: 366
+      width: 248
+      height: 46
     text: cansado
   as: w5
 - command: textBox.insert
   params:
-    rect:
-      - 642
-      - 410
-      - 248
-      - 22
+    frame:
+      x: 642
+      y: 410
+      width: 248
+      height: 22
     text: / kahn-SAH-doh /
   as: p5
 - command: shape.insert
   params:
     preset: round2SameRect
-    rect:
-      - 632
-      - 448
-      - 268
-      - 50
-    flip: v
-    adj:
-      - 25000
-      - 0
+    frame:
+      x: 632
+      y: 448
+      width: 268
+      height: 50
+      flipV: true
+    adjust:
+      adj1: 25000
+      adj2: 0
   as: s5
 - command: shape.fill
   params:
     ids:
       - $s5.id
-    color: "#b45309"
-    transparency: 0.88
+    color:
+      rgb: "#B45309"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -711,31 +736,32 @@ entrances on click let the class guess before each answer appears.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 632
-      - 448
-      - 268
-      - 50
+    frame:
+      x: 632
+      y: 448
+      width: 268
+      height: 50
     text: tired
   as: e5
 - command: format.autofit
   params:
     ids:
       - $e5.id
-    mode: none
-- command: shape.setBounds
+    kind: none
+- command: shape.setFrame
+  params:
+    frame:
+      x: 632
+      y: 448
+      width: 268
+      height: 50
+    ids:
+      - $e5.id
+- command: format.verticalAlign
   params:
     ids:
       - $e5.id
-    x: 632
-    y: 448
-    w: 268
-    h: 50
-- command: format.anchor
-  params:
-    ids:
-      - $e5.id
-    anchor: middle
+    verticalAlign: center
 - command: format.align
   params:
     ids:
@@ -745,7 +771,8 @@ entrances on click let the class guess before each answer appears.
   params:
     ids:
       - $e5.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.fill
   params:
     ids:
@@ -755,7 +782,8 @@ entrances on click let the class guess before each answer appears.
       - $c3.id
       - $c4.id
       - $c5.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -787,10 +815,11 @@ entrances on click let the class guess before each answer appears.
       - $c4.id
       - $c5.id
     shadow:
-      color: "#94a3b8"
+      color:
+        rgb: "#94A3B8"
       blur: 14
-      dist: 4
-      dir: 90
+      distance: 4
+      angle: 90
 - command: shape.line
   params:
     ids:
@@ -821,7 +850,7 @@ entrances on click let the class guess before each answer appears.
       - $g3.id
       - $g4.id
       - $g5.id
-    size: 10
+    fontSize: 10
 - command: format.bold
   params:
     ids:
@@ -840,8 +869,9 @@ entrances on click let the class guess before each answer appears.
       - $g3.id
       - $g4.id
       - $g5.id
-    color: "#ffffff"
-- command: format.margins
+    color:
+      rgb: "#FFFFFF"
+- command: format.insets
   params:
     ids:
       - $g0.id
@@ -863,7 +893,7 @@ entrances on click let the class guess before each answer appears.
       - $w3.id
       - $w4.id
       - $w5.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
@@ -873,7 +903,7 @@ entrances on click let the class guess before each answer appears.
       - $w3.id
       - $w4.id
       - $w5.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -892,7 +922,8 @@ entrances on click let the class guess before each answer appears.
       - $w3.id
       - $w4.id
       - $w5.id
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.align
   params:
     ids:
@@ -912,7 +943,7 @@ entrances on click let the class guess before each answer appears.
       - $p3.id
       - $p4.id
       - $p5.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
@@ -922,7 +953,8 @@ entrances on click let the class guess before each answer appears.
       - $p3.id
       - $p4.id
       - $p5.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.align
   params:
     ids:
@@ -942,7 +974,7 @@ entrances on click let the class guess before each answer appears.
       - $e3.id
       - $e4.id
       - $e5.id
-    size: 17
+    fontSize: 17
 - command: format.bold
   params:
     ids:
@@ -955,7 +987,7 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e0.id
     start: onClick
@@ -963,7 +995,7 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e1.id
     start: onClick
@@ -971,7 +1003,7 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e2.id
     start: onClick
@@ -979,7 +1011,7 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e3.id
     start: onClick
@@ -987,7 +1019,7 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e4.id
     start: onClick
@@ -995,14 +1027,13 @@ entrances on click let the class guess before each answer appears.
 - command: animation.add
   params:
     effect: wipe
-    option: b
+    option: bottom
     ids:
       - $e5.id
     start: onClick
     duration: 400
 - command: animation.get
-  params:
-    slide: 0
+  params: {}
   as: anims
 - command: slide.inspect
   params:

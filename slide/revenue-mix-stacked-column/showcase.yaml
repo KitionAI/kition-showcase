@@ -12,49 +12,49 @@ description: |
 document: { name: revenue-mix-stacked-column.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
-  - { command: theme.colors, params: { colors: { accent1: "#134e4a", accent2: "#14b8a6", accent3: "#99f6e4" } } }
+  - { command: theme.colors, params: { colors: { accent1: { rgb: "#134E4A" }, accent2: { rgb: "#14B8A6" }, accent3: { rgb: "#99F6E4" } } } }
   - { command: theme.fonts, params: { major: Bricolage Grotesque, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: slide.background, params: { color: "#fdfdfb" } }
-  - { command: shape.insert, params: { preset: rect, rect: [0, 0, 12, 540] }, as: edge }
-  - { command: shape.fill, params: { ids: [$edge.id], color: "#14b8a6" } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: slide.background, params: { color: { rgb: "#FDFDFB" } } }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 0, y: 0, width: 12, height: 540 } }, as: edge }
+  - { command: shape.fill, params: { ids: ["$edge.id"], color: { rgb: "#14B8A6" } } }
   - { command: shape.line, params: { ids: [$edge.id], none: true } }
-  - { command: textBox.insert, params: { rect: [48, 32, 860, 46], text: Subscriptions are now half of revenue }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Bricolage Grotesque } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 30 } }
+  - { command: textBox.insert, params: { frame: { x: 48, y: 32, width: 860, height: 46 }, text: "Subscriptions are now half of revenue" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 30 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#0f172a" } }
-  - { command: textBox.insert, params: { rect: [48, 76, 860, 24], text: "Revenue by product line, $M per quarter" }, as: lede }
-  - { command: format.fontSize, params: { ids: [$lede.id], size: 13 } }
-  - { command: format.color, params: { ids: [$lede.id], color: "#64748b" } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#0F172A" } } }
+  - { command: textBox.insert, params: { frame: { x: 48, y: 76, width: 860, height: 24 }, text: "Revenue by product line, $M per quarter" }, as: lede }
+  - { command: format.fontSize, params: { ids: [$lede.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$lede.id"], color: { rgb: "#64748B" } } }
   - command: chart.insert
     params:
-      type: stackedColumn
-      rect: [40, 116, 580, 396]
+      kind: stackedColumn
+      frame: { x: 40, y: 116, width: 580, height: 396 }
       categories: [Q2 25, Q3 25, Q4 25, Q1 26, Q2 26, Q3 26]
       series:
         - { name: Subscriptions, values: [1.9, 2.3, 2.8, 3.2, 3.7, 4.3] }
         - { name: Hardware, values: [2.6, 2.5, 2.9, 2.4, 2.5, 2.6] }
         - { name: Services, values: [1.5, 1.6, 1.5, 1.6, 1.7, 1.7] }
     as: chart
-  - { command: chart.options, params: { id: $chart.id, title: null, legend: t, dataLabels: false, gridlines: true } }
-  - { command: textBox.insert, params: { rect: [652, 128, 260, 360], text: "Subscriptions grew 2.3× in six quarters, to $4.3M.\nHardware held flat at about $2.5M while unit prices fell.\nServices stayed near 20%; we no longer push one-off installs." }, as: points }
+  - { command: chart.options, params: { id: $chart.id, title: null, legend: top, dataLabels: false, gridlines: true } }
+  - { command: textBox.insert, params: { frame: { x: 652, y: 128, width: 260, height: 360 }, text: "Subscriptions grew 2.3× in six quarters, to $4.3M.\nHardware held flat at about $2.5M while unit prices fell.\nServices stayed near 20%; we no longer push one-off installs." }, as: points }
   - { command: format.numbering, params: { ids: [$points.id], scheme: arabicPeriod } }
-  - { command: format.fontSize, params: { ids: [$points.id], size: 16 } }
-  - { command: format.color, params: { ids: [$points.id], color: "#334155" } }
+  - { command: format.fontSize, params: { ids: [$points.id], fontSize: 16 } }
+  - { command: format.color, params: { ids: ["$points.id"], color: { rgb: "#334155" } } }
   - { command: format.paragraph, params: { ids: [$points.id], spaceAfter: 18, lineSpacing: 1.2 } }
-  - { command: shape.insert, params: { preset: roundRect, rect: [652, 384, 260, 120], adj: [8000] }, as: card }
-  - { command: shape.fill, params: { ids: [$card.id], color: "#134e4a" } }
+  - { command: shape.insert, params: { preset: roundRect, frame: { x: 652, y: 384, width: 260, height: 120 }, adjust: { adj: 8000 } }, as: card }
+  - { command: shape.fill, params: { ids: ["$card.id"], color: { rgb: "#134E4A" } } }
   - { command: shape.line, params: { ids: [$card.id], none: true } }
-  - { command: textBox.insert, params: { rect: [670, 396, 230, 96], text: "50%\nsubscription share in Q3 26, up from 32%" }, as: kpi }
-  - { command: format.fontSize, params: { ids: [$kpi.id], size: 13 } }
-  - { command: format.color, params: { ids: [$kpi.id], color: "#ccfbf1" } }
+  - { command: textBox.insert, params: { frame: { x: 670, y: 396, width: 230, height: 96 }, text: "50%\nsubscription share in Q3 26, up from 32%" }, as: kpi }
+  - { command: format.fontSize, params: { ids: [$kpi.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$kpi.id"], color: { rgb: "#CCFBF1" } } }
   - { command: text.edit, params: { id: $kpi.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 36 } }
+  - { command: format.fontSize, params: { fontSize: 36 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#5eead4" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#5EEAD4" } } }
   - { command: text.exit, params: {} }
   - { command: shape.inspect, params: { id: $chart.id }, as: c }
   - { command: slide.inspect, params: { index: 0 }, as: slide }
@@ -64,7 +64,8 @@ expected:
       slides: { count: 1 }
   - actual: results
     values:
-      c.shape.kind: { kind: stackedColumn, legend: t, title: null, series: { count: 3 } }
+      c.shape.kind: chart
+      c.shape.chart: { kind: column, grouping: stacked, legend: top, title: { exists: false }, series: { count: 3 } }
       slide.design: { none: { code: design.low-contrast } }
 diagnostics: []
 since: "2026-11-09"

@@ -12,8 +12,8 @@
   "commands": 166,
   "document": {
     "name": "studio-portfolio-grid.pptx",
-    "bytes": 29531,
-    "sha256": "fe661af057d2380c5992bcca0f3649e6ddc3d9438cf4b75c95eb325cc3a6efe1"
+    "bytes": 29848,
+    "sha256": "ac7335cf55461087d161ad545b1f7fa2e11d0c4caef72777502fffeeda1118d8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,9 +30,9 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 8\", \"TextBox 9\", \"TextBox 14\", \"TextBox 15\", \"TextBox 20\", \"TextBox 21\", \"TextBox 31\", \"TextBox 32\", \"TextBox 39\", \"TextBox 40\", \"TextBox 46\", \"TextBox 47\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a34b742c974d4fa4ababa3cf",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     },
     {
@@ -40,11 +40,11 @@
       "message": "Slide 1. \"TextBox 21\" has too little contrast with what is behind it (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a36a7183abf320f86f6d788e",
-        "path": "shape:292",
-        "slide": 1
+        "objectId": "shape:6776002155557e8587ced00ea7b05fa7",
+        "part": "slide:257",
+        "path": "shape:6776002155557e8587ced00ea7b05fa7"
       }
     }
   ],
-  "built_ms": 139
+  "built_ms": 1346
 }

@@ -9,10 +9,10 @@ A template guide whose first slide maps all eleven built-in layouts as wireframe
 
 | | |
 |---|---|
-| Document | [layout-gallery.pptx](layout-gallery.pptx) (119 KB) |
+| Document | [layout-gallery.pptx](layout-gallery.pptx) (120 KB) |
 | Contents | 12 slides; 960 × 540 pt |
 | Features | `slide.slides.manage`, `slide.insert.objects`, `slide.file.export` |
-| Built by | `kition-slide`: 154 commands in 176 ms |
+| Built by | `kition-slide`: 154 commands in 577 ms |
 
 ## About
 
@@ -24,18 +24,18 @@ overview that the kit rendered itself.
 ## Checks
 
 - `inspect.slides`: `{"count":12}`
-- `results.deck.slides.0.layout`: `"Blank"`
-- `results.deck.slides.1.layout`: `"Title Slide"`
-- `results.deck.slides.2.layout`: `"Title and Content"`
-- `results.deck.slides.3.layout`: `"Section Header"`
-- `results.deck.slides.4.layout`: `"Two Content"`
-- `results.deck.slides.5.layout`: `"Comparison"`
-- `results.deck.slides.6.layout`: `"Title Only"`
-- `results.deck.slides.7.layout`: `"Blank"`
-- `results.deck.slides.8.layout`: `"Content with Caption"`
-- `results.deck.slides.9.layout`: `"Picture with Caption"`
-- `results.deck.slides.10.layout`: `"Title and Vertical Text"`
-- `results.deck.slides.11.layout`: `"Vertical Title and Text"`
+- `results.deck.slides.0.layout`: `"blank"`
+- `results.deck.slides.1.layout`: `"title"`
+- `results.deck.slides.2.layout`: `"titleAndContent"`
+- `results.deck.slides.3.layout`: `"sectionHeader"`
+- `results.deck.slides.4.layout`: `"twoContent"`
+- `results.deck.slides.5.layout`: `"comparison"`
+- `results.deck.slides.6.layout`: `"titleOnly"`
+- `results.deck.slides.7.layout`: `"blank"`
+- `results.deck.slides.8.layout`: `"contentWithCaption"`
+- `results.deck.slides.9.layout`: `"pictureWithCaption"`
+- `results.deck.slides.10.layout`: `"titleAndVerticalText"`
+- `results.deck.slides.11.layout`: `"verticalTitleAndText"`
 - `results.deck.layouts`: `{"count":11}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -52,29 +52,29 @@ overview that the kit rendered itself.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f4f2ee"
+    color:
+      rgb: "#F4F2EE"
 - command: textBox.insert
   params:
-    rect:
-      - 84
-      - 30
-      - 600
-      - 46
+    frame:
+      x: 84
+      y: 30
+      width: 600
+      height: 46
     text: Eleven layouts, one master
   as: h
 - command: format.fontName
   params:
     ids:
       - $h.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $h.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -83,555 +83,557 @@ overview that the kit rendered itself.
   params:
     ids:
       - $h.id
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: textBox.insert
   params:
-    rect:
-      - 84
-      - 72
-      - 700
-      - 24
+    frame:
+      x: 84
+      y: 72
+      width: 700
+      height: 24
     text: Every built-in layout of the template, with the slide that uses it in this deck.
   as: sub
 - command: format.fontSize
   params:
     ids:
       - $sub.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $sub.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 84
-      - 114
-      - 180
-      - 101
+    frame:
+      x: 84
+      y: 114
+      width: 180
+      height: 101
   as: t0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 111
-      - 150.4
-      - 126
-      - 14.1
+    frame:
+      x: 111
+      y: 150.4
+      width: 126
+      height: 14.1
   as: e0_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 134.4
-      - 170.6
-      - 79.2
-      - 7.1
+    frame:
+      x: 134.4
+      y: 170.6
+      width: 79.2
+      height: 7.1
   as: e0_1
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 219
-      - 188
-      - 20
+    frame:
+      x: 80
+      y: 219
+      width: 188
+      height: 20
     text: 01  Title Slide
   as: l0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 288
-      - 114
-      - 180
-      - 101
+    frame:
+      x: 288
+      y: 114
+      width: 180
+      height: 101
   as: t1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 124.1
-      - 108
-      - 11.1
+    frame:
+      x: 300.6
+      y: 124.1
+      width: 108
+      height: 11.1
   as: e1_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 146.3
-      - 144
-      - 6.1
+    frame:
+      x: 300.6
+      y: 146.3
+      width: 144
+      height: 6.1
   as: e1_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 160.5
-      - 126
-      - 6.1
+    frame:
+      x: 300.6
+      y: 160.5
+      width: 126
+      height: 6.1
   as: e1_2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 174.6
-      - 135
-      - 6.1
+    frame:
+      x: 300.6
+      y: 174.6
+      width: 135
+      height: 6.1
   as: e1_3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 188.7
-      - 90
-      - 6.1
+    frame:
+      x: 300.6
+      y: 188.7
+      width: 90
+      height: 6.1
   as: e1_4
 - command: textBox.insert
   params:
-    rect:
-      - 284
-      - 219
-      - 188
-      - 20
+    frame:
+      x: 284
+      y: 219
+      width: 188
+      height: 20
     text: 02  Title and Content
   as: l1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 492
-      - 114
-      - 180
-      - 101
+    frame:
+      x: 492
+      y: 114
+      width: 180
+      height: 101
   as: t2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 504.6
-      - 150.4
-      - 118.8
-      - 16.2
+    frame:
+      x: 504.6
+      y: 150.4
+      width: 118.8
+      height: 16.2
   as: e2_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 504.6
-      - 174.6
-      - 81
-      - 7.1
+    frame:
+      x: 504.6
+      y: 174.6
+      width: 81
+      height: 7.1
   as: e2_1
 - command: textBox.insert
   params:
-    rect:
-      - 488
-      - 219
-      - 188
-      - 20
+    frame:
+      x: 488
+      y: 219
+      width: 188
+      height: 20
     text: 03  Section Header
   as: l2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 696
-      - 114
-      - 180
-      - 101
+    frame:
+      x: 696
+      y: 114
+      width: 180
+      height: 101
   as: t3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 708.6
-      - 124.1
-      - 108
-      - 11.1
+    frame:
+      x: 708.6
+      y: 124.1
+      width: 108
+      height: 11.1
   as: e3_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 708.6
-      - 144.3
-      - 73.8
-      - 60.6
+    frame:
+      x: 708.6
+      y: 144.3
+      width: 73.8
+      height: 60.6
   as: e3_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 789.6
-      - 144.3
-      - 73.8
-      - 60.6
+    frame:
+      x: 789.6
+      y: 144.3
+      width: 73.8
+      height: 60.6
   as: e3_2
 - command: textBox.insert
   params:
-    rect:
-      - 692
-      - 219
-      - 188
-      - 20
+    frame:
+      x: 692
+      y: 219
+      width: 188
+      height: 20
     text: 04  Two Content
   as: l3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 84
-      - 248
-      - 180
-      - 101
+    frame:
+      x: 84
+      y: 248
+      width: 180
+      height: 101
   as: t4
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96.6
-      - 258.1
-      - 108
-      - 11.1
+    frame:
+      x: 96.6
+      y: 258.1
+      width: 108
+      height: 11.1
   as: e4_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96.6
-      - 278.3
-      - 45
-      - 7.1
+    frame:
+      x: 96.6
+      y: 278.3
+      width: 45
+      height: 7.1
   as: e4_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 177.6
-      - 278.3
-      - 45
-      - 7.1
+    frame:
+      x: 177.6
+      y: 278.3
+      width: 45
+      height: 7.1
   as: e4_2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96.6
-      - 290.4
-      - 73.8
-      - 48.5
+    frame:
+      x: 96.6
+      y: 290.4
+      width: 73.8
+      height: 48.5
   as: e4_3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 177.6
-      - 290.4
-      - 73.8
-      - 48.5
+    frame:
+      x: 177.6
+      y: 290.4
+      width: 73.8
+      height: 48.5
   as: e4_4
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 353
-      - 188
-      - 20
+    frame:
+      x: 80
+      y: 353
+      width: 188
+      height: 20
     text: 05  Comparison
   as: l4
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 288
-      - 248
-      - 180
-      - 101
+    frame:
+      x: 288
+      y: 248
+      width: 180
+      height: 101
   as: t5
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 258.1
-      - 108
-      - 11.1
+    frame:
+      x: 300.6
+      y: 258.1
+      width: 108
+      height: 11.1
   as: e5_0
 - command: textBox.insert
   params:
-    rect:
-      - 284
-      - 353
-      - 188
-      - 20
+    frame:
+      x: 284
+      y: 353
+      width: 188
+      height: 20
     text: 06  Title Only
   as: l5
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 492
-      - 248
-      - 180
-      - 101
+    frame:
+      x: 492
+      y: 248
+      width: 180
+      height: 101
   as: t6
 - command: textBox.insert
   params:
-    rect:
-      - 488
-      - 353
-      - 188
-      - 20
+    frame:
+      x: 488
+      y: 353
+      width: 188
+      height: 20
     text: 07  Blank
   as: l6
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 696
-      - 248
-      - 180
-      - 101
+    frame:
+      x: 696
+      y: 248
+      width: 180
+      height: 101
   as: t7
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 708.6
-      - 260.1
-      - 54
-      - 10.1
+    frame:
+      x: 708.6
+      y: 260.1
+      width: 54
+      height: 10.1
   as: e7_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 708.6
-      - 280.3
-      - 54
-      - 5.1
+    frame:
+      x: 708.6
+      y: 280.3
+      width: 54
+      height: 5.1
   as: e7_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 708.6
-      - 291.4
-      - 46.8
-      - 5.1
+    frame:
+      x: 708.6
+      y: 291.4
+      width: 46.8
+      height: 5.1
   as: e7_2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 773.4
-      - 260.1
-      - 90
-      - 76.8
+    frame:
+      x: 773.4
+      y: 260.1
+      width: 90
+      height: 76.8
   as: e7_3
 - command: textBox.insert
   params:
-    rect:
-      - 692
-      - 353
-      - 188
-      - 20
+    frame:
+      x: 692
+      y: 353
+      width: 188
+      height: 20
     text: 08  Content with Caption
   as: l7
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 84
-      - 382
-      - 180
-      - 101
+    frame:
+      x: 84
+      y: 382
+      width: 180
+      height: 101
   as: t8
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96.6
-      - 394.1
-      - 54
-      - 10.1
+    frame:
+      x: 96.6
+      y: 394.1
+      width: 54
+      height: 10.1
   as: e8_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96.6
-      - 414.3
-      - 54
-      - 5.1
+    frame:
+      x: 96.6
+      y: 414.3
+      width: 54
+      height: 5.1
   as: e8_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 161.4
-      - 394.1
-      - 90
-      - 76.8
+    frame:
+      x: 161.4
+      y: 394.1
+      width: 90
+      height: 76.8
   as: p8
 - command: shape.insert
   params:
     preset: triangle
-    rect:
-      - 174.9
-      - 420.98
-      - 45
-      - 38.4
+    frame:
+      x: 174.9
+      y: 420.98
+      width: 45
+      height: 38.4
   as: m8
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 222.60000000000002
-      - 407.92400000000004
-      - 15.36
-      - 15.36
+    frame:
+      x: 222.60000000000002
+      y: 407.92400000000004
+      width: 15.36
+      height: 15.36
   as: o8
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 487
-      - 188
-      - 20
+    frame:
+      x: 80
+      y: 487
+      width: 188
+      height: 20
     text: 09  Picture with Caption
   as: l8
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 288
-      - 382
-      - 180
-      - 101
+    frame:
+      x: 288
+      y: 382
+      width: 180
+      height: 101
   as: t9
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 300.6
-      - 392.1
-      - 108
-      - 11.1
+    frame:
+      x: 300.6
+      y: 392.1
+      width: 108
+      height: 11.1
   as: e9_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 309.6
-      - 414.3
-      - 9
-      - 56.6
+    frame:
+      x: 309.6
+      y: 414.3
+      width: 9
+      height: 56.6
   as: e9_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 331.2
-      - 414.3
-      - 9
-      - 56.6
+    frame:
+      x: 331.2
+      y: 414.3
+      width: 9
+      height: 56.6
   as: e9_2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 352.8
-      - 414.3
-      - 9
-      - 40.4
+    frame:
+      x: 352.8
+      y: 414.3
+      width: 9
+      height: 40.4
   as: e9_3
 - command: textBox.insert
   params:
-    rect:
-      - 284
-      - 487
-      - 188
-      - 20
+    frame:
+      x: 284
+      y: 487
+      width: 188
+      height: 20
     text: 10  Title and Vertical Text
   as: l9
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 492
-      - 382
-      - 180
-      - 101
+    frame:
+      x: 492
+      y: 382
+      width: 180
+      height: 101
   as: t10
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 636
-      - 392.1
-      - 18
-      - 78.8
+    frame:
+      x: 636
+      y: 392.1
+      width: 18
+      height: 78.8
   as: e10_0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 510
-      - 392.1
-      - 9
-      - 78.8
+    frame:
+      x: 510
+      y: 392.1
+      width: 9
+      height: 78.8
   as: e10_1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 531.6
-      - 392.1
-      - 9
-      - 78.8
+    frame:
+      x: 531.6
+      y: 392.1
+      width: 9
+      height: 78.8
   as: e10_2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 553.2
-      - 392.1
-      - 9
-      - 60.6
+    frame:
+      x: 553.2
+      y: 392.1
+      width: 9
+      height: 60.6
   as: e10_3
 - command: textBox.insert
   params:
-    rect:
-      - 488
-      - 487
-      - 188
-      - 20
+    frame:
+      x: 488
+      y: 487
+      width: 188
+      height: 20
     text: 11  Vertical Title and Text
   as: l10
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 696
-      - 382
-      - 180
-      - 101
+    frame:
+      x: 696
+      y: 382
+      width: 180
+      height: 101
   as: t11
 - command: textBox.insert
   params:
-    rect:
-      - 696
-      - 420.5
-      - 180
-      - 24
+    frame:
+      x: 696
+      y: 420.5
+      width: 180
+      height: 24
     text: + your own layout
   as: own
 - command: format.align
@@ -643,12 +645,13 @@ overview that the kit rendered itself.
   params:
     ids:
       - $own.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $own.id
-    color: "#78716c"
+    color:
+      rgb: "#78716C"
 - command: shape.fill
   params:
     ids:
@@ -663,7 +666,8 @@ overview that the kit rendered itself.
       - $t8.id
       - $t9.id
       - $t10.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -678,7 +682,8 @@ overview that the kit rendered itself.
       - $t8.id
       - $t9.id
       - $t10.id
-    color: "#d6d3d1"
+    color:
+      rgb: "#D6D3D1"
     width: 0.75
 - command: shape.effects
   params:
@@ -695,10 +700,11 @@ overview that the kit rendered itself.
       - $t9.id
       - $t10.id
     shadow:
-      color: "#78716c"
+      color:
+        rgb: "#78716C"
       blur: 8
-      dist: 2
-      dir: 90
+      distance: 2
+      angle: 90
 - command: shape.fill
   params:
     ids:
@@ -708,7 +714,8 @@ overview that the kit rendered itself.
   params:
     ids:
       - $t11.id
-    color: "#a8a29e"
+    color:
+      rgb: "#A8A29E"
     width: 1
     dash: dash
 - command: shape.fill
@@ -726,7 +733,8 @@ overview that the kit rendered itself.
       - $o8.id
       - $e9_0.id
       - $e10_0.id
-    color: "#2E6FD8"
+    color:
+      rgb: "#2E6FD8"
 - command: shape.line
   params:
     ids:
@@ -763,7 +771,8 @@ overview that the kit rendered itself.
       - $e10_1.id
       - $e10_2.id
       - $e10_3.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: shape.line
   params:
     ids:
@@ -794,7 +803,8 @@ overview that the kit rendered itself.
       - $e4_4.id
       - $e7_3.id
       - $p8.id
-    color: "#e8eefb"
+    color:
+      rgb: "#E8EEFB"
 - command: shape.line
   params:
     ids:
@@ -804,7 +814,8 @@ overview that the kit rendered itself.
       - $e4_4.id
       - $e7_3.id
       - $p8.id
-    color: "#9db8ea"
+    color:
+      rgb: "#9DB8EA"
     width: 0.75
 - command: format.fontSize
   params:
@@ -820,7 +831,7 @@ overview that the kit rendered itself.
       - $l8.id
       - $l9.id
       - $l10.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
@@ -835,7 +846,8 @@ overview that the kit rendered itself.
       - $l8.id
       - $l9.id
       - $l10.id
-    color: "#44403c"
+    color:
+      rgb: "#44403C"
 - command: slide.new
   params:
     layout: title
@@ -985,12 +997,12 @@ overview that the kit rendered itself.
     on: true
 - command: chart.insert
   params:
-    type: column
-    rect:
-      - 60
-      - 140
-      - 840
-      - 350
+    kind: column
+    frame:
+      x: 60
+      y: 140
+      width: 840
+      height: 350
     categories:
       - Mon
       - Tue
@@ -1016,26 +1028,27 @@ overview that the kit rendered itself.
   as: s7
 - command: slide.background
   params:
-    color: "#2E6FD8"
+    color:
+      rgb: "#2E6FD8"
 - command: textBox.insert
   params:
-    rect:
-      - 90
-      - 170
-      - 780
-      - 200
+    frame:
+      x: 90
+      y: 170
+      width: 780
+      height: 200
     text: “Blank is for the one sentence you want the room to remember.”
   as: q
 - command: format.fontName
   params:
     ids:
       - $q.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $q.id
-    size: 40
+    fontSize: 40
 - command: format.bold
   params:
     ids:
@@ -1044,7 +1057,8 @@ overview that the kit rendered itself.
   params:
     ids:
       - $q.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.align
   params:
     ids:
@@ -1111,15 +1125,15 @@ overview that the kit rendered itself.
   params:
     data: $png.data
     name: overview.png
-    rect:
-      - 412
-      - 133
-      - 488
-      - 274.5
+    frame:
+      x: 412
+      y: 133
+      width: 488
+      height: 274.5
   as: pic
 - command: slide.new
   params:
-    layout: Title and Vertical Text
+    layout: titleAndVerticalText
 - command: slide.inspect
   params:
     index: 10
@@ -1142,7 +1156,7 @@ overview that the kit rendered itself.
     on: true
 - command: slide.new
   params:
-    layout: Vertical Title and Text
+    layout: verticalTitleAndText
 - command: slide.inspect
   params:
     index: 11

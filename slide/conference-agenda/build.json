@@ -12,8 +12,8 @@
   "commands": 137,
   "document": {
     "name": "conference-agenda.pptx",
-    "bytes": 29054,
-    "sha256": "cc8cca7ee0ba4565aebbc241a6dbb8b6229e570b96155b1dc122ef0cbf87d844"
+    "bytes": 29342,
+    "sha256": "1dc2a1af82f021494a4831006c6a323a238237fe9eb83196a675a69b3f0abc54"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -26,11 +26,59 @@
   "preview": null,
   "diagnostics": [
     {
+      "code": "slide.partly-off-slide",
+      "fix": {
+        "command": "drawing.transform",
+        "params": {
+          "frame": {
+            "height": 210,
+            "width": 210,
+            "x": 110,
+            "y": 330
+          },
+          "ids": [
+            "shape:5cd45f78c30b799b8d90b22bb38eda84"
+          ]
+        }
+      },
+      "message": "\"Oval 2\" reaches 70 pt past the bottom edge of the slide; the show cuts it at the edge. Keep it so for a deliberate bleed; otherwise move it inside.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84.frame"
+      }
+    },
+    {
+      "code": "slide.partly-off-slide",
+      "fix": {
+        "command": "drawing.transform",
+        "params": {
+          "frame": {
+            "height": 170,
+            "width": 170,
+            "x": 0,
+            "y": 0
+          },
+          "ids": [
+            "shape:4767afddd9a07398aa541ec24e41c87b"
+          ]
+        }
+      },
+      "message": "\"Oval 3\" reaches 80 pt past the left edge and 80 pt past the top edge of the slide; the show cuts it at the edge. Keep it so for a deliberate bleed; otherwise move it inside.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:4767afddd9a07398aa541ec24e41c87b",
+        "part": "slide:257",
+        "path": "shape:4767afddd9a07398aa541ec24e41c87b.frame"
+      }
+    },
+    {
       "code": "slide.overcrowded",
       "message": "Slide 1 contains about 69 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +86,11 @@
       "message": "Slide 1. \"TextBox 4\", \"TextBox 6\", \"TextBox 10\", \"Rectangle 11\", \"TextBox 14\", \"Rectangle 15\", \"TextBox 18\", \"Rectangle 19\", \"TextBox 22\", \"Rectangle 23\", \"TextBox 26\", \"Rectangle 27\", \"TextBox 30\", \"Rectangle 31\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369e62776aa5b7cd8bc9b93b03",
-        "path": "shape:275",
-        "slide": 1
+        "objectId": "shape:c4cf2ea87c787ed193d078e8ffd5f7b3",
+        "part": "slide:257",
+        "path": "shape:c4cf2ea87c787ed193d078e8ffd5f7b3"
       }
     }
   ],
-  "built_ms": 129
+  "built_ms": 551
 }

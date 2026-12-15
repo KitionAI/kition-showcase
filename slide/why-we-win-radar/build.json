@@ -12,8 +12,8 @@
   "commands": 39,
   "document": {
     "name": "why-we-win-radar.pptx",
-    "bytes": 31640,
-    "sha256": "4a4699814bf5b852489d9e2832b8fbe5c255345c1861698102e6681bd3437c35"
+    "bytes": 31669,
+    "sha256": "eacdc897e409c11bf351b8862cf716aa657a499c214a9238aa0ee198d5372cf7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 1\", \"TextBox 3\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a4e9726db10be94a9dabf9bb",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 65
+  "built_ms": 136
 }

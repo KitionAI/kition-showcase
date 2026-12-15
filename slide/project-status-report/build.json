@@ -12,8 +12,8 @@
   "commands": 99,
   "document": {
     "name": "project-status-report.pptx",
-    "bytes": 28738,
-    "sha256": "80bc4875caf4a79f2fc8c3697f716221a0aee1a7b5ca749fd5da53a3b1fb406c"
+    "bytes": 28827,
+    "sha256": "e44d65ce4088bb9ee9dbe175160b2d5b60046ab2c7e2a5f46c1aa1f4d73d4212"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a14c767c80618a1144bbac7e",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 246
+  "built_ms": 666
 }

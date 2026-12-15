@@ -12,7 +12,7 @@ A four-slide science tour of the inner planets where Morph transitions grow each
 | Document | [planet-tour-morph.pptx](planet-tour-morph.pptx) (33 KB) |
 | Contents | 4 slides; 960 × 540 pt |
 | Features | `slide.transitions.set`, `slide.shapes.edit`, `slide.slides.manage` |
-| Built by | `kition-slide`: 96 commands in 111 ms |
+| Built by | `kition-slide`: 97 commands in 342 ms |
 
 ## About
 
@@ -27,14 +27,14 @@ slide fades in. The checks read every slide's transition back from the document.
 - `results.deck.slides.1.transition`: `"morph"`
 - `results.deck.slides.2.transition`: `"morph"`
 - `results.deck.slides.3.transition`: `"fade"`
-- `results.earthSlide.transition`: `{"kind":"morph","option":"objects","durationMs":1600}`
-- `results.earthSlide.shapes`: `{"any":{"name":"!!Earth","box":[520,70,400,400]}}`
+- `results.earthSlide.transition`: `{"kind":"morph","option":"objects","duration":1600}`
+- `results.earthSlide.shapes`: `{"any":{"name":"!!Earth","frame":{"x":520,"y":70,"width":400,"height":400}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>96 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>97 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.fonts
@@ -44,15 +44,14 @@ slide fades in. The checks read every slide's transition back from the document.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - -330
-      - 20
-      - 500
-      - 500
+    frame:
+      x: -330
+      y: 20
+      width: 500
+      height: 500
   as: sun
 - command: shape.fill
   params:
@@ -60,13 +59,16 @@ slide fades in. The checks read every slide's transition back from the document.
       - $sun.id
     gradient:
       stops:
-        - - 0
-          - "#fff3b0"
-        - - 0.4
-          - "#fbbf24"
-        - - 0.75
-          - "#f97316"
-      kind: radial
+        - position: 0
+          color:
+            rgb: "#FFF3B0"
+        - position: 0.4
+          color:
+            rgb: "#FBBF24"
+        - position: 0.75
+          color:
+            rgb: "#F97316"
+      path: circle
 - command: shape.line
   params:
     ids:
@@ -77,8 +79,9 @@ slide fades in. The checks read every slide's transition back from the document.
     ids:
       - $sun.id
     glow:
-      color: "#f59e0b"
-      radius: 24
+      color:
+        rgb: "#F59E0B"
+      size: 24
 - command: shape.rename
   params:
     id: $sun.id
@@ -86,54 +89,55 @@ slide fades in. The checks read every slide's transition back from the document.
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 170
-      - 330
-      - 760
-      - 0
+    frame:
+      x: 170
+      y: 330
+      width: 760
+      height: 0
   as: axis
 - command: shape.line
   params:
     ids:
       - $axis.id
-    color: "#3b4380"
+    color:
+      rgb: "#3B4380"
     width: 1
     dash: dash
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 262
-      - 320
-      - 20
-      - 20
+    frame:
+      x: 262
+      y: 320
+      width: 20
+      height: 20
   as: mercury
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 400
-      - 306
-      - 48
-      - 48
+    frame:
+      x: 400
+      y: 306
+      width: 48
+      height: 48
   as: venus
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 568
-      - 304
-      - 52
-      - 52
+    frame:
+      x: 568
+      y: 304
+      width: 52
+      height: 52
   as: earth
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 750
-      - 314
-      - 32
-      - 32
+    frame:
+      x: 750
+      y: 314
+      width: 32
+      height: 32
   as: mars
 - command: shape.fill
   params:
@@ -141,10 +145,12 @@ slide fades in. The checks read every slide's transition back from the document.
       - $mercury.id
     gradient:
       stops:
-        - - 0
-          - "#d6d3d1"
-        - - 1
-          - "#78716c"
+        - position: 0
+          color:
+            rgb: "#D6D3D1"
+        - position: 1
+          color:
+            rgb: "#78716C"
       angle: 45
 - command: shape.fill
   params:
@@ -152,10 +158,12 @@ slide fades in. The checks read every slide's transition back from the document.
       - $venus.id
     gradient:
       stops:
-        - - 0
-          - "#fde68a"
-        - - 1
-          - "#d97706"
+        - position: 0
+          color:
+            rgb: "#FDE68A"
+        - position: 1
+          color:
+            rgb: "#D97706"
       angle: 45
 - command: shape.fill
   params:
@@ -163,12 +171,15 @@ slide fades in. The checks read every slide's transition back from the document.
       - $earth.id
     gradient:
       stops:
-        - - 0
-          - "#60a5fa"
-        - - 0.6
-          - "#1d4ed8"
-        - - 1
-          - "#15803d"
+        - position: 0
+          color:
+            rgb: "#60A5FA"
+        - position: 0.6
+          color:
+            rgb: "#1D4ED8"
+        - position: 1
+          color:
+            rgb: "#15803D"
       angle: 45
 - command: shape.fill
   params:
@@ -176,10 +187,12 @@ slide fades in. The checks read every slide's transition back from the document.
       - $mars.id
     gradient:
       stops:
-        - - 0
-          - "#fb923c"
-        - - 1
-          - "#9a3412"
+        - position: 0
+          color:
+            rgb: "#FB923C"
+        - position: 1
+          color:
+            rgb: "#9A3412"
       angle: 45
 - command: shape.line
   params:
@@ -199,44 +212,44 @@ slide fades in. The checks read every slide's transition back from the document.
     name: "!!Mars"
 - command: textBox.insert
   params:
-    rect:
-      - 222
-      - 366
-      - 100
-      - 40
+    frame:
+      x: 222
+      y: 366
+      width: 100
+      height: 40
     text: |-
       Mercury
       0.39 AU
   as: l1
 - command: textBox.insert
   params:
-    rect:
-      - 374
-      - 366
-      - 100
-      - 40
+    frame:
+      x: 374
+      y: 366
+      width: 100
+      height: 40
     text: |-
       Venus
       0.72 AU
   as: l2
 - command: textBox.insert
   params:
-    rect:
-      - 544
-      - 366
-      - 100
-      - 40
+    frame:
+      x: 544
+      y: 366
+      width: 100
+      height: 40
     text: |-
       Earth
       1.00 AU
   as: l3
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 366
-      - 100
-      - 40
+    frame:
+      x: 716
+      y: 366
+      width: 100
+      height: 40
     text: |-
       Mars
       1.52 AU
@@ -248,7 +261,7 @@ slide fades in. The checks read every slide's transition back from the document.
       - $l2.id
       - $l3.id
       - $l4.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
@@ -256,7 +269,8 @@ slide fades in. The checks read every slide's transition back from the document.
       - $l2.id
       - $l3.id
       - $l4.id
-    color: "#c7d2fe"
+    color:
+      rgb: "#C7D2FE"
 - command: format.align
   params:
     ids:
@@ -267,18 +281,18 @@ slide fades in. The checks read every slide's transition back from the document.
     align: center
 - command: textBox.insert
   params:
-    rect:
-      - 222
-      - 92
-      - 600
-      - 24
+    frame:
+      x: 222
+      y: 92
+      width: 600
+      height: 24
     text: ASTRONOMY · LESSON 6
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -287,31 +301,32 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: "#fbbf24"
+    color:
+      rgb: "#FBBF24"
 - command: textBox.insert
   params:
-    rect:
-      - 222
-      - 118
-      - 640
-      - 110
+    frame:
+      x: 222
+      y: 118
+      width: 640
+      height: 110
     text: A tour of the inner planets
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 48
+    fontSize: 48
 - command: format.bold
   params:
     ids:
@@ -320,37 +335,39 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $title.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 222
-      - 196
-      - 600
-      - 30
+    frame:
+      x: 222
+      y: 196
+      width: 600
+      height: 30
     text: "Four rocky worlds, one click apart: each planet morphs into its own slide."
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 15
+    fontSize: 15
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#a5b4fc"
+    color:
+      rgb: "#A5B4FC"
 - command: slide.new
   params:
     layout: blank
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - -420
-      - 20
-      - 500
-      - 500
+    frame:
+      x: -420
+      y: 20
+      width: 500
+      height: 500
   as: sun2
 - command: shape.fill
   params:
@@ -358,13 +375,16 @@ slide fades in. The checks read every slide's transition back from the document.
       - $sun2.id
     gradient:
       stops:
-        - - 0
-          - "#fff3b0"
-        - - 0.4
-          - "#fbbf24"
-        - - 0.75
-          - "#f97316"
-      kind: radial
+        - position: 0
+          color:
+            rgb: "#FFF3B0"
+        - position: 0.4
+          color:
+            rgb: "#FBBF24"
+        - position: 0.75
+          color:
+            rgb: "#F97316"
+      path: circle
 - command: shape.line
   params:
     ids:
@@ -377,11 +397,11 @@ slide fades in. The checks read every slide's transition back from the document.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 520
-      - 70
-      - 400
-      - 400
+    frame:
+      x: 520
+      y: 70
+      width: 400
+      height: 400
   as: earth2
 - command: shape.fill
   params:
@@ -389,12 +409,15 @@ slide fades in. The checks read every slide's transition back from the document.
       - $earth2.id
     gradient:
       stops:
-        - - 0
-          - "#60a5fa"
-        - - 0.6
-          - "#1d4ed8"
-        - - 1
-          - "#15803d"
+        - position: 0
+          color:
+            rgb: "#60A5FA"
+        - position: 0.6
+          color:
+            rgb: "#1D4ED8"
+        - position: 1
+          color:
+            rgb: "#15803D"
       angle: 45
 - command: shape.line
   params:
@@ -406,28 +429,29 @@ slide fades in. The checks read every slide's transition back from the document.
     ids:
       - $earth2.id
     glow:
-      color: "#3b82f6"
-      radius: 16
+      color:
+        rgb: "#3B82F6"
+      size: 16
 - command: shape.rename
   params:
     id: $earth2.id
     name: "!!Earth"
 - command: textBox.insert
   params:
-    rect:
-      - 120
-      - 130
-      - 380
-      - 70
+    frame:
+      x: 120
+      y: 130
+      width: 380
+      height: 70
     text: Earth
   as: t2
 - command: textBox.insert
   params:
-    rect:
-      - 120
-      - 210
-      - 360
-      - 160
+    frame:
+      x: 120
+      y: 210
+      width: 360
+      height: 160
     text: |-
       Third planet from the Sun
       One natural moon
@@ -440,11 +464,11 @@ slide fades in. The checks read every slide's transition back from the document.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - -80
-      - 120
-      - 300
-      - 300
+    frame:
+      x: -80
+      y: 120
+      width: 300
+      height: 300
   as: earth3
 - command: shape.fill
   params:
@@ -452,12 +476,15 @@ slide fades in. The checks read every slide's transition back from the document.
       - $earth3.id
     gradient:
       stops:
-        - - 0
-          - "#60a5fa"
-        - - 0.6
-          - "#1d4ed8"
-        - - 1
-          - "#15803d"
+        - position: 0
+          color:
+            rgb: "#60A5FA"
+        - position: 0.6
+          color:
+            rgb: "#1D4ED8"
+        - position: 1
+          color:
+            rgb: "#15803D"
       angle: 45
 - command: shape.line
   params:
@@ -471,11 +498,11 @@ slide fades in. The checks read every slide's transition back from the document.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 540
-      - 90
-      - 360
-      - 360
+    frame:
+      x: 540
+      y: 90
+      width: 360
+      height: 360
   as: mars3
 - command: shape.fill
   params:
@@ -483,10 +510,12 @@ slide fades in. The checks read every slide's transition back from the document.
       - $mars3.id
     gradient:
       stops:
-        - - 0
-          - "#fb923c"
-        - - 1
-          - "#9a3412"
+        - position: 0
+          color:
+            rgb: "#FB923C"
+        - position: 1
+          color:
+            rgb: "#9A3412"
       angle: 45
 - command: shape.line
   params:
@@ -498,28 +527,29 @@ slide fades in. The checks read every slide's transition back from the document.
     ids:
       - $mars3.id
     glow:
-      color: "#ea580c"
-      radius: 16
+      color:
+        rgb: "#EA580C"
+      size: 16
 - command: shape.rename
   params:
     id: $mars3.id
     name: "!!Mars"
 - command: textBox.insert
   params:
-    rect:
-      - 250
-      - 130
-      - 300
-      - 70
+    frame:
+      x: 250
+      y: 130
+      width: 300
+      height: 70
     text: Mars
   as: t3
 - command: textBox.insert
   params:
-    rect:
-      - 250
-      - 210
-      - 290
-      - 160
+    frame:
+      x: 250
+      y: 210
+      width: 290
+      height: 160
     text: |-
       Fourth planet from the Sun
       Two small moons
@@ -531,20 +561,20 @@ slide fades in. The checks read every slide's transition back from the document.
     layout: blank
 - command: textBox.insert
   params:
-    rect:
-      - 120
-      - 190
-      - 720
-      - 80
+    frame:
+      x: 120
+      y: 190
+      width: 720
+      height: 80
     text: Which planet would you visit first?
   as: t4
 - command: textBox.insert
   params:
-    rect:
-      - 120
-      - 280
-      - 720
-      - 30
+    frame:
+      x: 120
+      y: 280
+      width: 720
+      height: 30
     text: Write one reason on your exit card before the bell.
   as: b4
 - command: format.align
@@ -558,13 +588,13 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t2.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $t2.id
-    size: 54
+    fontSize: 54
     onSlide: 2
 - command: format.bold
   params:
@@ -575,26 +605,29 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $b2.id
-    size: 17
+    fontSize: 17
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $b2.id
-    color: "#c7d2fe"
+    color:
+      rgb: "#C7D2FE"
     onSlide: 2
 - command: format.bullets
   params:
     ids:
       - $b2.id
     char: •
-    color: "#60a5fa"
+    bulletColor:
+      rgb: "#60A5FA"
     onSlide: 2
 - command: format.paragraph
   params:
@@ -606,13 +639,13 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t3.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     onSlide: 3
 - command: format.fontSize
   params:
     ids:
       - $t3.id
-    size: 54
+    fontSize: 54
     onSlide: 3
 - command: format.bold
   params:
@@ -623,26 +656,29 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 3
 - command: format.fontSize
   params:
     ids:
       - $b3.id
-    size: 17
+    fontSize: 17
     onSlide: 3
 - command: format.color
   params:
     ids:
       - $b3.id
-    color: "#fed7aa"
+    color:
+      rgb: "#FED7AA"
     onSlide: 3
 - command: format.bullets
   params:
     ids:
       - $b3.id
     char: •
-    color: "#fb923c"
+    bulletColor:
+      rgb: "#FB923C"
     onSlide: 3
 - command: format.paragraph
   params:
@@ -654,13 +690,13 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t4.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     onSlide: 4
 - command: format.fontSize
   params:
     ids:
       - $t4.id
-    size: 40
+    fontSize: 40
     onSlide: 4
 - command: format.bold
   params:
@@ -671,48 +707,58 @@ slide fades in. The checks read every slide's transition back from the document.
   params:
     ids:
       - $t4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 4
 - command: format.fontSize
   params:
     ids:
       - $b4.id
-    size: 18
+    fontSize: 18
     onSlide: 4
 - command: format.color
   params:
     ids:
       - $b4.id
-    color: "#a5b4fc"
+    color:
+      rgb: "#A5B4FC"
     onSlide: 4
 - command: slide.background
   params:
     all: true
     gradient:
       stops:
-        - - 0
-          - "#0b1026"
-        - - 1
-          - "#1b1f4b"
+        - position: 0
+          color:
+            rgb: "#0B1026"
+        - position: 1
+          color:
+            rgb: "#1B1F4B"
       angle: 90
+- command: file.inspect
+  params: {}
+  as: order
 - command: transition.set
   params:
     kind: morph
     option: objects
     duration: 1600
-    index: 1
+    ids:
+      - $order.slides.1.id
 - command: transition.set
   params:
     kind: morph
     option: objects
     duration: 1600
-    index: 2
+    ids:
+      - $order.slides.2.id
 - command: transition.set
   params:
     kind: fade
     option: smoothly
     duration: 900
-    index: 3
+    ids:
+      - $order.slides.3.id
 - command: slide.inspect
   params:
     index: 1

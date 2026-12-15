@@ -12,8 +12,8 @@
   "commands": 145,
   "document": {
     "name": "alphabet-history-lecture.pptx",
-    "bytes": 32409,
-    "sha256": "1db74300a04e3dc251e10c766d9e28c74233f8f91ae4e942780c568be24be02a"
+    "bytes": 32708,
+    "sha256": "03ade19e2347cc5068779846c11d674d8459ac75c8c5eafd336d554c40473cb7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 103 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,9 +38,9 @@
       "message": "Slide 1. \"TextBox 6\", \"TextBox 7\", \"TextBox 10\", \"TextBox 13\", \"TextBox 16\", \"TextBox 19\", \"TextBox 22\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369d1271879955df9adfb07f0f",
-        "path": "shape:277",
-        "slide": 1
+        "objectId": "shape:4e0fb9f641d47f5b9e1d96539a302536",
+        "part": "slide:257",
+        "path": "shape:4e0fb9f641d47f5b9e1d96539a302536"
       }
     },
     {
@@ -48,11 +48,11 @@
       "message": "Slide 1. \"TextBox 23\", \"TextBox 24\", \"TextBox 25\", \"TextBox 26\", \"TextBox 27\" have too little contrast with what is behind them (under 4.5:1, or 3:1 for text of 24 pt and up). Darken or lighten the text, or put it on a panel.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369d4077d1b86e9c891e34aefb",
-        "path": "shape:294",
-        "slide": 1
+        "objectId": "shape:77afd5631d5a7cc6a71c8aee2d376383",
+        "part": "slide:257",
+        "path": "shape:77afd5631d5a7cc6a71c8aee2d376383"
       }
     }
   ],
-  "built_ms": 182
+  "built_ms": 350
 }

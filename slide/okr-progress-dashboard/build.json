@@ -12,8 +12,8 @@
   "commands": 122,
   "document": {
     "name": "okr-progress-dashboard.pptx",
-    "bytes": 29680,
-    "sha256": "b6e811ad5c9e48f7607e56cf3b338548bbb19fe0891e0ff5d4931d104d0b5587"
+    "bytes": 30120,
+    "sha256": "b8585a33cd014946ff6ce9186e16cce130c8e9dcafd5bd6bd0e961a7b52917ac"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 95 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +38,11 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 3\", \"TextBox 5\", \"Rectangle 6\", \"TextBox 8\", \"TextBox 12\", \"TextBox 16\", \"TextBox 21\", \"Rectangle 22\", \"TextBox 24\", \"TextBox 28\", \"TextBox 32\", \"TextBox 37\", \"Rectangle 38\", \"TextBox 40\", \"TextBox 44\", \"TextBox 48\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369fb37097b58638337cdc31cb",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 138
+  "built_ms": 341
 }

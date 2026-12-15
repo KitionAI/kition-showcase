@@ -13,212 +13,212 @@ document: { name: history-of-writing-timeline.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, lora/Lora-Variable.ttf]
 steps:
   - { command: theme.fonts, params: { major: "Lora", minor: "Inter" } }
-  - { command: slide.layout, params: { layout: "blank", index: 0 } }
-  - { command: slide.background, params: { color: "#f7f1e6" } }
-  - { command: textBox.insert, params: { rect: [50, 30, 500, 22], text: "WORLD HISTORY  ·  YEAR 8" }, as: k }
-  - { command: format.fontSize, params: { ids: ["$k.id"], size: 11 } }
+  - { command: slide.layout, params: { layout: "blank" } }
+  - { command: slide.background, params: { color: { rgb: "#F7F1E6" } } }
+  - { command: textBox.insert, params: { frame: { x: 50, y: 30, width: 500, height: 22 }, text: "WORLD HISTORY  ·  YEAR 8" }, as: k }
+  - { command: format.fontSize, params: { ids: ["$k.id"], fontSize: 11 } }
   - { command: format.bold, params: { ids: ["$k.id"] } }
-  - { command: format.spacing, params: { ids: ["$k.id"], pt: 2 } }
-  - { command: format.color, params: { ids: ["$k.id"], color: "#9f1239" } }
-  - { command: textBox.insert, params: { rect: [50, 52, 620, 50], text: "Five thousand years of writing" }, as: t }
-  - { command: format.fontName, params: { ids: ["$t.id"], family: "Lora" } }
-  - { command: format.fontSize, params: { ids: ["$t.id"], size: 32 } }
+  - { command: format.spacing, params: { ids: ["$k.id"], spacing: 2 } }
+  - { command: format.color, params: { ids: ["$k.id"], color: { rgb: "#9F1239" } } }
+  - { command: textBox.insert, params: { frame: { x: 50, y: 52, width: 620, height: 50 }, text: "Five thousand years of writing" }, as: t }
+  - { command: format.fontName, params: { ids: ["$t.id"], fontFamily: "Lora" } }
+  - { command: format.fontSize, params: { ids: ["$t.id"], fontSize: 32 } }
   - { command: format.bold, params: { ids: ["$t.id"] } }
-  - { command: format.color, params: { ids: ["$t.id"], color: "#2a2118" } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [556, 104, 9, 9] }, as: ld0 }
-  - { command: shape.fill, params: { ids: ["$ld0.id"], color: "#b45309" } }
+  - { command: format.color, params: { ids: ["$t.id"], color: { rgb: "#2A2118" } } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 556, y: 104, width: 9, height: 9 } }, as: ld0 }
+  - { command: shape.fill, params: { ids: ["$ld0.id"], color: { rgb: "#B45309" } } }
   - { command: shape.line, params: { ids: ["$ld0.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [567, 98, 102.8, 20], text: "Southwest Asia" }, as: lt0 }
-  - { command: format.fontSize, params: { ids: ["$lt0.id"], size: 10 } }
-  - { command: format.color, params: { ids: ["$lt0.id"], color: "#6b5d4f" } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [676.8, 104, 9, 9] }, as: ld1 }
-  - { command: shape.fill, params: { ids: ["$ld1.id"], color: "#9f1239" } }
+  - { command: textBox.insert, params: { frame: { x: 567, y: 98, width: 102.8, height: 20 }, text: "Southwest Asia" }, as: lt0 }
+  - { command: format.fontSize, params: { ids: ["$lt0.id"], fontSize: 10 } }
+  - { command: format.color, params: { ids: ["$lt0.id"], color: { rgb: "#6B5D4F" } } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 676.8, y: 104, width: 9, height: 9 } }, as: ld1 }
+  - { command: shape.fill, params: { ids: ["$ld1.id"], color: { rgb: "#9F1239" } } }
   - { command: shape.line, params: { ids: ["$ld1.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [687.8, 98, 71.80000000000001, 20], text: "East Asia" }, as: lt1 }
-  - { command: format.fontSize, params: { ids: ["$lt1.id"], size: 10 } }
-  - { command: format.color, params: { ids: ["$lt1.id"], color: "#6b5d4f" } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [766.5999999999999, 104, 9, 9] }, as: ld2 }
-  - { command: shape.fill, params: { ids: ["$ld2.id"], color: "#0f766e" } }
+  - { command: textBox.insert, params: { frame: { x: 687.8, y: 98, width: 71.80000000000001, height: 20 }, text: "East Asia" }, as: lt1 }
+  - { command: format.fontSize, params: { ids: ["$lt1.id"], fontSize: 10 } }
+  - { command: format.color, params: { ids: ["$lt1.id"], color: { rgb: "#6B5D4F" } } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 766.5999999999999, y: 104, width: 9, height: 9 } }, as: ld2 }
+  - { command: shape.fill, params: { ids: ["$ld2.id"], color: { rgb: "#0F766E" } } }
   - { command: shape.line, params: { ids: ["$ld2.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [777.5999999999999, 98, 96.60000000000001, 20], text: "Mediterranean" }, as: lt2 }
-  - { command: format.fontSize, params: { ids: ["$lt2.id"], size: 10 } }
-  - { command: format.color, params: { ids: ["$lt2.id"], color: "#6b5d4f" } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [881.1999999999999, 104, 9, 9] }, as: ld3 }
-  - { command: shape.fill, params: { ids: ["$ld3.id"], color: "#1d4ed8" } }
+  - { command: textBox.insert, params: { frame: { x: 777.5999999999999, y: 98, width: 96.60000000000001, height: 20 }, text: "Mediterranean" }, as: lt2 }
+  - { command: format.fontSize, params: { ids: ["$lt2.id"], fontSize: 10 } }
+  - { command: format.color, params: { ids: ["$lt2.id"], color: { rgb: "#6B5D4F" } } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 881.1999999999999, y: 104, width: 9, height: 9 } }, as: ld3 }
+  - { command: shape.fill, params: { ids: ["$ld3.id"], color: { rgb: "#1D4ED8" } } }
   - { command: shape.line, params: { ids: ["$ld3.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [892.1999999999999, 98, 53.2, 20], text: "Europe" }, as: lt3 }
-  - { command: format.fontSize, params: { ids: ["$lt3.id"], size: 10 } }
-  - { command: format.color, params: { ids: ["$lt3.id"], color: "#6b5d4f" } }
-  - { command: shape.insert, params: { preset: "rect", rect: [50, 320, 860, 4] }, as: axis }
-  - { command: shape.fill, params: { ids: ["$axis.id"], gradient: {"stops": [[0, "#d9c9ae"], [1, "#8a7354"]], "angle": 0} } }
+  - { command: textBox.insert, params: { frame: { x: 892.1999999999999, y: 98, width: 53.2, height: 20 }, text: "Europe" }, as: lt3 }
+  - { command: format.fontSize, params: { ids: ["$lt3.id"], fontSize: 10 } }
+  - { command: format.color, params: { ids: ["$lt3.id"], color: { rgb: "#6B5D4F" } } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 50, y: 320, width: 860, height: 4 } }, as: axis }
+  - { command: shape.fill, params: { ids: ["$axis.id"], gradient: { stops: [{ position: 0, color: { rgb: "#D9C9AE" } }, { position: 1, color: { rgb: "#8A7354" } }], angle: 0 } } }
   - { command: shape.line, params: { ids: ["$axis.id"], none: true } }
-  - { command: shape.insert, params: { preset: "triangle", rect: [906, 314, 14, 16] }, as: head }
-  - { command: shape.rotate, params: { ids: ["$head.id"], deg: 90 } }
-  - { command: shape.fill, params: { ids: ["$head.id"], color: "#8a7354" } }
+  - { command: shape.insert, params: { preset: "triangle", frame: { x: 906, y: 314, width: 14, height: 16 } }, as: head }
+  - { command: shape.rotate, params: { ids: ["$head.id"], rotation: 90 } }
+  - { command: shape.fill, params: { ids: ["$head.id"], color: { rgb: "#8A7354" } } }
   - { command: shape.line, params: { ids: ["$head.id"], none: true } }
-  - { command: shape.insert, params: { preset: "line", rect: [100, 274, 0, 48] }, as: st0 }
-  - { command: shape.line, params: { ids: ["$st0.id"], color: "#b45309", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [92, 314, 16, 16] }, as: d0 }
-  - { command: shape.fill, params: { ids: ["$d0.id"], color: "#b45309" } }
-  - { command: shape.line, params: { ids: ["$d0.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [40, 182, 196, 92] }, as: c0 }
-  - { command: shape.insert, params: { preset: "rect", rect: [40, 182, 4, 92] }, as: b0 }
-  - { command: shape.fill, params: { ids: ["$b0.id"], color: "#b45309" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 100, y: 274, width: 0, height: 48 } }, as: st0 }
+  - { command: shape.line, params: { ids: ["$st0.id"], color: { rgb: "#B45309" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 92, y: 314, width: 16, height: 16 } }, as: d0 }
+  - { command: shape.fill, params: { ids: ["$d0.id"], color: { rgb: "#B45309" } } }
+  - { command: shape.line, params: { ids: ["$d0.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 40, y: 182, width: 196, height: 92 } }, as: c0 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 40, y: 182, width: 4, height: 92 } }, as: b0 }
+  - { command: shape.fill, params: { ids: ["$b0.id"], color: { rgb: "#B45309" } } }
   - { command: shape.line, params: { ids: ["$b0.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [52, 190, 178, 78], text: "c. 3200 BCE\nClay tablets\nWedge-shaped marks pressed into wet clay record harvests." }, as: x0 }
-  - { command: format.fontSize, params: { ids: ["$x0.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x0.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 52, y: 190, width: 178, height: 78 }, text: "c. 3200 BCE\nClay tablets\nWedge-shaped marks pressed into wet clay record harvests." }, as: x0 }
+  - { command: format.fontSize, params: { ids: ["$x0.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x0.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x0.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#b45309" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#B45309" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [226, 322, 0, 48] }, as: st1 }
-  - { command: shape.line, params: { ids: ["$st1.id"], color: "#9f1239", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [218, 314, 16, 16] }, as: d1 }
-  - { command: shape.fill, params: { ids: ["$d1.id"], color: "#9f1239" } }
-  - { command: shape.line, params: { ids: ["$d1.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [128.0, 370, 196, 92] }, as: c1 }
-  - { command: shape.insert, params: { preset: "rect", rect: [128.0, 370, 4, 92] }, as: b1 }
-  - { command: shape.fill, params: { ids: ["$b1.id"], color: "#9f1239" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 226, y: 322, width: 0, height: 48 } }, as: st1 }
+  - { command: shape.line, params: { ids: ["$st1.id"], color: { rgb: "#9F1239" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 218, y: 314, width: 16, height: 16 } }, as: d1 }
+  - { command: shape.fill, params: { ids: ["$d1.id"], color: { rgb: "#9F1239" } } }
+  - { command: shape.line, params: { ids: ["$d1.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 128, y: 370, width: 196, height: 92 } }, as: c1 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 128, y: 370, width: 4, height: 92 } }, as: b1 }
+  - { command: shape.fill, params: { ids: ["$b1.id"], color: { rgb: "#9F1239" } } }
   - { command: shape.line, params: { ids: ["$b1.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [140.0, 378, 178, 78], text: "c. 1200 BCE\nOracle bones\nQuestions to the ancestors carved on shell and bone." }, as: x1 }
-  - { command: format.fontSize, params: { ids: ["$x1.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x1.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 140, y: 378, width: 178, height: 78 }, text: "c. 1200 BCE\nOracle bones\nQuestions to the ancestors carved on shell and bone." }, as: x1 }
+  - { command: format.fontSize, params: { ids: ["$x1.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x1.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x1.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#9f1239" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#9F1239" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [352, 274, 0, 48] }, as: st2 }
-  - { command: shape.line, params: { ids: ["$st2.id"], color: "#0f766e", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [344, 314, 16, 16] }, as: d2 }
-  - { command: shape.fill, params: { ids: ["$d2.id"], color: "#0f766e" } }
-  - { command: shape.line, params: { ids: ["$d2.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [254.0, 182, 196, 92] }, as: c2 }
-  - { command: shape.insert, params: { preset: "rect", rect: [254.0, 182, 4, 92] }, as: b2 }
-  - { command: shape.fill, params: { ids: ["$b2.id"], color: "#0f766e" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 352, y: 274, width: 0, height: 48 } }, as: st2 }
+  - { command: shape.line, params: { ids: ["$st2.id"], color: { rgb: "#0F766E" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 344, y: 314, width: 16, height: 16 } }, as: d2 }
+  - { command: shape.fill, params: { ids: ["$d2.id"], color: { rgb: "#0F766E" } } }
+  - { command: shape.line, params: { ids: ["$d2.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 254, y: 182, width: 196, height: 92 } }, as: c2 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 254, y: 182, width: 4, height: 92 } }, as: b2 }
+  - { command: shape.fill, params: { ids: ["$b2.id"], color: { rgb: "#0F766E" } } }
   - { command: shape.line, params: { ids: ["$b2.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [266.0, 190, 178, 78], text: "c. 1050 BCE\nAn alphabet\nTwenty-two letters for sounds, not words, spread by traders." }, as: x2 }
-  - { command: format.fontSize, params: { ids: ["$x2.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x2.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 266, y: 190, width: 178, height: 78 }, text: "c. 1050 BCE\nAn alphabet\nTwenty-two letters for sounds, not words, spread by traders." }, as: x2 }
+  - { command: format.fontSize, params: { ids: ["$x2.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x2.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x2.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#0f766e" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#0F766E" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [478, 322, 0, 48] }, as: st3 }
-  - { command: shape.line, params: { ids: ["$st3.id"], color: "#9f1239", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [470, 314, 16, 16] }, as: d3 }
-  - { command: shape.fill, params: { ids: ["$d3.id"], color: "#9f1239" } }
-  - { command: shape.line, params: { ids: ["$d3.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [380.0, 370, 196, 92] }, as: c3 }
-  - { command: shape.insert, params: { preset: "rect", rect: [380.0, 370, 4, 92] }, as: b3 }
-  - { command: shape.fill, params: { ids: ["$b3.id"], color: "#9f1239" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 478, y: 322, width: 0, height: 48 } }, as: st3 }
+  - { command: shape.line, params: { ids: ["$st3.id"], color: { rgb: "#9F1239" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 470, y: 314, width: 16, height: 16 } }, as: d3 }
+  - { command: shape.fill, params: { ids: ["$d3.id"], color: { rgb: "#9F1239" } } }
+  - { command: shape.line, params: { ids: ["$d3.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 380, y: 370, width: 196, height: 92 } }, as: c3 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 380, y: 370, width: 4, height: 92 } }, as: b3 }
+  - { command: shape.fill, params: { ids: ["$b3.id"], color: { rgb: "#9F1239" } } }
   - { command: shape.line, params: { ids: ["$b3.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [392.0, 378, 178, 78], text: "105 CE\nPaper\nBark, hemp and rags pulped into light, cheap sheets." }, as: x3 }
-  - { command: format.fontSize, params: { ids: ["$x3.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x3.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 392, y: 378, width: 178, height: 78 }, text: "105 CE\nPaper\nBark, hemp and rags pulped into light, cheap sheets." }, as: x3 }
+  - { command: format.fontSize, params: { ids: ["$x3.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x3.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x3.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#9f1239" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#9F1239" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [604, 274, 0, 48] }, as: st4 }
-  - { command: shape.line, params: { ids: ["$st4.id"], color: "#9f1239", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [596, 314, 16, 16] }, as: d4 }
-  - { command: shape.fill, params: { ids: ["$d4.id"], color: "#9f1239" } }
-  - { command: shape.line, params: { ids: ["$d4.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [506.0, 182, 196, 92] }, as: c4 }
-  - { command: shape.insert, params: { preset: "rect", rect: [506.0, 182, 4, 92] }, as: b4 }
-  - { command: shape.fill, params: { ids: ["$b4.id"], color: "#9f1239" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 604, y: 274, width: 0, height: 48 } }, as: st4 }
+  - { command: shape.line, params: { ids: ["$st4.id"], color: { rgb: "#9F1239" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 596, y: 314, width: 16, height: 16 } }, as: d4 }
+  - { command: shape.fill, params: { ids: ["$d4.id"], color: { rgb: "#9F1239" } } }
+  - { command: shape.line, params: { ids: ["$d4.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 506, y: 182, width: 196, height: 92 } }, as: c4 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 506, y: 182, width: 4, height: 92 } }, as: b4 }
+  - { command: shape.fill, params: { ids: ["$b4.id"], color: { rgb: "#9F1239" } } }
   - { command: shape.line, params: { ids: ["$b4.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [518.0, 190, 178, 78], text: "c. 1040\nMovable type\nSingle characters in fired clay, set and reused." }, as: x4 }
-  - { command: format.fontSize, params: { ids: ["$x4.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x4.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 518, y: 190, width: 178, height: 78 }, text: "c. 1040\nMovable type\nSingle characters in fired clay, set and reused." }, as: x4 }
+  - { command: format.fontSize, params: { ids: ["$x4.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x4.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x4.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#9f1239" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#9F1239" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [730, 322, 0, 48] }, as: st5 }
-  - { command: shape.line, params: { ids: ["$st5.id"], color: "#1d4ed8", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [722, 314, 16, 16] }, as: d5 }
-  - { command: shape.fill, params: { ids: ["$d5.id"], color: "#1d4ed8" } }
-  - { command: shape.line, params: { ids: ["$d5.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [632.0, 370, 196, 92] }, as: c5 }
-  - { command: shape.insert, params: { preset: "rect", rect: [632.0, 370, 4, 92] }, as: b5 }
-  - { command: shape.fill, params: { ids: ["$b5.id"], color: "#1d4ed8" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 730, y: 322, width: 0, height: 48 } }, as: st5 }
+  - { command: shape.line, params: { ids: ["$st5.id"], color: { rgb: "#1D4ED8" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 722, y: 314, width: 16, height: 16 } }, as: d5 }
+  - { command: shape.fill, params: { ids: ["$d5.id"], color: { rgb: "#1D4ED8" } } }
+  - { command: shape.line, params: { ids: ["$d5.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 632, y: 370, width: 196, height: 92 } }, as: c5 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 632, y: 370, width: 4, height: 92 } }, as: b5 }
+  - { command: shape.fill, params: { ids: ["$b5.id"], color: { rgb: "#1D4ED8" } } }
   - { command: shape.line, params: { ids: ["$b5.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [644.0, 378, 178, 78], text: "1450s\nPrinting press\nMetal type and oil ink make books by the hundred." }, as: x5 }
-  - { command: format.fontSize, params: { ids: ["$x5.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x5.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 644, y: 378, width: 178, height: 78 }, text: "1450s\nPrinting press\nMetal type and oil ink make books by the hundred." }, as: x5 }
+  - { command: format.fontSize, params: { ids: ["$x5.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x5.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x5.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#1d4ed8" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#1D4ED8" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.insert, params: { preset: "line", rect: [856, 274, 0, 48] }, as: st6 }
-  - { command: shape.line, params: { ids: ["$st6.id"], color: "#1d4ed8", width: 1.25 } }
-  - { command: shape.insert, params: { preset: "ellipse", rect: [848, 314, 16, 16] }, as: d6 }
-  - { command: shape.fill, params: { ids: ["$d6.id"], color: "#1d4ed8" } }
-  - { command: shape.line, params: { ids: ["$d6.id"], color: "#f7f1e6", width: 3 } }
-  - { command: shape.insert, params: { preset: "rect", rect: [724, 182, 196, 92] }, as: c6 }
-  - { command: shape.insert, params: { preset: "rect", rect: [724, 182, 4, 92] }, as: b6 }
-  - { command: shape.fill, params: { ids: ["$b6.id"], color: "#1d4ed8" } }
+  - { command: shape.insert, params: { preset: "line", frame: { x: 856, y: 274, width: 0, height: 48 } }, as: st6 }
+  - { command: shape.line, params: { ids: ["$st6.id"], color: { rgb: "#1D4ED8" }, width: 1.25 } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 848, y: 314, width: 16, height: 16 } }, as: d6 }
+  - { command: shape.fill, params: { ids: ["$d6.id"], color: { rgb: "#1D4ED8" } } }
+  - { command: shape.line, params: { ids: ["$d6.id"], color: { rgb: "#F7F1E6" }, width: 3 } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 724, y: 182, width: 196, height: 92 } }, as: c6 }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 724, y: 182, width: 4, height: 92 } }, as: b6 }
+  - { command: shape.fill, params: { ids: ["$b6.id"], color: { rgb: "#1D4ED8" } } }
   - { command: shape.line, params: { ids: ["$b6.id"], none: true } }
-  - { command: textBox.insert, params: { rect: [736, 190, 178, 78], text: "1870s\nTypewriter\nAnyone with a desk can set clean type at home." }, as: x6 }
-  - { command: format.fontSize, params: { ids: ["$x6.id"], size: 11 } }
-  - { command: format.color, params: { ids: ["$x6.id"], color: "#5b4d3f" } }
+  - { command: textBox.insert, params: { frame: { x: 736, y: 190, width: 178, height: 78 }, text: "1870s\nTypewriter\nAnyone with a desk can set clean type at home." }, as: x6 }
+  - { command: format.fontSize, params: { ids: ["$x6.id"], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$x6.id"], color: { rgb: "#5B4D3F" } } }
   - { command: text.edit, params: { id: $x6.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.color, params: { color: "#1d4ed8" } }
-  - { command: format.fontSize, params: { size: 12 } }
+  - { command: format.color, params: { color: { rgb: "#1D4ED8" } } }
+  - { command: format.fontSize, params: { fontSize: 12 } }
   - { command: text.selectParagraph, params: { at: [1, 0] } }
-  - { command: format.fontName, params: { family: "Lora" } }
+  - { command: format.fontName, params: { fontFamily: "Lora" } }
   - { command: format.bold, params: { on: true } }
-  - { command: format.fontSize, params: { size: 17 } }
-  - { command: format.color, params: { color: "#2a2118" } }
+  - { command: format.fontSize, params: { fontSize: 17 } }
+  - { command: format.color, params: { color: { rgb: "#2A2118" } } }
   - { command: text.exit, params: {  } }
-  - { command: shape.fill, params: { ids: ["$c0.id", "$c1.id", "$c2.id", "$c3.id", "$c4.id", "$c5.id", "$c6.id"], color: "#fffdf8" } }
-  - { command: shape.line, params: { ids: ["$c0.id", "$c1.id", "$c2.id", "$c3.id", "$c4.id", "$c5.id", "$c6.id"], color: "#e7dcc8", width: 0.75 } }
+  - { command: shape.fill, params: { ids: ["$c0.id", "$c1.id", "$c2.id", "$c3.id", "$c4.id", "$c5.id", "$c6.id"], color: { rgb: "#FFFDF8" } } }
+  - { command: shape.line, params: { ids: ["$c0.id", "$c1.id", "$c2.id", "$c3.id", "$c4.id", "$c5.id", "$c6.id"], color: { rgb: "#E7DCC8" }, width: 0.75 } }
   - { command: format.paragraph, params: { ids: ["$x0.id", "$x1.id", "$x2.id", "$x3.id", "$x4.id", "$x5.id", "$x6.id"], spaceAfter: 3 } }
   - { command: slide.inspect, params: { index: 0 }, as: timeline }
 expected:

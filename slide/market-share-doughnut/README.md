@@ -12,7 +12,7 @@ A doughnut chart of market share with the company's own slice in a strong colour
 | Document | [market-share-doughnut.pptx](market-share-doughnut.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 62 commands in 93 ms |
+| Built by | `kition-slide`: 62 commands in 327 ms |
 
 ## About
 
@@ -24,8 +24,9 @@ and percentages runs down the right.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"type":"chart","kind":"doughnut","legend":null,"title":null,"categories":{"count":5}}`
-- `results.c.shape.kind.series.0.values`: `[38,24,17,12,9]`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"doughnut","legend":{"exists":false},"title":{"exists":false},"categories":{"count":5}}`
+- `results.c.shape.chart.series.0.values`: `[38,24,17,12,9]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,12 +38,18 @@ and percentages runs down the right.
 - command: theme.colors
   params:
     colors:
-      accent1: "#6d28d9"
-      accent2: "#a78bfa"
-      accent3: "#c4b5fd"
-      accent4: "#94a3b8"
-      accent5: "#d6dbe3"
-      accent6: "#e2e8f0"
+      accent1:
+        rgb: "#6D28D9"
+      accent2:
+        rgb: "#A78BFA"
+      accent3:
+        rgb: "#C4B5FD"
+      accent4:
+        rgb: "#94A3B8"
+      accent5:
+        rgb: "#D6DBE3"
+      accent6:
+        rgb: "#E2E8F0"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -50,26 +57,25 @@ and percentages runs down the right.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 32
-      - 860
-      - 46
+    frame:
+      x: 48
+      y: 32
+      width: 860
+      height: 46
     text: We lead meal-kit delivery in the region
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -78,34 +84,36 @@ and percentages runs down the right.
   params:
     ids:
       - $title.id
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 76
-      - 860
-      - 24
+    frame:
+      x: 48
+      y: 76
+      width: 860
+      height: 24
     text: Share of orders, January to September 2026 · panel of 12,000 households
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: chart.insert
   params:
-    type: doughnut
-    rect:
-      - 60
-      - 118
-      - 400
-      - 400
+    kind: doughnut
+    frame:
+      x: 60
+      y: 118
+      width: 400
+      height: 400
     categories:
       - Freshfold
       - Platewise
@@ -129,11 +137,11 @@ and percentages runs down the right.
     dataLabels: false
 - command: textBox.insert
   params:
-    rect:
-      - 160
-      - 270
-      - 200
-      - 100
+    frame:
+      x: 160
+      y: 270
+      width: 200
+      height: 100
     text: |-
       38%
       our share
@@ -143,21 +151,22 @@ and percentages runs down the right.
     ids:
       - $hole.id
     align: center
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $hole.id
-    anchor: middle
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $hole.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $hole.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: text.edit
   params:
     id: $hole.id
@@ -171,49 +180,51 @@ and percentages runs down the right.
       - 0
 - command: format.fontSize
   params:
-    size: 48
+    fontSize: 48
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#6d28d9"
+    color:
+      rgb: "#6D28D9"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 560
-      - 176
-      - 18
-      - 18
-    adj:
-      - 20000
+    frame:
+      x: 560
+      y: 176
+      width: 18
+      height: 18
+    adjust:
+      adj: 20000
   as: sw0
 - command: shape.fill
   params:
     ids:
       - $sw0.id
-    color: "#6d28d9"
+    color:
+      rgb: "#6D28D9"
 - command: textBox.insert
   params:
-    rect:
-      - 588
-      - 170
-      - 220
-      - 30
+    frame:
+      x: 588
+      y: 170
+      width: 220
+      height: 30
     text: Freshfold
   as: ln0
 - command: textBox.insert
   params:
-    rect:
-      - 808
-      - 170
-      - 100
-      - 30
+    frame:
+      x: 808
+      y: 170
+      width: 100
+      height: 30
     text: 38%
   as: lv0
 - command: shape.freeform
@@ -227,35 +238,36 @@ and percentages runs down the right.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 560
-      - 234
-      - 18
-      - 18
-    adj:
-      - 20000
+    frame:
+      x: 560
+      y: 234
+      width: 18
+      height: 18
+    adjust:
+      adj: 20000
   as: sw1
 - command: shape.fill
   params:
     ids:
       - $sw1.id
-    color: "#a78bfa"
+    color:
+      rgb: "#A78BFA"
 - command: textBox.insert
   params:
-    rect:
-      - 588
-      - 228
-      - 220
-      - 30
+    frame:
+      x: 588
+      y: 228
+      width: 220
+      height: 30
     text: Platewise
   as: ln1
 - command: textBox.insert
   params:
-    rect:
-      - 808
-      - 228
-      - 100
-      - 30
+    frame:
+      x: 808
+      y: 228
+      width: 100
+      height: 30
     text: 24%
   as: lv1
 - command: shape.freeform
@@ -269,35 +281,36 @@ and percentages runs down the right.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 560
-      - 292
-      - 18
-      - 18
-    adj:
-      - 20000
+    frame:
+      x: 560
+      y: 292
+      width: 18
+      height: 18
+    adjust:
+      adj: 20000
   as: sw2
 - command: shape.fill
   params:
     ids:
       - $sw2.id
-    color: "#c4b5fd"
+    color:
+      rgb: "#C4B5FD"
 - command: textBox.insert
   params:
-    rect:
-      - 588
-      - 286
-      - 220
-      - 30
+    frame:
+      x: 588
+      y: 286
+      width: 220
+      height: 30
     text: Kitchen Courier
   as: ln2
 - command: textBox.insert
   params:
-    rect:
-      - 808
-      - 286
-      - 100
-      - 30
+    frame:
+      x: 808
+      y: 286
+      width: 100
+      height: 30
     text: 17%
   as: lv2
 - command: shape.freeform
@@ -311,35 +324,36 @@ and percentages runs down the right.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 560
-      - 350
-      - 18
-      - 18
-    adj:
-      - 20000
+    frame:
+      x: 560
+      y: 350
+      width: 18
+      height: 18
+    adjust:
+      adj: 20000
   as: sw3
 - command: shape.fill
   params:
     ids:
       - $sw3.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: textBox.insert
   params:
-    rect:
-      - 588
-      - 344
-      - 220
-      - 30
+    frame:
+      x: 588
+      y: 344
+      width: 220
+      height: 30
     text: Greenbox
   as: ln3
 - command: textBox.insert
   params:
-    rect:
-      - 808
-      - 344
-      - 100
-      - 30
+    frame:
+      x: 808
+      y: 344
+      width: 100
+      height: 30
     text: 12%
   as: lv3
 - command: shape.freeform
@@ -353,35 +367,36 @@ and percentages runs down the right.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 560
-      - 408
-      - 18
-      - 18
-    adj:
-      - 20000
+    frame:
+      x: 560
+      y: 408
+      width: 18
+      height: 18
+    adjust:
+      adj: 20000
   as: sw4
 - command: shape.fill
   params:
     ids:
       - $sw4.id
-    color: "#d6dbe3"
+    color:
+      rgb: "#D6DBE3"
 - command: textBox.insert
   params:
-    rect:
-      - 588
-      - 402
-      - 220
-      - 30
+    frame:
+      x: 588
+      y: 402
+      width: 220
+      height: 30
     text: Others
   as: ln4
 - command: textBox.insert
   params:
-    rect:
-      - 808
-      - 402
-      - 100
-      - 30
+    frame:
+      x: 808
+      y: 402
+      width: 100
+      height: 30
     text: 9%
   as: lv4
 - command: shape.line
@@ -400,7 +415,8 @@ and percentages runs down the right.
       - $rl1.id
       - $rl2.id
       - $rl3.id
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
     width: 1
 - command: format.fontSize
   params:
@@ -415,7 +431,7 @@ and percentages runs down the right.
       - $lv2.id
       - $lv3.id
       - $lv4.id
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
     ids:
@@ -424,7 +440,8 @@ and percentages runs down the right.
       - $ln2.id
       - $ln3.id
       - $ln4.id
-    color: "#374151"
+    color:
+      rgb: "#374151"
 - command: format.color
   params:
     ids:
@@ -433,7 +450,8 @@ and percentages runs down the right.
       - $lv2.id
       - $lv3.id
       - $lv4.id
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.bold
   params:
     ids:
@@ -448,7 +466,8 @@ and percentages runs down the right.
     ids:
       - $ln0.id
       - $lv0.id
-    color: "#6d28d9"
+    color:
+      rgb: "#6D28D9"
 - command: format.align
   params:
     ids:
@@ -460,23 +479,24 @@ and percentages runs down the right.
     align: right
 - command: textBox.insert
   params:
-    rect:
-      - 556
-      - 470
-      - 360
-      - 40
+    frame:
+      x: 556
+      y: 470
+      width: 360
+      height: 40
     text: Up from 31% a year ago, mostly won from Platewise after our weekday menu launch.
   as: note
 - command: format.fontSize
   params:
     ids:
       - $note.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $note.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: shape.inspect
   params:
     id: $chart.id

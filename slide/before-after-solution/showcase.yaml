@@ -14,62 +14,62 @@ document: { name: before-after-solution.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
   - { command: theme.fonts, params: { major: Bricolage Grotesque, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: shape.insert, params: { preset: rect, rect: [0, 0, 480, 540] }, as: left }
-  - { command: shape.insert, params: { preset: rect, rect: [480, 0, 480, 540] }, as: right }
-  - { command: shape.fill, params: { ids: [$left.id], color: "#e7e5e4" } }
-  - { command: shape.fill, params: { ids: [$right.id], color: "#14532d" } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 0, y: 0, width: 480, height: 540 } }, as: left }
+  - { command: shape.insert, params: { preset: rect, frame: { x: 480, y: 0, width: 480, height: 540 } }, as: right }
+  - { command: shape.fill, params: { ids: ["$left.id"], color: { rgb: "#E7E5E4" } } }
+  - { command: shape.fill, params: { ids: ["$right.id"], color: { rgb: "#14532D" } } }
   - { command: shape.line, params: { ids: [$left.id, $right.id], none: true } }
-  - { command: textBox.insert, params: { rect: [56, 56, 380, 22], text: "BEFORE · MONTH-END CLOSE TODAY" }, as: le }
-  - { command: textBox.insert, params: { rect: [536, 56, 380, 22], text: "AFTER · WITH LEDGERLY" }, as: re }
-  - { command: format.fontSize, params: { ids: [$le.id, $re.id], size: 12 } }
+  - { command: textBox.insert, params: { frame: { x: 56, y: 56, width: 380, height: 22 }, text: "BEFORE · MONTH-END CLOSE TODAY" }, as: le }
+  - { command: textBox.insert, params: { frame: { x: 536, y: 56, width: 380, height: 22 }, text: "AFTER · WITH LEDGERLY" }, as: re }
+  - { command: format.fontSize, params: { ids: [$le.id, $re.id], fontSize: 12 } }
   - { command: format.bold, params: { ids: [$le.id, $re.id] } }
-  - { command: format.spacing, params: { ids: [$le.id, $re.id], pt: 2.5 } }
-  - { command: format.color, params: { ids: [$le.id], color: "#57534e" } }
-  - { command: format.color, params: { ids: [$re.id], color: "#86efac" } }
-  - { command: textBox.insert, params: { rect: [56, 84, 380, 110], text: "12 days\nto close the books" }, as: ln }
-  - { command: textBox.insert, params: { rect: [536, 84, 380, 110], text: "3 days\nto close the books" }, as: rn }
-  - { command: format.fontSize, params: { ids: [$ln.id, $rn.id], size: 16 } }
-  - { command: format.color, params: { ids: [$ln.id], color: "#57534e" } }
-  - { command: format.color, params: { ids: [$rn.id], color: "#bbf7d0" } }
+  - { command: format.spacing, params: { ids: [$le.id, $re.id], spacing: 2.5 } }
+  - { command: format.color, params: { ids: ["$le.id"], color: { rgb: "#57534E" } } }
+  - { command: format.color, params: { ids: ["$re.id"], color: { rgb: "#86EFAC" } } }
+  - { command: textBox.insert, params: { frame: { x: 56, y: 84, width: 380, height: 110 }, text: "12 days\nto close the books" }, as: ln }
+  - { command: textBox.insert, params: { frame: { x: 536, y: 84, width: 380, height: 110 }, text: "3 days\nto close the books" }, as: rn }
+  - { command: format.fontSize, params: { ids: [$ln.id, $rn.id], fontSize: 16 } }
+  - { command: format.color, params: { ids: ["$ln.id"], color: { rgb: "#57534E" } } }
+  - { command: format.color, params: { ids: ["$rn.id"], color: { rgb: "#BBF7D0" } } }
   - { command: text.edit, params: { id: $ln.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 60 } }
+  - { command: format.fontSize, params: { fontSize: 60 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#44403c" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#44403C" } } }
   - { command: text.edit, params: { id: $rn.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 60 } }
+  - { command: format.fontSize, params: { fontSize: 60 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#ffffff" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#FFFFFF" } } }
   - { command: text.exit, params: {} }
   - { command: shape.freeform, params: { points: [[64, 218], [424, 218]] }, as: lr }
   - { command: shape.freeform, params: { points: [[544, 218], [904, 218]] }, as: rr }
-  - { command: shape.line, params: { ids: [$lr.id], color: "#a8a29e", width: 1 } }
-  - { command: shape.line, params: { ids: [$rr.id], color: "#166534", width: 1 } }
-  - { command: textBox.insert, params: { rect: [56, 238, 380, 260], text: "Bank lines copied into spreadsheets\nReceipts chased over email for a week\nAccruals rebuilt from last month’s file\nNumbers reach the board on day 15" }, as: lb }
-  - { command: textBox.insert, params: { rect: [536, 238, 380, 260], text: "Bank feeds matched to invoices overnight\nReceipts captured from cards as they are spent\nAccruals proposed, a controller approves\nThe board pack is ready on day 4" }, as: rb }
-  - { command: format.fontSize, params: { ids: [$lb.id, $rb.id], size: 17 } }
+  - { command: shape.line, params: { ids: ["$lr.id"], color: { rgb: "#A8A29E" }, width: 1 } }
+  - { command: shape.line, params: { ids: ["$rr.id"], color: { rgb: "#166534" }, width: 1 } }
+  - { command: textBox.insert, params: { frame: { x: 56, y: 238, width: 380, height: 260 }, text: "Bank lines copied into spreadsheets\nReceipts chased over email for a week\nAccruals rebuilt from last month’s file\nNumbers reach the board on day 15" }, as: lb }
+  - { command: textBox.insert, params: { frame: { x: 536, y: 238, width: 380, height: 260 }, text: "Bank feeds matched to invoices overnight\nReceipts captured from cards as they are spent\nAccruals proposed, a controller approves\nThe board pack is ready on day 4" }, as: rb }
+  - { command: format.fontSize, params: { ids: [$lb.id, $rb.id], fontSize: 17 } }
   - { command: format.paragraph, params: { ids: [$lb.id, $rb.id], spaceAfter: 18, lineSpacing: 1.15 } }
-  - { command: format.color, params: { ids: [$lb.id], color: "#44403c" } }
-  - { command: format.color, params: { ids: [$rb.id], color: "#f0fdf4" } }
-  - { command: format.bullets, params: { ids: [$lb.id], char: "✗", color: "#b91c1c" } }
-  - { command: format.bullets, params: { ids: [$rb.id], char: "✓", color: "#4ade80" } }
-  - { command: shape.insert, params: { preset: ellipse, rect: [450, 240, 60, 60], text: "→" }, as: badge }
-  - { command: shape.fill, params: { ids: [$badge.id], color: "#ffffff" } }
+  - { command: format.color, params: { ids: ["$lb.id"], color: { rgb: "#44403C" } } }
+  - { command: format.color, params: { ids: ["$rb.id"], color: { rgb: "#F0FDF4" } } }
+  - { command: format.bullets, params: { ids: ["$lb.id"], char: "✗", bulletColor: { rgb: "#B91C1C" } } }
+  - { command: format.bullets, params: { ids: ["$rb.id"], char: "✓", bulletColor: { rgb: "#4ADE80" } } }
+  - { command: shape.insert, params: { preset: "ellipse", frame: { x: 450, y: 240, width: 60, height: 60 }, text: "→" }, as: badge }
+  - { command: shape.fill, params: { ids: ["$badge.id"], color: { rgb: "#FFFFFF" } } }
   - { command: shape.line, params: { ids: [$badge.id], none: true } }
-  - { command: shape.effects, params: { ids: [$badge.id], shadow: { color: "#000000", blur: 16, dist: 3, dir: 90 } } }
-  - { command: format.fontSize, params: { ids: [$badge.id], size: 26 } }
+  - { command: shape.effects, params: { ids: ["$badge.id"], shadow: { color: { rgb: "#000000" }, blur: 16, distance: 3, angle: 90 } } }
+  - { command: format.fontSize, params: { ids: [$badge.id], fontSize: 26 } }
   - { command: format.bold, params: { ids: [$badge.id] } }
-  - { command: format.color, params: { ids: [$badge.id], color: "#14532d" } }
-  - { command: format.margins, params: { ids: [$badge.id], left: 0, right: 0, top: 0, bottom: 2 } }
-  - { command: textBox.insert, params: { rect: [56, 476, 380, 22], text: "Median of 14 finance teams in the quarter before the pilot" }, as: lf }
-  - { command: textBox.insert, params: { rect: [536, 476, 380, 22], text: "Same 14 teams, third close on Ledgerly, Q2 2026" }, as: rf }
-  - { command: format.fontSize, params: { ids: [$lf.id, $rf.id], size: 11 } }
-  - { command: format.color, params: { ids: [$lf.id], color: "#57534e" } }
-  - { command: format.color, params: { ids: [$rf.id], color: "#86efac" } }
+  - { command: format.color, params: { ids: ["$badge.id"], color: { rgb: "#14532D" } } }
+  - { command: format.insets, params: { ids: [$badge.id], left: 0, right: 0, top: 0, bottom: 2 } }
+  - { command: textBox.insert, params: { frame: { x: 56, y: 476, width: 380, height: 22 }, text: "Median of 14 finance teams in the quarter before the pilot" }, as: lf }
+  - { command: textBox.insert, params: { frame: { x: 536, y: 476, width: 380, height: 22 }, text: "Same 14 teams, third close on Ledgerly, Q2 2026" }, as: rf }
+  - { command: format.fontSize, params: { ids: [$lf.id, $rf.id], fontSize: 11 } }
+  - { command: format.color, params: { ids: ["$lf.id"], color: { rgb: "#57534E" } } }
+  - { command: format.color, params: { ids: ["$rf.id"], color: { rgb: "#86EFAC" } } }
   - { command: slide.inspect, params: { index: 0 }, as: slide }
 expected:
   - actual: inspect
@@ -77,7 +77,7 @@ expected:
       slides: { count: 1 }
   - actual: results
     values:
-      slide.shapes: { count: 13, any: { preset: ellipse, text: "→" } }
+      slide.shapes: { count: 13, any: { geometry: { preset: ellipse }, text: "→" } }
       slide.design: { none: { code: design.low-contrast } }
 diagnostics: []
 since: "2026-11-09"

@@ -12,7 +12,7 @@ Six quarters of revenue stacked by product line in one colour family, with a hea
 | Document | [revenue-mix-stacked-column.pptx](revenue-mix-stacked-column.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.design.themes`, `slide.format.paragraph` |
-| Built by | `kition-slide`: 37 commands in 67 ms |
+| Built by | `kition-slide`: 37 commands in 68 ms |
 
 ## About
 
@@ -23,7 +23,8 @@ and a numbered list beside the chart explains the mix shift the headline announc
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"kind":"stackedColumn","legend":"t","title":null,"series":{"count":3}}`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"column","grouping":"stacked","legend":"top","title":{"exists":false},"series":{"count":3}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -36,9 +37,12 @@ and a numbered list beside the chart explains the mix shift the headline announc
 - command: theme.colors
   params:
     colors:
-      accent1: "#134e4a"
-      accent2: "#14b8a6"
-      accent3: "#99f6e4"
+      accent1:
+        rgb: "#134E4A"
+      accent2:
+        rgb: "#14B8A6"
+      accent3:
+        rgb: "#99F6E4"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -46,24 +50,25 @@ and a numbered list beside the chart explains the mix shift the headline announc
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fdfdfb"
+    color:
+      rgb: "#FDFDFB"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 12
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 12
+      height: 540
   as: edge
 - command: shape.fill
   params:
     ids:
       - $edge.id
-    color: "#14b8a6"
+    color:
+      rgb: "#14B8A6"
 - command: shape.line
   params:
     ids:
@@ -71,23 +76,23 @@ and a numbered list beside the chart explains the mix shift the headline announc
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 32
-      - 860
-      - 46
+    frame:
+      x: 48
+      y: 32
+      width: 860
+      height: 46
     text: Subscriptions are now half of revenue
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -96,34 +101,36 @@ and a numbered list beside the chart explains the mix shift the headline announc
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 76
-      - 860
-      - 24
+    frame:
+      x: 48
+      y: 76
+      width: 860
+      height: 24
     text: Revenue by product line, $M per quarter
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: chart.insert
   params:
-    type: stackedColumn
-    rect:
-      - 40
-      - 116
-      - 580
-      - 396
+    kind: stackedColumn
+    frame:
+      x: 40
+      y: 116
+      width: 580
+      height: 396
     categories:
       - Q2 25
       - Q3 25
@@ -161,16 +168,16 @@ and a numbered list beside the chart explains the mix shift the headline announc
   params:
     id: $chart.id
     title: null
-    legend: t
+    legend: top
     dataLabels: false
     gridlines: true
 - command: textBox.insert
   params:
-    rect:
-      - 652
-      - 128
-      - 260
-      - 360
+    frame:
+      x: 652
+      y: 128
+      width: 260
+      height: 360
     text: |-
       Subscriptions grew 2.3× in six quarters, to $4.3M.
       Hardware held flat at about $2.5M while unit prices fell.
@@ -185,12 +192,13 @@ and a numbered list beside the chart explains the mix shift the headline announc
   params:
     ids:
       - $points.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $points.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.paragraph
   params:
     ids:
@@ -200,19 +208,20 @@ and a numbered list beside the chart explains the mix shift the headline announc
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 652
-      - 384
-      - 260
-      - 120
-    adj:
-      - 8000
+    frame:
+      x: 652
+      y: 384
+      width: 260
+      height: 120
+    adjust:
+      adj: 8000
   as: card
 - command: shape.fill
   params:
     ids:
       - $card.id
-    color: "#134e4a"
+    color:
+      rgb: "#134E4A"
 - command: shape.line
   params:
     ids:
@@ -220,11 +229,11 @@ and a numbered list beside the chart explains the mix shift the headline announc
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 670
-      - 396
-      - 230
-      - 96
+    frame:
+      x: 670
+      y: 396
+      width: 230
+      height: 96
     text: |-
       50%
       subscription share in Q3 26, up from 32%
@@ -233,12 +242,13 @@ and a numbered list beside the chart explains the mix shift the headline announc
   params:
     ids:
       - $kpi.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $kpi.id
-    color: "#ccfbf1"
+    color:
+      rgb: "#CCFBF1"
 - command: text.edit
   params:
     id: $kpi.id
@@ -252,15 +262,16 @@ and a numbered list beside the chart explains the mix shift the headline announc
       - 0
 - command: format.fontSize
   params:
-    size: 36
+    fontSize: 36
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#5eead4"
+    color:
+      rgb: "#5EEAD4"
 - command: text.exit
   params: {}
 - command: shape.inspect

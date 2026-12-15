@@ -12,7 +12,7 @@ A split problem-and-solution slide for a finance product, grey "before" against 
 | Document | [before-after-solution.pptx](before-after-solution.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 58 commands in 70 ms |
+| Built by | `kition-slide`: 58 commands in 221 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ sits on the seam.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.slide.shapes`: `{"count":13,"any":{"preset":"ellipse","text":"→"}}`
+- `results.slide.shapes`: `{"count":13,"any":{"geometry":{"preset":"ellipse"},"text":"→"}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -41,35 +41,36 @@ sits on the seam.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 480
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 480
+      height: 540
   as: left
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 480
-      - 0
-      - 480
-      - 540
+    frame:
+      x: 480
+      y: 0
+      width: 480
+      height: 540
   as: right
 - command: shape.fill
   params:
     ids:
       - $left.id
-    color: "#e7e5e4"
+    color:
+      rgb: "#E7E5E4"
 - command: shape.fill
   params:
     ids:
       - $right.id
-    color: "#14532d"
+    color:
+      rgb: "#14532D"
 - command: shape.line
   params:
     ids:
@@ -78,20 +79,20 @@ sits on the seam.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 56
-      - 380
-      - 22
+    frame:
+      x: 56
+      y: 56
+      width: 380
+      height: 22
     text: BEFORE · MONTH-END CLOSE TODAY
   as: le
 - command: textBox.insert
   params:
-    rect:
-      - 536
-      - 56
-      - 380
-      - 22
+    frame:
+      x: 536
+      y: 56
+      width: 380
+      height: 22
     text: AFTER · WITH LEDGERLY
   as: re
 - command: format.fontSize
@@ -99,7 +100,7 @@ sits on the seam.
     ids:
       - $le.id
       - $re.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -110,35 +111,37 @@ sits on the seam.
     ids:
       - $le.id
       - $re.id
-    pt: 2.5
+    spacing: 2.5
 - command: format.color
   params:
     ids:
       - $le.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: format.color
   params:
     ids:
       - $re.id
-    color: "#86efac"
+    color:
+      rgb: "#86EFAC"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 84
-      - 380
-      - 110
+    frame:
+      x: 56
+      y: 84
+      width: 380
+      height: 110
     text: |-
       12 days
       to close the books
   as: ln
 - command: textBox.insert
   params:
-    rect:
-      - 536
-      - 84
-      - 380
-      - 110
+    frame:
+      x: 536
+      y: 84
+      width: 380
+      height: 110
     text: |-
       3 days
       to close the books
@@ -148,17 +151,19 @@ sits on the seam.
     ids:
       - $ln.id
       - $rn.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $ln.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: format.color
   params:
     ids:
       - $rn.id
-    color: "#bbf7d0"
+    color:
+      rgb: "#BBF7D0"
 - command: text.edit
   params:
     id: $ln.id
@@ -172,15 +177,16 @@ sits on the seam.
       - 0
 - command: format.fontSize
   params:
-    size: 60
+    fontSize: 60
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#44403c"
+    color:
+      rgb: "#44403C"
 - command: text.edit
   params:
     id: $rn.id
@@ -194,15 +200,16 @@ sits on the seam.
       - 0
 - command: format.fontSize
   params:
-    size: 60
+    fontSize: 60
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: text.exit
   params: {}
 - command: shape.freeform
@@ -225,21 +232,23 @@ sits on the seam.
   params:
     ids:
       - $lr.id
-    color: "#a8a29e"
+    color:
+      rgb: "#A8A29E"
     width: 1
 - command: shape.line
   params:
     ids:
       - $rr.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
     width: 1
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 238
-      - 380
-      - 260
+    frame:
+      x: 56
+      y: 238
+      width: 380
+      height: 260
     text: |-
       Bank lines copied into spreadsheets
       Receipts chased over email for a week
@@ -248,11 +257,11 @@ sits on the seam.
   as: lb
 - command: textBox.insert
   params:
-    rect:
-      - 536
-      - 238
-      - 380
-      - 260
+    frame:
+      x: 536
+      y: 238
+      width: 380
+      height: 260
     text: |-
       Bank feeds matched to invoices overnight
       Receipts captured from cards as they are spent
@@ -264,7 +273,7 @@ sits on the seam.
     ids:
       - $lb.id
       - $rb.id
-    size: 17
+    fontSize: 17
 - command: format.paragraph
   params:
     ids:
@@ -276,39 +285,44 @@ sits on the seam.
   params:
     ids:
       - $lb.id
-    color: "#44403c"
+    color:
+      rgb: "#44403C"
 - command: format.color
   params:
     ids:
       - $rb.id
-    color: "#f0fdf4"
+    color:
+      rgb: "#F0FDF4"
 - command: format.bullets
   params:
     ids:
       - $lb.id
     char: ✗
-    color: "#b91c1c"
+    bulletColor:
+      rgb: "#B91C1C"
 - command: format.bullets
   params:
     ids:
       - $rb.id
     char: ✓
-    color: "#4ade80"
+    bulletColor:
+      rgb: "#4ADE80"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 450
-      - 240
-      - 60
-      - 60
+    frame:
+      x: 450
+      y: 240
+      width: 60
+      height: 60
     text: →
   as: badge
 - command: shape.fill
   params:
     ids:
       - $badge.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -319,15 +333,16 @@ sits on the seam.
     ids:
       - $badge.id
     shadow:
-      color: "#000000"
+      color:
+        rgb: "#000000"
       blur: 16
-      dist: 3
-      dir: 90
+      distance: 3
+      angle: 90
 - command: format.fontSize
   params:
     ids:
       - $badge.id
-    size: 26
+    fontSize: 26
 - command: format.bold
   params:
     ids:
@@ -336,8 +351,9 @@ sits on the seam.
   params:
     ids:
       - $badge.id
-    color: "#14532d"
-- command: format.margins
+    color:
+      rgb: "#14532D"
+- command: format.insets
   params:
     ids:
       - $badge.id
@@ -347,20 +363,20 @@ sits on the seam.
     bottom: 2
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 476
-      - 380
-      - 22
+    frame:
+      x: 56
+      y: 476
+      width: 380
+      height: 22
     text: Median of 14 finance teams in the quarter before the pilot
   as: lf
 - command: textBox.insert
   params:
-    rect:
-      - 536
-      - 476
-      - 380
-      - 22
+    frame:
+      x: 536
+      y: 476
+      width: 380
+      height: 22
     text: Same 14 teams, third close on Ledgerly, Q2 2026
   as: rf
 - command: format.fontSize
@@ -368,17 +384,19 @@ sits on the seam.
     ids:
       - $lf.id
       - $rf.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $lf.id
-    color: "#57534e"
+    color:
+      rgb: "#57534E"
 - command: format.color
   params:
     ids:
       - $rf.id
-    color: "#86efac"
+    color:
+      rgb: "#86EFAC"
 - command: slide.inspect
   params:
     index: 0

@@ -12,8 +12,8 @@
   "commands": 130,
   "document": {
     "name": "spanish-vocabulary-cards.pptx",
-    "bytes": 29782,
-    "sha256": "5cd16e6c2a7191fec4d8d703a02d00df20ba004b41c1b9657037baf7aae1f7fd"
+    "bytes": 30160,
+    "sha256": "73e1c84697c22c5fc6c3ccf8ce30e4b725d12f836f5c88b224289f43b6bc3e10"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"Rectangle 5\", \"TextBox 7\", \"Rectangle 11\", \"TextBox 13\", \"Rectangle 17\", \"TextBox 19\", \"Rectangle 23\", \"TextBox 25\", \"Rectangle 29\", \"TextBox 31\", \"Rectangle 35\", \"TextBox 37\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a26973db9f2be8e238566134",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 143
+  "built_ms": 631
 }

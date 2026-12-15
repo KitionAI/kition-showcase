@@ -12,7 +12,7 @@ A grade-school science slide that walks the four stages of the water cycle aroun
 | Document | [water-cycle-lesson.pptx](water-cycle-lesson.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.insert.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 101 commands in 94 ms |
+| Built by | `kition-slide`: 101 commands in 586 ms |
 
 ## About
 
@@ -22,9 +22,9 @@ for the teacher make it a slide a class would actually see.
 
 ## Checks
 
-- `results.lesson.layout`: `"Blank"`
+- `results.lesson.layout`: `"blank"`
 - `results.lesson.notes`: `{"matches":"^Ask the class"}`
-- `results.lesson.shapes`: `{"any":{"preset":"curvedConnector3"}}`
+- `results.lesson.shapes`: `{"any":{"geometry":{"preset":"curvedConnector3"}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,30 +40,31 @@ for the teacher make it a slide a class would actually see.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
     gradient:
       stops:
-        - - 0
-          - "#e0f2fe"
-        - - 1
-          - "#f8fafc"
+        - position: 0
+          color:
+            rgb: "#E0F2FE"
+        - position: 1
+          color:
+            rgb: "#F8FAFC"
       angle: 90
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 52
-      - 340
-      - 22
+    frame:
+      x: 48
+      y: 52
+      width: 340
+      height: 22
     text: SCIENCE · UNIT 4 · LESSON 2
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -72,31 +73,32 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $kicker.id
-    pt: 1.5
+    spacing: 1.5
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 76
-      - 360
-      - 60
+    frame:
+      x: 48
+      y: 76
+      width: 360
+      height: 60
     text: The Water Cycle
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 40
+    fontSize: 40
 - command: format.bold
   params:
     ids:
@@ -105,50 +107,54 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $title.id
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 140
-      - 330
-      - 70
+    frame:
+      x: 48
+      y: 140
+      width: 330
+      height: 70
     text: The same water has been moving between sea, sky and land for billions of years. The sun's heat keeps it going.
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.lineSpacing
   params:
     ids:
       - $lede.id
-    lines: 1.2
+    lineSpacing: 1.2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 48
-      - 250
-      - 330
-      - 200
+    frame:
+      x: 48
+      y: 250
+      width: 330
+      height: 200
   as: panel
 - command: shape.fill
   params:
     ids:
       - $panel.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $panel.id
-    color: "#bae6fd"
+    color:
+      rgb: "#BAE6FD"
     width: 1
 - command: shape.adjust
   params:
@@ -158,18 +164,18 @@ for the teacher make it a slide a class would actually see.
     value: 6000
 - command: textBox.insert
   params:
-    rect:
-      - 68
-      - 266
-      - 300
-      - 22
+    frame:
+      x: 68
+      y: 266
+      width: 300
+      height: 22
     text: KEY WORDS
   as: kw
 - command: format.fontSize
   params:
     ids:
       - $kw.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -178,19 +184,20 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $kw.id
-    pt: 1.5
+    spacing: 1.5
 - command: format.color
   params:
     ids:
       - $kw.id
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
 - command: textBox.insert
   params:
-    rect:
-      - 68
-      - 292
-      - 296
-      - 180
+    frame:
+      x: 68
+      y: 292
+      width: 296
+      height: 180
     text: |-
       Evaporation: liquid water turns into vapour
       Condensation: vapour cools into cloud droplets
@@ -201,18 +208,20 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $words.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $words.id
-    color: "#1e293b"
+    color:
+      rgb: "#1E293B"
 - command: format.bullets
   params:
     ids:
       - $words.id
     char: •
-    color: "#0369a1"
+    bulletColor:
+      rgb: "#0369A1"
 - command: format.paragraph
   params:
     ids:
@@ -221,11 +230,11 @@ for the teacher make it a slide a class would actually see.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 520
-      - 110
-      - 340
-      - 340
+    frame:
+      x: 520
+      y: 110
+      width: 340
+      height: 340
   as: ring
 - command: shape.fill
   params:
@@ -236,17 +245,18 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $ring.id
-    color: "#7dd3fc"
+    color:
+      rgb: "#7DD3FC"
     width: 2
     dash: dash
 - command: shape.insert
   params:
     preset: sun
-    rect:
-      - 636
-      - 226
-      - 108
-      - 108
+    frame:
+      x: 636
+      y: 226
+      width: 108
+      height: 108
   as: sun
 - command: shape.fill
   params:
@@ -254,12 +264,14 @@ for the teacher make it a slide a class would actually see.
       - $sun.id
     gradient:
       stops:
-        - - 0
-          - "#fde047"
-        - - 1
-          - "#f59e0b"
+        - position: 0
+          color:
+            rgb: "#FDE047"
+        - position: 1
+          color:
+            rgb: "#F59E0B"
       angle: 90
-      kind: radial
+      path: circle
 - command: shape.line
   params:
     ids:
@@ -267,18 +279,18 @@ for the teacher make it a slide a class would actually see.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 610
-      - 336
-      - 160
-      - 20
+    frame:
+      x: 610
+      y: 336
+      width: 160
+      height: 20
     text: Powered by the sun
   as: sunCap
 - command: format.fontSize
   params:
     ids:
       - $sunCap.id
-    size: 10
+    fontSize: 10
 - command: format.italic
   params:
     ids:
@@ -287,7 +299,8 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $sunCap.id
-    color: "#92400e"
+    color:
+      rgb: "#92400E"
 - command: format.align
   params:
     ids:
@@ -296,11 +309,11 @@ for the teacher make it a slide a class would actually see.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 615
-      - 52
-      - 150
-      - 64
+    frame:
+      x: 615
+      y: 52
+      width: 150
+      height: 64
     text: |-
       1  Evaporation
       Warm sea water rises
@@ -308,11 +321,11 @@ for the teacher make it a slide a class would actually see.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 790
-      - 248
-      - 150
-      - 64
+    frame:
+      x: 790
+      y: 248
+      width: 150
+      height: 64
     text: |-
       2  Condensation
       Vapour cools into clouds
@@ -320,11 +333,11 @@ for the teacher make it a slide a class would actually see.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 615
-      - 444
-      - 150
-      - 64
+    frame:
+      x: 615
+      y: 444
+      width: 150
+      height: 64
     text: |-
       3  Precipitation
       Rain and snow fall
@@ -332,11 +345,11 @@ for the teacher make it a slide a class would actually see.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 440
-      - 248
-      - 150
-      - 64
+    frame:
+      x: 440
+      y: 248
+      width: 150
+      height: 64
     text: |-
       4  Collection
       Rivers carry it to the sea
@@ -345,22 +358,26 @@ for the teacher make it a slide a class would actually see.
   params:
     ids:
       - $s1.id
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
 - command: shape.fill
   params:
     ids:
       - $s2.id
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
 - command: shape.fill
   params:
     ids:
       - $s3.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.fill
   params:
     ids:
       - $s4.id
-    color: "#2563eb"
+    color:
+      rgb: "#2563EB"
 - command: shape.line
   params:
     ids:
@@ -377,10 +394,11 @@ for the teacher make it a slide a class would actually see.
       - $s3.id
       - $s4.id
     shadow:
-      color: "#0c4a6e"
+      color:
+        rgb: "#0C4A6E"
       blur: 10
-      dist: 3
-      dir: 90
+      distance: 3
+      angle: 90
 - command: format.fontSize
   params:
     ids:
@@ -388,7 +406,7 @@ for the teacher make it a slide a class would actually see.
       - $s2.id
       - $s3.id
       - $s4.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
@@ -396,7 +414,8 @@ for the teacher make it a slide a class would actually see.
       - $s2.id
       - $s3.id
       - $s4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.connect
   params:
     from: $s1.id
@@ -436,7 +455,8 @@ for the teacher make it a slide a class would actually see.
       - $c2.id
       - $c3.id
       - $c4.id
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
     width: 2
     tail: triangle
 - command: text.edit
@@ -458,7 +478,7 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: text.exit
   params: {}
 - command: text.edit
@@ -480,7 +500,7 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: text.exit
   params: {}
 - command: text.edit
@@ -502,7 +522,7 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: text.exit
   params: {}
 - command: text.edit
@@ -524,7 +544,7 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.fontSize
   params:
-    size: 13
+    fontSize: 13
 - command: text.exit
   params: {}
 - command: text.edit
@@ -546,7 +566,8 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.color
   params:
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -568,7 +589,8 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.color
   params:
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -590,7 +612,8 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.color
   params:
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -612,12 +635,12 @@ for the teacher make it a slide a class would actually see.
     on: true
 - command: format.color
   params:
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: text.exit
   params: {}
 - command: slide.notes
   params:
-    index: 0
     text: Ask the class where the water in their glass was a week ago. Trace one droplet around the ring, then hand out the worksheet.
 - command: slide.inspect
   params:

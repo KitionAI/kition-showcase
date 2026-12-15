@@ -9,10 +9,10 @@ A classic 4:3 lecture slide in the built-in Paper theme, a dot plot of ten incom
 
 | | |
 |---|---|
-| Document | [statistics-lecture-4x3.pptx](statistics-lecture-4x3.pptx) (31 KB) |
+| Document | [statistics-lecture-4x3.pptx](statistics-lecture-4x3.pptx) (32 KB) |
 | Contents | 1 slide; 720 × 540 pt |
 | Features | `slide.design.themes`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 88 commands in 109 ms |
+| Built by | `kition-slide`: 88 commands in 715 ms |
 
 ## About
 
@@ -25,9 +25,9 @@ title placeholders are moved and restyled rather than deleted.
 
 - `inspect.slides`: `{"count":1}`
 - `inspect.slideSize`: `{"width":720,"height":540}`
-- `results.size`: `{"w":720,"h":540}`
+- `results.size`: `{"width":720,"height":540}`
 - `results.deck.theme`: `"Paper"`
-- `results.deck.slides.0.layout`: `"Title Slide"`
+- `results.deck.slides.0.layout`: `"title"`
 - `results.deck.slides.0.title`: `"Why the mean can mislead"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -61,22 +61,24 @@ title placeholders are moved and restyled rather than deleted.
   params:
     id: $s0.shapes.1.id
     text: Ten households on Alder Street, yearly income in thousands
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 48
+      y: 70
+      width: 624
+      height: 56
     ids:
       - $s0.shapes.0.id
-    x: 48
-    y: 70
-    w: 624
-    h: 56
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 48
+      y: 126
+      width: 624
+      height: 28
     ids:
       - $s0.shapes.1.id
-    x: 48
-    y: 126
-    w: 624
-    h: 28
 - command: format.align
   params:
     ids:
@@ -87,7 +89,7 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $s0.shapes.0.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -97,41 +99,43 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $s0.shapes.0.id
-    color: "#262626"
+    color:
+      rgb: "#262626"
 - command: format.fontSize
   params:
     ids:
       - $s0.shapes.1.id
-    size: 15
+    fontSize: 15
 - command: format.color
   params:
     ids:
       - $s0.shapes.1.id
-    color: "#595959"
-- command: format.anchor
+    color:
+      rgb: "#595959"
+- command: format.verticalAlign
   params:
     ids:
       - $s0.shapes.0.id
-    anchor: bottom
-- command: format.anchor
+    verticalAlign: bottom
+- command: format.verticalAlign
   params:
     ids:
       - $s0.shapes.1.id
-    anchor: top
+    verticalAlign: top
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 40
-      - 400
-      - 22
+    frame:
+      x: 48
+      y: 40
+      width: 400
+      height: 22
     text: STAT 101  ·  WEEK 2  ·  CENTRE AND SPREAD
   as: k
 - command: format.fontSize
   params:
     ids:
       - $k.id
-    size: 10
+    fontSize: 10
 - command: format.bold
   params:
     ids:
@@ -140,97 +144,99 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $k.id
-    pt: 1.5
+    spacing: 1.5
 - command: format.color
   params:
     ids:
       - $k.id
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 56
-      - 372
-      - 612
-      - 0
+    frame:
+      x: 56
+      y: 372
+      width: 612
+      height: 0
   as: axis
 - command: shape.line
   params:
     ids:
       - $axis.id
-    color: "#8c8c8c"
+    color:
+      rgb: "#8C8C8C"
     width: 1
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 40
+      y: 378
+      width: 40
+      height: 18
     text: "20"
   as: tk20
 - command: textBox.insert
   params:
-    rect:
-      - 120
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 120
+      y: 378
+      width: 40
+      height: 18
     text: "40"
   as: tk40
 - command: textBox.insert
   params:
-    rect:
-      - 200
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 200
+      y: 378
+      width: 40
+      height: 18
     text: "60"
   as: tk60
 - command: textBox.insert
   params:
-    rect:
-      - 280
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 280
+      y: 378
+      width: 40
+      height: 18
     text: "80"
   as: tk80
 - command: textBox.insert
   params:
-    rect:
-      - 360
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 360
+      y: 378
+      width: 40
+      height: 18
     text: "100"
   as: tk100
 - command: textBox.insert
   params:
-    rect:
-      - 440
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 440
+      y: 378
+      width: 40
+      height: 18
     text: "120"
   as: tk120
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 520
+      y: 378
+      width: 40
+      height: 18
     text: "140"
   as: tk140
 - command: textBox.insert
   params:
-    rect:
-      - 600
-      - 378
-      - 40
-      - 18
+    frame:
+      x: 600
+      y: 378
+      width: 40
+      height: 18
     text: "160"
   as: tk160
 - command: format.fontSize
@@ -244,7 +250,7 @@ title placeholders are moved and restyled rather than deleted.
       - $tk120.id
       - $tk140.id
       - $tk160.id
-    size: 10
+    fontSize: 10
 - command: format.align
   params:
     ids:
@@ -268,96 +274,97 @@ title placeholders are moved and restyled rather than deleted.
       - $tk120.id
       - $tk140.id
       - $tk160.id
-    color: "#595959"
+    color:
+      rgb: "#595959"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 93
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 93
+      y: 355
+      width: 14
+      height: 14
   as: d30_0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 93
-      - 339
-      - 14
-      - 14
+    frame:
+      x: 93
+      y: 339
+      width: 14
+      height: 14
   as: d30_1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 109
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 109
+      y: 355
+      width: 14
+      height: 14
   as: d34_0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 109
-      - 339
-      - 14
-      - 14
+    frame:
+      x: 109
+      y: 339
+      width: 14
+      height: 14
   as: d34_1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 125
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 125
+      y: 355
+      width: 14
+      height: 14
   as: d38_0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 125
-      - 339
-      - 14
-      - 14
+    frame:
+      x: 125
+      y: 339
+      width: 14
+      height: 14
   as: d38_1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 141
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 141
+      y: 355
+      width: 14
+      height: 14
   as: d42_0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 141
-      - 339
-      - 14
-      - 14
+    frame:
+      x: 141
+      y: 339
+      width: 14
+      height: 14
   as: d42_1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 157
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 157
+      y: 355
+      width: 14
+      height: 14
   as: d46_0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 613
-      - 355
-      - 14
-      - 14
+    frame:
+      x: 613
+      y: 355
+      width: 14
+      height: 14
   as: d160_0
 - command: shape.fill
   params:
@@ -372,7 +379,8 @@ title placeholders are moved and restyled rather than deleted.
       - $d42_1.id
       - $d46_0.id
       - $d160_0.id
-    color: "#404040"
+    color:
+      rgb: "#404040"
 - command: shape.line
   params:
     ids:
@@ -391,57 +399,60 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $d160_0.id
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 128
-      - 192
-      - 0
-      - 180
+    frame:
+      x: 128
+      y: 192
+      width: 0
+      height: 180
   as: med
 - command: shape.line
   params:
     ids:
       - $med.id
-    color: "#2f7f86"
+    color:
+      rgb: "#2F7F86"
     width: 2
     dash: dash
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 175.2
-      - 254
-      - 0
-      - 118
+    frame:
+      x: 175.2
+      y: 254
+      width: 0
+      height: 118
   as: mean
 - command: shape.line
   params:
     ids:
       - $mean.id
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
     width: 2
     dash: dash
 - command: textBox.insert
   params:
-    rect:
-      - 132
-      - 168
-      - 170
-      - 40
+    frame:
+      x: 132
+      y: 168
+      width: 170
+      height: 40
     text: |-
       Median 37
       the typical household
   as: medL
 - command: textBox.insert
   params:
-    rect:
-      - 179.2
-      - 230
-      - 170
-      - 40
+    frame:
+      x: 179.2
+      y: 230
+      width: 170
+      height: 40
     text: |-
       Mean 48.8
       pulled up by one value
@@ -451,13 +462,14 @@ title placeholders are moved and restyled rather than deleted.
     ids:
       - $medL.id
       - $meanL.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $medL.id
       - $meanL.id
-    color: "#595959"
+    color:
+      rgb: "#595959"
 - command: text.edit
   params:
     id: $medL.id
@@ -471,13 +483,14 @@ title placeholders are moved and restyled rather than deleted.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#2f7f86"
+    color:
+      rgb: "#2F7F86"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -493,22 +506,23 @@ title placeholders are moved and restyled rather than deleted.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
 - command: text.exit
   params: {}
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 312
-      - 130
-      - 36
+    frame:
+      x: 520
+      y: 312
+      width: 130
+      height: 36
     text: |-
       one household
       earns 160
@@ -517,7 +531,7 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $outL.id
-    size: 11
+    fontSize: 11
 - command: format.align
   params:
     ids:
@@ -527,7 +541,8 @@ title placeholders are moved and restyled rather than deleted.
   params:
     ids:
       - $outL.id
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
 - command: format.italic
   params:
     ids:
@@ -535,17 +550,18 @@ title placeholders are moved and restyled rather than deleted.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 48
-      - 424
-      - 624
-      - 72
+    frame:
+      x: 48
+      y: 424
+      width: 624
+      height: 72
   as: box
 - command: shape.fill
   params:
     ids:
       - $box.id
-    color: "#F2F2F2"
+    color:
+      rgb: "#F2F2F2"
 - command: shape.line
   params:
     ids:
@@ -554,17 +570,18 @@ title placeholders are moved and restyled rather than deleted.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 48
-      - 424
-      - 5
-      - 72
+    frame:
+      x: 48
+      y: 424
+      width: 5
+      height: 72
   as: bar
 - command: shape.fill
   params:
     ids:
       - $bar.id
-    color: "#C0504D"
+    color:
+      rgb: "#C0504D"
 - command: shape.line
   params:
     ids:
@@ -572,28 +589,29 @@ title placeholders are moved and restyled rather than deleted.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 66
-      - 432
-      - 596
-      - 56
+    frame:
+      x: 66
+      y: 432
+      width: 596
+      height: 56
     text: "Takeaway: when data are skewed, report the median. The mean answers a different question: how much there would be per household if it were shared equally."
   as: tk
 - command: format.fontSize
   params:
     ids:
       - $tk.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $tk.id
-    color: "#262626"
-- command: format.anchor
+    color:
+      rgb: "#262626"
+- command: format.verticalAlign
   params:
     ids:
       - $tk.id
-    anchor: middle
+    verticalAlign: center
 - command: text.edit
   params:
     id: $tk.id
@@ -615,7 +633,6 @@ title placeholders are moved and restyled rather than deleted.
   params: {}
 - command: slide.notes
   params:
-    index: 0
     text: "Ask: if a new neighbour earning 400 moved in, which marker moves more? Then show the boxplot on the next slide."
 - command: file.inspect
   params: {}

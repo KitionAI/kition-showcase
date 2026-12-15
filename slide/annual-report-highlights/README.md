@@ -12,7 +12,7 @@ A "year at a glance" spread in a serif face, with four headline figures between 
 | Document | [annual-report-highlights.pptx](annual-report-highlights.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.format.character`, `slide.design.themes` |
-| Built by | `kition-slide`: 69 commands in 140 ms |
+| Built by | `kition-slide`: 69 commands in 261 ms |
 
 ## About
 
@@ -23,7 +23,8 @@ colour comes from the theme's first accent.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.c.shape.kind`: `{"kind":"column","dataLabels":true,"gridlines":false}`
+- `results.c.shape.kind`: `"chart"`
+- `results.c.shape.chart`: `{"kind":"column","labels":{"value":true},"axes":{"count":2,"none":{"majorGridlines":{"exists":true}}}}`
 - `results.slide.shapes`: `{"any":{"text":{"matches":"^\\$182M"}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -37,8 +38,10 @@ colour comes from the theme's first accent.
 - command: theme.colors
   params:
     colors:
-      accent1: "#2f5d50"
-      accent2: "#c08a3e"
+      accent1:
+        rgb: "#2F5D50"
+      accent2:
+        rgb: "#C08A3E"
 - command: theme.fonts
   params:
     major: Lora
@@ -46,53 +49,54 @@ colour comes from the theme's first accent.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f6f1e7"
+    color:
+      rgb: "#F6F1E7"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 34
-      - 500
-      - 22
+    frame:
+      x: 56
+      y: 34
+      width: 500
+      height: 22
     text: ALDER & FINCH OUTDOOR CO.  ·  ANNUAL REPORT 2026
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 11
+    fontSize: 11
 - command: format.spacing
   params:
     ids:
       - $eyebrow.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#75562a"
+    color:
+      rgb: "#75562A"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 58
-      - 700
-      - 56
+    frame:
+      x: 56
+      y: 58
+      width: 700
+      height: 56
     text: The year at a glance
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 36
+    fontSize: 36
 - command: format.bold
   params:
     ids:
@@ -101,7 +105,8 @@ colour comes from the theme's first accent.
   params:
     ids:
       - $title.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: shape.freeform
   params:
     points:
@@ -147,7 +152,8 @@ colour comes from the theme's first accent.
     ids:
       - $r1.id
       - $r2.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
     width: 0.75
 - command: shape.line
   params:
@@ -155,48 +161,49 @@ colour comes from the theme's first accent.
       - $v1.id
       - $v2.id
       - $v3.id
-    color: "#cbbf9f"
+    color:
+      rgb: "#CBBF9F"
     width: 0.75
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 140
-      - 208
-      - 100
+    frame:
+      x: 56
+      y: 140
+      width: 208
+      height: 100
     text: |-
       $$182M
       Net revenue, up 14%
   as: k1
 - command: textBox.insert
   params:
-    rect:
-      - 280
-      - 140
-      - 200
-      - 100
+    frame:
+      x: 280
+      y: 140
+      width: 200
+      height: 100
     text: |-
       64
       Stores, nine opened this year
   as: k2
 - command: textBox.insert
   params:
-    rect:
-      - 488
-      - 140
-      - 200
-      - 100
+    frame:
+      x: 488
+      y: 140
+      width: 200
+      height: 100
     text: |-
       1.3M
       Members in the repair club
   as: k3
 - command: textBox.insert
   params:
-    rect:
-      - 696
-      - 140
-      - 208
-      - 100
+    frame:
+      x: 696
+      y: 140
+      width: 208
+      height: 100
     text: |-
       −22%
       Carbon per product sold
@@ -208,7 +215,7 @@ colour comes from the theme's first accent.
       - $k2.id
       - $k3.id
       - $k4.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
@@ -216,7 +223,8 @@ colour comes from the theme's first accent.
       - $k2.id
       - $k3.id
       - $k4.id
-    color: "#4b5a52"
+    color:
+      rgb: "#4B5A52"
 - command: text.edit
   params:
     id: $k1.id
@@ -230,13 +238,14 @@ colour comes from the theme's first accent.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 40
+    fontSize: 40
 - command: format.color
   params:
-    color: "#2f5d50"
+    color:
+      rgb: "#2F5D50"
 - command: text.edit
   params:
     id: $k2.id
@@ -250,13 +259,14 @@ colour comes from the theme's first accent.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 40
+    fontSize: 40
 - command: format.color
   params:
-    color: "#2f5d50"
+    color:
+      rgb: "#2F5D50"
 - command: text.edit
   params:
     id: $k3.id
@@ -270,13 +280,14 @@ colour comes from the theme's first accent.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 40
+    fontSize: 40
 - command: format.color
   params:
-    color: "#2f5d50"
+    color:
+      rgb: "#2F5D50"
 - command: text.edit
   params:
     id: $k4.id
@@ -290,34 +301,35 @@ colour comes from the theme's first accent.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 40
+    fontSize: 40
 - command: format.color
   params:
-    color: "#a8742b"
+    color:
+      rgb: "#A8742B"
 - command: text.exit
   params: {}
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 266
-      - 280
-      - 30
+    frame:
+      x: 56
+      y: 266
+      width: 280
+      height: 30
     text: Net revenue, $M
   as: ctitle
 - command: format.fontName
   params:
     ids:
       - $ctitle.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $ctitle.id
-    size: 16
+    fontSize: 16
 - command: format.bold
   params:
     ids:
@@ -326,15 +338,16 @@ colour comes from the theme's first accent.
   params:
     ids:
       - $ctitle.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: chart.insert
   params:
-    type: column
-    rect:
-      - 48
-      - 292
-      - 560
-      - 220
+    kind: column
+    frame:
+      x: 48
+      y: 292
+      width: 560
+      height: 220
     categories:
       - "2022"
       - "2023"
@@ -359,11 +372,11 @@ colour comes from the theme's first accent.
     gridlines: false
 - command: textBox.insert
   params:
-    rect:
-      - 648
-      - 270
-      - 256
-      - 240
+    frame:
+      x: 648
+      y: 270
+      width: 256
+      height: 240
     text: |-
       “We grew by fixing more than we sold: repairs and rentals were a fifth of revenue and the fastest-growing part of it.”
       Chair’s letter, page 4
@@ -372,12 +385,12 @@ colour comes from the theme's first accent.
   params:
     ids:
       - $quote.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $quote.id
-    size: 17
+    fontSize: 17
 - command: format.italic
   params:
     ids:
@@ -386,7 +399,8 @@ colour comes from the theme's first accent.
   params:
     ids:
       - $quote.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: format.paragraph
   params:
     ids:
@@ -409,13 +423,14 @@ colour comes from the theme's first accent.
     on: false
 - command: format.fontName
   params:
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
-    color: "#75562a"
+    color:
+      rgb: "#75562A"
 - command: text.exit
   params: {}
 - command: shape.inspect

@@ -9,10 +9,10 @@ A monthly e-commerce dashboard with four KPI tiles carrying freeform sparklines 
 
 | | |
 |---|---|
-| Document | [kpi-dashboard-sparklines.pptx](kpi-dashboard-sparklines.pptx) (33 KB) |
+| Document | [kpi-dashboard-sparklines.pptx](kpi-dashboard-sparklines.pptx) (34 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.charts.edit`, `slide.tables.edit`, `slide.drawing.objects`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 85 commands in 117 ms |
+| Built by | `kition-slide`: 85 commands in 246 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ Below, a clustered column chart compares channels with last year and a light tab
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.spark.shape.geom.kind`: `"custom"`
-- `results.slide.shapes`: `{"all":{"kind":{"oneOf":["shape","textBox","chart","table"]}},"any":{"kind":"table","table":{"rows":6,"cols":3}}}`
+- `results.spark.shape.geometry`: `{"preset":{"exists":false},"paths":{"min":1}}`
+- `results.slide.shapes`: `{"all":{"kind":{"oneOf":["shape","textBox","chart","table"]}},"any":{"kind":"table","table":{"rows":6,"columns":3}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -37,8 +37,10 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: theme.colors
   params:
     colors:
-      accent1: "#c7d2fe"
-      accent2: "#4f46e5"
+      accent1:
+        rgb: "#C7D2FE"
+      accent2:
+        rgb: "#4F46E5"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -46,29 +48,29 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: textBox.insert
   params:
-    rect:
-      - 32
-      - 28
-      - 600
-      - 40
+    frame:
+      x: 32
+      y: 28
+      width: 600
+      height: 40
     text: October trading dashboard
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 26
+    fontSize: 26
 - command: format.bold
   params:
     ids:
@@ -77,66 +79,68 @@ Below, a clustered column chart compares channels with last year and a light tab
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 32
-      - 64
-      - 600
-      - 24
+    frame:
+      x: 32
+      y: 64
+      width: 600
+      height: 24
     text: Online store · month to date vs September · sparklines show Jan to Oct
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 32
-      - 104
-      - 212
-      - 128
-    adj:
-      - 7000
+    frame:
+      x: 32
+      y: 104
+      width: 212
+      height: 128
+    adjust:
+      adj: 7000
   as: tile0
 - command: textBox.insert
   params:
-    rect:
-      - 42
-      - 114
-      - 140
-      - 22
+    frame:
+      x: 42
+      y: 114
+      width: 140
+      height: 22
     text: Revenue
   as: lab0
 - command: textBox.insert
   params:
-    rect:
-      - 42
-      - 136
-      - 190
-      - 44
+    frame:
+      x: 42
+      y: 136
+      width: 190
+      height: 44
     text: $$1.24M
   as: val0
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 168
-      - 118
-      - 62
-      - 20
+    frame:
+      x: 168
+      y: 118
+      width: 62
+      height: 20
     text: +8.2%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: dp0
 - command: shape.freeform
   params:
@@ -166,52 +170,52 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 224.5
-      - 184.5
-      - 7
-      - 7
+    frame:
+      x: 224.5
+      y: 184.5
+      width: 7
+      height: 7
   as: dot0
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 260
-      - 104
-      - 212
-      - 128
-    adj:
-      - 7000
+    frame:
+      x: 260
+      y: 104
+      width: 212
+      height: 128
+    adjust:
+      adj: 7000
   as: tile1
 - command: textBox.insert
   params:
-    rect:
-      - 270
-      - 114
-      - 140
-      - 22
+    frame:
+      x: 270
+      y: 114
+      width: 140
+      height: 22
     text: Orders
   as: lab1
 - command: textBox.insert
   params:
-    rect:
-      - 270
-      - 136
-      - 190
-      - 44
+    frame:
+      x: 270
+      y: 136
+      width: 190
+      height: 44
     text: 18,420
   as: val1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 396
-      - 118
-      - 62
-      - 20
+    frame:
+      x: 396
+      y: 118
+      width: 62
+      height: 20
     text: +5.1%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: dp1
 - command: shape.freeform
   params:
@@ -241,52 +245,52 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 452.5
-      - 184.5
-      - 7
-      - 7
+    frame:
+      x: 452.5
+      y: 184.5
+      width: 7
+      height: 7
   as: dot1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 488
-      - 104
-      - 212
-      - 128
-    adj:
-      - 7000
+    frame:
+      x: 488
+      y: 104
+      width: 212
+      height: 128
+    adjust:
+      adj: 7000
   as: tile2
 - command: textBox.insert
   params:
-    rect:
-      - 498
-      - 114
-      - 140
-      - 22
+    frame:
+      x: 498
+      y: 114
+      width: 140
+      height: 22
     text: Average order
   as: lab2
 - command: textBox.insert
   params:
-    rect:
-      - 498
-      - 136
-      - 190
-      - 44
+    frame:
+      x: 498
+      y: 136
+      width: 190
+      height: 44
     text: $$67.30
   as: val2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 624
-      - 118
-      - 62
-      - 20
+    frame:
+      x: 624
+      y: 118
+      width: 62
+      height: 20
     text: +2.9%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: dp2
 - command: shape.freeform
   params:
@@ -316,52 +320,52 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 680.5
-      - 184.5
-      - 7
-      - 7
+    frame:
+      x: 680.5
+      y: 184.5
+      width: 7
+      height: 7
   as: dot2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 716
-      - 104
-      - 212
-      - 128
-    adj:
-      - 7000
+    frame:
+      x: 716
+      y: 104
+      width: 212
+      height: 128
+    adjust:
+      adj: 7000
   as: tile3
 - command: textBox.insert
   params:
-    rect:
-      - 726
-      - 114
-      - 140
-      - 22
+    frame:
+      x: 726
+      y: 114
+      width: 140
+      height: 22
     text: Return rate
   as: lab3
 - command: textBox.insert
   params:
-    rect:
-      - 726
-      - 136
-      - 190
-      - 44
+    frame:
+      x: 726
+      y: 136
+      width: 190
+      height: 44
     text: 4.8%
   as: val3
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 852
-      - 118
-      - 62
-      - 20
+    frame:
+      x: 852
+      y: 118
+      width: 62
+      height: 20
     text: −0.6 pt
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: dp3
 - command: shape.freeform
   params:
@@ -391,11 +395,11 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 908.5
-      - 216.5
-      - 7
-      - 7
+    frame:
+      x: 908.5
+      y: 216.5
+      width: 7
+      height: 7
   as: dot3
 - command: shape.fill
   params:
@@ -404,7 +408,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $tile1.id
       - $tile2.id
       - $tile3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -429,10 +434,11 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $tile2.id
       - $tile3.id
     shadow:
-      color: "#94a3b8"
+      color:
+        rgb: "#94A3B8"
       blur: 14
-      dist: 3
-      dir: 90
+      distance: 3
+      angle: 90
 - command: format.fontSize
   params:
     ids:
@@ -440,7 +446,7 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $lab1.id
       - $lab2.id
       - $lab3.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
@@ -448,7 +454,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $lab1.id
       - $lab2.id
       - $lab3.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.fontSize
   params:
     ids:
@@ -456,7 +463,7 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $val1.id
       - $val2.id
       - $val3.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -475,7 +482,7 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $val1.id
       - $val2.id
       - $val3.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
     ids:
@@ -483,7 +490,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $val1.id
       - $val2.id
       - $val3.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: shape.fill
   params:
     ids:
@@ -491,7 +499,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $dp1.id
       - $dp2.id
       - $dp3.id
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: format.fontSize
   params:
     ids:
@@ -499,7 +508,7 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $dp1.id
       - $dp2.id
       - $dp3.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
@@ -507,8 +516,9 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $dp1.id
       - $dp2.id
       - $dp3.id
-    color: "#15803d"
-- command: format.margins
+    color:
+      rgb: "#15803D"
+- command: format.insets
   params:
     ids:
       - $dp0.id
@@ -526,7 +536,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $sp1.id
       - $sp2.id
       - $sp3.id
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
     width: 2
 - command: shape.fill
   params:
@@ -535,35 +546,37 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $dot1.id
       - $dot2.id
       - $dot3.id
-    color: "#4f46e5"
+    color:
+      rgb: "#4F46E5"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 32
-      - 250
-      - 440
-      - 262
-    adj:
-      - 4000
+    frame:
+      x: 32
+      y: 250
+      width: 440
+      height: 262
+    adjust:
+      adj: 4000
   as: card1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 488
-      - 250
-      - 440
-      - 262
-    adj:
-      - 4000
+    frame:
+      x: 488
+      y: 250
+      width: 440
+      height: 262
+    adjust:
+      adj: 4000
   as: card2
 - command: shape.fill
   params:
     ids:
       - $card1.id
       - $card2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -576,18 +589,19 @@ Below, a clustered column chart compares channels with last year and a light tab
       - $card1.id
       - $card2.id
     shadow:
-      color: "#94a3b8"
+      color:
+        rgb: "#94A3B8"
       blur: 14
-      dist: 3
-      dir: 90
+      distance: 3
+      angle: 90
 - command: chart.insert
   params:
-    type: column
-    rect:
-      - 44
-      - 258
-      - 416
-      - 246
+    kind: column
+    frame:
+      x: 44
+      y: 258
+      width: 416
+      height: 246
     categories:
       - Web
       - App
@@ -611,23 +625,23 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: chart.options
   params:
     id: $chart.id
-    legend: t
+    legend: top
     dataLabels: false
     gridlines: true
 - command: textBox.insert
   params:
-    rect:
-      - 504
-      - 262
-      - 400
-      - 26
+    frame:
+      x: 504
+      y: 262
+      width: 400
+      height: 26
     text: Top regions
   as: ttitle
 - command: format.fontSize
   params:
     ids:
       - $ttitle.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -636,16 +650,17 @@ Below, a clustered column chart compares channels with last year and a light tab
   params:
     ids:
       - $ttitle.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: table.insert
   params:
     rows: 6
-    cols: 3
-    rect:
-      - 504
-      - 294
-      - 408
-      - 204
+    columns: 3
+    frame:
+      x: 504
+      y: 294
+      width: 408
+      height: 204
     data:
       - - Region
         - Revenue
@@ -673,22 +688,24 @@ Below, a clustered column chart compares channels with last year and a light tab
 - command: table.cellFormat
   params:
     id: $tb.id
-    anchor: center
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
       - $tb.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $tb.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: table.border
   params:
     id: $tb.id
-    edges: insideH
-    color: "#e2e8f0"
+    edges: insideHorizontal
+    color:
+      rgb: "#E2E8F0"
     width: 1
     from:
       - 0
@@ -707,12 +724,13 @@ Below, a clustered column chart compares channels with last year and a light tab
       - 2
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: table.selectCells
   params:
     id: $tb.id
@@ -736,7 +754,8 @@ Below, a clustered column chart compares channels with last year and a light tab
       - 2
 - command: format.color
   params:
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: format.bold
   params: {}
 - command: table.selectCells
@@ -750,23 +769,24 @@ Below, a clustered column chart compares channels with last year and a light tab
       - 2
 - command: format.color
   params:
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: format.bold
   params: {}
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 0
+    column: 0
     width: 168
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 1
+    column: 1
     width: 120
 - command: table.columnWidth
   params:
     id: $tb.id
-    col: 2
+    column: 2
     width: 120
 - command: shape.inspect
   params:

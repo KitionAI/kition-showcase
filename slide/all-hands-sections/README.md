@@ -9,10 +9,10 @@ A team all-hands deck in the built-in Slate theme, organised in three sections w
 
 | | |
 |---|---|
-| Document | [all-hands-sections.pptx](all-hands-sections.pptx) (33 KB) |
+| Document | [all-hands-sections.pptx](all-hands-sections.pptx) (34 KB) |
 | Contents | 5 slides; 960 × 540 pt |
 | Features | `slide.slides.sections`, `slide.slides.manage`, `slide.design.themes` |
-| Built by | `kition-slide`: 76 commands in 145 ms |
+| Built by | `kition-slide`: 77 commands in 274 ms |
 
 ## About
 
@@ -25,16 +25,16 @@ turned on for every slide except the title.
 
 - `inspect.slides`: `{"count":5}`
 - `results.deck.theme`: `"Slate"`
-- `results.deck.sections`: `[{"name":"Opening","slides":1},{"name":"Shipped","slides":2},{"name":"Learned","slides":2}]`
-- `results.deck.slides.1.layout`: `"Section Header"`
-- `results.deck.slides.2.layout`: `"Two Content"`
-- `results.deck.slides.4.layout`: `"Comparison"`
+- `results.deck.sections`: `[{"name":"Opening","slides":{"count":1}},{"name":"Shipped","slides":{"count":2}},{"name":"Learned","slides":{"count":2}}]`
+- `results.deck.slides.1.layout`: `"sectionHeader"`
+- `results.deck.slides.2.layout`: `"twoContent"`
+- `results.deck.slides.4.layout`: `"comparison"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>76 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>77 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.set
@@ -70,7 +70,8 @@ turned on for every slide except the title.
   as: s1
 - command: slide.background
   params:
-    color: "#4338CA"
+    color:
+      rgb: "#4338CA"
 - command: text.set
   params:
     id: $s1.shapes.0.id
@@ -88,41 +89,43 @@ turned on for every slide except the title.
   params:
     ids:
       - $s1.shapes.0.id
-    size: 54
+    fontSize: 54
 - command: format.color
   params:
     ids:
       - $s1.shapes.0.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     ids:
       - $s1.shapes.1.id
-    color: "#c7d2fe"
+    color:
+      rgb: "#C7D2FE"
 - command: format.fontSize
   params:
     ids:
       - $s1.shapes.1.id
-    size: 18
+    fontSize: 18
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 20
-      - 380
-      - 300
+    frame:
+      x: 560
+      y: 20
+      width: 380
+      height: 300
     text: "01"
   as: n1
 - command: format.fontName
   params:
     ids:
       - $n1.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $n1.id
-    size: 220
+    fontSize: 220
 - command: format.bold
   params:
     ids:
@@ -136,7 +139,8 @@ turned on for every slide except the title.
   params:
     ids:
       - $n1.id
-    color: "#5b54d9"
+    color:
+      rgb: "#5B54D9"
 - command: arrange.sendToBack
   params:
     ids:
@@ -144,17 +148,18 @@ turned on for every slide except the title.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 65
-      - 120
-      - 64
-      - 6
+    frame:
+      x: 65
+      y: 120
+      width: 64
+      height: 6
   as: bar1
 - command: shape.fill
   params:
     ids:
       - $bar1.id
-    color: "#F59E0B"
+    color:
+      rgb: "#F59E0B"
 - command: shape.line
   params:
     ids:
@@ -199,7 +204,8 @@ turned on for every slide except the title.
   as: s3
 - command: slide.background
   params:
-    color: "#0F766E"
+    color:
+      rgb: "#0F766E"
 - command: text.set
   params:
     id: $s3.shapes.0.id
@@ -217,41 +223,43 @@ turned on for every slide except the title.
   params:
     ids:
       - $s3.shapes.0.id
-    size: 54
+    fontSize: 54
 - command: format.color
   params:
     ids:
       - $s3.shapes.0.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     ids:
       - $s3.shapes.1.id
-    color: "#ccfbf1"
+    color:
+      rgb: "#CCFBF1"
 - command: format.fontSize
   params:
     ids:
       - $s3.shapes.1.id
-    size: 18
+    fontSize: 18
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 20
-      - 380
-      - 300
+    frame:
+      x: 560
+      y: 20
+      width: 380
+      height: 300
     text: "02"
   as: n3
 - command: format.fontName
   params:
     ids:
       - $n3.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $n3.id
-    size: 220
+    fontSize: 220
 - command: format.bold
   params:
     ids:
@@ -265,7 +273,8 @@ turned on for every slide except the title.
   params:
     ids:
       - $n3.id
-    color: "#2a8a82"
+    color:
+      rgb: "#2A8A82"
 - command: arrange.sendToBack
   params:
     ids:
@@ -273,17 +282,18 @@ turned on for every slide except the title.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 65
-      - 120
-      - 64
-      - 6
+    frame:
+      x: 65
+      y: 120
+      width: 64
+      height: 6
   as: bar3
 - command: shape.fill
   params:
     ids:
       - $bar3.id
-    color: "#F59E0B"
+    color:
+      rgb: "#F59E0B"
 - command: shape.line
   params:
     ids:
@@ -331,24 +341,29 @@ turned on for every slide except the title.
   params:
     ids:
       - $s4.shapes.1.id
-    color: "#047857"
+    color:
+      rgb: "#047857"
 - command: format.color
   params:
     ids:
       - $s4.shapes.3.id
-    color: accent5
+    color:
+      theme: accent5
+- command: file.inspect
+  params: {}
+  as: order
 - command: section.add
   params:
     name: Opening
-    at: 0
+    slide: $order.slides.0.id
 - command: section.add
   params:
     name: Shipped
-    at: 1
+    slide: $order.slides.1.id
 - command: section.add
   params:
     name: Learned
-    at: 3
+    slide: $order.slides.3.id
 - command: slide.headerFooter
   params:
     slideNumber: true
@@ -365,7 +380,8 @@ turned on for every slide except the title.
     ids:
       - $f1.shapes.4.id
       - $f1.shapes.5.id
-    color: "#e0e7ff"
+    color:
+      rgb: "#E0E7FF"
     onSlide: 2
 - command: slide.inspect
   params:
@@ -376,7 +392,8 @@ turned on for every slide except the title.
     ids:
       - $f3.shapes.4.id
       - $f3.shapes.5.id
-    color: "#ccfbf1"
+    color:
+      rgb: "#CCFBF1"
     onSlide: 4
 - command: slide.inspect
   params:
@@ -387,7 +404,8 @@ turned on for every slide except the title.
     ids:
       - $f2.shapes.3.id
       - $f2.shapes.4.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
     onSlide: 3
 - command: slide.inspect
   params:
@@ -398,7 +416,8 @@ turned on for every slide except the title.
     ids:
       - $f4.shapes.5.id
       - $f4.shapes.6.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
     onSlide: 5
 - command: slide.go
   params:

@@ -12,8 +12,8 @@
   "commands": 58,
   "document": {
     "name": "study-habits-bullet-build.pptx",
-    "bytes": 28683,
-    "sha256": "853cf4df7c9709888bfb9c6b74463f4e7f4e78211d54b4f8657a453a6c3af44a"
+    "bytes": 28765,
+    "sha256": "203461bee3d46f311a4b48ce9b26b4c43fcbc63676a4cbbd88005243f4a7c33c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 70 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +38,11 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 4\", \"Rectangle 6\", \"Rectangle 7\", \"Rectangle 8\", \"Rectangle 9\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a389763ea1aa103e84b463de",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 82
+  "built_ms": 360
 }

@@ -12,8 +12,8 @@
   "commands": 101,
   "document": {
     "name": "water-cycle-lesson.pptx",
-    "bytes": 32278,
-    "sha256": "0091855874b750807b9e8f9250b835e6aa97f2b3f2c1e92f6aaf9e709192907c"
+    "bytes": 32409,
+    "sha256": "cf4d8dd680ccc86e88ea6204032c63798ca00f7fbe968d465290263ad1f11110"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 89 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +38,11 @@
       "message": "Slide 1. \"TextBox 1\", \"TextBox 3\", \"TextBox 5\", \"TextBox 6\", \"TextBox 9\", \"Rectangle 10\", \"Rectangle 11\", \"Rectangle 12\", \"Rectangle 13\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a4727167857ba8c020a94375",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 94
+  "built_ms": 586
 }

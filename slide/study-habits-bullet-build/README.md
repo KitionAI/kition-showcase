@@ -12,7 +12,7 @@ A study-skills slide whose four numbered points fly in one paragraph per click, 
 | Document | [study-habits-bullet-build.pptx](study-habits-bullet-build.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 58 commands in 82 ms |
+| Built by | `kition-slide`: 58 commands in 360 ms |
 
 ## About
 
@@ -24,8 +24,8 @@ order the animation pane shows. The title rises in with the slide.
 
 - `inspect.slides`: `{"count":1}`
 - `results.anims`: `{"count":2}`
-- `results.anims.0`: `{"effect":"rise","class":"entrance","start":"withPrevious"}`
-- `results.anims.1`: `{"effect":"fly","option":"r","start":"onClick","textBuild":"byParagraph","durationMs":600}`
+- `results.anims.0`: `{"effect":"rise","category":"entrance","start":"withPrevious"}`
+- `results.anims.1`: `{"effect":"fly","option":"right","start":"onClick","textBuild":"byParagraph","duration":600}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -41,24 +41,25 @@ order the animation pane shows. The title rises in with the slide.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fbf7f0"
+    color:
+      rgb: "#FBF7F0"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 330
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 330
+      height: 540
   as: band
 - command: shape.fill
   params:
     ids:
       - $band.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: shape.line
   params:
     ids:
@@ -66,18 +67,18 @@ order the animation pane shows. The title rises in with the slide.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 44
-      - 120
-      - 260
-      - 24
+    frame:
+      x: 44
+      y: 120
+      width: 260
+      height: 24
     text: STUDY SKILLS · WEEK 3
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -86,31 +87,32 @@ order the animation pane shows. The title rises in with the slide.
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: "#f4b860"
+    color:
+      rgb: "#F4B860"
 - command: textBox.insert
   params:
-    rect:
-      - 44
-      - 150
-      - 260
-      - 170
+    frame:
+      x: 44
+      y: 150
+      width: 260
+      height: 170
     text: Four habits that beat cramming
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 36
+    fontSize: 36
 - command: format.bold
   params:
     ids:
@@ -119,43 +121,45 @@ order the animation pane shows. The title rises in with the slide.
   params:
     ids:
       - $title.id
-    color: "#fbf7f0"
+    color:
+      rgb: "#FBF7F0"
 - command: format.lineSpacing
   params:
     ids:
       - $title.id
-    lines: 1.05
+    lineSpacing: 1.05
 - command: textBox.insert
   params:
-    rect:
-      - 44
-      - 340
-      - 250
-      - 80
+    frame:
+      x: 44
+      y: 340
+      width: 250
+      height: 80
     text: Each point appears on its own click, so the room reads along with you instead of ahead of you.
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#c9d6cf"
+    color:
+      rgb: "#C9D6CF"
 - command: format.lineSpacing
   params:
     ids:
       - $lede.id
-    lines: 1.2
+    lineSpacing: 1.2
 - command: textBox.insert
   params:
-    rect:
-      - 420
-      - 114
-      - 500
-      - 380
+    frame:
+      x: 420
+      y: 114
+      width: 500
+      height: 380
     text: "Space it out\vThree short sessions beat one long night.
 
       Test yourself\vClose the book and write what you remember.
@@ -168,12 +172,13 @@ order the animation pane shows. The title rises in with the slide.
   params:
     ids:
       - $points.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $points.id
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.numbering
   params:
     ids:
@@ -205,10 +210,11 @@ order the animation pane shows. The title rises in with the slide.
     on: true
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.color
   params:
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: text.select
   params:
     anchor:
@@ -222,10 +228,11 @@ order the animation pane shows. The title rises in with the slide.
     on: true
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.color
   params:
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: text.select
   params:
     anchor:
@@ -239,10 +246,11 @@ order the animation pane shows. The title rises in with the slide.
     on: true
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.color
   params:
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: text.select
   params:
     anchor:
@@ -256,50 +264,51 @@ order the animation pane shows. The title rises in with the slide.
     on: true
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.color
   params:
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 122
-      - 26
-      - 20
+    frame:
+      x: 380
+      y: 122
+      width: 26
+      height: 20
     text: "1"
   as: k1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 200
-      - 26
-      - 20
+    frame:
+      x: 380
+      y: 200
+      width: 26
+      height: 20
     text: "2"
   as: k2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 278
-      - 26
-      - 20
+    frame:
+      x: 380
+      y: 278
+      width: 26
+      height: 20
     text: "3"
   as: k3
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 356
-      - 26
-      - 20
+    frame:
+      x: 380
+      y: 356
+      width: 26
+      height: 20
     text: "4"
   as: k4
 - command: shape.fill
@@ -309,7 +318,8 @@ order the animation pane shows. The title rises in with the slide.
       - $k2.id
       - $k3.id
       - $k4.id
-    color: "#f4b860"
+    color:
+      rgb: "#F4B860"
 - command: shape.line
   params:
     ids:
@@ -318,7 +328,7 @@ order the animation pane shows. The title rises in with the slide.
       - $k3.id
       - $k4.id
     none: true
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $k1.id
@@ -336,7 +346,7 @@ order the animation pane shows. The title rises in with the slide.
       - $k2.id
       - $k3.id
       - $k4.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -351,7 +361,8 @@ order the animation pane shows. The title rises in with the slide.
       - $k2.id
       - $k3.id
       - $k4.id
-    color: "#1f3a33"
+    color:
+      rgb: "#1F3A33"
 - command: animation.add
   params:
     effect: rise
@@ -362,7 +373,7 @@ order the animation pane shows. The title rises in with the slide.
 - command: animation.add
   params:
     effect: fly
-    option: r
+    option: right
     ids:
       - $points.id
     start: onClick
@@ -372,8 +383,7 @@ order the animation pane shows. The title rises in with the slide.
     index: 1
     textBuild: byParagraph
 - command: animation.get
-  params:
-    slide: 0
+  params: {}
   as: anims
 ```
 

@@ -6,56 +6,56 @@ category: Business Reports
 tags: [smartart, pyramid, theme-colors, strategy]
 features: [slide.insert.objects, slide.design.themes, slide.shapes.edit]
 description: |
-  One `smartGraphic.insert` call makes the pyramid; `shape.setBounds` scales the whole group into the
+  One `smartGraphic.insert` call makes the pyramid; `shape.setFrame` scales the whole group into the
   left half of the slide, and its four levels take accents 1 to 4 of a custom indigo scheme, from
   darkest at the top to lightest at the base. The levels' labels are set in bold Lora through the
   child shape ids that `shape.inspect` reports. Each level has its explanation alongside.
 document: { name: strategy-pyramid.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, lora/Lora-Variable.ttf]
 steps:
-  - { command: theme.colors, params: { colors: { accent1: "#1e1b4b", accent2: "#312e81", accent3: "#4338ca", accent4: "#6366f1" } } }
+  - { command: theme.colors, params: { colors: { accent1: { rgb: "#1E1B4B" }, accent2: { rgb: "#312E81" }, accent3: { rgb: "#4338CA" }, accent4: { rgb: "#6366F1" } } } }
   - { command: theme.fonts, params: { major: Lora, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: slide.background, params: { color: "#f8f7fc" } }
-  - { command: textBox.insert, params: { rect: [48, 30, 860, 46], text: "2027 strategy on a page" }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Lora } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 30 } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: slide.background, params: { color: { rgb: "#F8F7FC" } } }
+  - { command: textBox.insert, params: { frame: { x: 48, y: 30, width: 860, height: 46 }, text: "2027 strategy on a page" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: Lora } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 30 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#1e1b4b" } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#1E1B4B" } } }
   - { command: smartGraphic.insert, params: { kind: pyramid, items: [Purpose, Strategy, Priorities, Initiatives] }, as: pyramid }
-  - { command: shape.setBounds, params: { ids: [$pyramid.id], x: 48, y: 104, w: 440, h: 392 } }
+  - { command: shape.setFrame, params: { frame: { x: 48, y: 104, width: 440, height: 392 }, ids: [$pyramid.id] } }
   - { command: shape.inspect, params: { id: $pyramid.id }, as: parts }
-  - { command: format.fontSize, params: { ids: [$parts.shape.kind.children.0.id, $parts.shape.kind.children.1.id, $parts.shape.kind.children.2.id, $parts.shape.kind.children.3.id], size: 19 } }
-  - { command: format.bold, params: { ids: [$parts.shape.kind.children.0.id, $parts.shape.kind.children.1.id, $parts.shape.kind.children.2.id, $parts.shape.kind.children.3.id] } }
-  - { command: format.fontName, params: { ids: [$parts.shape.kind.children.0.id, $parts.shape.kind.children.1.id, $parts.shape.kind.children.2.id, $parts.shape.kind.children.3.id], family: Lora } }
-  - { command: textBox.insert, params: { rect: [520, 112, 400, 84], text: "Make clean water affordable for every small town\nWhy we exist, and the test for every decision below." }, as: l1 }
-  - { command: textBox.insert, params: { rect: [520, 210, 400, 84], text: "Lead in modular plants for towns under 20,000\nWin on install time and running cost, not on scale." }, as: l2 }
-  - { command: textBox.insert, params: { rect: [520, 308, 400, 84], text: "Halve install time · Sell service · Two regions\nThe three things we fund first this year." }, as: l3 }
-  - { command: textBox.insert, params: { rect: [520, 406, 400, 84], text: "Skid units, remote monitoring, installer network\nTwelve projects with owners and quarterly milestones." }, as: l4 }
-  - { command: format.fontSize, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], size: 13 } }
-  - { command: format.color, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], color: "#6b7280" } }
-  - { command: format.anchor, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], anchor: middle } }
+  - { command: format.fontSize, params: { ids: [$parts.shape.children.0.id, $parts.shape.children.1.id, $parts.shape.children.2.id, $parts.shape.children.3.id], fontSize: 19 } }
+  - { command: format.bold, params: { ids: [$parts.shape.children.0.id, $parts.shape.children.1.id, $parts.shape.children.2.id, $parts.shape.children.3.id] } }
+  - { command: format.fontName, params: { ids: [$parts.shape.children.0.id, $parts.shape.children.1.id, $parts.shape.children.2.id, $parts.shape.children.3.id], fontFamily: Lora } }
+  - { command: textBox.insert, params: { frame: { x: 520, y: 112, width: 400, height: 84 }, text: "Make clean water affordable for every small town\nWhy we exist, and the test for every decision below." }, as: l1 }
+  - { command: textBox.insert, params: { frame: { x: 520, y: 210, width: 400, height: 84 }, text: "Lead in modular plants for towns under 20,000\nWin on install time and running cost, not on scale." }, as: l2 }
+  - { command: textBox.insert, params: { frame: { x: 520, y: 308, width: 400, height: 84 }, text: "Halve install time · Sell service · Two regions\nThe three things we fund first this year." }, as: l3 }
+  - { command: textBox.insert, params: { frame: { x: 520, y: 406, width: 400, height: 84 }, text: "Skid units, remote monitoring, installer network\nTwelve projects with owners and quarterly milestones." }, as: l4 }
+  - { command: format.fontSize, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$l1.id", "$l2.id", "$l3.id", "$l4.id"], color: { rgb: "#6B7280" } } }
+  - { command: format.verticalAlign, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], verticalAlign: center } }
   - { command: format.paragraph, params: { ids: [$l1.id, $l2.id, $l3.id, $l4.id], spaceAfter: 4 } }
   - { command: text.edit, params: { id: $l1.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 16 } }
+  - { command: format.fontSize, params: { fontSize: 16 } }
   - { command: format.bold, params: {} }
-  - { command: format.color, params: { color: "#1e1b4b" } }
+  - { command: format.color, params: { color: { rgb: "#1E1B4B" } } }
   - { command: text.edit, params: { id: $l2.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 16 } }
+  - { command: format.fontSize, params: { fontSize: 16 } }
   - { command: format.bold, params: {} }
-  - { command: format.color, params: { color: "#1e1b4b" } }
+  - { command: format.color, params: { color: { rgb: "#1E1B4B" } } }
   - { command: text.edit, params: { id: $l3.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 16 } }
+  - { command: format.fontSize, params: { fontSize: 16 } }
   - { command: format.bold, params: {} }
-  - { command: format.color, params: { color: "#1e1b4b" } }
+  - { command: format.color, params: { color: { rgb: "#1E1B4B" } } }
   - { command: text.edit, params: { id: $l4.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 16 } }
+  - { command: format.fontSize, params: { fontSize: 16 } }
   - { command: format.bold, params: {} }
-  - { command: format.color, params: { color: "#1e1b4b" } }
+  - { command: format.color, params: { color: { rgb: "#1E1B4B" } } }
   - { command: text.exit, params: {} }
   - { command: shape.inspect, params: { id: $pyramid.id }, as: group }
   - { command: slide.inspect, params: { index: 0 }, as: slide }
@@ -65,8 +65,8 @@ expected:
       slides: { count: 1 }
   - actual: results
     values:
-      group.box: { x: 48, y: 104, w: 440, h: 392 }
-      group.shape.kind.children: { count: 4, all: { geom: { name: trapezoid } } }
-      group.shape.kind.children.0.text.paragraphs.0.runs.0.props: { size: 19, bold: true }
+      group.shape.frame: { x: 48, y: 104, width: 440, height: 392 }
+      group.shape.children: { count: 4, all: { geometry: { preset: trapezoid } } }
+      group.shape.children.0.text.paragraphs.0.runs.0: { fontSize: 19, bold: true }
 diagnostics: []
 since: "2026-11-09"

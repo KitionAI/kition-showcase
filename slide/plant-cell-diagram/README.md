@@ -12,7 +12,7 @@ A labelled biology diagram of a plant cell drawn from shapes, with six callouts 
 | Document | [plant-cell-diagram.pptx](plant-cell-diagram.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.text.edit` |
-| Built by | `kition-slide`: 113 commands in 117 ms |
+| Built by | `kition-slide`: 113 commands in 344 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.cell.shapes`: `{"any":{"preset":"straightConnector1"},"all":{"kind":{"oneOf":["shape","textBox","connector"]}}}`
+- `results.cell.shapes`: `{"any":{"geometry":{"preset":"straightConnector1"}},"all":{"kind":{"oneOf":["shape","textBox","connector"]}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,24 +39,24 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f3f8f2"
+    color:
+      rgb: "#F3F8F2"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 30
-      - 500
-      - 22
+    frame:
+      x: 60
+      y: 30
+      width: 500
+      height: 22
     text: BIOLOGY  ·  CELLS AND ORGANISATION
   as: k
 - command: format.fontSize
   params:
     ids:
       - $k.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -65,31 +65,32 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $k.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $k.id
-    color: "#2f7d32"
+    color:
+      rgb: "#2F7D32"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 52
-      - 700
-      - 50
+    frame:
+      x: 60
+      y: 52
+      width: 700
+      height: 50
     text: Inside a plant cell
   as: t
 - command: format.fontName
   params:
     ids:
       - $t.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $t.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -98,26 +99,29 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $t.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 290
-      - 140
-      - 380
-      - 300
+    frame:
+      x: 290
+      y: 140
+      width: 380
+      height: 300
   as: wall
 - command: shape.fill
   params:
     ids:
       - $wall.id
-    color: "#cfe8c4"
+    color:
+      rgb: "#CFE8C4"
 - command: shape.line
   params:
     ids:
       - $wall.id
-    color: "#4d7c3a"
+    color:
+      rgb: "#4D7C3A"
     width: 4
 - command: shape.adjust
   params:
@@ -128,22 +132,24 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 302
-      - 152
-      - 356
-      - 276
+    frame:
+      x: 302
+      y: 152
+      width: 356
+      height: 276
   as: memb
 - command: shape.fill
   params:
     ids:
       - $memb.id
-    color: "#eaf6e3"
+    color:
+      rgb: "#EAF6E3"
 - command: shape.line
   params:
     ids:
       - $memb.id
-    color: "#8bbf73"
+    color:
+      rgb: "#8BBF73"
     width: 1.5
     dash: dash
 - command: shape.adjust
@@ -155,22 +161,24 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 420
-      - 190
-      - 190
-      - 200
+    frame:
+      x: 420
+      y: 190
+      width: 190
+      height: 200
   as: vac
 - command: shape.fill
   params:
     ids:
       - $vac.id
-    color: "#cfe6f5"
+    color:
+      rgb: "#CFE6F5"
 - command: shape.line
   params:
     ids:
       - $vac.id
-    color: "#6aa7cf"
+    color:
+      rgb: "#6AA7CF"
     width: 1.5
 - command: shape.adjust
   params:
@@ -181,11 +189,11 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 320
-      - 170
-      - 86
-      - 86
+    frame:
+      x: 320
+      y: 170
+      width: 86
+      height: 86
   as: nuc
 - command: shape.fill
   params:
@@ -193,31 +201,35 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $nuc.id
     gradient:
       stops:
-        - - 0
-          - "#d6b4f0"
-        - - 1
-          - "#9b6bc7"
-      kind: radial
+        - position: 0
+          color:
+            rgb: "#D6B4F0"
+        - position: 1
+          color:
+            rgb: "#9B6BC7"
+      path: circle
 - command: shape.line
   params:
     ids:
       - $nuc.id
-    color: "#6b46a1"
+    color:
+      rgb: "#6B46A1"
     width: 1.5
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 352
-      - 200
-      - 24
-      - 24
+    frame:
+      x: 352
+      y: 200
+      width: 24
+      height: 24
   as: nucl
 - command: shape.fill
   params:
     ids:
       - $nucl.id
-    color: "#5b3a8a"
+    color:
+      rgb: "#5B3A8A"
 - command: shape.line
   params:
     ids:
@@ -226,62 +238,62 @@ connector ending in a dot, so the leader lines follow if a part is moved.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 318
-      - 296
-      - 52
-      - 26
+    frame:
+      x: 318
+      y: 296
+      width: 52
+      height: 26
   as: ch0
 - command: shape.rotate
   params:
     ids:
       - $ch0.id
-    deg: -25
+    rotation: -25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 332
-      - 390
-      - 52
-      - 26
+    frame:
+      x: 332
+      y: 390
+      width: 52
+      height: 26
   as: ch1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 560
-      - 402
-      - 52
-      - 26
+    frame:
+      x: 560
+      y: 402
+      width: 52
+      height: 26
   as: ch2
 - command: shape.rotate
   params:
     ids:
       - $ch2.id
-    deg: -10
+    rotation: -10
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 620
-      - 240
-      - 52
-      - 26
+    frame:
+      x: 620
+      y: 240
+      width: 52
+      height: 26
   as: ch3
 - command: shape.rotate
   params:
     ids:
       - $ch3.id
-    deg: 70
+    rotation: 70
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 450
-      - 162
-      - 52
-      - 26
+    frame:
+      x: 450
+      y: 162
+      width: 52
+      height: 26
   as: ch4
 - command: shape.fill
   params:
@@ -293,10 +305,12 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $ch4.id
     gradient:
       stops:
-        - - 0
-          - "#7cc46a"
-        - - 1
-          - "#2f7d32"
+        - position: 0
+          color:
+            rgb: "#7CC46A"
+        - position: 1
+          color:
+            rgb: "#2F7D32"
       angle: 90
 - command: shape.line
   params:
@@ -306,52 +320,55 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $ch2.id
       - $ch3.id
       - $ch4.id
-    color: "#22571f"
+    color:
+      rgb: "#22571F"
     width: 1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 352
-      - 330
-      - 40
-      - 20
+    frame:
+      x: 352
+      y: 330
+      width: 40
+      height: 20
   as: mi0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 612
-      - 330
-      - 40
-      - 20
+    frame:
+      x: 612
+      y: 330
+      width: 40
+      height: 20
   as: mi1
 - command: shape.rotate
   params:
     ids:
       - $mi1.id
-    deg: -40
+    rotation: -40
 - command: shape.fill
   params:
     ids:
       - $mi0.id
       - $mi1.id
-    color: "#f4a259"
+    color:
+      rgb: "#F4A259"
 - command: shape.line
   params:
     ids:
       - $mi0.id
       - $mi1.id
-    color: "#b5651d"
+    color:
+      rgb: "#B5651D"
     width: 1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 60
-      - 266
-      - 190
-      - 48
+    frame:
+      x: 60
+      y: 266
+      width: 190
+      height: 48
     text: |-
       Cell wall
       Stiff cellulose layer outside
@@ -368,17 +385,18 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $wallLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 60
-      - 189
-      - 190
-      - 48
+    frame:
+      x: 60
+      y: 189
+      width: 190
+      height: 48
     text: |-
       Nucleus
       Holds the DNA and directs the cell
@@ -395,17 +413,18 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $nucLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 60
-      - 316
-      - 190
-      - 48
+    frame:
+      x: 60
+      y: 316
+      width: 190
+      height: 48
     text: |-
       Mitochondrion
       Releases energy from sugar
@@ -422,17 +441,18 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $mitLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 60
-      - 379
-      - 190
-      - 48
+    frame:
+      x: 60
+      y: 379
+      width: 190
+      height: 48
     text: |-
       Chloroplast
       Captures light to make sugar
@@ -449,17 +469,18 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $chlLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 710
-      - 266
-      - 190
-      - 48
+    frame:
+      x: 710
+      y: 266
+      width: 190
+      height: 48
     text: |-
       Vacuole
       Stores water and keeps the cell firm
@@ -476,17 +497,18 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $vacLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 710
-      - 376
-      - 190
-      - 48
+    frame:
+      x: 710
+      y: 376
+      width: 190
+      height: 48
     text: |-
       Cell membrane
       Controls what enters and leaves
@@ -503,7 +525,8 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $memLC.id
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
     width: 1
     tail: oval
 - command: shape.fill
@@ -535,7 +558,7 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $chlL.id
       - $vacL.id
       - $memL.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
@@ -545,8 +568,9 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $chlL.id
       - $vacL.id
       - $memL.id
-    color: "#3f5f53"
-- command: format.anchor
+    color:
+      rgb: "#3F5F53"
+- command: format.verticalAlign
   params:
     ids:
       - $wallL.id
@@ -555,8 +579,8 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - $chlL.id
       - $vacL.id
       - $memL.id
-    anchor: middle
-- command: format.margins
+    verticalAlign: center
+- command: format.insets
   params:
     ids:
       - $wallL.id
@@ -594,13 +618,14 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -616,13 +641,14 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -638,13 +664,14 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -660,13 +687,14 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -682,13 +710,14 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: text.edit
@@ -704,29 +733,30 @@ connector ending in a dot, so the leader lines follow if a part is moved.
       - 0
 - command: format.fontSize
   params:
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#14332a"
+    color:
+      rgb: "#14332A"
 - command: text.exit
   params: {}
 - command: textBox.insert
   params:
-    rect:
-      - 710
-      - 446
-      - 220
-      - 50
+    frame:
+      x: 710
+      y: 446
+      width: 220
+      height: 50
     text: Animal cells have no wall, no chloroplasts and only small vacuoles.
   as: note
 - command: format.fontSize
   params:
     ids:
       - $note.id
-    size: 11
+    fontSize: 11
 - command: format.italic
   params:
     ids:
@@ -735,7 +765,8 @@ connector ending in a dot, so the leader lines follow if a part is moved.
   params:
     ids:
       - $note.id
-    color: "#2f7d32"
+    color:
+      rgb: "#2F7D32"
 - command: slide.inspect
   params:
     index: 0

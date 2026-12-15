@@ -12,7 +12,7 @@ A classroom quiz question with four colour-coded answer tiles and a timer, follo
 | Document | [geography-pop-quiz.pptx](geography-pop-quiz.pptx) (34 KB) |
 | Contents | 2 slides; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit`, `slide.transitions.set` |
-| Built by | `kition-slide`: 172 commands in 158 ms |
+| Built by | `kition-slide`: 173 commands in 463 ms |
 
 ## About
 
@@ -23,16 +23,16 @@ in the notes of the reveal.
 ## Checks
 
 - `inspect.slides`: `{"count":2}`
-- `results.qa`: `{"count":8,"all":{"effect":"zoom","class":"entrance"}}`
+- `results.qa`: `{"count":8,"all":{"effect":"zoom","category":"entrance"}}`
 - `results.qa.0.start`: `"afterPrevious"`
 - `results.ra`: `{"count":1}`
-- `results.ra.0`: `{"effect":"pulse","class":"emphasis"}`
+- `results.ra.0`: `{"effect":"pulse","category":"emphasis"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>172 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>173 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.fonts
@@ -42,24 +42,24 @@ in the notes of the reveal.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fff7e8"
+    color:
+      rgb: "#FFF7E8"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 40
-      - 400
-      - 22
+    frame:
+      x: 60
+      y: 40
+      width: 400
+      height: 22
     text: GEOGRAPHY QUIZ  ·  QUESTION 3 OF 10
   as: k1
 - command: format.fontSize
   params:
     ids:
       - $k1.id
-    size: 12
+    fontSize: 12
     onSlide: 1
 - command: format.bold
   params:
@@ -70,43 +70,46 @@ in the notes of the reveal.
   params:
     ids:
       - $k1.id
-    pt: 1.5
+    spacing: 1.5
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $k1.id
-    color: "#5b4f80"
+    color:
+      rgb: "#5B4F80"
     onSlide: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 68
-      - 300
-      - 8
+    frame:
+      x: 60
+      y: 68
+      width: 300
+      height: 8
   as: pb1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 68
-      - 90
-      - 8
+    frame:
+      x: 60
+      y: 68
+      width: 90
+      height: 8
   as: pf1
 - command: shape.fill
   params:
     ids:
       - $pb1.id
-    color: "#ede4d3"
+    color:
+      rgb: "#EDE4D3"
     onSlide: 1
 - command: shape.fill
   params:
     ids:
       - $pf1.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
     onSlide: 1
 - command: shape.adjust
   params:
@@ -125,24 +128,24 @@ in the notes of the reveal.
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 96
-      - 700
-      - 110
+    frame:
+      x: 60
+      y: 96
+      width: 700
+      height: 110
     text: Which river is the longest in Africa?
   as: q1
 - command: format.fontName
   params:
     ids:
       - $q1.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     onSlide: 1
 - command: format.fontSize
   params:
     ids:
       - $q1.id
-    size: 40
+    fontSize: 40
     onSlide: 1
 - command: format.bold
   params:
@@ -153,36 +156,39 @@ in the notes of the reveal.
   params:
     ids:
       - $q1.id
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
     onSlide: 1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 800
-      - 52
-      - 100
-      - 100
+    frame:
+      x: 800
+      y: 52
+      width: 100
+      height: 100
     text: "20"
   as: timer
 - command: shape.fill
   params:
     ids:
       - $timer.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.line
   params:
     ids:
       - $timer.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
     width: 6
     onSlide: 1
 - command: format.fontSize
   params:
     ids:
       - $timer.id
-    size: 32
+    fontSize: 32
     onSlide: 1
 - command: format.bold
   params:
@@ -193,22 +199,23 @@ in the notes of the reveal.
   params:
     ids:
       - $timer.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 790
-      - 156
-      - 120
-      - 20
+    frame:
+      x: 790
+      y: 156
+      width: 120
+      height: 20
     text: seconds
   as: sec
 - command: format.fontSize
   params:
     ids:
       - $sec.id
-    size: 11
+    fontSize: 11
     onSlide: 1
 - command: format.align
   params:
@@ -220,62 +227,68 @@ in the notes of the reveal.
   params:
     ids:
       - $sec.id
-    color: "#5b4f80"
+    color:
+      rgb: "#5B4F80"
     onSlide: 1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 230
-      - 410
-      - 110
+    frame:
+      x: 60
+      y: 230
+      width: 410
+      height: 110
     text: Congo
   as: o1A
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 80
-      - 261
-      - 48
-      - 48
+    frame:
+      x: 80
+      y: 261
+      width: 48
+      height: 48
     text: A
   as: b1A
 - command: shape.fill
   params:
     ids:
       - $o1A.id
-    color: "#2563eb"
+    color:
+      rgb: "#2563EB"
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $o1A.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.fill
   params:
     ids:
       - $b1A.id
-    color: "#000000"
-    transparency: 0.75
+    color:
+      rgb: "#000000"
+    opacity: 0.25
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $b1A.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.effects
   params:
     ids:
       - $o1A.id
     shadow:
-      color: "#2563eb"
+      color:
+        rgb: "#2563EB"
       blur: 14
-      dist: 5
-      dir: 90
+      distance: 5
+      angle: 90
     onSlide: 1
 - command: shape.line
   params:
@@ -295,7 +308,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o1A.id
-    size: 28
+    fontSize: 28
     onSlide: 1
 - command: format.bold
   params:
@@ -306,14 +319,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b1A.id
-    size: 20
+    fontSize: 20
     onSlide: 1
 - command: format.bold
   params:
     ids:
       - $b1A.id
     onSlide: 1
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b1A.id
@@ -325,57 +338,62 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 490
-      - 230
-      - 410
-      - 110
+    frame:
+      x: 490
+      y: 230
+      width: 410
+      height: 110
     text: Niger
   as: o1B
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 510
-      - 261
-      - 48
-      - 48
+    frame:
+      x: 510
+      y: 261
+      width: 48
+      height: 48
     text: B
   as: b1B
 - command: shape.fill
   params:
     ids:
       - $o1B.id
-    color: "#db2777"
+    color:
+      rgb: "#DB2777"
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $o1B.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.fill
   params:
     ids:
       - $b1B.id
-    color: "#000000"
-    transparency: 0.75
+    color:
+      rgb: "#000000"
+    opacity: 0.25
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $b1B.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.effects
   params:
     ids:
       - $o1B.id
     shadow:
-      color: "#db2777"
+      color:
+        rgb: "#DB2777"
       blur: 14
-      dist: 5
-      dir: 90
+      distance: 5
+      angle: 90
     onSlide: 1
 - command: shape.line
   params:
@@ -395,7 +413,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o1B.id
-    size: 28
+    fontSize: 28
     onSlide: 1
 - command: format.bold
   params:
@@ -406,14 +424,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b1B.id
-    size: 20
+    fontSize: 20
     onSlide: 1
 - command: format.bold
   params:
     ids:
       - $b1B.id
     onSlide: 1
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b1B.id
@@ -425,57 +443,62 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 360
-      - 410
-      - 110
+    frame:
+      x: 60
+      y: 360
+      width: 410
+      height: 110
     text: Nile
   as: o1C
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 80
-      - 391
-      - 48
-      - 48
+    frame:
+      x: 80
+      y: 391
+      width: 48
+      height: 48
     text: C
   as: b1C
 - command: shape.fill
   params:
     ids:
       - $o1C.id
-    color: "#059669"
+    color:
+      rgb: "#059669"
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $o1C.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.fill
   params:
     ids:
       - $b1C.id
-    color: "#000000"
-    transparency: 0.75
+    color:
+      rgb: "#000000"
+    opacity: 0.25
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $b1C.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.effects
   params:
     ids:
       - $o1C.id
     shadow:
-      color: "#059669"
+      color:
+        rgb: "#059669"
       blur: 14
-      dist: 5
-      dir: 90
+      distance: 5
+      angle: 90
     onSlide: 1
 - command: shape.line
   params:
@@ -495,7 +518,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o1C.id
-    size: 28
+    fontSize: 28
     onSlide: 1
 - command: format.bold
   params:
@@ -506,14 +529,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b1C.id
-    size: 20
+    fontSize: 20
     onSlide: 1
 - command: format.bold
   params:
     ids:
       - $b1C.id
     onSlide: 1
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b1C.id
@@ -525,57 +548,62 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 490
-      - 360
-      - 410
-      - 110
+    frame:
+      x: 490
+      y: 360
+      width: 410
+      height: 110
     text: Zambezi
   as: o1D
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 510
-      - 391
-      - 48
-      - 48
+    frame:
+      x: 510
+      y: 391
+      width: 48
+      height: 48
     text: D
   as: b1D
 - command: shape.fill
   params:
     ids:
       - $o1D.id
-    color: "#d97706"
+    color:
+      rgb: "#D97706"
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $o1D.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.fill
   params:
     ids:
       - $b1D.id
-    color: "#000000"
-    transparency: 0.75
+    color:
+      rgb: "#000000"
+    opacity: 0.25
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $b1D.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 1
 - command: shape.effects
   params:
     ids:
       - $o1D.id
     shadow:
-      color: "#d97706"
+      color:
+        rgb: "#D97706"
       blur: 14
-      dist: 5
-      dir: 90
+      distance: 5
+      angle: 90
     onSlide: 1
 - command: shape.line
   params:
@@ -595,7 +623,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o1D.id
-    size: 28
+    fontSize: 28
     onSlide: 1
 - command: format.bold
   params:
@@ -606,14 +634,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b1D.id
-    size: 20
+    fontSize: 20
     onSlide: 1
 - command: format.bold
   params:
     ids:
       - $b1D.id
     onSlide: 1
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b1D.id
@@ -649,21 +677,22 @@ in the notes of the reveal.
     layout: blank
 - command: slide.background
   params:
-    color: "#fff7e8"
+    color:
+      rgb: "#FFF7E8"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 40
-      - 400
-      - 22
+    frame:
+      x: 60
+      y: 40
+      width: 400
+      height: 22
     text: GEOGRAPHY QUIZ  ·  QUESTION 3 OF 10
   as: k2
 - command: format.fontSize
   params:
     ids:
       - $k2.id
-    size: 12
+    fontSize: 12
     onSlide: 2
 - command: format.bold
   params:
@@ -674,43 +703,46 @@ in the notes of the reveal.
   params:
     ids:
       - $k2.id
-    pt: 1.5
+    spacing: 1.5
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $k2.id
-    color: "#5b4f80"
+    color:
+      rgb: "#5B4F80"
     onSlide: 2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 68
-      - 300
-      - 8
+    frame:
+      x: 60
+      y: 68
+      width: 300
+      height: 8
   as: pb2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 68
-      - 90
-      - 8
+    frame:
+      x: 60
+      y: 68
+      width: 90
+      height: 8
   as: pf2
 - command: shape.fill
   params:
     ids:
       - $pb2.id
-    color: "#ede4d3"
+    color:
+      rgb: "#EDE4D3"
     onSlide: 2
 - command: shape.fill
   params:
     ids:
       - $pf2.id
-    color: "#7c3aed"
+    color:
+      rgb: "#7C3AED"
     onSlide: 2
 - command: shape.adjust
   params:
@@ -729,24 +761,24 @@ in the notes of the reveal.
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 96
-      - 700
-      - 110
+    frame:
+      x: 60
+      y: 96
+      width: 700
+      height: 110
     text: Which river is the longest in Africa?
   as: q2
 - command: format.fontName
   params:
     ids:
       - $q2.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $q2.id
-    size: 40
+    fontSize: 40
     onSlide: 2
 - command: format.bold
   params:
@@ -757,51 +789,56 @@ in the notes of the reveal.
   params:
     ids:
       - $q2.id
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
     onSlide: 2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 230
-      - 410
-      - 110
+    frame:
+      x: 60
+      y: 230
+      width: 410
+      height: 110
     text: Congo
   as: o2A
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 80
-      - 261
-      - 48
-      - 48
+    frame:
+      x: 80
+      y: 261
+      width: 48
+      height: 48
     text: A
   as: b2A
 - command: shape.fill
   params:
     ids:
       - $o2A.id
-    color: "#ece6da"
+    color:
+      rgb: "#ECE6DA"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $o2A.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.fill
   params:
     ids:
       - $b2A.id
-    color: "#ddd5c6"
+    color:
+      rgb: "#DDD5C6"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $b2A.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.line
   params:
@@ -821,7 +858,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o2A.id
-    size: 28
+    fontSize: 28
     onSlide: 2
 - command: format.bold
   params:
@@ -832,14 +869,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b2A.id
-    size: 20
+    fontSize: 20
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $b2A.id
     onSlide: 2
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b2A.id
@@ -851,46 +888,50 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 490
-      - 230
-      - 410
-      - 110
+    frame:
+      x: 490
+      y: 230
+      width: 410
+      height: 110
     text: Niger
   as: o2B
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 510
-      - 261
-      - 48
-      - 48
+    frame:
+      x: 510
+      y: 261
+      width: 48
+      height: 48
     text: B
   as: b2B
 - command: shape.fill
   params:
     ids:
       - $o2B.id
-    color: "#ece6da"
+    color:
+      rgb: "#ECE6DA"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $o2B.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.fill
   params:
     ids:
       - $b2B.id
-    color: "#ddd5c6"
+    color:
+      rgb: "#DDD5C6"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $b2B.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.line
   params:
@@ -910,7 +951,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o2B.id
-    size: 28
+    fontSize: 28
     onSlide: 2
 - command: format.bold
   params:
@@ -921,14 +962,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b2B.id
-    size: 20
+    fontSize: 20
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $b2B.id
     onSlide: 2
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b2B.id
@@ -940,57 +981,62 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 60
-      - 360
-      - 410
-      - 110
+    frame:
+      x: 60
+      y: 360
+      width: 410
+      height: 110
     text: Nile
   as: o2C
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 80
-      - 391
-      - 48
-      - 48
+    frame:
+      x: 80
+      y: 391
+      width: 48
+      height: 48
     text: C
   as: b2C
 - command: shape.fill
   params:
     ids:
       - $o2C.id
-    color: "#059669"
+    color:
+      rgb: "#059669"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $o2C.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 2
 - command: shape.fill
   params:
     ids:
       - $b2C.id
-    color: "#000000"
-    transparency: 0.75
+    color:
+      rgb: "#000000"
+    opacity: 0.25
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $b2C.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 2
 - command: shape.effects
   params:
     ids:
       - $o2C.id
     shadow:
-      color: "#059669"
+      color:
+        rgb: "#059669"
       blur: 14
-      dist: 5
-      dir: 90
+      distance: 5
+      angle: 90
     onSlide: 2
 - command: shape.line
   params:
@@ -1010,7 +1056,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o2C.id
-    size: 28
+    fontSize: 28
     onSlide: 2
 - command: format.bold
   params:
@@ -1021,14 +1067,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b2C.id
-    size: 20
+    fontSize: 20
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $b2C.id
     onSlide: 2
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b2C.id
@@ -1040,18 +1086,19 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 412
-      - 391
-      - 48
-      - 48
+    frame:
+      x: 412
+      y: 391
+      width: 48
+      height: 48
     text: ✓
   as: tick
 - command: shape.fill
   params:
     ids:
       - $tick.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     onSlide: 2
 - command: shape.line
   params:
@@ -1063,20 +1110,21 @@ in the notes of the reveal.
   params:
     ids:
       - $tick.id
-    color: "#059669"
+    color:
+      rgb: "#059669"
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $tick.id
-    size: 22
+    fontSize: 22
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $tick.id
     onSlide: 2
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $tick.id
@@ -1088,46 +1136,50 @@ in the notes of the reveal.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 490
-      - 360
-      - 410
-      - 110
+    frame:
+      x: 490
+      y: 360
+      width: 410
+      height: 110
     text: Zambezi
   as: o2D
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 510
-      - 391
-      - 48
-      - 48
+    frame:
+      x: 510
+      y: 391
+      width: 48
+      height: 48
     text: D
   as: b2D
 - command: shape.fill
   params:
     ids:
       - $o2D.id
-    color: "#ece6da"
+    color:
+      rgb: "#ECE6DA"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $o2D.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.fill
   params:
     ids:
       - $b2D.id
-    color: "#ddd5c6"
+    color:
+      rgb: "#DDD5C6"
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $b2D.id
-    color: "#a39b8b"
+    color:
+      rgb: "#A39B8B"
     onSlide: 2
 - command: shape.line
   params:
@@ -1147,7 +1199,7 @@ in the notes of the reveal.
   params:
     ids:
       - $o2D.id
-    size: 28
+    fontSize: 28
     onSlide: 2
 - command: format.bold
   params:
@@ -1158,14 +1210,14 @@ in the notes of the reveal.
   params:
     ids:
       - $b2D.id
-    size: 20
+    fontSize: 20
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $b2D.id
     onSlide: 2
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $b2D.id
@@ -1183,32 +1235,36 @@ in the notes of the reveal.
   params:
     ids:
       - $q2.id
-    size: 30
+    fontSize: 30
     onSlide: 2
 - command: animation.add
   params:
     effect: pulse
-    class: emphasis
+    category: emphasis
     ids:
       - $o2C.id
     start: afterPrevious
     duration: 700
+- command: file.inspect
+  params: {}
+  as: order
 - command: transition.set
   params:
     kind: fade
     duration: 500
-    index: 1
+    ids:
+      - $order.slides.1.id
 - command: slide.notes
   params:
-    index: 1
+    id: $order.slides.1.id
     text: Most classes split between the Nile and the Congo. The Congo carries far more water, but the Nile is longer.
 - command: animation.get
   params:
-    slide: 0
+    id: $order.slides.0.id
   as: qa
 - command: animation.get
   params:
-    slide: 1
+    id: $order.slides.1.id
   as: ra
 ```
 

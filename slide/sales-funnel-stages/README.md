@@ -12,7 +12,7 @@ A four-stage acquisition funnel drawn as tapered freeform bands, with stage coun
 | Document | [sales-funnel-stages.pptx](sales-funnel-stages.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.drawing.objects`, `slide.shapes.edit`, `slide.text.edit` |
-| Built by | `kition-slide`: 70 commands in 65 ms |
+| Built by | `kition-slide`: 70 commands in 151 ms |
 
 ## About
 
@@ -36,21 +36,20 @@ pills with the conversion rate at each step, and the overall rate closes the sli
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 32
-      - 860
-      - 46
+    frame:
+      x: 48
+      y: 32
+      width: 860
+      height: 46
     text: "Q3 funnel: activation is where we win"
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -59,26 +58,28 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 76
-      - 860
-      - 24
+    frame:
+      x: 48
+      y: 76
+      width: 860
+      height: 24
     text: Self-serve signups, July to September · all channels
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: shape.freeform
   params:
     points:
@@ -96,7 +97,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $f0.id
-    color: "#312e81"
+    color:
+      rgb: "#312E81"
 - command: shape.line
   params:
     ids:
@@ -104,11 +106,11 @@ pills with the conversion rate at each step, and the overall rate closes the sli
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 150
-      - 138
-      - 300
-      - 64
+    frame:
+      x: 150
+      y: 138
+      width: 300
+      height: 64
     text: |-
       48,200
       Website visitors
@@ -117,7 +119,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $t0.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.freeform
   params:
     points:
@@ -135,7 +138,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $f1.id
-    color: "#4338ca"
+    color:
+      rgb: "#4338CA"
 - command: shape.line
   params:
     ids:
@@ -143,11 +147,11 @@ pills with the conversion rate at each step, and the overall rate closes the sli
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 150
-      - 230
-      - 300
-      - 64
+    frame:
+      x: 150
+      y: 230
+      width: 300
+      height: 64
     text: |-
       6,100
       Sign-ups
@@ -156,7 +160,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $t1.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.freeform
   params:
     points:
@@ -174,7 +179,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $f2.id
-    color: "#6366f1"
+    color:
+      rgb: "#6366F1"
 - command: shape.line
   params:
     ids:
@@ -182,11 +188,11 @@ pills with the conversion rate at each step, and the overall rate closes the sli
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 150
-      - 322
-      - 300
-      - 64
+    frame:
+      x: 150
+      y: 322
+      width: 300
+      height: 64
     text: |-
       2,900
       Activated
@@ -195,7 +201,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $t2.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.freeform
   params:
     points:
@@ -213,7 +220,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $f3.id
-    color: "#a5b4fc"
+    color:
+      rgb: "#A5B4FC"
 - command: shape.line
   params:
     ids:
@@ -221,11 +229,11 @@ pills with the conversion rate at each step, and the overall rate closes the sli
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 150
-      - 414
-      - 300
-      - 64
+    frame:
+      x: 150
+      y: 414
+      width: 300
+      height: 64
     text: |-
       820
       Paying customers
@@ -234,26 +242,27 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $t3.id
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 590
-      - 194
-      - 92
-      - 36
+    frame:
+      x: 590
+      y: 194
+      width: 92
+      height: 36
     text: 12.7%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: p0
 - command: textBox.insert
   params:
-    rect:
-      - 692
-      - 199
-      - 220
-      - 26
+    frame:
+      x: 692
+      y: 199
+      width: 220
+      height: 26
     text: visit to sign-up
   as: pl0
 - command: shape.freeform
@@ -267,22 +276,22 @@ pills with the conversion rate at each step, and the overall rate closes the sli
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 590
-      - 286
-      - 92
-      - 36
+    frame:
+      x: 590
+      y: 286
+      width: 92
+      height: 36
     text: 47.5%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: p1
 - command: textBox.insert
   params:
-    rect:
-      - 692
-      - 291
-      - 220
-      - 26
+    frame:
+      x: 692
+      y: 291
+      width: 220
+      height: 26
     text: sign-up to activation
   as: pl1
 - command: shape.freeform
@@ -296,22 +305,22 @@ pills with the conversion rate at each step, and the overall rate closes the sli
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 590
-      - 378
-      - 92
-      - 36
+    frame:
+      x: 590
+      y: 378
+      width: 92
+      height: 36
     text: 28.3%
-    adj:
-      - 50000
+    adjust:
+      adj: 50000
   as: p2
 - command: textBox.insert
   params:
-    rect:
-      - 692
-      - 383
-      - 220
-      - 26
+    frame:
+      x: 692
+      y: 383
+      width: 220
+      height: 26
     text: activation to paid
   as: pl2
 - command: shape.freeform
@@ -330,14 +339,14 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - $t2.id
       - $t3.id
     align: center
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $t0.id
       - $t1.id
       - $t2.id
       - $t3.id
-    anchor: middle
+    verticalAlign: center
 - command: format.fontSize
   params:
     ids:
@@ -345,7 +354,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - $t1.id
       - $t2.id
       - $t3.id
-    size: 12
+    fontSize: 12
 - command: text.edit
   params:
     id: $t0.id
@@ -359,7 +368,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - 0
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.bold
   params: {}
 - command: text.edit
@@ -375,7 +384,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - 0
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.bold
   params: {}
 - command: text.edit
@@ -391,7 +400,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - 0
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.bold
   params: {}
 - command: text.edit
@@ -407,7 +416,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - 0
 - command: format.fontSize
   params:
-    size: 24
+    fontSize: 24
 - command: format.bold
   params: {}
 - command: text.exit
@@ -418,7 +427,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - $p0.id
       - $p1.id
       - $p2.id
-    color: "#fef3c7"
+    color:
+      rgb: "#FEF3C7"
 - command: shape.line
   params:
     ids:
@@ -432,7 +442,7 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - $p0.id
       - $p1.id
       - $p2.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -445,44 +455,47 @@ pills with the conversion rate at each step, and the overall rate closes the sli
       - $p0.id
       - $p1.id
       - $p2.id
-    color: "#92400e"
+    color:
+      rgb: "#92400E"
 - command: format.fontSize
   params:
     ids:
       - $pl0.id
       - $pl1.id
       - $pl2.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $pl0.id
       - $pl1.id
       - $pl2.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: shape.line
   params:
     ids:
       - $lead0.id
       - $lead1.id
       - $lead2.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
     width: 1
     dash: dot
 - command: textBox.insert
   params:
-    rect:
-      - 590
-      - 440
-      - 330
-      - 60
+    frame:
+      x: 590
+      y: 440
+      width: 330
+      height: 60
     text: 1.7% of visitors became paying customers, up from 1.2% in Q2.
   as: total
 - command: format.fontSize
   params:
     ids:
       - $total.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -491,7 +504,8 @@ pills with the conversion rate at each step, and the overall rate closes the sli
   params:
     ids:
       - $total.id
-    color: "#312e81"
+    color:
+      rgb: "#312E81"
 - command: slide.inspect
   params:
     index: 0

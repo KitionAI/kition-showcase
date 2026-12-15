@@ -12,11 +12,11 @@ A four-level strategy pyramid from purpose down to initiatives, built as a Smart
 | Document | [strategy-pyramid.pptx](strategy-pyramid.pptx) (27 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.insert.objects`, `slide.design.themes`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 46 commands in 82 ms |
+| Built by | `kition-slide`: 46 commands in 215 ms |
 
 ## About
 
-One `smartGraphic.insert` call makes the pyramid; `shape.setBounds` scales the whole group into the
+One `smartGraphic.insert` call makes the pyramid; `shape.setFrame` scales the whole group into the
 left half of the slide, and its four levels take accents 1 to 4 of a custom indigo scheme, from
 darkest at the top to lightest at the base. The levels' labels are set in bold Lora through the
 child shape ids that `shape.inspect` reports. Each level has its explanation alongside.
@@ -24,9 +24,9 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.group.box`: `{"x":48,"y":104,"w":440,"h":392}`
-- `results.group.shape.kind.children`: `{"count":4,"all":{"geom":{"name":"trapezoid"}}}`
-- `results.group.shape.kind.children.0.text.paragraphs.0.runs.0.props`: `{"size":19,"bold":true}`
+- `results.group.shape.frame`: `{"x":48,"y":104,"width":440,"height":392}`
+- `results.group.shape.children`: `{"count":4,"all":{"geometry":{"preset":"trapezoid"}}}`
+- `results.group.shape.children.0.text.paragraphs.0.runs.0`: `{"fontSize":19,"bold":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -38,10 +38,14 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
 - command: theme.colors
   params:
     colors:
-      accent1: "#1e1b4b"
-      accent2: "#312e81"
-      accent3: "#4338ca"
-      accent4: "#6366f1"
+      accent1:
+        rgb: "#1E1B4B"
+      accent2:
+        rgb: "#312E81"
+      accent3:
+        rgb: "#4338CA"
+      accent4:
+        rgb: "#6366F1"
 - command: theme.fonts
   params:
     major: Lora
@@ -49,29 +53,29 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f8f7fc"
+    color:
+      rgb: "#F8F7FC"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 30
-      - 860
-      - 46
+    frame:
+      x: 48
+      y: 30
+      width: 860
+      height: 46
     text: 2027 strategy on a page
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -80,7 +84,8 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
   params:
     ids:
       - $title.id
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: smartGraphic.insert
   params:
     kind: pyramid
@@ -90,14 +95,15 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - Priorities
       - Initiatives
   as: pyramid
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 48
+      y: 104
+      width: 440
+      height: 392
     ids:
       - $pyramid.id
-    x: 48
-    y: 104
-    w: 440
-    h: 392
 - command: shape.inspect
   params:
     id: $pyramid.id
@@ -105,66 +111,66 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
 - command: format.fontSize
   params:
     ids:
-      - $parts.shape.kind.children.0.id
-      - $parts.shape.kind.children.1.id
-      - $parts.shape.kind.children.2.id
-      - $parts.shape.kind.children.3.id
-    size: 19
+      - $parts.shape.children.0.id
+      - $parts.shape.children.1.id
+      - $parts.shape.children.2.id
+      - $parts.shape.children.3.id
+    fontSize: 19
 - command: format.bold
   params:
     ids:
-      - $parts.shape.kind.children.0.id
-      - $parts.shape.kind.children.1.id
-      - $parts.shape.kind.children.2.id
-      - $parts.shape.kind.children.3.id
+      - $parts.shape.children.0.id
+      - $parts.shape.children.1.id
+      - $parts.shape.children.2.id
+      - $parts.shape.children.3.id
 - command: format.fontName
   params:
     ids:
-      - $parts.shape.kind.children.0.id
-      - $parts.shape.kind.children.1.id
-      - $parts.shape.kind.children.2.id
-      - $parts.shape.kind.children.3.id
-    family: Lora
+      - $parts.shape.children.0.id
+      - $parts.shape.children.1.id
+      - $parts.shape.children.2.id
+      - $parts.shape.children.3.id
+    fontFamily: Lora
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 112
-      - 400
-      - 84
+    frame:
+      x: 520
+      y: 112
+      width: 400
+      height: 84
     text: |-
       Make clean water affordable for every small town
       Why we exist, and the test for every decision below.
   as: l1
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 210
-      - 400
-      - 84
+    frame:
+      x: 520
+      y: 210
+      width: 400
+      height: 84
     text: |-
       Lead in modular plants for towns under 20,000
       Win on install time and running cost, not on scale.
   as: l2
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 308
-      - 400
-      - 84
+    frame:
+      x: 520
+      y: 308
+      width: 400
+      height: 84
     text: |-
       Halve install time · Sell service · Two regions
       The three things we fund first this year.
   as: l3
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 406
-      - 400
-      - 84
+    frame:
+      x: 520
+      y: 406
+      width: 400
+      height: 84
     text: |-
       Skid units, remote monitoring, installer network
       Twelve projects with owners and quarterly milestones.
@@ -176,7 +182,7 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - $l2.id
       - $l3.id
       - $l4.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
@@ -184,15 +190,16 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - $l2.id
       - $l3.id
       - $l4.id
-    color: "#6b7280"
-- command: format.anchor
+    color:
+      rgb: "#6B7280"
+- command: format.verticalAlign
   params:
     ids:
       - $l1.id
       - $l2.id
       - $l3.id
       - $l4.id
-    anchor: middle
+    verticalAlign: center
 - command: format.paragraph
   params:
     ids:
@@ -214,12 +221,13 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: text.edit
   params:
     id: $l2.id
@@ -233,12 +241,13 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: text.edit
   params:
     id: $l3.id
@@ -252,12 +261,13 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: text.edit
   params:
     id: $l4.id
@@ -271,12 +281,13 @@ child shape ids that `shape.inspect` reports. Each level has its explanation alo
       - 0
 - command: format.fontSize
   params:
-    size: 16
+    fontSize: 16
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#1e1b4b"
+    color:
+      rgb: "#1E1B4B"
 - command: text.exit
   params: {}
 - command: shape.inspect

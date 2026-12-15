@@ -12,8 +12,8 @@
   "commands": 70,
   "document": {
     "name": "sales-funnel-stages.pptx",
-    "bytes": 28458,
-    "sha256": "a971259bdc4cc4afd30937d1c6044670ab1e94fddaebb0fe8b3d2c6430077c46"
+    "bytes": 28616,
+    "sha256": "5e4646433dafee57abb841842510478f4ebb283975df51759ffec685cd4b49bf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 4\", \"TextBox 6\", \"TextBox 8\", \"TextBox 10\", \"TextBox 12\", \"TextBox 15\", \"TextBox 18\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a1ae7538bd52e733c442dced",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 65
+  "built_ms": 151
 }

@@ -12,8 +12,8 @@
   "commands": 38,
   "document": {
     "name": "survey-results-likert.pptx",
-    "bytes": 31911,
-    "sha256": "25137ac8307581d76f21ef4f8c5a312debe6f88d257c1c724c8358e4e641ed59"
+    "bytes": 31970,
+    "sha256": "af9942b347ed487d6b8263612c7b5a62cd0f1425418faa57c9b7cc0b54262952"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 2\", \"TextBox 6\", \"TextBox 7\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a3a57346b5b9d53a69ffdf31",
-        "path": "shape:273",
-        "slide": 1
+        "objectId": "shape:5cd45f78c30b799b8d90b22bb38eda84",
+        "part": "slide:257",
+        "path": "shape:5cd45f78c30b799b8d90b22bb38eda84"
       }
     }
   ],
-  "built_ms": 65
+  "built_ms": 394
 }

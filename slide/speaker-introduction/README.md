@@ -12,7 +12,7 @@ A speaker card for a conference session, with a monogram portrait ring, a short 
 | Document | [speaker-introduction.pptx](speaker-introduction.pptx) (31 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.slides.manage` |
-| Built by | `kition-slide`: 79 commands in 94 ms |
+| Built by | `kition-slide`: 79 commands in 443 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ host's introduction script is in the speaker notes, where the presenter view sho
 - `inspect.slides`: `{"count":1}`
 - `results.card.notes`: `{"matches":"^Please welcome Ines"}`
 - `results.card.transition`: `{"kind":"fade"}`
-- `results.card.shapes`: `{"any":{"preset":"ellipse","text":"IV"}}`
+- `results.card.shapes`: `{"any":{"geometry":{"preset":"ellipse"},"text":"IV"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -40,24 +40,25 @@ host's introduction script is in the speaker notes, where the presenter view sho
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fbf6ef"
+    color:
+      rgb: "#FBF6EF"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 380
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 380
+      height: 540
   as: panel
 - command: shape.fill
   params:
     ids:
       - $panel.id
-    color: "#f1e4d3"
+    color:
+      rgb: "#F1E4D3"
 - command: shape.line
   params:
     ids:
@@ -66,11 +67,11 @@ host's introduction script is in the speaker notes, where the presenter view sho
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 70
-      - 130
-      - 240
-      - 240
+    frame:
+      x: 70
+      y: 130
+      width: 240
+      height: 240
   as: ring
 - command: shape.fill
   params:
@@ -81,16 +82,17 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $ring.id
-    color: "#c2562f"
+    color:
+      rgb: "#C2562F"
     width: 2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 86
-      - 146
-      - 208
-      - 208
+    frame:
+      x: 86
+      y: 146
+      width: 208
+      height: 208
     text: IV
   as: portrait
 - command: shape.fill
@@ -99,10 +101,12 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - $portrait.id
     gradient:
       stops:
-        - - 0
-          - "#e07a4f"
-        - - 1
-          - "#7a2e1a"
+        - position: 0
+          color:
+            rgb: "#E07A4F"
+        - position: 1
+          color:
+            rgb: "#7A2E1A"
       angle: 135
 - command: shape.line
   params:
@@ -113,51 +117,54 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $portrait.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $portrait.id
-    size: 72
+    fontSize: 72
 - command: format.color
   params:
     ids:
       - $portrait.id
-    color: "#fff6ec"
+    color:
+      rgb: "#FFF6EC"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 262
-      - 148
-      - 30
-      - 30
+    frame:
+      x: 262
+      y: 148
+      width: 30
+      height: 30
   as: dot
 - command: shape.fill
   params:
     ids:
       - $dot.id
-    color: "#2f6f5e"
+    color:
+      rgb: "#2F6F5E"
 - command: shape.line
   params:
     ids:
       - $dot.id
-    color: "#f1e4d3"
+    color:
+      rgb: "#F1E4D3"
     width: 3
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 396
-      - 300
-      - 24
+    frame:
+      x: 40
+      y: 396
+      width: 300
+      height: 24
     text: "@ines.builds  ·  ines-varga.example"
   as: handle
 - command: format.fontSize
   params:
     ids:
       - $handle.id
-    size: 12
+    fontSize: 12
 - command: format.align
   params:
     ids:
@@ -167,21 +174,22 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $handle.id
-    color: "#7a5a43"
+    color:
+      rgb: "#7A5A43"
 - command: textBox.insert
   params:
-    rect:
-      - 430
-      - 70
-      - 460
-      - 22
+    frame:
+      x: 430
+      y: 70
+      width: 460
+      height: 22
     text: OUR NEXT SPEAKER
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -190,31 +198,32 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: "#7a2e1a"
+    color:
+      rgb: "#7A2E1A"
 - command: textBox.insert
   params:
-    rect:
-      - 430
-      - 96
-      - 480
-      - 60
+    frame:
+      x: 430
+      y: 96
+      width: 480
+      height: 60
     text: Ines Varga-Holm
   as: name
 - command: format.fontName
   params:
     ids:
       - $name.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $name.id
-    size: 42
+    fontSize: 42
 - command: format.bold
   params:
     ids:
@@ -223,58 +232,61 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $name.id
-    color: "#2b1d14"
+    color:
+      rgb: "#2B1D14"
 - command: textBox.insert
   params:
-    rect:
-      - 430
-      - 156
-      - 480
-      - 26
+    frame:
+      x: 430
+      y: 156
+      width: 480
+      height: 26
     text: Head of Research, Tidewater Labs
   as: role
 - command: format.fontSize
   params:
     ids:
       - $role.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $role.id
-    color: "#7a5a43"
+    color:
+      rgb: "#7A5A43"
 - command: textBox.insert
   params:
-    rect:
-      - 430
-      - 198
-      - 470
-      - 80
+    frame:
+      x: 430
+      y: 198
+      width: 470
+      height: 80
     text: Ines studies how small teams decide what to build next. She has spent twelve years running field research with farmers, nurses and night-shift workers.
   as: bio
 - command: format.fontSize
   params:
     ids:
       - $bio.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $bio.id
-    color: "#3d2c20"
+    color:
+      rgb: "#3D2C20"
 - command: format.lineSpacing
   params:
     ids:
       - $bio.id
-    lines: 1.25
+    lineSpacing: 1.25
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 430
-      - 292
-      - 146
-      - 62
+    frame:
+      x: 430
+      y: 292
+      width: 146
+      height: 62
     text: |-
       12 yrs
       field research
@@ -282,11 +294,11 @@ host's introduction script is in the speaker notes, where the presenter view sho
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 592
-      - 292
-      - 146
-      - 62
+    frame:
+      x: 592
+      y: 292
+      width: 146
+      height: 62
     text: |-
       3 books
       on research ops
@@ -294,11 +306,11 @@ host's introduction script is in the speaker notes, where the presenter view sho
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 754
-      - 292
-      - 146
-      - 62
+    frame:
+      x: 754
+      y: 292
+      width: 146
+      height: 62
     text: |-
       40+
       teams coached
@@ -309,14 +321,16 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - $f1.id
       - $f2.id
       - $f3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $f1.id
       - $f2.id
       - $f3.id
-    color: "#ead8c3"
+    color:
+      rgb: "#EAD8C3"
     width: 1
 - command: format.fontSize
   params:
@@ -324,14 +338,15 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - $f1.id
       - $f2.id
       - $f3.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $f1.id
       - $f2.id
       - $f3.id
-    color: "#7a5a43"
+    color:
+      rgb: "#7A5A43"
 - command: text.edit
   params:
     id: $f1.id
@@ -345,13 +360,14 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#c2562f"
+    color:
+      rgb: "#C2562F"
 - command: text.edit
   params:
     id: $f2.id
@@ -365,13 +381,14 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#c2562f"
+    color:
+      rgb: "#C2562F"
 - command: text.edit
   params:
     id: $f3.id
@@ -385,29 +402,31 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#c2562f"
+    color:
+      rgb: "#C2562F"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 430
-      - 380
-      - 470
-      - 100
+    frame:
+      x: 430
+      y: 380
+      width: 470
+      height: 100
   as: talk
 - command: shape.fill
   params:
     ids:
       - $talk.id
-    color: "#2f6f5e"
+    color:
+      rgb: "#2F6F5E"
 - command: shape.line
   params:
     ids:
@@ -415,11 +434,11 @@ host's introduction script is in the speaker notes, where the presenter view sho
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 452
-      - 394
-      - 430
-      - 74
+    frame:
+      x: 452
+      y: 394
+      width: 430
+      height: 74
     text: |-
       TALK  ·  14:20  ·  STUDIO B
       Listening at scale: research that ships
@@ -428,17 +447,18 @@ host's introduction script is in the speaker notes, where the presenter view sho
   params:
     ids:
       - $talkText.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $talkText.id
-    color: "#cfe5dc"
-- command: format.anchor
+    color:
+      rgb: "#CFE5DC"
+- command: format.verticalAlign
   params:
     ids:
       - $talkText.id
-    anchor: middle
+    verticalAlign: center
 - command: text.edit
   params:
     id: $talkText.id
@@ -452,26 +472,25 @@ host's introduction script is in the speaker notes, where the presenter view sho
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: text.exit
   params: {}
 - command: slide.notes
   params:
-    index: 0
     text: Please welcome Ines. Mention the night-shift study, then hand over the clicker; she will take questions at the end.
 - command: transition.set
   params:
     kind: fade
-    index: 0
 - command: slide.inspect
   params:
     index: 0

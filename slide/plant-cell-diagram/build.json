@@ -12,8 +12,8 @@
   "commands": 113,
   "document": {
     "name": "plant-cell-diagram.pptx",
-    "bytes": 29271,
-    "sha256": "4c9b2128a10bd7ff73703f33845af4c4906d95c2fe2c0fca5e66d4117aed551d"
+    "bytes": 29466,
+    "sha256": "1c703e8d65e0abcae69835f7973e8848cedeb779b3dff08e069ea05944f90b6a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,11 +30,11 @@
       "message": "Slide 1. \"TextBox 1\", \"Rectangle 15\", \"Rectangle 17\", \"Rectangle 19\", \"Rectangle 21\", \"Rectangle 23\", \"Rectangle 25\", \"TextBox 27\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a06376239b50c70c770fbdfc",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 117
+  "built_ms": 344
 }

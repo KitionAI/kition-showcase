@@ -12,7 +12,7 @@ A 2×2 positioning map for a home-care scheduling startup, with axis arrows, sha
 | Document | [competitive-landscape-matrix.pptx](competitive-landscape-matrix.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 73 commands in 96 ms |
+| Built by | `kition-slide`: 73 commands in 333 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ A narrow column on the right says what the map means.
 - `inspect.slides`: `{"count":1}`
 - `results.slide.shapes`: `{"count":25,"any":{"name":{"matches":"^Freeform"}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
-- `results.dot.shape.effects.glow.radius`: `12`
+- `results.dot.shape.effects.glow.size`: `12`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -41,24 +41,24 @@ A narrow column on the right says what the map means.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#fbfaf8"
+    color:
+      rgb: "#FBFAF8"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 36
-      - 600
-      - 22
+    frame:
+      x: 56
+      y: 36
+      width: 600
+      height: 22
     text: COMPETITIVE LANDSCAPE
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -67,31 +67,32 @@ A narrow column on the right says what the map means.
   params:
     ids:
       - $eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 56
-      - 60
-      - 860
-      - 50
+    frame:
+      x: 56
+      y: 60
+      width: 860
+      height: 50
     text: Nobody else automates care-worker matching
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -100,42 +101,43 @@ A narrow column on the right says what the map means.
   params:
     ids:
       - $title.id
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96
-      - 130
-      - 270
-      - 175
+    frame:
+      x: 96
+      y: 130
+      width: 270
+      height: 175
   as: q1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 370
-      - 130
-      - 270
-      - 175
+    frame:
+      x: 370
+      y: 130
+      width: 270
+      height: 175
   as: q2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96
-      - 309
-      - 270
-      - 175
+    frame:
+      x: 96
+      y: 309
+      width: 270
+      height: 175
   as: q3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 370
-      - 309
-      - 270
-      - 175
+    frame:
+      x: 370
+      y: 309
+      width: 270
+      height: 175
   as: q4
 - command: shape.fill
   params:
@@ -143,12 +145,14 @@ A narrow column on the right says what the map means.
       - $q1.id
       - $q3.id
       - $q4.id
-    color: "#f1efeb"
+    color:
+      rgb: "#F1EFEB"
 - command: shape.fill
   params:
     ids:
       - $q2.id
-    color: "#ffe4e6"
+    color:
+      rgb: "#FFE4E6"
 - command: shape.line
   params:
     ids:
@@ -178,34 +182,35 @@ A narrow column on the right says what the map means.
     ids:
       - $xaxis.id
       - $yaxis.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
     width: 1.5
     tail: triangle
 - command: textBox.insert
   params:
-    rect:
-      - 470
-      - 486
-      - 190
-      - 20
+    frame:
+      x: 470
+      y: 486
+      width: 190
+      height: 20
     text: Built for home care →
   as: xl
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 486
-      - 190
-      - 20
+    frame:
+      x: 80
+      y: 486
+      width: 190
+      height: 20
     text: ← Generic workforce tools
   as: xl2
 - command: textBox.insert
   params:
-    rect:
-      - 376
-      - 112
-      - 180
-      - 20
+    frame:
+      x: 376
+      y: 112
+      width: 180
+      height: 20
     text: ↑ Automated matching
   as: yl
 - command: format.fontSize
@@ -214,14 +219,15 @@ A narrow column on the right says what the map means.
       - $xl.id
       - $xl2.id
       - $yl.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $xl.id
       - $xl2.id
       - $yl.id
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.align
   params:
     ids:
@@ -230,47 +236,47 @@ A narrow column on the right says what the map means.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 150
-      - 420
-      - 16
-      - 16
+    frame:
+      x: 150
+      y: 420
+      width: 16
+      height: 16
   as: d1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 250
-      - 196
-      - 16
-      - 16
+    frame:
+      x: 250
+      y: 196
+      width: 16
+      height: 16
   as: d2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 440
-      - 410
-      - 16
-      - 16
+    frame:
+      x: 440
+      y: 410
+      width: 16
+      height: 16
   as: d3
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 520
-      - 350
-      - 16
-      - 16
+    frame:
+      x: 520
+      y: 350
+      width: 16
+      height: 16
   as: d4
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 180
-      - 330
-      - 16
-      - 16
+    frame:
+      x: 180
+      y: 330
+      width: 16
+      height: 16
   as: d5
 - command: shape.fill
   params:
@@ -280,7 +286,8 @@ A narrow column on the right says what the map means.
       - $d3.id
       - $d4.id
       - $d5.id
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: shape.line
   params:
     ids:
@@ -292,47 +299,47 @@ A narrow column on the right says what the map means.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 170
-      - 416
-      - 150
-      - 24
+    frame:
+      x: 170
+      y: 416
+      width: 150
+      height: 24
     text: Spreadsheets
   as: l1
 - command: textBox.insert
   params:
-    rect:
-      - 270
-      - 192
-      - 150
-      - 24
+    frame:
+      x: 270
+      y: 192
+      width: 150
+      height: 24
     text: RosterHub
   as: l2
 - command: textBox.insert
   params:
-    rect:
-      - 460
-      - 406
-      - 150
-      - 24
+    frame:
+      x: 460
+      y: 406
+      width: 150
+      height: 24
     text: CareGrid
   as: l3
 - command: textBox.insert
   params:
-    rect:
-      - 540
-      - 346
-      - 100
-      - 24
+    frame:
+      x: 540
+      y: 346
+      width: 100
+      height: 24
     text: Visitly
   as: l4
 - command: textBox.insert
   params:
-    rect:
-      - 200
-      - 326
-      - 150
-      - 24
+    frame:
+      x: 200
+      y: 326
+      width: 150
+      height: 24
     text: ShiftPilot
   as: l5
 - command: format.fontSize
@@ -343,7 +350,7 @@ A narrow column on the right says what the map means.
       - $l3.id
       - $l4.id
       - $l5.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
@@ -352,53 +359,57 @@ A narrow column on the right says what the map means.
       - $l3.id
       - $l4.id
       - $l5.id
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 540
-      - 170
-      - 34
-      - 34
+    frame:
+      x: 540
+      y: 170
+      width: 34
+      height: 34
   as: us
 - command: shape.fill
   params:
     ids:
       - $us.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: shape.line
   params:
     ids:
       - $us.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 3
 - command: shape.effects
   params:
     ids:
       - $us.id
     glow:
-      color: "#fb7185"
-      radius: 12
+      color:
+        rgb: "#FB7185"
+      size: 12
 - command: textBox.insert
   params:
-    rect:
-      - 460
-      - 208
-      - 170
-      - 30
+    frame:
+      x: 460
+      y: 208
+      width: 170
+      height: 30
     text: Brightloop
   as: usl
 - command: format.fontName
   params:
     ids:
       - $usl.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $usl.id
-    size: 18
+    fontSize: 18
 - command: format.bold
   params:
     ids:
@@ -407,7 +418,8 @@ A narrow column on the right says what the map means.
   params:
     ids:
       - $usl.id
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: format.align
   params:
     ids:
@@ -416,17 +428,18 @@ A narrow column on the right says what the map means.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 690
-      - 134
-      - 3
-      - 340
+    frame:
+      x: 690
+      y: 134
+      width: 3
+      height: 340
   as: bar
 - command: shape.fill
   params:
     ids:
       - $bar.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: shape.line
   params:
     ids:
@@ -434,11 +447,11 @@ A narrow column on the right says what the map means.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 708
-      - 126
-      - 220
-      - 360
+    frame:
+      x: 708
+      y: 126
+      width: 220
+      height: 360
     text: |-
       Generic tools fill shifts, not visits
       They ignore travel time, client language and continuity of carer.
@@ -451,12 +464,13 @@ A narrow column on the right says what the map means.
   params:
     ids:
       - $notes.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $notes.id
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.paragraph
   params:
     ids:
@@ -478,7 +492,8 @@ A narrow column on the right says what the map means.
   params: {}
 - command: format.color
   params:
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: text.selectParagraph
   params:
     at:
@@ -488,7 +503,8 @@ A narrow column on the right says what the map means.
   params: {}
 - command: format.color
   params:
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: text.selectParagraph
   params:
     at:
@@ -498,7 +514,8 @@ A narrow column on the right says what the map means.
   params: {}
 - command: format.color
   params:
-    color: "#be123c"
+    color:
+      rgb: "#BE123C"
 - command: text.exit
   params: {}
 - command: shape.inspect

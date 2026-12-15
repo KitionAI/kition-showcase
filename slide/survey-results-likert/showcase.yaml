@@ -13,21 +13,21 @@ description: |
 document: { name: survey-results-likert.pptx, width: 960, height: 540 }
 fonts: [inter/Inter-Variable.ttf, bricolage-grotesque/BricolageGrotesque-Variable.ttf]
 steps:
-  - { command: theme.colors, params: { colors: { accent1: "#b91c1c", accent2: "#f87171", accent3: "#d4d4d8", accent4: "#60a5fa", accent5: "#1d4ed8" } } }
+  - { command: theme.colors, params: { colors: { accent1: { rgb: "#B91C1C" }, accent2: { rgb: "#F87171" }, accent3: { rgb: "#D4D4D8" }, accent4: { rgb: "#60A5FA" }, accent5: { rgb: "#1D4ED8" } } } }
   - { command: theme.fonts, params: { major: Bricolage Grotesque, minor: Inter } }
-  - { command: slide.layout, params: { layout: blank, index: 0 } }
-  - { command: textBox.insert, params: { rect: [40, 30, 880, 46], text: People know the goal; meetings get in the way }, as: title }
-  - { command: format.fontName, params: { ids: [$title.id], family: Bricolage Grotesque } }
-  - { command: format.fontSize, params: { ids: [$title.id], size: 28 } }
+  - { command: slide.layout, params: { layout: blank } }
+  - { command: textBox.insert, params: { frame: { x: 40, y: 30, width: 880, height: 46 }, text: "People know the goal; meetings get in the way" }, as: title }
+  - { command: format.fontName, params: { ids: [$title.id], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: [$title.id], fontSize: 28 } }
   - { command: format.bold, params: { ids: [$title.id] } }
-  - { command: format.color, params: { ids: [$title.id], color: "#18181b" } }
-  - { command: textBox.insert, params: { rect: [40, 72, 880, 24], text: "Autumn engagement survey · 412 responses, 86% of staff · share of answers per statement" }, as: lede }
-  - { command: format.fontSize, params: { ids: [$lede.id], size: 13 } }
-  - { command: format.color, params: { ids: [$lede.id], color: "#71717a" } }
+  - { command: format.color, params: { ids: ["$title.id"], color: { rgb: "#18181B" } } }
+  - { command: textBox.insert, params: { frame: { x: 40, y: 72, width: 880, height: 24 }, text: "Autumn engagement survey · 412 responses, 86% of staff · share of answers per statement" }, as: lede }
+  - { command: format.fontSize, params: { ids: [$lede.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$lede.id"], color: { rgb: "#71717A" } } }
   - command: chart.insert
     params:
-      type: percentBar
-      rect: [32, 108, 640, 410]
+      kind: percentBar
+      frame: { x: 32, y: 108, width: 640, height: 410 }
       categories:
         - Meetings are a good use of my time
         - I see a future for myself here
@@ -41,29 +41,29 @@ steps:
         - { name: Agree, values: [21, 33, 39, 40, 42] }
         - { name: Strongly agree, values: [7, 19, 31, 22, 38] }
     as: chart
-  - { command: chart.options, params: { id: $chart.id, title: null, legend: t, dataLabels: false, gridlines: true } }
-  - { command: shape.insert, params: { preset: roundRect, rect: [700, 120, 220, 170], adj: [7000] }, as: good }
-  - { command: shape.insert, params: { preset: roundRect, rect: [700, 306, 220, 170], adj: [7000] }, as: bad }
-  - { command: shape.fill, params: { ids: [$good.id], color: "#eff6ff" } }
-  - { command: shape.fill, params: { ids: [$bad.id], color: "#fef2f2" } }
+  - { command: chart.options, params: { id: $chart.id, title: null, legend: top, dataLabels: false, gridlines: true } }
+  - { command: shape.insert, params: { preset: roundRect, frame: { x: 700, y: 120, width: 220, height: 170 }, adjust: { adj: 7000 } }, as: good }
+  - { command: shape.insert, params: { preset: roundRect, frame: { x: 700, y: 306, width: 220, height: 170 }, adjust: { adj: 7000 } }, as: bad }
+  - { command: shape.fill, params: { ids: ["$good.id"], color: { rgb: "#EFF6FF" } } }
+  - { command: shape.fill, params: { ids: ["$bad.id"], color: { rgb: "#FEF2F2" } } }
   - { command: shape.line, params: { ids: [$good.id, $bad.id], none: true } }
-  - { command: textBox.insert, params: { rect: [716, 134, 190, 146], text: "80% agree\nthey know what is expected of them, up 6 points on spring." }, as: gt }
-  - { command: textBox.insert, params: { rect: [716, 320, 190, 146], text: "47% disagree\nthat meetings are a good use of time. Action: meeting-free Wednesdays." }, as: bt }
-  - { command: format.fontSize, params: { ids: [$gt.id, $bt.id], size: 13 } }
-  - { command: format.color, params: { ids: [$gt.id, $bt.id], color: "#3f3f46" } }
+  - { command: textBox.insert, params: { frame: { x: 716, y: 134, width: 190, height: 146 }, text: "80% agree\nthey know what is expected of them, up 6 points on spring." }, as: gt }
+  - { command: textBox.insert, params: { frame: { x: 716, y: 320, width: 190, height: 146 }, text: "47% disagree\nthat meetings are a good use of time. Action: meeting-free Wednesdays." }, as: bt }
+  - { command: format.fontSize, params: { ids: [$gt.id, $bt.id], fontSize: 13 } }
+  - { command: format.color, params: { ids: ["$gt.id", "$bt.id"], color: { rgb: "#3F3F46" } } }
   - { command: format.paragraph, params: { ids: [$gt.id, $bt.id], spaceAfter: 6, lineSpacing: 1.15 } }
   - { command: text.edit, params: { id: $gt.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 26 } }
+  - { command: format.fontSize, params: { fontSize: 26 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#1d4ed8" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#1D4ED8" } } }
   - { command: text.edit, params: { id: $bt.id, at: [0, 0] } }
   - { command: text.selectParagraph, params: { at: [0, 0] } }
-  - { command: format.fontSize, params: { size: 26 } }
+  - { command: format.fontSize, params: { fontSize: 26 } }
   - { command: format.bold, params: {} }
-  - { command: format.fontName, params: { family: Bricolage Grotesque } }
-  - { command: format.color, params: { color: "#b91c1c" } }
+  - { command: format.fontName, params: { fontFamily: "Bricolage Grotesque" } }
+  - { command: format.color, params: { color: { rgb: "#B91C1C" } } }
   - { command: text.exit, params: {} }
   - { command: shape.inspect, params: { id: $chart.id }, as: c }
   - { command: slide.inspect, params: { index: 0 }, as: slide }
@@ -73,8 +73,9 @@ expected:
       slides: { count: 1 }
   - actual: results
     values:
-      c.shape.kind: { kind: percentBar, series: { count: 5 }, categories: { count: 5 } }
-      c.shape.kind.series.4: { name: Strongly agree, values: [7, 19, 31, 22, 38] }
+      c.shape.kind: chart
+      c.shape.chart: { kind: bar, grouping: percentStacked, series: { count: 5 }, categories: { count: 5 } }
+      c.shape.chart.series.4: { name: Strongly agree, values: [7, 19, 31, 22, 38] }
       slide.design: { none: { code: design.low-contrast } }
 diagnostics: []
 since: "2026-11-09"

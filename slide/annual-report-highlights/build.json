@@ -12,8 +12,8 @@
   "commands": 69,
   "document": {
     "name": "annual-report-highlights.pptx",
-    "bytes": 31912,
-    "sha256": "e56fc4c9bd760b3c6c71a51cbbe0f72ac01ba0f8b91a1f5fd8a1dd1d3b921a5a"
+    "bytes": 32085,
+    "sha256": "6eb4734d4bf8ff10379695e053048e139523aa752695f0931fba45bc4df0784c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,7 +30,7 @@
       "message": "Slide 1 contains about 63 spaced words and 0 CJK characters. Move detail into notes or split the argument across two pages.",
       "severity": "info",
       "target": {
-        "slide": 1
+        "part": "slide:257"
       }
     },
     {
@@ -38,11 +38,11 @@
       "message": "Slide 1. \"TextBox 1\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\", \"TextBox 14\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a246369d0775aaa0ba9b00a29e01aa",
-        "path": "shape:272",
-        "slide": 1
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99"
       }
     }
   ],
-  "built_ms": 140
+  "built_ms": 261
 }

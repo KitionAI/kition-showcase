@@ -12,7 +12,7 @@ A history-class timeline of seven milestones in writing, from clay tablets to th
 | Document | [history-of-writing-timeline.pptx](history-of-writing-timeline.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.paragraph`, `slide.format.character` |
-| Built by | `kition-slide`: 209 commands in 175 ms |
+| Built by | `kition-slide`: 209 commands in 461 ms |
 
 ## About
 
@@ -39,24 +39,24 @@ region, explained by the legend under the title.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
 - command: textBox.insert
   params:
-    rect:
-      - 50
-      - 30
-      - 500
-      - 22
+    frame:
+      x: 50
+      y: 30
+      width: 500
+      height: 22
     text: WORLD HISTORY  ·  YEAR 8
   as: k
 - command: format.fontSize
   params:
     ids:
       - $k.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -65,31 +65,32 @@ region, explained by the legend under the title.
   params:
     ids:
       - $k.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $k.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: textBox.insert
   params:
-    rect:
-      - 50
-      - 52
-      - 620
-      - 50
+    frame:
+      x: 50
+      y: 52
+      width: 620
+      height: 50
     text: Five thousand years of writing
   as: t
 - command: format.fontName
   params:
     ids:
       - $t.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $t.id
-    size: 32
+    fontSize: 32
 - command: format.bold
   params:
     ids:
@@ -98,21 +99,23 @@ region, explained by the legend under the title.
   params:
     ids:
       - $t.id
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 556
-      - 104
-      - 9
-      - 9
+    frame:
+      x: 556
+      y: 104
+      width: 9
+      height: 9
   as: ld0
 - command: shape.fill
   params:
     ids:
       - $ld0.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.line
   params:
     ids:
@@ -120,37 +123,39 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 567
-      - 98
-      - 102.8
-      - 20
+    frame:
+      x: 567
+      y: 98
+      width: 102.8
+      height: 20
     text: Southwest Asia
   as: lt0
 - command: format.fontSize
   params:
     ids:
       - $lt0.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $lt0.id
-    color: "#6b5d4f"
+    color:
+      rgb: "#6B5D4F"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 676.8
-      - 104
-      - 9
-      - 9
+    frame:
+      x: 676.8
+      y: 104
+      width: 9
+      height: 9
   as: ld1
 - command: shape.fill
   params:
     ids:
       - $ld1.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
@@ -158,37 +163,39 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 687.8
-      - 98
-      - 71.80000000000001
-      - 20
+    frame:
+      x: 687.8
+      y: 98
+      width: 71.80000000000001
+      height: 20
     text: East Asia
   as: lt1
 - command: format.fontSize
   params:
     ids:
       - $lt1.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $lt1.id
-    color: "#6b5d4f"
+    color:
+      rgb: "#6B5D4F"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 766.5999999999999
-      - 104
-      - 9
-      - 9
+    frame:
+      x: 766.5999999999999
+      y: 104
+      width: 9
+      height: 9
   as: ld2
 - command: shape.fill
   params:
     ids:
       - $ld2.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.line
   params:
     ids:
@@ -196,37 +203,39 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 777.5999999999999
-      - 98
-      - 96.60000000000001
-      - 20
+    frame:
+      x: 777.5999999999999
+      y: 98
+      width: 96.60000000000001
+      height: 20
     text: Mediterranean
   as: lt2
 - command: format.fontSize
   params:
     ids:
       - $lt2.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $lt2.id
-    color: "#6b5d4f"
+    color:
+      rgb: "#6B5D4F"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 881.1999999999999
-      - 104
-      - 9
-      - 9
+    frame:
+      x: 881.1999999999999
+      y: 104
+      width: 9
+      height: 9
   as: ld3
 - command: shape.fill
   params:
     ids:
       - $ld3.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
@@ -234,31 +243,32 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 892.1999999999999
-      - 98
-      - 53.2
-      - 20
+    frame:
+      x: 892.1999999999999
+      y: 98
+      width: 53.2
+      height: 20
     text: Europe
   as: lt3
 - command: format.fontSize
   params:
     ids:
       - $lt3.id
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     ids:
       - $lt3.id
-    color: "#6b5d4f"
+    color:
+      rgb: "#6B5D4F"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 50
-      - 320
-      - 860
-      - 4
+    frame:
+      x: 50
+      y: 320
+      width: 860
+      height: 4
   as: axis
 - command: shape.fill
   params:
@@ -266,10 +276,12 @@ region, explained by the legend under the title.
       - $axis.id
     gradient:
       stops:
-        - - 0
-          - "#d9c9ae"
-        - - 1
-          - "#8a7354"
+        - position: 0
+          color:
+            rgb: "#D9C9AE"
+        - position: 1
+          color:
+            rgb: "#8A7354"
       angle: 0
 - command: shape.line
   params:
@@ -279,22 +291,23 @@ region, explained by the legend under the title.
 - command: shape.insert
   params:
     preset: triangle
-    rect:
-      - 906
-      - 314
-      - 14
-      - 16
+    frame:
+      x: 906
+      y: 314
+      width: 14
+      height: 16
   as: head
 - command: shape.rotate
   params:
     ids:
       - $head.id
-    deg: 90
+    rotation: 90
 - command: shape.fill
   params:
     ids:
       - $head.id
-    color: "#8a7354"
+    color:
+      rgb: "#8A7354"
 - command: shape.line
   params:
     ids:
@@ -303,61 +316,65 @@ region, explained by the legend under the title.
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 100
-      - 274
-      - 0
-      - 48
+    frame:
+      x: 100
+      y: 274
+      width: 0
+      height: 48
   as: st0
 - command: shape.line
   params:
     ids:
       - $st0.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 92
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 92
+      y: 314
+      width: 16
+      height: 16
   as: d0
 - command: shape.fill
   params:
     ids:
       - $d0.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.line
   params:
     ids:
       - $d0.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 40
-      - 182
-      - 196
-      - 92
+    frame:
+      x: 40
+      y: 182
+      width: 196
+      height: 92
   as: c0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 40
-      - 182
-      - 4
-      - 92
+    frame:
+      x: 40
+      y: 182
+      width: 4
+      height: 92
   as: b0
 - command: shape.fill
   params:
     ids:
       - $b0.id
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: shape.line
   params:
     ids:
@@ -365,11 +382,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 52
-      - 190
-      - 178
-      - 78
+    frame:
+      x: 52
+      y: 190
+      width: 178
+      height: 78
     text: |-
       c. 3200 BCE
       Clay tablets
@@ -379,12 +396,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x0.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x0.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x0.id
@@ -401,10 +419,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -412,76 +431,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 226
-      - 322
-      - 0
-      - 48
+    frame:
+      x: 226
+      y: 322
+      width: 0
+      height: 48
   as: st1
 - command: shape.line
   params:
     ids:
       - $st1.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 218
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 218
+      y: 314
+      width: 16
+      height: 16
   as: d1
 - command: shape.fill
   params:
     ids:
       - $d1.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
       - $d1.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 128
-      - 370
-      - 196
-      - 92
+    frame:
+      x: 128
+      y: 370
+      width: 196
+      height: 92
   as: c1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 128
-      - 370
-      - 4
-      - 92
+    frame:
+      x: 128
+      y: 370
+      width: 4
+      height: 92
   as: b1
 - command: shape.fill
   params:
     ids:
       - $b1.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
@@ -489,11 +513,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 140
-      - 378
-      - 178
-      - 78
+    frame:
+      x: 140
+      y: 378
+      width: 178
+      height: 78
     text: |-
       c. 1200 BCE
       Oracle bones
@@ -503,12 +527,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x1.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x1.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x1.id
@@ -525,10 +550,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -536,76 +562,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 352
-      - 274
-      - 0
-      - 48
+    frame:
+      x: 352
+      y: 274
+      width: 0
+      height: 48
   as: st2
 - command: shape.line
   params:
     ids:
       - $st2.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 344
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 344
+      y: 314
+      width: 16
+      height: 16
   as: d2
 - command: shape.fill
   params:
     ids:
       - $d2.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.line
   params:
     ids:
       - $d2.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 254
-      - 182
-      - 196
-      - 92
+    frame:
+      x: 254
+      y: 182
+      width: 196
+      height: 92
   as: c2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 254
-      - 182
-      - 4
-      - 92
+    frame:
+      x: 254
+      y: 182
+      width: 4
+      height: 92
   as: b2
 - command: shape.fill
   params:
     ids:
       - $b2.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: shape.line
   params:
     ids:
@@ -613,11 +644,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 266
-      - 190
-      - 178
-      - 78
+    frame:
+      x: 266
+      y: 190
+      width: 178
+      height: 78
     text: |-
       c. 1050 BCE
       An alphabet
@@ -627,12 +658,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x2.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x2.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x2.id
@@ -649,10 +681,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -660,76 +693,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 478
-      - 322
-      - 0
-      - 48
+    frame:
+      x: 478
+      y: 322
+      width: 0
+      height: 48
   as: st3
 - command: shape.line
   params:
     ids:
       - $st3.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 470
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 470
+      y: 314
+      width: 16
+      height: 16
   as: d3
 - command: shape.fill
   params:
     ids:
       - $d3.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
       - $d3.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 380
-      - 370
-      - 196
-      - 92
+    frame:
+      x: 380
+      y: 370
+      width: 196
+      height: 92
   as: c3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 380
-      - 370
-      - 4
-      - 92
+    frame:
+      x: 380
+      y: 370
+      width: 4
+      height: 92
   as: b3
 - command: shape.fill
   params:
     ids:
       - $b3.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
@@ -737,11 +775,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 378
-      - 178
-      - 78
+    frame:
+      x: 392
+      y: 378
+      width: 178
+      height: 78
     text: |-
       105 CE
       Paper
@@ -751,12 +789,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x3.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x3.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x3.id
@@ -773,10 +812,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -784,76 +824,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 604
-      - 274
-      - 0
-      - 48
+    frame:
+      x: 604
+      y: 274
+      width: 0
+      height: 48
   as: st4
 - command: shape.line
   params:
     ids:
       - $st4.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 596
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 596
+      y: 314
+      width: 16
+      height: 16
   as: d4
 - command: shape.fill
   params:
     ids:
       - $d4.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
       - $d4.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 506
-      - 182
-      - 196
-      - 92
+    frame:
+      x: 506
+      y: 182
+      width: 196
+      height: 92
   as: c4
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 506
-      - 182
-      - 4
-      - 92
+    frame:
+      x: 506
+      y: 182
+      width: 4
+      height: 92
   as: b4
 - command: shape.fill
   params:
     ids:
       - $b4.id
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: shape.line
   params:
     ids:
@@ -861,11 +906,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 518
-      - 190
-      - 178
-      - 78
+    frame:
+      x: 518
+      y: 190
+      width: 178
+      height: 78
     text: |-
       c. 1040
       Movable type
@@ -875,12 +920,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x4.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x4.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x4.id
@@ -897,10 +943,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#9f1239"
+    color:
+      rgb: "#9F1239"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -908,76 +955,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 730
-      - 322
-      - 0
-      - 48
+    frame:
+      x: 730
+      y: 322
+      width: 0
+      height: 48
   as: st5
 - command: shape.line
   params:
     ids:
       - $st5.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 722
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 722
+      y: 314
+      width: 16
+      height: 16
   as: d5
 - command: shape.fill
   params:
     ids:
       - $d5.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
       - $d5.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 632
-      - 370
-      - 196
-      - 92
+    frame:
+      x: 632
+      y: 370
+      width: 196
+      height: 92
   as: c5
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 632
-      - 370
-      - 4
-      - 92
+    frame:
+      x: 632
+      y: 370
+      width: 4
+      height: 92
   as: b5
 - command: shape.fill
   params:
     ids:
       - $b5.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
@@ -985,11 +1037,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 644
-      - 378
-      - 178
-      - 78
+    frame:
+      x: 644
+      y: 378
+      width: 178
+      height: 78
     text: |-
       1450s
       Printing press
@@ -999,12 +1051,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x5.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x5.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x5.id
@@ -1021,10 +1074,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -1032,76 +1086,81 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 856
-      - 274
-      - 0
-      - 48
+    frame:
+      x: 856
+      y: 274
+      width: 0
+      height: 48
   as: st6
 - command: shape.line
   params:
     ids:
       - $st6.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
     width: 1.25
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 848
-      - 314
-      - 16
-      - 16
+    frame:
+      x: 848
+      y: 314
+      width: 16
+      height: 16
   as: d6
 - command: shape.fill
   params:
     ids:
       - $d6.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
       - $d6.id
-    color: "#f7f1e6"
+    color:
+      rgb: "#F7F1E6"
     width: 3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 724
-      - 182
-      - 196
-      - 92
+    frame:
+      x: 724
+      y: 182
+      width: 196
+      height: 92
   as: c6
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 724
-      - 182
-      - 4
-      - 92
+    frame:
+      x: 724
+      y: 182
+      width: 4
+      height: 92
   as: b6
 - command: shape.fill
   params:
     ids:
       - $b6.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: shape.line
   params:
     ids:
@@ -1109,11 +1168,11 @@ region, explained by the legend under the title.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 736
-      - 190
-      - 178
-      - 78
+    frame:
+      x: 736
+      y: 190
+      width: 178
+      height: 78
     text: |-
       1870s
       Typewriter
@@ -1123,12 +1182,13 @@ region, explained by the legend under the title.
   params:
     ids:
       - $x6.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $x6.id
-    color: "#5b4d3f"
+    color:
+      rgb: "#5B4D3F"
 - command: text.edit
   params:
     id: $x6.id
@@ -1145,10 +1205,11 @@ region, explained by the legend under the title.
     on: true
 - command: format.color
   params:
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.selectParagraph
   params:
     at:
@@ -1156,16 +1217,17 @@ region, explained by the legend under the title.
       - 0
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.bold
   params:
     on: true
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.color
   params:
-    color: "#2a2118"
+    color:
+      rgb: "#2A2118"
 - command: text.exit
   params: {}
 - command: shape.fill
@@ -1178,7 +1240,8 @@ region, explained by the legend under the title.
       - $c4.id
       - $c5.id
       - $c6.id
-    color: "#fffdf8"
+    color:
+      rgb: "#FFFDF8"
 - command: shape.line
   params:
     ids:
@@ -1189,7 +1252,8 @@ region, explained by the legend under the title.
       - $c4.id
       - $c5.id
       - $c6.id
-    color: "#e7dcc8"
+    color:
+      rgb: "#E7DCC8"
     width: 0.75
 - command: format.paragraph
   params:

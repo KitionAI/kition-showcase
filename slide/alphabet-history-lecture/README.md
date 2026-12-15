@@ -12,7 +12,7 @@ A lecture slide on how the Latin alphabet grew from picture signs, told in five 
 | Document | [alphabet-history-lecture.pptx](alphabet-history-lecture.pptx) (32 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.format.paragraph`, `slide.format.character`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 145 commands in 182 ms |
+| Built by | `kition-slide`: 145 commands in 350 ms |
 
 ## About
 
@@ -27,8 +27,8 @@ headings and Inter the body.
 - `inspect.slides`: `{"count":1}`
 - `results.lecture.shapes`: `{"any":{"kind":"textBox","text":{"matches":"^Phoenician"}}}`
 - `results.lecture.notes`: `{"contains":"vowels"}`
-- `results.spine.shape.text.body.vert`: `"vertical"`
-- `results.spine.shape.text.body.wrap`: `false`
+- `results.spine.shape.text.textDirection`: `"vertical"`
+- `results.spine.shape.text.wrap`: `false`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,24 +44,25 @@ headings and Inter the body.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f6f0e4"
+    color:
+      rgb: "#F6F0E4"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 824
-      - 0
-      - 136
-      - 540
+    frame:
+      x: 824
+      y: 0
+      width: 136
+      height: 540
   as: band
 - command: shape.fill
   params:
     ids:
       - $band.id
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: shape.line
   params:
     ids:
@@ -69,11 +70,11 @@ headings and Inter the body.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 834
-      - 48
-      - 112
-      - 400
+    frame:
+      x: 834
+      y: 48
+      width: 112
+      height: 400
     text: |-
       The Alphabet
       Language & Culture · Lecture 3
@@ -82,12 +83,12 @@ headings and Inter the body.
   params:
     ids:
       - $title.id
-    mode: none
+    kind: none
 - command: format.direction
   params:
     ids:
       - $title.id
-    dir: rotate90
+    direction: vertical
 - command: format.wrap
   params:
     ids:
@@ -97,17 +98,18 @@ headings and Inter the body.
   params:
     ids:
       - $title.id
-    family: Inter
+    fontFamily: Inter
 - command: format.color
   params:
     ids:
       - $title.id
-    color: "#fdf6ea"
+    color:
+      rgb: "#FDF6EA"
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 15
+    fontSize: 15
 - command: format.paragraph
   params:
     ids:
@@ -129,10 +131,10 @@ headings and Inter the body.
       - 12
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 44
+    fontSize: 44
 - command: format.bold
   params:
     on: true
@@ -141,11 +143,11 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 862
-      - 452
-      - 44
-      - 44
+    frame:
+      x: 862
+      y: 452
+      width: 44
+      height: 44
     text: III
   as: seal
 - command: shape.fill
@@ -157,18 +159,19 @@ headings and Inter the body.
   params:
     ids:
       - $seal.id
-    color: "#f3d9b1"
+    color:
+      rgb: "#F3D9B1"
     width: 1.5
 - command: format.fontName
   params:
     ids:
       - $seal.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
       - $seal.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -177,8 +180,9 @@ headings and Inter the body.
   params:
     ids:
       - $seal.id
-    color: "#f3d9b1"
-- command: format.margins
+    color:
+      rgb: "#F3D9B1"
+- command: format.insets
   params:
     ids:
       - $seal.id
@@ -188,28 +192,29 @@ headings and Inter the body.
     bottom: 0
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 40
-      - 740
-      - 30
+    frame:
+      x: 60
+      y: 40
+      width: 740
+      height: 30
     text: "Reading order: left to right, oldest to newest"
   as: hint
 - command: format.fontName
   params:
     ids:
       - $hint.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $hint.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $hint.id
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: format.bold
   params:
     ids:
@@ -217,35 +222,36 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 70
-      - 94
-      - 720
-      - 0
+    frame:
+      x: 70
+      y: 94
+      width: 720
+      height: 0
   as: arrow
 - command: shape.line
   params:
     ids:
       - $arrow.id
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
     width: 1.5
     tail: triangle
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 70
-      - 170
-      - 20
+    frame:
+      x: 70
+      y: 70
+      width: 170
+      height: 20
     text: c. 3000 BC
   as: t0
 - command: textBox.insert
   params:
-    rect:
-      - 620
-      - 70
-      - 170
-      - 20
+    frame:
+      x: 620
+      y: 70
+      width: 170
+      height: 20
     text: Today
   as: t1
 - command: format.align
@@ -258,44 +264,45 @@ headings and Inter the body.
     ids:
       - $t0.id
       - $t1.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $t0.id
       - $t1.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $t0.id
       - $t1.id
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 90
-      - 118
-      - 132
-      - 290
+    frame:
+      x: 90
+      y: 118
+      width: 132
+      height: 290
   as: c0
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 90
-      - 118
-      - 132
-      - 5
+    frame:
+      x: 90
+      y: 118
+      width: 132
+      height: 5
   as: s0
 - command: textBox.insert
   params:
-    rect:
-      - 94
-      - 136
-      - 124
-      - 264
+    frame:
+      x: 94
+      y: 136
+      width: 124
+      height: 264
     text: |-
       Egyptian
       c. 3000 BC
@@ -305,12 +312,12 @@ headings and Inter the body.
   params:
     ids:
       - $x0.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $x0.id
-    size: 14
+    fontSize: 14
 - command: text.edit
   params:
     id: $x0.id
@@ -327,16 +334,17 @@ headings and Inter the body.
       - 8
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: text.select
   params:
     anchor:
@@ -347,7 +355,8 @@ headings and Inter the body.
       - 10
 - command: format.color
   params:
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: format.bold
   params:
     on: true
@@ -356,28 +365,28 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 232
-      - 118
-      - 132
-      - 290
+    frame:
+      x: 232
+      y: 118
+      width: 132
+      height: 290
   as: c1
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 232
-      - 118
-      - 132
-      - 5
+    frame:
+      x: 232
+      y: 118
+      width: 132
+      height: 5
   as: s1
 - command: textBox.insert
   params:
-    rect:
-      - 236
-      - 136
-      - 124
-      - 264
+    frame:
+      x: 236
+      y: 136
+      width: 124
+      height: 264
     text: |-
       Phoenician
       c. 1050 BC
@@ -387,12 +396,12 @@ headings and Inter the body.
   params:
     ids:
       - $x1.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $x1.id
-    size: 14
+    fontSize: 14
 - command: text.edit
   params:
     id: $x1.id
@@ -409,16 +418,17 @@ headings and Inter the body.
       - 10
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: text.select
   params:
     anchor:
@@ -429,7 +439,8 @@ headings and Inter the body.
       - 10
 - command: format.color
   params:
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: format.bold
   params:
     on: true
@@ -438,28 +449,28 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 374
-      - 118
-      - 132
-      - 290
+    frame:
+      x: 374
+      y: 118
+      width: 132
+      height: 290
   as: c2
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 374
-      - 118
-      - 132
-      - 5
+    frame:
+      x: 374
+      y: 118
+      width: 132
+      height: 5
   as: s2
 - command: textBox.insert
   params:
-    rect:
-      - 378
-      - 136
-      - 124
-      - 264
+    frame:
+      x: 378
+      y: 136
+      width: 124
+      height: 264
     text: |-
       Greek
       c. 800 BC
@@ -469,12 +480,12 @@ headings and Inter the body.
   params:
     ids:
       - $x2.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $x2.id
-    size: 14
+    fontSize: 14
 - command: text.edit
   params:
     id: $x2.id
@@ -491,16 +502,17 @@ headings and Inter the body.
       - 5
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: text.select
   params:
     anchor:
@@ -511,7 +523,8 @@ headings and Inter the body.
       - 9
 - command: format.color
   params:
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: format.bold
   params:
     on: true
@@ -520,28 +533,28 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 516
-      - 118
-      - 132
-      - 290
+    frame:
+      x: 516
+      y: 118
+      width: 132
+      height: 290
   as: c3
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 516
-      - 118
-      - 132
-      - 5
+    frame:
+      x: 516
+      y: 118
+      width: 132
+      height: 5
   as: s3
 - command: textBox.insert
   params:
-    rect:
-      - 520
-      - 136
-      - 124
-      - 264
+    frame:
+      x: 520
+      y: 136
+      width: 124
+      height: 264
     text: |-
       Latin
       c. 600 BC
@@ -551,12 +564,12 @@ headings and Inter the body.
   params:
     ids:
       - $x3.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $x3.id
-    size: 14
+    fontSize: 14
 - command: text.edit
   params:
     id: $x3.id
@@ -573,16 +586,17 @@ headings and Inter the body.
       - 5
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: text.select
   params:
     anchor:
@@ -593,7 +607,8 @@ headings and Inter the body.
       - 9
 - command: format.color
   params:
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: format.bold
   params:
     on: true
@@ -602,28 +617,28 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 658
-      - 118
-      - 132
-      - 290
+    frame:
+      x: 658
+      y: 118
+      width: 132
+      height: 290
   as: c4
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 658
-      - 118
-      - 132
-      - 5
+    frame:
+      x: 658
+      y: 118
+      width: 132
+      height: 5
   as: s4
 - command: textBox.insert
   params:
-    rect:
-      - 662
-      - 136
-      - 124
-      - 264
+    frame:
+      x: 662
+      y: 136
+      width: 124
+      height: 264
     text: |-
       Lowercase
       c. AD 800
@@ -633,12 +648,12 @@ headings and Inter the body.
   params:
     ids:
       - $x4.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $x4.id
-    size: 14
+    fontSize: 14
 - command: text.edit
   params:
     id: $x4.id
@@ -655,16 +670,17 @@ headings and Inter the body.
       - 9
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: text.select
   params:
     anchor:
@@ -675,7 +691,8 @@ headings and Inter the body.
       - 9
 - command: format.color
   params:
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: format.bold
   params:
     on: true
@@ -689,7 +706,8 @@ headings and Inter the body.
       - $c2.id
       - $c3.id
       - $c4.id
-    color: "#fffdf8"
+    color:
+      rgb: "#FFFDF8"
 - command: shape.line
   params:
     ids:
@@ -698,7 +716,8 @@ headings and Inter the body.
       - $c2.id
       - $c3.id
       - $c4.id
-    color: "#e3d6bf"
+    color:
+      rgb: "#E3D6BF"
     width: 1
 - command: shape.effects
   params:
@@ -709,10 +728,11 @@ headings and Inter the body.
       - $c3.id
       - $c4.id
     shadow:
-      color: "#8a7560"
+      color:
+        rgb: "#8A7560"
       blur: 10
-      dist: 3
-      dir: 90
+      distance: 3
+      angle: 90
 - command: shape.fill
   params:
     ids:
@@ -721,7 +741,8 @@ headings and Inter the body.
       - $s2.id
       - $s3.id
       - $s4.id
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: shape.line
   params:
     ids:
@@ -742,47 +763,47 @@ headings and Inter the body.
     spaceAfter: 6
 - command: textBox.insert
   params:
-    rect:
-      - 96
-      - 346
-      - 120
-      - 52
+    frame:
+      x: 96
+      y: 346
+      width: 120
+      height: 52
     text: "01"
   as: n0
 - command: textBox.insert
   params:
-    rect:
-      - 238
-      - 346
-      - 120
-      - 52
+    frame:
+      x: 238
+      y: 346
+      width: 120
+      height: 52
     text: "02"
   as: n1
 - command: textBox.insert
   params:
-    rect:
-      - 380
-      - 346
-      - 120
-      - 52
+    frame:
+      x: 380
+      y: 346
+      width: 120
+      height: 52
     text: "03"
   as: n2
 - command: textBox.insert
   params:
-    rect:
-      - 522
-      - 346
-      - 120
-      - 52
+    frame:
+      x: 522
+      y: 346
+      width: 120
+      height: 52
     text: "04"
   as: n3
 - command: textBox.insert
   params:
-    rect:
-      - 664
-      - 346
-      - 120
-      - 52
+    frame:
+      x: 664
+      y: 346
+      width: 120
+      height: 52
     text: "05"
   as: n4
 - command: format.fontName
@@ -793,7 +814,7 @@ headings and Inter the body.
       - $n2.id
       - $n3.id
       - $n4.id
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
     ids:
@@ -802,7 +823,7 @@ headings and Inter the body.
       - $n2.id
       - $n3.id
       - $n4.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -819,21 +840,23 @@ headings and Inter the body.
       - $n2.id
       - $n3.id
       - $n4.id
-    color: "#e6d8bf"
+    color:
+      rgb: "#E6D8BF"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 90
-      - 432
-      - 700
-      - 64
+    frame:
+      x: 90
+      y: 432
+      width: 700
+      height: 64
   as: sumbg
 - command: shape.fill
   params:
     ids:
       - $sumbg.id
-    color: "#efe4cf"
+    color:
+      rgb: "#EFE4CF"
 - command: shape.line
   params:
     ids:
@@ -842,17 +865,18 @@ headings and Inter the body.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 90
-      - 432
-      - 6
-      - 64
+    frame:
+      x: 90
+      y: 432
+      width: 6
+      height: 64
   as: sumbar
 - command: shape.fill
   params:
     ids:
       - $sumbar.id
-    color: "#8c2f2f"
+    color:
+      rgb: "#8C2F2F"
 - command: shape.line
   params:
     ids:
@@ -860,31 +884,31 @@ headings and Inter the body.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 112
-      - 446
-      - 670
-      - 36
+    frame:
+      x: 112
+      y: 446
+      width: 670
+      height: 36
     text: "Summary: from pictures to letters, writing grew simpler to learn and faster to write."
   as: sum
 - command: format.fontName
   params:
     ids:
       - $sum.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $sum.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $sum.id
-    color: "#3b2a1a"
+    color:
+      rgb: "#3B2A1A"
 - command: slide.notes
   params:
-    index: 0
     text: "Have students read the cards in order, then discuss: why did the Greeks need to add vowels to the Phoenician letters?"
 - command: slide.inspect
   params:

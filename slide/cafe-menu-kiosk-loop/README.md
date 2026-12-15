@@ -12,7 +12,7 @@ A three-board café menu that runs unattended; each slide pushes up to the next 
 | Document | [cafe-menu-kiosk-loop.pptx](cafe-menu-kiosk-loop.pptx) (33 KB) |
 | Contents | 3 slides; 960 × 540 pt |
 | Features | `slide.transitions.set`, `slide.show.slideshow`, `slide.design.themes` |
-| Built by | `kition-slide`: 215 commands in 162 ms |
+| Built by | `kition-slide`: 216 commands in 507 ms |
 
 ## About
 
@@ -24,15 +24,15 @@ a text box rotated together; the dots at the bottom show which board is up.
 ## Checks
 
 - `inspect.slides`: `{"count":3}`
-- `results.show`: `{"showType":"kiosk","loopUntilEsc":true,"useTimings":true}`
+- `results.show`: `{"kind":"kiosk","loop":true,"useTimings":true}`
 - `results.deck.slides`: `{"all":{"transition":"push"}}`
-- `results.lunch.transition`: `{"kind":"push","option":"u","advanceOnClick":false,"advanceAfterMs":8000}`
+- `results.lunch.transition`: `{"kind":"push","option":"up","advanceOnClick":false,"advanceAfter":8000}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>215 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>216 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: theme.set
@@ -45,24 +45,24 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 48
-      - 400
-      - 22
+    frame:
+      x: 60
+      y: 48
+      width: 400
+      height: 22
     text: THE LANTERN CAFÉ
   as: brand0
 - command: format.fontSize
   params:
     ids:
       - $brand0.id
-    size: 12
+    fontSize: 12
     onSlide: 1
 - command: format.bold
   params:
@@ -73,34 +73,35 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $brand0.id
-    pt: 3
+    spacing: 3
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $brand0.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 72
-      - 500
-      - 70
+    frame:
+      x: 60
+      y: 72
+      width: 500
+      height: 70
     text: Breakfast
   as: t0
 - command: format.fontName
   params:
     ids:
       - $t0.id
-    family: Lora
+    fontFamily: Lora
     onSlide: 1
 - command: format.fontSize
   params:
     ids:
       - $t0.id
-    size: 52
+    fontSize: 52
     onSlide: 1
 - command: format.bold
   params:
@@ -111,22 +112,23 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $t0.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 140
-      - 400
-      - 24
+    frame:
+      x: 60
+      y: 140
+      width: 400
+      height: 24
     text: served 7:30 – 11:30
   as: w0
 - command: format.fontSize
   params:
     ids:
       - $w0.id
-    size: 14
+    fontSize: 14
     onSlide: 1
 - command: format.italic
   params:
@@ -137,15 +139,16 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $w0.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 196
-      - 440
-      - 280
+    frame:
+      x: 60
+      y: 196
+      width: 440
+      height: 280
     text: |-
       Buttermilk pancakes, maple butter
       Shakshuka with sourdough
@@ -154,11 +157,11 @@ a text box rotated together; the dots at the bottom show which board is up.
   as: n0
 - command: textBox.insert
   params:
-    rect:
-      - 500
-      - 196
-      - 90
-      - 280
+    frame:
+      x: 500
+      y: 196
+      width: 90
+      height: 280
     text: |-
       9.50
       11.00
@@ -169,13 +172,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $n0.id
-    size: 19
+    fontSize: 19
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $n0.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 1
 - command: format.paragraph
   params:
@@ -187,13 +191,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p0.id
-    size: 19
+    fontSize: 19
     onSlide: 1
 - command: format.color
   params:
     ids:
       - $p0.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 1
 - command: format.paragraph
   params:
@@ -216,73 +221,78 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p0.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 1
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 235
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 235
+      width: 530
+      height: 0
   as: r0_1
 - command: shape.line
   params:
     ids:
       - $r0_1.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 1
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 284.4
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 284.4
+      width: 530
+      height: 0
   as: r0_2
 - command: shape.line
   params:
     ids:
       - $r0_2.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 1
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 333.8
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 333.8
+      width: 530
+      height: 0
   as: r0_3
 - command: shape.line
   params:
     ids:
       - $r0_3.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 640
-      - 120
-      - 260
-      - 260
+    frame:
+      x: 640
+      y: 120
+      width: 260
+      height: 260
   as: c0
 - command: shape.fill
   params:
     ids:
       - $c0.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 1
 - command: shape.line
   params:
@@ -293,11 +303,11 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 652
-      - 132
-      - 236
-      - 236
+    frame:
+      x: 652
+      y: 132
+      width: 236
+      height: 236
   as: cr0
 - command: shape.fill
   params:
@@ -309,17 +319,18 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $cr0.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     width: 1.5
     dash: dash
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 660
-      - 170
-      - 220
-      - 160
+    frame:
+      x: 660
+      y: 170
+      width: 220
+      height: 160
     text: |-
       TODAY
       Rhubarb
@@ -336,24 +347,25 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $sp0.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     onSlide: 1
 - command: format.fontSize
   params:
     ids:
       - $sp0.id
-    size: 13
+    fontSize: 13
     onSlide: 1
 - command: format.bold
   params:
     ids:
       - $sp0.id
     onSlide: 1
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $sp0.id
-    anchor: middle
+    verticalAlign: center
     onSlide: 1
 - command: text.edit
   params:
@@ -372,10 +384,10 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 7
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.exit
   params: {}
 - command: text.edit
@@ -392,7 +404,7 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 0
 - command: format.fontSize
   params:
-    size: 22
+    fontSize: 22
 - command: text.exit
   params: {}
 - command: shape.rotate
@@ -401,22 +413,23 @@ a text box rotated together; the dots at the bottom show which board is up.
       - $c0.id
       - $cr0.id
       - $sp0.id
-    deg: -8
+    rotation: -8
     onSlide: 1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 60
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 60
+      y: 496
+      width: 9
+      height: 9
   as: dot0_0
 - command: shape.fill
   params:
     ids:
       - $dot0_0.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 1
 - command: shape.line
   params:
@@ -427,17 +440,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 78
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 78
+      y: 496
+      width: 9
+      height: 9
   as: dot0_1
 - command: shape.fill
   params:
     ids:
       - $dot0_1.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 1
 - command: shape.line
   params:
@@ -448,17 +462,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 96
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 96
+      y: 496
+      width: 9
+      height: 9
   as: dot0_2
 - command: shape.fill
   params:
     ids:
       - $dot0_2.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 1
 - command: shape.line
   params:
@@ -468,18 +483,18 @@ a text box rotated together; the dots at the bottom show which board is up.
     onSlide: 1
 - command: textBox.insert
   params:
-    rect:
-      - 600
-      - 488
-      - 300
-      - 24
+    frame:
+      x: 600
+      y: 488
+      width: 300
+      height: 24
     text: Order at the counter  ·  all prices in €
   as: f0
 - command: format.fontSize
   params:
     ids:
       - $f0.id
-    size: 12
+    fontSize: 12
     onSlide: 1
 - command: format.align
   params:
@@ -491,28 +506,30 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $f0.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 1
 - command: slide.new
   params:
     layout: blank
 - command: slide.background
   params:
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 48
-      - 400
-      - 22
+    frame:
+      x: 60
+      y: 48
+      width: 400
+      height: 22
     text: THE LANTERN CAFÉ
   as: brand1
 - command: format.fontSize
   params:
     ids:
       - $brand1.id
-    size: 12
+    fontSize: 12
     onSlide: 2
 - command: format.bold
   params:
@@ -523,34 +540,35 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $brand1.id
-    pt: 3
+    spacing: 3
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $brand1.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 72
-      - 500
-      - 70
+    frame:
+      x: 60
+      y: 72
+      width: 500
+      height: 70
     text: Lunch
   as: t1
 - command: format.fontName
   params:
     ids:
       - $t1.id
-    family: Lora
+    fontFamily: Lora
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $t1.id
-    size: 52
+    fontSize: 52
     onSlide: 2
 - command: format.bold
   params:
@@ -561,22 +579,23 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $t1.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 140
-      - 400
-      - 24
+    frame:
+      x: 60
+      y: 140
+      width: 400
+      height: 24
     text: served 12:00 – 15:00
   as: w1
 - command: format.fontSize
   params:
     ids:
       - $w1.id
-    size: 14
+    fontSize: 14
     onSlide: 2
 - command: format.italic
   params:
@@ -587,15 +606,16 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $w1.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 196
-      - 440
-      - 280
+    frame:
+      x: 60
+      y: 196
+      width: 440
+      height: 280
     text: |-
       Roast squash, farro and feta salad
       Ham hock and pea soup
@@ -604,11 +624,11 @@ a text box rotated together; the dots at the bottom show which board is up.
   as: n1
 - command: textBox.insert
   params:
-    rect:
-      - 500
-      - 196
-      - 90
-      - 280
+    frame:
+      x: 500
+      y: 196
+      width: 90
+      height: 280
     text: |-
       12.50
       9.00
@@ -619,13 +639,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $n1.id
-    size: 19
+    fontSize: 19
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $n1.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 2
 - command: format.paragraph
   params:
@@ -637,13 +658,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p1.id
-    size: 19
+    fontSize: 19
     onSlide: 2
 - command: format.color
   params:
     ids:
       - $p1.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 2
 - command: format.paragraph
   params:
@@ -666,73 +688,78 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p1.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 2
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 235
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 235
+      width: 530
+      height: 0
   as: r1_1
 - command: shape.line
   params:
     ids:
       - $r1_1.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 2
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 284.4
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 284.4
+      width: 530
+      height: 0
   as: r1_2
 - command: shape.line
   params:
     ids:
       - $r1_2.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 2
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 333.8
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 333.8
+      width: 530
+      height: 0
   as: r1_3
 - command: shape.line
   params:
     ids:
       - $r1_3.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 640
-      - 120
-      - 260
-      - 260
+    frame:
+      x: 640
+      y: 120
+      width: 260
+      height: 260
   as: c1
 - command: shape.fill
   params:
     ids:
       - $c1.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 2
 - command: shape.line
   params:
@@ -743,11 +770,11 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 652
-      - 132
-      - 236
-      - 236
+    frame:
+      x: 652
+      y: 132
+      width: 236
+      height: 236
   as: cr1
 - command: shape.fill
   params:
@@ -759,17 +786,18 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $cr1.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     width: 1.5
     dash: dash
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 660
-      - 170
-      - 220
-      - 160
+    frame:
+      x: 660
+      y: 170
+      width: 220
+      height: 160
     text: |-
       CHEF'S PICK
       Lemon
@@ -786,24 +814,25 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $sp1.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     onSlide: 2
 - command: format.fontSize
   params:
     ids:
       - $sp1.id
-    size: 13
+    fontSize: 13
     onSlide: 2
 - command: format.bold
   params:
     ids:
       - $sp1.id
     onSlide: 2
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $sp1.id
-    anchor: middle
+    verticalAlign: center
     onSlide: 2
 - command: text.edit
   params:
@@ -822,10 +851,10 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 8
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.exit
   params: {}
 - command: text.edit
@@ -842,7 +871,7 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 0
 - command: format.fontSize
   params:
-    size: 22
+    fontSize: 22
 - command: text.exit
   params: {}
 - command: shape.rotate
@@ -851,22 +880,23 @@ a text box rotated together; the dots at the bottom show which board is up.
       - $c1.id
       - $cr1.id
       - $sp1.id
-    deg: -8
+    rotation: -8
     onSlide: 2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 60
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 60
+      y: 496
+      width: 9
+      height: 9
   as: dot1_0
 - command: shape.fill
   params:
     ids:
       - $dot1_0.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 2
 - command: shape.line
   params:
@@ -877,17 +907,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 78
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 78
+      y: 496
+      width: 9
+      height: 9
   as: dot1_1
 - command: shape.fill
   params:
     ids:
       - $dot1_1.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 2
 - command: shape.line
   params:
@@ -898,17 +929,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 96
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 96
+      y: 496
+      width: 9
+      height: 9
   as: dot1_2
 - command: shape.fill
   params:
     ids:
       - $dot1_2.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 2
 - command: shape.line
   params:
@@ -918,18 +950,18 @@ a text box rotated together; the dots at the bottom show which board is up.
     onSlide: 2
 - command: textBox.insert
   params:
-    rect:
-      - 600
-      - 488
-      - 300
-      - 24
+    frame:
+      x: 600
+      y: 488
+      width: 300
+      height: 24
     text: Order at the counter  ·  all prices in €
   as: f1
 - command: format.fontSize
   params:
     ids:
       - $f1.id
-    size: 12
+    fontSize: 12
     onSlide: 2
 - command: format.align
   params:
@@ -941,28 +973,30 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $f1.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 2
 - command: slide.new
   params:
     layout: blank
 - command: slide.background
   params:
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 48
-      - 400
-      - 22
+    frame:
+      x: 60
+      y: 48
+      width: 400
+      height: 22
     text: THE LANTERN CAFÉ
   as: brand2
 - command: format.fontSize
   params:
     ids:
       - $brand2.id
-    size: 12
+    fontSize: 12
     onSlide: 3
 - command: format.bold
   params:
@@ -973,34 +1007,35 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $brand2.id
-    pt: 3
+    spacing: 3
     onSlide: 3
 - command: format.color
   params:
     ids:
       - $brand2.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 3
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 72
-      - 500
-      - 70
+    frame:
+      x: 60
+      y: 72
+      width: 500
+      height: 70
     text: Drinks
   as: t2
 - command: format.fontName
   params:
     ids:
       - $t2.id
-    family: Lora
+    fontFamily: Lora
     onSlide: 3
 - command: format.fontSize
   params:
     ids:
       - $t2.id
-    size: 52
+    fontSize: 52
     onSlide: 3
 - command: format.bold
   params:
@@ -1011,22 +1046,23 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $t2.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 3
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 140
-      - 400
-      - 24
+    frame:
+      x: 60
+      y: 140
+      width: 400
+      height: 24
     text: all day
   as: w2
 - command: format.fontSize
   params:
     ids:
       - $w2.id
-    size: 14
+    fontSize: 14
     onSlide: 3
 - command: format.italic
   params:
@@ -1037,15 +1073,16 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $w2.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 3
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 196
-      - 440
-      - 280
+    frame:
+      x: 60
+      y: 196
+      width: 440
+      height: 280
     text: |-
       Flat white or cortado
       Filter coffee, single origin
@@ -1054,11 +1091,11 @@ a text box rotated together; the dots at the bottom show which board is up.
   as: n2
 - command: textBox.insert
   params:
-    rect:
-      - 500
-      - 196
-      - 90
-      - 280
+    frame:
+      x: 500
+      y: 196
+      width: 90
+      height: 280
     text: |-
       3.40
       3.00
@@ -1069,13 +1106,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $n2.id
-    size: 19
+    fontSize: 19
     onSlide: 3
 - command: format.color
   params:
     ids:
       - $n2.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 3
 - command: format.paragraph
   params:
@@ -1087,13 +1125,14 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p2.id
-    size: 19
+    fontSize: 19
     onSlide: 3
 - command: format.color
   params:
     ids:
       - $p2.id
-    color: "#fbefdc"
+    color:
+      rgb: "#FBEFDC"
     onSlide: 3
 - command: format.paragraph
   params:
@@ -1116,73 +1155,78 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $p2.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 3
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 235
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 235
+      width: 530
+      height: 0
   as: r2_1
 - command: shape.line
   params:
     ids:
       - $r2_1.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 3
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 284.4
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 284.4
+      width: 530
+      height: 0
   as: r2_2
 - command: shape.line
   params:
     ids:
       - $r2_2.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 3
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 60
-      - 333.8
-      - 530
-      - 0
+    frame:
+      x: 60
+      y: 333.8
+      width: 530
+      height: 0
   as: r2_3
 - command: shape.line
   params:
     ids:
       - $r2_3.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     width: 0.75
     dash: dot
     onSlide: 3
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 640
-      - 120
-      - 260
-      - 260
+    frame:
+      x: 640
+      y: 120
+      width: 260
+      height: 260
   as: c2
 - command: shape.fill
   params:
     ids:
       - $c2.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 3
 - command: shape.line
   params:
@@ -1193,11 +1237,11 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 652
-      - 132
-      - 236
-      - 236
+    frame:
+      x: 652
+      y: 132
+      width: 236
+      height: 236
   as: cr2
 - command: shape.fill
   params:
@@ -1209,17 +1253,18 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $cr2.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     width: 1.5
     dash: dash
     onSlide: 3
 - command: textBox.insert
   params:
-    rect:
-      - 660
-      - 170
-      - 220
-      - 160
+    frame:
+      x: 660
+      y: 170
+      width: 220
+      height: 160
     text: |-
       NEW
       Iced
@@ -1236,24 +1281,25 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $sp2.id
-    color: "#2b1a12"
+    color:
+      rgb: "#2B1A12"
     onSlide: 3
 - command: format.fontSize
   params:
     ids:
       - $sp2.id
-    size: 13
+    fontSize: 13
     onSlide: 3
 - command: format.bold
   params:
     ids:
       - $sp2.id
     onSlide: 3
-- command: format.anchor
+- command: format.verticalAlign
   params:
     ids:
       - $sp2.id
-    anchor: middle
+    verticalAlign: center
     onSlide: 3
 - command: text.edit
   params:
@@ -1272,10 +1318,10 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 11
 - command: format.fontName
   params:
-    family: Lora
+    fontFamily: Lora
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: text.exit
   params: {}
 - command: text.edit
@@ -1292,7 +1338,7 @@ a text box rotated together; the dots at the bottom show which board is up.
       - 0
 - command: format.fontSize
   params:
-    size: 22
+    fontSize: 22
 - command: text.exit
   params: {}
 - command: shape.rotate
@@ -1301,22 +1347,23 @@ a text box rotated together; the dots at the bottom show which board is up.
       - $c2.id
       - $cr2.id
       - $sp2.id
-    deg: -8
+    rotation: -8
     onSlide: 3
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 60
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 60
+      y: 496
+      width: 9
+      height: 9
   as: dot2_0
 - command: shape.fill
   params:
     ids:
       - $dot2_0.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 3
 - command: shape.line
   params:
@@ -1327,17 +1374,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 78
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 78
+      y: 496
+      width: 9
+      height: 9
   as: dot2_1
 - command: shape.fill
   params:
     ids:
       - $dot2_1.id
-    color: "#5a3b2a"
+    color:
+      rgb: "#5A3B2A"
     onSlide: 3
 - command: shape.line
   params:
@@ -1348,17 +1396,18 @@ a text box rotated together; the dots at the bottom show which board is up.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 96
-      - 496
-      - 9
-      - 9
+    frame:
+      x: 96
+      y: 496
+      width: 9
+      height: 9
   as: dot2_2
 - command: shape.fill
   params:
     ids:
       - $dot2_2.id
-    color: "#F59F00"
+    color:
+      rgb: "#F59F00"
     onSlide: 3
 - command: shape.line
   params:
@@ -1368,18 +1417,18 @@ a text box rotated together; the dots at the bottom show which board is up.
     onSlide: 3
 - command: textBox.insert
   params:
-    rect:
-      - 600
-      - 488
-      - 300
-      - 24
+    frame:
+      x: 600
+      y: 488
+      width: 300
+      height: 24
     text: Order at the counter  ·  all prices in €
   as: f2
 - command: format.fontSize
   params:
     ids:
       - $f2.id
-    size: 12
+    fontSize: 12
     onSlide: 3
 - command: format.align
   params:
@@ -1391,44 +1440,54 @@ a text box rotated together; the dots at the bottom show which board is up.
   params:
     ids:
       - $f2.id
-    color: "#c9a98a"
+    color:
+      rgb: "#C9A98A"
     onSlide: 3
+- command: file.inspect
+  params: {}
+  as: order
 - command: transition.set
   params:
     kind: push
-    option: u
+    option: up
     duration: 900
-    index: 0
+    ids:
+      - $order.slides.0.id
 - command: transition.timing
   params:
-    onClick: false
-    after: 8000
-    index: 0
+    advanceOnClick: false
+    advanceAfter: 8000
+    ids:
+      - $order.slides.0.id
 - command: transition.set
   params:
     kind: push
-    option: u
+    option: up
     duration: 900
-    index: 1
+    ids:
+      - $order.slides.1.id
 - command: transition.timing
   params:
-    onClick: false
-    after: 8000
-    index: 1
+    advanceOnClick: false
+    advanceAfter: 8000
+    ids:
+      - $order.slides.1.id
 - command: transition.set
   params:
     kind: push
-    option: u
+    option: up
     duration: 900
-    index: 2
+    ids:
+      - $order.slides.2.id
 - command: transition.timing
   params:
-    onClick: false
-    after: 8000
-    index: 2
+    advanceOnClick: false
+    advanceAfter: 8000
+    ids:
+      - $order.slides.2.id
 - command: show.setup
   params:
-    type: kiosk
+    kind: kiosk
     loop: true
     useTimings: true
   as: show

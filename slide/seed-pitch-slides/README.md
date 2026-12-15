@@ -9,10 +9,10 @@ Seven investor slides for a leak-detection startup, from cover and problem to ma
 
 | | |
 |---|---|
-| Document | [seed-pitch-slides.pptx](seed-pitch-slides.pptx) (56 KB) |
+| Document | [seed-pitch-slides.pptx](seed-pitch-slides.pptx) (57 KB) |
 | Contents | 7 slides; 960 × 540 pt |
 | Features | `slide.slides.manage`, `slide.shapes.edit`, `slide.charts.edit`, `slide.design.themes`, `slide.transitions.set` |
-| Built by | `kition-slide`: 256 commands in 318 ms |
+| Built by | `kition-slide`: 256 commands in 1285 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
 
 - `inspect.slides`: `{"count":7}`
 - `inspect.slideSize`: `{"width":960,"height":540}`
-- `results.market.shapes`: `{"count":8,"any":{"preset":"ellipse","fill":"#0B1F3A"}}`
+- `results.market.shapes`: `{"count":8,"any":{"geometry":{"preset":"ellipse"},"fill":{"color":{"rgb":"#0B1F3A"}}}}`
 - `results.market.notes`: `{"contains":"Bottom-up"}`
 - `results.ask.shapes`: `{"any":{"kind":"chart"}}`
 - `results.ask.transition`: `{"kind":"fade"}`
@@ -40,14 +40,22 @@ colour scheme, and every slide has speaker notes and a fade transition.
 - command: theme.colors
   params:
     colors:
-      dk2: "#0b1f3a"
-      lt2: "#f5efe6"
-      accent1: "#14b8a6"
-      accent2: "#0b1f3a"
-      accent3: "#f97316"
-      accent4: "#38bdf8"
-      accent5: "#94a3b8"
-      accent6: "#a78bfa"
+      dark2:
+        rgb: "#0B1F3A"
+      light2:
+        rgb: "#F5EFE6"
+      accent1:
+        rgb: "#14B8A6"
+      accent2:
+        rgb: "#0B1F3A"
+      accent3:
+        rgb: "#F97316"
+      accent4:
+        rgb: "#38BDF8"
+      accent5:
+        rgb: "#94A3B8"
+      accent6:
+        rgb: "#A78BFA"
 - command: theme.fonts
   params:
     major: Bricolage Grotesque
@@ -55,66 +63,70 @@ colour scheme, and every slide has speaker notes and a fade transition.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f5efe6"
+    color:
+      rgb: "#F5EFE6"
     all: true
 - command: slide.background
   params:
     gradient:
       stops:
-        - - 0
-          - "#0b1f3a"
-        - - 1
-          - "#12355e"
+        - position: 0
+          color:
+            rgb: "#0B1F3A"
+        - position: 1
+          color:
+            rgb: "#12355E"
       angle: 120
-    index: 0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 600
-      - -110
-      - 500
-      - 500
+    frame:
+      x: 600
+      y: -110
+      width: 500
+      height: 500
   as: c1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 700
-      - 250
-      - 380
-      - 380
+    frame:
+      x: 700
+      y: 250
+      width: 380
+      height: 380
   as: c2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 560
-      - 300
-      - 120
-      - 120
+    frame:
+      x: 560
+      y: 300
+      width: 120
+      height: 120
   as: c3
 - command: shape.fill
   params:
     ids:
       - $c1.id
-    color: "#14b8a6"
-    transparency: 0.82
+    color:
+      rgb: "#14B8A6"
+    opacity: 0.18
 - command: shape.fill
   params:
     ids:
       - $c2.id
-    color: "#38bdf8"
-    transparency: 0.86
+    color:
+      rgb: "#38BDF8"
+    opacity: 0.14
 - command: shape.fill
   params:
     ids:
       - $c3.id
-    color: "#f97316"
-    transparency: 0.2
+    color:
+      rgb: "#F97316"
+    opacity: 0.8
 - command: shape.line
   params:
     ids:
@@ -124,18 +136,18 @@ colour scheme, and every slide has speaker notes and a fade transition.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 150
-      - 500
-      - 24
+    frame:
+      x: 64
+      y: 150
+      width: 500
+      height: 24
     text: SEED ROUND  ·  2026
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -144,31 +156,32 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#5eead4"
+    color:
+      rgb: "#5EEAD4"
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 176
-      - 560
-      - 100
+    frame:
+      x: 64
+      y: 176
+      width: 560
+      height: 100
     text: Tidewell
   as: name
 - command: format.fontName
   params:
     ids:
       - $name.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $name.id
-    size: 80
+    fontSize: 80
 - command: format.bold
   params:
     ids:
@@ -177,21 +190,23 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $name.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 72
-      - 292
-      - 72
-      - 5
+    frame:
+      x: 72
+      y: 292
+      width: 72
+      height: 5
   as: rule
 - command: shape.fill
   params:
     ids:
       - $rule.id
-    color: "#14b8a6"
+    color:
+      rgb: "#14B8A6"
 - command: shape.line
   params:
     ids:
@@ -199,99 +214,100 @@ colour scheme, and every slide has speaker notes and a fade transition.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 312
-      - 500
-      - 80
+    frame:
+      x: 64
+      y: 312
+      width: 500
+      height: 80
     text: Leak detection that pays for itself in every rental building.
   as: tagline
 - command: format.fontSize
   params:
     ids:
       - $tagline.id
-    size: 22
+    fontSize: 22
 - command: format.color
   params:
     ids:
       - $tagline.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 470
-      - 500
-      - 24
+    frame:
+      x: 64
+      y: 470
+      width: 500
+      height: 24
     text: Confidential  ·  Prepared for seed investors
   as: foot
 - command: format.fontSize
   params:
     ids:
       - $foot.id
-    size: 11
+    fontSize: 11
 - command: format.color
   params:
     ids:
       - $foot.id
-    color: "#7c8ba1"
+    color:
+      rgb: "#7C8BA1"
 - command: slide.notes
   params:
-    index: 0
     text: "Open with the one-line promise: we find leaks before tenants or insurers do."
 - command: slide.new
   params:
     layout: blank
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 44
-      - 300
-      - 22
+    frame:
+      x: 64
+      y: 44
+      width: 300
+      height: 22
     text: THE PROBLEM
   as: p_eyebrow
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 68
-      - 820
-      - 90
+    frame:
+      x: 64
+      y: 68
+      width: 820
+      height: 90
     text: Water damage is the costliest surprise in rental housing, and it is found days too late.
   as: p_title
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 64
-      - 196
-      - 264
-      - 270
-    adj:
-      - 6000
+    frame:
+      x: 64
+      y: 196
+      width: 264
+      height: 270
+    adjust:
+      adj: 6000
   as: p1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 348
-      - 196
-      - 264
-      - 270
-    adj:
-      - 6000
+    frame:
+      x: 348
+      y: 196
+      width: 264
+      height: 270
+    adjust:
+      adj: 6000
   as: p2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 632
-      - 196
-      - 264
-      - 270
-    adj:
-      - 6000
+    frame:
+      x: 632
+      y: 196
+      width: 264
+      height: 270
+    adjust:
+      adj: 6000
   as: p3
 - command: shape.fill
   params:
@@ -299,7 +315,8 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $p1.id
       - $p2.id
       - $p3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -314,69 +331,70 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $p2.id
       - $p3.id
     shadow:
-      color: "#0b1f3a"
+      color:
+        rgb: "#0B1F3A"
       blur: 18
-      dist: 4
-      dir: 90
+      distance: 4
+      angle: 90
 - command: textBox.insert
   params:
-    rect:
-      - 88
-      - 222
-      - 220
-      - 70
+    frame:
+      x: 88
+      y: 222
+      width: 220
+      height: 70
     text: 1 in 40
   as: n1
 - command: textBox.insert
   params:
-    rect:
-      - 372
-      - 222
-      - 220
-      - 70
+    frame:
+      x: 372
+      y: 222
+      width: 220
+      height: 70
     text: $$11,800
   as: n2
 - command: textBox.insert
   params:
-    rect:
-      - 656
-      - 222
-      - 220
-      - 70
+    frame:
+      x: 656
+      y: 222
+      width: 220
+      height: 70
     text: 9 days
   as: n3
 - command: textBox.insert
   params:
-    rect:
-      - 88
-      - 300
-      - 220
-      - 140
+    frame:
+      x: 88
+      y: 300
+      width: 220
+      height: 140
     text: apartments has a hidden leak in any given year, usually behind a wall or under a sink.
   as: d1
 - command: textBox.insert
   params:
-    rect:
-      - 372
-      - 300
-      - 220
-      - 140
+    frame:
+      x: 372
+      y: 300
+      width: 220
+      height: 140
     text: is the average claim for a single water incident, before lost rent and repairs.
   as: d2
 - command: textBox.insert
   params:
-    rect:
-      - 656
-      - 300
-      - 220
-      - 140
+    frame:
+      x: 656
+      y: 300
+      width: 220
+      height: 140
     text: pass, on average, before a slow leak is reported by a tenant.
   as: d3
 - command: format.fontSize
   params:
     ids:
       - $p_eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -385,12 +403,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $p_eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $p_eyebrow.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fontName
   params:
     ids:
@@ -398,12 +417,12 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $n1.id
       - $n2.id
       - $n3.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $p_title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -415,42 +434,45 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $p_title.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: format.fontSize
   params:
     ids:
       - $n1.id
       - $n2.id
       - $n3.id
-    size: 44
+    fontSize: 44
 - command: format.color
   params:
     ids:
       - $n1.id
       - $n2.id
       - $n3.id
-    color: "#ea580c"
+    color:
+      rgb: "#EA580C"
 - command: format.fontSize
   params:
     ids:
       - $d1.id
       - $d2.id
       - $d3.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $d1.id
       - $d2.id
       - $d3.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.lineSpacing
   params:
     ids:
       - $d1.id
       - $d2.id
       - $d3.id
-    lines: 1.2
+    lineSpacing: 1.2
 - command: slide.notes
   params:
     text: Figures are from our pilot portfolio of 1,200 units across four cities.
@@ -459,50 +481,50 @@ colour scheme, and every slide has speaker notes and a fade transition.
     layout: blank
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 44
-      - 300
-      - 22
+    frame:
+      x: 64
+      y: 44
+      width: 300
+      height: 22
     text: THE SOLUTION
   as: s_eyebrow
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 68
-      - 820
-      - 60
+    frame:
+      x: 64
+      y: 68
+      width: 820
+      height: 60
     text: A sensor, a hub and an alert, installed in ten minutes
   as: s_title
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 130
-      - 190
-      - 120
-      - 120
+    frame:
+      x: 130
+      y: 190
+      width: 120
+      height: 120
     text: "1"
   as: st1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 420
-      - 190
-      - 120
-      - 120
+    frame:
+      x: 420
+      y: 190
+      width: 120
+      height: 120
     text: "2"
   as: st2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 710
-      - 190
-      - 120
-      - 120
+    frame:
+      x: 710
+      y: 190
+      width: 120
+      height: 120
     text: "3"
   as: st3
 - command: shape.fill
@@ -510,19 +532,22 @@ colour scheme, and every slide has speaker notes and a fade transition.
     ids:
       - $st1.id
       - $st3.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: shape.fill
   params:
     ids:
       - $st2.id
-    color: "#0d9488"
+    color:
+      rgb: "#0D9488"
 - command: shape.line
   params:
     ids:
       - $st1.id
       - $st2.id
       - $st3.id
-    color: "#f5efe6"
+    color:
+      rgb: "#F5EFE6"
     width: 6
 - command: shape.connect
   params:
@@ -539,7 +564,8 @@ colour scheme, and every slide has speaker notes and a fade transition.
     ids:
       - $k1.id
       - $k2.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
     width: 2
     dash: dash
     tail: triangle
@@ -555,14 +581,14 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $st2.id
       - $st3.id
       - $s_title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $st1.id
       - $st2.id
       - $st3.id
-    size: 40
+    fontSize: 40
 - command: format.bold
   params:
     ids:
@@ -577,36 +603,37 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $st1.id
       - $st2.id
       - $st3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 80
-      - 330
-      - 220
-      - 140
+    frame:
+      x: 80
+      y: 330
+      width: 220
+      height: 140
     text: |-
       Clip-on sensor
       A coin-sized probe under every sink, heater and washer. Five-year battery.
   as: sd1
 - command: textBox.insert
   params:
-    rect:
-      - 370
-      - 330
-      - 220
-      - 140
+    frame:
+      x: 370
+      y: 330
+      width: 220
+      height: 140
     text: |-
       Building hub
       One hub per floor relays readings over the mains, no tenant Wi-Fi needed.
   as: sd2
 - command: textBox.insert
   params:
-    rect:
-      - 660
-      - 330
-      - 220
-      - 140
+    frame:
+      x: 660
+      y: 330
+      width: 220
+      height: 140
     text: |-
       Instant alert
       The on-call plumber gets the unit, the fixture and a shut-off guide.
@@ -624,21 +651,22 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $sd1.id
       - $sd2.id
       - $sd3.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $sd1.id
       - $sd2.id
       - $sd3.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.lineSpacing
   params:
     ids:
       - $sd1.id
       - $sd2.id
       - $sd3.id
-    lines: 1.2
+    lineSpacing: 1.2
 - command: text.edit
   params:
     id: $sd1.id
@@ -652,12 +680,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $sd2.id
@@ -671,12 +700,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $sd3.id
@@ -690,39 +720,42 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 20
+    fontSize: 20
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.exit
   params: {}
 - command: format.fontSize
   params:
     ids:
       - $s_eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.spacing
   params:
     ids:
       - $s_eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $s_eyebrow.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fontSize
   params:
     ids:
       - $s_title.id
-    size: 30
+    fontSize: 30
 - command: format.color
   params:
     ids:
       - $s_title.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: slide.notes
   params:
     text: "Walk through one alert end to end: sensor trips, hub relays, plumber dispatched."
@@ -732,82 +765,86 @@ colour scheme, and every slide has speaker notes and a fade transition.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 70
-      - 70
-      - 430
-      - 430
+    frame:
+      x: 70
+      y: 70
+      width: 430
+      height: 430
   as: tam
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 145
-      - 220
-      - 280
-      - 280
+    frame:
+      x: 145
+      y: 220
+      width: 280
+      height: 280
   as: sam
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 210
-      - 350
-      - 150
-      - 150
+    frame:
+      x: 210
+      y: 350
+      width: 150
+      height: 150
   as: som
 - command: shape.fill
   params:
     ids:
       - $tam.id
-    color: "#cdeee9"
+    color:
+      rgb: "#CDEEE9"
 - command: shape.fill
   params:
     ids:
       - $sam.id
-    color: "#5fd0c2"
+    color:
+      rgb: "#5FD0C2"
 - command: shape.fill
   params:
     ids:
       - $som.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: shape.line
   params:
     ids:
       - $tam.id
       - $sam.id
       - $som.id
-    color: "#f5efe6"
+    color:
+      rgb: "#F5EFE6"
     width: 3
 - command: textBox.insert
   params:
-    rect:
-      - 185
-      - 120
-      - 200
-      - 70
+    frame:
+      x: 185
+      y: 120
+      width: 200
+      height: 70
     text: |-
       $$14.2B
       TAM
   as: tam_l
 - command: textBox.insert
   params:
-    rect:
-      - 185
-      - 262
-      - 200
-      - 70
+    frame:
+      x: 185
+      y: 262
+      width: 200
+      height: 70
     text: |-
       $$3.1B
       SAM
   as: sam_l
 - command: textBox.insert
   params:
-    rect:
-      - 185
-      - 392
-      - 200
-      - 70
+    frame:
+      x: 185
+      y: 392
+      width: 200
+      height: 70
     text: |-
       $$180M
       SOM
@@ -825,14 +862,14 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $tam_l.id
       - $sam_l.id
       - $som_l.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $tam_l.id
       - $sam_l.id
       - $som_l.id
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     ids:
@@ -844,31 +881,33 @@ colour scheme, and every slide has speaker notes and a fade transition.
     ids:
       - $tam_l.id
       - $sam_l.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: format.color
   params:
     ids:
       - $som_l.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 70
-      - 360
-      - 100
+    frame:
+      x: 560
+      y: 70
+      width: 360
+      height: 100
     text: A $14B market hiding behind the walls
   as: m_title
 - command: format.fontName
   params:
     ids:
       - $m_title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $m_title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -877,14 +916,15 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $m_title.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: textBox.insert
   params:
-    rect:
-      - 560
-      - 200
-      - 360
-      - 280
+    frame:
+      x: 560
+      y: 200
+      width: 360
+      height: 280
     text: |-
       TAM  ·  Every multifamily unit in North America and Europe, at $4 a month
       SAM  ·  Professionally managed buildings of 40 units or more
@@ -894,12 +934,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $m_body.id
-    size: 15
+    fontSize: 15
 - command: format.color
   params:
     ids:
       - $m_body.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.paragraph
   params:
     ids:
@@ -914,30 +955,30 @@ colour scheme, and every slide has speaker notes and a fade transition.
     layout: blank
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 44
-      - 300
-      - 22
+    frame:
+      x: 64
+      y: 44
+      width: 300
+      height: 22
     text: TRACTION
   as: t_eyebrow
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 68
-      - 820
-      - 60
+    frame:
+      x: 64
+      y: 68
+      width: 820
+      height: 60
     text: Units under monitoring grew 6× in four quarters
   as: t_title
 - command: chart.insert
   params:
-    type: column
-    rect:
-      - 64
-      - 150
-      - 560
-      - 340
+    kind: column
+    frame:
+      x: 64
+      y: 150
+      width: 560
+      height: 340
     categories:
       - Q3 2025
       - Q4 2025
@@ -963,47 +1004,49 @@ colour scheme, and every slide has speaker notes and a fade transition.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 664
-      - 150
-      - 232
-      - 100
-    adj:
-      - 8000
+    frame:
+      x: 664
+      y: 150
+      width: 232
+      height: 100
+    adjust:
+      adj: 8000
   as: tk1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 664
-      - 270
-      - 232
-      - 100
-    adj:
-      - 8000
+    frame:
+      x: 664
+      y: 270
+      width: 232
+      height: 100
+    adjust:
+      adj: 8000
   as: tk2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 664
-      - 390
-      - 232
-      - 100
-    adj:
-      - 8000
+    frame:
+      x: 664
+      y: 390
+      width: 232
+      height: 100
+    adjust:
+      adj: 8000
   as: tk3
 - command: shape.fill
   params:
     ids:
       - $tk1.id
       - $tk3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.fill
   params:
     ids:
       - $tk2.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: shape.line
   params:
     ids:
@@ -1013,33 +1056,33 @@ colour scheme, and every slide has speaker notes and a fade transition.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 684
-      - 160
-      - 200
-      - 80
+    frame:
+      x: 684
+      y: 160
+      width: 200
+      height: 80
     text: |-
       $$29K
       Monthly recurring revenue
   as: tv1
 - command: textBox.insert
   params:
-    rect:
-      - 684
-      - 280
-      - 200
-      - 80
+    frame:
+      x: 684
+      y: 280
+      width: 200
+      height: 80
     text: |-
       312
       Leaks caught before damage
   as: tv2
 - command: textBox.insert
   params:
-    rect:
-      - 684
-      - 400
-      - 200
-      - 80
+    frame:
+      x: 684
+      y: 400
+      width: 200
+      height: 80
     text: |-
       0 churn
       Across 41 buildings
@@ -1050,18 +1093,20 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $tv1.id
       - $tv2.id
       - $tv3.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $tv1.id
       - $tv3.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.color
   params:
     ids:
       - $tv2.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: text.edit
   params:
     id: $tv1.id
@@ -1075,15 +1120,16 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $tv2.id
@@ -1097,15 +1143,16 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#5eead4"
+    color:
+      rgb: "#5EEAD4"
 - command: text.edit
   params:
     id: $tv3.id
@@ -1119,22 +1166,23 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 30
+    fontSize: 30
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.exit
   params: {}
 - command: format.fontSize
   params:
     ids:
       - $t_eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -1144,27 +1192,29 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $t_eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $t_eyebrow.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fontName
   params:
     ids:
       - $t_title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $t_title.id
-    size: 30
+    fontSize: 30
 - command: format.color
   params:
     ids:
       - $t_title.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: slide.notes
   params:
     text: All growth is from three property managers; no paid acquisition yet.
@@ -1173,60 +1223,60 @@ colour scheme, and every slide has speaker notes and a fade transition.
     layout: blank
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 44
-      - 300
-      - 22
+    frame:
+      x: 64
+      y: 44
+      width: 300
+      height: 22
     text: THE TEAM
   as: tm_eyebrow
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 68
-      - 820
-      - 60
+    frame:
+      x: 64
+      y: 68
+      width: 820
+      height: 60
     text: Builders of sensors, buildings and sales teams
   as: tm_title
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 95
-      - 176
-      - 140
-      - 140
+    frame:
+      x: 95
+      y: 176
+      width: 140
+      height: 140
     text: MO
   as: a1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 305
-      - 176
-      - 140
-      - 140
+    frame:
+      x: 305
+      y: 176
+      width: 140
+      height: 140
     text: TL
   as: a2
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 515
-      - 176
-      - 140
-      - 140
+    frame:
+      x: 515
+      y: 176
+      width: 140
+      height: 140
     text: PR
   as: a3
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 725
-      - 176
-      - 140
-      - 140
+    frame:
+      x: 725
+      y: 176
+      width: 140
+      height: 140
     text: JW
   as: a4
 - command: shape.fill
@@ -1234,13 +1284,15 @@ colour scheme, and every slide has speaker notes and a fade transition.
     ids:
       - $a1.id
       - $a3.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: shape.fill
   params:
     ids:
       - $a2.id
       - $a4.id
-    color: "#0d9488"
+    color:
+      rgb: "#0D9488"
 - command: shape.line
   params:
     ids:
@@ -1248,7 +1300,8 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $a2.id
       - $a3.id
       - $a4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 5
 - command: format.fontName
   params:
@@ -1258,7 +1311,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $a3.id
       - $a4.id
       - $tm_title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
@@ -1266,7 +1319,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $a2.id
       - $a3.id
       - $a4.id
-    size: 34
+    fontSize: 34
 - command: format.bold
   params:
     ids:
@@ -1283,47 +1336,48 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $a2.id
       - $a3.id
       - $a4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: textBox.insert
   params:
-    rect:
-      - 70
-      - 340
-      - 190
-      - 140
+    frame:
+      x: 70
+      y: 340
+      width: 190
+      height: 140
     text: |-
       Maren Okafor
       CEO · ran field operations for 9,000 rental units
   as: b1
 - command: textBox.insert
   params:
-    rect:
-      - 280
-      - 340
-      - 190
-      - 140
+    frame:
+      x: 280
+      y: 340
+      width: 190
+      height: 140
     text: |-
       Tomas Lindqvist
       CTO · shipped two low-power radio products
   as: b2
 - command: textBox.insert
   params:
-    rect:
-      - 490
-      - 340
-      - 190
-      - 140
+    frame:
+      x: 490
+      y: 340
+      width: 190
+      height: 140
     text: |-
       Priya Raman
       Hardware · designed sensors for flood insurers
   as: b3
 - command: textBox.insert
   params:
-    rect:
-      - 700
-      - 340
-      - 190
-      - 140
+    frame:
+      x: 700
+      y: 340
+      width: 190
+      height: 140
     text: |-
       Jonah Whitfield
       Sales · built a property-tech channel from zero
@@ -1343,7 +1397,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $b2.id
       - $b3.id
       - $b4.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
@@ -1351,7 +1405,8 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - $b2.id
       - $b3.id
       - $b4.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.paragraph
   params:
     ids:
@@ -1374,12 +1429,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $b2.id
@@ -1393,12 +1449,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $b3.id
@@ -1412,12 +1469,13 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.edit
   params:
     id: $b4.id
@@ -1431,39 +1489,42 @@ colour scheme, and every slide has speaker notes and a fade transition.
       - 0
 - command: format.fontSize
   params:
-    size: 17
+    fontSize: 17
 - command: format.bold
   params: {}
 - command: format.color
   params:
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: text.exit
   params: {}
 - command: format.fontSize
   params:
     ids:
       - $tm_eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.spacing
   params:
     ids:
       - $tm_eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $tm_eyebrow.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fontSize
   params:
     ids:
       - $tm_title.id
-    size: 30
+    fontSize: 30
 - command: format.color
   params:
     ids:
       - $tm_title.id
-    color: "#0b1f3a"
+    color:
+      rgb: "#0B1F3A"
 - command: slide.notes
   params:
     text: Mention the two advisors from the insurance side if asked.
@@ -1474,45 +1535,47 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     gradient:
       stops:
-        - - 0
-          - "#0b1f3a"
-        - - 1
-          - "#12355e"
+        - position: 0
+          color:
+            rgb: "#0B1F3A"
+        - position: 1
+          color:
+            rgb: "#12355E"
       angle: 120
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 60
-      - 300
-      - 22
+    frame:
+      x: 64
+      y: 60
+      width: 300
+      height: 22
     text: THE ASK
   as: k_eyebrow
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 86
-      - 420
-      - 90
+    frame:
+      x: 64
+      y: 86
+      width: 420
+      height: 90
     text: Raising $2.5M
   as: k_title
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 176
-      - 400
-      - 60
+    frame:
+      x: 64
+      y: 176
+      width: 400
+      height: 60
     text: 18 months of runway to reach 40,000 units and $1.6M ARR.
   as: k_lede
 - command: textBox.insert
   params:
-    rect:
-      - 64
-      - 270
-      - 400
-      - 210
+    frame:
+      x: 64
+      y: 270
+      width: 400
+      height: 210
     text: |-
       Hire four field engineers and a second sales lead
       Certify the hub for the European market
@@ -1520,12 +1583,12 @@ colour scheme, and every slide has speaker notes and a fade transition.
   as: k_list
 - command: chart.insert
   params:
-    type: doughnut
-    rect:
-      - 528
-      - 84
-      - 352
-      - 380
+    kind: doughnut
+    frame:
+      x: 528
+      y: 84
+      width: 352
+      height: 380
     categories:
       - Engineering 45%
       - Sales and partners 30%
@@ -1543,24 +1606,25 @@ colour scheme, and every slide has speaker notes and a fade transition.
 - command: chart.options
   params:
     id: $k_chart.id
-    legend: b
+    legend: bottom
     dataLabels: false
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 512
-      - 64
-      - 384
-      - 420
-    adj:
-      - 5000
+    frame:
+      x: 512
+      y: 64
+      width: 384
+      height: 420
+    adjust:
+      adj: 5000
   as: k_card
 - command: shape.fill
   params:
     ids:
       - $k_card.id
-    color: "#f5efe6"
+    color:
+      rgb: "#F5EFE6"
 - command: shape.line
   params:
     ids:
@@ -1574,7 +1638,7 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $k_eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -1584,49 +1648,53 @@ colour scheme, and every slide has speaker notes and a fade transition.
   params:
     ids:
       - $k_eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $k_eyebrow.id
-    color: "#5eead4"
+    color:
+      rgb: "#5EEAD4"
 - command: format.fontName
   params:
     ids:
       - $k_title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $k_title.id
-    size: 54
+    fontSize: 54
 - command: format.color
   params:
     ids:
       - $k_title.id
       - $k_lede.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $k_lede.id
-    size: 18
+    fontSize: 18
 - command: format.fontSize
   params:
     ids:
       - $k_list.id
-    size: 15
+    fontSize: 15
 - command: format.color
   params:
     ids:
       - $k_list.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: format.bullets
   params:
     ids:
       - $k_list.id
     char: ✓
-    color: "#5eead4"
+    bulletColor:
+      rgb: "#5EEAD4"
 - command: format.paragraph
   params:
     ids:

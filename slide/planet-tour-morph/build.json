@@ -9,11 +9,11 @@
     2360
   ],
   "stats": "4 slides; 960 × 540 pt",
-  "commands": 96,
+  "commands": 97,
   "document": {
     "name": "planet-tour-morph.pptx",
-    "bytes": 33306,
-    "sha256": "9329e61699d7a32b8f15f2d8576cf763e76ff427aa5c2be822ca1a7db6c41e7b"
+    "bytes": 33537,
+    "sha256": "7ad027328f387b75ebb4cd2044d68e47ccfe6a6abfea0af130b2a13f9d1932ab"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -26,13 +26,85 @@
   "preview": null,
   "diagnostics": [
     {
+      "code": "slide.partly-off-slide",
+      "fix": {
+        "command": "drawing.transform",
+        "params": {
+          "frame": {
+            "height": 500,
+            "width": 500,
+            "x": 0,
+            "y": 20
+          },
+          "ids": [
+            "shape:364a6b0c1238784cafbfbadf20d05d99"
+          ]
+        }
+      },
+      "message": "\"!!Sun\" reaches 330 pt past the left edge of the slide; the show cuts it at the edge. Keep it so for a deliberate bleed; otherwise move it inside.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:364a6b0c1238784cafbfbadf20d05d99",
+        "part": "slide:257",
+        "path": "shape:364a6b0c1238784cafbfbadf20d05d99.frame"
+      }
+    },
+    {
       "code": "slide.small-text",
       "message": "Slide 1. \"TextBox 7\", \"TextBox 8\", \"TextBox 9\", \"TextBox 10\", \"TextBox 11\" have text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
       "severity": "info",
       "target": {
-        "objectId": "shape:01a24636a06b7642a1c99ee539f12fa0",
-        "path": "shape:278",
-        "slide": 1
+        "objectId": "shape:12dc25e4aace72cc8d8fd5c05cb7a00f",
+        "part": "slide:257",
+        "path": "shape:12dc25e4aace72cc8d8fd5c05cb7a00f"
+      }
+    },
+    {
+      "code": "slide.partly-off-slide",
+      "fix": {
+        "command": "drawing.transform",
+        "params": {
+          "frame": {
+            "height": 500,
+            "width": 500,
+            "x": 0,
+            "y": 20
+          },
+          "ids": [
+            "shape:ec4d7b56e2387ea986540ea9ea6273d0"
+          ]
+        }
+      },
+      "message": "\"!!Sun\" reaches 420 pt past the left edge of the slide; the show cuts it at the edge. Keep it so for a deliberate bleed; otherwise move it inside.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:ec4d7b56e2387ea986540ea9ea6273d0",
+        "part": "slide:285",
+        "path": "shape:ec4d7b56e2387ea986540ea9ea6273d0.frame"
+      }
+    },
+    {
+      "code": "slide.partly-off-slide",
+      "fix": {
+        "command": "drawing.transform",
+        "params": {
+          "frame": {
+            "height": 300,
+            "width": 300,
+            "x": 0,
+            "y": 120
+          },
+          "ids": [
+            "shape:6776002155557e8587ced00ea7b05fa7"
+          ]
+        }
+      },
+      "message": "\"!!Earth\" reaches 80 pt past the left edge of the slide; the show cuts it at the edge. Keep it so for a deliberate bleed; otherwise move it inside.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:6776002155557e8587ced00ea7b05fa7",
+        "part": "slide:290",
+        "path": "shape:6776002155557e8587ced00ea7b05fa7.frame"
       }
     },
     {
@@ -40,7 +112,7 @@
       "message": "Slide 4 content uses under 60% of the body area (22% of its height). Enlarge or spread the body content vertically.",
       "severity": "info",
       "target": {
-        "slide": 4
+        "part": "slide:295"
       }
     },
     {
@@ -48,9 +120,9 @@
       "message": "Slide 4. 43% of the slide's height below the content is empty. Spread the content over the slide (larger text, bigger visuals) or add a supporting visual.",
       "severity": "info",
       "target": {
-        "slide": 4
+        "part": "slide:295"
       }
     }
   ],
-  "built_ms": 111
+  "built_ms": 342
 }

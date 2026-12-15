@@ -12,7 +12,7 @@ A travel-sale slide where a paper plane drawn as a freeform flies two chained ar
 | Document | [paper-plane-motion-path.pptx](paper-plane-motion-path.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.animations.set`, `slide.shapes.edit` |
-| Built by | `kition-slide`: 67 commands in 91 ms |
+| Built by | `kition-slide`: 67 commands in 187 ms |
 
 ## About
 
@@ -24,9 +24,9 @@ so the slide reads in print too. The headline fades in with the slide.
 
 - `inspect.slides`: `{"count":1}`
 - `results.anims`: `{"count":4}`
-- `results.anims.1`: `{"class":"path","effect":"arcs","option":"right","start":"onClick","path":{"matches":"^M 0 0 C"}}`
-- `results.anims.2`: `{"class":"path","effect":"arcs","start":"afterPrevious"}`
-- `results.anims.3`: `{"class":"emphasis","effect":"pulse"}`
+- `results.anims.1`: `{"category":"path","effect":"arcs","option":"right","start":"onClick","path":{"matches":"^M 0 0 C"}}`
+- `results.anims.2`: `{"category":"path","effect":"arcs","start":"afterPrevious"}`
+- `results.anims.3`: `{"category":"emphasis","effect":"pulse"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,24 +42,25 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
     gradient:
       stops:
-        - - 0
-          - "#bfe3ff"
-        - - 1
-          - "#fff4e6"
+        - position: 0
+          color:
+            rgb: "#BFE3FF"
+        - position: 1
+          color:
+            rgb: "#FFF4E6"
       angle: 90
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 790
-      - -60
-      - 220
-      - 220
+    frame:
+      x: 790
+      y: -60
+      width: 220
+      height: 220
   as: sun
 - command: shape.fill
   params:
@@ -67,11 +68,13 @@ so the slide reads in print too. The headline fades in with the slide.
       - $sun.id
     gradient:
       stops:
-        - - 0
-          - "#fff1b8"
-        - - 0.7
-          - "#ffb347"
-      kind: radial
+        - position: 0
+          color:
+            rgb: "#FFF1B8"
+        - position: 0.7
+          color:
+            rgb: "#FFB347"
+      path: circle
 - command: shape.line
   params:
     ids:
@@ -80,29 +83,29 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: shape.insert
   params:
     preset: cloud
-    rect:
-      - 600
-      - 120
-      - 150
-      - 70
+    frame:
+      x: 600
+      y: 120
+      width: 150
+      height: 70
   as: cloud1
 - command: shape.insert
   params:
     preset: cloud
-    rect:
-      - 80
-      - 240
-      - 110
-      - 52
+    frame:
+      x: 80
+      y: 240
+      width: 110
+      height: 52
   as: cloud2
 - command: shape.insert
   params:
     preset: cloud
-    rect:
-      - 470
-      - 250
-      - 90
-      - 44
+    frame:
+      x: 470
+      y: 250
+      width: 90
+      height: 44
   as: cloud3
 - command: shape.fill
   params:
@@ -110,8 +113,9 @@ so the slide reads in print too. The headline fades in with the slide.
       - $cloud1.id
       - $cloud2.id
       - $cloud3.id
-    color: "#ffffff"
-    transparency: 0.1
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.9
 - command: shape.line
   params:
     ids:
@@ -121,18 +125,18 @@ so the slide reads in print too. The headline fades in with the slide.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 56
-      - 520
-      - 24
+    frame:
+      x: 60
+      y: 56
+      width: 520
+      height: 24
     text: SPRING SALE  ·  THREE DAYS ONLY
   as: kicker
 - command: format.fontSize
   params:
     ids:
       - $kicker.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -141,19 +145,20 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $kicker.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $kicker.id
-    color: "#e2553f"
+    color:
+      rgb: "#E2553F"
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 84
-      - 560
-      - 130
+    frame:
+      x: 60
+      y: 84
+      width: 560
+      height: 130
     text: |-
       Fly to 40 cities
       from $79
@@ -162,12 +167,12 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 50
+    fontSize: 50
 - command: format.bold
   params:
     ids:
@@ -176,31 +181,33 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $title.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
 - command: format.lineSpacing
   params:
     ids:
       - $title.id
-    lines: 0.95
+    lineSpacing: 0.95
 - command: textBox.insert
   params:
-    rect:
-      - 60
-      - 210
-      - 420
-      - 30
+    frame:
+      x: 60
+      y: 210
+      width: 420
+      height: 30
     text: One-way fares on every route out of Harbor City.
   as: sub
 - command: format.fontSize
   params:
     ids:
       - $sub.id
-    size: 16
+    fontSize: 16
 - command: format.color
   params:
     ids:
       - $sub.id
-    color: "#335c7a"
+    color:
+      rgb: "#335C7A"
 - command: shape.freeform
   params:
     points:
@@ -228,57 +235,61 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $trail.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
     width: 2
     dash: dash
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 142
-      - 412
-      - 16
-      - 16
+    frame:
+      x: 142
+      y: 412
+      width: 16
+      height: 16
   as: origin
 - command: shape.fill
   params:
     ids:
       - $origin.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
 - command: shape.line
   params:
     ids:
       - $origin.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 3
 - command: textBox.insert
   params:
-    rect:
-      - 100
-      - 440
-      - 120
-      - 22
+    frame:
+      x: 100
+      y: 440
+      width: 120
+      height: 22
     text: Harbor City
   as: from
 - command: shape.insert
   params:
     preset: teardrop
-    rect:
-      - 636
-      - 366
-      - 44
-      - 44
+    frame:
+      x: 636
+      y: 366
+      width: 44
+      height: 44
   as: pin
 - command: shape.rotate
   params:
     ids:
       - $pin.id
-    deg: 135
+    rotation: 135
 - command: shape.fill
   params:
     ids:
       - $pin.id
-    color: "#e2553f"
+    color:
+      rgb: "#E2553F"
 - command: shape.line
   params:
     ids:
@@ -287,17 +298,18 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 651
-      - 381
-      - 14
-      - 14
+    frame:
+      x: 651
+      y: 381
+      width: 14
+      height: 14
   as: pinDot
 - command: shape.fill
   params:
     ids:
       - $pinDot.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -305,11 +317,11 @@ so the slide reads in print too. The headline fades in with the slide.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 598
-      - 432
-      - 120
-      - 22
+    frame:
+      x: 598
+      y: 432
+      width: 120
+      height: 22
     text: 40 destinations
   as: to
 - command: format.fontSize
@@ -317,7 +329,7 @@ so the slide reads in print too. The headline fades in with the slide.
     ids:
       - $from.id
       - $to.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -334,7 +346,8 @@ so the slide reads in print too. The headline fades in with the slide.
     ids:
       - $from.id
       - $to.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
 - command: shape.freeform
   params:
     points:
@@ -354,12 +367,14 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $plane.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
       - $plane.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
     width: 1.5
     join: round
 - command: shape.effects
@@ -367,10 +382,11 @@ so the slide reads in print too. The headline fades in with the slide.
     ids:
       - $plane.id
     shadow:
-      color: "#0b3a5b"
+      color:
+        rgb: "#0B3A5B"
       blur: 6
-      dist: 4
-      dir: 90
+      distance: 4
+      angle: 90
 - command: shape.rename
   params:
     id: $plane.id
@@ -378,17 +394,18 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 724
-      - 300
-      - 196
-      - 170
+    frame:
+      x: 724
+      y: 300
+      width: 196
+      height: 170
   as: ticket
 - command: shape.fill
   params:
     ids:
       - $ticket.id
-    color: "#0b3a5b"
+    color:
+      rgb: "#0B3A5B"
 - command: shape.line
   params:
     ids:
@@ -402,11 +419,11 @@ so the slide reads in print too. The headline fades in with the slide.
     value: 8000
 - command: textBox.insert
   params:
-    rect:
-      - 742
-      - 316
-      - 168
-      - 140
+    frame:
+      x: 742
+      y: 316
+      width: 168
+      height: 140
     text: |-
       Book by
       31 March
@@ -416,17 +433,18 @@ so the slide reads in print too. The headline fades in with the slide.
   params:
     ids:
       - $tix.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
       - $tix.id
-    size: 14
-- command: format.anchor
+    fontSize: 14
+- command: format.verticalAlign
   params:
     ids:
       - $tix.id
-    anchor: middle
+    verticalAlign: center
 - command: text.edit
   params:
     id: $tix.id
@@ -443,13 +461,14 @@ so the slide reads in print too. The headline fades in with the slide.
       - 8
 - command: format.fontSize
   params:
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     on: true
 - command: format.color
   params:
-    color: "#ffd08a"
+    color:
+      rgb: "#FFD08A"
 - command: text.exit
   params: {}
 - command: animation.add
@@ -462,7 +481,7 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: animation.add
   params:
     effect: arcs
-    class: path
+    category: path
     option: right
     ids:
       - $plane.id
@@ -471,7 +490,7 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: animation.add
   params:
     effect: arcs
-    class: path
+    category: path
     option: right
     ids:
       - $plane.id
@@ -480,14 +499,13 @@ so the slide reads in print too. The headline fades in with the slide.
 - command: animation.add
   params:
     effect: pulse
-    class: emphasis
+    category: emphasis
     ids:
       - $pin.id
     start: afterPrevious
     duration: 600
 - command: animation.get
-  params:
-    slide: 0
+  params: {}
   as: anims
 ```
 

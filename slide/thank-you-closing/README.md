@@ -12,7 +12,7 @@ A conference closing slide with an arched WordArt line over a big Thank you, on 
 | Document | [thank-you-closing.pptx](thank-you-closing.pptx) (27 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.format.character`, `slide.shapes.edit`, `slide.insert.objects` |
-| Built by | `kition-slide`: 56 commands in 77 ms |
+| Built by | `kition-slide`: 56 commands in 124 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ footer gives the room three things to do next.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.archShape.shape.text.body.warp`: `"textArchUp"`
+- `results.archShape.shape.text.warp.preset`: `"textArchUp"`
 - `results.closing.transition`: `{"kind":"fade","option":"throughBlack"}`
 - `results.closing.shapes`: `{"any":{"text":"Thank you"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -41,43 +41,46 @@ footer gives the room three things to do next.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
     gradient:
       stops:
-        - - 0
-          - "#ff8a5b"
-        - - 0.5
-          - "#d9488f"
-        - - 1
-          - "#3b2bb8"
+        - position: 0
+          color:
+            rgb: "#FF8A5B"
+        - position: 0.5
+          color:
+            rgb: "#D9488F"
+        - position: 1
+          color:
+            rgb: "#3B2BB8"
       angle: 120
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - -120
-      - 300
-      - 360
-      - 360
+    frame:
+      x: -120
+      y: 300
+      width: 360
+      height: 360
   as: c1
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 760
-      - -140
-      - 320
-      - 320
+    frame:
+      x: 760
+      y: -140
+      width: 320
+      height: 320
   as: c2
 - command: shape.fill
   params:
     ids:
       - $c1.id
       - $c2.id
-    color: "#ffffff"
-    transparency: 0.88
+    color:
+      rgb: "#FFFFFF"
+    opacity: 0.12
 - command: shape.line
   params:
     ids:
@@ -86,11 +89,11 @@ footer gives the room three things to do next.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 300
-      - 36
-      - 360
-      - 360
+    frame:
+      x: 300
+      y: 36
+      width: 360
+      height: 360
     text: |-
       SEE YOU AT NORTHBOUND
       2028
@@ -99,7 +102,7 @@ footer gives the room three things to do next.
   params:
     ids:
       - $arch.id
-    mode: none
+    kind: none
 - command: format.wrap
   params:
     ids:
@@ -110,14 +113,15 @@ footer gives the room three things to do next.
     ids:
       - $arch.id
     align: center
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 300
+      y: 36
+      width: 360
+      height: 360
     ids:
       - $arch.id
-    x: 300
-    y: 36
-    w: 360
-    h: 360
 - command: format.transform
   params:
     ids:
@@ -127,17 +131,17 @@ footer gives the room three things to do next.
   params:
     ids:
       - $arch.id
-    family: Inter
+    fontFamily: Inter
 - command: format.fontSize
   params:
     ids:
       - $arch.id
-    size: 22
+    fontSize: 22
 - command: format.spacing
   params:
     ids:
       - $arch.id
-    pt: 3
+    spacing: 3
 - command: format.bold
   params:
     ids:
@@ -146,58 +150,62 @@ footer gives the room three things to do next.
   params:
     ids:
       - $arch.id
-    color: "#ffe3d3"
+    color:
+      rgb: "#FFE3D3"
 - command: artText.insert
   params:
     text: Thank you
     style: 3
   as: thanks
-- command: shape.setBounds
+- command: shape.setFrame
   params:
+    frame:
+      x: 130
+      y: 180
+      width: 700
+      height: 140
     ids:
       - $thanks.id
-    x: 130
-    y: 180
-    w: 700
-    h: 140
 - command: format.fontName
   params:
     ids:
       - $thanks.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $thanks.id
-    size: 110
+    fontSize: 110
 - command: format.color
   params:
     ids:
       - $thanks.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.effects
   params:
     ids:
       - $thanks.id
     shadow:
-      color: "#3b0f4d"
+      color:
+        rgb: "#3B0F4D"
       blur: 24
-      dist: 8
-      dir: 90
+      distance: 8
+      angle: 90
 - command: textBox.insert
   params:
-    rect:
-      - 180
-      - 318
-      - 600
-      - 30
+    frame:
+      x: 180
+      y: 318
+      width: 600
+      height: 30
     text: Northbound Design Summit  ·  Riverside Hall
   as: sub
 - command: format.fontSize
   params:
     ids:
       - $sub.id
-    size: 16
+    fontSize: 16
 - command: format.align
   params:
     ids:
@@ -207,51 +215,53 @@ footer gives the room three things to do next.
   params:
     ids:
       - $sub.id
-    color: "#fff1ea"
+    color:
+      rgb: "#FFF1EA"
 - command: shape.insert
   params:
     preset: line
-    rect:
-      - 110
-      - 410
-      - 740
-      - 0
+    frame:
+      x: 110
+      y: 410
+      width: 740
+      height: 0
   as: rule
 - command: shape.line
   params:
     ids:
       - $rule.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 0.75
 - command: textBox.insert
   params:
-    rect:
-      - 110
-      - 426
-      - 230
-      - 60
+    frame:
+      x: 110
+      y: 426
+      width: 230
+      height: 60
     text: |-
       SLIDES
       northbound.example/slides
   as: f1
 - command: textBox.insert
   params:
-    rect:
-      - 365
-      - 426
-      - 230
-      - 60
+    frame:
+      x: 365
+      y: 426
+      width: 230
+      height: 60
     text: |-
       FEEDBACK
       Two minutes, five questions
   as: f2
 - command: textBox.insert
   params:
-    rect:
-      - 620
-      - 426
-      - 230
-      - 60
+    frame:
+      x: 620
+      y: 426
+      width: 230
+      height: 60
     text: |-
       CONTACT
       hello@northbound.example
@@ -262,14 +272,15 @@ footer gives the room three things to do next.
       - $f1.id
       - $f2.id
       - $f3.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $f1.id
       - $f2.id
       - $f3.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.align
   params:
     ids:
@@ -293,13 +304,13 @@ footer gives the room three things to do next.
       - 0
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: true
 - command: format.spacing
   params:
-    pt: 2
+    spacing: 2
 - command: text.edit
   params:
     id: $f2.id
@@ -313,13 +324,13 @@ footer gives the room three things to do next.
       - 0
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: true
 - command: format.spacing
   params:
-    pt: 2
+    spacing: 2
 - command: text.edit
   params:
     id: $f3.id
@@ -333,13 +344,13 @@ footer gives the room three things to do next.
       - 0
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: true
 - command: format.spacing
   params:
-    pt: 2
+    spacing: 2
 - command: text.exit
   params: {}
 - command: transition.set

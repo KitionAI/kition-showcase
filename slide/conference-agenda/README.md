@@ -9,16 +9,16 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 
 | | |
 |---|---|
-| Document | [conference-agenda.pptx](conference-agenda.pptx) (28 KB) |
+| Document | [conference-agenda.pptx](conference-agenda.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.format.character`, `slide.text.edit` |
-| Built by | `kition-slide`: 137 commands in 129 ms |
+| Built by | `kition-slide`: 137 commands in 551 ms |
 
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
 - `results.agenda.shapes`: `{"any":{"text":{"matches":"^Opening keynote"}}}`
-- `results.agenda.shapes`: `{"any":{"preset":"roundRect","text":"Keynote","fill":"#FFE6DF"}}`
+- `results.agenda.shapes`: `{"any":{"geometry":{"preset":"roundRect"},"text":"Keynote","fill":{"color":{"rgb":"#FFE6DF"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -34,18 +34,18 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: slide.background
   params:
-    color: "#f5f4fb"
+    color:
+      rgb: "#F5F4FB"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 0
-      - 0
-      - 330
-      - 540
+    frame:
+      x: 0
+      y: 0
+      width: 330
+      height: 540
   as: side
 - command: shape.fill
   params:
@@ -53,10 +53,12 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $side.id
     gradient:
       stops:
-        - - 0
-          - "#3b2bb8"
-        - - 1
-          - "#16133a"
+        - position: 0
+          color:
+            rgb: "#3B2BB8"
+        - position: 1
+          color:
+            rgb: "#16133A"
       angle: 120
 - command: shape.line
   params:
@@ -66,27 +68,28 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 110
-      - 400
-      - 210
-      - 210
+    frame:
+      x: 110
+      y: 400
+      width: 210
+      height: 210
   as: blob0
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - -80
-      - -80
-      - 170
-      - 170
+    frame:
+      x: -80
+      y: -80
+      width: 170
+      height: 170
   as: blob1
 - command: shape.fill
   params:
     ids:
       - $blob0.id
-    color: "#ff7a59"
-    transparency: 0.2
+    color:
+      rgb: "#FF7A59"
+    opacity: 0.8
 - command: shape.line
   params:
     ids:
@@ -97,22 +100,23 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $blob1.id
-    color: "#7cd4ff"
-    transparency: 0.75
+    color:
+      rgb: "#7CD4FF"
+    opacity: 0.25
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 96
-      - 260
-      - 22
+    frame:
+      x: 40
+      y: 96
+      width: 260
+      height: 22
     text: DAY ONE  ·  MAIN HALL
   as: k
 - command: format.fontSize
   params:
     ids:
       - $k.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -121,31 +125,32 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $k.id
-    pt: 2
+    spacing: 2
 - command: format.color
   params:
     ids:
       - $k.id
-    color: "#ffd2c4"
+    color:
+      rgb: "#FFD2C4"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 122
-      - 270
-      - 130
+    frame:
+      x: 40
+      y: 122
+      width: 270
+      height: 130
     text: Northbound Design Summit
   as: t
 - command: format.fontName
   params:
     ids:
       - $t.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $t.id
-    size: 38
+    fontSize: 38
 - command: format.bold
   params:
     ids:
@@ -154,19 +159,20 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $t.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.lineSpacing
   params:
     ids:
       - $t.id
-    lines: 0.95
+    lineSpacing: 0.95
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 262
-      - 250
-      - 60
+    frame:
+      x: 40
+      y: 262
+      width: 250
+      height: 60
     text: |-
       Thursday 18 March 2027
       Riverside Hall, Pier 4
@@ -175,12 +181,13 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $d.id
-    size: 14
+    fontSize: 14
 - command: format.color
   params:
     ids:
       - $d.id
-    color: "#d9d5ff"
+    color:
+      rgb: "#D9D5FF"
 - command: format.paragraph
   params:
     ids:
@@ -188,23 +195,23 @@ A one-day design summit agenda with a gradient side panel, six session cards and
     spaceAfter: 4
 - command: textBox.insert
   params:
-    rect:
-      - 380
-      - 40
-      - 300
-      - 40
+    frame:
+      x: 380
+      y: 40
+      width: 300
+      height: 40
     text: Agenda
   as: a
 - command: format.fontName
   params:
     ids:
       - $a.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $a.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -213,32 +220,33 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $a.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 96
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 96
+      width: 540
+      height: 58
   as: c0
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 104
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 104
+      width: 70
+      height: 40
     text: 09:00
   as: tm0
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 102
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 102
+      width: 330
+      height: 46
     text: |-
       Doors, coffee and badges
       Foyer
@@ -246,28 +254,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 113
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 113
+      width: 88
+      height: 24
     text: Social
   as: g0
 - command: shape.fill
   params:
     ids:
       - $g0.id
-    color: "#e8e4ff"
+    color:
+      rgb: "#E8E4FF"
 - command: format.color
   params:
     ids:
       - $g0.id
-    color: "#3b2bb8"
+    color:
+      rgb: "#3B2BB8"
 - command: format.fontSize
   params:
     ids:
       - $ti0.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -276,7 +286,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti0.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti0.id
@@ -293,40 +304,41 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 5
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 166
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 166
+      width: 540
+      height: 58
   as: c1
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 174
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 174
+      width: 70
+      height: 40
     text: 09:30
   as: tm1
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 172
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 172
+      width: 330
+      height: 46
     text: |-
       Opening keynote: designing for slow software
       Main stage
@@ -334,28 +346,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 183
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 183
+      width: 88
+      height: 24
     text: Keynote
   as: g1
 - command: shape.fill
   params:
     ids:
       - $g1.id
-    color: "#ffe6df"
+    color:
+      rgb: "#FFE6DF"
 - command: format.color
   params:
     ids:
       - $g1.id
-    color: "#9a3412"
+    color:
+      rgb: "#9A3412"
 - command: format.fontSize
   params:
     ids:
       - $ti1.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -364,7 +378,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti1.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti1.id
@@ -381,40 +396,41 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 10
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 236
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 236
+      width: 540
+      height: 58
   as: c2
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 244
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 244
+      width: 70
+      height: 40
     text: 10:30
   as: tm2
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 242
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 242
+      width: 330
+      height: 46
     text: |-
       Type systems that scale across products
       Studio A
@@ -422,28 +438,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 253
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 253
+      width: 88
+      height: 24
     text: Talk
   as: g2
 - command: shape.fill
   params:
     ids:
       - $g2.id
-    color: "#dff3ff"
+    color:
+      rgb: "#DFF3FF"
 - command: format.color
   params:
     ids:
       - $g2.id
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
 - command: format.fontSize
   params:
     ids:
       - $ti2.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -452,7 +470,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti2.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti2.id
@@ -469,40 +488,41 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 8
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 306
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 306
+      width: 540
+      height: 58
   as: c3
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 314
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 314
+      width: 70
+      height: 40
     text: 12:00
   as: tm3
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 312
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 312
+      width: 330
+      height: 46
     text: |-
       Lunch and portfolio reviews
       Terrace
@@ -510,28 +530,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 323
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 323
+      width: 88
+      height: 24
     text: Social
   as: g3
 - command: shape.fill
   params:
     ids:
       - $g3.id
-    color: "#e8e4ff"
+    color:
+      rgb: "#E8E4FF"
 - command: format.color
   params:
     ids:
       - $g3.id
-    color: "#3b2bb8"
+    color:
+      rgb: "#3B2BB8"
 - command: format.fontSize
   params:
     ids:
       - $ti3.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -540,7 +562,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti3.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti3.id
@@ -557,40 +580,41 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 7
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 376
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 376
+      width: 540
+      height: 58
   as: c4
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 384
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 384
+      width: 70
+      height: 40
     text: 13:30
   as: tm4
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 382
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 382
+      width: 330
+      height: 46
     text: |-
       Hands-on: prototyping with motion
       Workshop room
@@ -598,28 +622,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 393
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 393
+      width: 88
+      height: 24
     text: Workshop
   as: g4
 - command: shape.fill
   params:
     ids:
       - $g4.id
-    color: "#e3f7ea"
+    color:
+      rgb: "#E3F7EA"
 - command: format.color
   params:
     ids:
       - $g4.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.fontSize
   params:
     ids:
       - $ti4.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -628,7 +654,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti4.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti4.id
@@ -645,40 +672,41 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 13
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 380
-      - 446
-      - 540
-      - 58
+    frame:
+      x: 380
+      y: 446
+      width: 540
+      height: 58
   as: c5
 - command: textBox.insert
   params:
-    rect:
-      - 392
-      - 454
-      - 70
-      - 40
+    frame:
+      x: 392
+      y: 454
+      width: 70
+      height: 40
     text: 15:30
   as: tm5
 - command: textBox.insert
   params:
-    rect:
-      - 466
-      - 452
-      - 330
-      - 46
+    frame:
+      x: 466
+      y: 452
+      width: 330
+      height: 46
     text: |-
       Panel: the next ten years of craft
       Main stage
@@ -686,28 +714,30 @@ A one-day design summit agenda with a gradient side panel, six session cards and
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 818
-      - 463
-      - 88
-      - 24
+    frame:
+      x: 818
+      y: 463
+      width: 88
+      height: 24
     text: Panel
   as: g5
 - command: shape.fill
   params:
     ids:
       - $g5.id
-    color: "#fff2cc"
+    color:
+      rgb: "#FFF2CC"
 - command: format.color
   params:
     ids:
       - $g5.id
-    color: "#854d0e"
+    color:
+      rgb: "#854D0E"
 - command: format.fontSize
   params:
     ids:
       - $ti5.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -716,7 +746,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
   params:
     ids:
       - $ti5.id
-    color: "#16133a"
+    color:
+      rgb: "#16133A"
 - command: text.edit
   params:
     id: $ti5.id
@@ -733,13 +764,14 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - 10
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     on: false
 - command: format.color
   params:
-    color: "#6b6890"
+    color:
+      rgb: "#6B6890"
 - command: text.exit
   params: {}
 - command: shape.fill
@@ -751,7 +783,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $c3.id
       - $c4.id
       - $c5.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: shape.line
   params:
     ids:
@@ -761,7 +794,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $c3.id
       - $c4.id
       - $c5.id
-    color: "#e4e1f3"
+    color:
+      rgb: "#E4E1F3"
     width: 0.75
 - command: shape.adjust
   params:
@@ -804,7 +838,7 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $g3.id
       - $g4.id
       - $g5.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -814,7 +848,7 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $g3.id
       - $g4.id
       - $g5.id
-- command: format.margins
+- command: format.insets
   params:
     ids:
       - $g0.id
@@ -836,7 +870,7 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $tm3.id
       - $tm4.id
       - $tm5.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -855,8 +889,9 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $tm3.id
       - $tm4.id
       - $tm5.id
-    color: "#3b2bb8"
-- command: format.anchor
+    color:
+      rgb: "#3B2BB8"
+- command: format.verticalAlign
   params:
     ids:
       - $tm0.id
@@ -865,8 +900,8 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $tm3.id
       - $tm4.id
       - $tm5.id
-    anchor: middle
-- command: format.anchor
+    verticalAlign: center
+- command: format.verticalAlign
   params:
     ids:
       - $ti0.id
@@ -875,17 +910,19 @@ A one-day design summit agenda with a gradient side panel, six session cards and
       - $ti3.id
       - $ti4.id
       - $ti5.id
-    anchor: middle
+    verticalAlign: center
 - command: shape.fill
   params:
     ids:
       - $c1.id
-    color: "#fff7f4"
+    color:
+      rgb: "#FFF7F4"
 - command: shape.line
   params:
     ids:
       - $c1.id
-    color: "#ff7a59"
+    color:
+      rgb: "#FF7A59"
     width: 1.5
 - command: slide.inspect
   params:

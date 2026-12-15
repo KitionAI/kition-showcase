@@ -12,7 +12,7 @@ A pitch-deck unit economics slide with a hand-built waterfall from yearly revenu
 | Document | [unit-economics-waterfall.pptx](unit-economics-waterfall.pptx) (28 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.shapes.edit`, `slide.drawing.objects`, `slide.format.character` |
-| Built by | `kition-slide`: 81 commands in 109 ms |
+| Built by | `kition-slide`: 81 commands in 555 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ ratios investors ask for.
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.slide.shapes`: `{"any":{"preset":"rect","fill":"#E11D48","box":[420,267,84,73.7]}}`
+- `results.slide.shapes`: `{"any":{"geometry":{"preset":"rect"},"fill":{"color":{"rgb":"#E11D48"}},"frame":{"x":420,"y":267,"width":84,"height":73.7}}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -41,21 +41,20 @@ ratios investors ask for.
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 36
-      - 300
-      - 22
+    frame:
+      x: 48
+      y: 36
+      width: 300
+      height: 22
     text: UNIT ECONOMICS
   as: eyebrow
 - command: format.fontSize
   params:
     ids:
       - $eyebrow.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -64,31 +63,32 @@ ratios investors ask for.
   params:
     ids:
       - $eyebrow.id
-    pt: 3
+    spacing: 3
 - command: format.color
   params:
     ids:
       - $eyebrow.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 60
-      - 620
-      - 50
+    frame:
+      x: 48
+      y: 60
+      width: 620
+      height: 50
     text: Every customer clears $570 a year
   as: title
 - command: format.fontName
   params:
     ids:
       - $title.id
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 30
+    fontSize: 30
 - command: format.bold
   params:
     ids:
@@ -97,61 +97,65 @@ ratios investors ask for.
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 48
-      - 102
-      - 620
-      - 24
+    frame:
+      x: 48
+      y: 102
+      width: 620
+      height: 24
     text: Average per customer per year, cohorts from 2025 · acquisition cost spread over two years
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 96
-      - 191
-      - 84
-      - 285
+    frame:
+      x: 96
+      y: 191
+      width: 84
+      height: 285
   as: bar0
 - command: shape.fill
   params:
     ids:
       - $bar0.id
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: textBox.insert
   params:
-    rect:
-      - 86
-      - 163
-      - 104
-      - 24
+    frame:
+      x: 86
+      y: 163
+      width: 104
+      height: 24
     text: $$1,200
   as: val0
 - command: format.color
   params:
     ids:
       - $val0.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 84
-      - 482
-      - 108
-      - 40
+    frame:
+      x: 84
+      y: 482
+      width: 108
+      height: 40
     text: Revenue
   as: cat0
 - command: shape.freeform
@@ -165,38 +169,40 @@ ratios investors ask for.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 204
-      - 191
-      - 84
-      - 42.7
+    frame:
+      x: 204
+      y: 191
+      width: 84
+      height: 42.7
   as: bar1
 - command: shape.fill
   params:
     ids:
       - $bar1.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 194
-      - 163
-      - 104
-      - 24
+    frame:
+      x: 194
+      y: 163
+      width: 104
+      height: 24
     text: −$180
   as: val1
 - command: format.color
   params:
     ids:
       - $val1.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 192
-      - 482
-      - 108
-      - 40
+    frame:
+      x: 192
+      y: 482
+      width: 108
+      height: 40
     text: Hosting and payments
   as: cat1
 - command: shape.freeform
@@ -210,38 +216,40 @@ ratios investors ask for.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 312
-      - 233.8
-      - 84
-      - 33.2
+    frame:
+      x: 312
+      y: 233.8
+      width: 84
+      height: 33.2
   as: bar2
 - command: shape.fill
   params:
     ids:
       - $bar2.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 302
-      - 205.8
-      - 104
-      - 24
+    frame:
+      x: 302
+      y: 205.8
+      width: 104
+      height: 24
     text: −$140
   as: val2
 - command: format.color
   params:
     ids:
       - $val2.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 300
-      - 482
-      - 108
-      - 40
+    frame:
+      x: 300
+      y: 482
+      width: 108
+      height: 40
     text: Support
   as: cat2
 - command: shape.freeform
@@ -255,38 +263,40 @@ ratios investors ask for.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 420
-      - 267
-      - 84
-      - 73.7
+    frame:
+      x: 420
+      y: 267
+      width: 84
+      height: 73.7
   as: bar3
 - command: shape.fill
   params:
     ids:
       - $bar3.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 410
-      - 239
-      - 104
-      - 24
+    frame:
+      x: 410
+      y: 239
+      width: 104
+      height: 24
     text: −$310
   as: val3
 - command: format.color
   params:
     ids:
       - $val3.id
-    color: "#e11d48"
+    color:
+      rgb: "#E11D48"
 - command: textBox.insert
   params:
-    rect:
-      - 408
-      - 482
-      - 108
-      - 40
+    frame:
+      x: 408
+      y: 482
+      width: 108
+      height: 40
     text: Acquisition
   as: cat3
 - command: shape.freeform
@@ -300,38 +310,40 @@ ratios investors ask for.
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 528
-      - 340.6
-      - 84
-      - 135.4
+    frame:
+      x: 528
+      y: 340.6
+      width: 84
+      height: 135.4
   as: bar4
 - command: shape.fill
   params:
     ids:
       - $bar4.id
-    color: "#134e4a"
+    color:
+      rgb: "#134E4A"
 - command: textBox.insert
   params:
-    rect:
-      - 518
-      - 312.6
-      - 104
-      - 24
+    frame:
+      x: 518
+      y: 312.6
+      width: 104
+      height: 24
     text: $$570
   as: val4
 - command: format.color
   params:
     ids:
       - $val4.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 516
-      - 482
-      - 108
-      - 40
+    frame:
+      x: 516
+      y: 482
+      width: 108
+      height: 40
     text: Contribution
   as: cat4
 - command: shape.line
@@ -350,7 +362,8 @@ ratios investors ask for.
       - $lk1.id
       - $lk2.id
       - $lk3.id
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
     width: 1
     dash: dash
 - command: shape.freeform
@@ -365,7 +378,8 @@ ratios investors ask for.
   params:
     ids:
       - $axis.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
     width: 1.25
 - command: format.fontSize
   params:
@@ -375,7 +389,7 @@ ratios investors ask for.
       - $val2.id
       - $val3.id
       - $val4.id
-    size: 15
+    fontSize: 15
 - command: format.bold
   params:
     ids:
@@ -406,7 +420,7 @@ ratios investors ask for.
       - $cat2.id
       - $cat3.id
       - $cat4.id
-    size: 12
+    fontSize: 12
 - command: format.color
   params:
     ids:
@@ -415,21 +429,23 @@ ratios investors ask for.
       - $cat2.id
       - $cat3.id
       - $cat4.id
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 688
-      - 0
-      - 272
-      - 540
+    frame:
+      x: 688
+      y: 0
+      width: 272
+      height: 540
   as: panel
 - command: shape.fill
   params:
     ids:
       - $panel.id
-    color: "#f0fdfa"
+    color:
+      rgb: "#F0FDFA"
 - command: shape.line
   params:
     ids:
@@ -437,33 +453,33 @@ ratios investors ask for.
     none: true
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 84
-      - 220
-      - 100
+    frame:
+      x: 716
+      y: 84
+      width: 220
+      height: 100
     text: |-
       85%
       gross margin after hosting and payments
   as: m1
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 210
-      - 220
-      - 100
+    frame:
+      x: 716
+      y: 210
+      width: 220
+      height: 100
     text: |-
       4.3×
       lifetime value to acquisition cost
   as: m2
 - command: textBox.insert
   params:
-    rect:
-      - 716
-      - 336
-      - 220
-      - 100
+    frame:
+      x: 716
+      y: 336
+      width: 220
+      height: 100
     text: |-
       8.5 months
       to pay back the $620 it costs to win a customer
@@ -474,14 +490,15 @@ ratios investors ask for.
       - $m1.id
       - $m2.id
       - $m3.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $m1.id
       - $m2.id
       - $m3.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: text.edit
   params:
     id: $m1.id
@@ -495,15 +512,16 @@ ratios investors ask for.
       - 0
 - command: format.fontSize
   params:
-    size: 36
+    fontSize: 36
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: text.edit
   params:
     id: $m2.id
@@ -517,15 +535,16 @@ ratios investors ask for.
       - 0
 - command: format.fontSize
   params:
-    size: 36
+    fontSize: 36
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: text.edit
   params:
     id: $m3.id
@@ -539,15 +558,16 @@ ratios investors ask for.
       - 0
 - command: format.fontSize
   params:
-    size: 36
+    fontSize: 36
 - command: format.bold
   params: {}
 - command: format.fontName
   params:
-    family: Bricolage Grotesque
+    fontFamily: Bricolage Grotesque
 - command: format.color
   params:
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: text.exit
   params: {}
 - command: slide.inspect

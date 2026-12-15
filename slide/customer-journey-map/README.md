@@ -12,7 +12,7 @@ Five stages of switching home internet, with chevron headers, what the customer 
 | Document | [customer-journey-map.pptx](customer-journey-map.pptx) (29 KB) |
 | Contents | 1 slide; 960 × 540 pt |
 | Features | `slide.drawing.objects`, `slide.shapes.edit`, `slide.format.character` |
-| Built by | `kition-slide`: 82 commands in 78 ms |
+| Built by | `kition-slide`: 82 commands in 89 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
 ## Checks
 
 - `inspect.slides`: `{"count":1}`
-- `results.curve.shape.geom.kind`: `"custom"`
-- `results.slide.shapes`: `{"any":{"preset":"chevron","text":"Installation"}}`
+- `results.curve.shape.geometry`: `{"preset":{"exists":false},"paths":{"min":1}}`
+- `results.slide.shapes`: `{"any":{"geometry":{"preset":"chevron"},"text":"Installation"}}`
 - `results.slide.design`: `{"none":{"code":"design.low-contrast"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -37,21 +37,20 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
 - command: slide.layout
   params:
     layout: blank
-    index: 0
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 30
-      - 700
-      - 44
+    frame:
+      x: 40
+      y: 30
+      width: 700
+      height: 44
     text: "Journey map: switching home internet"
   as: title
 - command: format.fontSize
   params:
     ids:
       - $title.id
-    size: 28
+    fontSize: 28
 - command: format.bold
   params:
     ids:
@@ -60,215 +59,222 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
   params:
     ids:
       - $title.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 68
-      - 700
-      - 24
+    frame:
+      x: 40
+      y: 68
+      width: 700
+      height: 24
     text: "Persona: Dana, 34, works from home · from 14 interviews in September"
   as: lede
 - command: format.fontSize
   params:
     ids:
       - $lede.id
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     ids:
       - $lede.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: shape.insert
   params:
     preset: homePlate
-    rect:
-      - 152
-      - 104
-      - 164
-      - 42
+    frame:
+      x: 152
+      y: 104
+      width: 164
+      height: 42
     text: Discover
-    adj:
-      - 30000
+    adjust:
+      adj: 30000
   as: h0
 - command: shape.fill
   params:
     ids:
       - $h0.id
-    color: "#172554"
+    color:
+      rgb: "#172554"
 - command: textBox.insert
   params:
-    rect:
-      - 160
-      - 160
-      - 142
-      - 84
+    frame:
+      x: 160
+      y: 160
+      width: 142
+      height: 84
     text: Sees a neighbour’s yard sign and checks coverage
   as: d0
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 160
-      - 430
-      - 140
-      - 68
+    frame:
+      x: 160
+      y: 430
+      width: 140
+      height: 68
     text: Coverage map on the sign
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: o0
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 306
-      - 104
-      - 164
-      - 42
+    frame:
+      x: 306
+      y: 104
+      width: 164
+      height: 42
     text: Compare
-    adj:
-      - 30000
+    adjust:
+      adj: 30000
   as: h1
 - command: shape.fill
   params:
     ids:
       - $h1.id
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: textBox.insert
   params:
-    rect:
-      - 314
-      - 160
-      - 142
-      - 84
+    frame:
+      x: 314
+      y: 160
+      width: 142
+      height: 84
     text: Reads three plans and a speed table
   as: d1
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 314
-      - 430
-      - 140
-      - 68
+    frame:
+      x: 314
+      y: 430
+      width: 140
+      height: 68
     text: One plain plan picker
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: o1
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 460
-      - 104
-      - 164
-      - 42
+    frame:
+      x: 460
+      y: 104
+      width: 164
+      height: 42
     text: Sign up
-    adj:
-      - 30000
+    adjust:
+      adj: 30000
   as: h2
 - command: shape.fill
   params:
     ids:
       - $h2.id
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: textBox.insert
   params:
-    rect:
-      - 468
-      - 160
-      - 142
-      - 84
+    frame:
+      x: 468
+      y: 160
+      width: 142
+      height: 84
     text: Orders online in six minutes
   as: d2
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 468
-      - 430
-      - 140
-      - 68
+    frame:
+      x: 468
+      y: 430
+      width: 140
+      height: 68
     text: Keep it this simple
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: o2
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 614
-      - 104
-      - 164
-      - 42
+    frame:
+      x: 614
+      y: 104
+      width: 164
+      height: 42
     text: Installation
-    adj:
-      - 30000
+    adjust:
+      adj: 30000
   as: h3
 - command: shape.fill
   params:
     ids:
       - $h3.id
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: textBox.insert
   params:
-    rect:
-      - 622
-      - 160
-      - 142
-      - 84
+    frame:
+      x: 622
+      y: 160
+      width: 142
+      height: 84
     text: Waits in for a two-hour engineer slot
   as: d3
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 622
-      - 430
-      - 140
-      - 68
+    frame:
+      x: 622
+      y: 430
+      width: 140
+      height: 68
     text: Text the engineer’s ETA
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: o3
 - command: shape.insert
   params:
     preset: chevron
-    rect:
-      - 768
-      - 104
-      - 164
-      - 42
+    frame:
+      x: 768
+      y: 104
+      width: 164
+      height: 42
     text: First bill
-    adj:
-      - 30000
+    adjust:
+      adj: 30000
   as: h4
 - command: shape.fill
   params:
     ids:
       - $h4.id
-    color: "#2563eb"
+    color:
+      rgb: "#2563EB"
 - command: textBox.insert
   params:
-    rect:
-      - 776
-      - 160
-      - 142
-      - 84
+    frame:
+      x: 776
+      y: 160
+      width: 142
+      height: 84
     text: Gets a bill with a pro-rated line
   as: d4
 - command: shape.insert
   params:
     preset: roundRect
-    rect:
-      - 776
-      - 430
-      - 140
-      - 68
+    frame:
+      x: 776
+      y: 430
+      width: 140
+      height: 68
     text: Explain pro-rating up front
-    adj:
-      - 12000
+    adjust:
+      adj: 12000
   as: o4
 - command: shape.line
   params:
@@ -287,7 +293,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $h2.id
       - $h3.id
       - $h4.id
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     ids:
@@ -304,7 +310,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $h2.id
       - $h3.id
       - $h4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.fontSize
   params:
     ids:
@@ -313,7 +320,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $d2.id
       - $d3.id
       - $d4.id
-    size: 12.5
+    fontSize: 12.5
 - command: format.color
   params:
     ids:
@@ -322,7 +329,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $d2.id
       - $d3.id
       - $d4.id
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.lineSpacing
   params:
     ids:
@@ -331,7 +339,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $d2.id
       - $d3.id
       - $d4.id
-    lines: 1.15
+    lineSpacing: 1.15
 - command: shape.fill
   params:
     ids:
@@ -340,7 +348,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $o2.id
       - $o3.id
       - $o4.id
-    color: "#fef9c3"
+    color:
+      rgb: "#FEF9C3"
 - command: shape.line
   params:
     ids:
@@ -349,7 +358,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $o2.id
       - $o3.id
       - $o4.id
-    color: "#facc15"
+    color:
+      rgb: "#FACC15"
     width: 1
 - command: format.fontSize
   params:
@@ -359,7 +369,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $o2.id
       - $o3.id
       - $o4.id
-    size: 12.5
+    fontSize: 12.5
 - command: format.color
   params:
     ids:
@@ -368,21 +378,23 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $o2.id
       - $o3.id
       - $o4.id
-    color: "#713f12"
+    color:
+      rgb: "#713F12"
 - command: shape.insert
   params:
     preset: rect
-    rect:
-      - 152
-      - 256
-      - 774
-      - 160
+    frame:
+      x: 152
+      y: 256
+      width: 774
+      height: 160
   as: lane
 - command: shape.fill
   params:
     ids:
       - $lane.id
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: shape.line
   params:
     ids:
@@ -400,7 +412,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
   params:
     ids:
       - $zero.id
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
     width: 1
     dash: dash
 - command: shape.freeform
@@ -422,148 +435,159 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
   params:
     ids:
       - $curve.id
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
     width: 2.5
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 221
-      - 291
-      - 16
-      - 16
+    frame:
+      x: 221
+      y: 291
+      width: 16
+      height: 16
   as: e0
 - command: shape.fill
   params:
     ids:
       - $e0.id
-    color: "#16a34a"
+    color:
+      rgb: "#16A34A"
 - command: textBox.insert
   params:
-    rect:
-      - 169
-      - 269
-      - 120
-      - 22
+    frame:
+      x: 169
+      y: 269
+      width: 120
+      height: 22
     text: Curious
   as: ew0
 - command: format.color
   params:
     ids:
       - $ew0.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 375
-      - 351
-      - 16
-      - 16
+    frame:
+      x: 375
+      y: 351
+      width: 16
+      height: 16
   as: e1
 - command: shape.fill
   params:
     ids:
       - $e1.id
-    color: "#dc2626"
+    color:
+      rgb: "#DC2626"
 - command: textBox.insert
   params:
-    rect:
-      - 323
-      - 369
-      - 120
-      - 22
+    frame:
+      x: 323
+      y: 369
+      width: 120
+      height: 22
     text: Confused
   as: ew1
 - command: format.color
   params:
     ids:
       - $ew1.id
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 529
-      - 273
-      - 16
-      - 16
+    frame:
+      x: 529
+      y: 273
+      width: 16
+      height: 16
   as: e2
 - command: shape.fill
   params:
     ids:
       - $e2.id
-    color: "#16a34a"
+    color:
+      rgb: "#16A34A"
 - command: textBox.insert
   params:
-    rect:
-      - 477
-      - 251
-      - 120
-      - 22
+    frame:
+      x: 477
+      y: 251
+      width: 120
+      height: 22
     text: Relieved
   as: ew2
 - command: format.color
   params:
     ids:
       - $ew2.id
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 683
-      - 381
-      - 16
-      - 16
+    frame:
+      x: 683
+      y: 381
+      width: 16
+      height: 16
   as: e3
 - command: shape.fill
   params:
     ids:
       - $e3.id
-    color: "#dc2626"
+    color:
+      rgb: "#DC2626"
 - command: textBox.insert
   params:
-    rect:
-      - 631
-      - 399
-      - 120
-      - 22
+    frame:
+      x: 631
+      y: 399
+      width: 120
+      height: 22
     text: Frustrated
   as: ew3
 - command: format.color
   params:
     ids:
       - $ew3.id
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: shape.insert
   params:
     preset: ellipse
-    rect:
-      - 837
-      - 333
-      - 16
-      - 16
+    frame:
+      x: 837
+      y: 333
+      width: 16
+      height: 16
   as: e4
 - command: shape.fill
   params:
     ids:
       - $e4.id
-    color: "#dc2626"
+    color:
+      rgb: "#DC2626"
 - command: textBox.insert
   params:
-    rect:
-      - 785
-      - 351
-      - 120
-      - 22
+    frame:
+      x: 785
+      y: 351
+      width: 120
+      height: 22
     text: Unsure
   as: ew4
 - command: format.color
   params:
     ids:
       - $ew4.id
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: shape.line
   params:
     ids:
@@ -572,7 +596,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $e2.id
       - $e3.id
       - $e4.id
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     width: 2
 - command: format.fontSize
   params:
@@ -582,7 +607,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $ew2.id
       - $ew3.id
       - $ew4.id
-    size: 11
+    fontSize: 11
 - command: format.bold
   params:
     ids:
@@ -602,38 +627,38 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
     align: center
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 112
-      - 104
-      - 26
+    frame:
+      x: 40
+      y: 112
+      width: 104
+      height: 26
     text: Stage
   as: rl0
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 164
-      - 104
-      - 26
+    frame:
+      x: 40
+      y: 164
+      width: 104
+      height: 26
     text: Doing
   as: rl1
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 322
-      - 104
-      - 26
+    frame:
+      x: 40
+      y: 322
+      width: 104
+      height: 26
     text: Feeling
   as: rl2
 - command: textBox.insert
   params:
-    rect:
-      - 40
-      - 450
-      - 104
-      - 26
+    frame:
+      x: 40
+      y: 450
+      width: 104
+      height: 26
     text: Fix
   as: rl3
 - command: format.fontSize
@@ -643,7 +668,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $rl1.id
       - $rl2.id
       - $rl3.id
-    size: 12
+    fontSize: 12
 - command: format.bold
   params:
     ids:
@@ -666,7 +691,7 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $rl1.id
       - $rl2.id
       - $rl3.id
-    pt: 1.5
+    spacing: 1.5
 - command: format.color
   params:
     ids:
@@ -674,7 +699,8 @@ dots and a word for each feeling; yellow sticky-note cards along the bottom say 
       - $rl1.id
       - $rl2.id
       - $rl3.id
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: arrange.sendToBack
   params:
     ids:

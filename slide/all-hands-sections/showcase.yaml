@@ -21,23 +21,23 @@ steps:
   - { command: format.bold, params: { ids: ["$s0.shapes.0.id"], on: true } }
   - { command: slide.new, params: { layout: "sectionHeader" } }
   - { command: slide.inspect, params: { index: 1 }, as: s1 }
-  - { command: slide.background, params: { color: "#4338CA" } }
+  - { command: slide.background, params: { color: { rgb: "#4338CA" } } }
   - { command: text.set, params: { id: $s1.shapes.0.id, text: "What we shipped" } }
   - { command: text.set, params: { id: $s1.shapes.1.id, text: "Three launches, one migration and a quieter pager" } }
   - { command: format.bold, params: { ids: ["$s1.shapes.0.id"], on: true } }
-  - { command: format.fontSize, params: { ids: ["$s1.shapes.0.id"], size: 54 } }
-  - { command: format.color, params: { ids: ["$s1.shapes.0.id"], color: "#ffffff" } }
-  - { command: format.color, params: { ids: ["$s1.shapes.1.id"], color: "#c7d2fe" } }
-  - { command: format.fontSize, params: { ids: ["$s1.shapes.1.id"], size: 18 } }
-  - { command: textBox.insert, params: { rect: [560, 20, 380, 300], text: "01" }, as: n1 }
-  - { command: format.fontName, params: { ids: ["$n1.id"], family: "Bricolage Grotesque" } }
-  - { command: format.fontSize, params: { ids: ["$n1.id"], size: 220 } }
+  - { command: format.fontSize, params: { ids: ["$s1.shapes.0.id"], fontSize: 54 } }
+  - { command: format.color, params: { ids: ["$s1.shapes.0.id"], color: { rgb: "#FFFFFF" } } }
+  - { command: format.color, params: { ids: ["$s1.shapes.1.id"], color: { rgb: "#C7D2FE" } } }
+  - { command: format.fontSize, params: { ids: ["$s1.shapes.1.id"], fontSize: 18 } }
+  - { command: textBox.insert, params: { frame: { x: 560, y: 20, width: 380, height: 300 }, text: "01" }, as: n1 }
+  - { command: format.fontName, params: { ids: ["$n1.id"], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: ["$n1.id"], fontSize: 220 } }
   - { command: format.bold, params: { ids: ["$n1.id"] } }
   - { command: format.align, params: { ids: ["$n1.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$n1.id"], color: "#5b54d9" } }
+  - { command: format.color, params: { ids: ["$n1.id"], color: { rgb: "#5B54D9" } } }
   - { command: arrange.sendToBack, params: { ids: ["$n1.id"] } }
-  - { command: shape.insert, params: { preset: "rect", rect: [65, 120, 64, 6] }, as: bar1 }
-  - { command: shape.fill, params: { ids: ["$bar1.id"], color: "#F59E0B" } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 65, y: 120, width: 64, height: 6 } }, as: bar1 }
+  - { command: shape.fill, params: { ids: ["$bar1.id"], color: { rgb: "#F59E0B" } } }
   - { command: shape.line, params: { ids: ["$bar1.id"], none: true } }
   - { command: slide.new, params: { layout: "twoContent" } }
   - { command: slide.inspect, params: { index: 2 }, as: s2 }
@@ -47,23 +47,23 @@ steps:
   - { command: format.bold, params: { ids: ["$s2.shapes.0.id"], on: true } }
   - { command: slide.new, params: { layout: "sectionHeader" } }
   - { command: slide.inspect, params: { index: 3 }, as: s3 }
-  - { command: slide.background, params: { color: "#0F766E" } }
+  - { command: slide.background, params: { color: { rgb: "#0F766E" } } }
   - { command: text.set, params: { id: $s3.shapes.0.id, text: "What we learned" } }
   - { command: text.set, params: { id: $s3.shapes.1.id, text: "Notes from four retrospectives" } }
   - { command: format.bold, params: { ids: ["$s3.shapes.0.id"], on: true } }
-  - { command: format.fontSize, params: { ids: ["$s3.shapes.0.id"], size: 54 } }
-  - { command: format.color, params: { ids: ["$s3.shapes.0.id"], color: "#ffffff" } }
-  - { command: format.color, params: { ids: ["$s3.shapes.1.id"], color: "#ccfbf1" } }
-  - { command: format.fontSize, params: { ids: ["$s3.shapes.1.id"], size: 18 } }
-  - { command: textBox.insert, params: { rect: [560, 20, 380, 300], text: "02" }, as: n3 }
-  - { command: format.fontName, params: { ids: ["$n3.id"], family: "Bricolage Grotesque" } }
-  - { command: format.fontSize, params: { ids: ["$n3.id"], size: 220 } }
+  - { command: format.fontSize, params: { ids: ["$s3.shapes.0.id"], fontSize: 54 } }
+  - { command: format.color, params: { ids: ["$s3.shapes.0.id"], color: { rgb: "#FFFFFF" } } }
+  - { command: format.color, params: { ids: ["$s3.shapes.1.id"], color: { rgb: "#CCFBF1" } } }
+  - { command: format.fontSize, params: { ids: ["$s3.shapes.1.id"], fontSize: 18 } }
+  - { command: textBox.insert, params: { frame: { x: 560, y: 20, width: 380, height: 300 }, text: "02" }, as: n3 }
+  - { command: format.fontName, params: { ids: ["$n3.id"], fontFamily: "Bricolage Grotesque" } }
+  - { command: format.fontSize, params: { ids: ["$n3.id"], fontSize: 220 } }
   - { command: format.bold, params: { ids: ["$n3.id"] } }
   - { command: format.align, params: { ids: ["$n3.id"], align: "right" } }
-  - { command: format.color, params: { ids: ["$n3.id"], color: "#2a8a82" } }
+  - { command: format.color, params: { ids: ["$n3.id"], color: { rgb: "#2A8A82" } } }
   - { command: arrange.sendToBack, params: { ids: ["$n3.id"] } }
-  - { command: shape.insert, params: { preset: "rect", rect: [65, 120, 64, 6] }, as: bar3 }
-  - { command: shape.fill, params: { ids: ["$bar3.id"], color: "#F59E0B" } }
+  - { command: shape.insert, params: { preset: "rect", frame: { x: 65, y: 120, width: 64, height: 6 } }, as: bar3 }
+  - { command: shape.fill, params: { ids: ["$bar3.id"], color: { rgb: "#F59E0B" } } }
   - { command: shape.line, params: { ids: ["$bar3.id"], none: true } }
   - { command: slide.new, params: { layout: "comparison" } }
   - { command: slide.inspect, params: { index: 4 }, as: s4 }
@@ -73,20 +73,21 @@ steps:
   - { command: text.set, params: { id: $s4.shapes.3.id, text: "Stop" } }
   - { command: text.set, params: { id: $s4.shapes.4.id, text: "Friday-evening deploys\nMeetings without an agenda\nAlerts nobody acts on" } }
   - { command: format.bold, params: { ids: ["$s4.shapes.0.id"], on: true } }
-  - { command: format.color, params: { ids: ["$s4.shapes.1.id"], color: "#047857" } }
-  - { command: format.color, params: { ids: ["$s4.shapes.3.id"], color: "accent5" } }
-  - { command: section.add, params: { name: "Opening", at: 0 } }
-  - { command: section.add, params: { name: "Shipped", at: 1 } }
-  - { command: section.add, params: { name: "Learned", at: 3 } }
+  - { command: format.color, params: { ids: ["$s4.shapes.1.id"], color: { rgb: "#047857" } } }
+  - { command: format.color, params: { ids: ["$s4.shapes.3.id"], color: { theme: "accent5" } } }
+  - { command: file.inspect, params: {}, as: order }
+  - { command: section.add, params: { name: "Opening", slide: $order.slides.0.id } }
+  - { command: section.add, params: { name: "Shipped", slide: $order.slides.1.id } }
+  - { command: section.add, params: { name: "Learned", slide: $order.slides.3.id } }
   - { command: slide.headerFooter, params: { slideNumber: true, footer: true, footerText: "Platform team · Spring all-hands", hideOnTitle: true, all: true } }
   - { command: slide.inspect, params: { index: 1 }, as: f1 }
-  - { command: format.color, params: { ids: ["$f1.shapes.4.id", "$f1.shapes.5.id"], color: "#e0e7ff", onSlide: 2 } }
+  - { command: format.color, params: { ids: ["$f1.shapes.4.id", "$f1.shapes.5.id"], color: { rgb: "#E0E7FF" }, onSlide: 2 } }
   - { command: slide.inspect, params: { index: 3 }, as: f3 }
-  - { command: format.color, params: { ids: ["$f3.shapes.4.id", "$f3.shapes.5.id"], color: "#ccfbf1", onSlide: 4 } }
+  - { command: format.color, params: { ids: ["$f3.shapes.4.id", "$f3.shapes.5.id"], color: { rgb: "#CCFBF1" }, onSlide: 4 } }
   - { command: slide.inspect, params: { index: 2 }, as: f2 }
-  - { command: format.color, params: { ids: ["$f2.shapes.3.id", "$f2.shapes.4.id"], color: "#6b7280", onSlide: 3 } }
+  - { command: format.color, params: { ids: ["$f2.shapes.3.id", "$f2.shapes.4.id"], color: { rgb: "#6B7280" }, onSlide: 3 } }
   - { command: slide.inspect, params: { index: 4 }, as: f4 }
-  - { command: format.color, params: { ids: ["$f4.shapes.5.id", "$f4.shapes.6.id"], color: "#6b7280", onSlide: 5 } }
+  - { command: format.color, params: { ids: ["$f4.shapes.5.id", "$f4.shapes.6.id"], color: { rgb: "#6B7280" }, onSlide: 5 } }
   - { command: slide.go, params: { index: 1 } }
   - { command: file.inspect, params: {  }, as: deck }
 thumbnail: { area: $inspect.slides.1.area }
@@ -97,9 +98,9 @@ expected:
   - actual: results
     values:
       deck.theme: Slate
-      deck.sections: [{ name: Opening, slides: 1 }, { name: Shipped, slides: 2 }, { name: Learned, slides: 2 }]
-      deck.slides.1.layout: Section Header
-      deck.slides.2.layout: Two Content
-      deck.slides.4.layout: Comparison
+      deck.sections: [{ name: Opening, slides: { count: 1 } }, { name: Shipped, slides: { count: 2 } }, { name: Learned, slides: { count: 2 } }]
+      deck.slides.1.layout: sectionHeader
+      deck.slides.2.layout: twoContent
+      deck.slides.4.layout: comparison
 diagnostics: []
 since: "2026-11-09"
