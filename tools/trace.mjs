@@ -106,7 +106,7 @@ function resolveArea(area, inspect, report) {
 function makeRenderer(sample, work) {
   const kit = KITS[sample.kit];
   const thumbnail = sample.thumbnail ?? {};
-  const seek = thumbnail.at === undefined || !kit.seek ? [] : [{ command: kit.seek, params: { [kit.seekParam ?? "seconds"]: thumbnail.at } }];
+  const seek = thumbnail.at === undefined || !kit.seek ? [] : [{ command: kit.seek, params: { [kit.seekParam ?? "seconds"]: kit.seekValue ? kit.seekValue(thumbnail.at) : thumbnail.at } }];
   const epoch = String(Math.floor(Date.parse(`${sample.since}T00:00:00Z`) / 1000));
   const before = prelude(sample);
   const pending = [];
