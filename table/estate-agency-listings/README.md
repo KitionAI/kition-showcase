@@ -9,10 +9,10 @@ Fourteen homes for sale with size, asking price and a price-per-square-metre for
 
 | | |
 |---|---|
-| Document | [estate-agency-listings.ktable](estate-agency-listings.ktable) (208 KB) |
+| Document | [estate-agency-listings.ktable](estate-agency-listings.ktable) (3 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 18 commands in 97 ms |
+| Built by | `kition-table`: 18 commands in 92 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ they hold, with rollups for the count, the total and the highest asking price.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Listings"},{"title":"Agents"}]`
-- `results.shown.result`: `{"view":"Available","viewType":"kanban","records":12}`
+- `results.shown.result`: `{"view":"Available","viewKind":"kanban","records":12}`
 - `results.l.result.total`: `14`
 - `results.l.result.items.4.values.per_m2`: `{"approx":6093.75,"tol":0.01}`
 - `results.a.result.items.0.values`: `{"count":5,"book":1603000,"top":468000}`
 - `results.a.result.items.2.values.top`: `780000`
-- `results.avail.result.type`: `"kanban"`
+- `results.avail.result.kind`: `"kanban"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,11 +47,11 @@ they hold, with rollups for the count, the total and the highest asking price.
     fields:
       - name: address
         title: Address
-        type: text
+        kind: text
         primary: true
       - name: area
         title: Neighbourhood
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Northfield
@@ -61,7 +61,7 @@ they hold, with rollups for the count, the total and the highest asking price.
             - Southgate
       - name: type
         title: Type
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Bungalow
@@ -73,20 +73,20 @@ they hold, with rollups for the count, the total and the highest asking price.
             - Townhouse
       - name: beds
         title: Bedrooms
-        type: number
+        kind: number
       - name: size
         title: Floor area (m²)
-        type: number
+        kind: number
       - name: price
         title: Asking price
-        type: number
+        kind: number
       - name: per_m2
         title: Price per m²
-        type: formula
+        kind: formula
         formula: "{price} / {size}"
       - name: status
         title: Status
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - For sale
@@ -205,11 +205,11 @@ they hold, with rollups for the count, the total and the highest asking price.
     fields:
       - name: agent
         title: Agent
-        type: text
+        kind: text
         primary: true
       - name: email
         title: Email
-        type: text
+        kind: text
   as: t_agents
 - command: edit.transact
   params:
@@ -229,10 +229,10 @@ they hold, with rollups for the count, the total and the highest asking price.
     tableId: $t_agents.result.id
     name: listings
     title: Listings
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_listings.result.id
-      allow_multiple: true
+      targetTable: $t_listings.result.id
+      allowMultiple: true
   as: f_agents_listings
 - command: edit.transact
   params:
@@ -268,10 +268,10 @@ they hold, with rollups for the count, the total and the highest asking price.
     tableId: $t_agents.result.id
     name: count
     title: Listings held
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_agents_listings.result.id
-      target_field_id: $t_listings.result.fields.0.id
+      linkField: $f_agents_listings.result.id
+      targetField: $t_listings.result.fields.0.id
       aggregation: count
   as: f_agents_count
 - command: field.add
@@ -279,10 +279,10 @@ they hold, with rollups for the count, the total and the highest asking price.
     tableId: $t_agents.result.id
     name: book
     title: Book value
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_agents_listings.result.id
-      target_field_id: $t_listings.result.fields.5.id
+      linkField: $f_agents_listings.result.id
+      targetField: $t_listings.result.fields.5.id
       aggregation: sum
   as: f_agents_book
 - command: field.add
@@ -290,21 +290,21 @@ they hold, with rollups for the count, the total and the highest asking price.
     tableId: $t_agents.result.id
     name: top
     title: Top asking price
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_agents_listings.result.id
-      target_field_id: $t_listings.result.fields.5.id
-      aggregation: max
+      linkField: $f_agents_listings.result.id
+      targetField: $t_listings.result.fields.5.id
+      aggregation: maximum
   as: f_agents_top
 - command: tableView.add
   params:
     tableId: $t_listings.result.id
     title: Available
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: area
-          direction: asc
+        - fieldName: area
+          direction: ascending
   as: avail
 - command: tableView.setFilterTree
   params:
@@ -314,14 +314,14 @@ they hold, with rollups for the count, the total and the highest asking price.
       conjunction: and
       children:
         - condition:
-            field_id: $t_listings.result.fields.7.id
-            operator: neq
+            fieldId: $t_listings.result.fields.7.id
+            operator: isNot
             value: Sold
 - command: tableView.add
   params:
     tableId: $t_listings.result.id
     title: Family homes
-    type: grid
+    kind: grid
   as: family
 - command: tableView.setFilterTree
   params:
@@ -331,21 +331,21 @@ they hold, with rollups for the count, the total and the highest asking price.
       conjunction: and
       children:
         - condition:
-            field_id: $t_listings.result.fields.3.id
-            operator: gte
+            fieldId: $t_listings.result.fields.3.id
+            operator: isGreaterEqual
             value: 3
 - command: tableView.setSorts
   params:
     tableId: $t_listings.result.id
     viewId: $family.result.id
     items:
-      - field_id: $t_listings.result.fields.5.id
-        direction: asc
+      - fieldId: $t_listings.result.fields.5.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_listings.result.id
     title: Gallery
-    type: gallery
+    kind: gallery
   as: gal
 - command: record.list
   params:

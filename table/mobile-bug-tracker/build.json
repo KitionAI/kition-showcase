@@ -12,8 +12,8 @@
   "commands": 12,
   "document": {
     "name": "mobile-bug-tracker.ktable",
-    "bytes": 212992,
-    "sha256": "41b015d3b9b98885d6304342f49b1e577272d4dcbe9b496db057d6f0a60dde4d"
+    "bytes": 2476,
+    "sha256": "062f1afd82c193cf5b01a34a719808c5cec70d4992e2b69c65f6c66db054af0c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 124
+  "built_ms": 78
 }

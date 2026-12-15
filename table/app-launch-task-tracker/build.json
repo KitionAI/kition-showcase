@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "app-launch-task-tracker.ktable",
-    "bytes": 212992,
-    "sha256": "7b58f97c3bc4993d9bc922f7d8f3266a6bb6719f957a6d20f637a9d3b3552c22"
+    "bytes": 2736,
+    "sha256": "59dddeab7ad107962aa519730a63e44c0cdceb16b132e8a74f46868279ae6ecb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 129
+  "built_ms": 148
 }

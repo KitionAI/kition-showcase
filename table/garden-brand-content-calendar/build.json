@@ -12,8 +12,8 @@
   "commands": 10,
   "document": {
     "name": "garden-brand-content-calendar.ktable",
-    "bytes": 212992,
-    "sha256": "4e280d7b68ae9f7663e9bc74797e7e642208db35751499518cb5ff58382bac4d"
+    "bytes": 2543,
+    "sha256": "2772c20bdc0d5752507c281d2de4233400e89b0382826db8d54afed9322c5a14"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 64
+  "built_ms": 76
 }

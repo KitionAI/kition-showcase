@@ -9,10 +9,10 @@ Twelve episodes of an interview podcast from idea to published, with release dat
 
 | | |
 |---|---|
-| Document | [podcast-episode-planner.ktable](podcast-episode-planner.ktable) (208 KB) |
+| Document | [podcast-episode-planner.ktable](podcast-episode-planner.ktable) (3 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 15 commands in 102 ms |
+| Built by | `kition-table`: 15 commands in 78 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
 ## Checks
 
 - `inspect.tables`: `[{"title":"Episodes"},{"title":"Guests"}]`
-- `results.shown.result`: `{"view":"Production board","viewType":"kanban","records":12}`
+- `results.shown.result`: `{"view":"Production board","viewKind":"kanban","records":12}`
 - `results.e.result.total`: `12`
 - `results.e.result.items.0.values`: `{"number":41,"guest_org":"Tidepool Institute"}`
 - `results.e.result.items.11.values.guest_org`: `"Greenline Research, Sunward Systems"`
 - `results.e.result.items.6.values.guests`: `[]`
-- `results.cfg.result.config`: `{"row_height":"medium","frozen_column_count":1}`
+- `results.cfg.result.config`: `{"rowHeight":"medium","frozenColumnCount":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,14 +47,14 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
     fields:
       - name: title
         title: Title
-        type: text
+        kind: text
         primary: true
       - name: number
         title: No.
-        type: number
+        kind: number
       - name: status
         title: Status
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Idea
@@ -64,25 +64,25 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
             - Published
       - name: release
         title: Release
-        type: date
+        kind: date
         options:
-          date_format: day_month_year_slash
+          dateFormat: dayMonthYearSlash
       - name: minutes
         title: Minutes
-        type: number
+        kind: number
       - name: season
         title: Season
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Autumn 2026
             - Winter 2026
       - name: sponsor
         title: Sponsor read
-        type: checkbox
+        kind: checkbox
       - name: notes
         title: Show notes
-        type: long_text
+        kind: longText
   as: t_episodes
 - command: edit.transact
   params:
@@ -182,14 +182,14 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
     fields:
       - name: guest
         title: Guest
-        type: text
+        kind: text
         primary: true
       - name: role
         title: Role
-        type: text
+        kind: text
       - name: org
         title: Organisation
-        type: text
+        kind: text
   as: t_guests
 - command: edit.transact
   params:
@@ -221,10 +221,10 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
     tableId: $t_episodes.result.id
     name: guests
     title: Guests
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_guests.result.id
-      allow_multiple: true
+      targetTable: $t_guests.result.id
+      allowMultiple: true
   as: f_episodes_guests
 - command: edit.transact
   params:
@@ -278,33 +278,33 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
     tableId: $t_episodes.result.id
     name: guest_org
     title: Guest organisation
-    type: lookup
+    kind: lookup
     options:
-      link_field_id: $f_episodes_guests.result.id
-      target_field_id: $t_guests.result.fields.2.id
-      multi_value_mode: concat
+      linkField: $f_episodes_guests.result.id
+      targetField: $t_guests.result.fields.2.id
+      multiValueMode: concatenate
   as: f_episodes_guest_org
 - command: tableView.add
   params:
     tableId: $t_episodes.result.id
     title: Production board
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: status
-          direction: asc
+        - fieldName: status
+          direction: ascending
   as: board
 - command: tableView.add
   params:
     tableId: $t_episodes.result.id
     title: Release calendar
-    type: calendar
+    kind: calendar
   as: cal
 - command: tableView.add
   params:
     tableId: $t_episodes.result.id
     title: Back catalogue
-    type: grid
+    kind: grid
   as: back
 - command: tableView.setFilterTree
   params:
@@ -314,22 +314,22 @@ the episode. The back-catalogue view freezes the title column and uses taller ro
       conjunction: and
       children:
         - condition:
-            field_id: $t_episodes.result.fields.2.id
-            operator: eq
+            fieldId: $t_episodes.result.fields.2.id
+            operator: is
             value: Published
 - command: tableView.setSorts
   params:
     tableId: $t_episodes.result.id
     viewId: $back.result.id
     items:
-      - field_id: $t_episodes.result.fields.1.id
-        direction: desc
+      - fieldId: $t_episodes.result.fields.1.id
+        direction: descending
 - command: tableView.setConfig
   params:
     tableId: $t_episodes.result.id
     viewId: $back.result.id
-    row_height: medium
-    frozen_column_count: 1
+    rowHeight: medium
+    frozenColumnCount: 1
   as: cfg
 - command: record.list
   params:

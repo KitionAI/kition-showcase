@@ -9,10 +9,10 @@ Twenty attendees with tickets, payment and check-in, linked to five sessions who
 
 | | |
 |---|---|
-| Document | [design-conference-registrations.ktable](design-conference-registrations.ktable) (220 KB) |
+| Document | [design-conference-registrations.ktable](design-conference-registrations.ktable) (3 KB) |
 | Contents | 2 tables; 1 dashboard |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views`, `table.dashboards` |
-| Built by | `kition-table`: 18 commands in 101 ms |
+| Built by | `kition-table`: 18 commands in 103 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Attendees"},{"title":"Sessions"}]`
-- `inspect.dashboards`: `[{"id":"door","title":"At the door"}]`
+- `inspect.dashboards`: `[{"id":"dashboard:door","title":"At the door"}]`
 - `results.shown.result`: `{"dashboardId":"door","dashboard":"At the door"}`
 - `results.people.result.total`: `20`
 - `results.sess.result.items.0.values`: `{"registered":20,"seats_left":0}`
@@ -48,17 +48,17 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
     fields:
       - name: name
         title: Name
-        type: text
+        kind: text
         primary: true
       - name: email
         title: Email
-        type: text
+        kind: text
       - name: company
         title: Company
-        type: text
+        kind: text
       - name: ticket
         title: Ticket
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Early bird
@@ -67,10 +67,10 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
             - Speaker
       - name: paid
         title: Paid
-        type: checkbox
+        kind: checkbox
       - name: diet
         title: Dietary needs
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - None
@@ -80,10 +80,10 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
             - Gluten-free
       - name: country
         title: Country
-        type: text
+        kind: text
       - name: checked_in
         title: Checked in
-        type: checkbox
+        kind: checkbox
   as: t_attendees
 - command: edit.transact
   params:
@@ -259,11 +259,11 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
     fields:
       - name: session
         title: Session
-        type: text
+        kind: text
         primary: true
       - name: room
         title: Room
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Main hall
@@ -271,12 +271,12 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
             - Room B
       - name: starts
         title: Starts
-        type: datetime
+        kind: datetime
         options:
-          date_format: year_month_day_time_dash
+          dateFormat: yearMonthDayTimeDash
       - name: capacity
         title: Capacity
-        type: number
+        kind: number
   as: t_sessions
 - command: edit.transact
   params:
@@ -310,10 +310,10 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
     tableId: $t_sessions.result.id
     name: attendees
     title: Attendees
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_attendees.result.id
-      allow_multiple: true
+      targetTable: $t_attendees.result.id
+      allowMultiple: true
   as: f_sessions_attendees
 - command: edit.transact
   params:
@@ -389,10 +389,10 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
     tableId: $t_sessions.result.id
     name: registered
     title: Registered
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_sessions_attendees.result.id
-      target_field_id: $t_attendees.result.fields.0.id
+      linkField: $f_sessions_attendees.result.id
+      targetField: $t_attendees.result.fields.0.id
       aggregation: count
   as: f_sessions_registered
 - command: field.add
@@ -400,14 +400,14 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
     tableId: $t_sessions.result.id
     name: seats_left
     title: Seats left
-    type: formula
+    kind: formula
     formula: "{capacity} - {registered}"
   as: f_sessions_seats_left
 - command: tableView.add
   params:
     tableId: $t_attendees.result.id
     title: Unpaid
-    type: grid
+    kind: grid
   as: unpaid
 - command: tableView.setFilterTree
   params:
@@ -417,84 +417,86 @@ counts check-ins and unpaid tickets, and a calendar view lays out the schedule.
       conjunction: and
       children:
         - condition:
-            field_id: $t_attendees.result.fields.4.id
-            operator: eq
+            fieldId: $t_attendees.result.fields.4.id
+            operator: is
             value: false
 - command: tableView.add
   params:
     tableId: $t_attendees.result.id
     title: Badges by ticket
-    type: grid
+    kind: grid
   as: badges
 - command: tableView.setSorts
   params:
     tableId: $t_attendees.result.id
     viewId: $badges.result.id
     items:
-      - field_id: $t_attendees.result.fields.0.id
-        direction: asc
+      - fieldId: $t_attendees.result.fields.0.id
+        direction: ascending
 - command: tableView.setGroups
   params:
     tableId: $t_attendees.result.id
     viewId: $badges.result.id
     items:
-      - field_id: $t_attendees.result.fields.3.id
-        direction: asc
+      - fieldId: $t_attendees.result.fields.3.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_sessions.result.id
     title: Schedule
-    type: calendar
+    kind: calendar
   as: sched
 - command: dashboard.set
   params:
     dashboardId: door
     title: At the door
     order: 0
-    source_table_id: $t_attendees.result.id
+    sourceTable: $t_attendees.result.id
     layout:
-      - widget_id: in
+      - widgetId: in
         x: 0
         y: 0
-        w: 4
-        h: 2
-      - widget_id: unpaid
+        width: 4
+        height: 2
+      - widgetId: unpaid
         x: 4
         y: 0
-        w: 4
-        h: 2
-      - widget_id: tickets
+        width: 4
+        height: 2
+      - widgetId: tickets
         x: 0
         y: 2
-        w: 8
-        h: 4
+        width: 8
+        height: 4
     widgets:
       - id: in
         title: Checked in
-        type: metric
+        kind: metric
         query:
-          aggregation: count_true
-          field_name: checked_in
+          aggregation: countTrue
+          fieldName: checked_in
         config:
-          value_label: people
-          color: "#1aae39"
+          valueLabel: people
+          color:
+            preset: green
       - id: unpaid
         title: Still to pay
-        type: metric
+        kind: metric
         query:
           aggregation: count
           filters:
-            - field_name: paid
-              operator: falsy
+            - fieldName: paid
+              operator: isEmpty
         config:
-          value_label: people
-          color: "#dd5b00"
+          valueLabel: people
+          color:
+            preset: yellow
       - id: tickets
         title: Tickets
-        type: pie
+        kind: pie
         query:
           aggregation: count
-          group_by_field_name: ticket
+          groupByFieldName: ticket
 - command: record.list
   params:
     tableId: $t_attendees.result.id

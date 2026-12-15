@@ -9,10 +9,10 @@ Sixteen posts across blog, newsletter and social channels, with status, pillar, 
 
 | | |
 |---|---|
-| Document | [garden-brand-content-calendar.ktable](garden-brand-content-calendar.ktable) (208 KB) |
+| Document | [garden-brand-content-calendar.ktable](garden-brand-content-calendar.ktable) (2 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views` |
-| Built by | `kition-table`: 10 commands in 64 ms |
+| Built by | `kition-table`: 10 commands in 76 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ count, from which a formula estimates the read time. A long-text brief is shown 
 ## Checks
 
 - `inspect.tables`: `[{"title":"Content calendar"}]`
-- `results.shown.result`: `{"table":"Content calendar","viewType":"grid","records":16}`
+- `results.shown.result`: `{"table":"Content calendar","viewKind":"grid","records":16}`
 - `results.postrecs.result.total`: `16`
 - `results.postrecs.result.items.0.values`: `{"channels":["Blog","Newsletter"],"read_time":7}`
 - `results.postrecs.result.items.2.values.brief`: `{"contains":"**Angle:**"}`
 - `results.brief.result.values.title`: `"Winter care for potted citrus"`
-- `results.cal.result`: `{"type":"calendar","title":"Publishing calendar"}`
+- `results.cal.result`: `{"kind":"calendar","title":"Publishing calendar"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,11 +47,11 @@ count, from which a formula estimates the read time. A long-text brief is shown 
     fields:
       - name: title
         title: Title
-        type: text
+        kind: text
         primary: true
       - name: status
         title: Status
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Idea
@@ -61,7 +61,7 @@ count, from which a formula estimates the read time. A long-text brief is shown 
             - Published
       - name: pillar
         title: Pillar
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - How-to
@@ -71,7 +71,7 @@ count, from which a formula estimates the read time. A long-text brief is shown 
             - Company
       - name: lead
         title: Lead channel
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Blog
@@ -80,7 +80,7 @@ count, from which a formula estimates the read time. A long-text brief is shown 
             - LinkedIn
       - name: channels
         title: Channels
-        type: multi_select
+        kind: multiSelect
         options:
           choices:
             - Blog
@@ -89,12 +89,12 @@ count, from which a formula estimates the read time. A long-text brief is shown 
             - LinkedIn
       - name: publish
         title: Publish on
-        type: date
+        kind: date
         options:
-          date_format: day_month_year_slash
+          dateFormat: dayMonthYearSlash
       - name: author
         title: Author
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Noor
@@ -102,14 +102,14 @@ count, from which a formula estimates the read time. A long-text brief is shown 
             - Theo
       - name: words
         title: Words
-        type: number
+        kind: number
       - name: read_time
         title: Read time (min)
-        type: formula
+        kind: formula
         formula: "{words} / 200"
       - name: brief
         title: Brief
-        type: long_text
+        kind: longText
         options:
           showAs: markdown
   as: t_posts
@@ -277,23 +277,23 @@ count, from which a formula estimates the read time. A long-text brief is shown 
   params:
     tableId: $t_posts.result.id
     title: Publishing calendar
-    type: calendar
+    kind: calendar
   as: cal
 - command: tableView.add
   params:
     tableId: $t_posts.result.id
     title: Workflow
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: status
-          direction: asc
+        - fieldName: status
+          direction: ascending
   as: flow
 - command: tableView.add
   params:
     tableId: $t_posts.result.id
     title: Noor's queue
-    type: grid
+    kind: grid
   as: noor
 - command: tableView.setFilterTree
   params:
@@ -303,20 +303,20 @@ count, from which a formula estimates the read time. A long-text brief is shown 
       conjunction: and
       children:
         - condition:
-            field_id: $t_posts.result.fields.6.id
-            operator: eq
+            fieldId: $t_posts.result.fields.6.id
+            operator: is
             value: Noor
         - condition:
-            field_id: $t_posts.result.fields.1.id
-            operator: neq
+            fieldId: $t_posts.result.fields.1.id
+            operator: isNot
             value: Published
 - command: tableView.setSorts
   params:
     tableId: $t_posts.result.id
     viewId: $noor.result.id
     items:
-      - field_id: $t_posts.result.fields.5.id
-        direction: asc
+      - fieldId: $t_posts.result.fields.5.id
+        direction: ascending
 - command: record.set
   params:
     tableId: $t_posts.result.id

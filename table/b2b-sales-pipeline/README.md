@@ -9,10 +9,10 @@ Eighteen deals with stages, weighted values and owners, linked to eight companie
 
 | | |
 |---|---|
-| Document | [b2b-sales-pipeline.ktable](b2b-sales-pipeline.ktable) (212 KB) |
+| Document | [b2b-sales-pipeline.ktable](b2b-sales-pipeline.ktable) (4 KB) |
 | Contents | 2 tables; 1 dashboard |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views`, `table.dashboards` |
-| Built by | `kition-table`: 20 commands in 113 ms |
+| Built by | `kition-table`: 20 commands in 190 ms |
 
 ## About
 
@@ -24,13 +24,13 @@ dashboard counts open and won deals.
 ## Checks
 
 - `inspect.tables`: `{"count":2,"all":{"title":{"oneOf":["Deals","Companies"]}}}`
-- `inspect.dashboards`: `[{"id":"sales-overview","title":"Sales overview"}]`
-- `results.shown.result`: `{"view":"Pipeline board","viewType":"kanban","records":18}`
+- `inspect.dashboards`: `[{"id":"dashboard:sales-overview","title":"Sales overview"}]`
+- `results.shown.result`: `{"view":"Pipeline board","viewKind":"kanban","records":18}`
 - `results.dealrecs.result.total`: `18`
 - `results.dealrecs.result.items.0.values`: `{"deal":"Fleet tracking rollout","weighted":36000}`
 - `results.corecs.result.items.0.values`: `{"company":"Harbour Logistics","pipeline":86000,"deal_count":3}`
 - `results.corecs.result.items.6.values.pipeline`: `126000`
-- `results.board.result`: `{"type":"kanban","title":"Pipeline board"}`
+- `results.board.result`: `{"kind":"kanban","title":"Pipeline board"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -49,11 +49,11 @@ dashboard counts open and won deals.
     fields:
       - name: deal
         title: Deal
-        type: text
+        kind: text
         primary: true
       - name: stage
         title: Stage
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Lead
@@ -64,17 +64,17 @@ dashboard counts open and won deals.
             - Lost
       - name: value
         title: Value
-        type: number
+        kind: number
       - name: probability
         title: Probability
-        type: number
+        kind: number
       - name: weighted
         title: Weighted value
-        type: formula
+        kind: formula
         formula: "{value} * {probability} / 100"
       - name: owner
         title: Owner
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Ines
@@ -82,12 +82,12 @@ dashboard counts open and won deals.
             - Yuki
       - name: close_date
         title: Close date
-        type: date
+        kind: date
         options:
-          date_format: year_month_day_dash
+          dateFormat: yearMonthDayDash
       - name: next_step
         title: Next step
-        type: text
+        kind: text
     description: Every open and closed deal, with its stage and weighted value.
   as: t_deals
 - command: edit.transact
@@ -230,11 +230,11 @@ dashboard counts open and won deals.
     fields:
       - name: company
         title: Company
-        type: text
+        kind: text
         primary: true
       - name: industry
         title: Industry
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Education
@@ -247,7 +247,7 @@ dashboard counts open and won deals.
             - Travel
       - name: city
         title: City
-        type: text
+        kind: text
   as: t_companies
 - command: edit.transact
   params:
@@ -285,10 +285,10 @@ dashboard counts open and won deals.
     tableId: $t_companies.result.id
     name: deals
     title: Deals
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_deals.result.id
-      allow_multiple: true
+      targetTable: $t_deals.result.id
+      allowMultiple: true
   as: f_companies_deals
 - command: edit.transact
   params:
@@ -343,10 +343,10 @@ dashboard counts open and won deals.
     tableId: $t_companies.result.id
     name: pipeline
     title: Pipeline value
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_companies_deals.result.id
-      target_field_id: $t_deals.result.fields.2.id
+      linkField: $f_companies_deals.result.id
+      targetField: $t_deals.result.fields.2.id
       aggregation: sum
   as: f_companies_pipeline
 - command: field.add
@@ -354,27 +354,27 @@ dashboard counts open and won deals.
     tableId: $t_companies.result.id
     name: deal_count
     title: Deals
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_companies_deals.result.id
-      target_field_id: $t_deals.result.fields.0.id
+      linkField: $f_companies_deals.result.id
+      targetField: $t_deals.result.fields.0.id
       aggregation: count
   as: f_companies_deal_count
 - command: tableView.add
   params:
     tableId: $t_deals.result.id
     title: Pipeline board
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: stage
-          direction: asc
+        - fieldName: stage
+          direction: ascending
   as: board
 - command: tableView.add
   params:
     tableId: $t_deals.result.id
     title: Open deals by value
-    type: grid
+    kind: grid
   as: open
 - command: tableView.setFilterTree
   params:
@@ -384,20 +384,20 @@ dashboard counts open and won deals.
       conjunction: and
       children:
         - condition:
-            field_id: $t_deals.result.fields.1.id
-            operator: neq
+            fieldId: $t_deals.result.fields.1.id
+            operator: isNot
             value: Won
         - condition:
-            field_id: $t_deals.result.fields.1.id
-            operator: neq
+            fieldId: $t_deals.result.fields.1.id
+            operator: isNot
             value: Lost
 - command: tableView.setSorts
   params:
     tableId: $t_deals.result.id
     viewId: $open.result.id
     items:
-      - field_id: $t_deals.result.fields.2.id
-        direction: desc
+      - fieldId: $t_deals.result.fields.2.id
+        direction: descending
 - command: tableView.setField
   params:
     tableId: $t_deals.result.id
@@ -414,75 +414,77 @@ dashboard counts open and won deals.
   params:
     tableId: $t_deals.result.id
     title: By owner
-    type: grid
+    kind: grid
   as: byowner
 - command: tableView.setGroups
   params:
     tableId: $t_deals.result.id
     viewId: $byowner.result.id
     items:
-      - field_id: $t_deals.result.fields.5.id
-        direction: asc
+      - fieldId: $t_deals.result.fields.5.id
+        direction: ascending
 - command: dashboard.set
   params:
     dashboardId: sales-overview
     title: Sales overview
     order: 0
-    source_table_id: $t_deals.result.id
+    sourceTable: $t_deals.result.id
     layout:
-      - widget_id: open
+      - widgetId: open
         x: 0
         y: 0
-        w: 4
-        h: 2
-      - widget_id: won
+        width: 4
+        height: 2
+      - widgetId: won
         x: 4
         y: 0
-        w: 4
-        h: 2
-      - widget_id: by-stage
+        width: 4
+        height: 2
+      - widgetId: by-stage
         x: 0
         y: 2
-        w: 8
-        h: 4
-      - widget_id: by-owner
+        width: 8
+        height: 4
+      - widgetId: by-owner
         x: 8
         y: 0
-        w: 4
-        h: 6
+        width: 4
+        height: 6
     widgets:
       - id: open
         title: Open deals
-        type: metric
+        kind: metric
         query:
           aggregation: count
           filters:
-            - field_name: stage
-              operator: not_equals
+            - fieldName: stage
+              operator: isNot
               value: Won
         config:
-          value_label: deals
-          color: "#5645d4"
+          valueLabel: deals
+          color:
+            preset: purple
       - id: won
         title: Won this quarter
-        type: metric
+        kind: metric
         query:
           aggregation: count
           filters:
-            - field_name: stage
-              operator: equals
+            - fieldName: stage
+              operator: is
               value: Won
         config:
-          value_label: deals
-          color: "#1aae39"
+          valueLabel: deals
+          color:
+            preset: green
       - id: by-stage
         title: Deals by stage
-        type: bar
+        kind: bar
         query:
           aggregation: count
-          group_by_field_name: stage
+          groupByFieldName: stage
         config:
-          category_order:
+          categoryOrder:
             - Lead
             - Qualified
             - Proposal
@@ -491,10 +493,10 @@ dashboard counts open and won deals.
             - Lost
       - id: by-owner
         title: Deals by owner
-        type: pie
+        kind: pie
         query:
           aggregation: count
-          group_by_field_name: owner
+          groupByFieldName: owner
 - command: record.list
   params:
     tableId: $t_deals.result.id

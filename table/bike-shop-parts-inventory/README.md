@@ -9,10 +9,10 @@ Eighteen workshop parts with stock levels, a shortfall formula and stock value, 
 
 | | |
 |---|---|
-| Document | [bike-shop-parts-inventory.ktable](bike-shop-parts-inventory.ktable) (208 KB) |
+| Document | [bike-shop-parts-inventory.ktable](bike-shop-parts-inventory.ktable) (3 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 15 commands in 89 ms |
+| Built by | `kition-table`: 15 commands in 143 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
 ## Checks
 
 - `inspect.tables`: `[{"title":"Parts"},{"title":"Suppliers"}]`
-- `results.shown.result`: `{"view":"By category","viewType":"grid","records":18}`
+- `results.shown.result`: `{"view":"By category","viewKind":"grid","records":18}`
 - `results.partrecs.result.total`: `18`
 - `results.partrecs.result.items.4.values`: `{"part":"Inner tube 700×28","shortfall":8,"stock_value":92.4}`
 - `results.partrecs.result.items.11.values`: `{"shortfall":3,"lead_time":"28"}`
@@ -46,14 +46,14 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
     fields:
       - name: part
         title: Part
-        type: text
+        kind: text
         primary: true
       - name: sku
         title: SKU
-        type: text
+        kind: text
       - name: category
         title: Category
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Accessories
@@ -66,20 +66,20 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
             - Wheels
       - name: on_hand
         title: On hand
-        type: number
+        kind: number
       - name: reorder_at
         title: Reorder at
-        type: number
+        kind: number
       - name: shortfall
         title: Shortfall
-        type: formula
+        kind: formula
         formula: "{reorder_at} - {on_hand}"
       - name: unit_cost
         title: Unit cost
-        type: number
+        kind: number
       - name: stock_value
         title: Stock value
-        type: formula
+        kind: formula
         formula: "{on_hand} * {unit_cost}"
   as: t_parts
 - command: edit.transact
@@ -204,17 +204,17 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
     fields:
       - name: supplier
         title: Supplier
-        type: text
+        kind: text
         primary: true
       - name: country
         title: Country
-        type: text
+        kind: text
       - name: lead_time
         title: Lead time (days)
-        type: number
+        kind: number
       - name: email
         title: Order email
-        type: text
+        kind: text
   as: t_suppliers
 - command: edit.transact
   params:
@@ -244,10 +244,10 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
     tableId: $t_parts.result.id
     name: supplier
     title: Supplier
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_suppliers.result.id
-      allow_multiple: false
+      targetTable: $t_suppliers.result.id
+      allowMultiple: false
   as: f_parts_supplier
 - command: edit.transact
   params:
@@ -332,37 +332,37 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
     tableId: $t_parts.result.id
     name: lead_time
     title: Lead time
-    type: lookup
+    kind: lookup
     options:
-      link_field_id: $f_parts_supplier.result.id
-      target_field_id: $t_suppliers.result.fields.2.id
-      multi_value_mode: concat
+      linkField: $f_parts_supplier.result.id
+      targetField: $t_suppliers.result.fields.2.id
+      multiValueMode: concatenate
   as: f_parts_lead_time
 - command: tableView.add
   params:
     tableId: $t_parts.result.id
     title: By category
-    type: grid
+    kind: grid
   as: bycat
 - command: tableView.setSorts
   params:
     tableId: $t_parts.result.id
     viewId: $bycat.result.id
     items:
-      - field_id: $t_parts.result.fields.0.id
-        direction: asc
+      - fieldId: $t_parts.result.fields.0.id
+        direction: ascending
 - command: tableView.setGroups
   params:
     tableId: $t_parts.result.id
     viewId: $bycat.result.id
     items:
-      - field_id: $t_parts.result.fields.2.id
-        direction: asc
+      - fieldId: $t_parts.result.fields.2.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_parts.result.id
     title: Low stock
-    type: grid
+    kind: grid
   as: low
 - command: tableView.setFilterTree
   params:
@@ -372,16 +372,16 @@ supplier's lead time. A grouped view sorts parts by category and a filtered one 
       conjunction: and
       children:
         - condition:
-            field_id: $t_parts.result.fields.5.id
-            operator: gt
+            fieldId: $t_parts.result.fields.5.id
+            operator: isGreater
             value: 0
 - command: tableView.setSorts
   params:
     tableId: $t_parts.result.id
     viewId: $low.result.id
     items:
-      - field_id: $t_parts.result.fields.5.id
-        direction: desc
+      - fieldId: $t_parts.result.fields.5.id
+        direction: descending
 - command: record.list
   params:
     tableId: $t_parts.result.id

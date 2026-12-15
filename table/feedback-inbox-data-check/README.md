@@ -9,10 +9,10 @@ A customer feedback inbox where the kit's check finds a sentiment that is not on
 
 | | |
 |---|---|
-| Document | [feedback-inbox-data-check.ktable](feedback-inbox-data-check.ktable) (200 KB) |
+| Document | [feedback-inbox-data-check.ktable](feedback-inbox-data-check.ktable) (2 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views`, `table.agent.observe` |
-| Built by | `kition-table`: 8 commands in 51 ms |
+| Built by | `kition-table`: 8 commands in 41 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ does not offer, and one row has no owner although the field is required.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Feedback inbox"}]`
-- `results.shown.result`: `{"table":"Feedback inbox","viewType":"grid","records":12}`
+- `results.shown.result`: `{"table":"Feedback inbox","viewKind":"grid","records":12}`
 - `results.f.result.total`: `12`
 - `results.f.result.items.5.values.sentiment`: `"Mixed"`
 - `results.f.result.items.7.values.owner`: `{"exists":false}`
@@ -45,14 +45,14 @@ does not offer, and one row has no owner although the field is required.
     fields:
       - name: feedback
         title: Feedback
-        type: text
+        kind: text
         primary: true
       - name: customer
         title: Customer
-        type: text
+        kind: text
       - name: channel
         title: Channel
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Email
@@ -61,7 +61,7 @@ does not offer, and one row has no owner although the field is required.
             - App review
       - name: sentiment
         title: Sentiment
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Positive
@@ -69,7 +69,7 @@ does not offer, and one row has no owner although the field is required.
             - Negative
       - name: topics
         title: Topics
-        type: multi_select
+        kind: multiSelect
         options:
           choices:
             - Bug
@@ -82,10 +82,10 @@ does not offer, and one row has no owner although the field is required.
             - Teams
       - name: received
         title: Received
-        type: date
+        kind: date
       - name: owner
         title: Owner
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Kim
@@ -93,7 +93,7 @@ does not offer, and one row has no owner although the field is required.
         required: true
       - name: resolved
         title: Resolved
-        type: checkbox
+        kind: checkbox
   as: t_feedback
 - command: edit.transact
   params:
@@ -215,7 +215,7 @@ does not offer, and one row has no owner although the field is required.
   params:
     tableId: $t_feedback.result.id
     title: Needs a reply
-    type: grid
+    kind: grid
   as: open
 - command: tableView.setFilterTree
   params:
@@ -225,25 +225,25 @@ does not offer, and one row has no owner although the field is required.
       conjunction: and
       children:
         - condition:
-            field_id: $t_feedback.result.fields.7.id
-            operator: eq
+            fieldId: $t_feedback.result.fields.7.id
+            operator: is
             value: false
 - command: tableView.setSorts
   params:
     tableId: $t_feedback.result.id
     viewId: $open.result.id
     items:
-      - field_id: $t_feedback.result.fields.5.id
-        direction: asc
+      - fieldId: $t_feedback.result.fields.5.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_feedback.result.id
     title: By sentiment
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: sentiment
-          direction: asc
+        - fieldName: sentiment
+          direction: ascending
   as: mood
 - command: record.list
   params:

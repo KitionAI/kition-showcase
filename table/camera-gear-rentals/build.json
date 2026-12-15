@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "camera-gear-rentals.ktable",
-    "bytes": 212992,
-    "sha256": "6dfe7c8c12ac568b6248e47fe5efed492c1eaf214bb191ed27109b5b93ad94bf"
+    "bytes": 2547,
+    "sha256": "0ac78218293a887e5e71d5bf2406d7fcf3804626360c7ad61f6a69b692cbd51a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 88
+  "built_ms": 140
 }

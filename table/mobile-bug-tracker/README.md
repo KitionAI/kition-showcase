@@ -9,10 +9,10 @@ Fourteen bugs imported from CSV, with severity, status, component, platforms and
 
 | | |
 |---|---|
-| Document | [mobile-bug-tracker.ktable](mobile-bug-tracker.ktable) (208 KB) |
+| Document | [mobile-bug-tracker.ktable](mobile-bug-tracker.ktable) (2 KB) |
 | Contents | 1 table |
 | Features | `table.schema`, `table.records`, `table.views`, `table.import-export` |
-| Built by | `kition-table`: 12 commands in 124 ms |
+| Built by | `kition-table`: 12 commands in 78 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ as Markdown.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Bugs"}]`
-- `results.shown.result`: `{"view":"Triage board","viewType":"kanban","records":14}`
+- `results.shown.result`: `{"view":"Triage board","viewKind":"kanban","records":14}`
 - `results.bugrecs.result.total`: `14`
 - `results.bugrecs.result.items.0.values`: `{"severity":"Critical","impact":5,"points":5,"platform":["iOS","Android"]}`
 - `results.bugrecs.result.items.1.values`: `{"impact":4,"points":3,"platform":["Android"]}`
@@ -50,11 +50,11 @@ as Markdown.
     fields:
       - name: bug
         title: Bug
-        type: text
+        kind: text
         primary: true
       - name: severity
         title: Severity
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Critical
@@ -63,7 +63,7 @@ as Markdown.
             - Trivial
       - name: status
         title: Status
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - New
@@ -73,7 +73,7 @@ as Markdown.
             - Won't fix
       - name: component
         title: Component
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Sync
@@ -83,28 +83,28 @@ as Markdown.
             - Settings
       - name: platform
         title: Platform
-        type: multi_select
+        kind: multiSelect
         options:
           choices:
             - iOS
             - Android
       - name: impact
         title: User impact
-        type: rating
+        kind: rating
         options:
           max: 5
       - name: reported
         title: Reported
-        type: date
+        kind: date
       - name: version
         title: Found in
-        type: text
+        kind: text
       - name: points
         title: Points
-        type: number
+        kind: number
       - name: steps
         title: Steps to reproduce
-        type: long_text
+        kind: longText
   as: t_bugs
 - command: file.importCsv
   params:
@@ -130,37 +130,37 @@ as Markdown.
   params:
     tableId: $t_bugs.result.id
     title: Triage board
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: status
-          direction: asc
+        - fieldName: status
+          direction: ascending
   as: board
 - command: tableView.add
   params:
     tableId: $t_bugs.result.id
     title: By component
-    type: grid
+    kind: grid
   as: bycomp
 - command: tableView.setSorts
   params:
     tableId: $t_bugs.result.id
     viewId: $bycomp.result.id
     items:
-      - field_id: $t_bugs.result.fields.5.id
-        direction: desc
+      - fieldId: $t_bugs.result.fields.5.id
+        direction: descending
 - command: tableView.setGroups
   params:
     tableId: $t_bugs.result.id
     viewId: $bycomp.result.id
     items:
-      - field_id: $t_bugs.result.fields.3.id
-        direction: asc
+      - fieldId: $t_bugs.result.fields.3.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_bugs.result.id
     title: Critical and open
-    type: grid
+    kind: grid
   as: crit
 - command: tableView.setFilterTree
   params:
@@ -170,12 +170,12 @@ as Markdown.
       conjunction: and
       children:
         - condition:
-            field_id: $t_bugs.result.fields.1.id
-            operator: eq
+            fieldId: $t_bugs.result.fields.1.id
+            operator: is
             value: Critical
         - condition:
-            field_id: $t_bugs.result.fields.2.id
-            operator: neq
+            fieldId: $t_bugs.result.fields.2.id
+            operator: isNot
             value: Fixed
 - command: record.set
   params:

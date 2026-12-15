@@ -12,8 +12,8 @@
   "commands": 15,
   "document": {
     "name": "bike-shop-parts-inventory.ktable",
-    "bytes": 212992,
-    "sha256": "399bbe8814abd0a13a50d22d6440b09714cf8fc518ca824b39c98767f6dc86b9"
+    "bytes": 2761,
+    "sha256": "ad9bd173a3344d948201df1eb9565d1526e2ef67bde1c51368e919fc40541145"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 89
+  "built_ms": 143
 }

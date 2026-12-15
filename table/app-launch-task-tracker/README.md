@@ -9,10 +9,10 @@ Sixteen launch tasks with status, priority, assignees and due dates, rolled up i
 
 | | |
 |---|---|
-| Document | [app-launch-task-tracker.ktable](app-launch-task-tracker.ktable) (208 KB) |
+| Document | [app-launch-task-tracker.ktable](app-launch-task-tracker.ktable) (3 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 17 commands in 129 ms |
+| Built by | `kition-table`: 17 commands in 148 ms |
 
 ## About
 
@@ -24,13 +24,13 @@ grouped by assignee.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Launch tasks"},{"title":"Milestones"}]`
-- `results.shown.result`: `{"view":"Open, by assignee","viewType":"grid","records":12}`
+- `results.shown.result`: `{"view":"Open, by assignee","viewKind":"grid","records":12}`
 - `results.taskrecs.result.total`: `16`
 - `results.taskrecs.result.items.1.values.assignee`: `{"name":"Amara Diallo"}`
 - `results.msrecs.result.items.0.values`: `{"milestone":"Beta wrap-up","hours":19,"all_done":false}`
 - `results.msrecs.result.items.2.values.hours`: `17`
-- `results.cal.result.type`: `"calendar"`
-- `results.board.result.type`: `"kanban"`
+- `results.cal.result.kind`: `"calendar"`
+- `results.board.result.kind`: `"kanban"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -49,11 +49,11 @@ grouped by assignee.
     fields:
       - name: task
         title: Task
-        type: text
+        kind: text
         primary: true
       - name: status
         title: Status
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - To do
@@ -62,7 +62,7 @@ grouped by assignee.
             - Done
       - name: priority
         title: Priority
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Urgent
@@ -71,21 +71,21 @@ grouped by assignee.
             - Low
       - name: assignee
         title: Assignee
-        type: user
+        kind: user
       - name: due
         title: Due
-        type: date
+        kind: date
         options:
-          date_format: month_day_dash
+          dateFormat: monthDayDash
       - name: estimate
         title: Estimate (h)
-        type: number
+        kind: number
       - name: done
         title: Done
-        type: checkbox
+        kind: checkbox
       - name: tags
         title: Tags
-        type: multi_select
+        kind: multiSelect
         options:
           choices:
             - Backend
@@ -294,11 +294,11 @@ grouped by assignee.
     fields:
       - name: milestone
         title: Milestone
-        type: text
+        kind: text
         primary: true
       - name: date
         title: Date
-        type: date
+        kind: date
   as: t_milestones
 - command: edit.transact
   params:
@@ -318,10 +318,10 @@ grouped by assignee.
     tableId: $t_milestones.result.id
     name: tasks
     title: Tasks
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_tasks.result.id
-      allow_multiple: true
+      targetTable: $t_tasks.result.id
+      allowMultiple: true
   as: f_milestones_tasks
 - command: edit.transact
   params:
@@ -359,10 +359,10 @@ grouped by assignee.
     tableId: $t_milestones.result.id
     name: hours
     title: Planned hours
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_milestones_tasks.result.id
-      target_field_id: $t_tasks.result.fields.5.id
+      linkField: $f_milestones_tasks.result.id
+      targetField: $t_tasks.result.fields.5.id
       aggregation: sum
   as: f_milestones_hours
 - command: field.add
@@ -370,33 +370,33 @@ grouped by assignee.
     tableId: $t_milestones.result.id
     name: all_done
     title: All done
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_milestones_tasks.result.id
-      target_field_id: $t_tasks.result.fields.6.id
+      linkField: $f_milestones_tasks.result.id
+      targetField: $t_tasks.result.fields.6.id
       aggregation: and
   as: f_milestones_all_done
 - command: tableView.add
   params:
     tableId: $t_tasks.result.id
     title: Board
-    type: kanban
+    kind: kanban
     config:
       groups:
-        - field_name: status
-          direction: asc
+        - fieldName: status
+          direction: ascending
   as: board
 - command: tableView.add
   params:
     tableId: $t_tasks.result.id
     title: Calendar
-    type: calendar
+    kind: calendar
   as: cal
 - command: tableView.add
   params:
     tableId: $t_tasks.result.id
     title: Open, by assignee
-    type: grid
+    kind: grid
   as: open
 - command: tableView.setFilterTree
   params:
@@ -406,23 +406,23 @@ grouped by assignee.
       conjunction: and
       children:
         - condition:
-            field_id: $t_tasks.result.fields.6.id
-            operator: eq
+            fieldId: $t_tasks.result.fields.6.id
+            operator: is
             value: false
 - command: tableView.setSorts
   params:
     tableId: $t_tasks.result.id
     viewId: $open.result.id
     items:
-      - field_id: $t_tasks.result.fields.4.id
-        direction: asc
+      - fieldId: $t_tasks.result.fields.4.id
+        direction: ascending
 - command: tableView.setGroups
   params:
     tableId: $t_tasks.result.id
     viewId: $open.result.id
     items:
-      - field_id: $t_tasks.result.fields.3.id
-        direction: asc
+      - fieldId: $t_tasks.result.fields.3.id
+        direction: ascending
 - command: record.list
   params:
     tableId: $t_tasks.result.id

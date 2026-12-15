@@ -9,10 +9,10 @@ Sixteen items of film kit with daily rates, condition ratings and availability, 
 
 | | |
 |---|---|
-| Document | [camera-gear-rentals.ktable](camera-gear-rentals.ktable) (208 KB) |
+| Document | [camera-gear-rentals.ktable](camera-gear-rentals.ktable) (2 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 16 commands in 88 ms |
+| Built by | `kition-table`: 16 commands in 140 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Gear"},{"title":"Rentals"}]`
-- `results.shown.result`: `{"view":"On the shelf","viewType":"grid","records":10}`
+- `results.shown.result`: `{"view":"On the shelf","viewKind":"grid","records":10}`
 - `results.g.result.total`: `16`
 - `results.g.result.items.2.values`: `{"weekly":600,"condition":5}`
 - `results.r.result.items.0.values`: `{"day_rate":89,"total":267}`
@@ -46,11 +46,11 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
     fields:
       - name: item
         title: Item
-        type: text
+        kind: text
         primary: true
       - name: category
         title: Category
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Aerial
@@ -62,24 +62,24 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
             - Support
       - name: serial
         title: Serial
-        type: text
+        kind: text
       - name: rate
         title: Daily rate
-        type: number
+        kind: number
       - name: condition
         title: Condition
-        type: rating
+        kind: rating
         options:
           max: 5
       - name: available
         title: Available
-        type: checkbox
+        kind: checkbox
       - name: value
         title: Replacement value
-        type: number
+        kind: number
       - name: weekly
         title: Weekly rate
-        type: formula
+        kind: formula
         formula: "{rate} * 5"
   as: t_gear
 - command: edit.transact
@@ -208,14 +208,14 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
     fields:
       - name: customer
         title: Customer
-        type: text
+        kind: text
         primary: true
       - name: start
         title: Start
-        type: date
+        kind: date
       - name: days
         title: Days
-        type: number
+        kind: number
   as: t_rentals
 - command: edit.transact
   params:
@@ -241,10 +241,10 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
     tableId: $t_rentals.result.id
     name: gear
     title: Gear
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_gear.result.id
-      allow_multiple: true
+      targetTable: $t_gear.result.id
+      allowMultiple: true
   as: f_rentals_gear
 - command: edit.transact
   params:
@@ -282,10 +282,10 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
     tableId: $t_rentals.result.id
     name: day_rate
     title: Day rate
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_rentals_gear.result.id
-      target_field_id: $t_gear.result.fields.3.id
+      linkField: $f_rentals_gear.result.id
+      targetField: $t_gear.result.fields.3.id
       aggregation: sum
   as: f_rentals_day_rate
 - command: field.add
@@ -293,14 +293,14 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
     tableId: $t_rentals.result.id
     name: total
     title: Total
-    type: formula
+    kind: formula
     formula: "{day_rate} * {days}"
   as: f_rentals_total
 - command: tableView.add
   params:
     tableId: $t_gear.result.id
     title: On the shelf
-    type: grid
+    kind: grid
   as: shelf
 - command: tableView.setFilterTree
   params:
@@ -310,21 +310,21 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
       conjunction: and
       children:
         - condition:
-            field_id: $t_gear.result.fields.5.id
-            operator: eq
+            fieldId: $t_gear.result.fields.5.id
+            operator: is
             value: true
 - command: tableView.setGroups
   params:
     tableId: $t_gear.result.id
     viewId: $shelf.result.id
     items:
-      - field_id: $t_gear.result.fields.1.id
-        direction: asc
+      - fieldId: $t_gear.result.fields.1.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_gear.result.id
     title: Out on hire
-    type: grid
+    kind: grid
   as: out
 - command: tableView.setFilterTree
   params:
@@ -334,8 +334,8 @@ took; a rollup adds the daily rates and a formula multiplies by the days.
       conjunction: and
       children:
         - condition:
-            field_id: $t_gear.result.fields.5.id
-            operator: eq
+            fieldId: $t_gear.result.fields.5.id
+            operator: is
             value: false
 - command: record.list
   params:

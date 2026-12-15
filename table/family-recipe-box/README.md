@@ -9,10 +9,10 @@ Twelve recipes with cuisine, course, timings, heart ratings and diets, linked to
 
 | | |
 |---|---|
-| Document | [family-recipe-box.ktable](family-recipe-box.ktable) (212 KB) |
+| Document | [family-recipe-box.ktable](family-recipe-box.ktable) (3 KB) |
 | Contents | 2 tables |
 | Features | `table.schema`, `table.records`, `table.links`, `table.views` |
-| Built by | `kition-table`: 16 commands in 91 ms |
+| Built by | `kition-table`: 16 commands in 151 ms |
 
 ## About
 
@@ -23,12 +23,12 @@ and a rollup prices the shopping list.
 ## Checks
 
 - `inspect.tables`: `[{"title":"Recipes"},{"title":"Ingredients"}]`
-- `results.shown.result`: `{"view":"Recipe cards","viewType":"gallery","records":12}`
+- `results.shown.result`: `{"view":"Recipe cards","viewKind":"gallery","records":12}`
 - `results.recs.result.total`: `12`
 - `results.recs.result.items.0.values`: `{"total":40,"rating":5,"diet":["Vegan","Gluten-free"]}`
 - `results.recs.result.items.0.values.ingredients`: `{"count":4}`
 - `results.recs.result.items.4.values.cost`: `{"approx":7.7,"tol":0.001}`
-- `results.gallery.result`: `{"type":"gallery","title":"Recipe cards"}`
+- `results.gallery.result`: `{"kind":"gallery","title":"Recipe cards"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,14 +47,14 @@ and a rollup prices the shopping list.
     fields:
       - name: recipe
         title: Recipe
-        type: text
+        kind: text
         primary: true
       - name: cuisine
         title: Cuisine
-        type: text
+        kind: text
       - name: course
         title: Course
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Breakfast
@@ -64,26 +64,26 @@ and a rollup prices the shopping list.
             - Dessert
       - name: prep
         title: Prep (min)
-        type: number
+        kind: number
       - name: cook
         title: Cook (min)
-        type: number
+        kind: number
       - name: total
         title: Total (min)
-        type: formula
+        kind: formula
         formula: "{prep} + {cook}"
       - name: serves
         title: Serves
-        type: number
+        kind: number
       - name: rating
         title: Rating
-        type: rating
+        kind: rating
         options:
           max: 5
           icon: heart
       - name: diet
         title: Diet
-        type: multi_select
+        kind: multiSelect
         options:
           choices:
             - Vegan
@@ -91,10 +91,10 @@ and a rollup prices the shopping list.
             - Gluten-free
       - name: photo
         title: Photo
-        type: url
+        kind: url
       - name: method
         title: Method
-        type: long_text
+        kind: longText
   as: t_recipes
 - command: edit.transact
   params:
@@ -233,11 +233,11 @@ and a rollup prices the shopping list.
     fields:
       - name: ingredient
         title: Ingredient
-        type: text
+        kind: text
         primary: true
       - name: aisle
         title: Aisle
-        type: single_select
+        kind: singleSelect
         options:
           choices:
             - Chilled
@@ -250,7 +250,7 @@ and a rollup prices the shopping list.
             - Veg
       - name: price
         title: Price
-        type: number
+        kind: number
   as: t_ingredients
 - command: edit.transact
   params:
@@ -312,10 +312,10 @@ and a rollup prices the shopping list.
     tableId: $t_recipes.result.id
     name: ingredients
     title: Key ingredients
-    type: link_to_record
+    kind: linkToRecord
     options:
-      target_table_id: $t_ingredients.result.id
-      allow_multiple: true
+      targetTable: $t_ingredients.result.id
+      allowMultiple: true
   as: f_recipes_ingredients
 - command: edit.transact
   params:
@@ -400,25 +400,25 @@ and a rollup prices the shopping list.
     tableId: $t_recipes.result.id
     name: cost
     title: Shopping cost
-    type: rollup
+    kind: rollup
     options:
-      link_field_id: $f_recipes_ingredients.result.id
-      target_field_id: $t_ingredients.result.fields.2.id
+      linkField: $f_recipes_ingredients.result.id
+      targetField: $t_ingredients.result.fields.2.id
       aggregation: sum
   as: f_recipes_cost
 - command: tableView.add
   params:
     tableId: $t_recipes.result.id
     title: Recipe cards
-    type: gallery
+    kind: gallery
     config:
-      cover_field_name: photo
+      coverFieldName: photo
   as: gallery
 - command: tableView.add
   params:
     tableId: $t_recipes.result.id
     title: Quick weeknight meals
-    type: grid
+    kind: grid
   as: quick
 - command: tableView.setFilterTree
   params:
@@ -428,40 +428,40 @@ and a rollup prices the shopping list.
       conjunction: and
       children:
         - condition:
-            field_id: $t_recipes.result.fields.2.id
-            operator: eq
+            fieldId: $t_recipes.result.fields.2.id
+            operator: is
             value: Main
         - condition:
-            field_id: $t_recipes.result.fields.5.id
-            operator: lte
+            fieldId: $t_recipes.result.fields.5.id
+            operator: isLessEqual
             value: 40
 - command: tableView.setSorts
   params:
     tableId: $t_recipes.result.id
     viewId: $quick.result.id
     items:
-      - field_id: $t_recipes.result.fields.5.id
-        direction: asc
+      - fieldId: $t_recipes.result.fields.5.id
+        direction: ascending
 - command: tableView.add
   params:
     tableId: $t_recipes.result.id
     title: By course
-    type: grid
+    kind: grid
   as: bycourse
 - command: tableView.setSorts
   params:
     tableId: $t_recipes.result.id
     viewId: $bycourse.result.id
     items:
-      - field_id: $t_recipes.result.fields.7.id
-        direction: desc
+      - fieldId: $t_recipes.result.fields.7.id
+        direction: descending
 - command: tableView.setGroups
   params:
     tableId: $t_recipes.result.id
     viewId: $bycourse.result.id
     items:
-      - field_id: $t_recipes.result.fields.2.id
-        direction: asc
+      - fieldId: $t_recipes.result.fields.2.id
+        direction: ascending
 - command: record.list
   params:
     tableId: $t_recipes.result.id

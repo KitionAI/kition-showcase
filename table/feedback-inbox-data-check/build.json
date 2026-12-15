@@ -12,8 +12,8 @@
   "commands": 8,
   "document": {
     "name": "feedback-inbox-data-check.ktable",
-    "bytes": 204800,
-    "sha256": "34e7aff8fe8bd6068f167fd547e7dee76ab41b9022f89aa8e03ea8a15728a6fa"
+    "bytes": 2104,
+    "sha256": "cf0c7eb41956d50220894fa208462d2020257aa27f06e86ddacd6962dbeb105d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,21 +29,28 @@
       "code": "table.select-option-missing",
       "severity": "warning",
       "target": {
-        "path": "tables/2/records/6/fields/7",
-        "sheet": "Feedback inbox"
+        "objectId": "record:01a1bd9a-c800-7000-8000-00000000002c",
+        "path": "values.field:01a1bd9a-c800-7000-8000-000000000014"
       },
-      "message": "Record 6 of \"Feedback inbox\" selects Mixed in \"Sentiment\", which is not one of its options.",
+      "message": "Record record:01a1bd9a-c800-7000-8000-00000000002c of \"Feedback inbox\" selects Mixed in \"Sentiment\", which is not one of its options.",
       "fix": {
         "command": "field.set",
         "params": {
-          "tableId": 2,
-          "fieldId": 7,
+          "id": "field:01a1bd9a-c800-7000-8000-000000000014",
           "options": {
             "choices": [
-              "Positive",
-              "Neutral",
-              "Negative",
-              "Mixed"
+              {
+                "name": "Positive"
+              },
+              {
+                "name": "Neutral"
+              },
+              {
+                "name": "Negative"
+              },
+              {
+                "name": "Mixed"
+              }
             ]
           }
         }
@@ -53,18 +60,22 @@
       "code": "table.required-empty",
       "severity": "warning",
       "target": {
-        "path": "tables/2/records/8/fields/10",
-        "sheet": "Feedback inbox"
+        "objectId": "record:01a1bd9a-c800-7000-8000-00000000002f",
+        "path": "values.field:01a1bd9a-c800-7000-8000-000000000022"
       },
-      "message": "Record 8 of \"Feedback inbox\" leaves the required field \"Owner\" empty; set values.owner.",
+      "message": "Record record:01a1bd9a-c800-7000-8000-00000000002f of \"Feedback inbox\" leaves the required field \"Owner\" empty; set its value, values[\"field:01a1bd9a-c800-7000-8000-000000000022\"].",
       "fix": {
         "command": "record.set",
         "params": {
-          "tableId": 2,
-          "recordId": 8
+          "records": [
+            {
+              "id": "record:01a1bd9a-c800-7000-8000-00000000002f",
+              "values": {}
+            }
+          ]
         }
       }
     }
   ],
-  "built_ms": 51
+  "built_ms": 41
 }
