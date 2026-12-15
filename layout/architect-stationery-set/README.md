@@ -12,7 +12,7 @@ A studio's letterhead with a business card front and back, three pages of differ
 | Document | [architect-stationery-set.klayout](architect-stationery-set.klayout) (8 KB) |
 | Contents | 3 pages; 6 stories; 10 paragraph styles |
 | Features | `layout.layout.pages`, `layout.type.styles`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.text.frames` |
-| Built by | `kition-layout`: 75 commands in 189 ms |
+| Built by | `kition-layout`: 75 commands in 1078 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - `inspect.pageCount`: `3`
 - `inspect.spreads`: `{"count":1}`
 - `inspect.spreads.0.pages`: `{"count":3}`
-- `inspect.spreads.0.pages.0.bounds`: `[0,0,595,842]`
-- `inspect.spreads.0.pages.1.bounds`: `[595,0,847,144]`
-- `inspect.spreads.0.pages.2.bounds`: `[847,0,1099,144]`
+- `inspect.spreads.0.pages.0.area`: `{"x":0,"y":0,"width":595,"height":842}`
+- `inspect.spreads.0.pages.1.area`: `{"x":595,"y":0,"width":252,"height":144}`
+- `inspect.spreads.0.pages.2.area`: `{"x":847,"y":0,"width":252,"height":144}`
 - `inspect.paragraphStyles`: `{"contains":"Card Wordmark"}`
 - `inspect.stories`: `{"count":6,"all":{"overset":false}}`
 - `results.recipient.matches`: `{"count":1}`
@@ -102,7 +102,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 17
+      fontSize: 17
       tracking: 20
       fill: Forest
 - command: style.paragraph.add
@@ -111,7 +111,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     chars:
       fontFamily: Inter
       fontStyle: Medium
-      size: 6.5
+      fontSize: 6.5
       leading:
         kind: points
         value: 10
@@ -131,7 +131,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     para:
       align: center
     chars:
-      size: 14
+      fontSize: 14
       fill: Linen
 - command: style.paragraph.add
   params:
@@ -139,7 +139,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 12
+      fontSize: 12
       fill: Forest
 - command: style.paragraph.add
   params:
@@ -149,7 +149,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 9.5
+      fontSize: 9.5
       leading:
         kind: points
         value: 14.5
@@ -168,7 +168,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 7.5
+      fontSize: 7.5
       leading:
         kind: points
         value: 11
@@ -176,11 +176,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 56
-      - 56
-      - 80
-      - 80
+    frame:
+      x: 56
+      y: 56
+      width: 24
+      height: 24
     content: graphic
   as: markA
 - command: object.fill
@@ -191,11 +191,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 68
-      - 68
-      - 92
-      - 92
+    frame:
+      x: 68
+      y: 68
+      width: 24
+      height: 24
     content: graphic
   as: markB
 - command: object.fill
@@ -212,11 +212,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 104
-      - 58
-      - 330
-      - 96
+    frame:
+      x: 104
+      y: 58
+      width: 226
+      height: 38
     text: |-
       Fernwood Architects
       Buildings for slow places
@@ -242,11 +242,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 360
-      - 58
-      - 539
-      - 110
+    frame:
+      x: 360
+      y: 58
+      width: 179
+      height: 52
     text: |-
       Studio 3, The Ropeworks
       14 Mill Lane, Kestle
@@ -255,7 +255,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
   as: address
 - command: story.get
   params:
-    frame: $address.id
+    id: $address.id
   as: addressText
 - command: text.select
   params:
@@ -283,15 +283,15 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     ids:
       - $rule.id
     swatch: Copper
-    weight: 0.75
+    width: 0.75
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 56
-      - 160
-      - 539
-      - 700
+    frame:
+      x: 56
+      y: 160
+      width: 483
+      height: 540
     text: |-
       12 November 2026
       Ms Ada Whitlock
@@ -309,7 +309,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
   as: letter
 - command: story.get
   params:
-    frame: $letter.id
+    id: $letter.id
   as: letterText
 - command: text.select
   params:
@@ -339,11 +339,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - -9
-      - 790
-      - 595
-      - 851
+    frame:
+      x: -9
+      y: 790
+      width: 604
+      height: 61
     content: graphic
   as: foot
 - command: object.fill
@@ -354,11 +354,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 56
-      - 806
-      - 539
-      - 818
+    frame:
+      x: 56
+      y: 806
+      width: 483
+      height: 12
     text: Fernwood Architects Ltd  ·  Registered in England No. 09876543  ·  Chartered Practice
   as: footText
 - command: text.select
@@ -374,11 +374,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 595
-      - -9
-      - 847
-      - 153
+    frame:
+      x: 595
+      y: -9
+      width: 252
+      height: 162
     content: graphic
   as: cardBg
 - command: object.fill
@@ -389,11 +389,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 693
-      - 46
-      - 717
-      - 70
+    frame:
+      x: 693
+      y: 46
+      width: 24
+      height: 24
     content: graphic
   as: cardMarkA
 - command: object.fill
@@ -404,11 +404,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 705
-      - 58
-      - 729
-      - 82
+    frame:
+      x: 705
+      y: 58
+      width: 24
+      height: 24
     content: graphic
   as: cardMarkB
 - command: object.fill
@@ -419,11 +419,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 615
-      - 90
-      - 827
-      - 118
+    frame:
+      x: 615
+      y: 90
+      width: 212
+      height: 28
     text: Fernwood Architects
   as: cardWord
 - command: text.select
@@ -439,11 +439,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 847
-      - -9
-      - 1108
-      - 153
+    frame:
+      x: 847
+      y: -9
+      width: 261
+      height: 162
     content: graphic
   as: backBg
 - command: object.fill
@@ -454,11 +454,11 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 867
-      - 22
-      - 1079
-      - 124
+    frame:
+      x: 867
+      y: 22
+      width: 212
+      height: 102
     text: |-
       Tamsin Ferrow
       Director
@@ -468,7 +468,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
   as: cardBack
 - command: story.get
   params:
-    frame: $cardBack.id
+    id: $cardBack.id
   as: cardBackText
 - command: text.select
   params:
@@ -520,7 +520,7 @@ paragraph styles; colours are CMYK swatches with bleed on the outer edges.
     ids:
       - $cardRule.id
     swatch: Copper
-    weight: 1.5
+    width: 1.5
 - command: font.list
   params: {}
   as: fonts

@@ -12,8 +12,8 @@
   "commands": 51,
   "document": {
     "name": "swiss-grid-lecture-poster.klayout",
-    "bytes": 7935,
-    "sha256": "565d42f5e4843a605b306ae7954356975a3ff80fc1e39af06f1c642e69b6056d"
+    "bytes": 7936,
+    "sha256": "41e3ec5ed3636c6a2a226ebb9eee3add2ed87a516310d4547e6ca748116a6c18"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 98
+  "built_ms": 255
 }

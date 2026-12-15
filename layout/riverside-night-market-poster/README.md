@@ -12,7 +12,7 @@ A night-market poster with type set on a curved path, a garland of lanterns step
 | Document | [riverside-night-market-poster.klayout](riverside-night-market-poster.klayout) (8 KB) |
 | Contents | 1 page; 3 stories; 5 paragraph styles |
 | Features | `layout.object.paths`, `layout.type.format`, `layout.object.fill-stroke`, `layout.object.effects`, `layout.color.swatches`, `layout.transform.objects` |
-| Built by | `kition-layout`: 56 commands in 153 ms |
+| Built by | `kition-layout`: 56 commands in 625 ms |
 
 ## About
 
@@ -77,11 +77,11 @@ path moved down with a copy and repeated with Transform Again.
       k: 0
 - command: frame.add
   params:
-    rect:
-      - -9
-      - -9
-      - 609
-      - 859
+    frame:
+      x: -9
+      y: -9
+      width: 618
+      height: 868
     content: graphic
   as: sky
 - command: object.gradient
@@ -89,7 +89,7 @@ path moved down with a copy and repeated with Transform Again.
     ids:
       - $sky.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -97,7 +97,7 @@ path moved down with a copy and repeated with Transform Again.
           m: 85
           y: 30
           k: 20
-      - location: 100
+      - location: 1
         color:
           c: 95
           m: 85
@@ -124,15 +124,15 @@ path moved down with a copy and repeated with Transform Again.
     ids:
       - $swag.id
     swatch: Cream
-    weight: 1.5
+    width: 1.5
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 31.6
-      - 157.1
-      - 53.6
-      - 179.1
+    frame:
+      x: 31.6
+      y: 157.1
+      width: 22
+      height: 22
     content: graphic
   as: lamp0
 - command: object.fill
@@ -143,11 +143,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 92
-      - 184.4
-      - 110
-      - 202.4
+    frame:
+      x: 92
+      y: 184.4
+      width: 18
+      height: 18
     content: graphic
   as: lamp1
 - command: object.fill
@@ -158,11 +158,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 153.3
-      - 203.9
-      - 175.3
-      - 225.9
+    frame:
+      x: 153.3
+      y: 203.9
+      width: 22
+      height: 22
     content: graphic
   as: lamp2
 - command: object.fill
@@ -173,11 +173,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 221.9
-      - 215.6
-      - 239.9
-      - 233.6
+    frame:
+      x: 221.9
+      y: 215.6
+      width: 18
+      height: 18
     content: graphic
   as: lamp3
 - command: object.fill
@@ -188,11 +188,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 287.9
-      - 219.5
-      - 309.9
-      - 241.5
+    frame:
+      x: 287.9
+      y: 219.5
+      width: 22
+      height: 22
     content: graphic
   as: lamp4
 - command: object.fill
@@ -203,11 +203,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 357.6
-      - 215.6
-      - 375.6
-      - 233.6
+    frame:
+      x: 357.6
+      y: 215.6
+      width: 18
+      height: 18
     content: graphic
   as: lamp5
 - command: object.fill
@@ -218,11 +218,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 421.4
-      - 203.9
-      - 443.4
-      - 225.9
+    frame:
+      x: 421.4
+      y: 203.9
+      width: 22
+      height: 22
     content: graphic
   as: lamp6
 - command: object.fill
@@ -233,11 +233,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 485.3
-      - 184.4
-      - 503.3
-      - 202.4
+    frame:
+      x: 485.3
+      y: 184.4
+      width: 18
+      height: 18
     content: graphic
   as: lamp7
 - command: object.fill
@@ -248,11 +248,11 @@ path moved down with a copy and repeated with Transform Again.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 539.8
-      - 157.1
-      - 561.8
-      - 179.1
+    frame:
+      x: 539.8
+      y: 157.1
+      width: 22
+      height: 22
     content: graphic
   as: lamp8
 - command: object.fill
@@ -275,7 +275,7 @@ path moved down with a copy and repeated with Transform Again.
     on: true
     distance: 0
     size: 14
-    opacity: 85
+    opacity: 0.85
     color: Lantern
 - command: path.add
   params:
@@ -313,7 +313,7 @@ path moved down with a copy and repeated with Transform Again.
     attrs:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 14
+      fontSize: 14
       tracking: 220
       fill: Lantern
 - command: format.alignCenter
@@ -327,11 +327,11 @@ path moved down with a copy and repeated with Transform Again.
     swatch: "[None]"
 - command: frame.add
   params:
-    rect:
-      - 30
-      - 330
-      - 570
-      - 650
+    frame:
+      x: 30
+      y: 330
+      width: 540
+      height: 320
     text: |-
       Riverside
       Night
@@ -351,7 +351,7 @@ path moved down with a copy and repeated with Transform Again.
     chars:
       fontFamily: Bricolage Grotesque
       fontStyle: ExtraBold
-      size: 92
+      fontSize: 92
       leading:
         kind: points
         value: 84
@@ -397,7 +397,7 @@ path moved down with a copy and repeated with Transform Again.
     ids:
       - $wave1.id
     swatch: Cream
-    weight: 1.5
+    width: 1.5
 - command: transform.move
   params:
     ids:
@@ -409,11 +409,11 @@ path moved down with a copy and repeated with Transform Again.
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 740
-      - 560
-      - 810
+    frame:
+      x: 40
+      y: 740
+      width: 520
+      height: 70
     text: |-
       Street food  ·  Makers  ·  Live music
       The Old Wharf, River Lane  ·  18:00 – 23:00  ·  Free entry
@@ -427,7 +427,7 @@ path moved down with a copy and repeated with Transform Again.
     chars:
       fontFamily: Bricolage Grotesque
       fontStyle: Bold
-      size: 20
+      fontSize: 20
       fill: Lantern
 - command: style.paragraph.add
   params:
@@ -437,12 +437,12 @@ path moved down with a copy and repeated with Transform Again.
     chars:
       fontFamily: Inter
       fontStyle: Medium
-      size: 11
+      fontSize: 11
       tracking: 60
       fill: Cream
 - command: story.get
   params:
-    frame: $info.id
+    id: $info.id
   as: infoText
 - command: text.select
   params:

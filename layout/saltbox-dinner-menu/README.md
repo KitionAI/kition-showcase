@@ -12,7 +12,7 @@ A two-column restaurant menu in one story — section heads, dishes with right-t
 | Document | [saltbox-dinner-menu.klayout](saltbox-dinner-menu.klayout) (6 KB) |
 | Contents | 1 page; 3 stories; 5 paragraph styles |
 | Features | `layout.type.styles`, `layout.type.format`, `layout.text.frames`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 73 commands in 102 ms |
+| Built by | `kition-layout`: 73 commands in 789 ms |
 
 ## About
 
@@ -27,7 +27,7 @@ background is an Oyster CMYK swatch.
 
 - `inspect.pageCount`: `1`
 - `inspect.spreads.0.pages.0.background`: `"Oyster"`
-- `inspect.spreads.0.items`: `{"any":{"kind":"<text frame>","columns":2,"columnRule":true}}`
+- `inspect.spreads.0.items`: `{"any":{"kind":"textFrame","columns":2,"columnRule":true}}`
 - `inspect.paragraphStyles`: `{"contains":"Dish Note"}`
 - `inspect.stories`: `{"count":3,"all":{"overset":false}}`
 - `results.prices.matches`: `{"count":15}`
@@ -89,14 +89,14 @@ background is an Oyster CMYK swatch.
       hyphenate: false
       ruleBelow:
         on: true
-        weight: 0.75
+        width: 0.75
         color: Brick
         offset: 5
         columnWidth: true
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 260
       capitalization: allCaps
       fill: Brick
@@ -111,7 +111,7 @@ background is an Oyster CMYK swatch.
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 14
+      fontSize: 14
       leading:
         kind: points
         value: 18
@@ -124,18 +124,18 @@ background is an Oyster CMYK swatch.
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 11.5
+      fontSize: 11.5
       leading:
         kind: points
         value: 15
       fill: Ink Navy
 - command: frame.add
   params:
-    rect:
-      - 48
-      - 40
-      - 547
-      - 150
+    frame:
+      x: 48
+      y: 40
+      width: 499
+      height: 110
     text: |-
       Saltbox
       Kitchen & bar on the harbour wall  ·  dinner from 17:30
@@ -154,7 +154,7 @@ background is an Oyster CMYK swatch.
     attrs:
       fontFamily: Lora
       fontStyle: Bold
-      size: 64
+      fontSize: 64
       leading:
         kind: points
         value: 70
@@ -169,7 +169,7 @@ background is an Oyster CMYK swatch.
     attrs:
       fontFamily: Lora
       fontStyle: Bold
-      size: 64
+      fontSize: 64
       leading:
         kind: points
         value: 70
@@ -188,7 +188,7 @@ background is an Oyster CMYK swatch.
     attrs:
       fontFamily: Inter
       fontStyle: Medium
-      size: 9
+      fontSize: 9
       tracking: 200
       capitalization: allCaps
       fill: Brick
@@ -196,11 +196,11 @@ background is an Oyster CMYK swatch.
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 48
-      - 160
-      - 547
-      - 730
+    frame:
+      x: 48
+      y: 160
+      width: 499
+      height: 570
     text: |-
       To start
       Sourdough & cultured butter	5
@@ -242,12 +242,12 @@ background is an Oyster CMYK swatch.
     columns: 2
     gutter: 36
     columnRule: true
-    columnRuleWeight: 0.5
+    columnRuleStrokeWidth: 0.5
     columnRuleColor: Brick
     columnRuleTint: 0.5
 - command: story.get
   params:
-    frame: $menu.id
+    id: $menu.id
   as: menuText
 - command: text.select
   params:
@@ -435,11 +435,11 @@ background is an Oyster CMYK swatch.
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 48
-      - 760
-      - 547
-      - 800
+    frame:
+      x: 48
+      y: 760
+      width: 499
+      height: 40
     text: Please tell us about any allergies before you order. Fish comes from day boats landing at the quay; the menu changes when the boats do.
   as: footer
 - command: text.select

@@ -12,7 +12,7 @@ A three-page magazine — cover and a feature spread whose story threads from on
 | Document | [tideline-magazine-feature.klayout](tideline-magazine-feature.klayout) (15 KB) |
 | Contents | 3 pages; 9 stories; 16 paragraph styles |
 | Features | `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages`, `layout.object.fill-stroke`, `layout.object.options`, `layout.color.swatches` |
-| Built by | `kition-layout`: 114 commands in 239 ms |
+| Built by | `kition-layout`: 114 commands in 1808 ms |
 
 ## About
 
@@ -101,7 +101,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 200
       fill: Coral
       capitalization: allCaps
@@ -111,7 +111,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 86
+      fontSize: 86
       leading:
         kind: points
         value: 80
@@ -123,7 +123,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 17
+      fontSize: 17
       leading:
         kind: points
         value: 22
@@ -138,7 +138,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Caladea
       fontStyle: Regular
-      size: 10.5
+      fontSize: 10.5
       leading:
         kind: points
         value: 14.5
@@ -157,7 +157,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 120
       fill: Coral
       capitalization: allCaps
@@ -167,7 +167,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 80
       fill: Deep Sea
       capitalization: allCaps
@@ -178,18 +178,18 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
       align: left
       ruleAbove:
         on: true
-        weight: 2
+        width: 2
         color: Coral
         offset: 10
       ruleBelow:
         on: true
-        weight: 0.75
+        width: 0.75
         color: Coral
         offset: 10
     chars:
       fontFamily: Lora
       fontStyle: Regular
-      size: 19
+      fontSize: 19
       leading:
         kind: points
         value: 24
@@ -202,7 +202,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 30
+      fontSize: 30
       leading:
         kind: points
         value: 32
@@ -213,7 +213,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 9
+      fontSize: 9
       leading:
         kind: points
         value: 12
@@ -224,7 +224,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 8
+      fontSize: 8
       leading:
         kind: points
         value: 11
@@ -235,7 +235,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 64
+      fontSize: 64
       tracking: 40
       fill: Deep Sea
 - command: style.paragraph.add
@@ -246,7 +246,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 44
+      fontSize: 44
       leading:
         kind: points
         value: 46
@@ -257,7 +257,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 18
+      fontSize: 18
       leading:
         kind: points
         value: 23
@@ -268,7 +268,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     chars:
       fontFamily: Inter
       fontStyle: Medium
-      size: 7.5
+      fontSize: 7.5
       tracking: 120
       fill: Deep Sea
 - command: layout.parents.new
@@ -279,11 +279,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 42
-      - 748
-      - 320
-      - 760
+    frame:
+      x: 42
+      y: 748
+      width: 278
+      height: 12
     text:    THE TIDELINE  ·  SPRING 2026
   as: folioL
 - command: text.select
@@ -297,11 +297,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 904
-      - 748
-      - 1182
-      - 760
+    frame:
+      x: 904
+      y: 748
+      width: 278
+      height: 12
     text: FEATURE  ·  COAST   
   as: folioR
 - command: text.select
@@ -330,11 +330,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - -9
-      - -9
-      - 621
-      - 801
+    frame:
+      x: -9
+      y: -9
+      width: 630
+      height: 810
     content: graphic
   as: coverArt
 - command: object.gradient
@@ -342,7 +342,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     ids:
       - $coverArt.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -350,13 +350,13 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
           m: 65
           y: 45
           k: 45
-      - location: 45
+      - location: 0.45
         color:
           c: 70
           m: 20
           y: 35
           k: 0
-      - location: 100
+      - location: 1
         color:
           c: 18
           m: 4
@@ -366,11 +366,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 380
-      - 150
-      - 540
-      - 310
+    frame:
+      x: 380
+      y: 150
+      width: 160
+      height: 160
     content: graphic
   as: sun
 - command: object.fill
@@ -381,11 +381,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 42
-      - 48
-      - 570
-      - 130
+    frame:
+      x: 42
+      y: 48
+      width: 528
+      height: 82
     text: THE TIDELINE
   as: mast
 - command: text.select
@@ -399,11 +399,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 42
-      - 560
-      - 470
-      - 740
+    frame:
+      x: 42
+      y: 560
+      width: 428
+      height: 180
     text: |-
       The Slow Harvest
       Inside the kelp farms remaking a fishing town, one longline at a time
@@ -429,11 +429,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - -9
-      - 350
-      - 612
-      - 560
+    frame:
+      x: -9
+      y: 350
+      width: 621
+      height: 210
     content: graphic
   as: sky
 - command: object.gradient
@@ -441,7 +441,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     ids:
       - $sky.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -449,7 +449,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
           m: 18
           y: 24
           k: 0
-      - location: 100
+      - location: 1
         color:
           c: 30
           m: 8
@@ -458,11 +458,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - -9
-      - 560
-      - 612
-      - 801
+    frame:
+      x: -9
+      y: 560
+      width: 621
+      height: 241
     content: graphic
   as: photo
 - command: object.gradient
@@ -470,7 +470,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     ids:
       - $photo.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -478,7 +478,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
           m: 65
           y: 45
           k: 45
-      - location: 100
+      - location: 1
         color:
           c: 62
           m: 18
@@ -488,11 +488,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 430
-      - 500
-      - 500
-      - 570
+    frame:
+      x: 430
+      y: 500
+      width: 70
+      height: 70
     content: graphic
   as: lowSun
 - command: object.fill
@@ -509,11 +509,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 40
-      - 586
-      - 47
-      - 593
+    frame:
+      x: 40
+      y: 586
+      width: 7
+      height: 7
     content: graphic
   as: buoy1
 - command: object.fill
@@ -531,11 +531,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 20
-      - 626
-      - 31
-      - 637
+    frame:
+      x: 20
+      y: 626
+      width: 11
+      height: 11
     content: graphic
   as: buoy2
 - command: object.fill
@@ -553,11 +553,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 0
-      - 676
-      - 16
-      - 692
+    frame:
+      x: 0
+      y: 676
+      width: 16
+      height: 16
     content: graphic
   as: buoy3
 - command: object.fill
@@ -574,11 +574,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 42
-      - 710
-      - 330
-      - 740
+    frame:
+      x: 42
+      y: 710
+      width: 288
+      height: 30
     text: Longlines at first light off Gull Point, where the farm's 40 rows are seeded each November.
   as: caption
 - command: text.select
@@ -592,11 +592,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 42
-      - 54
-      - 520
-      - 390
+    frame:
+      x: 42
+      y: 54
+      width: 478
+      height: 336
     text: |-
       Feature  ·  Coast
       The Slow Harvest
@@ -631,11 +631,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 660
-      - 54
-      - 824.67
-      - 732
+    frame:
+      x: 660
+      y: 54
+      width: 164.67
+      height: 678
     text: |-
       Mara Ellison keeps a tide table taped inside the wheelhouse of the Wren, though she no longer fishes from it. At five in the morning the boat noses out past the breakwater with a crew of three, a crate of seed spools and a thermos that does not last the trip. Twenty minutes later the engine drops to idle beside a line of orange buoys, and the work begins: hauling, checking, tying off, lowering again.
       The farm is forty longlines, each two hundred metres of rope hung two metres under the surface. In November the ropes are wrapped with twine seeded with microscopic kelp. By April the same ropes carry blades as long as a person, brown and glossy and heavy enough that two people lean back against the winch to lift them.
@@ -654,15 +654,15 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params:
     from: $body.id
     spread: 1
-    rect:
-      - 838.67
-      - 54
-      - 1182
-      - 732
+    frame:
+      x: 838.67
+      y: 54
+      width: 343.33
+      height: 678
   as: threaded
 - command: story.get
   params:
-    frame: $body.id
+    id: $body.id
   as: bodyStory
 - command: text.select
   params:
@@ -721,17 +721,17 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: object.textFrameOptions
   params:
     ids:
-      - $threaded.frame
+      - $threaded.id
     columns: 2
     gutter: 14
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 838.67
-      - 300
-      - 1182
-      - 362
+    frame:
+      x: 838.67
+      y: 300
+      width: 343.33
+      height: 62
     text: “Fishing taught us to take. This is teaching us to tend.”
   as: pull
 - command: text.select
@@ -757,11 +757,11 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 1017.33
-      - 392
-      - 1182
-      - 692
+    frame:
+      x: 1017.33
+      y: 392
+      width: 164.67
+      height: 300
     text: |-
       Farm facts
       40
@@ -785,7 +785,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
     inset: 14
 - command: story.get
   params:
-    frame: $facts.id
+    id: $facts.id
   as: factStory
 - command: text.select
   params:
@@ -846,7 +846,7 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
   params: {}
 - command: story.get
   params:
-    frame: $body.id
+    id: $body.id
   as: bodyAfter
 - command: font.list
   params: {}

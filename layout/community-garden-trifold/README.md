@@ -12,7 +12,7 @@ A letter-size tri-fold brochure, outside and inside, laid out on a three-panel c
 | Document | [community-garden-trifold.klayout](community-garden-trifold.klayout) (13 KB) |
 | Contents | 2 pages; 7 stories; 10 paragraph styles |
 | Features | `layout.layout.pages-guides`, `layout.type.styles`, `layout.type.format`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.text.frames` |
-| Built by | `kition-layout`: 152 commands in 532 ms |
+| Built by | `kition-layout`: 152 commands in 1428 ms |
 
 ## About
 
@@ -103,7 +103,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 22
+      fontSize: 22
       leading:
         kind: points
         value: 25
@@ -117,7 +117,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 8
+      fontSize: 8
       tracking: 160
       fill: Poppy
       capitalization: allCaps
@@ -130,7 +130,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 10
+      fontSize: 10
       leading:
         kind: points
         value: 15
@@ -148,7 +148,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 9.5
+      fontSize: 9.5
       leading:
         kind: points
         value: 15
@@ -162,7 +162,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 36
+      fontSize: 36
       leading:
         kind: points
         value: 38
@@ -173,7 +173,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 11
+      fontSize: 11
       leading:
         kind: points
         value: 16
@@ -186,7 +186,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 160
       fill: Butter
       capitalization: allCaps
@@ -199,7 +199,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     chars:
       fontFamily: Lora
       fontStyle: Regular
-      size: 15
+      fontSize: 15
       leading:
         kind: points
         value: 20
@@ -207,11 +207,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 528
-      - -9
-      - 801
-      - 621
+    frame:
+      x: 528
+      y: -9
+      width: 273
+      height: 630
     content: graphic
   as: coverBg
 - command: object.fill
@@ -223,11 +223,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 590
-      - 70
-      - 740
-      - 220
+    frame:
+      x: 590
+      y: 70
+      width: 150
+      height: 150
     content: graphic
   as: bloom
 - command: object.fill
@@ -238,17 +238,17 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: tool.polygonSettings
   params:
     sides: 8
-    starInset: 38
+    starInset: 0.38
 - command: frame.add
   params:
     spread: 0
     shape: polygon
     sides: 8
-    rect:
-      - 606
-      - 86
-      - 724
-      - 204
+    frame:
+      x: 606
+      y: 86
+      width: 118
+      height: 118
     content: graphic
   as: petals
 - command: object.fill
@@ -260,11 +260,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 645
-      - 125
-      - 685
-      - 165
+    frame:
+      x: 645
+      y: 125
+      width: 40
+      height: 40
     content: graphic
   as: heart
 - command: object.fill
@@ -276,11 +276,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 700
-      - 230
-      - 760
-      - 290
+    frame:
+      x: 700
+      y: 230
+      width: 60
+      height: 60
     content: graphic
   as: bud
 - command: object.fill
@@ -291,11 +291,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 555
-      - 330
-      - 765
-      - 560
+    frame:
+      x: 555
+      y: 330
+      width: 210
+      height: 230
     text: |-
       Wildflower Commons
       A community garden on Alder Street — forty beds, one orchard and room for you.
@@ -303,7 +303,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: cover
 - command: story.get
   params:
-    frame: $cover.id
+    id: $cover.id
   as: coverText
 - command: text.select
   params:
@@ -340,11 +340,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 27
-      - 36
-      - 237
-      - 576
+    frame:
+      x: 27
+      y: 36
+      width: 210
+      height: 540
     text: |-
       What grows here
       Vegetables
@@ -357,7 +357,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: flap
 - command: story.get
   params:
-    frame: $flap.id
+    id: $flap.id
   as: flapStory
 - command: text.select
   params:
@@ -426,11 +426,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 40
-      - 470
-      - 100
-      - 530
+    frame:
+      x: 40
+      y: 470
+      width: 60
+      height: 60
     content: graphic
   as: f1
 - command: object.fill
@@ -443,11 +443,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     spread: 0
     shape: polygon
     sides: 8
-    rect:
-      - 46
-      - 476
-      - 94
-      - 524
+    frame:
+      x: 46
+      y: 476
+      width: 48
+      height: 48
     content: graphic
   as: f2
 - command: object.fill
@@ -459,11 +459,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 62
-      - 492
-      - 78
-      - 508
+    frame:
+      x: 62
+      y: 492
+      width: 16
+      height: 16
     content: graphic
   as: f3
 - command: object.fill
@@ -488,11 +488,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 291
-      - 36
-      - 501
-      - 340
+    frame:
+      x: 291
+      y: 36
+      width: 210
+      height: 304
     text: |-
       Visit
       Open hours
@@ -505,7 +505,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: back
 - command: story.get
   params:
-    frame: $back.id
+    id: $back.id
   as: backStory
 - command: text.select
   params:
@@ -566,11 +566,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 291
-      - 360
-      - 501
-      - 576
+    frame:
+      x: 291
+      y: 360
+      width: 210
+      height: 216
     content: graphic
   as: map
 - command: object.fill
@@ -600,7 +600,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     ids:
       - $street.id
     swatch: "[Paper]"
-    weight: 14
+    width: 14
 - command: path.add
   params:
     spread: 0
@@ -617,15 +617,15 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     ids:
       - $lane.id
     swatch: "[Paper]"
-    weight: 9
+    width: 9
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 410
-      - 470
-      - 480
-      - 540
+    frame:
+      x: 410
+      y: 470
+      width: 70
+      height: 70
     content: graphic
   as: plot
 - command: object.fill
@@ -643,11 +643,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 438
-      - 452
-      - 452
-      - 466
+    frame:
+      x: 438
+      y: 452
+      width: 14
+      height: 14
     content: graphic
   as: pin
 - command: object.fill
@@ -658,11 +658,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 264
-      - -9
-      - 528
-      - 621
+    frame:
+      x: 264
+      y: -9
+      width: 264
+      height: 630
     content: graphic
   as: band
 - command: object.fill
@@ -673,11 +673,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - -9
-      - 520
-      - 801
-      - 621
+    frame:
+      x: -9
+      y: 520
+      width: 810
+      height: 101
     content: graphic
   as: meadow
 - command: object.fill
@@ -688,11 +688,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 27
-      - 54
-      - 237
-      - 500
+    frame:
+      x: 27
+      y: 54
+      width: 210
+      height: 446
     text: |-
       Our story
       In 2019 the lot behind the tram depot was gravel, nettles and one shopping trolley. A dozen neighbours asked the council for a five-year lease, borrowed a skip and started digging.
@@ -701,7 +701,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: story
 - command: story.get
   params:
-    frame: $story.id
+    id: $story.id
   as: storyText
 - command: text.select
   params:
@@ -724,11 +724,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 291
-      - 54
-      - 501
-      - 500
+    frame:
+      x: 291
+      y: 54
+      width: 210
+      height: 446
     text: |-
       Membership
       Per year, per household
@@ -742,7 +742,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: members
 - command: story.get
   params:
-    frame: $members.id
+    id: $members.id
   as: membersText
 - command: text.select
   params:
@@ -818,11 +818,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 555
-      - 54
-      - 765
-      - 500
+    frame:
+      x: 555
+      y: 54
+      width: 210
+      height: 446
     text: |-
       Season calendar
       March
@@ -839,7 +839,7 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   as: calendar
 - command: story.get
   params:
-    frame: $calendar.id
+    id: $calendar.id
   as: calendarText
 - command: text.select
   params:
@@ -924,11 +924,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 36
-      - 541
-      - 86
-      - 591
+    frame:
+      x: 36
+      y: 541
+      width: 50
+      height: 50
     content: graphic
   as: g1
 - command: object.fill
@@ -941,11 +941,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
     spread: 1
     shape: polygon
     sides: 8
-    rect:
-      - 41
-      - 546
-      - 81
-      - 586
+    frame:
+      x: 41
+      y: 546
+      width: 40
+      height: 40
     content: graphic
   as: g2
 - command: object.fill
@@ -957,11 +957,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
   params:
     spread: 1
     shape: ellipse
-    rect:
-      - 54
-      - 559
-      - 68
-      - 573
+    frame:
+      x: 54
+      y: 559
+      width: 14
+      height: 14
     content: graphic
   as: g3
 - command: object.fill
@@ -985,11 +985,11 @@ The flowers are an ellipse, an eight-point star polygon and a centre, grouped an
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 300
-      - 556
-      - 765
-      - 576
+    frame:
+      x: 300
+      y: 556
+      width: 465
+      height: 20
     text: wildflower.example  ·  Alder Street gate, Saturdays 9–13
   as: footer
 - command: text.select

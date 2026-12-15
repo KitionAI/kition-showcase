@@ -12,7 +12,7 @@ A financial-highlights page with paragraph and character styles, key figures, a 
 | Document | [credit-union-annual-report.klayout](credit-union-annual-report.klayout) (13 KB) |
 | Contents | 1 page; 9 stories; 10 paragraph styles |
 | Features | `layout.type.styles`, `layout.table.edit`, `layout.table.cells`, `layout.notes.footnotes`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 100 commands in 265 ms |
+| Built by | `kition-layout`: 100 commands in 1181 ms |
 
 ## About
 
@@ -93,7 +93,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 8
+      fontSize: 8
       tracking: 200
       capitalization: allCaps
       fill: Teal
@@ -106,7 +106,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 30
+      fontSize: 30
       leading:
         kind: points
         value: 34
@@ -120,7 +120,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 9.5
+      fontSize: 9.5
       leading:
         kind: points
         value: 14
@@ -131,7 +131,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 26
+      fontSize: 26
       leading:
         kind: points
         value: 28
@@ -142,7 +142,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 8.5
+      fontSize: 8.5
       leading:
         kind: points
         value: 11
@@ -153,7 +153,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 9
+      fontSize: 9
       leading:
         kind: points
         value: 12
@@ -164,7 +164,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 8
+      fontSize: 8
       tracking: 80
       capitalization: allCaps
       fill: "[Paper]"
@@ -174,7 +174,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 7.5
+      fontSize: 7.5
       leading:
         kind: points
         value: 10
@@ -185,7 +185,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     separator: "  "
     rule:
       on: true
-      weight: 0.5
+      strokeWidth: 0.5
       color: Teal
       width: 72
 - command: style.character.add
@@ -196,11 +196,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
       fill: Harbour Blue
 - command: frame.add
   params:
-    rect:
-      - -9
-      - -9
-      - 621
-      - 40
+    frame:
+      x: -9
+      y: -9
+      width: 630
+      height: 49
     content: graphic
   as: band
 - command: object.fill
@@ -210,11 +210,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     swatch: Harbour Blue
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 14
-      - 558
-      - 28
+    frame:
+      x: 54
+      y: 14
+      width: 504
+      height: 14
     text: Northshore Credit Union  ·  Annual Report 2025
   as: header
 - command: text.select
@@ -227,7 +227,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     attrs:
       fontFamily: Inter
       fontStyle: Medium
-      size: 8
+      fontSize: 8
       tracking: 160
       capitalization: allCaps
       fill: "[Paper]"
@@ -241,7 +241,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     attrs:
       fontFamily: Inter
       fontStyle: Medium
-      size: 8
+      fontSize: 8
       tracking: 160
       capitalization: allCaps
       fill: "[Paper]"
@@ -249,11 +249,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 70
-      - 558
-      - 296
+    frame:
+      x: 54
+      y: 70
+      width: 504
+      height: 226
     text: |-
       Financial highlights
       A steady year of growth, owned by our members
@@ -262,7 +262,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   as: intro
 - command: story.get
   params:
-    frame: $intro.id
+    id: $intro.id
   as: introText
 - command: text.select
   params:
@@ -339,11 +339,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 314
-      - 558
-      - 386
+    frame:
+      x: 54
+      y: 314
+      width: 504
+      height: 72
     content: graphic
   as: figBand
 - command: object.fill
@@ -353,44 +353,44 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     swatch: Mist
 - command: frame.add
   params:
-    rect:
-      - 66
-      - 326
-      - 174
-      - 382
+    frame:
+      x: 66
+      y: 326
+      width: 108
+      height: 56
     text: |-
       18,412
       member households
   as: k1
 - command: frame.add
   params:
-    rect:
-      - 192
-      - 326
-      - 300
-      - 382
+    frame:
+      x: 192
+      y: 326
+      width: 108
+      height: 56
     text: |-
       £212m
       in member deposits
   as: k2
 - command: frame.add
   params:
-    rect:
-      - 318
-      - 326
-      - 426
-      - 382
+    frame:
+      x: 318
+      y: 326
+      width: 108
+      height: 56
     text: |-
       £164m
       lent to members
   as: k3
 - command: frame.add
   params:
-    rect:
-      - 444
-      - 326
-      - 552
-      - 382
+    frame:
+      x: 444
+      y: 326
+      width: 108
+      height: 56
     text: |-
       1.8%
       savings dividend
@@ -463,11 +463,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 414
-      - 558
-      - 432
+    frame:
+      x: 54
+      y: 414
+      width: 504
+      height: 18
     text: Five years at a glance
   as: tableHead
 - command: text.select
@@ -482,11 +482,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 436
-      - 558
-      - 600
+    frame:
+      x: 54
+      y: 436
+      width: 504
+      height: 164
     text: |-
       Year	Members	Deposits	Loans	Surplus
       2021	14,950	£158m	£112m	£1.1m
@@ -497,7 +497,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   as: tableFrame
 - command: story.get
   params:
-    frame: $tableFrame.id
+    id: $tableFrame.id
   as: tableText
 - command: text.select
   params:
@@ -529,7 +529,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
       - 6
       - 6
     stroke:
-      weight: 0.5
+      width: 0.5
       color: Slate
       tint: 0.3
 - command: style.table.add
@@ -538,7 +538,7 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     header: Head Cell
     body: Body Cell
     border:
-      weight: 0.5
+      width: 0.5
       color: Slate
     altRows:
       first: 1
@@ -558,11 +558,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 54
-      - 630
-      - 300
-      - 738
+    frame:
+      x: 54
+      y: 630
+      width: 246
+      height: 108
     text: |-
       Where the surplus went
       Dividends on savings 58%  ·  Loan interest rebates 27%  ·  Community fund 9%  ·  Reserves 6%
@@ -587,11 +587,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 318
-      - 652
-      - 558
-      - 670
+    frame:
+      x: 318
+      y: 652
+      width: 240
+      height: 18
     content: graphic
   as: s1
 - command: object.fill
@@ -612,11 +612,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
   as: barInfo
 - command: frame.add
   params:
-    rect:
-      - 457.2
-      - 652
-      - 522
-      - 670
+    frame:
+      x: 457.2
+      y: 652
+      width: 64.8
+      height: 18
     content: graphic
   as: s2
 - command: object.fill
@@ -626,11 +626,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     swatch: Teal
 - command: frame.add
   params:
-    rect:
-      - 522
-      - 652
-      - 543.6
-      - 670
+    frame:
+      x: 522
+      y: 652
+      width: 21.6
+      height: 18
     content: graphic
   as: s3
 - command: object.fill
@@ -640,11 +640,11 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     swatch: Slate
 - command: frame.add
   params:
-    rect:
-      - 543.6
-      - 652
-      - 558
-      - 670
+    frame:
+      x: 543.6
+      y: 652
+      width: 14.4
+      height: 18
     content: graphic
   as: s4
 - command: object.fill

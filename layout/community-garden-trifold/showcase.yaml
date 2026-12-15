@@ -24,29 +24,29 @@ steps:
   - { command: swatch.add, params: { name: Butter, color: { c: 0, m: 12, y: 62, k: 0 } } }
   - { command: swatch.add, params: { name: Cream, color: { c: 2, m: 4, y: 12, k: 0 } } }
   - { command: swatch.add, params: { name: Soil, color: { c: 45, m: 62, y: 72, k: 52 } } }
-  - { command: style.paragraph.add, params: { name: Panel Head, para: { spaceAfter: 8, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Bold, size: 22, leading: { kind: points, value: 25 }, fill: Meadow } } }
-  - { command: style.paragraph.add, params: { name: Label, para: { spaceBefore: 10, spaceAfter: 3 }, chars: { fontFamily: Inter, fontStyle: SemiBold, size: 8, tracking: 160, fill: Poppy, capitalization: allCaps } } }
-  - { command: style.paragraph.add, params: { name: Copy, para: { spaceAfter: 6, hyphenate: true }, chars: { fontFamily: Inter, fontStyle: Regular, size: 10, leading: { kind: points, value: 15 }, fill: Soil } } }
-  - { command: style.paragraph.add, params: { name: Leader Row, para: { spaceAfter: 3, spaceBefore: 0, tabs: [{ position: 210, align: right, leader: "." }] }, chars: { fontFamily: Inter, fontStyle: Regular, size: 9.5, leading: { kind: points, value: 15 }, fill: Soil } } }
-  - { command: style.paragraph.add, params: { name: Cover Title, para: { spaceAfter: 12, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Bold, size: 36, leading: { kind: points, value: 38 }, fill: "[Paper]" } } }
-  - { command: style.paragraph.add, params: { name: Cover Copy, chars: { fontFamily: Inter, fontStyle: Regular, size: 11, leading: { kind: points, value: 16 }, fill: Cream } } }
-  - { command: style.paragraph.add, params: { name: Cover Tag, para: { spaceBefore: 24 }, chars: { fontFamily: Inter, fontStyle: SemiBold, size: 9, tracking: 160, fill: Butter, capitalization: allCaps } } }
-  - { command: style.paragraph.add, params: { name: Quote, para: { spaceBefore: 12, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Regular, size: 15, leading: { kind: points, value: 20 }, fill: Meadow } } }
+  - { command: style.paragraph.add, params: { name: Panel Head, para: { spaceAfter: 8, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Bold, fontSize: 22, leading: { kind: points, value: 25 }, fill: Meadow } } }
+  - { command: style.paragraph.add, params: { name: Label, para: { spaceBefore: 10, spaceAfter: 3 }, chars: { fontFamily: Inter, fontStyle: SemiBold, fontSize: 8, tracking: 160, fill: Poppy, capitalization: allCaps } } }
+  - { command: style.paragraph.add, params: { name: Copy, para: { spaceAfter: 6, hyphenate: true }, chars: { fontFamily: Inter, fontStyle: Regular, fontSize: 10, leading: { kind: points, value: 15 }, fill: Soil } } }
+  - { command: style.paragraph.add, params: { name: Leader Row, para: { spaceAfter: 3, spaceBefore: 0, tabs: [{ position: 210, align: right, leader: "." }] }, chars: { fontFamily: Inter, fontStyle: Regular, fontSize: 9.5, leading: { kind: points, value: 15 }, fill: Soil } } }
+  - { command: style.paragraph.add, params: { name: Cover Title, para: { spaceAfter: 12, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Bold, fontSize: 36, leading: { kind: points, value: 38 }, fill: "[Paper]" } } }
+  - { command: style.paragraph.add, params: { name: Cover Copy, chars: { fontFamily: Inter, fontStyle: Regular, fontSize: 11, leading: { kind: points, value: 16 }, fill: Cream } } }
+  - { command: style.paragraph.add, params: { name: Cover Tag, para: { spaceBefore: 24 }, chars: { fontFamily: Inter, fontStyle: SemiBold, fontSize: 9, tracking: 160, fill: Butter, capitalization: allCaps } } }
+  - { command: style.paragraph.add, params: { name: Quote, para: { spaceBefore: 12, hyphenate: false }, chars: { fontFamily: Lora, fontStyle: Regular, fontSize: 15, leading: { kind: points, value: 20 }, fill: Meadow } } }
 
   # Outside (page 1): inside flap · back panel · front cover.
-  - { command: frame.add, params: { spread: 0, rect: [528, -9, 801, 621], content: graphic }, as: coverBg }
+  - { command: frame.add, params: { spread: 0, frame: { x: 528, y: -9, width: 273, height: 630 }, content: graphic }, as: coverBg }
   - { command: object.fill, params: { ids: [$coverBg.id], swatch: Meadow } }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [590, 70, 740, 220], content: graphic }, as: bloom }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 590, y: 70, width: 150, height: 150 }, content: graphic }, as: bloom }
   - { command: object.fill, params: { ids: [$bloom.id], swatch: Butter } }
-  - { command: tool.polygonSettings, params: { sides: 8, starInset: 38 } }
-  - { command: frame.add, params: { spread: 0, shape: polygon, sides: 8, rect: [606, 86, 724, 204], content: graphic }, as: petals }
+  - { command: tool.polygonSettings, params: { sides: 8, starInset: 0.38 } }
+  - { command: frame.add, params: { spread: 0, shape: polygon, sides: 8, frame: { x: 606, y: 86, width: 118, height: 118 }, content: graphic }, as: petals }
   - { command: object.fill, params: { ids: [$petals.id], swatch: Poppy } }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [645, 125, 685, 165], content: graphic }, as: heart }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 645, y: 125, width: 40, height: 40 }, content: graphic }, as: heart }
   - { command: object.fill, params: { ids: [$heart.id], swatch: Soil } }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [700, 230, 760, 290], content: graphic }, as: bud }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 700, y: 230, width: 60, height: 60 }, content: graphic }, as: bud }
   - { command: object.fill, params: { ids: [$bud.id], swatch: Cream } }
-  - { command: frame.add, params: { spread: 0, rect: [555, 330, 765, 560], text: "Wildflower Commons\nA community garden on Alder Street — forty beds, one orchard and room for you.\nSeason 2026 · Join us" }, as: cover }
-  - { command: story.get, params: { frame: $cover.id }, as: coverText }
+  - { command: frame.add, params: { spread: 0, frame: { x: 555, y: 330, width: 210, height: 230 }, text: "Wildflower Commons\nA community garden on Alder Street — forty beds, one orchard and room for you.\nSeason 2026 · Join us" }, as: cover }
+  - { command: story.get, params: { id: $cover.id }, as: coverText }
   - { command: text.select, params: { story: $cover.story, anchor: 0, focus: $coverText.length } }
   - { command: style.paragraph.apply, params: { name: Cover Copy } }
   - { command: text.select, params: { story: $cover.story, anchor: 0, focus: 1 } }
@@ -55,8 +55,8 @@ steps:
   - { command: text.select, params: { story: $cover.story, anchor: $join.matches.0.start, focus: $join.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Cover Tag } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 0, rect: [27, 36, 237, 576], text: "What grows here\nVegetables\nForty raised beds of beans, kale, squash and the tomatoes everyone argues about.\nOrchard\nTwelve heritage apple trees, two pears and a quince nobody planted on purpose.\nPollinator strip\nA hundred metres of native wildflowers for the bees, which outnumber the members.\n“I came for a bed of potatoes and stayed for the people who grow next to me.”" }, as: flap }
-  - { command: story.get, params: { frame: $flap.id }, as: flapStory }
+  - { command: frame.add, params: { spread: 0, frame: { x: 27, y: 36, width: 210, height: 540 }, text: "What grows here\nVegetables\nForty raised beds of beans, kale, squash and the tomatoes everyone argues about.\nOrchard\nTwelve heritage apple trees, two pears and a quince nobody planted on purpose.\nPollinator strip\nA hundred metres of native wildflowers for the bees, which outnumber the members.\n“I came for a bed of potatoes and stayed for the people who grow next to me.”" }, as: flap }
+  - { command: story.get, params: { id: $flap.id }, as: flapStory }
   - { command: text.select, params: { story: $flap.story, anchor: 0, focus: $flapStory.length } }
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $flap.story, anchor: 0, focus: 1 } }
@@ -72,16 +72,16 @@ steps:
   - { command: text.select, params: { story: $flap.story, anchor: $flapQuote.matches.0.start, focus: $flapQuote.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Quote } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [40, 470, 100, 530], content: graphic }, as: f1 }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 40, y: 470, width: 60, height: 60 }, content: graphic }, as: f1 }
   - { command: object.fill, params: { ids: [$f1.id], swatch: Butter } }
-  - { command: frame.add, params: { spread: 0, shape: polygon, sides: 8, rect: [46, 476, 94, 524], content: graphic }, as: f2 }
+  - { command: frame.add, params: { spread: 0, shape: polygon, sides: 8, frame: { x: 46, y: 476, width: 48, height: 48 }, content: graphic }, as: f2 }
   - { command: object.fill, params: { ids: [$f2.id], swatch: Poppy } }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [62, 492, 78, 508], content: graphic }, as: f3 }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 62, y: 492, width: 16, height: 16 }, content: graphic }, as: f3 }
   - { command: object.fill, params: { ids: [$f3.id], swatch: Soil } }
   - { command: arrange.group, params: { ids: [$f1.id, $f2.id, $f3.id] }, as: flower }
   - { command: edit.stepAndRepeat, params: { ids: [$flower.id], count: 2, dx: 75 }, as: flowers }
-  - { command: frame.add, params: { spread: 0, rect: [291, 36, 501, 340], text: "Visit\nOpen hours\nSaturday\t9:00 – 13:00\nSunday\t10:00 – 16:00\nWednesday evening\t17:00 – 20:00\nFind us\nAlder Street, behind the old tram depot. Step-free gate on Quarry Lane.\nhello@wildflower.example" }, as: back }
-  - { command: story.get, params: { frame: $back.id }, as: backStory }
+  - { command: frame.add, params: { spread: 0, frame: { x: 291, y: 36, width: 210, height: 304 }, text: "Visit\nOpen hours\nSaturday\t9:00 – 13:00\nSunday\t10:00 – 16:00\nWednesday evening\t17:00 – 20:00\nFind us\nAlder Street, behind the old tram depot. Step-free gate on Quarry Lane.\nhello@wildflower.example" }, as: back }
+  - { command: story.get, params: { id: $back.id }, as: backStory }
   - { command: text.select, params: { story: $back.story, anchor: 0, focus: $backStory.length } }
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $back.story, anchor: 0, focus: 1 } }
@@ -95,33 +95,33 @@ steps:
   - { command: text.select, params: { story: $back.story, anchor: $backTabs.matches.0.start, focus: $backTabs.matches.2.end } }
   - { command: style.paragraph.apply, params: { name: Leader Row } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 0, rect: [291, 360, 501, 576], content: graphic }, as: map }
+  - { command: frame.add, params: { spread: 0, frame: { x: 291, y: 360, width: 210, height: 216 }, content: graphic }, as: map }
   - { command: object.fill, params: { ids: [$map.id], swatch: Cream } }
   - { command: object.cornerOptions, params: { ids: [$map.id], shape: rounded, size: 10 } }
   - { command: path.add, params: { spread: 0, anchors: [{ p: [291, 450] }, { p: [501, 420] }] }, as: street }
-  - { command: object.stroke, params: { ids: [$street.id], swatch: "[Paper]", weight: 14 } }
+  - { command: object.stroke, params: { ids: [$street.id], swatch: "[Paper]", width: 14 } }
   - { command: path.add, params: { spread: 0, anchors: [{ p: [380, 360] }, { p: [400, 576] }] }, as: lane }
-  - { command: object.stroke, params: { ids: [$lane.id], swatch: "[Paper]", weight: 9 } }
-  - { command: frame.add, params: { spread: 0, rect: [410, 470, 480, 540], content: graphic }, as: plot }
+  - { command: object.stroke, params: { ids: [$lane.id], swatch: "[Paper]", width: 9 } }
+  - { command: frame.add, params: { spread: 0, frame: { x: 410, y: 470, width: 70, height: 70 }, content: graphic }, as: plot }
   - { command: object.fill, params: { ids: [$plot.id], swatch: Meadow } }
   - { command: object.cornerOptions, params: { ids: [$plot.id], shape: rounded, size: 6 } }
-  - { command: frame.add, params: { spread: 0, shape: ellipse, rect: [438, 452, 452, 466], content: graphic }, as: pin }
+  - { command: frame.add, params: { spread: 0, shape: ellipse, frame: { x: 438, y: 452, width: 14, height: 14 }, content: graphic }, as: pin }
   - { command: object.fill, params: { ids: [$pin.id], swatch: Poppy } }
 
   # Inside (page 2): our story · membership · season calendar.
-  - { command: frame.add, params: { spread: 1, rect: [264, -9, 528, 621], content: graphic }, as: band }
+  - { command: frame.add, params: { spread: 1, frame: { x: 264, y: -9, width: 264, height: 630 }, content: graphic }, as: band }
   - { command: object.fill, params: { ids: [$band.id], swatch: Cream } }
-  - { command: frame.add, params: { spread: 1, rect: [-9, 520, 801, 621], content: graphic }, as: meadow }
+  - { command: frame.add, params: { spread: 1, frame: { x: -9, y: 520, width: 810, height: 101 }, content: graphic }, as: meadow }
   - { command: object.fill, params: { ids: [$meadow.id], swatch: Meadow } }
-  - { command: frame.add, params: { spread: 1, rect: [27, 54, 237, 500], text: "Our story\nIn 2019 the lot behind the tram depot was gravel, nettles and one shopping trolley. A dozen neighbours asked the council for a five-year lease, borrowed a skip and started digging.\nToday Wildflower Commons is run by its members: about ninety households, a primary school class and a Thursday group from the care home on Quarry Lane. Beds are shared, tools are shared, and so — mostly — is the harvest.\nWe compost everything, collect rain from the depot roof and keep a seed library in the old ticket office. Anyone can borrow seeds; we only ask that you bring some back in autumn." }, as: story }
-  - { command: story.get, params: { frame: $story.id }, as: storyText }
+  - { command: frame.add, params: { spread: 1, frame: { x: 27, y: 54, width: 210, height: 446 }, text: "Our story\nIn 2019 the lot behind the tram depot was gravel, nettles and one shopping trolley. A dozen neighbours asked the council for a five-year lease, borrowed a skip and started digging.\nToday Wildflower Commons is run by its members: about ninety households, a primary school class and a Thursday group from the care home on Quarry Lane. Beds are shared, tools are shared, and so — mostly — is the harvest.\nWe compost everything, collect rain from the depot roof and keep a seed library in the old ticket office. Anyone can borrow seeds; we only ask that you bring some back in autumn." }, as: story }
+  - { command: story.get, params: { id: $story.id }, as: storyText }
   - { command: text.select, params: { story: $story.story, anchor: 0, focus: $storyText.length } }
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $story.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Panel Head } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 1, rect: [291, 54, 501, 500], text: "Membership\nPer year, per household\nSeedling\t£15\nHalf bed\t£35\nFull bed\t£60\nSchool or group\tfree\nEvery member gets a key to the tool shed, a vote at the spring meeting and a share of the orchard harvest.\nBursaries\nNo one is turned away for money. Ask at the gate or write to us, and we will find you a bed." }, as: members }
-  - { command: story.get, params: { frame: $members.id }, as: membersText }
+  - { command: frame.add, params: { spread: 1, frame: { x: 291, y: 54, width: 210, height: 446 }, text: "Membership\nPer year, per household\nSeedling\t£15\nHalf bed\t£35\nFull bed\t£60\nSchool or group\tfree\nEvery member gets a key to the tool shed, a vote at the spring meeting and a share of the orchard harvest.\nBursaries\nNo one is turned away for money. Ask at the gate or write to us, and we will find you a bed." }, as: members }
+  - { command: story.get, params: { id: $members.id }, as: membersText }
   - { command: text.select, params: { story: $members.story, anchor: 0, focus: $membersText.length } }
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $members.story, anchor: 0, focus: 1 } }
@@ -138,8 +138,8 @@ steps:
   - { command: text.select, params: { story: $members.story, anchor: $priceTabs.matches.0.start, focus: $priceTabs.matches.3.end } }
   - { command: style.paragraph.apply, params: { name: Leader Row } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 1, rect: [555, 54, 765, 500], text: "Season calendar\nMarch\nSeed swap and bed allocation\nApril\nPotato day — bring a bucket\nJune\nMidsummer supper in the orchard\nSeptember\nApple pressing and jam stall\nNovember\nBulb planting and the AGM\n“Nothing grows on a schedule, but the suppers do.”" }, as: calendar }
-  - { command: story.get, params: { frame: $calendar.id }, as: calendarText }
+  - { command: frame.add, params: { spread: 1, frame: { x: 555, y: 54, width: 210, height: 446 }, text: "Season calendar\nMarch\nSeed swap and bed allocation\nApril\nPotato day — bring a bucket\nJune\nMidsummer supper in the orchard\nSeptember\nApple pressing and jam stall\nNovember\nBulb planting and the AGM\n“Nothing grows on a schedule, but the suppers do.”" }, as: calendar }
+  - { command: story.get, params: { id: $calendar.id }, as: calendarText }
   - { command: text.select, params: { story: $calendar.story, anchor: 0, focus: $calendarText.length } }
   - { command: style.paragraph.apply, params: { name: Copy } }
   - { command: text.select, params: { story: $calendar.story, anchor: 0, focus: 1 } }
@@ -159,15 +159,15 @@ steps:
   - { command: text.select, params: { story: $calendar.story, anchor: $calQuote.matches.0.start, focus: $calQuote.matches.0.end } }
   - { command: style.paragraph.apply, params: { name: Quote } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { spread: 1, shape: ellipse, rect: [36, 541, 86, 591], content: graphic }, as: g1 }
+  - { command: frame.add, params: { spread: 1, shape: ellipse, frame: { x: 36, y: 541, width: 50, height: 50 }, content: graphic }, as: g1 }
   - { command: object.fill, params: { ids: [$g1.id], swatch: Butter } }
-  - { command: frame.add, params: { spread: 1, shape: polygon, sides: 8, rect: [41, 546, 81, 586], content: graphic }, as: g2 }
+  - { command: frame.add, params: { spread: 1, shape: polygon, sides: 8, frame: { x: 41, y: 546, width: 40, height: 40 }, content: graphic }, as: g2 }
   - { command: object.fill, params: { ids: [$g2.id], swatch: Poppy } }
-  - { command: frame.add, params: { spread: 1, shape: ellipse, rect: [54, 559, 68, 573], content: graphic }, as: g3 }
+  - { command: frame.add, params: { spread: 1, shape: ellipse, frame: { x: 54, y: 559, width: 14, height: 14 }, content: graphic }, as: g3 }
   - { command: object.fill, params: { ids: [$g3.id], swatch: Soil } }
   - { command: arrange.group, params: { ids: [$g1.id, $g2.id, $g3.id] }, as: border }
   - { command: edit.stepAndRepeat, params: { ids: [$border.id], count: 2, dx: 80 } }
-  - { command: frame.add, params: { spread: 1, rect: [300, 556, 765, 576], text: "wildflower.example  ·  Alder Street gate, Saturdays 9–13" }, as: footer }
+  - { command: frame.add, params: { spread: 1, frame: { x: 300, y: 556, width: 465, height: 20 }, text: "wildflower.example  ·  Alder Street gate, Saturdays 9–13" }, as: footer }
   - { command: text.select, params: { story: $footer.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Cover Tag } }
   - { command: text.para, params: { attrs: { spaceBefore: 0, align: right } } }

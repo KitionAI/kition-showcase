@@ -12,7 +12,7 @@ A 5 × 7 in wedding invitation — centred serif type, an inset border with fanc
 | Document | [garden-wedding-invitation.klayout](garden-wedding-invitation.klayout) (7 KB) |
 | Contents | 1 page; 1 story; 6 paragraph styles |
 | Features | `layout.object.options`, `layout.type.styles`, `layout.transform.objects`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 46 commands in 166 ms |
+| Built by | `kition-layout`: 46 commands in 528 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ details found by GREP).
 
 - `inspect.pageCount`: `1`
 - `inspect.spreads.0.pages.0.background`: `"Ivory"`
-- `inspect.spreads.0.items.0`: `{"kind":"<rectangle>","corner":{"shape":"fancy","size":14}}`
+- `inspect.spreads.0.items.0`: `{"kind":"rectangle","corner":{"shape":"fancy","size":14}}`
 - `inspect.spreads.0.items.1`: `{"corner":{"shape":"inverseRounded","size":10}}`
 - `inspect.swatchColors`: `{"any":{"name":"Ivory","color":{"matches":"^#f"}}}`
 - `inspect.paragraphStyles`: `{"contains":"Names"}`
@@ -82,11 +82,11 @@ details found by GREP).
     color: Ivory
 - command: frame.add
   params:
-    rect:
-      - 18
-      - 18
-      - 342
-      - 486
+    frame:
+      x: 18
+      y: 18
+      width: 324
+      height: 468
     content: graphic
   as: border
 - command: object.stroke
@@ -94,7 +94,7 @@ details found by GREP).
     ids:
       - $border.id
     swatch: Sage
-    weight: 1
+    width: 1
 - command: object.cornerOptions
   params:
     ids:
@@ -103,11 +103,11 @@ details found by GREP).
     size: 14
 - command: frame.add
   params:
-    rect:
-      - 24
-      - 24
-      - 336
-      - 480
+    frame:
+      x: 24
+      y: 24
+      width: 312
+      height: 456
     content: graphic
   as: border2
 - command: object.stroke
@@ -115,7 +115,7 @@ details found by GREP).
     ids:
       - $border2.id
     swatch: Sage
-    weight: 0.5
+    width: 0.5
 - command: object.cornerOptions
   params:
     ids:
@@ -143,15 +143,15 @@ details found by GREP).
     ids:
       - $stem.id
     swatch: Bark
-    weight: 1.2
+    width: 1.2
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 182
-      - 92
-      - 206
-      - 102
+    frame:
+      x: 182
+      y: 92
+      width: 24
+      height: 10
     content: graphic
   as: leafR1
 - command: object.fill
@@ -163,7 +163,7 @@ details found by GREP).
   params:
     ids:
       - $leafR1.id
-    angle: 30
+    angle: -30
 - command: transform.move
   params:
     ids:
@@ -175,11 +175,11 @@ details found by GREP).
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 154
-      - 98
-      - 178
-      - 108
+    frame:
+      x: 154
+      y: 98
+      width: 24
+      height: 10
     content: graphic
   as: leafL1
 - command: object.fill
@@ -191,7 +191,7 @@ details found by GREP).
   params:
     ids:
       - $leafL1.id
-    angle: -30
+    angle: 30
 - command: transform.move
   params:
     ids:
@@ -203,11 +203,11 @@ details found by GREP).
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 173
-      - 40
-      - 189
-      - 56
+    frame:
+      x: 173
+      y: 40
+      width: 16
+      height: 16
     content: graphic
   as: bud
 - command: object.fill
@@ -224,7 +224,7 @@ details found by GREP).
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 12
+      fontSize: 12
       leading:
         kind: points
         value: 16
@@ -240,7 +240,7 @@ details found by GREP).
     chars:
       fontFamily: Lora
       fontStyle: Regular
-      size: 34
+      fontSize: 34
       leading:
         kind: points
         value: 38
@@ -253,7 +253,7 @@ details found by GREP).
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 22
+      fontSize: 22
       leading:
         kind: points
         value: 24
@@ -267,7 +267,7 @@ details found by GREP).
     chars:
       fontFamily: Lora
       fontStyle: Medium
-      size: 9.5
+      fontSize: 9.5
       leading:
         kind: points
         value: 15
@@ -276,11 +276,11 @@ details found by GREP).
       fill: Bark
 - command: frame.add
   params:
-    rect:
-      - 42
-      - 130
-      - 318
-      - 470
+    frame:
+      x: 42
+      y: 130
+      width: 276
+      height: 340
     text: |-
       Together with their families
       Maya Okafor
@@ -294,7 +294,7 @@ details found by GREP).
   as: invite
 - command: story.get
   params:
-    frame: $invite.id
+    id: $invite.id
   as: inviteText
 - command: text.select
   params:

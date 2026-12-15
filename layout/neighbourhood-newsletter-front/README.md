@@ -12,7 +12,7 @@ A community newsletter front page — masthead, a lead story in three columns fl
 | Document | [neighbourhood-newsletter-front.klayout](neighbourhood-newsletter-front.klayout) (10 KB) |
 | Contents | 1 page; 8 stories; 11 paragraph styles |
 | Features | `layout.object.options`, `layout.text.frames`, `layout.type.styles`, `layout.object.fill-stroke`, `layout.color.swatches`, `layout.layout.pages-guides` |
-| Built by | `kition-layout`: 118 commands in 205 ms |
+| Built by | `kition-layout`: 118 commands in 1210 ms |
 
 ## About
 
@@ -25,8 +25,8 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 ## Checks
 
 - `inspect.pageCount`: `1`
-- `inspect.spreads.0.items`: `{"any":{"kind":"<text frame>","columns":3}}`
-- `inspect.spreads.0.items.5`: `{"kind":"<ellipse>","fill":"Gradient","bounds":[150,380,324,554]}`
+- `inspect.spreads.0.items`: `{"any":{"kind":"textFrame","columns":3}}`
+- `inspect.spreads.0.items.5`: `{"kind":"ellipse","fill":"Gradient","frame":{"x":150,"y":380,"width":174,"height":174}}`
 - `inspect.paragraphStyles`: `{"contains":"Standfirst"}`
 - `inspect.stories`: `{"count":8,"all":{"overset":false}}`
 - `results.wrap`: `{"changed":1}`
@@ -97,7 +97,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 8
+      fontSize: 8
       tracking: 200
       capitalization: allCaps
       fill: Plum
@@ -110,7 +110,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 30
+      fontSize: 30
       leading:
         kind: points
         value: 32
@@ -123,7 +123,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 13
+      fontSize: 13
       leading:
         kind: points
         value: 17
@@ -138,7 +138,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Caladea
       fontStyle: Regular
-      size: 9.5
+      fontSize: 9.5
       leading:
         kind: points
         value: 13
@@ -155,7 +155,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 10.5
+      fontSize: 10.5
       leading:
         kind: points
         value: 14
@@ -168,7 +168,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Lora
       fontStyle: Bold
-      size: 15
+      fontSize: 15
       fill: Plum
 - command: style.paragraph.add
   params:
@@ -178,7 +178,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 8
+      fontSize: 8
       tracking: 120
       capitalization: allCaps
       fill: Plum
@@ -188,18 +188,18 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 8.5
+      fontSize: 8.5
       leading:
         kind: points
         value: 11.5
       fill: Charcoal
 - command: frame.add
   params:
-    rect:
-      - -9
-      - -9
-      - 604
-      - 128
+    frame:
+      x: -9
+      y: -9
+      width: 613
+      height: 137
     content: graphic
   as: mastBg
 - command: object.fill
@@ -209,11 +209,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     swatch: Plum
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 34
-      - 555
-      - 96
+    frame:
+      x: 40
+      y: 34
+      width: 515
+      height: 62
     text: The Elm Street Echo
   as: mast
 - command: text.select
@@ -235,17 +235,17 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     attrs:
       fontFamily: Lora
       fontStyle: Bold
-      size: 46
+      fontSize: 46
       fill: "[Paper]"
 - command: text.exitToFrame
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 100
-      - 555
-      - 114
+    frame:
+      x: 40
+      y: 100
+      width: 515
+      height: 14
     text: Issue 42  ·  November 2026  ·  Free to every door from the bridge to the park
   as: issue
 - command: text.select
@@ -274,11 +274,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 148
-      - 433
-      - 290
+    frame:
+      x: 40
+      y: 148
+      width: 393
+      height: 142
     text: |-
       Lead story
       The library stays open — and gets a garden
@@ -318,11 +318,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 296
-      - 433
-      - 668
+    frame:
+      x: 40
+      y: 296
+      width: 393
+      height: 372
     text: |-
       The Elm Street branch library will stay open for at least another ten years, the council confirmed last week, after a campaign that began with a handwritten notice on the door and ended with more than four thousand signatures.
       The decision came at the end of a two-hour meeting in which eleven residents spoke, including a nine-year-old who read out a list of every book she had borrowed since she was five. The list was long. Several councillors were seen taking notes.
@@ -340,7 +340,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     gutter: 14
 - command: story.get
   params:
-    frame: $body.id
+    id: $body.id
   as: bodyText
 - command: text.select
   params:
@@ -363,11 +363,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 150
-      - 380
-      - 324
-      - 554
+    frame:
+      x: 150
+      y: 380
+      width: 174
+      height: 174
     content: graphic
   as: photo
 - command: object.gradient
@@ -375,7 +375,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     ids:
       - $photo.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -383,19 +383,19 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
           m: 15
           y: 85
           k: 10
-      - location: 55
+      - location: 0.55
         color:
           c: 40
           m: 5
           y: 60
           k: 0
-      - location: 56
+      - location: 0.56
         color:
           c: 30
           m: 5
           y: 3
           k: 0
-      - location: 100
+      - location: 1
         color:
           c: 50
           m: 15
@@ -406,7 +406,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     ids:
       - $photo.id
     swatch: "[Paper]"
-    weight: 5
+    width: 5
 - command: object.textWrap
   params:
     ids:
@@ -417,16 +417,16 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - command: tool.polygonSettings
   params:
     sides: 12
-    starInset: 40
+    starInset: 0.4
 - command: frame.add
   params:
     shape: polygon
     sides: 12
-    rect:
-      - 196
-      - 404
-      - 266
-      - 474
+    frame:
+      x: 196
+      y: 404
+      width: 70
+      height: 70
     content: graphic
   as: sunflower
 - command: object.fill
@@ -437,11 +437,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 218
-      - 426
-      - 244
-      - 452
+    frame:
+      x: 218
+      y: 426
+      width: 26
+      height: 26
     content: graphic
   as: seedhead
 - command: object.fill
@@ -464,7 +464,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     ids:
       - $stem.id
     swatch: Charcoal
-    weight: 3
+    width: 3
 - command: path.add
   params:
     anchors:
@@ -480,14 +480,14 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     ids:
       - $briefRule.id
     swatch: Plum
-    weight: 1.5
+    width: 1.5
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 706
-      - 433
-      - 802
+    frame:
+      x: 40
+      y: 706
+      width: 393
+      height: 96
     text: |-
       Bridge works
       The footbridge closes for repainting from 23 November for two weeks. Use the road bridge, and mind the cyclists.
@@ -504,11 +504,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     gutter: 14
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 690
-      - 433
-      - 702
+    frame:
+      x: 40
+      y: 690
+      width: 393
+      height: 12
     text: In brief
   as: briefLabel
 - command: text.select
@@ -523,7 +523,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: story.get
   params:
-    frame: $brief.id
+    id: $brief.id
   as: briefText
 - command: text.select
   params:
@@ -568,11 +568,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 447
-      - 148
-      - 555
-      - 620
+    frame:
+      x: 447
+      y: 148
+      width: 108
+      height: 472
     content: graphic
   as: sideBg
 - command: object.fill
@@ -582,11 +582,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     swatch: Paper Tint
 - command: frame.add
   params:
-    rect:
-      - 447
-      - 148
-      - 555
-      - 620
+    frame:
+      x: 447
+      y: 148
+      width: 108
+      height: 472
     text: |-
       Dates for your diary
       Sat 14 Nov
@@ -610,7 +610,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     inset: 10
 - command: story.get
   params:
-    frame: $diary.id
+    id: $diary.id
   as: diaryText
 - command: text.select
   params:
@@ -702,11 +702,11 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 447
-      - 632
-      - 555
-      - 802
+    frame:
+      x: 447
+      y: 632
+      width: 108
+      height: 170
     text: |-
       Volunteer
       The library needs Saturday helpers from January. Two hours a month makes a difference. Sign up at the issue desk.
@@ -723,7 +723,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
     inset: 10
 - command: story.get
   params:
-    frame: $volunteer.id
+    id: $volunteer.id
   as: volunteerText
 - command: text.select
   params:
@@ -758,7 +758,7 @@ frame split by column-break characters, and the masthead and sidebars use CMYK s
   params: {}
 - command: story.get
   params:
-    frame: $body.id
+    id: $body.id
   as: bodyAfter
 - command: font.list
   params: {}

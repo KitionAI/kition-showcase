@@ -12,7 +12,7 @@ An A3 typographic poster built on a six-column, eight-row guide grid — a cropp
 | Document | [swiss-grid-lecture-poster.klayout](swiss-grid-lecture-poster.klayout) (8 KB) |
 | Contents | 1 page; 4 stories; 4 paragraph styles |
 | Features | `layout.layout.pages-guides`, `layout.transform.objects`, `layout.text.frames`, `layout.type.format`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 51 commands in 98 ms |
+| Built by | `kition-layout`: 51 commands in 255 ms |
 
 ## About
 
@@ -27,11 +27,11 @@ Balance Columns is stored but not yet composed.
 
 - `inspect.pageCount`: `1`
 - `inspect.spreads.0.pages.0`: `{"columns":6,"background":"Stock"}`
-- `inspect.spreads.0.items`: `{"any":{"kind":"<text frame>","columns":2}}`
+- `inspect.spreads.0.items`: `{"any":{"kind":"textFrame","columns":2}}`
 - `inspect.paragraphStyles`: `{"contains":"Date"}`
 - `inspect.stories`: `{"count":4,"all":{"overset":false}}`
 - `results.guides`: `{"count":24}`
-- `results.sideInfo`: `{"rotation":90,"x":80,"y":520}`
+- `results.sideInfo`: `{"rotation":-90,"x":80,"y":520}`
 - `results.dates.matches`: `{"count":6}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -89,11 +89,11 @@ Balance Columns is stored but not yet composed.
 - command: frame.add
   params:
     shape: ellipse
-    rect:
-      - 330
-      - 168
-      - 905
-      - 743
+    frame:
+      x: 330
+      y: 168
+      width: 575
+      height: 575
     content: graphic
   as: disc
 - command: object.fill
@@ -103,11 +103,11 @@ Balance Columns is stored but not yet composed.
     swatch: Signal Red
 - command: frame.add
   params:
-    rect:
-      - -9
-      - 460.125
-      - 154.33
-      - 1200
+    frame:
+      x: -9
+      y: 460.125
+      width: 163.33
+      height: 739.875
     content: graphic
   as: bar
 - command: object.fill
@@ -117,11 +117,11 @@ Balance Columns is stored but not yet composed.
     swatch: Ink
 - command: frame.add
   params:
-    rect:
-      - 36
-      - 96
-      - 830
-      - 470
+    frame:
+      x: 36
+      y: 96
+      width: 794
+      height: 374
     text: |-
       Modular
       Week
@@ -136,7 +136,7 @@ Balance Columns is stored but not yet composed.
     attrs:
       fontFamily: Inter
       fontStyle: Bold
-      size: 168
+      fontSize: 168
       leading:
         kind: points
         value: 148
@@ -146,11 +146,11 @@ Balance Columns is stored but not yet composed.
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 480
-      - 36
-      - 806
-      - 120
+    frame:
+      x: 480
+      y: 36
+      width: 326
+      height: 84
     text: |-
       Six evening lectures on grids, systems and the space between letters
       Hall 4, Ostbahn Campus · Tuesdays 18:30 · Free entry
@@ -165,7 +165,7 @@ Balance Columns is stored but not yet composed.
     attrs:
       fontFamily: Inter
       fontStyle: Medium
-      size: 10
+      fontSize: 10
       leading:
         kind: points
         value: 13
@@ -177,11 +177,11 @@ Balance Columns is stored but not yet composed.
   params: {}
 - command: frame.add
   params:
-    rect:
-      - 40
-      - 1000
-      - 700
-      - 1028
+    frame:
+      x: 40
+      y: 1000
+      width: 660
+      height: 28
     text: TYPOGRAPHY LECTURES  ·  SPRING 2026
   as: side
 - command: text.select
@@ -194,7 +194,7 @@ Balance Columns is stored but not yet composed.
     attrs:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 20
+      fontSize: 20
       tracking: 220
       fill: "[Paper]"
 - command: text.exitToFrame
@@ -203,7 +203,7 @@ Balance Columns is stored but not yet composed.
   params:
     ids:
       - $side.id
-    angle: 90
+    angle: -90
 - command: transform.set
   params:
     ids:
@@ -217,11 +217,11 @@ Balance Columns is stored but not yet composed.
   as: sideInfo
 - command: frame.add
   params:
-    rect:
-      - 296.67
-      - 790
-      - 806
-      - 1155
+    frame:
+      x: 296.67
+      y: 790
+      width: 509.33
+      height: 365
     text: |-
       03 March
       The Invisible Grid
@@ -254,7 +254,7 @@ Balance Columns is stored but not yet composed.
     chars:
       fontFamily: Inter
       fontStyle: Regular
-      size: 13
+      fontSize: 13
       leading:
         kind: points
         value: 17
@@ -270,7 +270,7 @@ Balance Columns is stored but not yet composed.
       fill: Signal Red
 - command: story.get
   params:
-    frame: $lectures.id
+    id: $lectures.id
   as: lectureText
 - command: text.select
   params:
@@ -352,7 +352,7 @@ Balance Columns is stored but not yet composed.
     ids:
       - $rule.id
     swatch: Ink
-    weight: 3
+    width: 3
 ```
 
 </details>

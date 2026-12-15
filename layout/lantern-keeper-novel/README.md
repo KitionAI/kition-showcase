@@ -12,7 +12,7 @@ A trade-paperback novel — cover, frontispiece and a chapter that autoflows acr
 | Document | [lantern-keeper-novel.klayout](lantern-keeper-novel.klayout) (11 KB) |
 | Contents | 5 pages; 8 stories; 8 paragraph styles |
 | Features | `layout.layout.pages`, `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages-guides`, `layout.object.fill-stroke`, `layout.color.swatches` |
-| Built by | `kition-layout`: 96 commands in 281 ms |
+| Built by | `kition-layout`: 96 commands in 1307 ms |
 
 ## About
 
@@ -90,7 +90,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     chars:
       fontFamily: Caladea
       fontStyle: Regular
-      size: 10.5
+      fontSize: 10.5
       leading:
         kind: points
         value: 14.5
@@ -108,7 +108,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     chars:
       fontFamily: Inter
       fontStyle: Medium
-      size: 7
+      fontSize: 7
       tracking: 220
       capitalization: allCaps
       fill: Midnight
@@ -118,7 +118,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     chars:
       fontFamily: Caladea
       fontStyle: Regular
-      size: 9
+      fontSize: 9
       fill: Midnight
 - command: style.paragraph.add
   params:
@@ -129,7 +129,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     chars:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 9
+      fontSize: 9
       tracking: 400
       capitalization: allCaps
       fill: Lamplight
@@ -141,7 +141,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     chars:
       fontFamily: Lora
       fontStyle: Regular
-      size: 26
+      fontSize: 26
       leading:
         kind: points
         value: 30
@@ -160,11 +160,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 40
-      - 28
-      - 342
-      - 40
+    frame:
+      x: 40
+      y: 28
+      width: 302
+      height: 12
     text: The Lantern Keeper
   as: headL
 - command: text.select
@@ -178,11 +178,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 450
-      - 28
-      - 752
-      - 40
+    frame:
+      x: 450
+      y: 28
+      width: 302
+      height: 12
     text: One  ·  The Long Night
   as: headR
 - command: text.select
@@ -196,11 +196,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 40
-      - 570
-      - 200
-      - 584
+    frame:
+      x: 40
+      y: 570
+      width: 160
+      height: 14
     text: 
   as: folioL
 - command: text.select
@@ -214,11 +214,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: B
-    rect:
-      - 592
-      - 570
-      - 752
-      - 584
+    frame:
+      x: 592
+      y: 570
+      width: 160
+      height: 14
     text: 
   as: folioR
 - command: text.select
@@ -241,11 +241,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: C
-    rect:
-      - 450
-      - 570
-      - 752
-      - 584
+    frame:
+      x: 450
+      y: 570
+      width: 302
+      height: 14
     text: 
   as: dropFolio
 - command: text.select
@@ -284,11 +284,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - -9
-      - -9
-      - 405
-      - 621
+    frame:
+      x: -9
+      y: -9
+      width: 414
+      height: 630
     content: graphic
   as: coverBg
 - command: object.fill
@@ -300,11 +300,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 98
-      - 150
-      - 298
-      - 350
+    frame:
+      x: 98
+      y: 150
+      width: 200
+      height: 200
     content: graphic
   as: glow
 - command: object.fill
@@ -321,11 +321,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
   params:
     spread: 0
     shape: ellipse
-    rect:
-      - 148
-      - 200
-      - 248
-      - 300
+    frame:
+      x: 148
+      y: 200
+      width: 100
+      height: 100
     content: graphic
   as: glow2
 - command: object.fill
@@ -341,11 +341,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 176
-      - 222
-      - 220
-      - 282
+    frame:
+      x: 176
+      y: 222
+      width: 44
+      height: 60
     content: graphic
   as: lamp
 - command: object.fill
@@ -382,11 +382,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 0
-    rect:
-      - 36
-      - 380
-      - 360
-      - 560
+    frame:
+      x: 36
+      y: 380
+      width: 324
+      height: 180
     text: |-
       The Lantern Keeper
       A novel
@@ -412,7 +412,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     attrs:
       fontFamily: Lora
       fontStyle: Bold
-      size: 34
+      fontSize: 34
       leading:
         kind: points
         value: 36
@@ -432,7 +432,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     attrs:
       fontFamily: Caladea
       fontStyle: Italic
-      size: 14
+      fontSize: 14
       fill: Fog
 - command: edit.find
   params:
@@ -454,7 +454,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     attrs:
       fontFamily: Inter
       fontStyle: SemiBold
-      size: 10
+      fontSize: 10
       tracking: 400
       capitalization: allCaps
       fill: Lamplight
@@ -463,11 +463,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - -9
-      - -9
-      - 396
-      - 621
+    frame:
+      x: -9
+      y: -9
+      width: 405
+      height: 630
     content: graphic
   as: sky
 - command: object.gradient
@@ -475,7 +475,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     ids:
       - $sky.id
     kind: linear
-    angle: 90
+    angle: -90
     stops:
       - location: 0
         color:
@@ -483,7 +483,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
           m: 15
           y: 10
           k: 0
-      - location: 100
+      - location: 1
         color:
           c: 88
           m: 75
@@ -540,11 +540,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 204
-      - 238
-      - 232
-      - 270
+    frame:
+      x: 204
+      y: 238
+      width: 28
+      height: 32
     content: graphic
   as: lantern
 - command: object.fill
@@ -604,11 +604,11 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 450
-      - 96
-      - 752
-      - 200
+    frame:
+      x: 450
+      y: 96
+      width: 302
+      height: 104
     text: |-
       One
       The Long Night
@@ -647,15 +647,15 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
     ids:
       - $ornament.id
     swatch: Lamplight
-    weight: 1.5
+    width: 1.5
 - command: frame.add
   params:
     spread: 1
-    rect:
-      - 450
-      - 230
-      - 752
-      - 548
+    frame:
+      x: 450
+      y: 230
+      width: 302
+      height: 318
     text: |-
       The storm came in a day early, which was the only thing about it that surprised Ida Brenner. She had watched the glass fall all afternoon from the window of the oil store, a cup of cold tea going colder on the sill, and by four o'clock the gulls had stopped arguing on the gallery rail and gone somewhere sensible. The sea under the rock had changed colour twice. By five it was the grey of a slate roof, and the swell came in long and low and patient, the way it did before it meant business.
       She lit the lamp at a quarter past five, eleven minutes before the almanac said she needed to. Her father would have waited. He had kept the light on this rock for thirty-one years and never lit it a minute early in his life; it was, he said, a matter of respect — for the almanac, for the oil, for the ships who had a right to know exactly when to expect you. Ida respected the almanac. She respected the oil rather less, now that it came by boat every month instead of every season, and she had decided some time ago that the ships would forgive her eleven minutes.
@@ -673,7 +673,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
   as: chapter
 - command: story.get
   params:
-    frame: $chapter.id
+    id: $chapter.id
   as: chapterText
 - command: text.select
   params:
@@ -709,7 +709,7 @@ until it fits. The thumbnail shows the frontispiece and opener spread.
   as: flow
 - command: story.get
   params:
-    frame: $chapter.id
+    id: $chapter.id
   as: chapterAfter
 - command: font.list
   params: {}

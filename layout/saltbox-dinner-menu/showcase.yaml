@@ -21,22 +21,22 @@ steps:
   - { command: swatch.add, params: { name: Brick, color: { c: 10, m: 75, y: 75, k: 15 } } }
   - { command: swatch.add, params: { name: Oyster, color: { c: 3, m: 4, y: 10, k: 0 } } }
   - { command: page.background, params: { color: Oyster } }
-  - { command: style.paragraph.add, params: { name: Section, para: { spaceBefore: 30, spaceAfter: 10, hyphenate: false, ruleBelow: { on: true, weight: 0.75, color: Brick, offset: 5, columnWidth: true } }, chars: { fontFamily: Inter, fontStyle: SemiBold, size: 9, tracking: 260, capitalization: allCaps, fill: Brick } } }
-  - { command: style.paragraph.add, params: { name: Dish, para: { spaceBefore: 14, tabs: [{ position: 225.5, align: right }] }, chars: { fontFamily: Lora, fontStyle: Bold, size: 14, leading: { kind: points, value: 18 }, fill: Ink Navy } } }
-  - { command: style.paragraph.add, params: { name: Dish Note, para: { rightIndent: 40 }, chars: { fontFamily: Caladea, fontStyle: Italic, size: 11.5, leading: { kind: points, value: 15 }, fill: Ink Navy } } }
-  - { command: frame.add, params: { rect: [48, 40, 547, 150], text: "Saltbox\nKitchen & bar on the harbour wall  ·  dinner from 17:30" }, as: masthead }
+  - { command: style.paragraph.add, params: { name: Section, para: { spaceBefore: 30, spaceAfter: 10, hyphenate: false, ruleBelow: { on: true, width: 0.75, color: Brick, offset: 5, columnWidth: true } }, chars: { fontFamily: Inter, fontStyle: SemiBold, fontSize: 9, tracking: 260, capitalization: allCaps, fill: Brick } } }
+  - { command: style.paragraph.add, params: { name: Dish, para: { spaceBefore: 14, tabs: [{ position: 225.5, align: right }] }, chars: { fontFamily: Lora, fontStyle: Bold, fontSize: 14, leading: { kind: points, value: 18 }, fill: Ink Navy } } }
+  - { command: style.paragraph.add, params: { name: Dish Note, para: { rightIndent: 40 }, chars: { fontFamily: Caladea, fontStyle: Italic, fontSize: 11.5, leading: { kind: points, value: 15 }, fill: Ink Navy } } }
+  - { command: frame.add, params: { frame: { x: 48, y: 40, width: 499, height: 110 }, text: "Saltbox\nKitchen & bar on the harbour wall  ·  dinner from 17:30" }, as: masthead }
   - { command: text.select, params: { story: $masthead.story, anchor: 0, focus: 1 } }
   - { command: text.para, params: { attrs: { align: center } } }
-  - { command: text.char, params: { attrs: { fontFamily: Lora, fontStyle: Bold, size: 64, leading: { kind: points, value: 70 }, fill: Ink Navy } } }
+  - { command: text.char, params: { attrs: { fontFamily: Lora, fontStyle: Bold, fontSize: 64, leading: { kind: points, value: 70 }, fill: Ink Navy } } }
   - { command: text.select, params: { story: $masthead.story, anchor: 0, focus: 7 } }
-  - { command: text.char, params: { attrs: { fontFamily: Lora, fontStyle: Bold, size: 64, leading: { kind: points, value: 70 }, fill: Ink Navy } } }
+  - { command: text.char, params: { attrs: { fontFamily: Lora, fontStyle: Bold, fontSize: 64, leading: { kind: points, value: 70 }, fill: Ink Navy } } }
   - { command: text.select, params: { story: $masthead.story, anchor: 8, focus: 70 } }
   - { command: text.para, params: { attrs: { align: center } } }
-  - { command: text.char, params: { attrs: { fontFamily: Inter, fontStyle: Medium, size: 9, tracking: 200, capitalization: allCaps, fill: Brick } } }
+  - { command: text.char, params: { attrs: { fontFamily: Inter, fontStyle: Medium, fontSize: 9, tracking: 200, capitalization: allCaps, fill: Brick } } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { rect: [48, 160, 547, 730], text: "To start\nSourdough & cultured butter\t5\nBaked this morning, sea salt flakes\nOysters, three ways\t14\nShallot vinegar, chilli butter, raw with lemon\nSmoked mackerel pâté\t9\nPickled cucumber, rye crackers\nCharred leeks\t8\nHazelnut romesco, soft egg\nFrom the sea\nHake on the bone\t24\nMussel and saffron broth, sea herbs\nWhole lemon sole\t28\nBrown butter, capers, new potatoes\nCrab linguine\t21\nChilli, garlic, parsley, a lot of crab\uE002\nFrom the land\nSlow lamb shoulder\t26\nWhite beans, salsa verde\nMushroom & barley risotto\t18\nAged cheese, crisp sage\nOn the side\nTriple-cooked chips\t5\nGreens with anchovy butter\t5\nTomato & red onion salad\t5\nTo finish\nBrown sugar tart\t8\nCrème fraîche, poached rhubarb\nCheese from the coast\t12\nThree cheeses, oatcakes, chutney\nAffogato\t6\nVanilla ice cream, harbour espresso" }, as: menu }
-  - { command: object.textFrameOptions, params: { ids: [$menu.id], columns: 2, gutter: 36, columnRule: true, columnRuleWeight: 0.5, columnRuleColor: Brick, columnRuleTint: 0.5 } }
-  - { command: story.get, params: { frame: $menu.id }, as: menuText }
+  - { command: frame.add, params: { frame: { x: 48, y: 160, width: 499, height: 570 }, text: "To start\nSourdough & cultured butter\t5\nBaked this morning, sea salt flakes\nOysters, three ways\t14\nShallot vinegar, chilli butter, raw with lemon\nSmoked mackerel pâté\t9\nPickled cucumber, rye crackers\nCharred leeks\t8\nHazelnut romesco, soft egg\nFrom the sea\nHake on the bone\t24\nMussel and saffron broth, sea herbs\nWhole lemon sole\t28\nBrown butter, capers, new potatoes\nCrab linguine\t21\nChilli, garlic, parsley, a lot of crab\uE002\nFrom the land\nSlow lamb shoulder\t26\nWhite beans, salsa verde\nMushroom & barley risotto\t18\nAged cheese, crisp sage\nOn the side\nTriple-cooked chips\t5\nGreens with anchovy butter\t5\nTomato & red onion salad\t5\nTo finish\nBrown sugar tart\t8\nCrème fraîche, poached rhubarb\nCheese from the coast\t12\nThree cheeses, oatcakes, chutney\nAffogato\t6\nVanilla ice cream, harbour espresso" }, as: menu }
+  - { command: object.textFrameOptions, params: { ids: [$menu.id], columns: 2, gutter: 36, columnRule: true, columnRuleStrokeWidth: 0.5, columnRuleColor: Brick, columnRuleTint: 0.5 } }
+  - { command: story.get, params: { id: $menu.id }, as: menuText }
   - { command: text.select, params: { story: $menu.story, anchor: 0, focus: $menuText.length } }
   - { command: style.paragraph.apply, params: { name: Dish Note } }
   - { command: edit.find, params: { text: "\\t", grep: true, story: $menu.story, scope: story }, as: prices }
@@ -82,7 +82,7 @@ steps:
   - { command: text.select, params: { story: $menu.story, anchor: $sections.matches.4.start, focus: $sections.matches.4.end } }
   - { command: style.paragraph.apply, params: { name: Section } }
   - { command: text.exitToFrame, params: {} }
-  - { command: frame.add, params: { rect: [48, 760, 547, 800], text: "Please tell us about any allergies before you order. Fish comes from day boats landing at the quay; the menu changes when the boats do." }, as: footer }
+  - { command: frame.add, params: { frame: { x: 48, y: 760, width: 499, height: 40 }, text: "Please tell us about any allergies before you order. Fish comes from day boats landing at the quay; the menu changes when the boats do." }, as: footer }
   - { command: text.select, params: { story: $footer.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Dish Note } }
   - { command: text.para, params: { attrs: { align: center, rightIndent: 0 } } }
@@ -94,7 +94,7 @@ expected:
     values:
       pageCount: 1
       spreads.0.pages.0.background: Oyster
-      spreads.0.items: { any: { kind: <text frame>, columns: 2, columnRule: true } }
+      spreads.0.items: { any: { kind: textFrame, columns: 2, columnRule: true } }
       paragraphStyles: { contains: Dish Note }
       stories: { count: 3, all: { overset: false } }
   - actual: results
