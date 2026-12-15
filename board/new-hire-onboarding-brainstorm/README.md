@@ -9,10 +9,10 @@ Sticky notes from two offices arranged around a cloud-shaped question, joined by
 
 | | |
 |---|---|
-| Document | [new-hire-onboarding-brainstorm.kboard](new-hire-onboarding-brainstorm.kboard) (9 KB) |
+| Document | [new-hire-onboarding-brainstorm.kboard](new-hire-onboarding-brainstorm.kboard) (2 KB) |
 | Contents | 1 page; 19 elements |
 | Features | `board.elements`, `board.connectors`, `board.text` |
-| Built by | `kition-board`: 10 commands in 3 ms |
+| Built by | `kition-board`: 10 commands in 6 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ on the side facing the note, so the lines fan out evenly. Inter draws every labe
 ## Checks
 
 - `inspect.elements`: `19`
-- `results.notes.created`: `{"count":8}`
+- `results.notes.ids`: `{"count":8}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,33 +36,36 @@ on the side facing the note, so the lines fan out evenly. Inter draws every labe
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: New-hire onboarding brainstorm
         fontSize: 40
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 104
+        frame:
+          x: 42
+          y: 104
         text: Sticky notes from the Lisbon and Berlin teams · March workshop
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: shape
-        shapeType: cloud
-        position:
-          - 570
-          - 485
-        size:
-          - 540
-          - 290
+        shapeKind: cloud
+        frame:
+          x: 570
+          y: 485
+          width: 540
+          height: 290
         text: |-
           How do new hires
           ramp up faster?
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         fontSize: 30
   as: hub
 - command: element.add
@@ -70,229 +73,237 @@ on the side facing the note, so the lines fan out evenly. Inter draws every labe
     elements:
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 715
-          - 215
-        size:
-          - 250
-          - 170
+        frame:
+          x: 715
+          y: 215
+          width: 250
+          height: 170
         text: Laptop and logins ready on day one
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 1111
-          - 312
-        size:
-          - 250
-          - 170
+        frame:
+          x: 1111
+          y: 312
+          width: 250
+          height: 170
         text: Pair every new hire with a buddy
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 1275
-          - 545
-        size:
-          - 250
-          - 170
+        frame:
+          x: 1275
+          y: 545
+          width: 250
+          height: 170
         text: A 30-day learning checklist
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 1111
-          - 778
-        size:
-          - 250
-          - 170
+        frame:
+          x: 1111
+          y: 778
+          width: 250
+          height: 170
         text: Weekly one-to-one with the manager
-        fillColor: purple
+        fillColor:
+          preset: purple
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 715
-          - 875
-        size:
-          - 250
-          - 170
+        frame:
+          x: 715
+          y: 875
+          width: 250
+          height: 170
         text: Short videos for common questions
-        fillColor: orange
+        fillColor:
+          preset: orange
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 319
-          - 778
-        size:
-          - 250
-          - 170
+        frame:
+          x: 319
+          y: 778
+          width: 250
+          height: 170
         text: Ship a small fix in week one
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 155
-          - 545
-        size:
-          - 250
-          - 170
+        frame:
+          x: 155
+          y: 545
+          width: 250
+          height: 170
         text: A glossary of team jargon
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 24
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 319
-          - 312
-        size:
-          - 250
-          - 170
+        frame:
+          x: 319
+          y: 312
+          width: 250
+          height: 170
         text: Ask for feedback after month one
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 24
   as: notes
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.5
         - 0.14
-    to:
-      element: $notes.created.0
+    end:
+      element: $notes.ids.0
       anchor:
         - 0.5
         - 1
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.783
         - 0.245
-    to:
-      element: $notes.created.1
+    end:
+      element: $notes.ids.1
       anchor:
         - 0.146
         - 0.854
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.9
         - 0.5
-    to:
-      element: $notes.created.2
+    end:
+      element: $notes.ids.2
       anchor:
         - 0
         - 0.5
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.783
         - 0.755
-    to:
-      element: $notes.created.3
+    end:
+      element: $notes.ids.3
       anchor:
         - 0.146
         - 0.146
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.5
         - 0.86
-    to:
-      element: $notes.created.4
+    end:
+      element: $notes.ids.4
       anchor:
         - 0.5
         - 0
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.217
         - 0.755
-    to:
-      element: $notes.created.5
+    end:
+      element: $notes.ids.5
       anchor:
         - 0.854
         - 0.146
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.1
         - 0.5
-    to:
-      element: $notes.created.6
+    end:
+      element: $notes.ids.6
       anchor:
         - 1
         - 0.5
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $hub.created.2
+    start:
+      element: $hub.ids.2
       anchor:
         - 0.217
         - 0.245
-    to:
-      element: $notes.created.7
+    end:
+      element: $notes.ids.7
       anchor:
         - 0.854
         - 0.854
-    type: curved
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
       dashStyle: dotted
+      connectorKind: curved
+      endArrowhead: none
 ```
 
 </details>

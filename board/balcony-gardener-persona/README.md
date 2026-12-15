@@ -9,10 +9,10 @@ A user persona board with an avatar, a quote, trait chips, goal and frustration 
 
 | | |
 |---|---|
-| Document | [balcony-gardener-persona.kboard](balcony-gardener-persona.kboard) (13 KB) |
+| Document | [balcony-gardener-persona.kboard](balcony-gardener-persona.kboard) (3 KB) |
 | Contents | 1 page; 36 elements |
 | Features | `board.elements`, `board.frames` |
-| Built by | `kition-board`: 8 commands in 6 ms |
+| Built by | `kition-board`: 8 commands in 22 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ slider tracks from rounded rectangles.
 ## Checks
 
 - `inspect.elements`: `36`
-- `results.goals.created`: `{"count":5}`
-- `results.habits.created`: `{"count":13}`
+- `results.goals.ids`: `{"count":5}`
+- `results.habits.ids`: `{"count":13}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,430 +37,450 @@ slider tracks from rounded rectangles.
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Persona: the balcony gardener"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Plant-care app research, built from twelve interviews.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 460
-          - 740
+        frame:
+          x: 40
+          y: 190
+          width: 460
+          height: 740
         text: ""
       - kind: frame
-        position:
-          - 540
-          - 190
-        size:
-          - 1060
-          - 230
+        frame:
+          x: 540
+          y: 190
+          width: 1060
+          height: 230
         text: ""
       - kind: frame
-        position:
-          - 540
-          - 445
-        size:
-          - 1060
-          - 230
+        frame:
+          x: 540
+          y: 445
+          width: 1060
+          height: 230
         text: ""
       - kind: frame
-        position:
-          - 540
-          - 700
-        size:
-          - 1060
-          - 230
+        frame:
+          x: 540
+          y: 700
+          width: 1060
+          height: 230
         text: ""
   as: f
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: ellipse
-        parent: $f.created.0
-        position:
-          - 170
-          - 230
-        size:
-          - 200
-          - 200
+        shapeKind: ellipse
+        parent: $f.ids.0
+        frame:
+          x: 170
+          y: 230
+          width: 200
+          height: 200
         text: MT
-        fillColor: "#5645d4"
+        fillColor:
+          rgb: "#5645d4"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         fontSize: 64
       - kind: text
-        parent: $f.created.0
-        position:
-          - 80
-          - 460
+        parent: $f.ids.0
+        frame:
+          x: 80
+          y: 460
         text: Mei Tanaka
         fontSize: 36
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        parent: $f.created.0
-        position:
-          - 80
-          - 512
+        parent: $f.ids.0
+        frame:
+          x: 80
+          y: 512
         text: |-
           34, night-shift nurse, rents a flat
           with a south-facing balcony
         fontSize: 19
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: shape
-        shapeType: pill
-        parent: $f.created.0
-        position:
-          - 80
-          - 590
-        size:
-          - 136
-          - 38
+        shapeKind: pill
+        parent: $f.ids.0
+        frame:
+          x: 80
+          y: 590
+          width: 136
+          height: 38
         text: Busy shifts
-        fillColor: purple
+        fillColor:
+          preset: purple
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         fontSize: 15
       - kind: shape
-        shapeType: pill
-        parent: $f.created.0
-        position:
-          - 230
-          - 590
-        size:
-          - 190
-          - 38
+        shapeKind: pill
+        parent: $f.ids.0
+        frame:
+          x: 230
+          y: 590
+          width: 190
+          height: 38
         text: Learns from video
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         fontSize: 15
       - kind: shape
-        shapeType: pill
-        parent: $f.created.0
-        position:
-          - 80
-          - 638
-        size:
-          - 170
-          - 38
+        shapeKind: pill
+        parent: $f.ids.0
+        frame:
+          x: 80
+          y: 638
+          width: 170
+          height: 38
         text: Budget-minded
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         fontSize: 15
       - kind: shape
-        parent: $f.created.0
-        position:
-          - 80
-          - 710
-        size:
-          - 380
-          - 180
+        parent: $f.ids.0
+        frame:
+          x: 80
+          y: 710
+          width: 380
+          height: 180
         text: |-
           “I want plants that forgive me
           for a missed week.”
-        fillColor: gray
+        fillColor:
+          preset: gray
         fillStyle: solid
-        strokeColor: gray
+        strokeColor:
+          preset: gray
         roundness: 14
         fontSize: 22
   as: card
 - command: text.mark
   params:
-    id: $card.created.1
+    id: $card.ids.1
     range:
-      - 0
-      - 10
+      start: 0
+      end: 10
     mark: bold
 - command: text.mark
   params:
-    id: $card.created.6
+    id: $card.ids.6
     range:
-      - 0
-      - 50
+      start: 0
+      end: 50
     mark: italic
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $f.created.1
-        position:
-          - 570
-          - 210
+        parent: $f.ids.1
+        frame:
+          x: 570
+          y: 210
         text: Goals
         fontSize: 26
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.1
-        position:
-          - 570
-          - 258
-        size:
-          - 235
-          - 140
+        parent: $f.ids.1
+        frame:
+          x: 570
+          y: 258
+          width: 235
+          height: 140
         text: Fresh herbs for cooking all summer
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.1
-        position:
-          - 825
-          - 258
-        size:
-          - 235
-          - 140
+        parent: $f.ids.1
+        frame:
+          x: 825
+          y: 258
+          width: 235
+          height: 140
         text: A green balcony to unwind after shifts
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.1
-        position:
-          - 1080
-          - 258
-        size:
-          - 235
-          - 140
+        parent: $f.ids.1
+        frame:
+          x: 1080
+          y: 258
+          width: 235
+          height: 140
         text: Keep plants alive through busy weeks
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.1
-        position:
-          - 1335
-          - 258
-        size:
-          - 235
-          - 140
+        parent: $f.ids.1
+        frame:
+          x: 1335
+          y: 258
+          width: 235
+          height: 140
         text: Spend under 20 a month
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
   as: goals
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $f.created.2
-        position:
-          - 570
-          - 465
+        parent: $f.ids.2
+        frame:
+          x: 570
+          y: 465
         text: Frustrations
         fontSize: 26
-        strokeColor: red
+        strokeColor:
+          preset: red
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.2
-        position:
-          - 570
-          - 513
-        size:
-          - 235
-          - 140
+        parent: $f.ids.2
+        frame:
+          x: 570
+          y: 513
+          width: 235
+          height: 140
         text: Watering advice that ignores the weather
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.2
-        position:
-          - 825
-          - 513
-        size:
-          - 235
-          - 140
+        parent: $f.ids.2
+        frame:
+          x: 825
+          y: 513
+          width: 235
+          height: 140
         text: Plants die while she's on nights
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.2
-        position:
-          - 1080
-          - 513
-        size:
-          - 235
-          - 140
+        parent: $f.ids.2
+        frame:
+          x: 1080
+          y: 513
+          width: 235
+          height: 140
         text: Forums full of jargon
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $f.created.2
-        position:
-          - 1335
-          - 513
-        size:
-          - 235
-          - 140
+        parent: $f.ids.2
+        frame:
+          x: 1335
+          y: 513
+          width: 235
+          height: 140
         text: Shops upsell kit she doesn't need
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
   as: pains
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $f.created.3
-        position:
-          - 570
-          - 720
+        parent: $f.ids.3
+        frame:
+          x: 570
+          y: 720
         text: Habits
         fontSize: 26
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: text
-        parent: $f.created.3
-        position:
-          - 570
-          - 776
+        parent: $f.ids.3
+        frame:
+          x: 570
+          y: 776
         text: Time for plants each week
         fontSize: 19
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 786
-        size:
-          - 600
-          - 12
-        fillColor: "#e9ecef"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 786
+          width: 600
+          height: 12
+        fillColor:
+          rgb: "#e9ecef"
         fillStyle: solid
-        strokeColor: "#e9ecef"
+        strokeColor:
+          rgb: "#e9ecef"
         roundness: 6
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 786
-        size:
-          - 180
-          - 12
-        fillColor: "#1971c2"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 786
+          width: 180
+          height: 12
+        fillColor:
+          rgb: "#1971c2"
         fillStyle: solid
-        strokeColor: "#1971c2"
+        strokeColor:
+          rgb: "#1971c2"
         roundness: 6
       - kind: shape
-        shapeType: ellipse
-        parent: $f.created.3
-        position:
-          - 1066
-          - 778
-        size:
-          - 28
-          - 28
-        fillColor: white
+        shapeKind: ellipse
+        parent: $f.ids.3
+        frame:
+          x: 1066
+          y: 778
+          width: 28
+          height: 28
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: "#1971c2"
-        strokeSize: m
+        strokeColor:
+          rgb: "#1971c2"
+        strokeSize: medium
       - kind: text
-        parent: $f.created.3
-        position:
-          - 570
-          - 826
+        parent: $f.ids.3
+        frame:
+          x: 570
+          y: 826
         text: Comfort with apps
         fontSize: 19
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 836
-        size:
-          - 600
-          - 12
-        fillColor: "#e9ecef"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 836
+          width: 600
+          height: 12
+        fillColor:
+          rgb: "#e9ecef"
         fillStyle: solid
-        strokeColor: "#e9ecef"
+        strokeColor:
+          rgb: "#e9ecef"
         roundness: 6
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 836
-        size:
-          - 510
-          - 12
-        fillColor: "#1971c2"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 836
+          width: 510
+          height: 12
+        fillColor:
+          rgb: "#1971c2"
         fillStyle: solid
-        strokeColor: "#1971c2"
+        strokeColor:
+          rgb: "#1971c2"
         roundness: 6
       - kind: shape
-        shapeType: ellipse
-        parent: $f.created.3
-        position:
-          - 1396
-          - 828
-        size:
-          - 28
-          - 28
-        fillColor: white
+        shapeKind: ellipse
+        parent: $f.ids.3
+        frame:
+          x: 1396
+          y: 828
+          width: 28
+          height: 28
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: "#1971c2"
-        strokeSize: m
+        strokeColor:
+          rgb: "#1971c2"
+        strokeSize: medium
       - kind: text
-        parent: $f.created.3
-        position:
-          - 570
-          - 876
+        parent: $f.ids.3
+        frame:
+          x: 570
+          y: 876
         text: Willing to pay
         fontSize: 19
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 886
-        size:
-          - 600
-          - 12
-        fillColor: "#e9ecef"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 886
+          width: 600
+          height: 12
+        fillColor:
+          rgb: "#e9ecef"
         fillStyle: solid
-        strokeColor: "#e9ecef"
+        strokeColor:
+          rgb: "#e9ecef"
         roundness: 6
       - kind: shape
-        parent: $f.created.3
-        position:
-          - 900
-          - 886
-        size:
-          - 270
-          - 12
-        fillColor: "#1971c2"
+        parent: $f.ids.3
+        frame:
+          x: 900
+          y: 886
+          width: 270
+          height: 12
+        fillColor:
+          rgb: "#1971c2"
         fillStyle: solid
-        strokeColor: "#1971c2"
+        strokeColor:
+          rgb: "#1971c2"
         roundness: 6
       - kind: shape
-        shapeType: ellipse
-        parent: $f.created.3
-        position:
-          - 1156
-          - 878
-        size:
-          - 28
-          - 28
-        fillColor: white
+        shapeKind: ellipse
+        parent: $f.ids.3
+        frame:
+          x: 1156
+          y: 878
+          width: 28
+          height: 28
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: "#1971c2"
-        strokeSize: m
+        strokeColor:
+          rgb: "#1971c2"
+        strokeSize: medium
   as: habits
 ```
 

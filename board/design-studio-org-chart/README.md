@@ -12,7 +12,7 @@ A three-team org chart with a director, department heads and their reports, join
 | Document | [design-studio-org-chart.kboard](design-studio-org-chart.kboard) (2 KB) |
 | Contents | 1 page; 27 elements |
 | Features | `board.elements`, `board.connectors` |
-| Built by | `kition-board`: 17 commands in 13 ms |
+| Built by | `kition-board`: 17 commands in 2 ms |
 
 ## About
 
@@ -22,7 +22,7 @@ report hangs from its head's left edge, the usual layout when a team is longer t
 ## Checks
 
 - `inspect.elements`: `27`
-- `results.d1.created`: `{"count":5}`
+- `results.d1.ids`: `{"count":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -35,36 +35,39 @@ report hangs from its head's left edge, the usual layout when a team is longer t
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Northlight Studio: who's who"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Thirteen people in three teams. Reports hang from their team lead.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: shape
-        position:
-          - 640
-          - 190
-        size:
-          - 280
-          - 96
+        frame:
+          x: 640
+          y: 190
+          width: 280
+          height: 96
         text: |-
           Ada Okafor
           Studio Director
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 12
         fontSize: 19
   as: root
@@ -72,386 +75,410 @@ report hangs from its head's left edge, the usual layout when a team is longer t
   params:
     elements:
       - kind: shape
-        position:
-          - 100
-          - 360
-        size:
-          - 280
-          - 96
+        frame:
+          x: 100
+          y: 360
+          width: 280
+          height: 96
         text: |-
           Ravi Menon
           Head of Design
-        fillColor: purple
+        fillColor:
+          preset: purple
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         roundness: 12
         fontSize: 19
       - kind: shape
-        position:
-          - 160
-          - 510
-        size:
-          - 240
-          - 84
+        frame:
+          x: 160
+          y: 510
+          width: 240
+          height: 84
         text: |-
           Lucía Ortega
           Senior Product Designer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 160
-          - 612
-        size:
-          - 240
-          - 84
+        frame:
+          x: 160
+          y: 612
+          width: 240
+          height: 84
         text: |-
           Tomás Weber
           Brand Designer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 160
-          - 714
-        size:
-          - 240
-          - 84
+        frame:
+          x: 160
+          y: 714
+          width: 240
+          height: 84
         text: |-
           Hana Sato
           UX Researcher
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         roundness: 10
         fontSize: 17
   as: d0
 - command: connector.add
   params:
-    from:
-      element: $root.created.0
+    start:
+      element: $root.ids.0
       anchor:
         - 0.5
         - 1
-    to:
-      element: $d0.created.0
+    end:
+      element: $d0.ids.0
       anchor:
         - 0.5
         - 0
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d0.created.0
+    start:
+      element: $d0.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d0.created.1
+    end:
+      element: $d0.ids.1
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: purple
+      strokeColor:
+        preset: purple
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d0.created.0
+    start:
+      element: $d0.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d0.created.2
+    end:
+      element: $d0.ids.2
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: purple
+      strokeColor:
+        preset: purple
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d0.created.0
+    start:
+      element: $d0.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d0.created.3
+    end:
+      element: $d0.ids.3
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: purple
+      strokeColor:
+        preset: purple
+      connectorKind: elbow
+      endArrowhead: none
 - command: element.add
   params:
     elements:
       - kind: shape
-        position:
-          - 640
-          - 360
-        size:
-          - 280
-          - 96
+        frame:
+          x: 640
+          y: 360
+          width: 280
+          height: 96
         text: |-
           Grace Lindqvist
           Head of Engineering
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 12
         fontSize: 19
       - kind: shape
-        position:
-          - 700
-          - 510
-        size:
-          - 240
-          - 84
+        frame:
+          x: 700
+          y: 510
+          width: 240
+          height: 84
         text: |-
           Kwame Mensah
           Tech Lead
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 700
-          - 612
-        size:
-          - 240
-          - 84
+        frame:
+          x: 700
+          y: 612
+          width: 240
+          height: 84
         text: |-
           Elif Kaya
           Frontend Engineer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 700
-          - 714
-        size:
-          - 240
-          - 84
+        frame:
+          x: 700
+          y: 714
+          width: 240
+          height: 84
         text: |-
           Noah Brandt
           Platform Engineer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 700
-          - 816
-        size:
-          - 240
-          - 84
+        frame:
+          x: 700
+          y: 816
+          width: 240
+          height: 84
         text: |-
           Sun-hee Park
           QA Engineer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 17
   as: d1
 - command: connector.add
   params:
-    from:
-      element: $root.created.0
+    start:
+      element: $root.ids.0
       anchor:
         - 0.5
         - 1
-    to:
-      element: $d1.created.0
+    end:
+      element: $d1.ids.0
       anchor:
         - 0.5
         - 0
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d1.created.0
+    start:
+      element: $d1.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d1.created.1
+    end:
+      element: $d1.ids.1
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: blue
+      strokeColor:
+        preset: blue
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d1.created.0
+    start:
+      element: $d1.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d1.created.2
+    end:
+      element: $d1.ids.2
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: blue
+      strokeColor:
+        preset: blue
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d1.created.0
+    start:
+      element: $d1.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d1.created.3
+    end:
+      element: $d1.ids.3
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: blue
+      strokeColor:
+        preset: blue
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d1.created.0
+    start:
+      element: $d1.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d1.created.4
+    end:
+      element: $d1.ids.4
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: blue
+      strokeColor:
+        preset: blue
+      connectorKind: elbow
+      endArrowhead: none
 - command: element.add
   params:
     elements:
       - kind: shape
-        position:
-          - 1180
-          - 360
-        size:
-          - 280
-          - 96
+        frame:
+          x: 1180
+          y: 360
+          width: 280
+          height: 96
         text: |-
           Marco Bellini
           Head of Operations
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 12
         fontSize: 19
       - kind: shape
-        position:
-          - 1240
-          - 510
-        size:
-          - 240
-          - 84
+        frame:
+          x: 1240
+          y: 510
+          width: 240
+          height: 84
         text: |-
           Chloé Martin
           Producer
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 10
         fontSize: 17
       - kind: shape
-        position:
-          - 1240
-          - 612
-        size:
-          - 240
-          - 84
+        frame:
+          x: 1240
+          y: 612
+          width: 240
+          height: 84
         text: |-
           Daniel Reyes
           Finance and People
-        fillColor: white
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 10
         fontSize: 17
   as: d2
 - command: connector.add
   params:
-    from:
-      element: $root.created.0
+    start:
+      element: $root.ids.0
       anchor:
         - 0.5
         - 1
-    to:
-      element: $d2.created.0
+    end:
+      element: $d2.ids.0
       anchor:
         - 0.5
         - 0
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d2.created.0
+    start:
+      element: $d2.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d2.created.1
+    end:
+      element: $d2.ids.1
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: green
+      strokeColor:
+        preset: green
+      connectorKind: elbow
+      endArrowhead: none
 - command: connector.add
   params:
-    from:
-      element: $d2.created.0
+    start:
+      element: $d2.ids.0
       anchor:
         - 0.1
         - 1
-    to:
-      element: $d2.created.2
+    end:
+      element: $d2.ids.2
       anchor:
         - 0
         - 0.5
-    type: elbow
-    endArrowhead: none
     style:
-      strokeColor: green
+      strokeColor:
+        preset: green
+      connectorKind: elbow
+      endArrowhead: none
 ```
 
 </details>

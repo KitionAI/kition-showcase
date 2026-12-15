@@ -12,8 +12,8 @@
   "commands": 15,
   "document": {
     "name": "checkout-user-journey.kboard",
-    "bytes": 2569,
-    "sha256": "e3525df20fbb1dcc39266ddd88a60a39b04c65ab79931667705922103d132df4"
+    "bytes": 2609,
+    "sha256": "44458d7adfa587e6d41e942d85013b14da713ef0e86c1506dad3e3a36e24bf13"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,22 +24,6 @@
     "sha256": "5f12ee2b6fd1fa55aab163501a41160db6506c865c0e58bb444cd4a257df1ccb"
   },
   "preview": null,
-  "diagnostics": [
-    {
-      "code": "board.connector-crosses-node",
-      "fix": {
-        "command": "connector.setWaypoints",
-        "params": {
-          "id": "6d580b8c-523b-7269-9ea7-7d39cc2e1e55"
-        }
-      },
-      "message": "A connector runs through \"Show the error, keep the cart\", which it does not connect.",
-      "severity": "info",
-      "target": {
-        "objectId": "6d580b8c-523b-7269-9ea7-7d39cc2e1e55",
-        "page": 1
-      }
-    }
-  ],
-  "built_ms": 21
+  "diagnostics": [],
+  "built_ms": 4
 }

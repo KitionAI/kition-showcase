@@ -12,8 +12,8 @@
   "commands": 8,
   "document": {
     "name": "balcony-gardener-persona.kboard",
-    "bytes": 13122,
-    "sha256": "8a6bfd58b0aecf9453220764438ff45a4ebef91e13dbcda448369cb40ff6b94f"
+    "bytes": 2854,
+    "sha256": "1fb18f36e4aae1d8a10801dbb64f2c4afd6c1a33c304bb35f5d0c39b91f590bd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 6
+  "built_ms": 22
 }

@@ -9,10 +9,10 @@ A system diagram of an online shop, with clients, a gateway, services and their 
 
 | | |
 |---|---|
-| Document | [web-shop-architecture.kboard](web-shop-architecture.kboard) (11 KB) |
+| Document | [web-shop-architecture.kboard](web-shop-architecture.kboard) (2 KB) |
 | Contents | 1 page; 29 elements |
 | Features | `board.elements`, `board.connectors`, `board.frames` |
-| Built by | `kition-board`: 17 commands in 2 ms |
+| Built by | `kition-board`: 17 commands in 13 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ carry the protocol labels.
 ## Checks
 
 - `inspect.elements`: `29`
-- `results.in.created`: `{"count":7}`
-- `results.vpc.created`: `{"count":1}`
+- `results.in.ids`: `{"count":7}`
+- `results.vpc.ids`: `{"count":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,122 +37,129 @@ carry the protocol labels.
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Web shop: system architecture"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Requests enter through the gateway; services own their data and talk through one queue.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 630
-          - 210
-        size:
-          - 810
-          - 550
+        frame:
+          x: 630
+          y: 210
+          width: 810
+          height: 550
         text: Private network (eu-west)
   as: vpc
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 40
-          - 290
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 40
+          y: 290
+          width: 190
+          height: 84
         text: Web shop
-        fillColor: gray
-        strokeColor: gray
+        fillColor:
+          preset: gray
+        strokeColor:
+          preset: gray
         fillStyle: solid
         fontSize: 17
         key: web
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 40
-          - 540
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 40
+          y: 540
+          width: 190
+          height: 84
         text: Mobile app
-        fillColor: gray
-        strokeColor: gray
+        fillColor:
+          preset: gray
+        strokeColor:
+          preset: gray
         fillStyle: solid
         fontSize: 17
         key: mobile
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 330
-          - 200
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 330
+          y: 200
+          width: 190
+          height: 84
         text: CDN and static files
-        fillColor: orange
-        strokeColor: orange
+        fillColor:
+          preset: orange
+        strokeColor:
+          preset: orange
         fillStyle: solid
         fontSize: 17
         key: cdn
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 330
-          - 415
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 330
+          y: 415
+          width: 190
+          height: 84
         text: API gateway
-        fillColor: purple
-        strokeColor: purple
+        fillColor:
+          preset: purple
+        strokeColor:
+          preset: purple
         fillStyle: solid
         fontSize: 17
         key: gw
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: cloud
-        position:
-          - 665
-          - 830
-        size:
-          - 220
-          - 120
+        shapeStyle: flowNode
+        shapeKind: cloud
+        frame:
+          x: 665
+          y: 830
+          width: 220
+          height: 120
         text: Card network
-        fillColor: gray
-        strokeColor: gray
+        fillColor:
+          preset: gray
+        strokeColor:
+          preset: gray
         fillStyle: solid
         fontSize: 17
         key: card
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: cloud
-        position:
-          - 1520
-          - 612
-        size:
-          - 220
-          - 120
+        shapeStyle: flowNode
+        shapeKind: cloud
+        frame:
+          x: 1520
+          y: 612
+          width: 220
+          height: 120
         text: Mail provider
-        fillColor: gray
-        strokeColor: gray
+        fillColor:
+          preset: gray
+        strokeColor:
+          preset: gray
         fillStyle: solid
         fontSize: 17
         key: smtp
@@ -161,271 +168,284 @@ carry the protocol labels.
   params:
     elements:
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 680
-          - 290
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 680
+          y: 290
+          width: 190
+          height: 84
         text: Orders service
-        fillColor: blue
-        strokeColor: blue
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: orders
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 680
-          - 460
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 680
+          y: 460
+          width: 190
+          height: 84
         text: Catalog service
-        fillColor: blue
-        strokeColor: blue
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: catalog
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 680
-          - 630
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 680
+          y: 630
+          width: 190
+          height: 84
         text: Payments service
-        fillColor: blue
-        strokeColor: blue
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: pay
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: ellipse
-        position:
-          - 980
-          - 290
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: ellipse
+        frame:
+          x: 980
+          y: 290
+          width: 190
+          height: 84
         text: Orders DB
-        fillColor: green
-        strokeColor: green
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: green
         fillStyle: solid
         fontSize: 17
         key: odb
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: ellipse
-        position:
-          - 980
-          - 460
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: ellipse
+        frame:
+          x: 980
+          y: 460
+          width: 190
+          height: 84
         text: Catalog DB
-        fillColor: green
-        strokeColor: green
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: green
         fillStyle: solid
         fontSize: 17
         key: cdb
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: hexagon
-        position:
-          - 980
-          - 630
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: hexagon
+        frame:
+          x: 980
+          y: 630
+          width: 190
+          height: 84
         text: Event queue
-        fillColor: orange
-        strokeColor: orange
+        fillColor:
+          preset: orange
+        strokeColor:
+          preset: orange
         fillStyle: solid
         fontSize: 17
         key: queue
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 1220
-          - 630
-        size:
-          - 190
-          - 84
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 1220
+          y: 630
+          width: 190
+          height: 84
         text: Email worker
-        fillColor: blue
-        strokeColor: blue
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: mail
-        parent: $vpc.created.0
+        parent: $vpc.ids.0
   as: in
 - command: connector.add
   params:
-    from:
-      element: $out.created.0
+    start:
+      element: $out.ids.0
       anchor:
         - 1
         - 0.5
-    to:
-      element: $out.created.2
+    end:
+      element: $out.ids.2
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $out.created.0
+    start:
+      element: $out.ids.0
       anchor:
         - 1
         - 0.5
-    to:
-      element: $out.created.3
+    end:
+      element: $out.ids.3
       anchor:
         - 0
         - 0.5
-    type: elbow
+    text: HTTPS
     style:
-      strokeColor: gray
-    label: HTTPS
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $out.created.1
+    start:
+      element: $out.ids.1
       anchor:
         - 1
         - 0.5
-    to:
-      element: $out.created.3
+    end:
+      element: $out.ids.3
       anchor:
         - 0
         - 0.5
-    type: elbow
+    text: HTTPS
     style:
-      strokeColor: gray
-    label: HTTPS
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $out.created.3
+    start:
+      element: $out.ids.3
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.0
+    end:
+      element: $in.ids.0
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $out.created.3
+    start:
+      element: $out.ids.3
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.1
+    end:
+      element: $in.ids.1
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $out.created.3
+    start:
+      element: $out.ids.3
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.2
+    end:
+      element: $in.ids.2
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.0
+    start:
+      element: $in.ids.0
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.3
+    end:
+      element: $in.ids.3
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.1
+    start:
+      element: $in.ids.1
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.4
+    end:
+      element: $in.ids.4
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.2
+    start:
+      element: $in.ids.2
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.5
+    end:
+      element: $in.ids.5
       anchor:
         - 0
         - 0.5
-    type: elbow
+    text: events
     style:
-      strokeColor: gray
-    label: events
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.0
+    start:
+      element: $in.ids.0
       anchor:
         - 1
         - 0.8
-    to:
-      element: $in.created.5
+    end:
+      element: $in.ids.5
       anchor:
         - 0.5
         - 0
-    type: elbow
-    style:
-      strokeColor: gray
     waypoints:
       - - 920
         - 357
@@ -433,53 +453,60 @@ carry the protocol labels.
         - 595
       - - 1075
         - 595
+    style:
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.5
+    start:
+      element: $in.ids.5
       anchor:
         - 1
         - 0.5
-    to:
-      element: $in.created.6
+    end:
+      element: $in.ids.6
       anchor:
         - 0
         - 0.5
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.6
+    start:
+      element: $in.ids.6
       anchor:
         - 1
         - 0.5
-    to:
-      element: $out.created.5
+    end:
+      element: $out.ids.5
       anchor:
         - 0
         - 0.5
-    type: elbow
+    text: SMTP
     style:
-      strokeColor: gray
-    label: SMTP
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $in.created.2
+    start:
+      element: $in.ids.2
       anchor:
         - 0.5
         - 1
-    to:
-      element: $out.created.4
+    end:
+      element: $out.ids.4
       anchor:
         - 0.5
         - 0
-    type: straight
+    text: card auth
     style:
-      strokeColor: gray
-    label: card auth
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 ```
 
 </details>

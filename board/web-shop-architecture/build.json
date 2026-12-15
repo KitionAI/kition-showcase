@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "web-shop-architecture.kboard",
-    "bytes": 11641,
-    "sha256": "c023f60cd3c2219e8c6639b9171ac837ce4c7486f32f9ab5aecd527f29ceb11e"
+    "bytes": 2556,
+    "sha256": "58aaf7a91a38fa7fcf60a12b77bcc78bdf8165e0177894c7545357832359548a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2
+  "built_ms": 13
 }

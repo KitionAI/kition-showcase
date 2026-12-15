@@ -12,7 +12,7 @@ A swim-lane flowchart of a grocery app's checkout, with decision diamonds, Yes a
 | Document | [checkout-user-journey.kboard](checkout-user-journey.kboard) (3 KB) |
 | Contents | 1 page; 28 elements |
 | Features | `board.elements`, `board.connectors`, `board.frames` |
-| Built by | `kition-board`: 15 commands in 21 ms |
+| Built by | `kition-board`: 15 commands in 4 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ nodes, so moving a node keeps its arrows attached; elbow connectors carry the br
 ## Checks
 
 - `inspect.elements`: `28`
-- `results.lanes.created`: `{"count":3}`
-- `results.n.created`: `{"count":9}`
+- `results.lanes.ids`: `{"count":3}`
+- `results.n.ids`: `{"count":9}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,392 +37,418 @@ nodes, so moving a node keeps its arrows attached; elbow connectors carry the br
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Checkout journey: grocery app"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Who does what between an open cart and a confirmed order, and where shoppers drop out.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 1760
-          - 220
+        frame:
+          x: 40
+          y: 190
+          width: 1760
+          height: 220
         text: ""
       - kind: frame
-        position:
-          - 40
-          - 430
-        size:
-          - 1760
-          - 220
+        frame:
+          x: 40
+          y: 430
+          width: 1760
+          height: 220
         text: ""
       - kind: frame
-        position:
-          - 40
-          - 670
-        size:
-          - 1760
-          - 220
+        frame:
+          x: 40
+          y: 670
+          width: 1760
+          height: 220
         text: ""
   as: lanes
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $lanes.created.0
-        position:
-          - 64
-          - 286
+        parent: $lanes.ids.0
+        frame:
+          x: 64
+          y: 286
         text: Shopper
         fontSize: 22
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        parent: $lanes.created.1
-        position:
-          - 64
-          - 526
+        parent: $lanes.ids.1
+        frame:
+          x: 64
+          y: 526
         text: Grocery app
         fontSize: 22
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        parent: $lanes.created.2
-        position:
-          - 64
-          - 766
+        parent: $lanes.ids.2
+        frame:
+          x: 64
+          y: 766
         text: Payment provider
         fontSize: 22
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: lanelabels
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: pill
-        position:
-          - 190
-          - 260
-        size:
-          - 170
-          - 80
+        shapeStyle: flowNode
+        shapeKind: pill
+        frame:
+          x: 190
+          y: 260
+          width: 170
+          height: 80
         text: Cart opened
-        parent: $lanes.created.0
-        fillColor: green
-        strokeColor: green
+        parent: $lanes.ids.0
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: green
         fillStyle: solid
         fontSize: 17
         key: start
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 410
-          - 255
-        size:
-          - 190
-          - 90
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 410
+          y: 255
+          width: 190
+          height: 90
         text: Review items and totals
-        parent: $lanes.created.0
-        fillColor: blue
-        strokeColor: blue
+        parent: $lanes.ids.0
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: review
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: diamond
-        position:
-          - 410
-          - 475
-        size:
-          - 190
-          - 130
+        shapeStyle: flowNode
+        shapeKind: diamond
+        frame:
+          x: 410
+          y: 475
+          width: 190
+          height: 130
         text: Signed in?
-        parent: $lanes.created.1
-        fillColor: yellow
-        strokeColor: yellow
+        parent: $lanes.ids.1
+        fillColor:
+          preset: yellow
+        strokeColor:
+          preset: yellow
         fillStyle: solid
         fontSize: 17
         key: signed
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 660
-          - 495
-        size:
-          - 200
-          - 90
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 660
+          y: 495
+          width: 200
+          height: 90
         text: Sign in or continue as guest
-        parent: $lanes.created.1
-        fillColor: gray
-        strokeColor: gray
+        parent: $lanes.ids.1
+        fillColor:
+          preset: gray
+        strokeColor:
+          preset: gray
         fillStyle: solid
         fontSize: 17
         key: guest
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 910
-          - 255
-        size:
-          - 190
-          - 90
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 910
+          y: 255
+          width: 190
+          height: 90
         text: Choose a delivery slot
-        parent: $lanes.created.0
-        fillColor: blue
-        strokeColor: blue
+        parent: $lanes.ids.0
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: delivery
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: parallelogram
-        position:
-          - 1150
-          - 255
-        size:
-          - 230
-          - 90
+        shapeStyle: flowNode
+        shapeKind: parallelogram
+        frame:
+          x: 1150
+          y: 255
+          width: 230
+          height: 90
         text: Enter card details
-        parent: $lanes.created.0
-        fillColor: blue
-        strokeColor: blue
+        parent: $lanes.ids.0
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: blue
         fillStyle: solid
         fontSize: 17
         key: pay
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: diamond
-        position:
-          - 1150
-          - 710
-        size:
-          - 230
-          - 140
+        shapeStyle: flowNode
+        shapeKind: diamond
+        frame:
+          x: 1150
+          y: 710
+          width: 230
+          height: 140
         text: Payment approved?
-        parent: $lanes.created.2
-        fillColor: yellow
-        strokeColor: yellow
+        parent: $lanes.ids.2
+        fillColor:
+          preset: yellow
+        strokeColor:
+          preset: yellow
         fillStyle: solid
         fontSize: 17
         key: ok
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: rectangle
-        position:
-          - 1150
-          - 495
-        size:
-          - 230
-          - 90
+        shapeStyle: flowNode
+        shapeKind: rectangle
+        frame:
+          x: 1150
+          y: 495
+          width: 230
+          height: 90
         text: Show the error, keep the cart
-        parent: $lanes.created.1
-        fillColor: red
-        strokeColor: red
+        parent: $lanes.ids.1
+        fillColor:
+          preset: red
+        strokeColor:
+          preset: red
         fillStyle: solid
         fontSize: 17
         key: error
       - kind: shape
-        shapeStyle: flow-node
-        shapeType: pill
-        position:
-          - 1460
-          - 500
-        size:
-          - 200
-          - 80
+        shapeStyle: flowNode
+        shapeKind: pill
+        frame:
+          x: 1460
+          y: 500
+          width: 200
+          height: 80
         text: Order confirmed
-        parent: $lanes.created.1
-        fillColor: purple
-        strokeColor: purple
+        parent: $lanes.ids.1
+        fillColor:
+          preset: purple
+        strokeColor:
+          preset: purple
         fillStyle: solid
         fontSize: 17
         key: done
   as: n
 - command: connector.add
   params:
-    from:
-      element: $n.created.0
+    start:
+      element: $n.ids.0
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.1
+    end:
+      element: $n.ids.1
       anchor:
         - 0
         - 0.5
-    type: straight
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: connector.add
   params:
-    from:
-      element: $n.created.1
+    start:
+      element: $n.ids.1
       anchor:
         - 0.5
         - 1
-    to:
-      element: $n.created.2
+    end:
+      element: $n.ids.2
       anchor:
         - 0.5
         - 0
-    type: straight
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: connector.add
   params:
-    from:
-      element: $n.created.2
+    start:
+      element: $n.ids.2
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.3
+    end:
+      element: $n.ids.3
       anchor:
         - 0
         - 0.5
-    type: straight
+    text: No
     style:
-      strokeColor: gray
-    label: No
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: connector.add
   params:
-    from:
-      element: $n.created.2
+    start:
+      element: $n.ids.2
       anchor:
         - 0.5
         - 0
-    to:
-      element: $n.created.4
+    end:
+      element: $n.ids.4
       anchor:
         - 0
         - 0.5
-    type: elbow
+    text: Yes
     style:
-      strokeColor: gray
-    label: Yes
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $n.created.3
+    start:
+      element: $n.ids.3
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.4
+    end:
+      element: $n.ids.4
       anchor:
         - 0.5
         - 1
-    type: elbow
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $n.created.4
+    start:
+      element: $n.ids.4
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.5
+    end:
+      element: $n.ids.5
       anchor:
         - 0
         - 0.5
-    type: straight
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: connector.add
   params:
-    from:
-      element: $n.created.5
+    start:
+      element: $n.ids.5
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.6
+    end:
+      element: $n.ids.6
       anchor:
         - 1
         - 0.5
-    type: elbow
+    waypoints:
+      - - 1404
+        - 300
+      - - 1404
+        - 780
     style:
-      strokeColor: gray
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $n.created.6
+    start:
+      element: $n.ids.6
       anchor:
         - 1
         - 0.5
-    to:
-      element: $n.created.8
+    end:
+      element: $n.ids.8
       anchor:
         - 0.5
         - 1
-    type: elbow
+    text: Yes
     style:
-      strokeColor: gray
-    label: Yes
+      strokeColor:
+        preset: gray
+      connectorKind: elbow
 - command: connector.add
   params:
-    from:
-      element: $n.created.6
+    start:
+      element: $n.ids.6
       anchor:
         - 0.5
         - 0
-    to:
-      element: $n.created.7
+    end:
+      element: $n.ids.7
       anchor:
         - 0.5
         - 1
-    type: straight
+    text: No
     style:
-      strokeColor: gray
-    label: No
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: connector.add
   params:
-    from:
-      element: $n.created.7
+    start:
+      element: $n.ids.7
       anchor:
         - 0.5
         - 0
-    to:
-      element: $n.created.5
+    end:
+      element: $n.ids.5
       anchor:
         - 0.5
         - 1
-    type: straight
+    text: Try again
     style:
-      strokeColor: gray
-    label: Try again
+      strokeColor:
+        preset: gray
+      connectorKind: straight
 - command: element.add
   params:
     elements:
       - kind: shape
         shapeStyle: sticky
-        position:
-          - 1540
-          - 690
-        size:
-          - 220
-          - 180
+        frame:
+          x: 1540
+          y: 690
+          width: 220
+          height: 180
         text: 18% of carts stop at payment. Test saved cards next sprint.
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 17
   as: note
 ```

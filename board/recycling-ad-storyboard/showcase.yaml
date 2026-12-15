@@ -13,21 +13,21 @@ document: { name: recycling-ad-storyboard.kboard, width: 1920, height: 1080 }
 fonts: [inter/Inter-Variable.ttf]
 steps:
   - {"command": "template.insert", "params": {"template": "storyboard", "at": [600, 400]}, "as": "t"}
-  - {"command": "element.setText", "params": {"id": "$t.created.1", "text": "Sort-It app: 30-second ad"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.3", "text": "Hook"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.5", "text": "A can drops into the wrong bin. Freeze frame, red outline."}}
-  - {"command": "element.setText", "params": {"id": "$t.created.7", "text": "Problem"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.9", "text": "Split screen: four bins, four colours, one confused shopper."}}
-  - {"command": "element.setText", "params": {"id": "$t.created.11", "text": "Scan"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.13", "text": "Phone camera over the can: “Aluminium, yellow bin.”"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.15", "text": "Map"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.17", "text": "Map pins for the nearest glass and battery drop-offs."}}
-  - {"command": "element.setText", "params": {"id": "$t.created.19", "text": "Streak"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.21", "text": "A week of right bins: streak badge, small confetti."}}
-  - {"command": "element.setText", "params": {"id": "$t.created.23", "text": "Sign-off"}}
-  - {"command": "element.setText", "params": {"id": "$t.created.25", "text": "App icon and tagline: “Sort it in a second.”"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.1", "text": "Sort-It app: 30-second ad"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.3", "text": "Hook"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.5", "text": "A can drops into the wrong bin. Freeze frame, red outline."}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.7", "text": "Problem"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.9", "text": "Split screen: four bins, four colours, one confused shopper."}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.11", "text": "Scan"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.13", "text": "Phone camera over the can: “Aluminium, yellow bin.”"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.15", "text": "Map"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.17", "text": "Map pins for the nearest glass and battery drop-offs."}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.19", "text": "Streak"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.21", "text": "A week of right bins: streak badge, small confetti."}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.23", "text": "Sign-off"}}
+  - {"command": "element.setText", "params": {"id": "$t.ids.25", "text": "App icon and tagline: “Sort it in a second.”"}}
   - {"command": "page.add", "params": {"name": "Voice-over script"}, "as": "script"}
-  - {"command": "element.add", "params": {"page": "$script.page", "elements": [{"kind": "text", "position": [0, 0], "text": "Voice-over script", "fontSize": 40, "strokeColor": "ink"}, {"kind": "text", "position": [0, 80], "text": "0–5 s  Ever wondered which bin?", "fontSize": 24, "strokeColor": "ink"}, {"kind": "text", "position": [0, 124], "text": "5–10 s  Four bins. Too many rules.", "fontSize": 24, "strokeColor": "ink"}, {"kind": "text", "position": [0, 168], "text": "10–15 s  Point your camera. Sort-It tells you.", "fontSize": 24, "strokeColor": "ink"}, {"kind": "text", "position": [0, 212], "text": "15–20 s  Glass and batteries? We know where.", "fontSize": 24, "strokeColor": "ink"}, {"kind": "text", "position": [0, 256], "text": "20–25 s  Get it right all week.", "fontSize": 24, "strokeColor": "ink"}, {"kind": "text", "position": [0, 300], "text": "25–30 s  Sort-It. Sort it in a second.", "fontSize": 24, "strokeColor": "ink"}]}, "as": "vo"}
+  - {"command": "element.add", "params": {"page": "$script.id", "elements": [{"kind": "text", "frame": {"x": 0, "y": 0}, "text": "Voice-over script", "fontSize": 40, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 80}, "text": "0–5 s  Ever wondered which bin?", "fontSize": 24, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 124}, "text": "5–10 s  Four bins. Too many rules.", "fontSize": 24, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 168}, "text": "10–15 s  Point your camera. Sort-It tells you.", "fontSize": 24, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 212}, "text": "15–20 s  Glass and batteries? We know where.", "fontSize": 24, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 256}, "text": "20–25 s  Get it right all week.", "fontSize": 24, "strokeColor": {"preset": "ink"}}, {"kind": "text", "frame": {"x": 0, "y": 300}, "text": "25–30 s  Sort-It. Sort it in a second.", "fontSize": 24, "strokeColor": {"preset": "ink"}}]}, "as": "vo"}
 thumbnail: { area: [56, 31, 1100, 760] }
 expected:
   - actual: inspect
@@ -38,6 +38,6 @@ expected:
   - actual: results
     values:
       t.template: storyboard
-      t.created: { count: 26 }
+      t.ids: { count: 26 }
 diagnostics: []
 since: "2026-11-09"

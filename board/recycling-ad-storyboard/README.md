@@ -9,10 +9,10 @@ A six-panel storyboard for a 30-second app advert, made from the storyboard temp
 
 | | |
 |---|---|
-| Document | [recycling-ad-storyboard.kboard](recycling-ad-storyboard.kboard) (13 KB) |
+| Document | [recycling-ad-storyboard.kboard](recycling-ad-storyboard.kboard) (3 KB) |
 | Contents | 2 pages; 33 elements |
 | Features | `board.templates`, `board.pages`, `board.frames` |
-| Built by | `kition-board`: 16 commands in 3 ms |
+| Built by | `kition-board`: 16 commands in 19 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ script, timed in five-second beats.
 - `inspect.pages.0.elements`: `26`
 - `inspect.pages.1`: `{"name":"Voice-over script","elements":7}`
 - `results.t.template`: `"storyboard"`
-- `results.t.created`: `{"count":26}`
+- `results.t.ids`: `{"count":26}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,55 +44,55 @@ script, timed in five-second beats.
   as: t
 - command: element.setText
   params:
-    id: $t.created.1
+    id: $t.ids.1
     text: "Sort-It app: 30-second ad"
 - command: element.setText
   params:
-    id: $t.created.3
+    id: $t.ids.3
     text: Hook
 - command: element.setText
   params:
-    id: $t.created.5
+    id: $t.ids.5
     text: A can drops into the wrong bin. Freeze frame, red outline.
 - command: element.setText
   params:
-    id: $t.created.7
+    id: $t.ids.7
     text: Problem
 - command: element.setText
   params:
-    id: $t.created.9
+    id: $t.ids.9
     text: "Split screen: four bins, four colours, one confused shopper."
 - command: element.setText
   params:
-    id: $t.created.11
+    id: $t.ids.11
     text: Scan
 - command: element.setText
   params:
-    id: $t.created.13
+    id: $t.ids.13
     text: "Phone camera over the can: “Aluminium, yellow bin.”"
 - command: element.setText
   params:
-    id: $t.created.15
+    id: $t.ids.15
     text: Map
 - command: element.setText
   params:
-    id: $t.created.17
+    id: $t.ids.17
     text: Map pins for the nearest glass and battery drop-offs.
 - command: element.setText
   params:
-    id: $t.created.19
+    id: $t.ids.19
     text: Streak
 - command: element.setText
   params:
-    id: $t.created.21
+    id: $t.ids.21
     text: "A week of right bins: streak badge, small confetti."
 - command: element.setText
   params:
-    id: $t.created.23
+    id: $t.ids.23
     text: Sign-off
 - command: element.setText
   params:
-    id: $t.created.25
+    id: $t.ids.25
     text: "App icon and tagline: “Sort it in a second.”"
 - command: page.add
   params:
@@ -100,57 +100,64 @@ script, timed in five-second beats.
   as: script
 - command: element.add
   params:
-    page: $script.page
+    page: $script.id
     elements:
       - kind: text
-        position:
-          - 0
-          - 0
+        frame:
+          x: 0
+          y: 0
         text: Voice-over script
         fontSize: 40
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 80
+        frame:
+          x: 0
+          y: 80
         text: 0–5 s  Ever wondered which bin?
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 124
+        frame:
+          x: 0
+          y: 124
         text: 5–10 s  Four bins. Too many rules.
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 168
+        frame:
+          x: 0
+          y: 168
         text: 10–15 s  Point your camera. Sort-It tells you.
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 212
+        frame:
+          x: 0
+          y: 212
         text: 15–20 s  Glass and batteries? We know where.
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 256
+        frame:
+          x: 0
+          y: 256
         text: 20–25 s  Get it right all week.
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 0
-          - 300
+        frame:
+          x: 0
+          y: 300
         text: 25–30 s  Sort-It. Sort it in a second.
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
   as: vo
 ```
 

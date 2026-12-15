@@ -9,10 +9,10 @@ A sprint retrospective with three columns of sticky notes, dot votes, a hand-dra
 
 | | |
 |---|---|
-| Document | [start-stop-continue-retro.kboard](start-stop-continue-retro.kboard) (17 KB) |
+| Document | [start-stop-continue-retro.kboard](start-stop-continue-retro.kboard) (3 KB) |
 | Contents | 1 page; 45 elements |
 | Features | `board.elements`, `board.frames`, `board.drawing` |
-| Built by | `kition-board`: 8 commands in 2 ms |
+| Built by | `kition-board`: 8 commands in 5 ms |
 
 ## About
 
@@ -22,8 +22,8 @@ freehand stroke around the note the team chose to act on, and the action list be
 ## Checks
 
 - `inspect.elements`: `45`
-- `results.cols.created`: `{"count":3}`
-- `results.circle.created`: `{"count":1}`
+- `results.cols.ids`: `{"count":3}`
+- `results.circle.id`: `{"matches":"^[0-9a-f-]+$"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,447 +36,477 @@ freehand stroke around the note the team chose to act on, and the action list be
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: Sprint 14 retrospective
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: "Start, stop, continue. Six people, three votes each. Circled: this sprint's focus."
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 460
-          - 470
+        frame:
+          x: 40
+          y: 190
+          width: 460
+          height: 470
         text: ""
       - kind: frame
-        position:
-          - 530
-          - 190
-        size:
-          - 460
-          - 470
+        frame:
+          x: 530
+          y: 190
+          width: 460
+          height: 470
         text: ""
       - kind: frame
-        position:
-          - 1020
-          - 190
-        size:
-          - 460
-          - 470
+        frame:
+          x: 1020
+          y: 190
+          width: 460
+          height: 470
         text: ""
   as: cols
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $cols.created.0
-        position:
-          - 64
-          - 210
+        parent: $cols.ids.0
+        frame:
+          x: 64
+          y: 210
         text: Start
         fontSize: 30
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.0
-        position:
-          - 64
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.0
+        frame:
+          x: 64
+          y: 274
+          width: 195
+          height: 160
         text: Demo work in progress on Wednesdays
-        fillColor: green
-        strokeColor: ink
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 231
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 231
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.0
-        position:
-          - 281
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.0
+        frame:
+          x: 281
+          y: 274
+          width: 195
+          height: 160
         text: Write the release checklist down
-        fillColor: green
-        strokeColor: ink
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 448
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 448
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 426
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 426
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 404
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 404
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 382
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 382
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.0
-        position:
-          - 64
-          - 456
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.0
+        frame:
+          x: 64
+          y: 456
+          width: 195
+          height: 160
         text: Pair on flaky tests
-        fillColor: green
-        strokeColor: ink
+        fillColor:
+          preset: green
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.0
-        position:
-          - 231
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.0
+        frame:
+          x: 231
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
   as: c0
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $cols.created.1
-        position:
-          - 554
-          - 210
+        parent: $cols.ids.1
+        frame:
+          x: 554
+          y: 210
         text: Stop
         fontSize: 30
-        strokeColor: red
+        strokeColor:
+          preset: red
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.1
-        position:
-          - 554
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.1
+        frame:
+          x: 554
+          y: 274
+          width: 195
+          height: 160
         text: Merging on Friday afternoons
-        fillColor: red
-        strokeColor: ink
+        fillColor:
+          preset: red
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 721
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 721
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 699
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 699
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 677
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 677
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.1
-        position:
-          - 771
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.1
+        frame:
+          x: 771
+          y: 274
+          width: 195
+          height: 160
         text: Status meetings that could be a note
-        fillColor: red
-        strokeColor: ink
+        fillColor:
+          preset: red
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 938
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 938
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.1
-        position:
-          - 554
-          - 456
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.1
+        frame:
+          x: 554
+          y: 456
+          width: 195
+          height: 160
         text: Skipping code review for hotfixes
-        fillColor: red
-        strokeColor: ink
+        fillColor:
+          preset: red
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 721
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 721
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.1
-        position:
-          - 699
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.1
+        frame:
+          x: 699
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
   as: c1
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $cols.created.2
-        position:
-          - 1044
-          - 210
+        parent: $cols.ids.2
+        frame:
+          x: 1044
+          y: 210
         text: Continue
         fontSize: 30
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.2
-        position:
-          - 1044
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.2
+        frame:
+          x: 1044
+          y: 274
+          width: 195
+          height: 160
         text: Short daily check-ins
-        fillColor: blue
-        strokeColor: ink
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1211
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1211
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1189
-          - 406
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1189
+          y: 406
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.2
-        position:
-          - 1261
-          - 274
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.2
+        frame:
+          x: 1261
+          y: 274
+          width: 195
+          height: 160
         text: Celebrating small wins
-        fillColor: blue
-        strokeColor: ink
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.2
-        position:
-          - 1044
-          - 456
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.2
+        frame:
+          x: 1044
+          y: 456
+          width: 195
+          height: 160
         text: Customer calls with engineers
-        fillColor: blue
-        strokeColor: ink
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1211
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1211
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1189
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1189
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1167
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1167
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $cols.created.2
-        position:
-          - 1261
-          - 456
-        size:
-          - 195
-          - 160
+        parent: $cols.ids.2
+        frame:
+          x: 1261
+          y: 456
+          width: 195
+          height: 160
         text: Rotating the on-call
-        fillColor: blue
-        strokeColor: ink
+        fillColor:
+          preset: blue
+        strokeColor:
+          preset: ink
         fontSize: 18
       - kind: shape
-        shapeType: ellipse
-        parent: $cols.created.2
-        position:
-          - 1428
-          - 588
-        size:
-          - 16
-          - 16
-        fillColor: "#1e1e1e"
+        shapeKind: ellipse
+        parent: $cols.ids.2
+        frame:
+          x: 1428
+          y: 588
+          width: 16
+          height: 16
+        fillColor:
+          rgb: "#1e1e1e"
         fillStyle: solid
-        strokeColor: "#1e1e1e"
-        strokeSize: s
+        strokeColor:
+          rgb: "#1e1e1e"
+        strokeSize: small
   as: c2
 - command: stroke.add
   params:
@@ -550,92 +580,99 @@ freehand stroke around the note the team chose to act on, and the action list be
       - - 341.1
         - 261.2
     style:
-      strokeColor: "#e03131"
-      strokeSize: m
+      strokeColor:
+        rgb: "#e03131"
+      strokeSize: medium
   as: circle
 - command: frame.add
   params:
-    box:
-      - 40
-      - 690
-      - 1480
-      - 900
-    title: ""
+    frame:
+      x: 40
+      y: 690
+      width: 1440
+      height: 210
   as: actions
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $actions.frame
-        position:
-          - 64
-          - 710
+        parent: $actions.id
+        frame:
+          x: 64
+          y: 710
         text: Actions
         fontSize: 30
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        shapeType: check-box
-        parent: $actions.frame
-        position:
-          - 68
-          - 766
-        size:
-          - 24
-          - 24
-        fillColor: white
+        shapeKind: checkBox
+        parent: $actions.id
+        frame:
+          x: 68
+          y: 766
+          width: 24
+          height: 24
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: ink
-        strokeSize: s
+        strokeColor:
+          preset: ink
+        strokeSize: small
       - kind: text
-        parent: $actions.frame
-        position:
-          - 108
-          - 764
+        parent: $actions.id
+        frame:
+          x: 108
+          y: 764
         text: "Mina: Write the release checklist into the wiki by Friday"
         fontSize: 20
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        shapeType: rectangle
-        parent: $actions.frame
-        position:
-          - 68
-          - 808
-        size:
-          - 24
-          - 24
-        fillColor: white
+        shapeKind: rectangle
+        parent: $actions.id
+        frame:
+          x: 68
+          y: 808
+          width: 24
+          height: 24
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: ink
-        strokeSize: s
+        strokeColor:
+          preset: ink
+        strokeSize: small
       - kind: text
-        parent: $actions.frame
-        position:
-          - 108
-          - 806
+        parent: $actions.id
+        frame:
+          x: 108
+          y: 806
         text: "Omar: Agree a no-merge window after 3 pm on Fridays"
         fontSize: 20
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        shapeType: rectangle
-        parent: $actions.frame
-        position:
-          - 68
-          - 850
-        size:
-          - 24
-          - 24
-        fillColor: white
+        shapeKind: rectangle
+        parent: $actions.id
+        frame:
+          x: 68
+          y: 850
+          width: 24
+          height: 24
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: ink
-        strokeSize: s
+        strokeColor:
+          preset: ink
+        strokeSize: small
       - kind: text
-        parent: $actions.frame
-        position:
-          - 108
-          - 848
+        parent: $actions.id
+        frame:
+          x: 108
+          y: 848
         text: "Priya: Pair on flaky test triage every Tuesday morning"
         fontSize: 20
-        strokeColor: ink
+        strokeColor:
+          preset: ink
   as: items
 ```
 

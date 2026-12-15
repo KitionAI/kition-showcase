@@ -12,8 +12,8 @@
   "commands": 6,
   "document": {
     "name": "bike-coop-swot-analysis.kboard",
-    "bytes": 9689,
-    "sha256": "aa6db3530102b4a428ba51359022335da407fb710b03450bbc9a69fa8b84ceca"
+    "bytes": 2219,
+    "sha256": "e2d48cf62fbc993547ea16975549ccd6e6b2ac8ec53db25705699056854dea89"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 6
+  "built_ms": 34
 }

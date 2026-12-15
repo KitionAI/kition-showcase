@@ -12,8 +12,8 @@
   "commands": 10,
   "document": {
     "name": "new-hire-onboarding-brainstorm.kboard",
-    "bytes": 8826,
-    "sha256": "2afd012806675488a39c274be4c39077ff2a5a179fc10ccbac3d868357080990"
+    "bytes": 2126,
+    "sha256": "42a5c2b50e723a9d0a55465afb7767971d141c89b6d4bd8359a9f4a4e3176850"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 3
+  "built_ms": 6
 }

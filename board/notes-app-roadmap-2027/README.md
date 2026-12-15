@@ -9,7 +9,7 @@ A twelve-month roadmap with quarter headers, four colour-coded streams of bars, 
 
 | | |
 |---|---|
-| Document | [notes-app-roadmap-2027.kboard](notes-app-roadmap-2027.kboard) (15 KB) |
+| Document | [notes-app-roadmap-2027.kboard](notes-app-roadmap-2027.kboard) (3 KB) |
 | Contents | 1 page; 47 elements |
 | Features | `board.elements` |
 | Built by | `kition-board`: 5 commands in 2 ms |
@@ -22,8 +22,8 @@ sized to the months they span, red diamonds for public dates and a dashed line s
 ## Checks
 
 - `inspect.elements`: `47`
-- `results.bars.created`: `{"count":13}`
-- `results.milestones.created`: `{"count":6}`
+- `results.bars.ids`: `{"count":13}`
+- `results.milestones.ids`: `{"count":6}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,489 +36,535 @@ sized to the months they span, red diamonds for public dates and a dashed line s
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: Notes app roadmap 2027
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Four streams, twelve months. Bars are commitments; diamonds are dates we tell customers.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: shape
-        position:
-          - 284
-          - 190
-        size:
-          - 337
-          - 44
+        frame:
+          x: 284
+          y: 190
+          width: 337
+          height: 44
         text: Q1
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
         fontSize: 20
       - kind: shape
-        position:
-          - 629
-          - 190
-        size:
-          - 337
-          - 44
+        frame:
+          x: 629
+          y: 190
+          width: 337
+          height: 44
         text: Q2
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
         fontSize: 20
       - kind: shape
-        position:
-          - 974
-          - 190
-        size:
-          - 337
-          - 44
+        frame:
+          x: 974
+          y: 190
+          width: 337
+          height: 44
         text: Q3
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
         fontSize: 20
       - kind: shape
-        position:
-          - 1319
-          - 190
-        size:
-          - 337
-          - 44
+        frame:
+          x: 1319
+          y: 190
+          width: 337
+          height: 44
         text: Q4
-        fillColor: "#2b2a3a"
+        fillColor:
+          rgb: "#2b2a3a"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
         fontSize: 20
       - kind: text
-        position:
-          - 318
-          - 248
+        frame:
+          x: 318
+          y: 248
         text: Jan
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 433
-          - 248
+        frame:
+          x: 433
+          y: 248
         text: Feb
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 548
-          - 248
+        frame:
+          x: 548
+          y: 248
         text: Mar
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 663
-          - 248
+        frame:
+          x: 663
+          y: 248
         text: Apr
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 778
-          - 248
+        frame:
+          x: 778
+          y: 248
         text: May
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 893
-          - 248
+        frame:
+          x: 893
+          y: 248
         text: Jun
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1008
-          - 248
+        frame:
+          x: 1008
+          y: 248
         text: Jul
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1123
-          - 248
+        frame:
+          x: 1123
+          y: 248
         text: Aug
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1238
-          - 248
+        frame:
+          x: 1238
+          y: 248
         text: Sep
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1353
-          - 248
+        frame:
+          x: 1353
+          y: 248
         text: Oct
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1468
-          - 248
+        frame:
+          x: 1468
+          y: 248
         text: Nov
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: text
-        position:
-          - 1583
-          - 248
+        frame:
+          x: 1583
+          y: 248
         text: Dec
         fontSize: 16
-        strokeColor: gray
+        strokeColor:
+          preset: gray
       - kind: shape
-        position:
-          - 40
-          - 290
-        size:
-          - 1620
-          - 86
-        fillColor: "#f8f9fa"
+        frame:
+          x: 40
+          y: 290
+          width: 1620
+          height: 86
+        fillColor:
+          rgb: "#f8f9fa"
         fillStyle: solid
-        strokeColor: "#f8f9fa"
+        strokeColor:
+          rgb: "#f8f9fa"
         roundness: 8
       - kind: text
-        position:
-          - 60
-          - 318
+        frame:
+          x: 60
+          y: 318
         text: Mobile
         fontSize: 24
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: shape
-        position:
-          - 40
-          - 386
-        size:
-          - 1620
-          - 86
-        fillColor: white
+        frame:
+          x: 40
+          y: 386
+          width: 1620
+          height: 86
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
       - kind: text
-        position:
-          - 60
-          - 414
+        frame:
+          x: 60
+          y: 414
         text: Web
         fontSize: 24
-        strokeColor: purple
+        strokeColor:
+          preset: purple
       - kind: shape
-        position:
-          - 40
-          - 482
-        size:
-          - 1620
-          - 86
-        fillColor: "#f8f9fa"
+        frame:
+          x: 40
+          y: 482
+          width: 1620
+          height: 86
+        fillColor:
+          rgb: "#f8f9fa"
         fillStyle: solid
-        strokeColor: "#f8f9fa"
+        strokeColor:
+          rgb: "#f8f9fa"
         roundness: 8
       - kind: text
-        position:
-          - 60
-          - 510
+        frame:
+          x: 60
+          y: 510
         text: Platform
         fontSize: 24
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
-        position:
-          - 40
-          - 578
-        size:
-          - 1620
-          - 86
-        fillColor: white
+        frame:
+          x: 40
+          y: 578
+          width: 1620
+          height: 86
+        fillColor:
+          preset: white
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         roundness: 8
       - kind: text
-        position:
-          - 60
-          - 606
+        frame:
+          x: 60
+          y: 606
         text: Growth
         fontSize: 24
-        strokeColor: orange
+        strokeColor:
+          preset: orange
   as: grid
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: pill
-        position:
-          - 284
-          - 308
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 284
+          y: 308
+          width: 337
+          height: 50
         text: Offline lists
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 629
-          - 308
-        size:
-          - 222
-          - 50
+        shapeKind: pill
+        frame:
+          x: 629
+          y: 308
+          width: 222
+          height: 50
         text: Home-screen widgets
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 974
-          - 308
-        size:
-          - 452
-          - 50
+        shapeKind: pill
+        frame:
+          x: 974
+          y: 308
+          width: 452
+          height: 50
         text: Tablet layout
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 399
-          - 404
-        size:
-          - 567
-          - 50
+        shapeKind: pill
+        frame:
+          x: 399
+          y: 404
+          width: 567
+          height: 50
         text: New editor
-        fillColor: purple
+        fillColor:
+          preset: purple
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 974
-          - 404
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 974
+          y: 404
+          width: 337
+          height: 50
         text: Template gallery
-        fillColor: purple
+        fillColor:
+          preset: purple
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 1319
-          - 404
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 1319
+          y: 404
+          width: 337
+          height: 50
         text: Public sharing
-        fillColor: purple
+        fillColor:
+          preset: purple
         fillStyle: solid
-        strokeColor: purple
+        strokeColor:
+          preset: purple
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 284
-          - 500
-        size:
-          - 567
-          - 50
+        shapeKind: pill
+        frame:
+          x: 284
+          y: 500
+          width: 567
+          height: 50
         text: Sync engine v2
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 859
-          - 500
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 859
+          y: 500
+          width: 337
+          height: 50
         text: EU data region
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 1204
-          - 500
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 1204
+          y: 500
+          width: 337
+          height: 50
         text: Team sign-in (SSO)
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 514
-          - 596
-        size:
-          - 222
-          - 50
+        shapeKind: pill
+        frame:
+          x: 514
+          y: 596
+          width: 222
+          height: 50
         text: Referrals
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 744
-          - 596
-        size:
-          - 222
-          - 50
+        shapeKind: pill
+        frame:
+          x: 744
+          y: 596
+          width: 222
+          height: 50
         text: Pricing test
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 1089
-          - 596
-        size:
-          - 222
-          - 50
+        shapeKind: pill
+        frame:
+          x: 1089
+          y: 596
+          width: 222
+          height: 50
         text: Annual plans
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         fontSize: 17
       - kind: shape
-        shapeType: pill
-        position:
-          - 1319
-          - 596
-        size:
-          - 337
-          - 50
+        shapeKind: pill
+        frame:
+          x: 1319
+          y: 596
+          width: 337
+          height: 50
         text: Partner programme
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         fontSize: 17
   as: bars
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: diamond
-        position:
-          - 609
-          - 718
-        size:
-          - 32
-          - 32
-        fillColor: "#e03131"
+        shapeKind: diamond
+        frame:
+          x: 609
+          y: 718
+          width: 32
+          height: 32
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
+        strokeColor:
+          rgb: "#e03131"
       - kind: text
-        position:
-          - 649
-          - 722
+        frame:
+          x: 649
+          y: 722
         text: Public beta
         fontSize: 18
-        strokeColor: red
+        strokeColor:
+          preset: red
       - kind: shape
-        shapeType: diamond
-        position:
-          - 954
-          - 718
-        size:
-          - 32
-          - 32
-        fillColor: "#e03131"
+        shapeKind: diamond
+        frame:
+          x: 954
+          y: 718
+          width: 32
+          height: 32
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
+        strokeColor:
+          rgb: "#e03131"
       - kind: text
-        position:
-          - 994
-          - 722
+        frame:
+          x: 994
+          y: 722
         text: Launch
         fontSize: 18
-        strokeColor: red
+        strokeColor:
+          preset: red
       - kind: shape
-        shapeType: diamond
-        position:
-          - 1529
-          - 718
-        size:
-          - 32
-          - 32
-        fillColor: "#e03131"
+        shapeKind: diamond
+        frame:
+          x: 1529
+          y: 718
+          width: 32
+          height: 32
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
+        strokeColor:
+          rgb: "#e03131"
       - kind: text
-        position:
-          - 1569
-          - 722
+        frame:
+          x: 1569
+          y: 722
         text: Team plan
         fontSize: 18
-        strokeColor: red
+        strokeColor:
+          preset: red
   as: milestones
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: line
-        position:
-          - 824.25
-          - 282
-        size:
-          - 4
-          - 388
+        shapeKind: line
+        frame:
+          x: 824.25
+          y: 282
+          width: 4
+          height: 388
         dashStyle: dashed
-        strokeColor: "#e03131"
-        strokeSize: m
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: medium
       - kind: shape
-        shapeType: pill
-        position:
-          - 792.25
-          - 678
-        size:
-          - 68
-          - 28
+        shapeKind: pill
+        frame:
+          x: 792.25
+          y: 678
+          width: 68
+          height: 28
         text: Today
-        fillColor: "#e03131"
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: white
+        strokeColor:
+          preset: white
         fontSize: 14
   as: today
 ```

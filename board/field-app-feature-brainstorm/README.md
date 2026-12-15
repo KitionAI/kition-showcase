@@ -9,10 +9,10 @@ Fifteen sticky-note ideas sorted into three coloured clusters, with red dot vote
 
 | | |
 |---|---|
-| Document | [field-app-feature-brainstorm.kboard](field-app-feature-brainstorm.kboard) (16 KB) |
+| Document | [field-app-feature-brainstorm.kboard](field-app-feature-brainstorm.kboard) (3 KB) |
 | Contents | 1 page; 47 elements |
 | Features | `board.elements`, `board.frames`, `board.text` |
-| Built by | `kition-board`: 5 commands in 2 ms |
+| Built by | `kition-board`: 5 commands in 22 ms |
 
 ## About
 
@@ -23,8 +23,8 @@ dots are the votes the operations team placed after the session.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.elements`: `47`
-- `results.frames.created`: `{"count":3}`
-- `results.c0.created`: `{"count":14}`
+- `results.frames.ids`: `{"count":3}`
+- `results.c0.ids`: `{"count":14}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -37,575 +37,601 @@ dots are the votes the operations team placed after the session.
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Field App: what would save technicians time?"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: "Brainstorm: 15 ideas in three clusters. Red dots are votes from the ops team."
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 500
-          - 780
+        frame:
+          x: 40
+          y: 190
+          width: 500
+          height: 780
         text: ""
       - kind: frame
-        position:
-          - 580
-          - 190
-        size:
-          - 500
-          - 780
+        frame:
+          x: 580
+          y: 190
+          width: 500
+          height: 780
         text: ""
       - kind: frame
-        position:
-          - 1120
-          - 190
-        size:
-          - 500
-          - 780
+        frame:
+          x: 1120
+          y: 190
+          width: 500
+          height: 780
         text: ""
   as: frames
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $frames.created.0
-        position:
-          - 80
-          - 220
+        parent: $frames.ids.0
+        frame:
+          x: 80
+          y: 220
         text: Work offline
         fontSize: 28
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.0
-        position:
-          - 80
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.0
+        frame:
+          x: 80
+          y: 290
+          width: 200
+          height: 200
         text: Queue edits when the signal drops
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 250
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 250
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 226
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 226
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 202
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 202
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.0
-        position:
-          - 300
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.0
+        frame:
+          x: 300
+          y: 290
+          width: 200
+          height: 200
         text: Download today's jobs at the depot
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 470
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 470
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 446
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 446
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.0
-        position:
-          - 80
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.0
+        frame:
+          x: 80
+          y: 510
+          width: 200
+          height: 200
         text: Show what is waiting to sync
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 250
-          - 680
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 250
+          y: 680
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.0
-        position:
-          - 300
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.0
+        frame:
+          x: 300
+          y: 510
+          width: 200
+          height: 200
         text: Resolve conflicts side by side
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 20
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.0
-        position:
-          - 80
-          - 730
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.0
+        frame:
+          x: 80
+          y: 730
+          width: 200
+          height: 200
         text: Compress photos before upload
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 250
-          - 900
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 250
+          y: 900
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.0
-        position:
-          - 226
-          - 900
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.0
+        frame:
+          x: 226
+          y: 900
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
   as: c0
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $frames.created.1
-        position:
-          - 620
-          - 220
+        parent: $frames.ids.1
+        frame:
+          x: 620
+          y: 220
         text: Capture faster
         fontSize: 28
-        strokeColor: orange
+        strokeColor:
+          preset: orange
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.1
-        position:
-          - 620
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.1
+        frame:
+          x: 620
+          y: 290
+          width: 200
+          height: 200
         text: Scan a meter with the camera
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 790
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 790
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 766
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 766
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 742
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 742
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 718
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 718
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.1
-        position:
-          - 840
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.1
+        frame:
+          x: 840
+          y: 290
+          width: 200
+          height: 200
         text: Voice notes become text
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 1010
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 1010
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.1
-        position:
-          - 620
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.1
+        frame:
+          x: 620
+          y: 510
+          width: 200
+          height: 200
         text: Reuse last visit's answers
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 20
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.1
-        position:
-          - 840
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.1
+        frame:
+          x: 840
+          y: 510
+          width: 200
+          height: 200
         text: One tap to add a photo
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 1010
-          - 680
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 1010
+          y: 680
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 986
-          - 680
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 986
+          y: 680
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 962
-          - 680
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 962
+          y: 680
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.1
-        position:
-          - 620
-          - 730
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.1
+        frame:
+          x: 620
+          y: 730
+          width: 200
+          height: 200
         text: Big buttons for gloved hands
-        fillColor: yellow
+        fillColor:
+          preset: yellow
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.1
-        position:
-          - 790
-          - 900
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.1
+        frame:
+          x: 790
+          y: 900
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
   as: c1
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $frames.created.2
-        position:
-          - 1160
-          - 220
+        parent: $frames.ids.2
+        frame:
+          x: 1160
+          y: 220
         text: Close the loop
         fontSize: 28
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.2
-        position:
-          - 1160
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.2
+        frame:
+          x: 1160
+          y: 290
+          width: 200
+          height: 200
         text: Customer signs on the phone
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1330
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1330
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1306
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1306
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.2
-        position:
-          - 1380
-          - 290
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.2
+        frame:
+          x: 1380
+          y: 290
+          width: 200
+          height: 200
         text: Send the report before leaving
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1550
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1550
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1526
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1526
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1502
-          - 460
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1502
+          y: 460
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.2
-        position:
-          - 1160
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.2
+        frame:
+          x: 1160
+          y: 510
+          width: 200
+          height: 200
         text: Flag a follow-up visit
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1330
-          - 680
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1330
+          y: 680
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.2
-        position:
-          - 1380
-          - 510
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.2
+        frame:
+          x: 1380
+          y: 510
+          width: 200
+          height: 200
         text: Parts used update stock
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 20
       - kind: shape
         shapeStyle: sticky
-        parent: $frames.created.2
-        position:
-          - 1160
-          - 730
-        size:
-          - 200
-          - 200
+        parent: $frames.ids.2
+        frame:
+          x: 1160
+          y: 730
+          width: 200
+          height: 200
         text: Share ETA with the customer
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 20
       - kind: shape
-        shapeType: ellipse
-        parent: $frames.created.2
-        position:
-          - 1330
-          - 900
-        size:
-          - 18
-          - 18
-        fillColor: "#e03131"
+        shapeKind: ellipse
+        parent: $frames.ids.2
+        frame:
+          x: 1330
+          y: 900
+          width: 18
+          height: 18
+        fillColor:
+          rgb: "#e03131"
         fillStyle: solid
-        strokeColor: "#e03131"
-        strokeSize: s
+        strokeColor:
+          rgb: "#e03131"
+        strokeSize: small
   as: c2
 ```
 

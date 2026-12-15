@@ -9,10 +9,10 @@ A four-quadrant SWOT board for a community bike workshop, with lettered badges a
 
 | | |
 |---|---|
-| Document | [bike-coop-swot-analysis.kboard](bike-coop-swot-analysis.kboard) (9 KB) |
+| Document | [bike-coop-swot-analysis.kboard](bike-coop-swot-analysis.kboard) (2 KB) |
 | Contents | 1 page; 26 elements |
 | Features | `board.elements`, `board.frames` |
-| Built by | `kition-board`: 6 commands in 6 ms |
+| Built by | `kition-board`: 6 commands in 34 ms |
 
 ## About
 
@@ -22,8 +22,8 @@ ellipse badge and three sticky notes the board agreed on.
 ## Checks
 
 - `inspect.elements`: `26`
-- `results.q.created`: `{"count":4}`
-- `results.s3.created`: `{"count":5}`
+- `results.q.ids`: `{"count":4}`
+- `results.s3.ids`: `{"count":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,302 +36,308 @@ ellipse badge and three sticky notes the board agreed on.
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Riverside Bike Co-op: SWOT"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: Board planning day. Inside the co-op on top, the world outside below.
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 640
-          - 330
+        frame:
+          x: 40
+          y: 190
+          width: 640
+          height: 330
         text: ""
       - kind: frame
-        position:
-          - 710
-          - 190
-        size:
-          - 640
-          - 330
+        frame:
+          x: 710
+          y: 190
+          width: 640
+          height: 330
         text: ""
       - kind: frame
-        position:
-          - 40
-          - 550
-        size:
-          - 640
-          - 330
+        frame:
+          x: 40
+          y: 550
+          width: 640
+          height: 330
         text: ""
       - kind: frame
-        position:
-          - 710
-          - 550
-        size:
-          - 640
-          - 330
+        frame:
+          x: 710
+          y: 550
+          width: 640
+          height: 330
         text: ""
   as: q
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: ellipse
-        parent: $q.created.0
-        position:
-          - 64
-          - 212
-        size:
-          - 56
-          - 56
+        shapeKind: ellipse
+        parent: $q.ids.0
+        frame:
+          x: 64
+          y: 212
+          width: 56
+          height: 56
         text: S
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         fontSize: 28
       - kind: text
-        parent: $q.created.0
-        position:
-          - 136
-          - 222
+        parent: $q.ids.0
+        frame:
+          x: 136
+          y: 222
         text: Strengths
         fontSize: 28
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.0
-        position:
-          - 64
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.0
+        frame:
+          x: 64
+          y: 300
+          width: 184
+          height: 150
         text: Loyal members, 400 and growing
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.0
-        position:
-          - 268
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.0
+        frame:
+          x: 268
+          y: 300
+          width: 184
+          height: 150
         text: Mechanics with 10+ years each
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.0
-        position:
-          - 472
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.0
+        frame:
+          x: 472
+          y: 300
+          width: 184
+          height: 150
         text: Cheapest service in town
-        fillColor: green
+        fillColor:
+          preset: green
         fontSize: 18
   as: s0
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: ellipse
-        parent: $q.created.1
-        position:
-          - 734
-          - 212
-        size:
-          - 56
-          - 56
+        shapeKind: ellipse
+        parent: $q.ids.1
+        frame:
+          x: 734
+          y: 212
+          width: 56
+          height: 56
         text: W
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         fontSize: 28
       - kind: text
-        parent: $q.created.1
-        position:
-          - 806
-          - 222
+        parent: $q.ids.1
+        frame:
+          x: 806
+          y: 222
         text: Weaknesses
         fontSize: 28
-        strokeColor: orange
+        strokeColor:
+          preset: orange
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.1
-        position:
-          - 734
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.1
+        frame:
+          x: 734
+          y: 300
+          width: 184
+          height: 150
         text: Saturday queues out the door
-        fillColor: orange
+        fillColor:
+          preset: orange
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.1
-        position:
-          - 938
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.1
+        frame:
+          x: 938
+          y: 300
+          width: 184
+          height: 150
         text: No online booking
-        fillColor: orange
+        fillColor:
+          preset: orange
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.1
-        position:
-          - 1142
-          - 300
-        size:
-          - 184
-          - 150
+        parent: $q.ids.1
+        frame:
+          x: 1142
+          y: 300
+          width: 184
+          height: 150
         text: Workshop too small for cargo bikes
-        fillColor: orange
+        fillColor:
+          preset: orange
         fontSize: 18
   as: s1
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: ellipse
-        parent: $q.created.2
-        position:
-          - 64
-          - 572
-        size:
-          - 56
-          - 56
+        shapeKind: ellipse
+        parent: $q.ids.2
+        frame:
+          x: 64
+          y: 572
+          width: 56
+          height: 56
         text: O
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         fontSize: 28
       - kind: text
-        parent: $q.created.2
-        position:
-          - 136
-          - 582
+        parent: $q.ids.2
+        frame:
+          x: 136
+          y: 582
         text: Opportunities
         fontSize: 28
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.2
-        position:
-          - 64
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.2
+        frame:
+          x: 64
+          y: 660
+          width: 184
+          height: 150
         text: City adds 30 km of bike lanes
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.2
-        position:
-          - 268
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.2
+        frame:
+          x: 268
+          y: 660
+          width: 184
+          height: 150
         text: Repair classes for schools
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.2
-        position:
-          - 472
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.2
+        frame:
+          x: 472
+          y: 660
+          width: 184
+          height: 150
         text: E-bike servicing demand
-        fillColor: blue
+        fillColor:
+          preset: blue
         fontSize: 18
   as: s2
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeType: ellipse
-        parent: $q.created.3
-        position:
-          - 734
-          - 572
-        size:
-          - 56
-          - 56
+        shapeKind: ellipse
+        parent: $q.ids.3
+        frame:
+          x: 734
+          y: 572
+          width: 56
+          height: 56
         text: T
-        fillColor: red
+        fillColor:
+          preset: red
         fillStyle: solid
-        strokeColor: red
+        strokeColor:
+          preset: red
         fontSize: 28
       - kind: text
-        parent: $q.created.3
-        position:
-          - 806
-          - 582
+        parent: $q.ids.3
+        frame:
+          x: 806
+          y: 582
         text: Threats
         fontSize: 28
-        strokeColor: red
+        strokeColor:
+          preset: red
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.3
-        position:
-          - 734
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.3
+        frame:
+          x: 734
+          y: 660
+          width: 184
+          height: 150
         text: Chain store opening nearby
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.3
-        position:
-          - 938
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.3
+        frame:
+          x: 938
+          y: 660
+          width: 184
+          height: 150
         text: Rent review next spring
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
       - kind: shape
         shapeStyle: sticky
-        parent: $q.created.3
-        position:
-          - 1142
-          - 660
-        size:
-          - 184
-          - 150
+        parent: $q.ids.3
+        frame:
+          x: 1142
+          y: 660
+          width: 184
+          height: 150
         text: Parts prices up 15%
-        fillColor: red
+        fillColor:
+          preset: red
         fontSize: 18
   as: s3
 ```

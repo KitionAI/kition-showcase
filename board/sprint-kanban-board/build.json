@@ -12,8 +12,8 @@
   "commands": 6,
   "document": {
     "name": "sprint-kanban-board.kboard",
-    "bytes": 2500,
-    "sha256": "b7d967ceaad03770122b8bcd60a405cba07c3765f50d4ddfb6eaaaa7323d1426"
+    "bytes": 2535,
+    "sha256": "bbc13275da03016d1665b9046ec1502685f759c557851114c7616c089448e453"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 12
+  "built_ms": 3
 }

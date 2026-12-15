@@ -12,7 +12,7 @@ A four-column sprint board with task cards, owners, story points and coloured te
 | Document | [sprint-kanban-board.kboard](sprint-kanban-board.kboard) (2 KB) |
 | Contents | 1 page; 32 elements |
 | Features | `board.elements`, `board.frames` |
-| Built by | `kition-board`: 6 commands in 12 ms |
+| Built by | `kition-board`: 6 commands in 3 ms |
 
 ## About
 
@@ -22,8 +22,8 @@ label; the coloured pills mark the area of work.
 ## Checks
 
 - `inspect.elements`: `32`
-- `results.cols.created`: `{"count":4}`
-- `results.c1.created`: `{"count":5}`
+- `results.cols.ids`: `{"count":4}`
+- `results.c1.ids`: `{"count":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -36,197 +36,204 @@ label; the coloured pills mark the area of work.
   params:
     elements:
       - kind: text
-        position:
-          - 40
-          - 40
+        frame:
+          x: 40
+          y: 40
         text: "Sprint 14: invoices and sign-in"
         fontSize: 44
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: text
-        position:
-          - 42
-          - 110
+        frame:
+          x: 42
+          y: 110
         text: "Goal: customers can export invoices and turn on two-factor sign-in. 42 points planned."
         fontSize: 20
-        strokeColor: gray
+        strokeColor:
+          preset: gray
   as: heading
 - command: element.add
   params:
     elements:
       - kind: frame
-        position:
-          - 40
-          - 190
-        size:
-          - 380
-          - 650
+        frame:
+          x: 40
+          y: 190
+          width: 380
+          height: 650
         text: ""
       - kind: frame
-        position:
-          - 450
-          - 190
-        size:
-          - 380
-          - 650
+        frame:
+          x: 450
+          y: 190
+          width: 380
+          height: 650
         text: ""
       - kind: frame
-        position:
-          - 860
-          - 190
-        size:
-          - 380
-          - 650
+        frame:
+          x: 860
+          y: 190
+          width: 380
+          height: 650
         text: ""
       - kind: frame
-        position:
-          - 1270
-          - 190
-        size:
-          - 380
-          - 650
+        frame:
+          x: 1270
+          y: 190
+          width: 380
+          height: 650
         text: ""
   as: cols
 - command: element.add
   params:
     elements:
       - kind: text
-        parent: $cols.created.0
-        position:
-          - 60
-          - 212
+        parent: $cols.ids.0
+        frame:
+          x: 60
+          y: 212
         text: Backlog
         fontSize: 24
-        strokeColor: ink
+        strokeColor:
+          preset: ink
       - kind: shape
-        parent: $cols.created.0
-        position:
-          - 60
-          - 270
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.0
+        frame:
+          x: 60
+          y: 270
+          width: 340
+          height: 118
         text: |-
           Export invoices as CSV
 
           Lena · 3 pts
-        textAlign: left
-        fillColor: ink
+        fillColor:
+          preset: ink
         fillStyle: solid
-        strokeColor: ink
+        strokeColor:
+          preset: ink
         roundness: 10
         fontSize: 18
         key: card00
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.0
-        position:
-          - 314
-          - 350
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.0
+        frame:
+          x: 314
+          y: 350
+          width: 70
+          height: 26
         text: Web
-        fillColor: "#1971c2"
-        strokeColor: white
+        fillColor:
+          rgb: "#1971c2"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.0
-        position:
-          - 60
-          - 404
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.0
+        frame:
+          x: 60
+          y: 404
+          width: 340
+          height: 118
         text: |-
           Rate-limit the search API
 
           Omar · 5 pts
-        textAlign: left
-        fillColor: ink
+        fillColor:
+          preset: ink
         fillStyle: solid
-        strokeColor: ink
+        strokeColor:
+          preset: ink
         roundness: 10
         fontSize: 18
         key: card01
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.0
-        position:
-          - 314
-          - 484
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.0
+        frame:
+          x: 314
+          y: 484
+          width: 70
+          height: 26
         text: API
-        fillColor: "#5645d4"
-        strokeColor: white
+        fillColor:
+          rgb: "#5645d4"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.0
-        position:
-          - 60
-          - 538
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.0
+        frame:
+          x: 60
+          y: 538
+          width: 340
+          height: 118
         text: |-
           Empty state for new teams
 
           Priya · 2 pts
-        textAlign: left
-        fillColor: ink
+        fillColor:
+          preset: ink
         fillStyle: solid
-        strokeColor: ink
+        strokeColor:
+          preset: ink
         roundness: 10
         fontSize: 18
         key: card02
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.0
-        position:
-          - 314
-          - 618
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.0
+        frame:
+          x: 314
+          y: 618
+          width: 70
+          height: 26
         text: Design
-        fillColor: "#e8590c"
-        strokeColor: white
+        fillColor:
+          rgb: "#e8590c"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.0
-        position:
-          - 60
-          - 672
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.0
+        frame:
+          x: 60
+          y: 672
+          width: 340
+          height: 118
         text: |-
           Retry failed webhooks
 
           Jonas · 3 pts
-        textAlign: left
-        fillColor: ink
+        fillColor:
+          preset: ink
         fillStyle: solid
-        strokeColor: ink
+        strokeColor:
+          preset: ink
         roundness: 10
         fontSize: 18
         key: card03
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.0
-        position:
-          - 314
-          - 752
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.0
+        frame:
+          x: 314
+          y: 752
+          width: 70
+          height: 26
         text: API
-        fillColor: "#5645d4"
-        strokeColor: white
+        fillColor:
+          rgb: "#5645d4"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
   as: c0
@@ -234,77 +241,82 @@ label; the coloured pills mark the area of work.
   params:
     elements:
       - kind: text
-        parent: $cols.created.1
-        position:
-          - 470
-          - 212
+        parent: $cols.ids.1
+        frame:
+          x: 470
+          y: 212
         text: In progress  2 / 3
         fontSize: 24
-        strokeColor: blue
+        strokeColor:
+          preset: blue
       - kind: shape
-        parent: $cols.created.1
-        position:
-          - 470
-          - 270
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.1
+        frame:
+          x: 470
+          y: 270
+          width: 340
+          height: 118
         text: |-
           Two-factor sign-in
 
           Mina · 8 pts
-        textAlign: left
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 18
         key: card10
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.1
-        position:
-          - 724
-          - 350
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.1
+        frame:
+          x: 724
+          y: 350
+          width: 70
+          height: 26
         text: Web
-        fillColor: "#1971c2"
-        strokeColor: white
+        fillColor:
+          rgb: "#1971c2"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.1
-        position:
-          - 470
-          - 404
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.1
+        frame:
+          x: 470
+          y: 404
+          width: 340
+          height: 118
         text: |-
           Faster dashboard queries
 
           Omar · 5 pts
-        textAlign: left
-        fillColor: blue
+        fillColor:
+          preset: blue
         fillStyle: solid
-        strokeColor: blue
+        strokeColor:
+          preset: blue
         roundness: 10
         fontSize: 18
         key: card11
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.1
-        position:
-          - 724
-          - 484
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.1
+        frame:
+          x: 724
+          y: 484
+          width: 70
+          height: 26
         text: API
-        fillColor: "#5645d4"
-        strokeColor: white
+        fillColor:
+          rgb: "#5645d4"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
   as: c1
@@ -312,77 +324,82 @@ label; the coloured pills mark the area of work.
   params:
     elements:
       - kind: text
-        parent: $cols.created.2
-        position:
-          - 880
-          - 212
+        parent: $cols.ids.2
+        frame:
+          x: 880
+          y: 212
         text: In review
         fontSize: 24
-        strokeColor: orange
+        strokeColor:
+          preset: orange
       - kind: shape
-        parent: $cols.created.2
-        position:
-          - 880
-          - 270
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.2
+        frame:
+          x: 880
+          y: 270
+          width: 340
+          height: 118
         text: |-
           Dark mode for reports
 
           Priya · 3 pts
-        textAlign: left
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         roundness: 10
         fontSize: 18
         key: card20
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.2
-        position:
-          - 1134
-          - 350
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.2
+        frame:
+          x: 1134
+          y: 350
+          width: 70
+          height: 26
         text: Design
-        fillColor: "#e8590c"
-        strokeColor: white
+        fillColor:
+          rgb: "#e8590c"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.2
-        position:
-          - 880
-          - 404
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.2
+        frame:
+          x: 880
+          y: 404
+          width: 340
+          height: 118
         text: |-
           Fix time zones in exports
 
           Lena · 2 pts
-        textAlign: left
-        fillColor: orange
+        fillColor:
+          preset: orange
         fillStyle: solid
-        strokeColor: orange
+        strokeColor:
+          preset: orange
         roundness: 10
         fontSize: 18
         key: card21
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.2
-        position:
-          - 1134
-          - 484
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.2
+        frame:
+          x: 1134
+          y: 484
+          width: 70
+          height: 26
         text: Bug
-        fillColor: "#e03131"
-        strokeColor: white
+        fillColor:
+          rgb: "#e03131"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
   as: c2
@@ -390,110 +407,117 @@ label; the coloured pills mark the area of work.
   params:
     elements:
       - kind: text
-        parent: $cols.created.3
-        position:
-          - 1290
-          - 212
+        parent: $cols.ids.3
+        frame:
+          x: 1290
+          y: 212
         text: Done
         fontSize: 24
-        strokeColor: green
+        strokeColor:
+          preset: green
       - kind: shape
-        parent: $cols.created.3
-        position:
-          - 1290
-          - 270
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.3
+        frame:
+          x: 1290
+          y: 270
+          width: 340
+          height: 118
         text: |-
           Team invite links
 
           Mina · 5 pts
-        textAlign: left
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 10
         fontSize: 18
         key: card30
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.3
-        position:
-          - 1544
-          - 350
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.3
+        frame:
+          x: 1544
+          y: 350
+          width: 70
+          height: 26
         text: Web
-        fillColor: "#1971c2"
-        strokeColor: white
+        fillColor:
+          rgb: "#1971c2"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.3
-        position:
-          - 1290
-          - 404
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.3
+        frame:
+          x: 1290
+          y: 404
+          width: 340
+          height: 118
         text: |-
           Audit log page
 
           Jonas · 5 pts
-        textAlign: left
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 10
         fontSize: 18
         key: card31
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.3
-        position:
-          - 1544
-          - 484
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.3
+        frame:
+          x: 1544
+          y: 484
+          width: 70
+          height: 26
         text: Web
-        fillColor: "#1971c2"
-        strokeColor: white
+        fillColor:
+          rgb: "#1971c2"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
       - kind: shape
-        parent: $cols.created.3
-        position:
-          - 1290
-          - 538
-        size:
-          - 340
-          - 118
+        parent: $cols.ids.3
+        frame:
+          x: 1290
+          y: 538
+          width: 340
+          height: 118
         text: |-
           Crash on empty filter
 
           Omar · 1 pts
-        textAlign: left
-        fillColor: green
+        fillColor:
+          preset: green
         fillStyle: solid
-        strokeColor: green
+        strokeColor:
+          preset: green
         roundness: 10
         fontSize: 18
         key: card32
+        align: left
       - kind: shape
-        shapeType: pill
-        parent: $cols.created.3
-        position:
-          - 1544
-          - 618
-        size:
-          - 70
-          - 26
+        shapeKind: pill
+        parent: $cols.ids.3
+        frame:
+          x: 1544
+          y: 618
+          width: 70
+          height: 26
         text: Bug
-        fillColor: "#e03131"
-        strokeColor: white
+        fillColor:
+          rgb: "#e03131"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 13
   as: c3

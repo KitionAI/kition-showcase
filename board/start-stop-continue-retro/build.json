@@ -12,8 +12,8 @@
   "commands": 8,
   "document": {
     "name": "start-stop-continue-retro.kboard",
-    "bytes": 17310,
-    "sha256": "d17d579fd28f4b95d9f50763c5e254389765f1bd710b06b6bc4c0c256feffdc7"
+    "bytes": 3185,
+    "sha256": "6122be7fdf8fcf3421b0420164a436c7f048859d6d7174012c52a7c3240df30e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2
+  "built_ms": 5
 }

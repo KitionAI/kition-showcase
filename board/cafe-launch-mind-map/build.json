@@ -9,11 +9,11 @@
     1080
   ],
   "stats": "1 page; 47 elements",
-  "commands": 49,
+  "commands": 72,
   "document": {
     "name": "cafe-launch-mind-map.kboard",
-    "bytes": 22892,
-    "sha256": "b6d9064cf11ac5da4c618d3c72cf9c3a712e8f6d8e7c520847bc76588a7fa50a"
+    "bytes": 3274,
+    "sha256": "0d8089607c1a17b1b2b0666cf8b712f10adee25778b052f9e586a6957b091f40"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 28
+  "built_ms": 147
 }

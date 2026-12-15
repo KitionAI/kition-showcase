@@ -9,10 +9,10 @@ A two-sided mind map planning a neighbourhood café: menu, marketing, suppliers,
 
 | | |
 |---|---|
-| Document | [cafe-launch-mind-map.kboard](cafe-launch-mind-map.kboard) (22 KB) |
+| Document | [cafe-launch-mind-map.kboard](cafe-launch-mind-map.kboard) (3 KB) |
 | Contents | 1 page; 47 elements |
 | Features | `board.mindmap` |
-| Built by | `kition-board`: 49 commands in 28 ms |
+| Built by | `kition-board`: 72 commands in 147 ms |
 
 ## About
 
@@ -22,345 +22,507 @@ sides of the root and gives every branch its own colour.
 ## Checks
 
 - `inspect.elements`: `47`
-- `results.b0.node`: `{"matches":"^[0-9a-f-]+$"}`
-- `results.b5k2.created`: `{"count":2}`
+- `results.b0.id`: `{"matches":"^[0-9a-f-]+$"}`
+- `results.b5k2.id`: `{"matches":"^[0-9a-f-]+$"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
 ## Steps
 
-<details><summary>49 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
+<details><summary>72 commands (from <a href="showcase.yaml">showcase.yaml</a>)</summary>
 
 ```yaml
 - command: element.add
   params:
     elements:
       - kind: shape
-        shapeStyle: mind-node
-        position:
-          - 900
-          - 500
-        size:
-          - 280
-          - 96
+        shapeStyle: mindNode
+        frame:
+          x: 900
+          y: 500
+          width: 280
+          height: 96
         text: Corner Café opening
-        fillColor: "#2b2a3a"
-        strokeColor: white
+        fillColor:
+          rgb: "#2b2a3a"
+        strokeColor:
+          preset: white
         fillStyle: solid
         fontSize: 28
   as: root
 - command: mindmap.setDirection
   params:
-    node: $root.created.0
+    id: $root.ids.0
     direction: both
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Menu
     side: right
   as: b0
 - command: mindmap.addChild
   params:
-    node: $b0.node
+    id: $b0.id
     text: Seasonal breakfast plates
   as: b0k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b0k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b0k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b0k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b0.node
+    id: $b0.id
     text: Cold brew on tap
   as: b0k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b0k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b0k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b0k1.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b0.node
+    id: $b0.id
     text: Gluten-free bakes
   as: b0k2
-- command: element.set
+- command: element.transform
   params:
-    id: $b0k2.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b0k2.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b0k2.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b0.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b0.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b0.id
+    style:
       fontSize: 20
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Marketing
     side: right
   as: b1
 - command: mindmap.addChild
   params:
-    node: $b1.node
+    id: $b1.id
     text: Opening weekend tasting
   as: b1k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b1k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b1k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b1k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b1.node
+    id: $b1.id
     text: Stamp loyalty card
   as: b1k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b1k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b1k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b1k1.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b1.node
+    id: $b1.id
     text: Story for the local paper
   as: b1k2
-- command: element.set
+- command: element.transform
   params:
-    id: $b1k2.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b1k2.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b1k2.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b1.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b1.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b1.id
+    style:
       fontSize: 20
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Suppliers
     side: right
   as: b2
 - command: mindmap.addChild
   params:
-    node: $b2.node
+    id: $b2.id
     text: Roaster two streets away
   as: b2k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b2k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b2k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b2k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b2.node
+    id: $b2.id
     text: Organic milk, weekly
   as: b2k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b2k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b2k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b2k1.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b2.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b2.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b2.id
+    style:
       fontSize: 20
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Space
     side: left
   as: b3
 - command: mindmap.addChild
   params:
-    node: $b3.node
+    id: $b3.id
     text: Patio with eight tables
   as: b3k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b3k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b3k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b3k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b3.node
+    id: $b3.id
     text: Quiet reading corner
   as: b3k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b3k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b3k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b3k1.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b3.node
+    id: $b3.id
     text: Step-free entrance
   as: b3k2
-- command: element.set
+- command: element.transform
   params:
-    id: $b3k2.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b3k2.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b3k2.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b3.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b3.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b3.id
+    style:
       fontSize: 20
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Team
     side: left
   as: b4
 - command: mindmap.addChild
   params:
-    node: $b4.node
+    id: $b4.id
     text: Two baristas
   as: b4k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b4k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b4k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b4k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b4.node
+    id: $b4.id
     text: Weekend chef
   as: b4k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b4k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b4k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b4k1.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b4.node
+    id: $b4.id
     text: Opening rota
   as: b4k2
-- command: element.set
+- command: element.transform
   params:
-    id: $b4k2.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b4k2.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b4k2.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b4.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b4.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b4.id
+    style:
       fontSize: 20
 - command: mindmap.addChild
   params:
-    node: $root.created.0
+    id: $root.ids.0
     text: Budget
     side: left
   as: b5
 - command: mindmap.addChild
   params:
-    node: $b5.node
+    id: $b5.id
     text: Fit-out 42k
   as: b5k0
-- command: element.set
+- command: element.transform
   params:
-    id: $b5k0.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b5k0.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b5k0.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b5.node
+    id: $b5.id
     text: Machines 18k
   as: b5k1
-- command: element.set
+- command: element.transform
   params:
-    id: $b5k1.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b5k1.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b5k1.id
+    style:
       fontSize: 17
 - command: mindmap.addChild
   params:
-    node: $b5.node
+    id: $b5.id
     text: Three months' runway
   as: b5k2
-- command: element.set
+- command: element.transform
   params:
-    id: $b5k2.node
-    set:
-      size:
-        - 230
-        - 64
+    ids:
+      - $b5k2.id
+    frame:
+      x: 0
+      y: 0
+      width: 230
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b5k2.id
+    style:
       fontSize: 17
-- command: element.set
+- command: element.transform
   params:
-    id: $b5.node
-    set:
-      size:
-        - 170
-        - 64
+    ids:
+      - $b5.id
+    frame:
+      x: 0
+      y: 0
+      width: 170
+      height: 64
+- command: element.style
+  params:
+    ids:
+      - $b5.id
+    style:
       fontSize: 20
 - command: layout.mindmap
   params:
-    root: $root.created.0
+    id: $root.ids.0
 ```
 
 </details>

@@ -12,8 +12,8 @@
   "commands": 5,
   "document": {
     "name": "field-app-feature-brainstorm.kboard",
-    "bytes": 16504,
-    "sha256": "750036a84d567721fb5351aaaea95b522edba57468426162a2762e1f53f7c380"
+    "bytes": 2963,
+    "sha256": "df9ba7816df8c7cf65e7473104ae5843e0141520d4fcfcf69774dfaa35becc3d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2
+  "built_ms": 22
 }
