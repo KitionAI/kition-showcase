@@ -14,46 +14,46 @@ description: |
 document: { name: community-solar-infographic.kvector, width: 1200, height: 900 }
 steps:
   - { command: layer.setProps, params: { name: Charts } }
-  - { command: graph.add, params: { type: column, x: 110, y: 450, width: 560, height: 320, series: [MWh], categories: [Jan, Feb, Mar, Apr, May, Jun], rows: [[12], [18], [26], [34], [41], [45]] }, as: columns }
-  - { command: graph.setType, params: { id: $columns.id, legend: false, columnWidth: 58, tickLength: full, ticks: 5, axisMin: 0, axisMax: 50 } }
+  - { command: graph.add, params: { kind: column, x: 110, y: 450, width: 560, height: 320, series: [MWh], categories: [Jan, Feb, Mar, Apr, May, Jun], rows: [[12], [18], [26], [34], [41], [45]] }, as: columns }
+  - { command: graph.setType, params: { id: $columns.id, legend: false, columnWidth: 0.58, tickLength: full, ticks: 5, axisMin: 0, axisMax: 50 } }
   - { command: file.node, params: { id: $columns.id, summary: true, depth: 1 }, as: columnParts }
-  - { command: paint.setFill, params: { ids: [$columnParts.children.0.id], color: "#f2a33a" } }
-  - { command: paint.setStroke, params: { ids: [$columnParts.children.1.id], color: "#dfe5df" } }
-  - { command: graph.add, params: { type: pie, x: 790, y: 455, width: 300, height: 300, series: [Homes, School, Library, Grid export], categories: [""], rows: [[48, 22, 10, 20]] }, as: pie }
+  - { command: paint.setFill, params: { ids: [$columnParts.children.0.id], color: { rgb: "#f2a33a" } } }
+  - { command: paint.setStroke, params: { ids: [$columnParts.children.1.id], color: { rgb: "#dfe5df" } } }
+  - { command: graph.add, params: { kind: pie, x: 790, y: 455, width: 300, height: 300, series: [Homes, School, Library, Grid export], categories: [""], rows: [[48, 22, 10, 20]] }, as: pie }
   - { command: graph.setType, params: { id: $pie.id, legend: false } }
   - { command: file.node, params: { id: $pie.id, summary: true, depth: 1 }, as: pieParts }
   - { command: select.object.textObjects, params: {} }
-  - { command: text.setStyle, params: { font: Inter, size: 15, fill: "#6b7d72" } }
+  - { command: text.setStyle, params: { fontFamily: Inter, fontSize: 15, fill: { rgb: "#6b7d72" } } }
   - { command: paint.setStroke, params: { none: true } }
   - { command: edit.deselectAll, params: {} }
-  - { command: paint.setFill, params: { ids: [$pieParts.children.3.id], color: "#1f4d3a" } }
-  - { command: paint.setFill, params: { ids: [$pieParts.children.2.id], color: "#4f9a6b" } }
-  - { command: paint.setFill, params: { ids: [$pieParts.children.1.id], color: "#9fd0a8" } }
-  - { command: paint.setFill, params: { ids: [$pieParts.children.0.id], color: "#f2a33a" } }
-  - { command: paint.setStroke, params: { ids: [$pie.id], color: "#ffffff" } }
-  - { command: stroke.set, params: { ids: [$pie.id], weight: 3 } }
+  - { command: paint.setFill, params: { ids: [$pieParts.children.3.id], color: { rgb: "#1f4d3a" } } }
+  - { command: paint.setFill, params: { ids: [$pieParts.children.2.id], color: { rgb: "#4f9a6b" } } }
+  - { command: paint.setFill, params: { ids: [$pieParts.children.1.id], color: { rgb: "#9fd0a8" } } }
+  - { command: paint.setFill, params: { ids: [$pieParts.children.0.id], color: { rgb: "#f2a33a" } } }
+  - { command: paint.setStroke, params: { ids: [$pie.id], color: { rgb: "#ffffff" } } }
+  - { command: stroke.set, params: { ids: [$pie.id], strokeWidth: 3 } }
 
   - { command: layer.new, params: { name: Layout }, as: layout }
-  - { command: layer.move, params: { ids: [$layout.id], target: 1, place: below } }
+  - { command: layer.move, params: { ids: [$layout.id], to: 1, place: below } }
   - { command: layer.setCurrent, params: { id: $layout.id } }
   - { command: edit.deselectAll, params: {} }
   - { command: shape.rectangle, params: { x: 0, y: 0, width: 1200, height: 900 } }
   - { command: paint.setStroke, params: { none: true } }
-  - { command: paint.setFill, params: { color: "#f3f1ea" } }
+  - { command: paint.setFill, params: { color: { rgb: "#f3f1ea" } } }
   - { command: shape.rectangle, params: { x: 0, y: 0, width: 1200, height: 170 } }
-  - { command: paint.setFill, params: { color: "#1f4d3a" } }
+  - { command: paint.setFill, params: { color: { rgb: "#1f4d3a" } } }
   - { command: shape.rectangle, params: { x: 60, y: 200, width: 330, height: 130, radius: 16 } }
-  - { command: paint.setFill, params: { color: "#ffffff" } }
+  - { command: paint.setFill, params: { color: { rgb: "#ffffff" } } }
   - { command: shape.rectangle, params: { x: 435, y: 200, width: 330, height: 130, radius: 16 } }
   - { command: shape.rectangle, params: { x: 810, y: 200, width: 330, height: 130, radius: 16 } }
   - { command: shape.rectangle, params: { x: 60, y: 360, width: 660, height: 470, radius: 16 } }
   - { command: shape.rectangle, params: { x: 750, y: 360, width: 390, height: 470, radius: 16 } }
   - { command: shape.ellipse, params: { x: 1060, y: 50, width: 70, height: 70 }, as: sun }
-  - { command: paint.setFill, params: { color: "#f2c14e" } }
+  - { command: paint.setFill, params: { color: { rgb: "#f2c14e" } } }
   - { command: shape.line, params: { x1: 1095, y1: 38, x2: 1095, y2: 22 }, as: ray }
-  - { command: paint.setStroke, params: { color: "#f2c14e" } }
-  - { command: stroke.set, params: { weight: 6, cap: round } }
-  - { command: object.rotate, params: { angle: 30, origin: [1095, 85], copy: true } }
+  - { command: paint.setStroke, params: { color: { rgb: "#f2c14e" } } }
+  - { command: stroke.set, params: { strokeWidth: 6, cap: round } }
+  - { command: object.rotate, params: { angle: -30, origin: [1095, 85], copy: true } }
   - { command: object.transformAgain, params: {} }
   - { command: object.transformAgain, params: {} }
   - { command: object.transformAgain, params: {} }
@@ -67,45 +67,45 @@ steps:
   - { command: edit.deselectAll, params: {} }
   - { command: paint.setStroke, params: { none: true } }
   - { command: shape.rectangle, params: { x: 790, y: 760, width: 14, height: 14, radius: 3 } }
-  - { command: paint.setFill, params: { color: "#1f4d3a" } }
+  - { command: paint.setFill, params: { color: { rgb: "#1f4d3a" } } }
   - { command: shape.rectangle, params: { x: 960, y: 760, width: 14, height: 14, radius: 3 } }
-  - { command: paint.setFill, params: { color: "#4f9a6b" } }
+  - { command: paint.setFill, params: { color: { rgb: "#4f9a6b" } } }
   - { command: shape.rectangle, params: { x: 790, y: 790, width: 14, height: 14, radius: 3 } }
-  - { command: paint.setFill, params: { color: "#9fd0a8" } }
+  - { command: paint.setFill, params: { color: { rgb: "#9fd0a8" } } }
   - { command: shape.rectangle, params: { x: 960, y: 790, width: 14, height: 14, radius: 3 } }
-  - { command: paint.setFill, params: { color: "#f2a33a" } }
+  - { command: paint.setFill, params: { color: { rgb: "#f2a33a" } } }
 
   - { command: layer.new, params: { name: Text, top: true }, as: words }
   - { command: edit.deselectAll, params: {} }
-  - { command: text.add, params: { x: 60, y: 92, text: Riverside Community Solar, size: 48, font: Source Sans 3, style: Bold, color: "#ffffff" } }
-  - { command: text.add, params: { x: 60, y: 132, text: "First-half report  ·  January – June 2026", size: 20, font: Inter, color: "#bfdccb" } }
-  - { command: text.add, params: { x: 90, y: 272, text: 176 MWh, size: 50, font: Source Sans 3, style: Bold, color: "#e08a1e" } }
-  - { command: text.add, params: { x: 90, y: 306, text: generated by 1 240 rooftop panels, size: 16, font: Inter, color: "#6b7d72" } }
-  - { command: text.add, params: { x: 465, y: 272, text: "312", size: 50, font: Source Sans 3, style: Bold, color: "#1f4d3a" } }
-  - { command: text.add, params: { x: 465, y: 306, text: homes supplied every month, size: 16, font: Inter, color: "#6b7d72" } }
-  - { command: text.add, params: { x: 840, y: 272, text: 94 tonnes, size: 50, font: Source Sans 3, style: Bold, color: "#4f9a6b" } }
-  - { command: text.add, params: { x: 840, y: 306, text: of CO₂ emissions avoided, size: 16, font: Inter, color: "#6b7d72" } }
-  - { command: text.add, params: { x: 90, y: 408, text: Monthly generation, size: 22, font: Source Sans 3, style: Semibold, color: "#1f2f27" } }
-  - { command: text.add, params: { x: 690, y: 408, text: MWh, size: 15, font: Inter, color: "#8d9b92" }, as: unit }
-  - { command: text.setStyle, params: { id: $unit.id, justify: right } }
-  - { command: text.add, params: { x: 780, y: 408, text: Where the power went, size: 22, font: Source Sans 3, style: Semibold, color: "#1f2f27" } }
-  - { command: text.add, params: { x: 812, y: 772, text: Homes 48 %, size: 15, font: Inter, color: "#33433a" } }
-  - { command: text.add, params: { x: 982, y: 772, text: School 22 %, size: 15, font: Inter, color: "#33433a" } }
-  - { command: text.add, params: { x: 812, y: 802, text: Library 10 %, size: 15, font: Inter, color: "#33433a" } }
-  - { command: text.add, params: { x: 982, y: 802, text: Grid export 20 %, size: 15, font: Inter, color: "#33433a" } }
-  - { command: text.add, params: { x: 60, y: 868, text: "Metered at the Riverside substation. Illustrative figures for a fictional co-operative.", size: 14, font: Inter, color: "#8d9b92" } }
+  - { command: text.add, params: { x: 60, y: 92, text: Riverside Community Solar, fontSize: 48, fontFamily: Source Sans 3, fontStyle: Bold, color: { rgb: "#ffffff" } } }
+  - { command: text.add, params: { x: 60, y: 132, text: "First-half report  ·  January – June 2026", fontSize: 20, fontFamily: Inter, color: { rgb: "#bfdccb" } } }
+  - { command: text.add, params: { x: 90, y: 272, text: 176 MWh, fontSize: 50, fontFamily: Source Sans 3, fontStyle: Bold, color: { rgb: "#e08a1e" } } }
+  - { command: text.add, params: { x: 90, y: 306, text: generated by 1 240 rooftop panels, fontSize: 16, fontFamily: Inter, color: { rgb: "#6b7d72" } } }
+  - { command: text.add, params: { x: 465, y: 272, text: "312", fontSize: 50, fontFamily: Source Sans 3, fontStyle: Bold, color: { rgb: "#1f4d3a" } } }
+  - { command: text.add, params: { x: 465, y: 306, text: homes supplied every month, fontSize: 16, fontFamily: Inter, color: { rgb: "#6b7d72" } } }
+  - { command: text.add, params: { x: 840, y: 272, text: 94 tonnes, fontSize: 50, fontFamily: Source Sans 3, fontStyle: Bold, color: { rgb: "#4f9a6b" } } }
+  - { command: text.add, params: { x: 840, y: 306, text: of CO₂ emissions avoided, fontSize: 16, fontFamily: Inter, color: { rgb: "#6b7d72" } } }
+  - { command: text.add, params: { x: 90, y: 408, text: Monthly generation, fontSize: 22, fontFamily: Source Sans 3, fontStyle: Semibold, color: { rgb: "#1f2f27" } } }
+  - { command: text.add, params: { x: 690, y: 408, text: MWh, fontSize: 15, fontFamily: Inter, color: { rgb: "#8d9b92" } }, as: unit }
+  - { command: text.setStyle, params: { id: $unit.id, align: right } }
+  - { command: text.add, params: { x: 780, y: 408, text: Where the power went, fontSize: 22, fontFamily: Source Sans 3, fontStyle: Semibold, color: { rgb: "#1f2f27" } } }
+  - { command: text.add, params: { x: 812, y: 772, text: Homes 48 %, fontSize: 15, fontFamily: Inter, color: { rgb: "#33433a" } } }
+  - { command: text.add, params: { x: 982, y: 772, text: School 22 %, fontSize: 15, fontFamily: Inter, color: { rgb: "#33433a" } } }
+  - { command: text.add, params: { x: 812, y: 802, text: Library 10 %, fontSize: 15, fontFamily: Inter, color: { rgb: "#33433a" } } }
+  - { command: text.add, params: { x: 982, y: 802, text: Grid export 20 %, fontSize: 15, fontFamily: Inter, color: { rgb: "#33433a" } } }
+  - { command: text.add, params: { x: 60, y: 868, text: "Metered at the Riverside substation. Illustrative figures for a fictional co-operative.", fontSize: 14, fontFamily: Inter, color: { rgb: "#8d9b92" } } }
   - { command: edit.deselectAll, params: {} }
   - { command: text.fonts, params: {}, as: fonts }
 expected:
   - actual: inspect
     values:
       layers: { count: 3 }
-      layers.0: { name: Text, children: { count: 16, all: { kind: Type } } }
-      layers.1: { name: Charts, children: { count: 2, all: { kind: Group } } }
+      layers.0: { name: Text, children: { count: 16, all: { kind: text } } }
+      layers.1: { name: Charts, children: { count: 2, all: { kind: group } } }
       layers.1.children.0: { name: Pie Graph, children: { count: 4 } }
-      layers.1.children.0.children.3: { name: Homes, children: { all: { fill: "#1f4d3a" } } }
+      layers.1.children.0.children.3: { name: Homes, children: { all: { fill: { kind: solid, color: { rgb: "#1F4D3A" } } } } }
       layers.1.children.1: { name: Column Graph }
-      layers.1.children.1.children.0: { name: MWh, children: { count: 6, all: { fill: "#f2a33a" } } }
+      layers.1.children.1.children.0: { name: MWh, children: { count: 6, all: { fill: { kind: solid, color: { rgb: "#F2A33A" } } } } }
       layers.2: { name: Layout }
   - actual: results
     values:

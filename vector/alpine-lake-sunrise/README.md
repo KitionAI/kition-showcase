@@ -9,10 +9,10 @@ A flat landscape illustration — layered mountains, a low sun and pines mirrore
 
 | | |
 |---|---|
-| Document | [alpine-lake-sunrise.kvector](alpine-lake-sunrise.kvector) (97 KB) |
+| Document | [alpine-lake-sunrise.kvector](alpine-lake-sunrise.kvector) (5 KB) |
 | Contents | 1 artboard; 5 layers; 27 objects |
 | Features | `vector.shape.primitives`, `vector.path.edit`, `vector.paint.fill-stroke`, `vector.layer.panel`, `vector.object.transform`, `vector.paint.transparency` |
-| Built by | `kition-vector`: 54 commands in 67 ms |
+| Built by | `kition-vector`: 54 commands in 116 ms |
 
 ## About
 
@@ -25,11 +25,11 @@ triangle paths on small trunks, duplicated and scaled along the shore).
 
 - `inspect.layers`: `{"count":5}`
 - `inspect.layers.0`: `{"name":"Forest","children":{"count":8}}`
-- `inspect.layers.1`: `{"name":"Lake","children":{"count":7,"any":{"kind":"Path","fill":"#4b3f7a","opacity":{"approx":0.35,"tol":0.01}}}}`
-- `inspect.layers.1.children.-1`: `{"kind":"Rectangle","fill":"Linear gradient"}`
+- `inspect.layers.1`: `{"name":"Lake","children":{"count":7,"any":{"kind":"path","live":{"exists":false},"fill":{"kind":"solid","color":{"rgb":"#4B3F7A"}},"opacity":{"approx":0.35,"tol":0.01}}}}`
+- `inspect.layers.1.children.-1`: `{"kind":"path","live":{"kind":"rectangle"},"fill":{"kind":"gradient","gradient":{"kind":"linear"}}}`
 - `inspect.layers.2`: `{"name":"Near Range","children":{"count":2}}`
 - `inspect.layers.3`: `{"name":"Far Range"}`
-- `inspect.layers.4`: `{"name":"Sky","children":{"count":3,"any":{"kind":"Ellipse","fill":"#fff1d6"}}}`
+- `inspect.layers.4`: `{"name":"Sky","children":{"count":3,"any":{"kind":"path","live":{"kind":"ellipse"},"fill":{"kind":"solid","color":{"rgb":"#FFF1D6"}}}}}`
 - `results.mirrored.ids`: `{"count":2}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -56,14 +56,17 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   params:
     gradient:
       kind: linear
-      angle: -90
+      angle: 90
       stops:
         - offset: 0
-          color: "#2b2d6e"
+          color:
+            rgb: "#2b2d6e"
         - offset: 0.55
-          color: "#c0607a"
+          color:
+            rgb: "#c0607a"
         - offset: 1
-          color: "#ffc59a"
+          color:
+            rgb: "#ffc59a"
 - command: shape.ellipse
   params:
     x: 470
@@ -73,10 +76,11 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: halo
 - command: paint.setFill
   params:
-    color: "#ffe2b8"
+    color:
+      rgb: "#ffe2b8"
 - command: transparency.set
   params:
-    opacity: 35
+    opacity: 0.35
 - command: shape.ellipse
   params:
     x: 530
@@ -86,10 +90,11 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: sun
 - command: paint.setFill
   params:
-    color: "#fff1d6"
+    color:
+      rgb: "#fff1d6"
 - command: transparency.set
   params:
-    opacity: 100
+    opacity: 1
 - command: layer.new
   params:
     name: Far Range
@@ -100,14 +105,16 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: farRidge
 - command: paint.setFill
   params:
-    color: "#8a6fa3"
+    color:
+      rgb: "#8a6fa3"
 - command: path.add
   params:
     d: M320 225 L360 190 L398 223 L378 218 L360 232 L342 216 Z M786 238 L820 210 L852 236 L834 232 L820 246 L804 232 Z
   as: snow
 - command: paint.setFill
   params:
-    color: "#f6e6ee"
+    color:
+      rgb: "#f6e6ee"
 - command: layer.new
   params:
     name: Near Range
@@ -118,14 +125,16 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: nearRidge
 - command: paint.setFill
   params:
-    color: "#4b3f7a"
+    color:
+      rgb: "#4b3f7a"
 - command: path.add
   params:
     d: M0 520 L0 470 L180 440 L340 480 L520 450 L700 485 L880 455 L1040 478 L1200 450 L1200 520 Z
   as: foothills
 - command: paint.setFill
   params:
-    color: "#2f2a5c"
+    color:
+      rgb: "#2f2a5c"
 - command: layer.new
   params:
     name: Lake
@@ -141,14 +150,17 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   params:
     gradient:
       kind: linear
-      angle: -90
+      angle: 90
       stops:
         - offset: 0
-          color: "#e8a6a0"
+          color:
+            rgb: "#e8a6a0"
         - offset: 0.35
-          color: "#6a5a96"
+          color:
+            rgb: "#6a5a96"
         - offset: 1
-          color: "#1d1c45"
+          color:
+            rgb: "#1d1c45"
 - command: select.set
   params:
     ids:
@@ -167,10 +179,10 @@ triangle paths on small trunks, duplicated and scaled along the shore).
     ids:
       - $mirrored.ids.0
       - $mirrored.ids.1
-    target: $lake.id
+    to: $lake.id
 - command: transparency.set
   params:
-    opacity: 35
+    opacity: 0.35
 - command: layer.setCurrent
   params:
     id: $lake.id
@@ -184,10 +196,11 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: glint1
 - command: paint.setFill
   params:
-    color: "#ffe2b8"
+    color:
+      rgb: "#ffe2b8"
 - command: transparency.set
   params:
-    opacity: 70
+    opacity: 0.7
 - command: shape.rectangle
   params:
     x: 500
@@ -219,7 +232,8 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: pine
 - command: paint.setFill
   params:
-    color: "#15132e"
+    color:
+      rgb: "#15132e"
 - command: object.move
   params:
     dx: 90
@@ -228,7 +242,7 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: pine2
 - command: object.scale
   params:
-    sx: 80
+    sx: 0.8
     origin:
       - 208
       - 800
@@ -248,7 +262,7 @@ triangle paths on small trunks, duplicated and scaled along the shore).
     copy: true
 - command: object.scale
   params:
-    sx: 75
+    sx: 0.75
     origin:
       - 1213
       - 800
@@ -258,14 +272,16 @@ triangle paths on small trunks, duplicated and scaled along the shore).
   as: shoreLeft
 - command: paint.setFill
   params:
-    color: "#15132e"
+    color:
+      rgb: "#15132e"
 - command: path.add
   params:
     d: M1200 800 L1200 690 C1060 700 960 740 880 770 C840 786 820 800 820 800 Z
   as: shoreRight
 - command: paint.setFill
   params:
-    color: "#15132e"
+    color:
+      rgb: "#15132e"
 - command: path.add
   params:
     d: M300 150 Q312 140 322 150 Q332 140 344 150
@@ -275,10 +291,11 @@ triangle paths on small trunks, duplicated and scaled along the shore).
     none: true
 - command: paint.setStroke
   params:
-    color: "#2b2d6e"
+    color:
+      rgb: "#2b2d6e"
 - command: stroke.set
   params:
-    weight: 3
+    strokeWidth: 3
     cap: round
     join: round
 - command: object.move
@@ -288,7 +305,7 @@ triangle paths on small trunks, duplicated and scaled along the shore).
     copy: true
 - command: object.scale
   params:
-    sx: 75
+    sx: 0.75
 - command: edit.deselectAll
   params: {}
 ```

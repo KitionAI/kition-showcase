@@ -9,25 +9,25 @@ A library reading-club mascot built from ellipses and paths, mirrored with Refle
 
 | | |
 |---|---|
-| Document | [reading-owl-mascot.kvector](reading-owl-mascot.kvector) (33 KB) |
+| Document | [reading-owl-mascot.kvector](reading-owl-mascot.kvector) (9 KB) |
 | Contents | 1 artboard; 2 layers; 34 objects |
 | Features | `vector.shape.primitives`, `vector.object.transform`, `vector.object.path`, `vector.object.pathfinder`, `vector.effect.live`, `vector.paint.stroke` |
-| Built by | `kition-vector`: 65 commands in 76 ms |
+| Built by | `kition-vector`: 65 commands in 112 ms |
 
 ## About
 
 The owl is simple geometry: an ellipse body and belly, triangle ear tufts and a tilted wing each
 drawn once and mirrored across the centre line with `object.reflect {copy: true}`, eyes as
 stacked circles behind stroked round glasses. The die-cut border is `object.path.offsetPath`
-(16 pt, round joins) of the silhouette parts, united into one white shape with a soft live drop
+(16 px, round joins) of the silhouette parts, united into one white shape with a soft live drop
 shadow and sent behind the owl.
 
 ## Checks
 
 - `inspect.layers`: `{"count":2}`
 - `inspect.layers.0`: `{"name":"Owl","children":{"count":26}}`
-- `inspect.layers.0.children.-1`: `{"kind":"Compound Path","fill":"#ffffff","children":{"all":{"fill":"#ffffff"}},"bounds":{"width":{"approx":492,"tol":1},"height":{"approx":467,"tol":1}}}`
-- `inspect.layers.0.children`: `{"any":{"kind":"Ellipse","fill":"#5b6bd6"}}`
+- `inspect.layers.0.children.-1`: `{"kind":"compound","fill":{"kind":"solid","color":{"rgb":"#FFFFFF"}},"children":{"all":{"fill":{"kind":"solid","color":{"rgb":"#FFFFFF"}}}},"frame":{"width":{"approx":492,"tol":1},"height":{"approx":467,"tol":1}}}`
+- `inspect.layers.0.children`: `{"any":{"kind":"path","live":{"kind":"ellipse"},"fill":{"kind":"solid","color":{"rgb":"#5B6BD6"}}}}`
 - `inspect.layers.1`: `{"name":"Backdrop","children":{"count":3}}`
 - `results.offsets.ids`: `{"count":7}`
 - `results.sticker.ids`: `{"count":1}`
@@ -55,7 +55,8 @@ shadow and sent behind the owl.
     none: true
 - command: paint.setFill
   params:
-    color: "#ffe8d1"
+    color:
+      rgb: "#ffe8d1"
 - command: shape.ellipse
   params:
     x: 120
@@ -64,21 +65,23 @@ shadow and sent behind the owl.
     height: 560
 - command: paint.setFill
   params:
-    color: "#ffd8b3"
+    color:
+      rgb: "#ffd8b3"
 - command: text.add
   params:
     x: 400
     y: 748
     text: HOOT  ·  READING CLUB
-    size: 26
-    font: Source Sans 3
-    style: Bold
-    color: "#3b3f8f"
+    fontSize: 26
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#3b3f8f"
   as: caption
 - command: text.setStyle
   params:
     id: $caption.id
-    justify: center
+    align: center
     tracking: 240
 - command: layer.new
   params:
@@ -92,7 +95,8 @@ shadow and sent behind the owl.
   as: earL
 - command: paint.setFill
   params:
-    color: "#3e4bb0"
+    color:
+      rgb: "#3e4bb0"
 - command: object.reflect
   params:
     axis: vertical
@@ -127,7 +131,8 @@ shadow and sent behind the owl.
   as: branch
 - command: paint.setFill
   params:
-    color: "#8a5a3b"
+    color:
+      rgb: "#8a5a3b"
 - command: shape.ellipse
   params:
     x: 250
@@ -137,7 +142,8 @@ shadow and sent behind the owl.
   as: body
 - command: paint.setFill
   params:
-    color: "#5b6bd6"
+    color:
+      rgb: "#5b6bd6"
 - command: arrange.sendBackward
   params: {}
 - command: arrange.sendBackward
@@ -153,7 +159,8 @@ shadow and sent behind the owl.
   as: belly
 - command: paint.setFill
   params:
-    color: "#f7d9ae"
+    color:
+      rgb: "#f7d9ae"
 - command: path.add
   params:
     d: M360 485 L375 500 L390 485 M410 485 L425 500 L440 485 M385 525 L400 540 L415 525 M345 540 L360 555 L375 540 M425 540 L440 555 L455 540
@@ -163,10 +170,11 @@ shadow and sent behind the owl.
     none: true
 - command: paint.setStroke
   params:
-    color: "#e2b47c"
+    color:
+      rgb: "#e2b47c"
 - command: stroke.set
   params:
-    weight: 5
+    strokeWidth: 5
     cap: round
     join: round
 - command: edit.deselectAll
@@ -183,7 +191,8 @@ shadow and sent behind the owl.
   as: eyeL
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.ellipse
   params:
     x: 402
@@ -200,7 +209,8 @@ shadow and sent behind the owl.
   as: pupilL
 - command: paint.setFill
   params:
-    color: "#1d1f3f"
+    color:
+      rgb: "#1d1f3f"
 - command: shape.ellipse
   params:
     x: 424
@@ -216,7 +226,8 @@ shadow and sent behind the owl.
     height: 14
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.ellipse
   params:
     x: 448
@@ -235,10 +246,11 @@ shadow and sent behind the owl.
     none: true
 - command: paint.setStroke
   params:
-    color: "#1d1f3f"
+    color:
+      rgb: "#1d1f3f"
 - command: stroke.set
   params:
-    weight: 7
+    strokeWidth: 7
 - command: shape.ellipse
   params:
     x: 394
@@ -260,7 +272,8 @@ shadow and sent behind the owl.
   as: beak
 - command: paint.setFill
   params:
-    color: "#ff9f1c"
+    color:
+      rgb: "#ff9f1c"
 - command: shape.ellipse
   params:
     x: 330
@@ -295,7 +308,8 @@ shadow and sent behind the owl.
   as: leaf
 - command: paint.setFill
   params:
-    color: "#6bbf59"
+    color:
+      rgb: "#6bbf59"
 - command: shape.ellipse
   params:
     x: 590
@@ -333,7 +347,8 @@ shadow and sent behind the owl.
   as: sticker
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: arrange.sendToBack
   params: {}
 - command: effect.apply
@@ -343,8 +358,9 @@ shadow and sent behind the owl.
       x: 0
       y: 8
       blur: 14
-      opacity: 25
-      color: "#9a5b2e"
+      opacity: 0.25
+      color:
+        rgb: "#9a5b2e"
 - command: edit.deselectAll
   params: {}
 ```

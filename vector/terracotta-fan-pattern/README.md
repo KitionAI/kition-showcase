@@ -9,14 +9,14 @@ A mid-century fan motif made into a seamless pattern swatch, shown as a textile 
 
 | | |
 |---|---|
-| Document | [terracotta-fan-pattern.kvector](terracotta-fan-pattern.kvector) (25 KB) |
+| Document | [terracotta-fan-pattern.kvector](terracotta-fan-pattern.kvector) (5 KB) |
 | Contents | 1 artboard; 3 layers; 25 objects |
 | Features | `vector.paint.patterns`, `vector.object.pattern`, `vector.paint.swatches`, `vector.shape.primitives`, `vector.object.pathfinder` |
-| Built by | `kition-vector`: 61 commands in 23 ms |
+| Built by | `kition-vector`: 61 commands in 42 ms |
 
 ## About
 
-The motif is three concentric circles cropped to a 100 pt square with Pathfinder Crop over a
+The motif is three concentric circles cropped to a 100 px square with Pathfinder Crop over a
 pine-green ground. `object.pattern.make` turns the two objects into the brick-by-row pattern
 swatch "Terracotta Fans", which fills the left of the card through `paint.setFill {swatch}`; the
 tile itself is scaled 200 % into the spec panel beside a dashed tile edge and the colourway.
@@ -25,9 +25,9 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
 
 - `inspect.layers`: `{"count":3}`
 - `inspect.layers.0`: `{"name":"Spec","children":{"count":14}}`
-- `inspect.layers.1`: `{"name":"Tile","children":{"count":1,"all":{"kind":"Group","children":{"count":2}}}}`
+- `inspect.layers.1`: `{"name":"Tile","children":{"count":1,"all":{"kind":"group","children":{"count":2}}}}`
 - `inspect.layers.2`: `{"name":"Repeat","children":{"count":2}}`
-- `inspect.layers.2.children.1`: `{"kind":"Rectangle","fill":"pattern Terracotta Fans"}`
+- `inspect.layers.2.children.1`: `{"kind":"path","live":{"kind":"rectangle"},"fill":{"kind":"pattern","pattern":"Terracotta Fans"}}`
 - `results.pattern.name`: `"Terracotta Fans"`
 - `results.patterns.patterns`: `{"count":1,"all":{"name":"Terracotta Fans","tileType":"brickByRow","width":100,"height":100,"artCount":2}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -53,7 +53,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     none: true
 - command: paint.setFill
   params:
-    color: "#244c4a"
+    color:
+      rgb: "#244c4a"
 - command: shape.ellipse
   params:
     x: 0
@@ -63,7 +64,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   as: fanA
 - command: paint.setFill
   params:
-    color: "#d9774b"
+    color:
+      rgb: "#d9774b"
 - command: shape.ellipse
   params:
     x: 15
@@ -73,7 +75,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   as: fanB
 - command: paint.setFill
   params:
-    color: "#f1d9b5"
+    color:
+      rgb: "#f1d9b5"
 - command: shape.ellipse
   params:
     x: 30
@@ -83,7 +86,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   as: fanC
 - command: paint.setFill
   params:
-    color: "#e5a33b"
+    color:
+      rgb: "#e5a33b"
 - command: shape.rectangle
   params:
     x: 0
@@ -126,7 +130,7 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   as: tile
 - command: object.scale
   params:
-    sx: 200
+    sx: 2
     origin:
       - 0
       - 0
@@ -142,7 +146,7 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   params:
     ids:
       - $repeat.id
-    target: 1
+    to: 1
     place: below
 - command: layer.setCurrent
   params:
@@ -168,7 +172,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
   as: panel
 - command: paint.setFill
   params:
-    color: "#f7efe2"
+    color:
+      rgb: "#f7efe2"
 - command: layer.new
   params:
     name: Spec
@@ -181,26 +186,29 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     x: 820
     y: 120
     text: Terracotta Fans
-    size: 40
-    font: Source Serif 4
-    color: "#244c4a"
+    fontSize: 40
+    fontFamily: Source Serif 4
+    color:
+      rgb: "#244c4a"
 - command: text.add
   params:
     x: 820
     y: 158
     text: Brick repeat  ·  100 pt tile
-    size: 16
-    font: Inter
-    color: "#8a7a66"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#8a7a66"
 - command: text.add
   params:
     x: 820
     y: 220
     text: ONE TILE
-    size: 13
-    font: Inter
-    style: SemiBold
-    color: "#b0623c"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#b0623c"
   as: tileLabel
 - command: text.setStyle
   params:
@@ -218,10 +226,11 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     none: true
 - command: paint.setStroke
   params:
-    color: "#b0623c"
+    color:
+      rgb: "#b0623c"
 - command: stroke.set
   params:
-    weight: 2
+    strokeWidth: 2
     dash:
       - 8
       - 6
@@ -235,10 +244,11 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     x: 820
     y: 520
     text: COLOURWAY
-    size: 13
-    font: Inter
-    style: SemiBold
-    color: "#b0623c"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#b0623c"
   as: cwLabel
 - command: text.setStyle
   params:
@@ -252,7 +262,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     height: 64
 - command: paint.setFill
   params:
-    color: "#244c4a"
+    color:
+      rgb: "#244c4a"
 - command: shape.ellipse
   params:
     x: 900
@@ -261,7 +272,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     height: 64
 - command: paint.setFill
   params:
-    color: "#d9774b"
+    color:
+      rgb: "#d9774b"
 - command: shape.ellipse
   params:
     x: 980
@@ -270,13 +282,15 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     height: 64
 - command: paint.setFill
   params:
-    color: "#f1d9b5"
+    color:
+      rgb: "#f1d9b5"
 - command: paint.setStroke
   params:
-    color: "#d8c8b0"
+    color:
+      rgb: "#d8c8b0"
 - command: stroke.set
   params:
-    weight: 1
+    strokeWidth: 1
 - command: shape.ellipse
   params:
     x: 1060
@@ -285,7 +299,8 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     height: 64
 - command: paint.setFill
   params:
-    color: "#e5a33b"
+    color:
+      rgb: "#e5a33b"
 - command: paint.setStroke
   params:
     none: true
@@ -294,36 +309,40 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
     x: 852
     y: 636
     text: Pine
-    size: 14
-    font: Inter
-    color: "#5c5045"
+    fontSize: 14
+    fontFamily: Inter
+    color:
+      rgb: "#5c5045"
   as: n1
 - command: text.add
   params:
     x: 932
     y: 636
     text: Clay
-    size: 14
-    font: Inter
-    color: "#5c5045"
+    fontSize: 14
+    fontFamily: Inter
+    color:
+      rgb: "#5c5045"
   as: n2
 - command: text.add
   params:
     x: 1012
     y: 636
     text: Linen
-    size: 14
-    font: Inter
-    color: "#5c5045"
+    fontSize: 14
+    fontFamily: Inter
+    color:
+      rgb: "#5c5045"
   as: n3
 - command: text.add
   params:
     x: 1092
     y: 636
     text: Saffron
-    size: 14
-    font: Inter
-    color: "#5c5045"
+    fontSize: 14
+    fontFamily: Inter
+    color:
+      rgb: "#5c5045"
   as: n4
 - command: text.setStyle
   params:
@@ -332,15 +351,16 @@ tile itself is scaled 200 % into the spec panel beside a dashed tile edge and th
       - $n2.id
       - $n3.id
       - $n4.id
-    justify: center
+    align: center
 - command: text.add
   params:
     x: 820
     y: 730
     text: Screen-printed on cotton canvas, four colours
-    size: 15
-    font: Source Serif 4
-    color: "#8a7a66"
+    fontSize: 15
+    fontFamily: Source Serif 4
+    color:
+      rgb: "#8a7a66"
 - command: edit.deselectAll
   params: {}
 - command: pattern.list

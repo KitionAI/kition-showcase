@@ -9,10 +9,10 @@ A round patch emblem with type set on two circular paths, a dashed stitch line a
 
 | | |
 |---|---|
-| Document | [trail-club-badge.kvector](trail-club-badge.kvector) (20 KB) |
+| Document | [trail-club-badge.kvector](trail-club-badge.kvector) (5 KB) |
 | Contents | 1 artboard; 2 layers; 20 objects |
 | Features | `vector.text.edit`, `vector.object.clipping-mask`, `vector.shape.primitives`, `vector.paint.stroke`, `vector.layer.panel` |
-| Built by | `kition-vector`: 48 commands in 57 ms |
+| Built by | `kition-vector`: 48 commands in 26 ms |
 
 ## About
 
@@ -25,12 +25,12 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
 
 - `inspect.layers`: `{"count":2}`
 - `inspect.layers.0`: `{"name":"Scene","children":{"count":1}}`
-- `inspect.layers.0.children.0`: `{"kind":"Clip Group","children":{"count":9}}`
-- `inspect.layers.0.children.0.children.-1`: `{"kind":"Ellipse","fill":"None"}`
+- `inspect.layers.0.children.0`: `{"kind":"group","clip":true,"children":{"count":9}}`
+- `inspect.layers.0.children.0.children.-1`: `{"kind":"path","live":{"kind":"ellipse"},"fill":{"kind":"none"}}`
 - `inspect.layers.1`: `{"name":"Badge","children":{"count":8}}`
-- `inspect.layers.1.children.0`: `{"kind":"Type","text":"HIKE  ·  CLIMB  ·  CAMP"}`
-- `inspect.layers.1.children.1`: `{"kind":"Type","text":"CEDAR RIDGE TRAIL CLUB"}`
-- `inspect.layers.1.children.5`: `{"kind":"Ellipse","stroke":"#e9c46a","strokeOptions":{"dash":{"count":2},"cap":"round"}}`
+- `inspect.layers.1.children.0`: `{"kind":"text","text":"HIKE  ·  CLIMB  ·  CAMP"}`
+- `inspect.layers.1.children.1`: `{"kind":"text","text":"CEDAR RIDGE TRAIL CLUB"}`
+- `inspect.layers.1.children.5`: `{"kind":"path","live":{"kind":"ellipse"},"stroke":{"kind":"solid","color":{"rgb":"#E9C46A"}},"strokeOptions":{"dash":{"count":2},"cap":"round"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,7 +53,8 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     none: true
 - command: paint.setFill
   params:
-    color: "#efe6d2"
+    color:
+      rgb: "#efe6d2"
 - command: shape.ellipse
   params:
     x: 100
@@ -63,7 +64,8 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
   as: outer
 - command: paint.setFill
   params:
-    color: "#1e3a34"
+    color:
+      rgb: "#1e3a34"
 - command: shape.ellipse
   params:
     x: 116
@@ -76,10 +78,11 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     none: true
 - command: paint.setStroke
   params:
-    color: "#e9c46a"
+    color:
+      rgb: "#e9c46a"
 - command: stroke.set
   params:
-    weight: 3
+    strokeWidth: 3
     dash:
       - 10
       - 7
@@ -95,11 +98,12 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
   as: innerRing
 - command: stroke.set
   params:
-    weight: 4
+    strokeWidth: 4
     dash: null
 - command: paint.setStroke
   params:
-    color: "#f4ecd8"
+    color:
+      rgb: "#f4ecd8"
 - command: edit.deselectAll
   params: {}
 - command: paint.setStroke
@@ -114,7 +118,8 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     points: 5
 - command: paint.setFill
   params:
-    color: "#e9c46a"
+    color:
+      rgb: "#e9c46a"
 - command: shape.star
   params:
     cx: 642
@@ -131,15 +136,16 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     path: $topArc.id
     mode: onPath
     text: CEDAR RIDGE TRAIL CLUB
-    size: 42
-    font: Source Sans 3
-    style: Bold
-    color: "#f4ecd8"
+    fontSize: 42
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#f4ecd8"
   as: topText
 - command: text.setStyle
   params:
     id: $topText.id
-    justify: center
+    align: center
     tracking: 80
 - command: path.add
   params:
@@ -150,15 +156,16 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     path: $bottomArc.id
     mode: onPath
     text: HIKE  ·  CLIMB  ·  CAMP
-    size: 30
-    font: Source Sans 3
-    style: Semibold
-    color: "#e9c46a"
+    fontSize: 30
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#e9c46a"
   as: bottomText
 - command: text.setStyle
   params:
     id: $bottomText.id
-    justify: center
+    align: center
     tracking: 160
 - command: layer.new
   params:
@@ -177,12 +184,14 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
   params:
     gradient:
       kind: linear
-      angle: -90
+      angle: 90
       stops:
         - offset: 0
-          color: "#f6bd60"
+          color:
+            rgb: "#f6bd60"
         - offset: 1
-          color: "#f28482"
+          color:
+            rgb: "#f28482"
 - command: shape.ellipse
   params:
     x: 340
@@ -192,35 +201,40 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
   as: sun
 - command: paint.setFill
   params:
-    color: "#fff1c9"
+    color:
+      rgb: "#fff1c9"
 - command: path.add
   params:
     d: M200 470 L300 330 L360 400 L430 300 L530 430 L600 380 L600 600 L200 600 Z
   as: range
 - command: paint.setFill
   params:
-    color: "#84a59d"
+    color:
+      rgb: "#84a59d"
 - command: path.add
   params:
     d: M408 331 L430 300 L452 330 L440 324 L430 336 L420 324 Z M285 351 L300 330 L316 349 L306 345 L300 354 L293 345 Z
   as: snow
 - command: paint.setFill
   params:
-    color: "#f7ede2"
+    color:
+      rgb: "#f7ede2"
 - command: path.add
   params:
     d: M200 600 L200 500 C300 470 380 520 460 500 C520 486 570 470 600 480 L600 600 Z
   as: hill
 - command: paint.setFill
   params:
-    color: "#2a5a50"
+    color:
+      rgb: "#2a5a50"
 - command: path.add
   params:
     d: M290 430 L318 480 L306 480 L330 520 L314 520 L340 560 L296 560 L296 580 L284 580 L284 560 L240 560 L266 520 L250 520 L274 480 L262 480 Z
   as: pine
 - command: paint.setFill
   params:
-    color: "#1e3a34"
+    color:
+      rgb: "#1e3a34"
 - command: object.move
   params:
     dx: 60
@@ -228,7 +242,7 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     copy: true
 - command: object.scale
   params:
-    sx: 75
+    sx: 0.75
     origin:
       - 350
       - 600
@@ -243,7 +257,7 @@ selected with `layer.selectAll` and clipped by its topmost circle in one clip gr
     copy: true
 - command: object.scale
   params:
-    sx: 85
+    sx: 0.85
     origin:
       - 520
       - 600

@@ -12,8 +12,8 @@
   "commands": 65,
   "document": {
     "name": "reading-owl-mascot.kvector",
-    "bytes": 34303,
-    "sha256": "d84c24e47624304539dd2923411a0677a1a8eb0e1275d497fb3946e8752643e1"
+    "bytes": 8801,
+    "sha256": "c813e35c2cc3dd02b5874735e65d71202a69398510258e87268505d5b13f73fd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 76
+  "built_ms": 112
 }

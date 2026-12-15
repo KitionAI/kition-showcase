@@ -12,8 +12,8 @@
   "commands": 73,
   "document": {
     "name": "isometric-corner-bookshop.kvector",
-    "bytes": 25846,
-    "sha256": "6c44aedad9d07e632653d6fd32f17fe6ba4fdae3c4d2d80f42cc73ce45ab64c8"
+    "bytes": 5662,
+    "sha256": "bc6cccea8c383bc603739d3efd1615e6f6eb28ef5acfe6f5d5120112a168f937"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 45
+  "built_ms": 30
 }

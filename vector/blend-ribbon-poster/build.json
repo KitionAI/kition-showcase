@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "blend-ribbon-poster.kvector",
-    "bytes": 43157,
-    "sha256": "5fea9483da16a5092df11a2412efb67aae430d0d19d2f0df54aac32bece07b99"
+    "bytes": 4353,
+    "sha256": "4690a3cb6779ea084e5836d31632a793f1f2b7d7c927fdb36aee0ea41bcc6b30"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 71
+  "built_ms": 13
 }

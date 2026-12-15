@@ -9,10 +9,10 @@ Four original logo marks on a presentation sheet, each built with a different Pa
 
 | | |
 |---|---|
-| Document | [logo-mark-explorations.kvector](logo-mark-explorations.kvector) (32 KB) |
+| Document | [logo-mark-explorations.kvector](logo-mark-explorations.kvector) (7 KB) |
 | Contents | 1 artboard; 3 layers; 35 objects |
 | Features | `vector.object.pathfinder`, `vector.shape.primitives`, `vector.object.transform`, `vector.paint.fill-stroke`, `vector.text.edit` |
-| Built by | `kition-vector`: 79 commands in 49 ms |
+| Built by | `kition-vector`: 79 commands in 59 ms |
 
 ## About
 
@@ -24,11 +24,11 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
 ## Checks
 
 - `inspect.layers`: `{"count":3}`
-- `inspect.layers.0`: `{"name":"Wordmarks","children":{"count":8,"all":{"kind":"Type"}}}`
+- `inspect.layers.0`: `{"name":"Wordmarks","children":{"count":8,"all":{"kind":"text"}}}`
 - `inspect.layers.1`: `{"name":"Marks","children":{"count":9}}`
-- `inspect.layers.1.children.0`: `{"kind":"Group","children":{"count":7,"all":{"kind":"Path"}}}`
-- `inspect.layers.1.children.2`: `{"kind":"Group","children":{"count":1,"any":{"fill":"#6b3d1f"}}}`
-- `inspect.layers.1.children`: `{"any":{"kind":"Path","fill":"Linear gradient"}}`
+- `inspect.layers.1.children.0`: `{"kind":"group","children":{"count":7,"all":{"kind":"path","live":{"exists":false}}}}`
+- `inspect.layers.1.children.2`: `{"kind":"group","children":{"count":1,"any":{"fill":{"kind":"solid","color":{"rgb":"#6B3D1F"}}}}}`
+- `inspect.layers.1.children`: `{"any":{"kind":"path","live":{"exists":false},"fill":{"kind":"gradient","gradient":{"kind":"linear"}}}}`
 - `results.leaf.ids`: `{"count":1}`
 - `results.arc.ids`: `{"count":1}`
 - `results.summit.ids`: `{"count":1}`
@@ -55,7 +55,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     none: true
 - command: paint.setFill
   params:
-    color: "#eceae4"
+    color:
+      rgb: "#eceae4"
 - command: shape.rectangle
   params:
     x: 40
@@ -65,7 +66,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     radius: 20
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.rectangle
   params:
     x: 620
@@ -75,7 +77,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     radius: 20
 - command: paint.setFill
   params:
-    color: "#16213a"
+    color:
+      rgb: "#16213a"
 - command: shape.rectangle
   params:
     x: 40
@@ -85,7 +88,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     radius: 20
 - command: paint.setFill
   params:
-    color: "#f3dfc6"
+    color:
+      rgb: "#f3dfc6"
 - command: shape.rectangle
   params:
     x: 620
@@ -95,29 +99,32 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     radius: 20
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: text.add
   params:
     x: 40
     y: 72
     text: Logo Explorations
-    size: 34
-    font: Source Sans 3
-    style: Bold
-    color: "#1c1c1c"
+    fontSize: 34
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#1c1c1c"
 - command: text.add
   params:
     x: 1160
     y: 72
     text: Round 2  ·  four marks, four Pathfinder ops
-    size: 18
-    font: Inter
-    color: "#7b776c"
+    fontSize: 18
+    fontFamily: Inter
+    color:
+      rgb: "#7b776c"
   as: meta
 - command: text.setStyle
   params:
     id: $meta.id
-    justify: right
+    align: right
 - command: layer.new
   params:
     name: Marks
@@ -148,10 +155,11 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: leaf
 - command: paint.setFill
   params:
-    color: "#2f8f5b"
+    color:
+      rgb: "#2f8f5b"
 - command: object.rotate
   params:
-    angle: 120
+    angle: -120
     origin:
       - 310
       - 262
@@ -159,10 +167,11 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: leaf2
 - command: paint.setFill
   params:
-    color: "#7cc576"
+    color:
+      rgb: "#7cc576"
 - command: object.rotate
   params:
-    angle: 120
+    angle: -120
     origin:
       - 310
       - 262
@@ -170,7 +179,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: leaf3
 - command: paint.setFill
   params:
-    color: "#1f5f45"
+    color:
+      rgb: "#1f5f45"
 - command: shape.ellipse
   params:
     x: 795
@@ -215,9 +225,11 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
       angle: 0
       stops:
         - offset: 0
-          color: "#5b6cff"
+          color:
+            rgb: "#5b6cff"
         - offset: 1
-          color: "#b05cff"
+          color:
+            rgb: "#b05cff"
 - command: shape.ellipse
   params:
     x: 930
@@ -227,7 +239,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: dot
 - command: paint.setFill
   params:
-    color: "#ffb84d"
+    color:
+      rgb: "#ffb84d"
 - command: shape.ellipse
   params:
     x: 210
@@ -237,7 +250,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: disc
 - command: paint.setFill
   params:
-    color: "#f2b84b"
+    color:
+      rgb: "#f2b84b"
 - command: path.add
   params:
     d: M190 770 L300 618 L410 770 Z
@@ -256,7 +270,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: range
 - command: paint.setFill
   params:
-    color: "#6b3d1f"
+    color:
+      rgb: "#6b3d1f"
 - command: select.set
   params:
     ids:
@@ -283,7 +298,8 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: snowcap
 - command: paint.setFill
   params:
-    color: "#fff6e8"
+    color:
+      rgb: "#fff6e8"
 - command: shape.ellipse
   params:
     x: 790
@@ -322,48 +338,56 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
   as: pieces
 - command: paint.setStroke
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     ids:
       - $orbit.ids.0
 - command: stroke.set
   params:
-    weight: 4
+    strokeWidth: 4
     join: round
     ids:
       - $orbit.ids.0
 - command: paint.setFill
   params:
-    color: "#2b2d42"
+    color:
+      rgb: "#2b2d42"
     ids:
       - $pieces.children.0.id
 - command: paint.setFill
   params:
-    color: "#8d6bf2"
+    color:
+      rgb: "#8d6bf2"
     ids:
       - $pieces.children.1.id
 - command: paint.setFill
   params:
-    color: "#ff8a3d"
+    color:
+      rgb: "#ff8a3d"
     ids:
       - $pieces.children.2.id
 - command: paint.setFill
   params:
-    color: "#ff5d73"
+    color:
+      rgb: "#ff5d73"
     ids:
       - $pieces.children.3.id
 - command: paint.setFill
   params:
-    color: "#2fb67c"
+    color:
+      rgb: "#2fb67c"
     ids:
       - $pieces.children.4.id
 - command: paint.setFill
   params:
-    color: "#3d8bfd"
+    color:
+      rgb: "#3d8bfd"
     ids:
       - $pieces.children.5.id
 - command: paint.setFill
   params:
-    color: "#ffc93c"
+    color:
+      rgb: "#ffc93c"
     ids:
       - $pieces.children.6.id
 - command: edit.deselectAll
@@ -379,80 +403,88 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
     x: 310
     y: 400
     text: fernhill
-    size: 44
-    font: Source Sans 3
-    style: Bold
-    color: "#1f5f45"
+    fontSize: 44
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#1f5f45"
   as: w1
 - command: text.add
   params:
     x: 310
     y: 440
     text: COMMUNITY FARM CO-OP  ·  INTERSECT
-    size: 13
-    font: Inter
-    style: Medium
-    color: "#8a8f86"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#8a8f86"
   as: c1
 - command: text.add
   params:
     x: 890
     y: 410
     text: halcyon labs
-    size: 44
-    font: Source Sans 3
-    style: Semibold
-    color: "#ffffff"
+    fontSize: 44
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#ffffff"
   as: w2
 - command: text.add
   params:
     x: 890
     y: 450
     text: RESEARCH STUDIO  ·  EXCLUDE + MINUS FRONT
-    size: 13
-    font: Inter
-    style: Medium
-    color: "#8f9bb8"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#8f9bb8"
   as: c2
 - command: text.add
   params:
     x: 310
     y: 800
     text: SUMMIT RISE
-    size: 40
-    font: Source Sans 3
-    style: Bold
-    color: "#6b3d1f"
+    fontSize: 40
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#6b3d1f"
   as: w3
 - command: text.add
   params:
     x: 310
     y: 838
     text: OUTDOOR OUTFITTERS  ·  UNITE + CROP
-    size: 13
-    font: Inter
-    style: Medium
-    color: "#a07a5a"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#a07a5a"
   as: c3
 - command: text.add
   params:
     x: 890
     y: 800
     text: orbit studio
-    size: 44
-    font: Source Sans 3
-    style: Semibold
-    color: "#232323"
+    fontSize: 44
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#232323"
   as: w4
 - command: text.add
   params:
     x: 890
     y: 838
     text: MOTION DESIGN  ·  DIVIDE
-    size: 13
-    font: Inter
-    style: Medium
-    color: "#8a8a8a"
+    fontSize: 13
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#8a8a8a"
   as: c4
 - command: text.setStyle
   params:
@@ -465,7 +497,7 @@ three overlapping circles into seven pieces, each recoloured through `file.node`
       - $c3.id
       - $w4.id
       - $c4.id
-    justify: center
+    align: center
 - command: text.setStyle
   params:
     ids:

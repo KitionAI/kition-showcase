@@ -9,10 +9,10 @@ A small isometric building whose facades are drawn flat and projected onto the 3
 
 | | |
 |---|---|
-| Document | [isometric-corner-bookshop.kvector](isometric-corner-bookshop.kvector) (25 KB) |
+| Document | [isometric-corner-bookshop.kvector](isometric-corner-bookshop.kvector) (6 KB) |
 | Contents | 1 artboard; 3 layers; 36 objects |
 | Features | `vector.object.transform`, `vector.shape.primitives`, `vector.path.edit`, `vector.object.arrange`, `vector.text.edit` |
-| Built by | `kition-vector`: 73 commands in 45 ms |
+| Built by | `kition-vector`: 73 commands in 30 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ plain paths on the same grid; the trees are flat shapes in front.
 - `inspect.layers`: `{"count":3}`
 - `inspect.layers.0`: `{"name":"Trees","children":{"count":5}}`
 - `inspect.layers.1`: `{"name":"Building","children":{"count":6}}`
-- `inspect.layers.1.children.3`: `{"kind":"Group","children":{"count":2},"bounds":{"x":{"approx":306.8,"tol":0.5},"y":{"approx":110,"tol":0.5},"width":{"approx":433,"tol":0.5},"height":{"approx":250,"tol":0.5}}}`
-- `inspect.layers.1.children.4`: `{"kind":"Group","children":{"count":4},"bounds":{"x":{"approx":566.6,"tol":0.5},"width":{"approx":173.2,"tol":0.5},"height":{"approx":320,"tol":0.5}}}`
-- `inspect.layers.1.children.5`: `{"kind":"Group","children":{"count":9,"any":{"kind":"Type","text":"BOOKS & COFFEE"}},"bounds":{"width":{"approx":259.8,"tol":0.5},"height":{"approx":370,"tol":0.5}}}`
+- `inspect.layers.1.children.3`: `{"kind":"group","children":{"count":2},"frame":{"x":{"approx":323.3,"tol":0.5},"y":{"approx":148.4,"tol":0.5},"width":{"approx":400,"tol":0.5},"height":{"approx":173.2,"tol":0.5},"rotation":{"approx":30,"tol":0.5}}}`
+- `inspect.layers.1.children.4`: `{"kind":"group","children":{"count":4},"frame":{"x":{"approx":498.2,"tol":0.5},"width":{"approx":310,"tol":0.5},"height":{"approx":190.5,"tol":0.5},"rotation":{"approx":-30,"tol":0.5}}}`
+- `inspect.layers.1.children.5`: `{"kind":"group","children":{"count":9,"any":{"kind":"text","text":"BOOKS & COFFEE"}},"frame":{"width":{"approx":410,"tol":0.5},"height":{"approx":190.5,"tol":0.5},"rotation":{"approx":30,"tol":0.5}}}`
 - `inspect.layers.2`: `{"name":"Ground","children":{"count":7}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -53,49 +53,56 @@ plain paths on the same grid; the trees are flat shapes in front.
     none: true
 - command: paint.setFill
   params:
-    color: "#fbf3e6"
+    color:
+      rgb: "#fbf3e6"
 - command: path.add
   params:
     d: M151.2 440 L549.3 670 L549.3 692 L151.2 462 Z
 - command: paint.setFill
   params:
-    color: "#6f9a5b"
+    color:
+      rgb: "#6f9a5b"
 - command: path.add
   params:
     d: M549.3 670 L851 490 L851 512 L549.3 692 Z
 - command: paint.setFill
   params:
-    color: "#557d46"
+    color:
+      rgb: "#557d46"
 - command: path.add
   params:
     d: M462.7 260 L851 490 L549.3 670 L151.2 440 Z
   as: lawn
 - command: paint.setFill
   params:
-    color: "#9cc581"
+    color:
+      rgb: "#9cc581"
 - command: path.add
   params:
     d: M436.7 505 L471.4 525 L384.8 575 L350.1 555 Z
   as: walk
 - command: paint.setFill
   params:
-    color: "#efe2c8"
+    color:
+      rgb: "#efe2c8"
 - command: text.add
   params:
     x: 60
     y: 668
     text: Corner Bookshop
-    size: 40
-    font: Source Serif 4
-    color: "#3d405b"
+    fontSize: 40
+    fontFamily: Source Serif 4
+    color:
+      rgb: "#3d405b"
 - command: text.add
   params:
     x: 60
     y: 702
     text: Isometric study  ·  30° projection
-    size: 17
-    font: Inter
-    color: "#8c8577"
+    fontSize: 17
+    fontFamily: Inter
+    color:
+      rgb: "#8c8577"
 - command: layer.new
   params:
     name: Building
@@ -111,7 +118,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: lf
 - command: paint.setFill
   params:
-    color: "#e07a5f"
+    color:
+      rgb: "#e07a5f"
 - command: shape.rectangle
   params:
     x: 20
@@ -121,7 +129,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: lf1
 - command: paint.setFill
   params:
-    color: "#3d405b"
+    color:
+      rgb: "#3d405b"
 - command: shape.rectangle
   params:
     x: 20
@@ -131,7 +140,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: lf2
 - command: paint.setFill
   params:
-    color: "#cfe8ef"
+    color:
+      rgb: "#cfe8ef"
 - command: shape.rectangle
   params:
     x: 210
@@ -148,7 +158,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: lf4
 - command: paint.setFill
   params:
-    color: "#3d405b"
+    color:
+      rgb: "#3d405b"
 - command: shape.rectangle
   params:
     x: 30
@@ -158,7 +169,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: lf5
 - command: paint.setFill
   params:
-    color: "#f2cc8f"
+    color:
+      rgb: "#f2cc8f"
 - command: shape.rectangle
   params:
     x: 125
@@ -178,15 +190,16 @@ plain paths on the same grid; the trees are flat shapes in front.
     x: 150
     y: 96
     text: BOOKS & COFFEE
-    size: 19
-    font: Inter
-    style: SemiBold
-    color: "#fbf3e6"
+    fontSize: 19
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#fbf3e6"
   as: sign
 - command: text.setStyle
   params:
     id: $sign.id
-    justify: center
+    align: center
     tracking: 160
 - command: select.set
   params:
@@ -223,7 +236,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: rf
 - command: paint.setFill
   params:
-    color: "#b85c47"
+    color:
+      rgb: "#b85c47"
 - command: shape.rectangle
   params:
     x: 30
@@ -233,7 +247,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: rf1
 - command: paint.setFill
   params:
-    color: "#d9a86c"
+    color:
+      rgb: "#d9a86c"
 - command: shape.rectangle
   params:
     x: 120
@@ -250,7 +265,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: rf3
 - command: paint.setFill
   params:
-    color: "#93b7c0"
+    color:
+      rgb: "#93b7c0"
 - command: select.set
   params:
     ids:
@@ -281,7 +297,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: tf
 - command: paint.setFill
   params:
-    color: "#f2e2c4"
+    color:
+      rgb: "#f2e2c4"
 - command: shape.rectangle
   params:
     x: 12
@@ -291,7 +308,8 @@ plain paths on the same grid; the trees are flat shapes in front.
   as: tf1
 - command: paint.setFill
   params:
-    color: "#e3cfa8"
+    color:
+      rgb: "#e3cfa8"
 - command: select.set
   params:
     ids:
@@ -316,19 +334,22 @@ plain paths on the same grid; the trees are flat shapes in front.
     d: M566.6 220 L618.6 250 L618.6 290 L566.6 260 Z
 - command: paint.setFill
   params:
-    color: "#9aa3b5"
+    color:
+      rgb: "#9aa3b5"
 - command: path.add
   params:
     d: M618.6 250 L670.5 220 L670.5 260 L618.6 290 Z
 - command: paint.setFill
   params:
-    color: "#737c8f"
+    color:
+      rgb: "#737c8f"
 - command: path.add
   params:
     d: M618.6 190 L670.5 220 L618.6 250 L566.6 220 Z
 - command: paint.setFill
   params:
-    color: "#c5ccd9"
+    color:
+      rgb: "#c5ccd9"
 - command: layer.new
   params:
     name: Trees
@@ -344,7 +365,8 @@ plain paths on the same grid; the trees are flat shapes in front.
     radius: 4
 - command: paint.setFill
   params:
-    color: "#7a5136"
+    color:
+      rgb: "#7a5136"
 - command: shape.ellipse
   params:
     x: 734
@@ -353,7 +375,8 @@ plain paths on the same grid; the trees are flat shapes in front.
     height: 80
 - command: paint.setFill
   params:
-    color: "#4f8a3f"
+    color:
+      rgb: "#4f8a3f"
 - command: shape.ellipse
   params:
     x: 722
@@ -362,7 +385,8 @@ plain paths on the same grid; the trees are flat shapes in front.
     height: 56
 - command: paint.setFill
   params:
-    color: "#5f9e4c"
+    color:
+      rgb: "#5f9e4c"
 - command: shape.rectangle
   params:
     x: 214
@@ -372,7 +396,8 @@ plain paths on the same grid; the trees are flat shapes in front.
     radius: 4
 - command: paint.setFill
   params:
-    color: "#7a5136"
+    color:
+      rgb: "#7a5136"
 - command: shape.ellipse
   params:
     x: 184
@@ -381,7 +406,8 @@ plain paths on the same grid; the trees are flat shapes in front.
     height: 72
 - command: paint.setFill
   params:
-    color: "#5f9e4c"
+    color:
+      rgb: "#5f9e4c"
 - command: edit.deselectAll
   params: {}
 ```

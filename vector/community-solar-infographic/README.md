@@ -9,10 +9,10 @@ A half-year report infographic with live column and pie graphs restyled in the b
 
 | | |
 |---|---|
-| Document | [community-solar-infographic.kvector](community-solar-infographic.kvector) (50 KB) |
+| Document | [community-solar-infographic.kvector](community-solar-infographic.kvector) (8 KB) |
 | Contents | 1 artboard; 3 layers; 80 objects |
 | Features | `vector.graph.data`, `vector.paint.fill-stroke`, `vector.select.object`, `vector.shape.primitives`, `vector.text.edit`, `vector.object.transform` |
-| Built by | `kition-vector`: 81 commands in 121 ms |
+| Built by | `kition-vector`: 81 commands in 135 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
 ## Checks
 
 - `inspect.layers`: `{"count":3}`
-- `inspect.layers.0`: `{"name":"Text","children":{"count":16,"all":{"kind":"Type"}}}`
-- `inspect.layers.1`: `{"name":"Charts","children":{"count":2,"all":{"kind":"Group"}}}`
+- `inspect.layers.0`: `{"name":"Text","children":{"count":16,"all":{"kind":"text"}}}`
+- `inspect.layers.1`: `{"name":"Charts","children":{"count":2,"all":{"kind":"group"}}}`
 - `inspect.layers.1.children.0`: `{"name":"Pie Graph","children":{"count":4}}`
-- `inspect.layers.1.children.0.children.3`: `{"name":"Homes","children":{"all":{"fill":"#1f4d3a"}}}`
+- `inspect.layers.1.children.0.children.3`: `{"name":"Homes","children":{"all":{"fill":{"kind":"solid","color":{"rgb":"#1F4D3A"}}}}}`
 - `inspect.layers.1.children.1`: `{"name":"Column Graph"}`
-- `inspect.layers.1.children.1.children.0`: `{"name":"MWh","children":{"count":6,"all":{"fill":"#f2a33a"}}}`
+- `inspect.layers.1.children.1.children.0`: `{"name":"MWh","children":{"count":6,"all":{"fill":{"kind":"solid","color":{"rgb":"#F2A33A"}}}}}`
 - `inspect.layers.2`: `{"name":"Layout"}`
 - `results.columnParts.children`: `{"count":2}`
 - `results.pieParts.children`: `{"count":4}`
@@ -47,7 +47,7 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     name: Charts
 - command: graph.add
   params:
-    type: column
+    kind: column
     x: 110
     y: 450
     width: 560
@@ -73,7 +73,7 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   params:
     id: $columns.id
     legend: false
-    columnWidth: 58
+    columnWidth: 0.58
     tickLength: full
     ticks: 5
     axisMin: 0
@@ -88,15 +88,17 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   params:
     ids:
       - $columnParts.children.0.id
-    color: "#f2a33a"
+    color:
+      rgb: "#f2a33a"
 - command: paint.setStroke
   params:
     ids:
       - $columnParts.children.1.id
-    color: "#dfe5df"
+    color:
+      rgb: "#dfe5df"
 - command: graph.add
   params:
-    type: pie
+    kind: pie
     x: 790
     y: 455
     width: 300
@@ -128,9 +130,10 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   params: {}
 - command: text.setStyle
   params:
-    font: Inter
-    size: 15
-    fill: "#6b7d72"
+    fontFamily: Inter
+    fontSize: 15
+    fill:
+      rgb: "#6b7d72"
 - command: paint.setStroke
   params:
     none: true
@@ -140,32 +143,37 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   params:
     ids:
       - $pieParts.children.3.id
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: paint.setFill
   params:
     ids:
       - $pieParts.children.2.id
-    color: "#4f9a6b"
+    color:
+      rgb: "#4f9a6b"
 - command: paint.setFill
   params:
     ids:
       - $pieParts.children.1.id
-    color: "#9fd0a8"
+    color:
+      rgb: "#9fd0a8"
 - command: paint.setFill
   params:
     ids:
       - $pieParts.children.0.id
-    color: "#f2a33a"
+    color:
+      rgb: "#f2a33a"
 - command: paint.setStroke
   params:
     ids:
       - $pie.id
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: stroke.set
   params:
     ids:
       - $pie.id
-    weight: 3
+    strokeWidth: 3
 - command: layer.new
   params:
     name: Layout
@@ -174,7 +182,7 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   params:
     ids:
       - $layout.id
-    target: 1
+    to: 1
     place: below
 - command: layer.setCurrent
   params:
@@ -192,7 +200,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     none: true
 - command: paint.setFill
   params:
-    color: "#f3f1ea"
+    color:
+      rgb: "#f3f1ea"
 - command: shape.rectangle
   params:
     x: 0
@@ -201,7 +210,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     height: 170
 - command: paint.setFill
   params:
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: shape.rectangle
   params:
     x: 60
@@ -211,7 +221,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     radius: 16
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.rectangle
   params:
     x: 435
@@ -249,7 +260,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   as: sun
 - command: paint.setFill
   params:
-    color: "#f2c14e"
+    color:
+      rgb: "#f2c14e"
 - command: shape.line
   params:
     x1: 1095
@@ -259,14 +271,15 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
   as: ray
 - command: paint.setStroke
   params:
-    color: "#f2c14e"
+    color:
+      rgb: "#f2c14e"
 - command: stroke.set
   params:
-    weight: 6
+    strokeWidth: 6
     cap: round
 - command: object.rotate
   params:
-    angle: 30
+    angle: -30
     origin:
       - 1095
       - 85
@@ -305,7 +318,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     radius: 3
 - command: paint.setFill
   params:
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: shape.rectangle
   params:
     x: 960
@@ -315,7 +329,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     radius: 3
 - command: paint.setFill
   params:
-    color: "#4f9a6b"
+    color:
+      rgb: "#4f9a6b"
 - command: shape.rectangle
   params:
     x: 790
@@ -325,7 +340,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     radius: 3
 - command: paint.setFill
   params:
-    color: "#9fd0a8"
+    color:
+      rgb: "#9fd0a8"
 - command: shape.rectangle
   params:
     x: 960
@@ -335,7 +351,8 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     radius: 3
 - command: paint.setFill
   params:
-    color: "#f2a33a"
+    color:
+      rgb: "#f2a33a"
 - command: layer.new
   params:
     name: Text
@@ -348,140 +365,156 @@ redrawn as chips with percentages. The header sun's rays are one line rotated wi
     x: 60
     y: 92
     text: Riverside Community Solar
-    size: 48
-    font: Source Sans 3
-    style: Bold
-    color: "#ffffff"
+    fontSize: 48
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#ffffff"
 - command: text.add
   params:
     x: 60
     y: 132
     text: First-half report  ·  January – June 2026
-    size: 20
-    font: Inter
-    color: "#bfdccb"
+    fontSize: 20
+    fontFamily: Inter
+    color:
+      rgb: "#bfdccb"
 - command: text.add
   params:
     x: 90
     y: 272
     text: 176 MWh
-    size: 50
-    font: Source Sans 3
-    style: Bold
-    color: "#e08a1e"
+    fontSize: 50
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#e08a1e"
 - command: text.add
   params:
     x: 90
     y: 306
     text: generated by 1 240 rooftop panels
-    size: 16
-    font: Inter
-    color: "#6b7d72"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#6b7d72"
 - command: text.add
   params:
     x: 465
     y: 272
     text: "312"
-    size: 50
-    font: Source Sans 3
-    style: Bold
-    color: "#1f4d3a"
+    fontSize: 50
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#1f4d3a"
 - command: text.add
   params:
     x: 465
     y: 306
     text: homes supplied every month
-    size: 16
-    font: Inter
-    color: "#6b7d72"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#6b7d72"
 - command: text.add
   params:
     x: 840
     y: 272
     text: 94 tonnes
-    size: 50
-    font: Source Sans 3
-    style: Bold
-    color: "#4f9a6b"
+    fontSize: 50
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#4f9a6b"
 - command: text.add
   params:
     x: 840
     y: 306
     text: of CO₂ emissions avoided
-    size: 16
-    font: Inter
-    color: "#6b7d72"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#6b7d72"
 - command: text.add
   params:
     x: 90
     y: 408
     text: Monthly generation
-    size: 22
-    font: Source Sans 3
-    style: Semibold
-    color: "#1f2f27"
+    fontSize: 22
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#1f2f27"
 - command: text.add
   params:
     x: 690
     y: 408
     text: MWh
-    size: 15
-    font: Inter
-    color: "#8d9b92"
+    fontSize: 15
+    fontFamily: Inter
+    color:
+      rgb: "#8d9b92"
   as: unit
 - command: text.setStyle
   params:
     id: $unit.id
-    justify: right
+    align: right
 - command: text.add
   params:
     x: 780
     y: 408
     text: Where the power went
-    size: 22
-    font: Source Sans 3
-    style: Semibold
-    color: "#1f2f27"
+    fontSize: 22
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#1f2f27"
 - command: text.add
   params:
     x: 812
     y: 772
     text: Homes 48 %
-    size: 15
-    font: Inter
-    color: "#33433a"
+    fontSize: 15
+    fontFamily: Inter
+    color:
+      rgb: "#33433a"
 - command: text.add
   params:
     x: 982
     y: 772
     text: School 22 %
-    size: 15
-    font: Inter
-    color: "#33433a"
+    fontSize: 15
+    fontFamily: Inter
+    color:
+      rgb: "#33433a"
 - command: text.add
   params:
     x: 812
     y: 802
     text: Library 10 %
-    size: 15
-    font: Inter
-    color: "#33433a"
+    fontSize: 15
+    fontFamily: Inter
+    color:
+      rgb: "#33433a"
 - command: text.add
   params:
     x: 982
     y: 802
     text: Grid export 20 %
-    size: 15
-    font: Inter
-    color: "#33433a"
+    fontSize: 15
+    fontFamily: Inter
+    color:
+      rgb: "#33433a"
 - command: text.add
   params:
     x: 60
     y: 868
     text: Metered at the Riverside substation. Illustrative figures for a fictional co-operative.
-    size: 14
-    font: Inter
-    color: "#8d9b92"
+    fontSize: 14
+    fontFamily: Inter
+    color:
+      rgb: "#8d9b92"
 - command: edit.deselectAll
   params: {}
 - command: text.fonts

@@ -12,8 +12,8 @@
   "commands": 54,
   "document": {
     "name": "alpine-lake-sunrise.kvector",
-    "bytes": 98874,
-    "sha256": "51271703d020171ae6af76525232a9e8ef284e24dd75de5b82e6bd804cd92bee"
+    "bytes": 5299,
+    "sha256": "1a9b0b59bc5146fb7398557332520e60f44a143123b6fb100c86f165020f79da"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 67
+  "built_ms": 116
 }

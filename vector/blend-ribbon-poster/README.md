@@ -9,14 +9,14 @@ A design-meetup poster whose flowing ribbon is a 48-step blend between two strok
 
 | | |
 |---|---|
-| Document | [blend-ribbon-poster.kvector](blend-ribbon-poster.kvector) (42 KB) |
+| Document | [blend-ribbon-poster.kvector](blend-ribbon-poster.kvector) (4 KB) |
 | Contents | 1 artboard; 3 layers; 13 objects |
 | Features | `vector.object.blend`, `vector.paint.stroke`, `vector.path.edit`, `vector.text.edit`, `vector.shape.primitives` |
-| Built by | `kition-vector`: 33 commands in 71 ms |
+| Built by | `kition-vector`: 33 commands in 13 ms |
 
 ## About
 
-Only two paths are drawn: a coral curve and a violet curve, 2.5 pt strokes with no fill.
+Only two paths are drawn: a coral curve and a violet curve, 2.5 px strokes with no fill.
 `object.blend.make {steps: 46}` fills the space between them with intermediate curves whose
 shape and colour step evenly, and the blend stays live — `object.blend.info` reports its two key
 objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
@@ -24,9 +24,9 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
 ## Checks
 
 - `inspect.layers`: `{"count":3}`
-- `inspect.layers.0`: `{"name":"Type","children":{"count":6,"any":{"kind":"Type","text":"Blend Night"}}}`
+- `inspect.layers.0`: `{"name":"Type","children":{"count":6,"any":{"kind":"text","text":"Blend Night"}}}`
 - `inspect.layers.1`: `{"name":"Ribbon","children":{"count":1}}`
-- `inspect.layers.1.children.0`: `{"kind":"Blend","children":{"count":2}}`
+- `inspect.layers.1.children.0`: `{"kind":"blend","children":{"count":2}}`
 - `results.blendInfo`: `{"target":"blend","spacing":"steps","steps":46,"keys":{"count":2}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -50,7 +50,8 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     none: true
 - command: paint.setFill
   params:
-    color: "#14122b"
+    color:
+      rgb: "#14122b"
 - command: layer.new
   params:
     name: Ribbon
@@ -66,17 +67,19 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     none: true
 - command: paint.setStroke
   params:
-    color: "#ff6b6b"
+    color:
+      rgb: "#ff6b6b"
 - command: stroke.set
   params:
-    weight: 2.5
+    strokeWidth: 2.5
 - command: path.add
   params:
     d: M-40 760 C200 540 300 860 520 640 C660 500 760 560 860 470
   as: curveB
 - command: paint.setStroke
   params:
-    color: "#7b5cff"
+    color:
+      rgb: "#7b5cff"
 - command: object.blend.make
   params:
     ids:
@@ -100,10 +103,11 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     x: 60
     y: 140
     text: LINE & FORM
-    size: 26
-    font: Inter
-    style: SemiBold
-    color: "#ff9f9f"
+    fontSize: 26
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#ff9f9f"
   as: kicker
 - command: text.setStyle
   params:
@@ -114,10 +118,11 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     x: 56
     y: 900
     text: Blend Night
-    size: 104
-    font: Source Sans 3
-    style: Bold
-    color: "#ffffff"
+    fontSize: 104
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#ffffff"
   as: headline
 - command: text.setStyle
   params:
@@ -128,9 +133,10 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     x: 60
     y: 960
     text: A meetup for people who draw with code and curves
-    size: 24
-    font: Inter
-    color: "#c9c3ff"
+    fontSize: 24
+    fontFamily: Inter
+    color:
+      rgb: "#c9c3ff"
 - command: shape.line
   params:
     x1: 60
@@ -142,10 +148,11 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     none: true
 - command: paint.setStroke
   params:
-    color: "#3a3566"
+    color:
+      rgb: "#3a3566"
 - command: stroke.set
   params:
-    weight: 1.5
+    strokeWidth: 1.5
 - command: edit.deselectAll
   params: {}
 - command: paint.setStroke
@@ -156,10 +163,11 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     x: 60
     y: 1044
     text: THU 19 NOV  ·  19:00
-    size: 20
-    font: Inter
-    style: SemiBold
-    color: "#ffffff"
+    fontSize: 20
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#ffffff"
   as: date
 - command: text.setStyle
   params:
@@ -170,14 +178,15 @@ objects and spacing. Headline in Source Sans 3 Bold, details in Inter.
     x: 740
     y: 1044
     text: The Foundry Loft
-    size: 20
-    font: Inter
-    color: "#c9c3ff"
+    fontSize: 20
+    fontFamily: Inter
+    color:
+      rgb: "#c9c3ff"
   as: venue
 - command: text.setStyle
   params:
     id: $venue.id
-    justify: right
+    align: right
 - command: edit.deselectAll
   params: {}
 ```

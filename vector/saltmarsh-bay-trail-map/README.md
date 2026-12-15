@@ -9,16 +9,16 @@ An illustrated walking map — curvature-tool coastline and parks, roads with tw
 
 | | |
 |---|---|
-| Document | [saltmarsh-bay-trail-map.kvector](saltmarsh-bay-trail-map.kvector) (106 KB) |
+| Document | [saltmarsh-bay-trail-map.kvector](saltmarsh-bay-trail-map.kvector) (6 KB) |
 | Contents | 1 artboard; 4 layers; 37 objects |
 | Features | `vector.symbol.manage`, `vector.paint.appearance`, `vector.paint.stroke`, `vector.path.edit`, `vector.shape.primitives`, `vector.text.edit` |
-| Built by | `kition-vector`: 80 commands in 78 ms |
+| Built by | `kition-vector`: 80 commands in 130 ms |
 
 ## About
 
 Coastline, meadow, wood, pond and island are closed `path.curvature` shapes, the river an open
 one with a taper-start width profile. Each road is one path with two strokes in its appearance —
-a 16 pt sand casing and a 10 pt white core added with `appearance.addStroke` — copied to the
+a 16 px sand casing and a 10 px white core added with `appearance.addStroke` — copied to the
 second road and the legend with `appearance.copyFrom`. The trail is a dotted round-capped stroke
 ending in an arrowhead, and the five pins are instances of one "Map Pin" symbol (a united circle
 and point with a white dot).
@@ -28,11 +28,11 @@ and point with a white dot).
 - `inspect.layers`: `{"count":4}`
 - `inspect.layers.0`: `{"name":"Labels","children":{"count":16}}`
 - `inspect.layers.1`: `{"name":"Places","children":{"count":7}}`
-- `inspect.layers.1.children`: `{"any":{"kind":"Symbol"}}`
+- `inspect.layers.1.children`: `{"any":{"kind":"symbolInstance"}}`
 - `inspect.layers.2`: `{"name":"Roads","children":{"count":3}}`
-- `inspect.layers.2.children.0`: `{"kind":"Path","stroke":"#e4572e","strokeOptions":{"cap":"round","endArrow":"TriangleOpen","dash":{"count":2}}}`
+- `inspect.layers.2.children.0`: `{"kind":"path","live":{"exists":false},"stroke":{"kind":"solid","color":{"rgb":"#E4572E"}},"strokeOptions":{"cap":"round","endArrow":"triangleOpen","dash":{"count":2}}}`
 - `inspect.layers.3`: `{"name":"Terrain","children":{"count":7}}`
-- `inspect.layers.3.children.0`: `{"kind":"Path","stroke":"#9fd3e6","strokeOptions":{"profile":"taperStart"}}`
+- `inspect.layers.3.children.0`: `{"kind":"path","live":{"exists":false},"stroke":{"kind":"solid","color":{"rgb":"#9FD3E6"}},"strokeOptions":{"profile":"taperStart"}}`
 - `results.symbols.symbols`: `{"count":1,"all":{"name":"Map Pin","instances":5}}`
 - `results.pinShape.ids`: `{"count":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -57,14 +57,16 @@ and point with a white dot).
     none: true
 - command: paint.setFill
   params:
-    color: "#9fd3e6"
+    color:
+      rgb: "#9fd3e6"
 - command: path.add
   params:
     d: M0 0 L1200 0 L1200 360 C1120 410 1050 390 1005 465 C960 540 1010 615 930 665 C850 712 760 690 690 760 C655 795 645 850 645 850 L0 850 Z
   as: land
 - command: paint.setFill
   params:
-    color: "#f3ecd6"
+    color:
+      rgb: "#f3ecd6"
 - command: path.curvature
   params:
     closed: true
@@ -99,7 +101,8 @@ and point with a white dot).
   as: meadow
 - command: paint.setFill
   params:
-    color: "#c7e3ab"
+    color:
+      rgb: "#c7e3ab"
 - command: path.curvature
   params:
     closed: true
@@ -117,7 +120,8 @@ and point with a white dot).
   as: wood
 - command: paint.setFill
   params:
-    color: "#a9d38f"
+    color:
+      rgb: "#a9d38f"
 - command: path.curvature
   params:
     closed: true
@@ -135,7 +139,8 @@ and point with a white dot).
   as: lake
 - command: paint.setFill
   params:
-    color: "#9fd3e6"
+    color:
+      rgb: "#9fd3e6"
 - command: path.curvature
   params:
     points:
@@ -155,10 +160,11 @@ and point with a white dot).
     none: true
 - command: paint.setStroke
   params:
-    color: "#9fd3e6"
+    color:
+      rgb: "#9fd3e6"
 - command: stroke.set
   params:
-    weight: 16
+    strokeWidth: 16
     cap: round
     profile: taperStart
 - command: layer.new
@@ -176,10 +182,11 @@ and point with a white dot).
     none: true
 - command: paint.setStroke
   params:
-    color: "#d8ccb0"
+    color:
+      rgb: "#d8ccb0"
 - command: stroke.set
   params:
-    weight: 16
+    strokeWidth: 16
     cap: butt
     profile: uniform
 - command: appearance.addStroke
@@ -187,8 +194,9 @@ and point with a white dot).
 - command: appearance.setItem
   params:
     index: 2
-    color: "#ffffff"
-    weight: 10
+    color:
+      rgb: "#ffffff"
+    width: 10
 - command: path.add
   params:
     d: M485 0 C470 190 530 300 505 425 C480 560 420 700 445 850
@@ -221,15 +229,16 @@ and point with a white dot).
     none: true
 - command: paint.setStroke
   params:
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: stroke.set
   params:
-    weight: 6
+    strokeWidth: 6
     cap: round
     dash:
       - 0
       - 14
-    endArrow: TriangleOpen
+    endArrow: triangleOpen
 - command: layer.new
   params:
     name: Places
@@ -247,7 +256,8 @@ and point with a white dot).
   params: {}
 - command: paint.setFill
   params:
-    color: "#2d3a6b"
+    color:
+      rgb: "#2d3a6b"
 - command: paint.setStroke
   params:
     none: true
@@ -272,7 +282,8 @@ and point with a white dot).
   as: pinDot
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: select.set
   params:
     ids:
@@ -317,21 +328,23 @@ and point with a white dot).
   as: compass
 - command: paint.setFill
   params:
-    color: "#2d3a6b"
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 1110
     y: 58
     text: N
-    size: 22
-    font: Source Sans 3
-    style: Bold
-    color: "#2d3a6b"
+    fontSize: 22
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#2d3a6b"
   as: north
 - command: text.setStyle
   params:
     id: $north.id
-    justify: center
+    align: center
 - command: layer.new
   params:
     name: Labels
@@ -347,97 +360,108 @@ and point with a white dot).
     radius: 14
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: text.add
   params:
     x: 64
     y: 86
     text: Saltmarsh Bay Walks
-    size: 34
-    font: Source Serif 4
-    color: "#2d3a6b"
+    fontSize: 34
+    fontFamily: Source Serif 4
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 64
     y: 116
     text: Lighthouse Loop  ·  6.4 km  ·  about 2 hours
-    size: 16
-    font: Inter
-    color: "#7b7466"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#7b7466"
 - command: text.add
   params:
     x: 324
     y: 236
     text: Visitor Centre
-    size: 16
-    font: Inter
-    style: SemiBold
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 674
     y: 222
     text: Heron Pond
-    size: 16
-    font: Inter
-    style: SemiBold
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 529
     y: 417
     text: Harbour Café
-    size: 16
-    font: Inter
-    style: SemiBold
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 324
     y: 577
     text: Picnic Glade
-    size: 16
-    font: Inter
-    style: SemiBold
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 760
     y: 590
     text: Old Lighthouse
-    size: 16
-    font: Inter
-    style: SemiBold
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 180
     y: 290
     text: SEA MEADOW
-    size: 14
-    font: Inter
-    style: Medium
-    color: "#6f9a52"
+    fontSize: 14
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#6f9a52"
   as: area1
 - command: text.add
   params:
     x: 210
     y: 640
     text: ALDER WOOD
-    size: 14
-    font: Inter
-    style: Medium
-    color: "#5e8a44"
+    fontSize: 14
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5e8a44"
   as: area2
 - command: text.add
   params:
     x: 975
     y: 540
     text: SALTMARSH BAY
-    size: 17
-    font: Inter
-    style: Medium
-    color: "#4f93ad"
+    fontSize: 17
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#4f93ad"
   as: area3
 - command: text.setStyle
   params:
@@ -455,7 +479,8 @@ and point with a white dot).
     radius: 14
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.line
   params:
     x1: 64
@@ -484,17 +509,19 @@ and point with a white dot).
     x: 136
     y: 766
     text: Walking trail
-    size: 16
-    font: Inter
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#2d3a6b"
 - command: text.add
   params:
     x: 136
     y: 798
     text: Road
-    size: 16
-    font: Inter
-    color: "#2d3a6b"
+    fontSize: 16
+    fontFamily: Inter
+    color:
+      rgb: "#2d3a6b"
 - command: edit.deselectAll
   params: {}
 ```

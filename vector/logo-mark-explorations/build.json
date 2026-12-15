@@ -12,8 +12,8 @@
   "commands": 79,
   "document": {
     "name": "logo-mark-explorations.kvector",
-    "bytes": 33238,
-    "sha256": "c171937c21adaefa5706575f38028a8b7e151b4250aebb76bb37e17e0302d32f"
+    "bytes": 7538,
+    "sha256": "d71819d0f5fa8b0a6d0c4e338cf55b342dba8afcff1f4bb87c4f7ecd05d26549"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 49
+  "built_ms": 59
 }

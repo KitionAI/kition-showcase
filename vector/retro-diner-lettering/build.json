@@ -12,8 +12,8 @@
   "commands": 56,
   "document": {
     "name": "retro-diner-lettering.kvector",
-    "bytes": 54555,
-    "sha256": "6af1b8f88d986b0f68dfeba160a5ddb158f363c2303aa343be80a6d157779847"
+    "bytes": 14894,
+    "sha256": "38a8dde7f499bb07c9b1d616a47e8b0db89aa1834e288dedf70347699b9fcaaa"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 34
+  "built_ms": 185
 }

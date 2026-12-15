@@ -9,15 +9,15 @@ Neon-diner lettering — type outlined to paths, filled with a sunset gradient, 
 
 | | |
 |---|---|
-| Document | [retro-diner-lettering.kvector](retro-diner-lettering.kvector) (53 KB) |
+| Document | [retro-diner-lettering.kvector](retro-diner-lettering.kvector) (15 KB) |
 | Contents | 1 artboard; 2 layers; 36 objects |
 | Features | `vector.type.convert`, `vector.object.path`, `vector.object.envelope`, `vector.paint.fill-stroke`, `vector.effect.live`, `vector.object.pathfinder` |
-| Built by | `kition-vector`: 56 commands in 34 ms |
+| Built by | `kition-vector`: 56 commands in 185 ms |
 
 ## About
 
 MOONLIGHT is set in Source Sans 3 Bold and outlined with Create Outlines; one gradient vector in
-document coordinates runs across every glyph. Offset Path (14 pt, round joins) and Unite make the
+document coordinates runs across every glyph. Offset Path (14 px, round joins) and Unite make the
 dark inner outline, a second offset the cyan rim with a live Outer Glow, and an Arc Upper warp
 envelope bends the three as one group. The neon frame is two stroked rounded rectangles with a
 glow; the moon is a Minus Front crescent.
@@ -26,9 +26,9 @@ glow; the moon is a Minus Front crescent.
 
 - `inspect.layers`: `{"count":2}`
 - `inspect.layers.0`: `{"name":"Lettering","children":{"count":5}}`
-- `inspect.layers.0.children.4`: `{"kind":"Envelope","children":{"count":1,"all":{"kind":"Group"}}}`
-- `inspect.layers.0.children.2`: `{"kind":"Type","text":"DINER"}`
-- `inspect.layers.1`: `{"name":"Backdrop","children":{"count":8,"any":{"kind":"Path","fill":"#ffe66d"}}}`
+- `inspect.layers.0.children.4`: `{"kind":"envelope","children":{"count":1,"all":{"kind":"group"}}}`
+- `inspect.layers.0.children.2`: `{"kind":"text","text":"DINER"}`
+- `inspect.layers.1`: `{"name":"Backdrop","children":{"count":8,"any":{"kind":"path","live":{"exists":false},"fill":{"kind":"solid","color":{"rgb":"#FFE66D"}}}}}`
 - `results.outlined.ids`: `{"count":1}`
 - `results.innerShape.ids`: `{"count":1}`
 - `results.warp.id`: `{"min":1}`
@@ -55,7 +55,8 @@ glow; the moon is a Minus Front crescent.
     none: true
 - command: paint.setFill
   params:
-    color: "#1b1033"
+    color:
+      rgb: "#1b1033"
 - command: shape.rectangle
   params:
     x: 50
@@ -69,17 +70,19 @@ glow; the moon is a Minus Front crescent.
     none: true
 - command: paint.setStroke
   params:
-    color: "#ff4f9a"
+    color:
+      rgb: "#ff4f9a"
 - command: stroke.set
   params:
-    weight: 5
+    strokeWidth: 5
 - command: effect.apply
   params:
     effect: stylize.outerGlow
     params:
-      color: "#ff4f9a"
+      color:
+        rgb: "#ff4f9a"
       blur: 18
-      opacity: 90
+      opacity: 0.9
 - command: shape.rectangle
   params:
     x: 66
@@ -89,10 +92,10 @@ glow; the moon is a Minus Front crescent.
     radius: 28
 - command: stroke.set
   params:
-    weight: 2
+    strokeWidth: 2
 - command: transparency.set
   params:
-    opacity: 50
+    opacity: 0.5
 - command: edit.deselectAll
   params: {}
 - command: paint.setStroke
@@ -107,7 +110,8 @@ glow; the moon is a Minus Front crescent.
   as: moonDisc
 - command: paint.setFill
   params:
-    color: "#ffe66d"
+    color:
+      rgb: "#ffe66d"
 - command: shape.ellipse
   params:
     x: 578
@@ -127,9 +131,10 @@ glow; the moon is a Minus Front crescent.
   params:
     effect: stylize.outerGlow
     params:
-      color: "#ffe66d"
+      color:
+        rgb: "#ffe66d"
       blur: 20
-      opacity: 70
+      opacity: 0.7
 - command: shape.star
   params:
     cx: 470
@@ -139,7 +144,8 @@ glow; the moon is a Minus Front crescent.
     points: 4
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.star
   params:
     cx: 720
@@ -172,15 +178,16 @@ glow; the moon is a Minus Front crescent.
     x: 600
     y: 420
     text: MOONLIGHT
-    size: 150
-    font: Source Sans 3
-    style: Bold
-    color: "#ffffff"
+    fontSize: 150
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#ffffff"
   as: word
 - command: text.setStyle
   params:
     id: $word.id
-    justify: center
+    align: center
     tracking: 20
 - command: select.set
   params:
@@ -203,11 +210,14 @@ glow; the moon is a Minus Front crescent.
         - 422
       stops:
         - offset: 0
-          color: "#fff27a"
+          color:
+            rgb: "#fff27a"
         - offset: 0.5
-          color: "#ff8a3d"
+          color:
+            rgb: "#ff8a3d"
         - offset: 1
-          color: "#ff2f7d"
+          color:
+            rgb: "#ff2f7d"
 - command: select.set
   params:
     ids:
@@ -225,7 +235,8 @@ glow; the moon is a Minus Front crescent.
   as: innerShape
 - command: paint.setFill
   params:
-    color: "#2a0f4f"
+    color:
+      rgb: "#2a0f4f"
 - command: arrange.sendBackward
   params: {}
 - command: object.path.offsetPath
@@ -235,16 +246,18 @@ glow; the moon is a Minus Front crescent.
   as: outer
 - command: paint.setFill
   params:
-    color: "#38e0f0"
+    color:
+      rgb: "#38e0f0"
 - command: arrange.sendBackward
   params: {}
 - command: effect.apply
   params:
     effect: stylize.outerGlow
     params:
-      color: "#38e0f0"
+      color:
+        rgb: "#38e0f0"
       blur: 28
-      opacity: 80
+      opacity: 0.8
 - command: select.set
   params:
     ids:
@@ -257,7 +270,7 @@ glow; the moon is a Minus Front crescent.
 - command: object.envelope.makeWithWarp
   params:
     style: arcUpper
-    bend: 30
+    bend: 0.3
   as: warp
 - command: edit.deselectAll
   params: {}
@@ -271,50 +284,54 @@ glow; the moon is a Minus Front crescent.
   as: pill
 - command: paint.setFill
   params:
-    color: "#ff2f7d"
+    color:
+      rgb: "#ff2f7d"
 - command: text.add
   params:
     x: 612
     y: 532
     text: DINER
-    size: 50
-    font: Source Sans 3
-    style: Bold
-    color: "#fff4e0"
+    fontSize: 50
+    fontFamily: Source Sans 3
+    fontStyle: Bold
+    color:
+      rgb: "#fff4e0"
   as: diner
 - command: text.setStyle
   params:
     id: $diner.id
-    justify: center
+    align: center
     tracking: 600
 - command: text.add
   params:
     x: 600
     y: 640
     text: BURGERS  ·  SHAKES  ·  OPEN ALL NIGHT
-    size: 24
-    font: Inter
-    style: SemiBold
-    color: "#38e0f0"
+    fontSize: 24
+    fontFamily: Inter
+    fontStyle: SemiBold
+    color:
+      rgb: "#38e0f0"
   as: tagline
 - command: text.setStyle
   params:
     id: $tagline.id
-    justify: center
+    align: center
     tracking: 220
 - command: text.add
   params:
     x: 600
     y: 690
     text: Route 9 at the old quarry road
-    size: 18
-    font: Source Serif 4
-    color: "#b9a6d9"
+    fontSize: 18
+    fontFamily: Source Serif 4
+    color:
+      rgb: "#b9a6d9"
   as: address
 - command: text.setStyle
   params:
     id: $address.id
-    justify: center
+    align: center
 - command: edit.deselectAll
   params: {}
 - command: text.fonts

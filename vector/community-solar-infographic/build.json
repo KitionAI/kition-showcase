@@ -12,8 +12,8 @@
   "commands": 81,
   "document": {
     "name": "community-solar-infographic.kvector",
-    "bytes": 51580,
-    "sha256": "1683ef548347c3f1bc7543c5136cb57e4e4ef7eef6c8699ec91ff91cfd05e2e4"
+    "bytes": 8263,
+    "sha256": "599eda778e84bdaf264d9f1af9c3eeb1221f6312a43de7cb317baa7f2f5536eb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 121
+  "built_ms": 135
 }

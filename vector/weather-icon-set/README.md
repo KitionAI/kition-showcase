@@ -9,25 +9,25 @@ Eight duotone weather icons on a 240 px tile grid, their clouds united from circ
 
 | | |
 |---|---|
-| Document | [weather-icon-set.kvector](weather-icon-set.kvector) (41 KB) |
+| Document | [weather-icon-set.kvector](weather-icon-set.kvector) (8 KB) |
 | Contents | 1 artboard; 3 layers; 51 objects |
 | Features | `vector.shape.primitives`, `vector.object.pathfinder`, `vector.paint.stroke`, `vector.object.transform`, `vector.object.arrange`, `vector.text.edit` |
-| Built by | `kition-vector`: 99 commands in 44 ms |
+| Built by | `kition-vector`: 99 commands in 78 ms |
 
 ## About
 
 One cloud is built with Pathfinder Unite from three circles and a rectangle, then copied into
 five icons. The sun's rays are one line rotated with copies around the sun's centre and repeated
 with Transform Again; the crescent is a circle minus a second circle. Every icon shares one
-8 pt navy stroke with round caps and joins, set once as the default paint.
+8 px navy stroke with round caps and joins, set once as the default paint.
 
 ## Checks
 
 - `inspect.layers`: `{"count":3}`
-- `inspect.layers.0`: `{"name":"Labels","children":{"count":8,"all":{"kind":"Type"}}}`
+- `inspect.layers.0`: `{"name":"Labels","children":{"count":8,"all":{"kind":"text"}}}`
 - `inspect.layers.1`: `{"name":"Icons","children":{"count":29}}`
-- `inspect.layers.1.children`: `{"any":{"kind":"Path","fill":"#ffd166","stroke":"None"}}`
-- `inspect.layers.2`: `{"name":"Grid","children":{"count":11,"any":{"kind":"Rounded Rectangle","fill":"#232b4a"}}}`
+- `inspect.layers.1.children`: `{"any":{"kind":"path","live":{"exists":false},"fill":{"kind":"solid","color":{"rgb":"#FFD166"}},"stroke":{"kind":"none"}}}`
+- `inspect.layers.2`: `{"name":"Grid","children":{"count":11,"any":{"kind":"path","live":{"kind":"rectangle"},"anchors":8,"fill":{"kind":"solid","color":{"rgb":"#232B4A"}}}}}`
 - `results.cloud.ids`: `{"count":1}`
 - `results.moon.ids`: `{"count":1}`
 - `results.cloud3.ids`: `{"count":1}`
@@ -55,7 +55,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     none: true
 - command: paint.setFill
   params:
-    color: "#f7f8fb"
+    color:
+      rgb: "#f7f8fb"
 - command: shape.rectangle
   params:
     x: 60
@@ -65,7 +66,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#fff3d1"
+    color:
+      rgb: "#fff3d1"
 - command: shape.rectangle
   params:
     x: 340
@@ -75,7 +77,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#e6effa"
+    color:
+      rgb: "#e6effa"
 - command: shape.rectangle
   params:
     x: 620
@@ -85,7 +88,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#fdeedd"
+    color:
+      rgb: "#fdeedd"
 - command: shape.rectangle
   params:
     x: 900
@@ -95,7 +99,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#dff1f3"
+    color:
+      rgb: "#dff1f3"
 - command: shape.rectangle
   params:
     x: 60
@@ -105,7 +110,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#ece8fb"
+    color:
+      rgb: "#ece8fb"
 - command: shape.rectangle
   params:
     x: 340
@@ -115,7 +121,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#eaf3fb"
+    color:
+      rgb: "#eaf3fb"
 - command: shape.rectangle
   params:
     x: 620
@@ -125,7 +132,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#232b4a"
+    color:
+      rgb: "#232b4a"
 - command: shape.rectangle
   params:
     x: 900
@@ -135,29 +143,32 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     radius: 36
 - command: paint.setFill
   params:
-    color: "#e3f4ea"
+    color:
+      rgb: "#e3f4ea"
 - command: text.add
   params:
     x: 60
     y: 82
     text: Skyline Weather Icons
-    size: 34
-    font: Source Sans 3
-    style: Semibold
-    color: "#1f2a44"
+    fontSize: 34
+    fontFamily: Source Sans 3
+    fontStyle: Semibold
+    color:
+      rgb: "#1f2a44"
 - command: text.add
   params:
     x: 1140
     y: 82
     text: 8 icons  ·  8 pt stroke  ·  240 px grid
-    size: 18
-    font: Inter
-    color: "#7a8399"
+    fontSize: 18
+    fontFamily: Inter
+    color:
+      rgb: "#7a8399"
   as: meta
 - command: text.setStyle
   params:
     id: $meta.id
-    justify: right
+    align: right
 - command: layer.new
   params:
     name: Icons
@@ -166,10 +177,11 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   params: {}
 - command: paint.setStroke
   params:
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
 - command: stroke.set
   params:
-    weight: 8
+    strokeWidth: 8
     cap: round
     join: round
 - command: shape.ellipse
@@ -181,7 +193,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   as: sun
 - command: paint.setFill
   params:
-    color: "#ffb703"
+    color:
+      rgb: "#ffb703"
 - command: shape.line
   params:
     x1: 180
@@ -194,7 +207,7 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     none: true
 - command: object.rotate
   params:
-    angle: 45
+    angle: -45
     origin:
       - 180
       - 240
@@ -220,7 +233,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   as: c1
 - command: paint.setFill
   params:
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: shape.ellipse
   params:
     x: 423
@@ -261,7 +275,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   as: sun2
 - command: paint.setFill
   params:
-    color: "#ffb703"
+    color:
+      rgb: "#ffb703"
 - command: select.set
   params:
     ids:
@@ -295,7 +310,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     none: true
 - command: paint.setStroke
   params:
-    color: "#2a9db0"
+    color:
+      rgb: "#2a9db0"
 - command: shape.line
   params:
     x1: 1024
@@ -312,7 +328,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   params: {}
 - command: paint.setStroke
   params:
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
 - command: select.set
   params:
     ids:
@@ -329,10 +346,11 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   as: bolt
 - command: paint.setFill
   params:
-    color: "#ffb703"
+    color:
+      rgb: "#ffb703"
 - command: stroke.set
   params:
-    weight: 6
+    strokeWidth: 6
 - command: select.set
   params:
     ids:
@@ -351,7 +369,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     height: 14
 - command: paint.setFill
   params:
-    color: "#6b8bd6"
+    color:
+      rgb: "#6b8bd6"
 - command: paint.setStroke
   params:
     none: true
@@ -376,7 +395,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
   as: moonDisc
 - command: paint.setFill
   params:
-    color: "#ffd166"
+    color:
+      rgb: "#ffd166"
 - command: shape.ellipse
   params:
     x: 716
@@ -401,7 +421,8 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     points: 4
 - command: paint.setFill
   params:
-    color: "#ffd166"
+    color:
+      rgb: "#ffd166"
 - command: shape.star
   params:
     cx: 820
@@ -418,10 +439,11 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     none: true
 - command: paint.setStroke
   params:
-    color: "#1f2a44"
+    color:
+      rgb: "#1f2a44"
 - command: stroke.set
   params:
-    weight: 8
+    strokeWidth: 8
     cap: round
     join: round
 - command: path.add
@@ -444,80 +466,88 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
     x: 180
     y: 340
     text: Clear
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l1
 - command: text.add
   params:
     x: 460
     y: 340
     text: Cloudy
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l2
 - command: text.add
   params:
     x: 740
     y: 340
     text: Partly Cloudy
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l3
 - command: text.add
   params:
     x: 1020
     y: 340
     text: Rain
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l4
 - command: text.add
   params:
     x: 180
     y: 620
     text: Thunderstorm
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l5
 - command: text.add
   params:
     x: 460
     y: 620
     text: Snow
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l6
 - command: text.add
   params:
     x: 740
     y: 620
     text: Clear Night
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#c9cfe6"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#c9cfe6"
   as: l7
 - command: text.add
   params:
     x: 1020
     y: 620
     text: Windy
-    size: 18
-    font: Inter
-    style: Medium
-    color: "#5d6680"
+    fontSize: 18
+    fontFamily: Inter
+    fontStyle: Medium
+    color:
+      rgb: "#5d6680"
   as: l8
 - command: text.setStyle
   params:
@@ -530,7 +560,7 @@ with Transform Again; the crescent is a circle minus a second circle. Every icon
       - $l6.id
       - $l7.id
       - $l8.id
-    justify: center
+    align: center
 - command: edit.deselectAll
   params: {}
 - command: text.fonts

@@ -12,8 +12,8 @@
   "commands": 48,
   "document": {
     "name": "trail-club-badge.kvector",
-    "bytes": 20910,
-    "sha256": "e392247aeb498a6079018fbd6f504e7460564ca41730eb3df229d04ec3b379ae"
+    "bytes": 5417,
+    "sha256": "b01c8dcecfacd34b14dbbd7a0deb3fb9e014672f45dafe8777c37f1037e6f471"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 57
+  "built_ms": 26
 }
