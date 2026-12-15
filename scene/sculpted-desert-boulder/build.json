@@ -12,8 +12,8 @@
   "commands": 36,
   "document": {
     "name": "sculpted-desert-boulder.kscene",
-    "bytes": 298873,
-    "sha256": "25bb620b8668b2fc8c293472484f12f39e0bf66c3b5fb4f722a4cc35128fbacc"
+    "bytes": 2080,
+    "sha256": "c1635e8527788ade4b91edb97ca0329865af83203c35ee006034d22ef0e6de3a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "f8fca8b1caa7fce1eb063859b5307c465ea3723908a286f38756e288721f88f0"
+    "sha256": "1b69835dba303ce2fd01d99000a9c8bb84f6ee8675bfe935623c531136cd4c85"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 3639
+  "built_ms": 9085
 }

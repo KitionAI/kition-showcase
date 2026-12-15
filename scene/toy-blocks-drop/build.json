@@ -12,8 +12,8 @@
   "commands": 46,
   "document": {
     "name": "toy-blocks-drop.kscene",
-    "bytes": 10252,
-    "sha256": "db36264ff8a99c3c7b075375266d91395587ccaa410a5655b90b056407fe8919"
+    "bytes": 5014,
+    "sha256": "0b1ce12455dd8f485b1ae74f20ddfbedbd8c71fdab25a8fd38a6e03a921acd94"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       360
     ],
-    "sha256": "49501dcf6ff3d5ac2338f5aea7272ad33e9199d6e28dd54aee4e6d7108511fb3"
+    "sha256": "0cabe50c0911f2ccbccbdcf4d8d45af0dadf4cabaaa7fe80cca25080051edaa6"
   },
   "preview": null,
   "diagnostics": [],

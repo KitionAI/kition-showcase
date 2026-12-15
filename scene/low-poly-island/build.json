@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "low-poly-island.kscene",
-    "bytes": 22286,
-    "sha256": "3952815049837bda493946da2cb65158cf1fb3b976d67e328b54b5ba41372a0c"
+    "bytes": 3668,
+    "sha256": "a820a3b124651d77868eabb665d15cc239b9eafe21fe5d59a616e4a211575a53"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "b21acaaaea1f865ddac5288843be20a5d53cc453070ac0baf711364416ee3ae7"
+    "sha256": "9d3f125130d35c0c769d5162f0fca6dd10ff8688872d761aee1cf1f7216d2436"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 14
+  "built_ms": 18
 }

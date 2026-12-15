@@ -180,7 +180,7 @@ export const KITS = {
     stats: (i) => [`${(i.comp?.duration ?? 0) / 254016000000} s at ${i.comp?.frameRate} fps`, plural(i.info?.layers?.length ?? 0, "layer"), plural((i.info?.layers ?? []).filter((l) => (l.animated ?? []).length).length, "animated layer")].join("; "),
     tagline: "Motion graphics and visual effects: layers, shapes, text animators, keyframes and effects. Saved as .kmotion." },
   scene: { repo: "kition-scene", package: "kition-scene-kit", title: "Scene", extensions: [".kscene"],
-    stats: (i) => { const of = (t) => (i.objects ?? []).filter((o) => o.type === t).length; return [plural(of("mesh"), "mesh", "meshes"), plural(i.materials?.length ?? 0, "material"), plural(of("light"), "light")].join("; "); },
+    stats: (i) => { const of = (t) => (i.objects ?? []).filter((o) => o.kind === t).length; return [plural(of("mesh"), "mesh", "meshes"), plural(i.materials?.length ?? 0, "material"), plural(of("light"), "light")].join("; "); },
     tagline: "3D scenes: primitives, modifiers, sculpting, curves, text, materials, lights and cameras. Saved as .kscene." },
 };
 

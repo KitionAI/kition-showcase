@@ -12,8 +12,8 @@
   "commands": 35,
   "document": {
     "name": "pastel-geometry-still-life.kscene",
-    "bytes": 117327,
-    "sha256": "3ab1052ccd755ad599c65907fe6b2f8f284cd108ed281404b69dd3bbd0fafd0e"
+    "bytes": 2893,
+    "sha256": "e109258525eae9eee0aa4614bf44a290a8c0cb8e40bb13382e2ab4b8ff630fee"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "a4bfe41dcae5d5d1297100750854b2b2a0433bcf624eb4cb3163662d4842fbbc"
+    "sha256": "ed3d8090bd2b4ecb8437935696beaf03feaadb29a69a2ca702e1430472b56775"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 79
+  "built_ms": 488
 }

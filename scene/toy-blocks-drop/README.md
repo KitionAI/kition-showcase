@@ -9,7 +9,7 @@ Three wooden alphabet blocks fall into a stack one after another with squash and
 
 | | |
 |---|---|
-| Document | [toy-blocks-drop.kscene](toy-blocks-drop.kscene) (10 KB) |
+| Document | [toy-blocks-drop.kscene](toy-blocks-drop.kscene) (5 KB) |
 | Contents | 4 meshes; 5 materials; 1 light |
 | Features | `scene.animation.keyframes`, `scene.animation.timeline`, `scene.object.transform`, `scene.curve.text-lattice`, `scene.modifier.basics`, `scene.viewport.rendered` |
 | Built by | `kition-scene`: 46 commands in 5 ms |
@@ -110,19 +110,19 @@ below; the saved file plays the full 60-frame shot.
 - command: modifier.add
   params:
     object: Block A
-    type: bevel
+    kind: bevel
     width: 0.05
     segments: 3
 - command: modifier.add
   params:
     object: Block B
-    type: bevel
+    kind: bevel
     width: 0.05
     segments: 3
 - command: modifier.add
   params:
     object: Block C
-    type: bevel
+    kind: bevel
     width: 0.05
     segments: 3
 - command: material.new
@@ -141,8 +141,8 @@ below; the saved file plays the full 60-frame shot.
 - command: object.addText
   params:
     name: Letter A
-    body: A
-    size: 0.55
+    text: A
+    fontSize: 0.55
     location:
       - -0.45
       - 0
@@ -150,8 +150,8 @@ below; the saved file plays the full 60-frame shot.
 - command: object.addText
   params:
     name: Letter B
-    body: B
-    size: 0.55
+    text: B
+    fontSize: 0.55
     location:
       - 0.45
       - 0.05
@@ -159,8 +159,8 @@ below; the saved file plays the full 60-frame shot.
 - command: object.addText
   params:
     name: Letter C
-    body: C
-    size: 0.55
+    text: C
+    fontSize: 0.55
     location:
       - 0.02
       - 0.02
@@ -297,7 +297,7 @@ below; the saved file plays the full 60-frame shot.
 - command: object.addLight
   params:
     name: Key
-    kind: area
+    lightKind: area
     power: 900
     color: "#fff4e6"
     location:

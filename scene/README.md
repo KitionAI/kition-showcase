@@ -3,9 +3,9 @@
 
 3D scenes: primitives, modifiers, sculpting, curves, text, materials, lights and cameras. Saved as .kscene. Every sample is built from `showcase.yaml` by the kit's own commands and drawn by its own engine (`kition-scene`).
 
-**12 samples** · 5 categories · 16 features of `kition-scene/features.yaml` · [all kits](../README.md)
+**13 samples** · 5 categories · 19 features of `kition-scene/features.yaml` · [all kits](../README.md)
 
-[Abstract & Motion](#abstract--motion) (3) · [Architecture & Interiors](#architecture--interiors) (2) · [Materials & Lighting](#materials--lighting) (2) · [Product Renders](#product-renders) (4) · [Sculpting & Characters](#sculpting--characters) (1)
+[Abstract & Motion](#abstract--motion) (3) · [Architecture & Interiors](#architecture--interiors) (2) · [Materials & Lighting](#materials--lighting) (2) · [Product Renders](#product-renders) (5) · [Sculpting & Characters](#sculpting--characters) (1)
 
 ## Abstract & Motion
 
@@ -107,6 +107,16 @@
 <code>lathe</code> <code>screw-modifier</code> <code>curves</code> <code>array</code> <code>depth-of-field</code>
 </td>
 <td width="33%" valign="top">
+<i>not built yet</i><br>
+<sub>Scene</sub><br>
+<b><a href="flux-recorder/">FLUX Recorder</a></b><br>
+<sub>A twin-reel tape recorder on a dark studio stage, with a 384-frame animation that opens the deck into an exploded view and closes it again.</sub><br>
+
+<code>product-shot</code> <code>animation</code> <code>keyframes</code> <code>exploded-view</code> <code>text</code> <code>depth-of-field</code>
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 <a href="glazed-donut-sprinkles/"><img src="glazed-donut-sprinkles/thumb.png" alt="Glazed Donut with Sprinkles" width="100%"></a><br>
 <sub>Scene</sub><br>
 <b><a href="glazed-donut-sprinkles/">Glazed Donut with Sprinkles</a></b><br>
@@ -114,8 +124,6 @@
 <sub><i>7 meshes; 7 materials; 2 lights</i></sub><br>
 <code>modelling</code> <code>modifiers</code> <code>particles</code> <code>food</code> <code>bisect</code>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <a href="gold-bevel-logo-text/"><img src="gold-bevel-logo-text/thumb.png" alt="Gold Bevel Logo Text" width="100%"></a><br>
 <sub>Scene</sub><br>
@@ -124,7 +132,6 @@
 <sub><i>1 mesh; 2 materials; 3 lights</i></sub><br>
 <code>text</code> <code>bevel</code> <code>metal</code> <code>reflections</code> <code>logo</code>
 </td>
-<td width="33%"></td>
 <td width="33%"></td>
 </tr>
 </table>
@@ -148,4 +155,4 @@
 
 ## Tags
 
-`abstract` 1 · `animation` 1 · `architecture` 1 · `array` 4 · `backdrop` 1 · `bevel` 4 · `bisect` 1 · `ceramics` 1 · `composition` 1 · `curves` 1 · `depth-of-field` 1 · `displace` 2 · `drop` 1 · `emission` 1 · `environment` 1 · `facade` 1 · `flat-shading` 1 · `food` 1 · `glass` 2 · `interior` 1 · `isometric` 1 · `keyframes` 1 · `lathe` 2 · `logo` 1 · `low-poly` 1 · `materials` 1 · `metal` 2 · `modelling` 1 · `modifiers` 2 · `orthographic` 1 · `parenting` 1 · `particles` 1 · `pastel` 1 · `path-tracing` 1 · `product-shot` 1 · `reflections` 1 · `rock` 1 · `screw-modifier` 1 · `sculpting` 1 · `solidify` 1 · `studio-lighting` 2 · `stylised` 1 · `sun-light` 3 · `text` 2 · `three-point-lighting` 1 · `wide-angle` 1
+`abstract` 1 · `animation` 2 · `architecture` 1 · `array` 4 · `backdrop` 1 · `bevel` 4 · `bisect` 1 · `ceramics` 1 · `composition` 1 · `curves` 1 · `depth-of-field` 2 · `displace` 2 · `drop` 1 · `emission` 1 · `environment` 1 · `exploded-view` 1 · `facade` 1 · `flat-shading` 1 · `food` 1 · `glass` 2 · `interior` 1 · `isometric` 1 · `keyframes` 2 · `lathe` 2 · `logo` 1 · `low-poly` 1 · `materials` 1 · `metal` 2 · `modelling` 1 · `modifiers` 2 · `orthographic` 1 · `parenting` 1 · `particles` 1 · `pastel` 1 · `path-tracing` 1 · `product-shot` 2 · `reflections` 1 · `rock` 1 · `screw-modifier` 1 · `sculpting` 1 · `solidify` 1 · `studio-lighting` 2 · `stylised` 1 · `sun-light` 3 · `text` 3 · `three-point-lighting` 1 · `wide-angle` 1

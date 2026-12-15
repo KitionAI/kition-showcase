@@ -9,10 +9,10 @@ The classic first 3D project, a ring donut with pink icing and scattered sprinkl
 
 | | |
 |---|---|
-| Document | [glazed-donut-sprinkles.kscene](glazed-donut-sprinkles.kscene) (139 KB) |
+| Document | [glazed-donut-sprinkles.kscene](glazed-donut-sprinkles.kscene) (3 KB) |
 | Contents | 7 meshes; 7 materials; 2 lights |
 | Features | `scene.mesh.edit`, `scene.modifier.stack`, `scene.particles.hair`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 46 commands in 59 ms |
+| Built by | `kition-scene`: 46 commands in 1225 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 
 ## Checks
 
-- `inspect.objects`: `{"count":10,"any":{"name":"Icing","modifiers":[{"type":"solidify"},{"type":"displace"}]}}`
+- `inspect.objects`: `{"count":10,"any":{"name":"Icing","modifiers":[{"kind":"solidify"},{"kind":"displace"}]}}`
 - `inspect.particles`: `{"count":3,"all":{"kind":"emitter","renderAs":"object","count":70}}`
 - `inspect.materials`: `{"count":7,"any":{"name":"Pink Icing"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -74,7 +74,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: modifier.add
   params:
     object: Plate
-    type: bevel
+    kind: bevel
     width: 0.03
     segments: 3
 - command: material.new
@@ -104,7 +104,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: modifier.add
   params:
     object: Dough
-    type: displace
+    kind: displace
     strength: 0.05
     noiseScale: 0.35
 - command: material.new
@@ -155,13 +155,13 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: modifier.add
   params:
     object: Icing
-    type: solidify
+    kind: solidify
     thickness: 0.03
     offset: 1
 - command: modifier.add
   params:
     object: Icing
-    type: displace
+    kind: displace
     strength: 0.06
     noiseScale: 0.25
 - command: object.shadeSmooth
@@ -282,7 +282,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: object.addLight
   params:
     name: Window
-    kind: area
+    lightKind: area
     power: 900
     color: "#fff3e2"
     location:
@@ -303,7 +303,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: object.addLight
   params:
     name: Bounce
-    kind: area
+    lightKind: area
     power: 200
     color: "#e6eeff"
     location:

@@ -9,10 +9,10 @@ Ivory and ebony chess pieces turned on a lathe stand mid-game on a walnut and ma
 
 | | |
 |---|---|
-| Document | [chess-endgame-study.kscene](chess-endgame-study.kscene) (13 KB) |
+| Document | [chess-endgame-study.kscene](chess-endgame-study.kscene) (4 KB) |
 | Contents | 22 meshes; 5 materials; 2 lights |
 | Features | `scene.curve.text-lattice`, `scene.modifier.basics`, `scene.modifier.stack`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 124 commands in 12 ms |
+| Built by | `kition-scene`: 124 commands in 56 ms |
 
 ## About
 
@@ -25,9 +25,9 @@ with depth of field focused on the white bishop finishes the still life.
 
 ## Checks
 
-- `inspect.objects`: `{"count":25,"any":{"name":"Black Queen","material":{"exists":true},"modifiers":[{"type":"screw","angle":360,"steps":48}]}}`
+- `inspect.objects`: `{"count":25,"any":{"name":"Black Queen","material":{"exists":true},"modifiers":[{"kind":"screw","angle":360,"steps":48}]}}`
 - `inspect.materials`: `{"count":5,"any":{"name":"Ebony"}}`
-- `inspect.objects.0`: `{"name":"Camera","camera":{"depthOfField":true,"lens":45}}`
+- `inspect.objects.0`: `{"name":"Camera","camera":{"dof":{"enabled":true},"lens":45}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -77,7 +77,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Board
-    type: bevel
+    kind: bevel
     width: 0.02
     segments: 2
 - command: material.new
@@ -100,7 +100,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Dark Squares A
-    type: array
+    kind: array
     count: 4
     relativeOffset:
       - 2
@@ -109,7 +109,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Dark Squares A
-    type: array
+    kind: array
     count: 4
     relativeOffset:
       - 0
@@ -130,7 +130,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Dark Squares B
-    type: array
+    kind: array
     count: 4
     relativeOffset:
       - 2
@@ -139,7 +139,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Dark Squares B
-    type: array
+    kind: array
     count: 4
     relativeOffset:
       - 0
@@ -167,7 +167,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White King
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -232,7 +232,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White King
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -255,7 +255,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Rook
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -308,7 +308,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Rook
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -331,7 +331,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Queen
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -396,7 +396,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Queen
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -419,7 +419,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Bishop
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -484,7 +484,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Bishop
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -507,7 +507,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Pawn D4
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -568,7 +568,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Pawn D4
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -591,7 +591,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Pawn E4
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -652,7 +652,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Pawn E4
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -675,7 +675,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Pawn F2
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -736,7 +736,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Pawn F2
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -759,7 +759,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Pawn G2
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -820,7 +820,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Pawn G2
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -843,7 +843,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: White Pawn H3
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -904,7 +904,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: White Pawn H3
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -927,7 +927,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black King
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -992,7 +992,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black King
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1015,7 +1015,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Queen
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1080,7 +1080,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Queen
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1103,7 +1103,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Rook
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1156,7 +1156,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Rook
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1179,7 +1179,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Bishop
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1244,7 +1244,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Bishop
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1267,7 +1267,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Pawn D6
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1328,7 +1328,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Pawn D6
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1351,7 +1351,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Pawn E5
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1412,7 +1412,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Pawn E5
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1435,7 +1435,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Pawn F7
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1496,7 +1496,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Pawn F7
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1519,7 +1519,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Pawn G6
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1580,7 +1580,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Pawn G6
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1603,7 +1603,7 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Black Pawn H7
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -1664,7 +1664,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: modifier.add
   params:
     object: Black Pawn H7
-    type: screw
+    kind: screw
     angle: 360
     steps: 48
     axis: z
@@ -1736,7 +1736,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: object.addLight
   params:
     name: Key
-    kind: area
+    lightKind: area
     power: 900
     color: "#fff1de"
     location:
@@ -1757,7 +1757,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: object.addLight
   params:
     name: Rim
-    kind: area
+    lightKind: area
     power: 700
     color: "#cfe0ff"
     location:
@@ -1798,9 +1798,10 @@ with depth of field focused on the white bishop finishes the still life.
   params:
     object: Camera
     lens: 45
-    depthOfField: true
-    focusObject: White Bishop
-    fStop: 2.8
+    dof:
+      enabled: true
+      focusObject: White Bishop
+      fStop: 2.8
 - command: edit.deselectAll
 - command: view.overlays
   params:

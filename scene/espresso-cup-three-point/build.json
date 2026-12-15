@@ -12,8 +12,8 @@
   "commands": 31,
   "document": {
     "name": "espresso-cup-three-point.kscene",
-    "bytes": 25600,
-    "sha256": "0a0f819d88a9dd310d0453cddc38cf59ee3f626604a9bf167ea065d1f94dbab6"
+    "bytes": 2618,
+    "sha256": "c1f0290939ae605924b6abb4d44562b39544dec0e280d90061833c7887432417"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "a4a6840c51d967e79321a74dd7cb73f1ad70de91f8765491ebbee23f33fe4095"
+    "sha256": "bd0159d9b8d6c029c9ff5b6f202bf1ec03c228e0007970d72ab89404eee8c20c"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 9
+  "built_ms": 179
 }

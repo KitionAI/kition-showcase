@@ -9,10 +9,10 @@ An extruded, bevelled gold wordmark stands on a dark reflective floor, caught by
 
 | | |
 |---|---|
-| Document | [gold-bevel-logo-text.kscene](gold-bevel-logo-text.kscene) (5 KB) |
+| Document | [gold-bevel-logo-text.kscene](gold-bevel-logo-text.kscene) (2 KB) |
 | Contents | 1 mesh; 2 materials; 3 lights |
 | Features | `scene.curve.text-lattice`, `scene.material.basics`, `scene.render.lights-world`, `scene.object.add`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 24 commands in 2 ms |
+| Built by | `kition-scene`: 24 commands in 3 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 
 ## Checks
 
-- `inspect.objects`: `{"count":6,"any":{"name":"Wordmark","type":"text"}}`
+- `inspect.objects`: `{"count":6,"any":{"name":"Wordmark","kind":"text"}}`
 - `inspect.materials`: `{"count":2,"any":{"name":"Polished Gold","metallic":1}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -49,8 +49,8 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 - command: object.addText
   params:
     name: Wordmark
-    body: AURUM
-    size: 1.1
+    text: AURUM
+    fontSize: 1.1
     location:
       - 0
       - 0
@@ -90,7 +90,7 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 - command: object.addLight
   params:
     name: Key
-    kind: area
+    lightKind: area
     power: 900
     color: "#fff2df"
     location:
@@ -111,7 +111,7 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 - command: object.addLight
   params:
     name: Rim
-    kind: area
+    lightKind: area
     power: 1200
     color: "#ff9a4d"
     location:
@@ -132,7 +132,7 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 - command: object.addLight
   params:
     name: Top Fill
-    kind: area
+    lightKind: area
     power: 250
     color: "#dfe8ff"
     location:

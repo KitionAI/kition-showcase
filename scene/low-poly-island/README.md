@@ -9,10 +9,10 @@ A faceted desert island with pine trees, rocks and a lighthouse sits in a turquo
 
 | | |
 |---|---|
-| Document | [low-poly-island.kscene](low-poly-island.kscene) (22 KB) |
+| Document | [low-poly-island.kscene](low-poly-island.kscene) (4 KB) |
 | Contents | 20 meshes; 8 materials; 1 light |
 | Features | `scene.object.add`, `scene.modifier.basics`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 44 commands in 14 ms |
+| Built by | `kition-scene`: 44 commands in 18 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ a sky-blue world light the scene.
 
 ## Checks
 
-- `inspect.objects`: `{"count":22,"any":{"name":"Sand","modifiers":[{"type":"displace"}]}}`
+- `inspect.objects`: `{"count":22,"any":{"name":"Sand","modifiers":[{"kind":"displace"}]}}`
 - `inspect.materials`: `{"count":8}`
 - `inspect.world.strength`: `0.9`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -77,7 +77,7 @@ a sky-blue world light the scene.
 - command: modifier.add
   params:
     object: Sand
-    type: displace
+    kind: displace
     strength: 0.5
     noiseScale: 0.8
 - command: material.new
@@ -101,7 +101,7 @@ a sky-blue world light the scene.
 - command: modifier.add
   params:
     object: Grass
-    type: displace
+    kind: displace
     strength: 0.25
     noiseScale: 1
 - command: material.new
@@ -346,7 +346,7 @@ a sky-blue world light the scene.
 - command: object.addLight
   params:
     name: Sun
-    kind: sun
+    lightKind: sun
     power: 4
     color: "#fff0d6"
     rotation:

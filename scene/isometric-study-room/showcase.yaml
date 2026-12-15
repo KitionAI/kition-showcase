@@ -56,9 +56,9 @@ steps:
   - { command: object.addCube, params: { name: Shelf Frame, size: 1, location: [-1.7, -0.9, 0.9], scale: [0.45, 1.2, 1.8] } }
   - { command: material.assign, params: { material: Walnut, objects: [Shelf Frame] } }
   - { command: object.addCube, params: { name: Books Low, size: 1, location: [-1.6, -1.38, 0.55], scale: [0.32, 0.08, 0.36] } }
-  - { command: modifier.add, params: { object: Books Low, type: array, count: 11, relativeOffset: [0, 1.15, 0] } }
+  - { command: modifier.add, params: { object: Books Low, kind: array, count: 11, relativeOffset: [0, 1.15, 0] } }
   - { command: object.addCube, params: { name: Books High, size: 1, location: [-1.6, -1.38, 1.25], scale: [0.32, 0.09, 0.3] } }
-  - { command: modifier.add, params: { object: Books High, type: array, count: 8, relativeOffset: [0, 1.25, 0] } }
+  - { command: modifier.add, params: { object: Books High, kind: array, count: 8, relativeOffset: [0, 1.25, 0] } }
   - { command: material.new, params: { name: Book Blue, baseColor: "#2f5d8a", roughness: 0.7 } }
   - { command: material.assign, params: { material: Book Blue, objects: [Books Low] } }
   - { command: material.new, params: { name: Book Red, baseColor: "#b5473a", roughness: 0.7 } }
@@ -71,13 +71,13 @@ steps:
   # frame on wall
   - { command: object.addCube, params: { name: Poster, size: 1, location: [0.4, 1.98, 2.0], scale: [0.9, 0.04, 0.65] } }
   - { command: material.new, params: { name: Poster Print, baseColor: "#f3d36b", roughness: 0.6 } }
-  - { command: modifier.add, params: { object: Desk Top, type: bevel, width: 0.02, segments: 2 } }
-  - { command: modifier.add, params: { object: Shelf Frame, type: bevel, width: 0.03, segments: 2 } }
-  - { command: modifier.add, params: { object: Chair Seat, type: bevel, width: 0.04, segments: 3 } }
-  - { command: modifier.add, params: { object: Chair Back, type: bevel, width: 0.025, segments: 3 } }
+  - { command: modifier.add, params: { object: Desk Top, kind: bevel, width: 0.02, segments: 2 } }
+  - { command: modifier.add, params: { object: Shelf Frame, kind: bevel, width: 0.03, segments: 2 } }
+  - { command: modifier.add, params: { object: Chair Seat, kind: bevel, width: 0.04, segments: 3 } }
+  - { command: modifier.add, params: { object: Chair Back, kind: bevel, width: 0.025, segments: 3 } }
   - { command: object.shadeSmooth, params: { objects: [Pot, Lamp Shade, Rug] } }
   # light and camera
-  - { command: object.addLight, params: { name: Sun, kind: sun, power: 4, color: "#fff1dc", location: [8, -2, 12], rotation: [48, 0, 30] } }
+  - { command: object.addLight, params: { name: Sun, lightKind: sun, power: 4, color: "#fff1dc", location: [8, -2, 12], rotation: [48, 0, 30] } }
   - { command: world.set, params: { color: "#efe2d2", strength: 0.7 } }
   - { command: object.transform, params: { objects: [Camera], location: [12, -12, 12.6], rotation: [54.736, 0, 45] } }
   - { command: camera.set, params: { object: Camera, orthographic: true, orthoScale: 8.4 } }
@@ -91,7 +91,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 23, any: { name: Books Low, modifiers: [{ type: array, count: 11 }] } }
+      objects: { count: 23, any: { name: Books Low, modifiers: [{ kind: array, count: 11 }] } }
       objects.0: { name: Camera, camera: { orthographic: true, orthoScale: 8.4 } }
       materials: { count: 13, any: { name: Warm Glow, emissionStrength: 6 } }
 diagnostics: []

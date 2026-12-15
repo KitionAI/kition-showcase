@@ -22,14 +22,14 @@ steps:
   - { command: object.addCube, params: { name: Block A, size: 0.8, location: [-0.45, 0, 0.4], rotation: [0, 0, -8] } }
   - { command: object.addCube, params: { name: Block B, size: 0.8, location: [0.45, 0.05, 0.4], rotation: [0, 0, 6] } }
   - { command: object.addCube, params: { name: Block C, size: 0.8, location: [0.02, 0.02, 1.2], rotation: [0, 0, 14] } }
-  - { command: modifier.add, params: { object: Block A, type: bevel, width: 0.05, segments: 3 } }
-  - { command: modifier.add, params: { object: Block B, type: bevel, width: 0.05, segments: 3 } }
-  - { command: modifier.add, params: { object: Block C, type: bevel, width: 0.05, segments: 3 } }
+  - { command: modifier.add, params: { object: Block A, kind: bevel, width: 0.05, segments: 3 } }
+  - { command: modifier.add, params: { object: Block B, kind: bevel, width: 0.05, segments: 3 } }
+  - { command: modifier.add, params: { object: Block C, kind: bevel, width: 0.05, segments: 3 } }
   - { command: material.new, params: { name: Beech, baseColor: "#e8c48e", roughness: 0.6, assign: false } }
   - { command: material.assign, params: { material: Beech, objects: [Block A, Block B, Block C] } }
-  - { command: object.addText, params: { name: Letter A, body: A, size: 0.55, location: [-0.45, 0, 0.4] } }
-  - { command: object.addText, params: { name: Letter B, body: B, size: 0.55, location: [0.45, 0.05, 0.4] } }
-  - { command: object.addText, params: { name: Letter C, body: C, size: 0.55, location: [0.02, 0.02, 1.2] } }
+  - { command: object.addText, params: { name: Letter A, text: A, fontSize: 0.55, location: [-0.45, 0, 0.4] } }
+  - { command: object.addText, params: { name: Letter B, text: B, fontSize: 0.55, location: [0.45, 0.05, 0.4] } }
+  - { command: object.addText, params: { name: Letter C, text: C, fontSize: 0.55, location: [0.02, 0.02, 1.2] } }
   - { command: text.set, params: { object: Letter A, align: center, extrude: 0.03, bevelDepth: 0.008, offsetY: -0.2 } }
   - { command: text.set, params: { object: Letter B, align: center, extrude: 0.03, bevelDepth: 0.008, offsetY: -0.2 } }
   - { command: text.set, params: { object: Letter C, align: center, extrude: 0.03, bevelDepth: 0.008, offsetY: -0.2 } }
@@ -48,7 +48,7 @@ steps:
   - { command: object.drop, params: { objects: [Block A], start: 1, duration: 14, height: 3, bounce: 0.06 } }
   - { command: object.drop, params: { objects: [Block B], start: 8, duration: 14, height: 3, bounce: 0.06 } }
   - { command: object.drop, params: { objects: [Block C], start: 20, duration: 14, height: 3, bounce: 0.06 } }
-  - { command: object.addLight, params: { name: Key, kind: area, power: 900, color: "#fff4e6", location: [-3, -4, 5] } }
+  - { command: object.addLight, params: { name: Key, lightKind: area, power: 900, color: "#fff4e6", location: [-3, -4, 5] } }
   - { command: object.lookAt, params: { object: Key, target: [0, 0, 0.8] } }
   - { command: light.set, params: { object: Key, radius: 2 } }
   - { command: world.set, params: { color: "#cfe8f7", strength: 0.5 } }

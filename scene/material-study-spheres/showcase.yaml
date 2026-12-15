@@ -33,10 +33,10 @@ steps:
   - { command: object.transform, params: { objects: [Camera], location: [0, -7.2, 1.6] } }
   - { command: object.lookAt, params: { object: Camera, target: [0, 0, 0.45] } }
   - { command: camera.set, params: { object: Camera, lens: 38 } }
-  - { command: object.addLight, params: { name: Softbox Key, kind: area, power: 900, color: "#fff4e8", location: [-3, -2, 7.5] } }
+  - { command: object.addLight, params: { name: Softbox Key, lightKind: area, power: 900, color: "#fff4e8", location: [-3, -2, 7.5] } }
   - { command: object.lookAt, params: { object: Softbox Key, target: [0, 0, 0.5] } }
   - { command: light.set, params: { object: Softbox Key, radius: 1.5 } }
-  - { command: object.addLight, params: { name: Fill Panel, kind: area, power: 300, color: "#e8f0ff", location: [4.5, -3, 2.5] } }
+  - { command: object.addLight, params: { name: Fill Panel, lightKind: area, power: 300, color: "#e8f0ff", location: [4.5, -3, 2.5] } }
   - { command: object.lookAt, params: { object: Fill Panel, target: [0, 0, 0.5] } }
   - { command: light.set, params: { object: Fill Panel, radius: 2 } }
   - { command: world.set, params: { color: "#9aa0a8", strength: 0.35 } }
@@ -51,7 +51,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 9, any: { name: Softbox Key, type: light } }
+      objects: { count: 9, any: { name: Softbox Key, kind: light } }
       materials: { count: 6, any: { name: Clear Glass, transmission: 1, ior: 1.5 } }
       world.strength: 0.35
       render.view: agx

@@ -9,10 +9,10 @@ A six-storey apartment block whose windows, balconies and fins are each one obje
 
 | | |
 |---|---|
-| Document | [apartment-facade-arrays.kscene](apartment-facade-arrays.kscene) (13 KB) |
+| Document | [apartment-facade-arrays.kscene](apartment-facade-arrays.kscene) (3 KB) |
 | Contents | 11 meshes; 8 materials; 1 light |
 | Features | `scene.modifier.basics`, `scene.modifier.stack`, `scene.object.add`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 39 commands in 5 ms |
+| Built by | `kition-scene`: 39 commands in 8 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 
 ## Checks
 
-- `inspect.objects`: `{"count":13,"any":{"name":"Window","modifiers":[{"type":"array","count":8},{"type":"array","count":5}]}}`
+- `inspect.objects`: `{"count":13,"any":{"name":"Window","modifiers":[{"kind":"array","count":8},{"kind":"array","count":5}]}}`
 - `inspect.materials`: `{"count":8,"any":{"name":"Cedar"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -110,7 +110,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Window
-    type: array
+    kind: array
     count: 8
     relativeOffset:
       - 1.46
@@ -119,7 +119,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Window
-    type: array
+    kind: array
     count: 5
     relativeOffset:
       - 0
@@ -146,7 +146,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Balconies
-    type: array
+    kind: array
     count: 3
     relativeOffset:
       - 1.4
@@ -155,7 +155,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Balconies
-    type: array
+    kind: array
     count: 5
     relativeOffset:
       - 0
@@ -164,7 +164,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Balconies
-    type: bevel
+    kind: bevel
     width: 0.02
     segments: 2
 - command: material.new
@@ -187,7 +187,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: modifier.add
   params:
     object: Fins
-    type: array
+    kind: array
     count: 9
     relativeOffset:
       - 16.43
@@ -278,7 +278,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: object.addLight
   params:
     name: Evening Sun
-    kind: sun
+    lightKind: sun
     power: 6
     color: "#ffd2a0"
     location:

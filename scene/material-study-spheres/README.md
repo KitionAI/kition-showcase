@@ -9,10 +9,10 @@ Five spheres on a seamless backdrop compare gold, brushed steel, glass, glossy p
 
 | | |
 |---|---|
-| Document | [material-study-spheres.kscene](material-study-spheres.kscene) (28 KB) |
+| Document | [material-study-spheres.kscene](material-study-spheres.kscene) (2 KB) |
 | Contents | 6 meshes; 6 materials; 2 lights |
 | Features | `scene.material.basics`, `scene.material.manage`, `scene.render.lights-world`, `scene.object.add`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 30 commands in 30 ms |
+| Built by | `kition-scene`: 30 commands in 413 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ path-traced viewport through the scene camera.
 
 ## Checks
 
-- `inspect.objects`: `{"count":9,"any":{"name":"Softbox Key","type":"light"}}`
+- `inspect.objects`: `{"count":9,"any":{"name":"Softbox Key","kind":"light"}}`
 - `inspect.materials`: `{"count":6,"any":{"name":"Clear Glass","transmission":1,"ior":1.5}}`
 - `inspect.world.strength`: `0.35`
 - `inspect.render.view`: `"agx"`
@@ -175,7 +175,7 @@ path-traced viewport through the scene camera.
 - command: object.addLight
   params:
     name: Softbox Key
-    kind: area
+    lightKind: area
     power: 900
     color: "#fff4e8"
     location:
@@ -196,7 +196,7 @@ path-traced viewport through the scene camera.
 - command: object.addLight
   params:
     name: Fill Panel
-    kind: area
+    lightKind: area
     power: 300
     color: "#e8f0ff"
     location:

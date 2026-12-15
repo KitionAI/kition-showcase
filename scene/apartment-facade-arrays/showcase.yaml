@@ -23,16 +23,16 @@ steps:
   - { command: object.addCube, params: { name: Lobby Glass, size: 1, location: [0, -0.02, 1.2], scale: [14, 0.1, 2.2] } }
   - { command: material.new, params: { name: Lobby Glazing, baseColor: "#2b3c48", roughness: 0.05, metallic: 0.3 } }
   - { command: object.addCube, params: { name: Window, size: 1, location: [-6.65, -0.02, 3.6], scale: [1.3, 0.1, 1.5] } }
-  - { command: modifier.add, params: { object: Window, type: array, count: 8, relativeOffset: [1.46, 0, 0] } }
-  - { command: modifier.add, params: { object: Window, type: array, count: 5, relativeOffset: [0, 0, 1.4] } }
+  - { command: modifier.add, params: { object: Window, kind: array, count: 8, relativeOffset: [1.46, 0, 0] } }
+  - { command: modifier.add, params: { object: Window, kind: array, count: 5, relativeOffset: [0, 0, 1.4] } }
   - { command: material.new, params: { name: Window Glass, baseColor: "#33495a", roughness: 0.08, metallic: 0.4 } }
   - { command: object.addCube, params: { name: Balconies, size: 1, location: [-4.75, -0.6, 2.75], scale: [3.4, 1.2, 0.18] } }
-  - { command: modifier.add, params: { object: Balconies, type: array, count: 3, relativeOffset: [1.4, 0, 0] } }
-  - { command: modifier.add, params: { object: Balconies, type: array, count: 5, relativeOffset: [0, 0, 11.67] } }
-  - { command: modifier.add, params: { object: Balconies, type: bevel, width: 0.02, segments: 2 } }
+  - { command: modifier.add, params: { object: Balconies, kind: array, count: 3, relativeOffset: [1.4, 0, 0] } }
+  - { command: modifier.add, params: { object: Balconies, kind: array, count: 5, relativeOffset: [0, 0, 11.67] } }
+  - { command: modifier.add, params: { object: Balconies, kind: bevel, width: 0.02, segments: 2 } }
   - { command: material.new, params: { name: White Slab, baseColor: "#f2efe9", roughness: 0.7 } }
   - { command: object.addCube, params: { name: Fins, size: 1, location: [-7.9, -0.25, 7.3], scale: [0.12, 0.5, 11.4] } }
-  - { command: modifier.add, params: { object: Fins, type: array, count: 9, relativeOffset: [16.43, 0, 0] } }
+  - { command: modifier.add, params: { object: Fins, kind: array, count: 9, relativeOffset: [16.43, 0, 0] } }
   - { command: material.new, params: { name: Cedar, baseColor: "#a8673a", roughness: 0.7 } }
   - { command: object.addCube, params: { name: Parapet, size: 1, location: [0, 2, 13.35], scale: [16.4, 4.4, 0.3] } }
   - { command: material.assign, params: { material: White Slab, objects: [Parapet] } }
@@ -44,7 +44,7 @@ steps:
   - { command: material.assign, params: { material: Bark, objects: [Tree Trunk L, Tree Trunk R] } }
   - { command: material.new, params: { name: Foliage, baseColor: "#5e8f45", roughness: 0.85 } }
   - { command: material.assign, params: { material: Foliage, objects: [Tree Crown L, Tree Crown R] } }
-  - { command: object.addLight, params: { name: Evening Sun, kind: sun, power: 6, color: "#ffd2a0", location: [0, -20, 20], rotation: [68, 0, -35] } }
+  - { command: object.addLight, params: { name: Evening Sun, lightKind: sun, power: 6, color: "#ffd2a0", location: [0, -20, 20], rotation: [68, 0, -35] } }
   - { command: world.set, params: { color: "#a9c8e8", strength: 0.8 } }
   - { command: object.transform, params: { objects: [Camera], location: [14, -24, 3.2] } }
   - { command: object.lookAt, params: { object: Camera, target: [0, 1, 6] } }
@@ -59,7 +59,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 13, any: { name: Window, modifiers: [{ type: array, count: 8 }, { type: array, count: 5 }] } }
+      objects: { count: 13, any: { name: Window, modifiers: [{ kind: array, count: 8 }, { kind: array, count: 5 }] } }
       materials: { count: 8, any: { name: Cedar } }
 diagnostics: []
 since: "2026-11-09"

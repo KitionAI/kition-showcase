@@ -12,8 +12,8 @@
   "commands": 124,
   "document": {
     "name": "chess-endgame-study.kscene",
-    "bytes": 13676,
-    "sha256": "f8cc2889ba9d6b2d835ac4973af564cb16f2d3f18b2a881f89157fdb06b06b5e"
+    "bytes": 4180,
+    "sha256": "e7feeed5ae49039beff9c11ff89c1755f27aa964bd211bc18cafb24a696a1891"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "c3fc65131019bbd6e8dd071e03d8566bb95530bdd7c191e8c1f27fe25ab52afd"
+    "sha256": "3ea8d2994cde7537c494b2cf6858c0e36b73b02510400a022fc9704f99e7cbbd"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 12
+  "built_ms": 56
 }

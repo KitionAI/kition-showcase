@@ -19,15 +19,15 @@ steps:
   - { command: object.addBackdrop, params: { name: Set, width: 40, depth: 12, height: 8, radius: 3, segments: 24, location: [0, -3, 0] } }
   - { command: material.new, params: { name: Slate Paper, baseColor: "#3e4a57", roughness: 0.9 } }
   - { command: object.addCurveBezier, params: { name: Saucer, location: [0, 0, 0] } }
-  - { command: curve.setSplines, params: { object: Saucer, splines: [{ type: poly, points: [{ co: [0, 0, 0] }, { co: [0.55, 0, 0] }, { co: [0.62, 0, 0.02] }, { co: [0.9, 0, 0.06] }, { co: [1.05, 0, 0.1] }, { co: [1.1, 0, 0.12] }] }] } }
+  - { command: curve.setSplines, params: { object: Saucer, splines: [{ kind: poly, points: [{ co: [0, 0, 0] }, { co: [0.55, 0, 0] }, { co: [0.62, 0, 0.02] }, { co: [0.9, 0, 0.06] }, { co: [1.05, 0, 0.1] }, { co: [1.1, 0, 0.12] }] }] } }
   - { command: object.convertToMesh, params: { objects: [Saucer] } }
-  - { command: modifier.add, params: { object: Saucer, type: screw, angle: 360, steps: 96, axis: z } }
-  - { command: modifier.add, params: { object: Saucer, type: solidify, thickness: 0.04, offset: 1 } }
+  - { command: modifier.add, params: { object: Saucer, kind: screw, angle: 360, steps: 96, axis: z } }
+  - { command: modifier.add, params: { object: Saucer, kind: solidify, thickness: 0.04, offset: 1 } }
   - { command: object.addCurveBezier, params: { name: Cup, location: [0, 0, 0.12] } }
-  - { command: curve.setSplines, params: { object: Cup, splines: [{ type: poly, points: [{ co: [0, 0, 0.02] }, { co: [0.3, 0, 0.0] }, { co: [0.36, 0, 0.03] }, { co: [0.4, 0, 0.12] }, { co: [0.44, 0, 0.35] }, { co: [0.47, 0, 0.58] }, { co: [0.48, 0, 0.66] }] }] } }
+  - { command: curve.setSplines, params: { object: Cup, splines: [{ kind: poly, points: [{ co: [0, 0, 0.02] }, { co: [0.3, 0, 0.0] }, { co: [0.36, 0, 0.03] }, { co: [0.4, 0, 0.12] }, { co: [0.44, 0, 0.35] }, { co: [0.47, 0, 0.58] }, { co: [0.48, 0, 0.66] }] }] } }
   - { command: object.convertToMesh, params: { objects: [Cup] } }
-  - { command: modifier.add, params: { object: Cup, type: screw, angle: 360, steps: 96, axis: z } }
-  - { command: modifier.add, params: { object: Cup, type: solidify, thickness: 0.04, offset: -1 } }
+  - { command: modifier.add, params: { object: Cup, kind: screw, angle: 360, steps: 96, axis: z } }
+  - { command: modifier.add, params: { object: Cup, kind: solidify, thickness: 0.04, offset: -1 } }
   - { command: object.addTorus, params: { name: Handle, majorRadius: 0.17, minorRadius: 0.04, majorSegments: 48, minorSegments: 16, location: [0.5, 0, 0.5], rotation: [90, 0, 0], scale: [1, 1.25, 1] } }
   - { command: object.shadeSmooth, params: { objects: [Saucer, Cup, Handle] } }
   - { command: material.new, params: { name: Glazed Porcelain, baseColor: "#f3efe8", roughness: 0.12 } }
@@ -51,7 +51,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 9, any: { name: Cup, modifiers: [{ type: screw }, { type: solidify }] } }
+      objects: { count: 9, any: { name: Cup, modifiers: [{ kind: screw }, { kind: solidify }] } }
       render.view: agx
   - actual: results
     values:

@@ -9,10 +9,10 @@ A glazed espresso cup and saucer on a seamless set, lit by a classic key, fill a
 
 | | |
 |---|---|
-| Document | [espresso-cup-three-point.kscene](espresso-cup-three-point.kscene) (25 KB) |
+| Document | [espresso-cup-three-point.kscene](espresso-cup-three-point.kscene) (3 KB) |
 | Contents | 5 meshes; 3 materials; 3 lights |
 | Features | `scene.render.lights-world`, `scene.modifier.stack`, `scene.curve.text-lattice`, `scene.material.basics`, `scene.render.color-management`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 31 commands in 9 ms |
+| Built by | `kition-scene`: 31 commands in 179 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
 
 ## Checks
 
-- `inspect.objects`: `{"count":9,"any":{"name":"Cup","modifiers":[{"type":"screw"},{"type":"solidify"}]}}`
+- `inspect.objects`: `{"count":9,"any":{"name":"Cup","modifiers":[{"kind":"screw"},{"kind":"solidify"}]}}`
 - `inspect.render.view`: `"agx"`
 - `results.rig.lights`: `{"count":3,"any":{"name":"Rim Light"}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -75,7 +75,7 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
   params:
     object: Saucer
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -108,14 +108,14 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
 - command: modifier.add
   params:
     object: Saucer
-    type: screw
+    kind: screw
     angle: 360
     steps: 96
     axis: z
 - command: modifier.add
   params:
     object: Saucer
-    type: solidify
+    kind: solidify
     thickness: 0.04
     offset: 1
 - command: object.addCurveBezier
@@ -129,7 +129,7 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
   params:
     object: Cup
     splines:
-      - type: poly
+      - kind: poly
         points:
           - co:
               - 0
@@ -166,14 +166,14 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
 - command: modifier.add
   params:
     object: Cup
-    type: screw
+    kind: screw
     angle: 360
     steps: 96
     axis: z
 - command: modifier.add
   params:
     object: Cup
-    type: solidify
+    kind: solidify
     thickness: 0.04
     offset: -1
 - command: object.addTorus

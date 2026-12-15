@@ -12,8 +12,8 @@
   "commands": 62,
   "document": {
     "name": "isometric-study-room.kscene",
-    "bytes": 20561,
-    "sha256": "e4a5a906f023cbf6af8300222ad8a3afcb3588b202661a97bf70c2218fa0c382"
+    "bytes": 4325,
+    "sha256": "7109e000930b65ed49447bf8f2ea8fc5e7fd237d0e37e4deed96763ff1297bdb"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "e70f7c936b49137c0b709d9425f967db22d7b92ee54a71b878f72406b3e9cbe2"
+    "sha256": "38d9a0ad3737689b1a06ed7a90f6f8f3508dc05734d2c4979c27ce6590f841b5"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 13
+  "built_ms": 23
 }

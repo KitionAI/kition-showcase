@@ -9,10 +9,10 @@ A cosy isometric study with a desk, bookshelf, plant, rug and a glowing lamp, fr
 
 | | |
 |---|---|
-| Document | [isometric-study-room.kscene](isometric-study-room.kscene) (20 KB) |
+| Document | [isometric-study-room.kscene](isometric-study-room.kscene) (4 KB) |
 | Contents | 21 meshes; 13 materials; 1 light |
 | Features | `scene.object.add`, `scene.modifier.basics`, `scene.modifier.stack`, `scene.material.basics`, `scene.render.lights-world`, `scene.camera.sensor-fit`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 62 commands in 13 ms |
+| Built by | `kition-scene`: 62 commands in 23 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ material that lights the desk, and the window is an emissive panel set into the 
 
 ## Checks
 
-- `inspect.objects`: `{"count":23,"any":{"name":"Books Low","modifiers":[{"type":"array","count":11}]}}`
+- `inspect.objects`: `{"count":23,"any":{"name":"Books Low","modifiers":[{"kind":"array","count":11}]}}`
 - `inspect.objects.0`: `{"name":"Camera","camera":{"orthographic":true,"orthoScale":8.4}}`
 - `inspect.materials`: `{"count":13,"any":{"name":"Warm Glow","emissionStrength":6}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -339,7 +339,7 @@ material that lights the desk, and the window is an emissive panel set into the 
 - command: modifier.add
   params:
     object: Books Low
-    type: array
+    kind: array
     count: 11
     relativeOffset:
       - 0
@@ -360,7 +360,7 @@ material that lights the desk, and the window is an emissive panel set into the 
 - command: modifier.add
   params:
     object: Books High
-    type: array
+    kind: array
     count: 8
     relativeOffset:
       - 0
@@ -439,25 +439,25 @@ material that lights the desk, and the window is an emissive panel set into the 
 - command: modifier.add
   params:
     object: Desk Top
-    type: bevel
+    kind: bevel
     width: 0.02
     segments: 2
 - command: modifier.add
   params:
     object: Shelf Frame
-    type: bevel
+    kind: bevel
     width: 0.03
     segments: 2
 - command: modifier.add
   params:
     object: Chair Seat
-    type: bevel
+    kind: bevel
     width: 0.04
     segments: 3
 - command: modifier.add
   params:
     object: Chair Back
-    type: bevel
+    kind: bevel
     width: 0.025
     segments: 3
 - command: object.shadeSmooth
@@ -469,7 +469,7 @@ material that lights the desk, and the window is an emissive panel set into the 
 - command: object.addLight
   params:
     name: Sun
-    kind: sun
+    lightKind: sun
     power: 4
     color: "#fff1dc"
     location:

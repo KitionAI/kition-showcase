@@ -12,8 +12,8 @@
   "commands": 39,
   "document": {
     "name": "apartment-facade-arrays.kscene",
-    "bytes": 13113,
-    "sha256": "6fcbacb36057ab70ae71a5fd50d4bc54a2ebcea65ecb202fa23d677a1f0b0e93"
+    "bytes": 3256,
+    "sha256": "ab3df1deeeb54a988a73d0fcedc3faeb9c910dfc1b0b0361473cc2b12f9f0500"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "8938d660a678d5c023c911d3252fda74a7bec6631ebd8db26788d3e8f0feee2c"
+    "sha256": "7b10b99e7accb117ae5596947a90d6726a68859218eac6fbed03593c50ba68ac"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 5
+  "built_ms": 8
 }

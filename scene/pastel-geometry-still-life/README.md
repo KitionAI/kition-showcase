@@ -9,10 +9,10 @@ An abstract arrangement of stairs, a standing ring, pillars and pearls in soft p
 
 | | |
 |---|---|
-| Document | [pastel-geometry-still-life.kscene](pastel-geometry-still-life.kscene) (115 KB) |
+| Document | [pastel-geometry-still-life.kscene](pastel-geometry-still-life.kscene) (3 KB) |
 | Contents | 7 meshes; 7 materials; 1 light |
 | Features | `scene.object.add`, `scene.modifier.basics`, `scene.modifier.stack`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 35 commands in 79 ms |
+| Built by | `kition-scene`: 35 commands in 488 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ composition, lit by one big soft key and a lilac world.
 
 ## Checks
 
-- `inspect.objects`: `{"count":9,"any":{"name":"Stairs","modifiers":[{"type":"array","count":5},{"type":"bevel"}]}}`
+- `inspect.objects`: `{"count":9,"any":{"name":"Stairs","modifiers":[{"kind":"array","count":5},{"kind":"bevel"}]}}`
 - `inspect.materials`: `{"count":7}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -79,7 +79,7 @@ composition, lit by one big soft key and a lilac world.
 - command: modifier.add
   params:
     object: Stairs
-    type: array
+    kind: array
     count: 5
     relativeOffset:
       - 0
@@ -88,7 +88,7 @@ composition, lit by one big soft key and a lilac world.
 - command: modifier.add
   params:
     object: Stairs
-    type: bevel
+    kind: bevel
     width: 0.03
     segments: 3
 - command: material.new
@@ -144,7 +144,7 @@ composition, lit by one big soft key and a lilac world.
 - command: modifier.add
   params:
     object: Pillar
-    type: array
+    kind: array
     count: 4
     relativeOffset:
       - 0
@@ -153,7 +153,7 @@ composition, lit by one big soft key and a lilac world.
 - command: modifier.add
   params:
     object: Pillar
-    type: bevel
+    kind: bevel
     width: 0.04
     segments: 3
 - command: material.new
@@ -174,7 +174,7 @@ composition, lit by one big soft key and a lilac world.
 - command: modifier.add
   params:
     object: Pearls
-    type: array
+    kind: array
     count: 7
     relativeOffset:
       - 1.25
@@ -222,7 +222,7 @@ composition, lit by one big soft key and a lilac world.
 - command: object.addLight
   params:
     name: Softbox
-    kind: area
+    lightKind: area
     power: 1600
     color: "#fff6ee"
     location:

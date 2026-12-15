@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "gold-bevel-logo-text.kscene",
-    "bytes": 5457,
-    "sha256": "67ddf4cdf691240ade3e2a5a28392fa0fa39cbc1fb7970b3a57b62997a9eeb56"
+    "bytes": 1980,
+    "sha256": "3e58c7115c1bccb51b3cad13a825b7f895b4bda7bb612dfb984751625b689165"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       640,
       360
     ],
-    "sha256": "1527b24c6d9a919d1d1af9763b938629279f401305b95a2e8becfd517f715610"
+    "sha256": "56bfc0b88745609f8be72453e1d755665a1bfdc463917cf82f22b3260c0af831"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 2
+  "built_ms": 3
 }

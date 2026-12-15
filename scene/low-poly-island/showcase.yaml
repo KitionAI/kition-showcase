@@ -19,10 +19,10 @@ steps:
   - { command: object.addPlane, params: { name: Sea, size: 60, location: [0, 0, 0] } }
   - { command: material.new, params: { name: Lagoon, baseColor: "#1fb5c4", roughness: 0.12 } }
   - { command: object.addIcoSphere, params: { name: Sand, radius: 1, subdivisions: 3, location: [0, 0, 0], scale: [2.6, 2.2, 0.75] } }
-  - { command: modifier.add, params: { object: Sand, type: displace, strength: 0.5, noiseScale: 0.8 } }
+  - { command: modifier.add, params: { object: Sand, kind: displace, strength: 0.5, noiseScale: 0.8 } }
   - { command: material.new, params: { name: Sand, baseColor: "#ecd29a", roughness: 0.9 } }
   - { command: object.addIcoSphere, params: { name: Grass, radius: 1, subdivisions: 2, location: [-0.1, 0.1, 0.25], scale: [2.2, 1.8, 0.62] } }
-  - { command: modifier.add, params: { object: Grass, type: displace, strength: 0.25, noiseScale: 1.0 } }
+  - { command: modifier.add, params: { object: Grass, kind: displace, strength: 0.25, noiseScale: 1.0 } }
   - { command: material.new, params: { name: Grass, baseColor: "#6fb04a", roughness: 0.85 } }
   - { command: object.addCone, params: { name: Pine 1, radius1: 0.32, radius2: 0, depth: 0.90, vertices: 6, location: [-0.8, 0.4, 1.50] } }
   - { command: object.addCylinder, params: { name: Trunk 1, radius: 0.05, depth: 0.3, vertices: 6, location: [-0.8, 0.4, 1.02] } }
@@ -49,7 +49,7 @@ steps:
   - { command: material.new, params: { name: Whitewash, baseColor: "#f4f1ea", roughness: 0.6 } }
   - { command: object.addCone, params: { name: Lamp Roof, radius1: 0.22, radius2: 0, depth: 0.3, vertices: 8, location: [1.6, 0.6, 1.75] } }
   - { command: material.new, params: { name: Red Roof, baseColor: "#d2453a", roughness: 0.6 } }
-  - { command: object.addLight, params: { name: Sun, kind: sun, power: 4, color: "#fff0d6", rotation: [50, 0, -40] } }
+  - { command: object.addLight, params: { name: Sun, lightKind: sun, power: 4, color: "#fff0d6", rotation: [50, 0, -40] } }
   - { command: world.set, params: { color: "#8fd3f0", strength: 0.9 } }
   - { command: object.transform, params: { objects: [Camera], location: [5.5, -7.5, 5.2] } }
   - { command: object.lookAt, params: { object: Camera, target: [0.1, 0, 0.3] } }
@@ -64,7 +64,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 22, any: { name: Sand, modifiers: [{ type: displace }] } }
+      objects: { count: 22, any: { name: Sand, modifiers: [{ kind: displace }] } }
       materials: { count: 8 }
       world.strength: 0.9
 diagnostics: []

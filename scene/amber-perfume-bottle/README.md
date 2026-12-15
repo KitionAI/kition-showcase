@@ -9,10 +9,10 @@ A bevelled glass perfume bottle with amber liquid and a gold cap stands on a sto
 
 | | |
 |---|---|
-| Document | [amber-perfume-bottle.kscene](amber-perfume-bottle.kscene) (17 KB) |
+| Document | [amber-perfume-bottle.kscene](amber-perfume-bottle.kscene) (3 KB) |
 | Contents | 6 meshes; 5 materials; 3 lights |
 | Features | `scene.modifier.basics`, `scene.modifier.stack`, `scene.material.basics`, `scene.render.lights-world`, `scene.object.add`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 38 commands in 13 ms |
+| Built by | `kition-scene`: 38 commands in 9 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ a warm rim behind the glass and a dim fill.
 
 ## Checks
 
-- `inspect.objects`: `{"count":10,"any":{"name":"Bottle","modifiers":[{"type":"bevel","segments":5}]}}`
+- `inspect.objects`: `{"count":10,"any":{"name":"Bottle","modifiers":[{"kind":"bevel","segments":5}]}}`
 - `inspect.materials`: `{"count":5,"any":{"name":"Bottle Glass","transmission":1}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -77,7 +77,7 @@ a warm rim behind the glass and a dim fill.
 - command: modifier.add
   params:
     object: Plinth
-    type: bevel
+    kind: bevel
     width: 0.02
     segments: 2
 - command: material.new
@@ -100,7 +100,7 @@ a warm rim behind the glass and a dim fill.
 - command: modifier.add
   params:
     object: Bottle
-    type: bevel
+    kind: bevel
     width: 0.12
     segments: 5
 - command: material.new
@@ -128,7 +128,7 @@ a warm rim behind the glass and a dim fill.
 - command: modifier.add
   params:
     object: Perfume
-    type: bevel
+    kind: bevel
     width: 0.08
     segments: 4
 - command: material.new
@@ -164,7 +164,7 @@ a warm rim behind the glass and a dim fill.
 - command: modifier.add
   params:
     object: Cap
-    type: bevel
+    kind: bevel
     width: 0.03
     segments: 3
 - command: material.new
@@ -190,7 +190,7 @@ a warm rim behind the glass and a dim fill.
 - command: object.addLight
   params:
     name: Key Softbox
-    kind: area
+    lightKind: area
     power: 1100
     color: "#fff6ec"
     location:
@@ -211,7 +211,7 @@ a warm rim behind the glass and a dim fill.
 - command: object.addLight
   params:
     name: Rim
-    kind: area
+    lightKind: area
     power: 1300
     color: "#ffd2a0"
     location:
@@ -232,7 +232,7 @@ a warm rim behind the glass and a dim fill.
 - command: object.addLight
   params:
     name: Fill
-    kind: area
+    lightKind: area
     power: 250
     color: "#ffe9e0"
     location:

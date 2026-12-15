@@ -19,26 +19,26 @@ steps:
   - { command: object.addBackdrop, params: { name: Set, width: 40, depth: 14, height: 8, radius: 3, segments: 24, location: [0, -4, 0] } }
   - { command: material.new, params: { name: Lilac, baseColor: "#cdbfe6", roughness: 0.9 } }
   - { command: object.addCube, params: { name: Stairs, size: 1, location: [0.6, -0.4, 0.2], scale: [1.4, 0.5, 0.4] } }
-  - { command: modifier.add, params: { object: Stairs, type: array, count: 5, relativeOffset: [0, 1, 1] } }
-  - { command: modifier.add, params: { object: Stairs, type: bevel, width: 0.03, segments: 3 } }
+  - { command: modifier.add, params: { object: Stairs, kind: array, count: 5, relativeOffset: [0, 1, 1] } }
+  - { command: modifier.add, params: { object: Stairs, kind: bevel, width: 0.03, segments: 3 } }
   - { command: material.new, params: { name: Butter, baseColor: "#f6dd8f", roughness: 0.6 } }
   - { command: object.addUvSphere, params: { name: Coral Ball, radius: 0.35, segments: 48, rings: 24, location: [0.6, 1.6, 2.35] } }
   - { command: material.new, params: { name: Coral Gloss, baseColor: "#ff8a7a", roughness: 0.15 } }
   - { command: object.addTorus, params: { name: Ring, majorRadius: 1.05, minorRadius: 0.22, majorSegments: 96, minorSegments: 32, location: [-1.6, 0.4, 1.27], rotation: [90, 0, 25] } }
   - { command: material.new, params: { name: Peach Satin, baseColor: "#f7b49a", roughness: 0.35 } }
   - { command: object.addCylinder, params: { name: Pillar, radius: 0.38, depth: 0.5, vertices: 64, location: [2.4, 0.3, 0.25] } }
-  - { command: modifier.add, params: { object: Pillar, type: array, count: 4, relativeOffset: [0, 0, 1.05] } }
-  - { command: modifier.add, params: { object: Pillar, type: bevel, width: 0.04, segments: 3 } }
+  - { command: modifier.add, params: { object: Pillar, kind: array, count: 4, relativeOffset: [0, 0, 1.05] } }
+  - { command: modifier.add, params: { object: Pillar, kind: bevel, width: 0.04, segments: 3 } }
   - { command: material.new, params: { name: Mint, baseColor: "#9fdcc4", roughness: 0.5 } }
   - { command: object.addUvSphere, params: { name: Pearls, radius: 0.12, segments: 32, rings: 16, location: [-1.9, -1.4, 0.12] } }
-  - { command: modifier.add, params: { object: Pearls, type: array, count: 7, relativeOffset: [1.25, 0, 0] } }
+  - { command: modifier.add, params: { object: Pearls, kind: array, count: 7, relativeOffset: [1.25, 0, 0] } }
   - { command: material.new, params: { name: Pearl, baseColor: "#fbf6ee", roughness: 0.2, metallic: 0.3 } }
   - { command: object.addUvSphere, params: { name: Glass Ball, radius: 0.42, segments: 48, rings: 24, location: [-0.6, -1.0, 0.42] } }
   - { command: material.new, params: { name: Clear Glass, baseColor: "#ffffff", roughness: 0 } }
   - { command: material.set, params: { material: Clear Glass, transmission: 1, ior: 1.45 } }
   - { command: object.shadeSmooth, params: { objects: [Coral Ball, Ring, Pearls, Glass Ball] } }
   - { command: object.shadeSmoothByAngle, params: { objects: [Pillar, Stairs], angle: 40 } }
-  - { command: object.addLight, params: { name: Softbox, kind: area, power: 1600, color: "#fff6ee", location: [-1.5, -8, 7] } }
+  - { command: object.addLight, params: { name: Softbox, lightKind: area, power: 1600, color: "#fff6ee", location: [-1.5, -8, 7] } }
   - { command: object.lookAt, params: { object: Softbox, target: [0, 0, 0.8] } }
   - { command: light.set, params: { object: Softbox, radius: 3 } }
   - { command: world.set, params: { color: "#d9cdef", strength: 0.5 } }
@@ -55,7 +55,7 @@ thumbnail:
 expected:
   - actual: inspect
     values:
-      objects: { count: 9, any: { name: Stairs, modifiers: [{ type: array, count: 5 }, { type: bevel }] } }
+      objects: { count: 9, any: { name: Stairs, modifiers: [{ kind: array, count: 5 }, { kind: bevel }] } }
       materials: { count: 7 }
 diagnostics: []
 since: "2026-11-09"

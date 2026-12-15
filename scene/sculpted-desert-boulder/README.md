@@ -9,10 +9,10 @@ A weathered sandstone boulder sculpted from an icosphere with flatten, crease an
 
 | | |
 |---|---|
-| Document | [sculpted-desert-boulder.kscene](sculpted-desert-boulder.kscene) (292 KB) |
+| Document | [sculpted-desert-boulder.kscene](sculpted-desert-boulder.kscene) (2 KB) |
 | Contents | 4 meshes; 2 materials; 1 light |
 | Features | `scene.sculpt.paint`, `scene.modifier.basics`, `scene.object.add`, `scene.material.basics`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 36 commands in 3639 ms |
+| Built by | `kition-scene`: 36 commands in 9085 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ for dunes, lit by a low orange sun and a blue sky.
 
 ## Checks
 
-- `inspect.objects`: `{"count":6,"any":{"name":"Boulder","mesh":{"vertices":2562},"modifiers":[{"type":"displace"}]}}`
+- `inspect.objects`: `{"count":6,"any":{"name":"Boulder","mesh":{"vertices":2562},"modifiers":[{"kind":"displace"}]}}`
 - `inspect.mode.mode`: `"object"`
 - `inspect.materials`: `{"count":2}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -57,7 +57,7 @@ for dunes, lit by a low orange sun and a blue sky.
 - command: modifier.add
   params:
     object: Dunes
-    type: displace
+    kind: displace
     strength: 0.35
     noiseScale: 3.5
 - command: object.shadeSmooth
@@ -287,7 +287,7 @@ for dunes, lit by a low orange sun and a blue sky.
 - command: modifier.add
   params:
     object: Boulder
-    type: displace
+    kind: displace
     strength: 0.16
     noiseScale: 0.35
 - command: material.new
@@ -320,7 +320,7 @@ for dunes, lit by a low orange sun and a blue sky.
 - command: modifier.add
   params:
     object: Pebble
-    type: displace
+    kind: displace
     strength: 0.04
     noiseScale: 0.12
 - command: material.assign
@@ -335,7 +335,7 @@ for dunes, lit by a low orange sun and a blue sky.
 - command: object.addLight
   params:
     name: Low Sun
-    kind: sun
+    lightKind: sun
     power: 5
     color: "#ffdcb0"
     location:
