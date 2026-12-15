@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "redacted-incident-memo.pdf",
-    "bytes": 278927,
-    "sha256": "e652985e244e96fef6e4f910ca532f86277337ec2fd9b12f1df0c0399d513549"
+    "bytes": 279014,
+    "sha256": "2ccab3f28624559e68ec861d1db9797768a2e32b0fecc3e0e8e28fc25a6c2527"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,10 +30,10 @@
       "message": "The font Helvetica is not embedded; it is one of the standard 14 fonts, which viewers supply.",
       "severity": "info",
       "target": {
-        "page": 1,
-        "path": "font:Helvetica"
+        "objectId": "page:p4",
+        "part": "page:p4"
       }
     }
   ],
-  "built_ms": 346
+  "built_ms": 436
 }

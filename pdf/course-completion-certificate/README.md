@@ -12,7 +12,7 @@ A landscape certificate with a double border, a gold seal, the recipient's name 
 | Document | [course-completion-certificate.pdf](course-completion-certificate.pdf) (356 KB) |
 | Contents | 1 page |
 | Features | `pdf.content`, `pdf.comments`, `pdf.fill-sign`, `pdf.page-marks` |
-| Built by | `kition-pdf`: 23 commands in 141 ms |
+| Built by | `kition-pdf`: 23 commands in 338 ms |
 
 ## About
 
@@ -36,88 +36,96 @@ signature added with Fill & Sign.
 ```yaml
 - command: file.setBackground
   params:
-    color: "#fbf7ee"
+    color:
+      rgb: "#fbf7ee"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 24
-      - 24
-      - 768
-      - 588
-    color: "#1d3557"
+    kind: rectangle
+    frame:
+      x: 24
+      y: 24
+      width: 744
+      height: 564
+    color:
+      rgb: "#1d3557"
     width: 6
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 38
-      - 38
-      - 754
-      - 574
-    color: "#c9a227"
+    kind: rectangle
+    frame:
+      x: 38
+      y: 38
+      width: 716
+      height: 536
+    color:
+      rgb: "#c9a227"
     width: 1.5
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 356
-      - 136
-      - 436
-      - 139
-    color: "#c9a227"
-    fill: "#c9a227"
+    kind: rectangle
+    frame:
+      x: 356
+      y: 136
+      width: 80
+      height: 3
+    color:
+      rgb: "#c9a227"
+    fill:
+      rgb: "#c9a227"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 196
       - 330
     to:
       - 596
       - 330
-    color: "#c9a227"
+    color:
+      rgb: "#c9a227"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 110
       - 498
     to:
       - 310
       - 498
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     width: 0.75
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 482
       - 498
     to:
       - 682
       - 498
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     width: 0.75
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: polygon
+    kind: polygon
     points:
       - - 372
         - 470
@@ -127,14 +135,16 @@ signature added with Fill & Sign.
         - 526
       - - 408
         - 540
-    color: "#1d3557"
-    fill: "#1d3557"
+    color:
+      rgb: "#1d3557"
+    fill:
+      rgb: "#1d3557"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: polygon
+    kind: polygon
     points:
       - - 420
         - 470
@@ -144,33 +154,38 @@ signature added with Fill & Sign.
         - 526
       - - 384
         - 540
-    color: "#2c4f7c"
-    fill: "#2c4f7c"
+    color:
+      rgb: "#2c4f7c"
+    fill:
+      rgb: "#2c4f7c"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 356
-      - 420
-      - 436
-      - 500
-    color: "#b08a1e"
-    fill: "#c9a227"
+    kind: oval
+    frame:
+      x: 356
+      y: 420
+      width: 80
+      height: 80
+    color:
+      rgb: "#b08a1e"
+    fill:
+      rgb: "#c9a227"
     width: 2
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 366
-      - 430
-      - 426
-      - 490
-    color: "#fbf7ee"
+    kind: oval
+    frame:
+      x: 366
+      y: 430
+      width: 60
+      height: 60
+    color:
+      rgb: "#fbf7ee"
     width: 1
 - command: file.flatten
   params:
@@ -183,9 +198,10 @@ signature added with Fill & Sign.
       - 84
     width: 600
     text: CERTIFICATE OF COMPLETION
-    size: 30
+    fontSize: 30
     bold: true
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     align: center
 - command: page.addText
   params:
@@ -195,8 +211,9 @@ signature added with Fill & Sign.
       - 156
     width: 600
     text: This certifies that
-    size: 13
-    color: "#5c6b7a"
+    fontSize: 13
+    color:
+      rgb: "#5c6b7a"
     align: center
 - command: page.addText
   params:
@@ -206,10 +223,11 @@ signature added with Fill & Sign.
       - 190
     width: 600
     text: Margarethe Vos-Albrecht
-    size: 44
-    font: times
+    fontSize: 44
+    fontFamily: times
     italic: true
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     align: center
 - command: page.addText
   params:
@@ -219,8 +237,9 @@ signature added with Fill & Sign.
       - 254
     width: 600
     text: has completed the forty-hour course
-    size: 13
-    color: "#5c6b7a"
+    fontSize: 13
+    color:
+      rgb: "#5c6b7a"
     align: center
 - command: page.addText
   params:
@@ -230,9 +249,10 @@ signature added with Fill & Sign.
       - 278
     width: 600
     text: Introduction to Woodland Ecology
-    size: 20
+    fontSize: 20
     bold: true
-    color: "#1d3557"
+    color:
+      rgb: "#1d3557"
     align: center
 - command: page.addText
   params:
@@ -242,8 +262,9 @@ signature added with Fill & Sign.
       - 346
     width: 600
     text: Awarded with distinction by the Larchmere Field Studies Centre, 6 November 2026
-    size: 11
-    color: "#5c6b7a"
+    fontSize: 11
+    color:
+      rgb: "#5c6b7a"
     align: center
 - command: page.addText
   params:
@@ -255,9 +276,10 @@ signature added with Fill & Sign.
     text: |-
       LFSC
       2026
-    size: 9
+    fontSize: 9
     bold: true
-    color: "#fbf7ee"
+    color:
+      rgb: "#fbf7ee"
     align: center
 - command: page.addText
   params:
@@ -269,8 +291,9 @@ signature added with Fill & Sign.
     text: |-
       Dr Idris Penhallow
       Course tutor
-    size: 10
-    color: "#1d3557"
+    fontSize: 10
+    color:
+      rgb: "#1d3557"
     align: center
 - command: page.addText
   params:
@@ -282,13 +305,14 @@ signature added with Fill & Sign.
     text: |-
       Certificate no. LF-26-0912
       Verify at larchmere.example/verify
-    size: 10
-    color: "#1d3557"
+    fontSize: 10
+    color:
+      rgb: "#1d3557"
     align: center
 - command: fillSign.add
   params:
     page: 1
-    type: signature
+    kind: signature
     at:
       - 140
       - 482
@@ -297,7 +321,7 @@ signature added with Fill & Sign.
   as: signature
 - command: text.find
   params:
-    query: Introduction to Woodland Ecology
+    text: Introduction to Woodland Ecology
   as: course
 ```
 

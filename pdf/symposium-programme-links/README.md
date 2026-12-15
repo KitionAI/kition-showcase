@@ -12,7 +12,7 @@ A one-day symposium programme whose sessions link to their abstracts on page two
 | Document | [symposium-programme-links.pdf](symposium-programme-links.pdf) (678 KB) |
 | Contents | 2 pages |
 | Features | `pdf.links`, `pdf.links.edit`, `pdf.content`, `pdf.pages`, `pdf.comments` |
-| Built by | `kition-pdf`: 52 commands in 640 ms |
+| Built by | `kition-pdf`: 52 commands in 1023 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ Every session on the programme page is covered by a link that goes to the abstra
 - `results.urls.created`: `{"count":3,"contains":"https://coolerstreets.example/2026"}`
 - `results.links.count`: `9`
 - `results.links.links`: `{"any":{"page":2,"url":"https://coolerstreets.example/speakers"}}`
-- `results.links.links.0`: `{"page":1,"to_page":2}`
+- `results.links.links.0`: `{"page":1,"toPage":2}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,66 +42,75 @@ Every session on the programme page is covered by a link that goes to the abstra
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 0
-      - 0
-      - 612
-      - 160
-    color: "#17324d"
-    fill: "#17324d"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 612
+      height: 160
+    color:
+      rgb: "#17324d"
+    fill:
+      rgb: "#17324d"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 470
-      - -60
-      - 680
-      - 150
-    color: "#e4572e"
-    fill: "#e4572e"
+    kind: oval
+    frame:
+      x: 470
+      y: -60
+      width: 210
+      height: 210
+    color:
+      rgb: "#e4572e"
+    fill:
+      rgb: "#e4572e"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 520
-      - 40
-      - 640
-      - 160
-    color: "#f3a712"
-    fill: "#f3a712"
+    kind: oval
+    frame:
+      x: 520
+      y: 40
+      width: 120
+      height: 120
+    color:
+      rgb: "#f3a712"
+    fill:
+      rgb: "#f3a712"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 72
       - 586
     to:
       - 540
       - 586
-    color: "#d5dce3"
+    color:
+      rgb: "#d5dce3"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "2"
-    type: rectangle
-    rect:
-      - 0
-      - 0
-      - 612
-      - 12
-    color: "#17324d"
-    fill: "#17324d"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 612
+      height: 12
+    color:
+      rgb: "#17324d"
+    fill:
+      rgb: "#17324d"
     width: 0
 - command: file.flatten
   params:
@@ -114,9 +123,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 46
     width: 400
     text: COOLER STREETS SYMPOSIUM
-    size: 11
+    fontSize: 11
     bold: true
-    color: "#f3a712"
+    color:
+      rgb: "#f3a712"
 - command: page.addText
   params:
     page: 1
@@ -125,9 +135,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 66
     width: 400
     text: Heat, Shade and the City
-    size: 30
+    fontSize: 30
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -136,8 +147,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 108
     width: 400
     text: Thursday 3 December 2026  ·  Old Corn Exchange, Hallam Quay
-    size: 11
-    color: "#c8d6e5"
+    fontSize: 11
+    color:
+      rgb: "#c8d6e5"
 - command: page.addText
   params:
     page: 1
@@ -146,9 +158,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 172
     width: 200
     text: PROGRAMME
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#5d6d7e"
+    color:
+      rgb: "#5d6d7e"
 - command: page.addText
   params:
     page: 1
@@ -157,9 +170,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 196
     width: 60
     text: 09:30
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -168,9 +182,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 196
     width: 400
     text: "Opening: why cities need cooler streets"
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -179,16 +194,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 214
     width: 400
     text: Leena Halvorsen  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 193
-      - 540
-      - 227
+    frame:
+      x: 136
+      y: 193
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -199,9 +215,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 252
     width: 60
     text: 10:15
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -210,9 +227,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 252
     width: 400
     text: Measuring heat street by street
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -221,16 +239,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 270
     width: 400
     text: Kofi Asante-Mensah  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 249
-      - 540
-      - 283
+    frame:
+      x: 136
+      y: 249
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -241,9 +260,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 308
     width: 60
     text: 11:30
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -252,9 +272,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 308
     width: 400
     text: Trees, shade and the cost of waiting
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -263,16 +284,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 326
     width: 400
     text: Marisol Ibarra  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 305
-      - 540
-      - 339
+    frame:
+      x: 136
+      y: 305
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -283,9 +305,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 364
     width: 60
     text: 13:30
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -294,9 +317,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 364
     width: 400
     text: "Water on the surface: blue-green corridors"
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -305,16 +329,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 382
     width: 400
     text: Teodor Lindgren  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 361
-      - 540
-      - 395
+    frame:
+      x: 136
+      y: 361
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -325,9 +350,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 420
     width: 60
     text: 14:45
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -336,9 +362,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 420
     width: 400
     text: "Workshop: mapping your own neighbourhood"
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -347,16 +374,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 438
     width: 400
     text: Aiko Brandt-Moreau  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 417
-      - 540
-      - 451
+    frame:
+      x: 136
+      y: 417
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -367,9 +395,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 476
     width: 60
     text: 16:00
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#e4572e"
+    color:
+      rgb: "#e4572e"
 - command: page.addText
   params:
     page: 1
@@ -378,9 +407,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 476
     width: 400
     text: "Panel: who pays for cooler streets?"
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 1
@@ -389,16 +419,17 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 494
     width: 400
     text: All speakers  ·  abstract on page 2
-    size: 9.5
-    color: "#5d6d7e"
+    fontSize: 9.5
+    color:
+      rgb: "#5d6d7e"
 - command: link.add
   params:
     page: 1
-    rect:
-      - 136
-      - 473
-      - 540
-      - 507
+    frame:
+      x: 136
+      y: 473
+      width: 404
+      height: 34
     toPage: 2
     highlight: outline
 - command: page.addText
@@ -409,9 +440,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 120
     width: 468
     text: "09:30  Opening: why cities need cooler streets"
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -420,8 +452,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 138
     width: 468
     text: "The day opens with the numbers: how much hotter a dense block gets than the park beside it, and what that means for sleep, work and health."
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -431,9 +464,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 206
     width: 468
     text: 10:15  Measuring heat street by street
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -442,8 +476,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 224
     width: 468
     text: Low-cost sensors on lamp posts showed a four-degree spread between neighbouring streets. How the data was gathered and cleaned.
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -453,9 +488,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 292
     width: 468
     text: 11:30  Trees, shade and the cost of waiting
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -464,8 +500,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 310
     width: 468
     text: A street tree takes fifteen years to shade a pavement. The case for planting now, and for watering the trees we already have.
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -475,9 +512,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 378
     width: 468
     text: "13:30  Water on the surface: blue-green corridors"
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -486,8 +524,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 396
     width: 468
     text: Swales, rain gardens and opened culverts cool the air and slow floods. Three pilot schemes and what they cost to maintain.
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -497,9 +536,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 464
     width: 468
     text: "14:45  Workshop: mapping your own neighbourhood"
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -508,8 +548,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 482
     width: 468
     text: "Bring a phone: we walk two blocks, log surface temperatures and turn them into a shared map before the afternoon break."
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -519,9 +560,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 550
     width: 468
     text: "16:00  Panel: who pays for cooler streets?"
-    size: 11.5
+    fontSize: 11.5
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -530,8 +572,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 568
     width: 468
     text: Councils, landlords and residents argue it out. Questions from the floor are welcome.
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
     align: justify
 - command: page.addText
   params:
@@ -543,8 +586,9 @@ Every session on the programme page is covered by a link that goes to the abstra
     text: |-
       Tickets, travel and live captions: https://coolerstreets.example/2026
       Slides go up the next day at https://coolerstreets.example/slides
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
 - command: page.addText
   params:
     page: 2
@@ -553,9 +597,10 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 60
     width: 468
     text: Abstracts
-    size: 24
+    fontSize: 24
     bold: true
-    color: "#17324d"
+    color:
+      rgb: "#17324d"
 - command: page.addText
   params:
     page: 2
@@ -564,8 +609,9 @@ Every session on the programme page is covered by a link that goes to the abstra
       - 650
     width: 468
     text: "Speaker biographies: https://coolerstreets.example/speakers"
-    size: 10
-    color: "#3b4652"
+    fontSize: 10
+    color:
+      rgb: "#3b4652"
 - command: link.addFromUrls
   as: urls
 - command: link.list

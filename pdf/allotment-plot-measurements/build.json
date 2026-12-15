@@ -12,8 +12,8 @@
   "commands": 31,
   "document": {
     "name": "allotment-plot-measurements.pdf",
-    "bytes": 170487,
-    "sha256": "a77f4a37125553e8e5772553a050b7b55cb74a643bbdc1401ea1a0f67e2624a4"
+    "bytes": 170355,
+    "sha256": "dfe870e21cb14d9e8775853d2bf2daa487c22e4c36df6eeebdb26ca0ecfd9284"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 58
+  "built_ms": 335
 }

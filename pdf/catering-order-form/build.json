@@ -12,8 +12,8 @@
   "commands": 63,
   "document": {
     "name": "catering-order-form.pdf",
-    "bytes": 305655,
-    "sha256": "d03f2cb2e3c9cf149e06996bbafc8a15a6fafdd781418616e03e4844dccb121c"
+    "bytes": 306468,
+    "sha256": "41b93ffc7bd39be78be71d2632447c6890b47b1884f8460b7c0944348e377110"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,13 @@
     "sha256": "95acd6ac81a0b825110daf65ec6a0f84b545f6843d0ec82a6ebd4d74dbff314e"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 628
+  "diagnostics": [
+    {
+      "code": "pdf.scripts-not-run",
+      "message": "The document holds scripts; Kition does not run them and keeps them in the file as they are.",
+      "severity": "info",
+      "target": {}
+    }
+  ],
+  "built_ms": 1543
 }

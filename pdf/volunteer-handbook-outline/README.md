@@ -9,10 +9,10 @@ A seven-page handbook with a nested bookmark outline, roman-numbered front matte
 
 | | |
 |---|---|
-| Document | [volunteer-handbook-outline.pdf](volunteer-handbook-outline.pdf) (527 KB) |
+| Document | [volunteer-handbook-outline.pdf](volunteer-handbook-outline.pdf) (528 KB) |
 | Contents | 7 pages |
 | Features | `pdf.bookmarks`, `pdf.bookmarks.edit`, `pdf.links`, `pdf.links.edit`, `pdf.pages`, `pdf.pages.organize`, `pdf.page-marks`, `pdf.document` |
-| Built by | `kition-pdf`: 66 commands in 554 ms |
+| Built by | `kition-pdf`: 66 commands in 1542 ms |
 
 ## About
 
@@ -34,7 +34,7 @@ the bookmarks panel showing. The thumbnail is the cover.
 - `results.outline.bookmarks.4.children.1`: `{"title":"First aid and emergencies","page":7}`
 - `results.links.count`: `3`
 - `results.links.links`: `{"all":{"page":2}}`
-- `results.view.initial_view`: `{"navigation":"Bookmarks","magnification":"FitPage"}`
+- `results.view.initialView`: `{"navigation":"bookmarks","magnification":"fitPage"}`
 - diagnostics: `pdf.font-not-embedded`
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -65,7 +65,8 @@ the bookmarks panel showing. The thumbnail is the cover.
   params:
     pages:
       - 1
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 1
@@ -74,8 +75,9 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 300
     width: 468
     text: Riverbend Community Garden
-    size: 14
-    color: "#b9d8c2"
+    fontSize: 14
+    color:
+      rgb: "#b9d8c2"
 - command: page.addText
   params:
     page: 1
@@ -84,9 +86,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 322
     width: 468
     text: Volunteer Handbook
-    size: 40
+    fontSize: 40
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -95,8 +98,9 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 380
     width: 420
     text: "Everything you need for your first season: who we are, how a work day runs, and how to stay safe among the beds and the tools."
-    size: 12
-    color: "#dcebe1"
+    fontSize: 12
+    color:
+      rgb: "#dcebe1"
 - command: page.addText
   params:
     page: 1
@@ -105,8 +109,9 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 700
     width: 468
     text: Edition 4  ·  Spring 2027
-    size: 10
-    color: "#b9d8c2"
+    fontSize: 10
+    color:
+      rgb: "#b9d8c2"
 - command: page.addText
   params:
     page: 2
@@ -115,73 +120,83 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: Contents
-    size: 26
+    fontSize: 26
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 300
-      - -120
-      - 720
-      - 300
-    color: "#255c45"
-    fill: "#255c45"
+    kind: oval
+    frame:
+      x: 300
+      y: -120
+      width: 420
+      height: 420
+    color:
+      rgb: "#255c45"
+    fill:
+      rgb: "#255c45"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 400
-      - 20
-      - 620
-      - 240
-    color: "#3f8a66"
-    fill: "#3f8a66"
+    kind: oval
+    frame:
+      x: 400
+      y: 20
+      width: 220
+      height: 220
+    color:
+      rgb: "#3f8a66"
+    fill:
+      rgb: "#3f8a66"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 470
-      - 90
-      - 550
-      - 170
-    color: "#e8b04b"
-    fill: "#e8b04b"
+    kind: oval
+    frame:
+      x: 470
+      y: 90
+      width: 80
+      height: 80
+    color:
+      rgb: "#e8b04b"
+    fill:
+      rgb: "#e8b04b"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 282
-      - 120
-      - 286
-    color: "#e8b04b"
-    fill: "#e8b04b"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 282
+      width: 48
+      height: 4
+    color:
+      rgb: "#e8b04b"
+    fill:
+      rgb: "#e8b04b"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "2"
-    type: line
+    kind: line
     from:
       - 72
       - 122
     to:
       - 540
       - 122
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
     width: 1.5
 - command: file.flatten
   params:
@@ -194,9 +209,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 146
     width: 400
     text: 1   Welcome to the garden
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 2
@@ -205,9 +221,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 146
     width: 60
     text: "1"
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
     align: right
 - command: page.addText
   params:
@@ -219,8 +236,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       Our story
       Who does what
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
 - command: page.addText
   params:
     page: 2
@@ -231,8 +249,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       1
       2
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
     align: right
 - command: page.addText
   params:
@@ -242,9 +261,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 226
     width: 400
     text: 2   A work day
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 2
@@ -253,9 +273,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 226
     width: 60
     text: "3"
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
     align: right
 - command: page.addText
   params:
@@ -267,8 +288,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       Signing in and the job board
       Compost and watering rotas
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
 - command: page.addText
   params:
     page: 2
@@ -279,8 +301,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       3
       4
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
     align: right
 - command: page.addText
   params:
@@ -290,9 +313,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 306
     width: 400
     text: 3   Safety and tools
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 2
@@ -301,9 +325,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 306
     width: 60
     text: "5"
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
     align: right
 - command: page.addText
   params:
@@ -315,8 +340,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       Tool shed rules
       First aid and emergencies
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
 - command: page.addText
   params:
     page: 2
@@ -327,8 +353,9 @@ the bookmarks panel showing. The thumbnail is the cover.
     text: |-
       5
       5
-    size: 11
-    color: "#3d4a43"
+    fontSize: 11
+    color:
+      rgb: "#3d4a43"
     align: right
 - command: page.addText
   params:
@@ -338,37 +365,38 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 400
     width: 468
     text: Select an entry to jump to it, or open the bookmarks panel for the full outline.
-    size: 9.5
+    fontSize: 9.5
     italic: true
-    color: "#7a8a80"
+    color:
+      rgb: "#7a8a80"
 - command: link.add
   params:
     page: 2
-    rect:
-      - 70
-      - 142
-      - 542
-      - 162
+    frame:
+      x: 70
+      y: 142
+      width: 472
+      height: 20
     toPage: 3
     highlight: outline
 - command: link.add
   params:
     page: 2
-    rect:
-      - 70
-      - 222
-      - 542
-      - 242
+    frame:
+      x: 70
+      y: 222
+      width: 472
+      height: 20
     toPage: 5
     highlight: outline
 - command: link.add
   params:
     page: 2
-    rect:
-      - 70
-      - 302
-      - 542
-      - 322
+    frame:
+      x: 70
+      y: 302
+      width: 472
+      height: 20
     toPage: 7
     highlight: outline
 - command: page.addText
@@ -379,9 +407,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: 1  Welcome to the garden
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 3
@@ -390,9 +419,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 126
     width: 468
     text: Our story
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 3
@@ -400,7 +430,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 148
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: The garden began in 2014 on a strip of railway land nobody wanted. Twelve neighbours cleared it in a summer; today it has forty raised beds, an orchard of heritage apples and a pond that frogs found before we did.
 - command: page.addText
@@ -411,9 +441,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: Who does what
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 4
@@ -421,7 +452,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 102
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: "Bed holders tend their own plot. Volunteers look after the shared spaces: paths, compost, the orchard and the polytunnel. The steering group of five meets on the first Monday of each month and its notes go on the shed door."
 - command: page.addText
@@ -432,9 +463,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: 2  A work day
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 5
@@ -443,9 +475,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 126
     width: 468
     text: Signing in and the job board
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 5
@@ -453,7 +486,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 148
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: Work days run from ten until one on Saturdays. Sign the book in the shed, then take a card from the job board; each card says what to do, which tools to use and who to ask.
 - command: page.addText
@@ -464,9 +497,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: Compost and watering rotas
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 6
@@ -474,7 +508,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 102
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: The three compost bays are turned in order, left to right, every second week. In dry spells the watering rota covers evenings; swap a slot on the board rather than leaving it empty.
 - command: page.addText
@@ -485,9 +519,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 80
     width: 468
     text: 3  Safety and tools
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 7
@@ -496,9 +531,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 126
     width: 468
     text: Tool shed rules
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 7
@@ -506,7 +542,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 148
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: Clean tools before they go back, blades down and handles out. Power tools are for trained volunteers only; ask a steering group member before using the strimmer.
 - command: page.addText
@@ -517,9 +553,10 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 220
     width: 468
     text: First aid and emergencies
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#1f4d3a"
+    color:
+      rgb: "#1f4d3a"
 - command: page.addText
   params:
     page: 7
@@ -527,7 +564,7 @@ the bookmarks panel showing. The thumbnail is the cover.
       - 72
       - 242
     width: 468
-    size: 11
+    fontSize: 11
     align: justify
     text: The first-aid box hangs inside the shed door. Report every injury, however small, in the accident book. In an emergency call for help first, then send someone to meet the ambulance at the main gate.
 - command: bookmark.add
@@ -590,7 +627,7 @@ the bookmarks panel showing. The thumbnail is the cover.
   params:
     from: 1
     to: 2
-    style: lower-roman
+    style: lowerRoman
 - command: page.number
   params:
     from: 3
@@ -607,11 +644,12 @@ the bookmarks panel showing. The thumbnail is the cover.
     footerLeft: Volunteer Handbook
     footerRight: <<1>>
     fontSize: 9
-    color: "#7a8a80"
+    color:
+      rgb: "#7a8a80"
 - command: file.setInitialView
   params:
     navigation: bookmarks
-    magnification: fit_page
+    magnification: fitPage
   as: view
 - command: bookmark.list
   as: outline

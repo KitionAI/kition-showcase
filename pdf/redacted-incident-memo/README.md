@@ -12,7 +12,7 @@ A council memo released under a records request, with names, phone numbers, emai
 | Document | [redacted-incident-memo.pdf](redacted-incident-memo.pdf) (272 KB) |
 | Contents | 1 page |
 | Features | `pdf.redact`, `pdf.redact.apply`, `pdf.content`, `pdf.text` |
-| Built by | `kition-pdf`: 23 commands in 346 ms |
+| Built by | `kition-pdf`: 23 commands in 436 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ checks confirm that a name can no longer be found in the page text.
 - `inspect.pages`: `{"count":1}`
 - `results.phones.marked`: `2`
 - `results.emails.marked`: `1`
-- `results.names.matched_words`: `[{"word":"Delphine Okoro","marked":1},{"word":"Rowan Achterberg","marked":2}]`
+- `results.names.matchedWords`: `[{"word":"Delphine Okoro","marked":1},{"word":"Rowan Achterberg","marked":2}]`
 - `results.applied.applied`: `7`
 - `results.search.matches`: `{"count":0}`
 - `results.kept.matches`: `{"count":1}`
@@ -42,27 +42,30 @@ checks confirm that a name can no longer be found in the page text.
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 72
-      - 540
-      - 76
-    color: "#7a1f2b"
-    fill: "#7a1f2b"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 72
+      width: 468
+      height: 4
+    color:
+      rgb: "#7a1f2b"
+    fill:
+      rgb: "#7a1f2b"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 72
       - 214
     to:
       - 540
       - 214
-    color: "#9aa0a6"
+    color:
+      rgb: "#9aa0a6"
     width: 0.75
 - command: file.flatten
   params:
@@ -75,9 +78,10 @@ checks confirm that a name can no longer be found in the page text.
       - 90
     width: 300
     text: Ashcombe District Council
-    size: 11
+    fontSize: 11
     bold: true
-    color: "#7a1f2b"
+    color:
+      rgb: "#7a1f2b"
 - command: page.addText
   params:
     page: 1
@@ -86,8 +90,9 @@ checks confirm that a name can no longer be found in the page text.
       - 90
     width: 200
     text: Released under records request RR-2026-0418
-    size: 8.5
-    color: "#6b7280"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7280"
     align: right
 - command: page.addText
   params:
@@ -97,9 +102,10 @@ checks confirm that a name can no longer be found in the page text.
       - 116
     width: 468
     text: MEMORANDUM
-    size: 20
+    fontSize: 20
     bold: true
-    color: "#1f2937"
+    color:
+      rgb: "#1f2937"
 - command: page.addText
   params:
     page: 1
@@ -112,9 +118,10 @@ checks confirm that a name can no longer be found in the page text.
       From:
       Date:
       Subject:
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#374151"
+    color:
+      rgb: "#374151"
 - command: page.addText
   params:
     page: 1
@@ -127,8 +134,9 @@ checks confirm that a name can no longer be found in the page text.
       Rowan Achterberg, Parks Safety Officer
       12 August 2026
       Playground equipment incident at Millbrook Park
-    size: 10
-    color: "#374151"
+    fontSize: 10
+    color:
+      rgb: "#374151"
 - command: page.addText
   params:
     page: 1
@@ -137,9 +145,10 @@ checks confirm that a name can no longer be found in the page text.
       - 234
     width: 468
     text: What happened
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1f2937"
+    color:
+      rgb: "#1f2937"
 - command: page.addText
   params:
     page: 1
@@ -147,7 +156,7 @@ checks confirm that a name can no longer be found in the page text.
       - 72
       - 254
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: On the afternoon of 9 August a chain on the large swing at Millbrook Park parted at its top shackle. A child fell about one metre onto the safety surfacing and was checked by paramedics at the scene. The parent, Delphine Okoro, reported the fault by phone on 0161 555 0193 and by email to parks.safety@ashcombe.example the same evening.
 - command: page.addText
@@ -158,9 +167,10 @@ checks confirm that a name can no longer be found in the page text.
       - 334
     width: 468
     text: Witness account
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1f2937"
+    color:
+      rgb: "#1f2937"
 - command: page.addText
   params:
     page: 1
@@ -168,7 +178,7 @@ checks confirm that a name can no longer be found in the page text.
       - 72
       - 354
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: A neighbour who was walking a dog nearby said the swing had been creaking for several days and that older children often swung it sideways. She gave her name and address to the duty officer and agreed to be contacted again if the committee needs a statement.
 - command: page.addText
@@ -179,9 +189,10 @@ checks confirm that a name can no longer be found in the page text.
       - 436
     width: 468
     text: Action taken
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1f2937"
+    color:
+      rgb: "#1f2937"
 - command: page.addText
   params:
     page: 1
@@ -189,7 +200,7 @@ checks confirm that a name can no longer be found in the page text.
       - 72
       - 456
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: The swing bay was closed the next morning. The supplier inspected all four parks with the same model and replaced eleven shackles. Rowan Achterberg will report the inspection results in full at the September meeting; questions before then can go to 0161 555 0170.
 - command: page.addText
@@ -200,9 +211,10 @@ checks confirm that a name can no longer be found in the page text.
       - 524
     width: 468
     text: Recommendation
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1f2937"
+    color:
+      rgb: "#1f2937"
 - command: page.addText
   params:
     page: 1
@@ -210,7 +222,7 @@ checks confirm that a name can no longer be found in the page text.
       - 72
       - 544
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: That the committee moves swing inspections from quarterly to monthly, and adds chain wear to the checklist the play inspectors use.
 - command: redaction.mark
@@ -240,22 +252,22 @@ checks confirm that a name can no longer be found in the page text.
 - command: redaction.mark
   params:
     page: 1
-    rect:
-      - 70
-      - 352
-      - 542
-      - 418
+    frame:
+      x: 70
+      y: 352
+      width: 472
+      height: 66
     overlay: Witness details withheld
   as: witness
 - command: redaction.apply
   as: applied
 - command: text.find
   params:
-    query: Okoro
+    text: Okoro
   as: search
 - command: text.find
   params:
-    query: swing bay
+    text: swing bay
   as: kept
 ```
 

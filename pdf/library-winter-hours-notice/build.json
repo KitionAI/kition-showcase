@@ -12,8 +12,8 @@
   "commands": 31,
   "document": {
     "name": "library-winter-hours-notice.pdf",
-    "bytes": 227466,
-    "sha256": "d881adc8c5c1f9fc48744bfb4c01aaa0fda0e5010c1cb2f574d760a794e45364"
+    "bytes": 227475,
+    "sha256": "92fbc195c340e79621166c2ca5673f91f9887c17b37981796d8a82115aa80315"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 209
+  "built_ms": 258
 }

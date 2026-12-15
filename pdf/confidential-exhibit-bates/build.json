@@ -12,8 +12,8 @@
   "commands": 21,
   "document": {
     "name": "confidential-exhibit-bates.pdf",
-    "bytes": 348814,
-    "sha256": "81397f3bab2de7bef6c5de10d359597894f1214a06aa1be8e3a29968ba19ec2d"
+    "bytes": 349194,
+    "sha256": "dab4aa89042895509494b752795e9e046a8cfbf9f91a45d1262bb8e8bef47895"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,10 +30,10 @@
       "message": "The font Helvetica is not embedded; it is one of the standard 14 fonts, which viewers supply.",
       "severity": "info",
       "target": {
-        "page": 1,
-        "path": "font:Helvetica"
+        "objectId": "page:p4",
+        "part": "page:p4"
       }
     }
   ],
-  "built_ms": 203
+  "built_ms": 666
 }

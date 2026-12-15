@@ -9,10 +9,10 @@ A two-page freelance contract with numbered clauses, initials boxes on each page
 
 | | |
 |---|---|
-| Document | [design-services-agreement.pdf](design-services-agreement.pdf) (636 KB) |
+| Document | [design-services-agreement.pdf](design-services-agreement.pdf) (637 KB) |
 | Contents | 2 pages; 8 form fields |
 | Features | `pdf.forms`, `pdf.fill-sign`, `pdf.content`, `pdf.page-marks`, `pdf.pages` |
-| Built by | `kition-pdf`: 44 commands in 483 ms |
+| Built by | `kition-pdf`: 44 commands in 1194 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
 
 - `inspect.pages`: `{"count":2}`
 - `inspect.formFields`: `8`
-- `results.form.fields`: `{"any":{"name":"client_signature","type":"signature","value":null}}`
+- `results.form.fields`: `{"any":{"name":"client_signature","kind":"signature","value":null}}`
 - `results.signed.pages`: `2`
 - diagnostics: `pdf.font-not-embedded`
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -46,9 +46,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 76
     width: 468
     text: DESIGN SERVICES AGREEMENT
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
     align: center
 - command: page.addText
   params:
@@ -58,8 +59,9 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 102
     width: 468
     text: Agreement no. DSA-2026-031
-    size: 10
-    color: "#6b7785"
+    fontSize: 10
+    color:
+      rgb: "#6b7785"
     align: center
 - command: page.addText
   params:
@@ -68,7 +70,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 136
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: This agreement is made between Fernhill Bakery Cooperative (the Client) and Odile Marchetti, trading as Marchetti Studio (the Designer). The Client engages the Designer to create a new visual identity for its three shops, and the Designer accepts on the terms below.
 - command: page.addText
@@ -79,9 +81,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 206
     width: 468
     text: 1.  Scope of work
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 1
@@ -89,7 +92,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 226
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: The Designer will deliver a logo in full colour and one colour, a palette of six colours, a type pairing, shop signage artwork for three frontages, and a twelve-page brand guide. Two rounds of revisions are included for each deliverable; further rounds are charged at the day rate in clause 3.
 - command: page.addText
@@ -100,9 +103,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 310
     width: 468
     text: 2.  Timeline
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 1
@@ -110,7 +114,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 330
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: Work starts on 16 November 2026. Logo concepts are presented on 4 December, signage artwork on 15 January, and the brand guide on 5 February 2027. The Client will give feedback within five working days of each presentation; a later reply moves the following dates by the same number of days.
 - command: page.addText
@@ -121,9 +125,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 414
     width: 468
     text: 3.  Fees and payment
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 1
@@ -131,7 +136,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 434
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: "The fixed fee is 7,800 in three instalments: 30 percent on signing, 40 percent on approval of the logo, and 30 percent on delivery of the brand guide. Extra work is charged at 520 per day. Invoices are due within 21 days."
 - command: page.addText
@@ -142,9 +147,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 504
     width: 468
     text: 4.  Ownership
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 1
@@ -152,7 +158,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 524
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: Once the final instalment is paid, the Client owns the approved artwork and may use it without limit. The Designer keeps the rights to rejected concepts and may show the finished work in a portfolio after the public launch.
 - command: page.addText
@@ -163,18 +169,19 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 690
     width: 90
     text: Initials
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 496
-      - 682
-      - 540
-      - 704
+    kind: text
+    frame:
+      x: 496
+      y: 682
+      width: 44
+      height: 22
     name: initials_client_p1
 - command: page.addText
   params:
@@ -184,9 +191,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 76
     width: 468
     text: 5.  Cancellation
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 2
@@ -194,7 +202,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 96
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: Either party may end this agreement with 14 days' written notice. The Client then pays for the work done up to the notice date, and the Designer hands over all files for paid deliverables.
 - command: page.addText
@@ -205,9 +213,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 166
     width: 468
     text: 6.  Governing terms
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: page.addText
   params:
     page: 2
@@ -215,7 +224,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 72
       - 186
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: This is the whole agreement between the parties. Changes are valid only in writing and signed by both. Signed copies exchanged electronically count as originals.
 - command: page.addText
@@ -226,34 +235,39 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 262
     width: 468
     text: Signed by the parties
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#1c2b39"
+    color:
+      rgb: "#1c2b39"
 - command: comment.add
   params:
     anchor:
       page: "2"
-    type: rectangle
-    rect:
-      - 72
-      - 284
-      - 300
-      - 470
-    color: "#c9d2db"
-    fill: "#f6f8fa"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 284
+      width: 228
+      height: 186
+    color:
+      rgb: "#c9d2db"
+    fill:
+      rgb: "#f6f8fa"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "2"
-    type: rectangle
-    rect:
-      - 312
-      - 284
-      - 540
-      - 470
-    color: "#c9d2db"
-    fill: "#f6f8fa"
+    kind: rectangle
+    frame:
+      x: 312
+      y: 284
+      width: 228
+      height: 186
+    color:
+      rgb: "#c9d2db"
+    fill:
+      rgb: "#f6f8fa"
     width: 1
 - command: file.flatten
   params:
@@ -266,9 +280,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 298
     width: 200
     text: THE CLIENT
-    size: 9
+    fontSize: 9
     bold: true
-    color: "#6b7785"
+    color:
+      rgb: "#6b7785"
 - command: page.addText
   params:
     page: 2
@@ -277,9 +292,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 298
     width: 200
     text: THE DESIGNER
-    size: 9
+    fontSize: 9
     bold: true
-    color: "#6b7785"
+    color:
+      rgb: "#6b7785"
 - command: page.addText
   params:
     page: 2
@@ -288,8 +304,9 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 318
     width: 200
     text: Signature
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: page.addText
   params:
     page: 2
@@ -298,27 +315,28 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 318
     width: 200
     text: Signature
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: form.addField
   params:
     page: 2
-    type: signature
-    rect:
-      - 86
-      - 330
-      - 286
-      - 370
+    kind: signature
+    frame:
+      x: 86
+      y: 330
+      width: 200
+      height: 40
     name: client_signature
 - command: form.addField
   params:
     page: 2
-    type: signature
-    rect:
-      - 326
-      - 330
-      - 526
-      - 370
+    kind: signature
+    frame:
+      x: 326
+      y: 330
+      width: 200
+      height: 40
     name: designer_signature
 - command: page.addText
   params:
@@ -328,8 +346,9 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 382
     width: 200
     text: Name and role
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: page.addText
   params:
     page: 2
@@ -338,27 +357,28 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 382
     width: 200
     text: Name and role
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: form.addField
   params:
     page: 2
-    type: text
-    rect:
-      - 86
-      - 394
-      - 286
-      - 414
+    kind: text
+    frame:
+      x: 86
+      y: 394
+      width: 200
+      height: 20
     name: client_name
 - command: form.addField
   params:
     page: 2
-    type: text
-    rect:
-      - 326
-      - 394
-      - 526
-      - 414
+    kind: text
+    frame:
+      x: 326
+      y: 394
+      width: 200
+      height: 20
     name: designer_name
 - command: page.addText
   params:
@@ -368,8 +388,9 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 424
     width: 200
     text: Date
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: page.addText
   params:
     page: 2
@@ -378,27 +399,28 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 424
     width: 200
     text: Date
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
 - command: form.addField
   params:
     page: 2
-    type: date
-    rect:
-      - 86
-      - 436
-      - 286
-      - 456
+    kind: date
+    frame:
+      x: 86
+      y: 436
+      width: 200
+      height: 20
     name: client_date
 - command: form.addField
   params:
     page: 2
-    type: date
-    rect:
-      - 326
-      - 436
-      - 526
-      - 456
+    kind: date
+    frame:
+      x: 326
+      y: 436
+      width: 200
+      height: 20
     name: designer_date
 - command: page.addText
   params:
@@ -408,18 +430,19 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - 690
     width: 90
     text: Initials
-    size: 8.5
-    color: "#6b7785"
+    fontSize: 8.5
+    color:
+      rgb: "#6b7785"
     align: right
 - command: form.addField
   params:
     page: 2
-    type: text
-    rect:
-      - 496
-      - 682
-      - 540
-      - 704
+    kind: text
+    frame:
+      x: 496
+      y: 682
+      width: 44
+      height: 22
     name: initials_client_p2
 - command: form.setProps
   params:
@@ -431,8 +454,10 @@ the client's signature field is still empty. The thumbnail shows the signature p
       - initials_client_p1
       - initials_client_p2
     appearance:
-      border: "#9aa8b6"
-      fill: "#ffffff"
+      border:
+        rgb: "#9aa8b6"
+      fill:
+        rgb: "#ffffff"
       width: 1
     fontSize: 10
 - command: form.setProps
@@ -450,7 +475,7 @@ the client's signature field is still empty. The thumbnail shows the signature p
 - command: fillSign.add
   params:
     page: 2
-    type: signature
+    kind: signature
     at:
       - 334
       - 352
@@ -463,7 +488,8 @@ the client's signature field is still empty. The thumbnail shows the signature p
     headerRight: Fernhill Bakery Cooperative
     footerCenter: <<Page 1 of n>>
     fontSize: 8.5
-    color: "#8a96a3"
+    color:
+      rgb: "#8a96a3"
 - command: form.listFields
   as: form
 ```

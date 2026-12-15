@@ -14,21 +14,21 @@ description: |
 document: { name: reviewed-quarterly-report.pdf, width: 612, height: 792 }
 steps:
   # The report itself: a title block, two paragraphs and a small results table.
-  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 330, 540, 352], color: "#2f4858", fill: "#2f4858", width: 0 } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 374, 540, 396], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 418, 540, 440], color: "#eef2f4", fill: "#eef2f4", width: 0 } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 462], to: [540, 462], color: "#2f4858", width: 1 } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 112], to: [540, 112], color: "#2f4858", width: 2 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: rectangle, frame: { x: 72, y: 330, width: 468, height: 22 }, color: { rgb: "#2f4858" }, fill: { rgb: "#2f4858" }, width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: rectangle, frame: { x: 72, y: 374, width: 468, height: 22 }, color: { rgb: "#eef2f4" }, fill: { rgb: "#eef2f4" }, width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: rectangle, frame: { x: 72, y: 418, width: 468, height: 22 }, color: { rgb: "#eef2f4" }, fill: { rgb: "#eef2f4" }, width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: line, from: [72, 462], to: [540, 462], color: { rgb: "#2f4858" }, width: 1 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: line, from: [72, 112], to: [540, 112], color: { rgb: "#2f4858" }, width: 2 } }
   - { command: file.flatten, params: { comments: true } }
-  - { command: page.addText, params: { page: 1, at: [72, 64], width: 400, text: "Q3 Operations Report", size: 22, bold: true, color: "#2f4858" } }
-  - { command: page.addText, params: { page: 1, at: [72, 92], width: 400, text: "Northgate Bike Share  ·  Prepared for the board, October 2026", size: 10, color: "#6c7a83" } }
-  - { command: page.addText, params: { page: 1, at: [72, 130], width: 468, text: Summary, size: 13, bold: true, color: "#2f4858" } }
+  - { command: page.addText, params: { page: 1, at: [72, 64], width: 400, text: "Q3 Operations Report", fontSize: 22, bold: true, color: { rgb: "#2f4858" } } }
+  - { command: page.addText, params: { page: 1, at: [72, 92], width: 400, text: "Northgate Bike Share  ·  Prepared for the board, October 2026", fontSize: 10, color: { rgb: "#6c7a83" } } }
+  - { command: page.addText, params: { page: 1, at: [72, 130], width: 468, text: Summary, fontSize: 13, bold: true, color: { rgb: "#2f4858" } } }
   - command: page.addText
     params:
       page: 1
       at: [72, 150]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "Ridership grew for the third quarter in a row, helped by the twelve new docking stations along the canal path. Average trip length fell slightly as more riders used the bikes for short hops between the rail station and the business park. Fleet availability stayed above target in every month."
   - command: page.addText
@@ -36,38 +36,38 @@ steps:
       page: 1
       at: [72, 210]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "Maintenance costs rose because of the brake recall in August, which took forty bikes out of service for nine days. We expect costs to return to normal in Q4. The winter pricing trial starts in December and will be reported on in the next issue."
-  - { command: page.addText, params: { page: 1, at: [72, 304], width: 468, text: Key figures, size: 13, bold: true, color: "#2f4858" } }
-  - { command: page.addText, params: { page: 1, at: [80, 335], width: 200, text: Measure, size: 10, bold: true, color: "#ffffff" } }
-  - { command: page.addText, params: { page: 1, at: [300, 335], width: 110, text: Q2, size: 10, bold: true, color: "#ffffff", align: right } }
-  - { command: page.addText, params: { page: 1, at: [420, 335], width: 110, text: Q3, size: 10, bold: true, color: "#ffffff", align: right } }
-  - { command: page.addText, params: { page: 1, at: [80, 358], width: 200, text: Trips, size: 10 } }
-  - { command: page.addText, params: { page: 1, at: [300, 358], width: 110, text: "184,200", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [420, 358], width: 110, text: "212,900", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [80, 380], width: 200, text: Active members, size: 10 } }
-  - { command: page.addText, params: { page: 1, at: [300, 380], width: 110, text: "9,420", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [420, 380], width: 110, text: "10,150", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [80, 402], width: 200, text: Fleet availability, size: 10 } }
-  - { command: page.addText, params: { page: 1, at: [300, 402], width: 110, text: "96.1%", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [420, 402], width: 110, text: "95.4%", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [80, 424], width: 200, text: Maintenance cost, size: 10 } }
-  - { command: page.addText, params: { page: 1, at: [300, 424], width: 110, text: "41,300", size: 10, align: right } }
-  - { command: page.addText, params: { page: 1, at: [420, 424], width: 110, text: "58,700", size: 10, align: right, bold: true } }
-  - { command: page.addText, params: { page: 1, at: [72, 478], width: 468, text: "Figures are unaudited. Costs are in thousands of credits.", size: 8.5, italic: true, color: "#6c7a83" } }
+  - { command: page.addText, params: { page: 1, at: [72, 304], width: 468, text: Key figures, fontSize: 13, bold: true, color: { rgb: "#2f4858" } } }
+  - { command: page.addText, params: { page: 1, at: [80, 335], width: 200, text: Measure, fontSize: 10, bold: true, color: { rgb: "#ffffff" } } }
+  - { command: page.addText, params: { page: 1, at: [300, 335], width: 110, text: Q2, fontSize: 10, bold: true, color: { rgb: "#ffffff" }, align: right } }
+  - { command: page.addText, params: { page: 1, at: [420, 335], width: 110, text: Q3, fontSize: 10, bold: true, color: { rgb: "#ffffff" }, align: right } }
+  - { command: page.addText, params: { page: 1, at: [80, 358], width: 200, text: Trips, fontSize: 10 } }
+  - { command: page.addText, params: { page: 1, at: [300, 358], width: 110, text: "184,200", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [420, 358], width: 110, text: "212,900", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [80, 380], width: 200, text: Active members, fontSize: 10 } }
+  - { command: page.addText, params: { page: 1, at: [300, 380], width: 110, text: "9,420", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [420, 380], width: 110, text: "10,150", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [80, 402], width: 200, text: Fleet availability, fontSize: 10 } }
+  - { command: page.addText, params: { page: 1, at: [300, 402], width: 110, text: "96.1%", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [420, 402], width: 110, text: "95.4%", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [80, 424], width: 200, text: Maintenance cost, fontSize: 10 } }
+  - { command: page.addText, params: { page: 1, at: [300, 424], width: 110, text: "41,300", fontSize: 10, align: right } }
+  - { command: page.addText, params: { page: 1, at: [420, 424], width: 110, text: "58,700", fontSize: 10, align: right, bold: true } }
+  - { command: page.addText, params: { page: 1, at: [72, 478], width: 468, text: "Figures are unaudited. Costs are in thousands of credits.", fontSize: 8.5, italic: true, color: { rgb: "#6c7a83" } } }
   # The review.
-  - { command: comment.add, params: { anchor: { page: "1" }, type: highlight, find: "twelve new docking stations", color: yellow, author: Ines Faro } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: highlight, find: "brake recall in August", color: "#ffb3c1", author: Tomas Bekele } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: replace, find: "slightly", body: "by 6 percent", color: blue, author: Ines Faro } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: squiggly, find: "next issue", color: green, author: Tomas Bekele } }
-  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 146 } }, type: note, body: "Name the stations or link the map in the appendix.", author: Ines Faro, color: yellow }, as: note1 }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: highlight, find: "twelve new docking stations", color: { rgb: "#FFEF00" }, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: highlight, find: "brake recall in August", color: { rgb: "#ffb3c1" }, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: replace, find: "slightly", body: "by 6 percent", color: { rgb: "#0078D6" }, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: squiggly, find: "next issue", color: { rgb: "#2E9E5C" }, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 146 } }, kind: note, body: "Name the stations or link the map in the appendix.", author: Ines Faro, color: { rgb: "#FFEF00" } }, as: note1 }
   - { command: comment.reply, params: { id: $note1.comment.id, body: "Map added as appendix B.", author: Tomas Bekele } }
   - { command: comment.resolve, params: { id: $note1.comment.id, resolved: true, author: Ines Faro } }
-  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 206 } }, type: note, body: "Say how many days the recall cost in total, not per bike.", author: Tomas Bekele, color: "#ff8fa3" } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: cloud, points: [[478, 424], [534, 424], [534, 436], [478, 436]], color: red, width: 1.5, author: Tomas Bekele } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: callout, rect: [300, 500, 440, 544], to: [478, 440], knee: [462, 522], body: "42% up on Q2: split the recall from routine work.", color: red, fontSize: 9.5, author: Tomas Bekele } }
-  - { command: comment.add, params: { anchor: { page: "1", point: { x: 150, y: 536 } }, type: stamp, stamp: preliminary results, author: Ines Faro } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 548, y: 206 } }, kind: note, body: "Say how many days the recall cost in total, not per bike.", author: Tomas Bekele, color: { rgb: "#ff8fa3" } } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: cloud, points: [[478, 424], [534, 424], [534, 436], [478, 436]], color: { rgb: "#E32222" }, width: 1.5, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: callout, frame: { x: 300, y: 500, width: 140, height: 44 }, to: [478, 440], knee: [462, 522], body: "42% up on Q2: split the recall from routine work.", color: { rgb: "#E32222" }, fontSize: 9.5, author: Tomas Bekele } }
+  - { command: comment.add, params: { anchor: { page: "1", point: { x: 150, y: 536 } }, kind: stamp, stamp: preliminaryResults, author: Ines Faro } }
   - { command: comment.list, params: { page: 1 }, as: comments }
 thumbnail: { area: [40, 40, 612, 580] }
 expected:
@@ -76,7 +76,7 @@ expected:
       pages: { count: 1 }
   - actual: results
     values:
-      comments.threads: { count: 9, any: { type: Stamp } }
-      comments.threads.0: { type: Text, reviewState: completed, comments: { count: 2 } }
+      comments.threads: { count: 9, any: { kind: stamp } }
+      comments.threads.0: { kind: note, reviewState: completed, comments: { count: 2 } }
       comments.threads.0.comments.0.author: Ines Faro
 since: "2026-11-09"

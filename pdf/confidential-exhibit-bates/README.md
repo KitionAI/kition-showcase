@@ -12,7 +12,7 @@ A three-page tribunal exhibit stamped with a diagonal CONFIDENTIAL watermark, an
 | Document | [confidential-exhibit-bates.pdf](confidential-exhibit-bates.pdf) (341 KB) |
 | Contents | 3 pages |
 | Features | `pdf.page-marks`, `pdf.content`, `pdf.pages`, `pdf.text` |
-| Built by | `kition-pdf`: 21 commands in 203 ms |
+| Built by | `kition-pdf`: 21 commands in 666 ms |
 
 ## About
 
@@ -48,9 +48,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 86
     width: 468
     text: Kestrel Lane Housing Association
-    size: 11
+    fontSize: 11
     bold: true
-    color: "#4b5563"
+    color:
+      rgb: "#4b5563"
 - command: page.addText
   params:
     page: 1
@@ -59,9 +60,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 106
     width: 468
     text: Minutes of the Board Meeting
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 1
@@ -70,8 +72,9 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 138
     width: 468
     text: "Held on 14 May 2026 at the Ferry Street office. Present: the chair, five board members, the chief executive and the company secretary."
-    size: 10.5
-    color: "#374151"
+    fontSize: 10.5
+    color:
+      rgb: "#374151"
 - command: page.addText
   params:
     page: 1
@@ -80,9 +83,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 186
     width: 468
     text: 1.  Repairs backlog
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 1
@@ -90,9 +94,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 206
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
-    color: "#374151"
+    color:
+      rgb: "#374151"
     text: The chief executive reported 312 open repair requests, of which 41 were older than ninety days. Damp and mould cases made up a third of the older requests. The board asked for a weekly figure until the number of old requests falls below ten.
 - command: page.addText
   params:
@@ -102,9 +107,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 280
     width: 468
     text: 2.  Contractor framework
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 1
@@ -112,9 +118,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 300
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
-    color: "#374151"
+    color:
+      rgb: "#374151"
     text: Two of the four framework contractors missed their response targets in every month of the first quarter. The board agreed to issue formal notices and to bring the retender forward by six months. One member asked that tenants sit on the selection panel; this was agreed.
 - command: page.addText
   params:
@@ -124,9 +131,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 386
     width: 468
     text: 3.  Tenant complaint, Block C
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 1
@@ -134,9 +142,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 406
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
-    color: "#374151"
+    color:
+      rgb: "#374151"
     text: The company secretary summarised the complaint about the lift outages in Block C. The association accepts that residents were without a working lift for nineteen days in March. The board approved a goodwill payment to each affected household and an independent review of the maintenance contract.
 - command: page.addText
   params:
@@ -146,9 +155,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 86
     width: 468
     text: 4.  Finance
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 2
@@ -156,9 +166,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 106
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
-    color: "#374151"
+    color:
+      rgb: "#374151"
     text: Rental income was on budget. Repair spending was eleven percent over budget because of the damp programme. The board noted the variance and asked for a revised forecast at the July meeting.
 - command: page.addText
   params:
@@ -168,9 +179,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 176
     width: 468
     text: 5.  Any other business
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 2
@@ -178,9 +190,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 196
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
-    color: "#374151"
+    color:
+      rgb: "#374151"
     text: None. The meeting closed at 20:40. The next meeting is on 9 July 2026.
 - command: page.addText
   params:
@@ -190,9 +203,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 86
     width: 468
     text: "Appendix: action log"
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: page.addText
   params:
     page: 3
@@ -200,8 +214,9 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
       - 72
       - 110
     width: 468
-    size: 10.5
-    color: "#374151"
+    fontSize: 10.5
+    color:
+      rgb: "#374151"
     text: |-
       A1  Weekly repairs figure to the board - chief executive - from 21 May
       A2  Formal notices to two contractors - head of assets - by 31 May
@@ -210,9 +225,10 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
 - command: file.setWatermark
   params:
     text: CONFIDENTIAL
-    color: "#c0392b"
+    color:
+      rgb: "#c0392b"
     opacity: 0.18
-    rotation: 45
+    rotation: -45
     behind: true
 - command: file.setHeaderFooter
   params:
@@ -221,14 +237,15 @@ pages read KLM-000418, KLM-000419 and KLM-000420. The checks find the numbers in
     footerRight: <<Bates Number#6#418#KLM-#>>
     footerLeft: Disclosed under order of 2 October 2026
     fontSize: 9
-    color: "#7f1d1d"
+    color:
+      rgb: "#7f1d1d"
 - command: text.find
   params:
-    query: KLM-000418
+    text: KLM-000418
   as: first
 - command: text.find
   params:
-    query: KLM-000420
+    text: KLM-000420
   as: last
 ```
 

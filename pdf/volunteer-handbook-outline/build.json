@@ -12,8 +12,8 @@
   "commands": 66,
   "document": {
     "name": "volunteer-handbook-outline.pdf",
-    "bytes": 539240,
-    "sha256": "6159376cb382ead99248d02189dd373cd6788e330d5c54b2621e045940cac1d7"
+    "bytes": 540269,
+    "sha256": "7adb9ed2f74dcaff03f2a0119bf605bbb48a923b4795d374be21c7588792ae58"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,10 +30,10 @@
       "message": "The font Helvetica is not embedded; it is one of the standard 14 fonts, which viewers supply.",
       "severity": "info",
       "target": {
-        "page": 3,
-        "path": "font:Helvetica"
+        "objectId": "page:c0e1fb40-3330-79f0-9c97-b138055d92ec",
+        "part": "page:c0e1fb40-3330-79f0-9c97-b138055d92ec"
       }
     }
   ],
-  "built_ms": 554
+  "built_ms": 1542
 }

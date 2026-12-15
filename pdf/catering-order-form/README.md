@@ -9,10 +9,10 @@ A bakery's catering order form whose line totals, subtotal, delivery and grand t
 
 | | |
 |---|---|
-| Document | [catering-order-form.pdf](catering-order-form.pdf) (298 KB) |
+| Document | [catering-order-form.pdf](catering-order-form.pdf) (299 KB) |
 | Contents | 1 page; 16 form fields |
-| Features | `pdf.forms`, `pdf.forms.fill`, `pdf.javascript`, `pdf.content` |
-| Built by | `kition-pdf`: 63 commands in 628 ms |
+| Features | `pdf.forms`, `pdf.forms.fill`, `pdf.content` |
+| Built by | `kition-pdf`: 63 commands in 1543 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
 ## Checks
 
 - `inspect.formFields`: `16`
-- `results.form.fields`: `{"any":{"name":"total","read_only":true,"display":"172.60"}}`
+- `results.form.fields`: `{"any":{"name":"total","readOnly":true,"display":"172.60"}}`
 - `results.form.fields.3`: `{"name":"line1","display":"28.80"}`
 - `results.form.fields.12`: `{"name":"subtotal","display":"172.60"}`
-- `results.form.fields.15`: `{"name":"clear","type":"button"}`
+- `results.form.fields.15`: `{"name":"clear","kind":"button"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -41,79 +41,90 @@ button, its caption white on the bakery's brown, resets the five quantities.
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 0
-      - 0
-      - 612
-      - 12
-    color: "#8c4a2f"
-    fill: "#8c4a2f"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 612
+      height: 12
+    color:
+      rgb: "#8c4a2f"
+    fill:
+      rgb: "#8c4a2f"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 64
-      - 222
-      - 548
-      - 244
-    color: "#8c4a2f"
-    fill: "#8c4a2f"
+    kind: rectangle
+    frame:
+      x: 64
+      y: 222
+      width: 484
+      height: 22
+    color:
+      rgb: "#8c4a2f"
+    fill:
+      rgb: "#8c4a2f"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 64
-      - 272
-      - 548
-      - 300
-    color: "#f7efe9"
-    fill: "#f7efe9"
+    kind: rectangle
+    frame:
+      x: 64
+      y: 272
+      width: 484
+      height: 28
+    color:
+      rgb: "#f7efe9"
+    fill:
+      rgb: "#f7efe9"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 64
-      - 328
-      - 548
-      - 356
-    color: "#f7efe9"
-    fill: "#f7efe9"
+    kind: rectangle
+    frame:
+      x: 64
+      y: 328
+      width: 484
+      height: 28
+    color:
+      rgb: "#f7efe9"
+    fill:
+      rgb: "#f7efe9"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 64
       - 394
     to:
       - 548
       - 394
-    color: "#8c4a2f"
+    color:
+      rgb: "#8c4a2f"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 330
-      - 470
-      - 548
-      - 498
-    color: "#8c4a2f"
-    fill: "#8c4a2f"
+    kind: rectangle
+    frame:
+      x: 330
+      y: 470
+      width: 218
+      height: 28
+    color:
+      rgb: "#8c4a2f"
+    fill:
+      rgb: "#8c4a2f"
     width: 0
 - command: file.flatten
   params:
@@ -126,10 +137,11 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 48
     width: 300
     text: Crumb & Hearth
-    size: 28
+    fontSize: 28
     bold: true
-    font: times
-    color: "#8c4a2f"
+    fontFamily: times
+    color:
+      rgb: "#8c4a2f"
 - command: page.addText
   params:
     page: 1
@@ -140,8 +152,9 @@ button, its caption white on the bakery's brown, resets the five quantities.
     text: |-
       Bakery and events catering
       7 Tannery Lane, Westholm
-    size: 10
-    color: "#6b5a50"
+    fontSize: 10
+    color:
+      rgb: "#6b5a50"
 - command: page.addText
   params:
     page: 1
@@ -150,9 +163,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 52
     width: 200
     text: CATERING ORDER
-    size: 16
+    fontSize: 16
     bold: true
-    color: "#2b211c"
+    color:
+      rgb: "#2b211c"
     align: right
 - command: page.addText
   params:
@@ -164,8 +178,9 @@ button, its caption white on the bakery's brown, resets the five quantities.
     text: |-
       Order CH-1187
       Collection Saturday 21 November
-    size: 10
-    color: "#6b5a50"
+    fontSize: 10
+    color:
+      rgb: "#6b5a50"
     align: right
 - command: page.addText
   params:
@@ -175,8 +190,9 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 140
     width: 200
     text: Customer
-    size: 8.5
-    color: "#6b5a50"
+    fontSize: 8.5
+    color:
+      rgb: "#6b5a50"
 - command: page.addText
   params:
     page: 1
@@ -185,27 +201,28 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 140
     width: 200
     text: Event
-    size: 8.5
-    color: "#6b5a50"
+    fontSize: 8.5
+    color:
+      rgb: "#6b5a50"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 72
-      - 152
-      - 300
-      - 172
+    kind: text
+    frame:
+      x: 72
+      y: 152
+      width: 228
+      height: 20
     name: customer
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 330
-      - 152
-      - 540
-      - 172
+    kind: text
+    frame:
+      x: 330
+      y: 152
+      width: 210
+      height: 20
     name: event
 - command: page.addText
   params:
@@ -215,9 +232,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 228
     width: 250
     text: Item
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -226,9 +244,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 228
     width: 70
     text: Price
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
 - command: page.addText
   params:
@@ -238,9 +257,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 228
     width: 50
     text: Qty
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: center
 - command: page.addText
   params:
@@ -250,9 +270,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 228
     width: 72
     text: Total
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
 - command: page.addText
   params:
@@ -262,7 +283,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 256
     width: 250
     text: Sourdough loaf
-    size: 10.5
+    fontSize: 10.5
 - command: page.addText
   params:
     page: 1
@@ -271,27 +292,27 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 256
     width: 70
     text: "4.80"
-    size: 10.5
+    fontSize: 10.5
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 416
-      - 252
-      - 456
-      - 270
+    kind: text
+    frame:
+      x: 416
+      y: 252
+      width: 40
+      height: 18
     name: qty1
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 252
-      - 540
-      - 270
+    kind: text
+    frame:
+      x: 468
+      y: 252
+      width: 72
+      height: 18
     name: line1
 - command: page.addText
   params:
@@ -301,7 +322,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 284
     width: 250
     text: Seeded rye
-    size: 10.5
+    fontSize: 10.5
 - command: page.addText
   params:
     page: 1
@@ -310,27 +331,27 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 284
     width: 70
     text: "5.20"
-    size: 10.5
+    fontSize: 10.5
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 416
-      - 280
-      - 456
-      - 298
+    kind: text
+    frame:
+      x: 416
+      y: 280
+      width: 40
+      height: 18
     name: qty2
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 280
-      - 540
-      - 298
+    kind: text
+    frame:
+      x: 468
+      y: 280
+      width: 72
+      height: 18
     name: line2
 - command: page.addText
   params:
@@ -340,7 +361,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 312
     width: 250
     text: Cinnamon knots (dozen)
-    size: 10.5
+    fontSize: 10.5
 - command: page.addText
   params:
     page: 1
@@ -349,27 +370,27 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 312
     width: 70
     text: "14.00"
-    size: 10.5
+    fontSize: 10.5
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 416
-      - 308
-      - 456
-      - 326
+    kind: text
+    frame:
+      x: 416
+      y: 308
+      width: 40
+      height: 18
     name: qty3
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 308
-      - 540
-      - 326
+    kind: text
+    frame:
+      x: 468
+      y: 308
+      width: 72
+      height: 18
     name: line3
 - command: page.addText
   params:
@@ -379,7 +400,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 340
     width: 250
     text: Fruit tart, large
-    size: 10.5
+    fontSize: 10.5
 - command: page.addText
   params:
     page: 1
@@ -388,27 +409,27 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 340
     width: 70
     text: "22.50"
-    size: 10.5
+    fontSize: 10.5
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 416
-      - 336
-      - 456
-      - 354
+    kind: text
+    frame:
+      x: 416
+      y: 336
+      width: 40
+      height: 18
     name: qty4
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 336
-      - 540
-      - 354
+    kind: text
+    frame:
+      x: 468
+      y: 336
+      width: 72
+      height: 18
     name: line4
 - command: page.addText
   params:
@@ -418,7 +439,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 368
     width: 250
     text: Coffee urn, 40 cups
-    size: 10.5
+    fontSize: 10.5
 - command: page.addText
   params:
     page: 1
@@ -427,27 +448,27 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 368
     width: 70
     text: "36.00"
-    size: 10.5
+    fontSize: 10.5
     align: right
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 416
-      - 364
-      - 456
-      - 382
+    kind: text
+    frame:
+      x: 416
+      y: 364
+      width: 40
+      height: 18
     name: qty5
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 364
-      - 540
-      - 382
+    kind: text
+    frame:
+      x: 468
+      y: 364
+      width: 72
+      height: 18
     name: line5
 - command: page.addText
   params:
@@ -457,16 +478,16 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 412
     width: 120
     text: Subtotal
-    size: 10.5
+    fontSize: 10.5
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 408
-      - 540
-      - 426
+    kind: text
+    frame:
+      x: 468
+      y: 408
+      width: 72
+      height: 18
     name: subtotal
 - command: page.addText
   params:
@@ -476,16 +497,16 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 440
     width: 120
     text: Delivery
-    size: 10.5
+    fontSize: 10.5
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 468
-      - 436
-      - 540
-      - 454
+    kind: text
+    frame:
+      x: 468
+      y: 436
+      width: 72
+      height: 18
     name: delivery
 - command: page.addText
   params:
@@ -495,18 +516,19 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 478
     width: 120
     text: Amount due
-    size: 12
+    fontSize: 12
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 460
-      - 474
-      - 540
-      - 494
+    kind: text
+    frame:
+      x: 460
+      y: 474
+      width: 80
+      height: 20
     name: total
 - command: page.addText
   params:
@@ -516,9 +538,10 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 412
     width: 230
     text: Enter a quantity on any line and the totals work themselves out. Orders over 150 are delivered free within the town.
-    size: 9
+    fontSize: 9
     italic: true
-    color: "#6b5a50"
+    color:
+      rgb: "#6b5a50"
 - command: page.addText
   params:
     page: 1
@@ -527,8 +550,9 @@ button, its caption white on the bakery's brown, resets the five quantities.
       - 700
     width: 468
     text: Payment on collection by card or bank transfer. Please tell us about allergies when you order.
-    size: 8.5
-    color: "#6b5a50"
+    fontSize: 8.5
+    color:
+      rgb: "#6b5a50"
     align: center
 - command: form.setProps
   params:
@@ -541,11 +565,13 @@ button, its caption white on the bakery's brown, resets the five quantities.
     align: center
     fontSize: 10.5
     format:
-      type: number
+      kind: number
       decimals: 0
     appearance:
-      border: "#c9a99a"
-      fill: "#ffffff"
+      border:
+        rgb: "#c9a99a"
+      fill:
+        rgb: "#ffffff"
       width: 1
 - command: form.setProps
   params:
@@ -561,20 +587,22 @@ button, its caption white on the bakery's brown, resets the five quantities.
     readOnly: true
     fontSize: 10.5
     format:
-      type: number
+      kind: number
       decimals: 2
       separator: 0
     appearance:
-      border: none
-      fill: none
+      border: null
+      fill: null
 - command: form.setProps
   params:
     fields:
       - customer
       - event
     appearance:
-      border: "#c9a99a"
-      fill: "#fffaf6"
+      border:
+        rgb: "#c9a99a"
+      fill:
+        rgb: "#fffaf6"
       width: 1
     fontSize: 10
 - command: form.setProps
@@ -606,7 +634,7 @@ button, its caption white on the bakery's brown, resets the five quantities.
   params:
     field: subtotal
     calculate:
-      op: sum
+      operation: sum
       fields:
         - line1
         - line2
@@ -627,22 +655,23 @@ button, its caption white on the bakery's brown, resets the five quantities.
     calculate:
       notation: subtotal + delivery
     format:
-      type: number
+      kind: number
       decimals: 2
       separator: 0
     appearance:
-      border: none
-      fill: none
-      text_color: "#ffffff"
+      border: null
+      fill: null
+      textColor:
+        rgb: "#ffffff"
 - command: form.addField
   params:
     page: 1
-    type: button
-    rect:
-      - 72
-      - 470
-      - 212
-      - 496
+    kind: button
+    frame:
+      x: 72
+      y: 470
+      width: 140
+      height: 26
     name: clear
     caption: Clear quantities
 - command: form.setProps
@@ -650,14 +679,16 @@ button, its caption white on the bakery's brown, resets the five quantities.
     field: clear
     fontSize: 11
     appearance:
-      border: none
-      fill: "#8c4a2f"
-      text_color: "#ffffff"
+      border: null
+      fill:
+        rgb: "#8c4a2f"
+      textColor:
+        rgb: "#ffffff"
 - command: form.setActions
   params:
     field: clear
     actions:
-      - trigger: mouse_up
+      - trigger: mouseUp
         reset:
           - qty1
           - qty2

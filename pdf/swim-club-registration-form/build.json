@@ -12,8 +12,8 @@
   "commands": 62,
   "document": {
     "name": "swim-club-registration-form.pdf",
-    "bytes": 435622,
-    "sha256": "aa22f208795654a79f7f38562c10a6847619bb24ef08b2c1b69f88acc806a12c"
+    "bytes": 436549,
+    "sha256": "876f297080cb7bbef785d406242d33e73a5a884e25a2c43bf8e35eb7f6b67ec7"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -24,6 +24,13 @@
     "sha256": "561fd2ad269c9eba2b78c821da9cd67f70b6027d5b2a26bc5364a20eaae0b87c"
   },
   "preview": null,
-  "diagnostics": [],
-  "built_ms": 612
+  "diagnostics": [
+    {
+      "code": "pdf.scripts-not-run",
+      "message": "The document holds scripts; Kition does not run them and keeps them in the file as they are.",
+      "severity": "info",
+      "target": {}
+    }
+  ],
+  "built_ms": 1390
 }

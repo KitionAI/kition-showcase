@@ -9,10 +9,10 @@ A one-page membership form with text fields, a radio group, a drop-down, a multi
 
 | | |
 |---|---|
-| Document | [swim-club-registration-form.pdf](swim-club-registration-form.pdf) (425 KB) |
+| Document | [swim-club-registration-form.pdf](swim-club-registration-form.pdf) (426 KB) |
 | Contents | 1 page; 18 form fields |
 | Features | `pdf.forms`, `pdf.forms.fill`, `pdf.content`, `pdf.comments` |
-| Built by | `kition-pdf`: 62 commands in 612 ms |
+| Built by | `kition-pdf`: 62 commands in 1390 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ and email required; `form.fill` then enters one member's answers, so every viewe
 - `inspect.pages`: `{"count":1}`
 - `inspect.formFields`: `18`
 - `results.form.count`: `18`
-- `results.form.fields`: `{"any":{"name":"membership","type":"radio","value":"Family"},"all":{"page":1}}`
+- `results.form.fields`: `{"any":{"name":"membership","kind":"radio","value":"Family"},"all":{"page":1}}`
 - `results.form.fields.0`: `{"name":"full_name","required":true,"value":"Amara Lindqvist"}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,79 +40,87 @@ and email required; `form.fill` then enters one member's answers, so every viewe
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 0
-      - 0
-      - 612
-      - 104
-    color: "#0b4f6c"
-    fill: "#0b4f6c"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 612
+      height: 104
+    color:
+      rgb: "#0b4f6c"
+    fill:
+      rgb: "#0b4f6c"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 0
-      - 104
-      - 612
-      - 110
-    color: "#f2a541"
-    fill: "#f2a541"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 104
+      width: 612
+      height: 6
+    color:
+      rgb: "#f2a541"
+    fill:
+      rgb: "#f2a541"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 54
       - 156
     to:
       - 558
       - 156
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
     width: 0.75
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 54
       - 330
     to:
       - 558
       - 330
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
     width: 0.75
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 54
       - 506
     to:
       - 558
       - 506
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
     width: 0.75
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 54
       - 610
     to:
       - 558
       - 610
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
     width: 0.75
 - command: file.flatten
   params:
@@ -125,9 +133,10 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 30
     width: 400
     text: Harbourside Swim Club
-    size: 24
+    fontSize: 24
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -136,8 +145,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 64
     width: 400
     text: Membership registration  ·  2027 season
-    size: 12
-    color: "#cfe6f0"
+    fontSize: 12
+    color:
+      rgb: "#cfe6f0"
 - command: page.addText
   params:
     page: 1
@@ -148,8 +158,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
     text: |-
       Pool office
       Open 7am to 9pm daily
-    size: 9
-    color: "#cfe6f0"
+    fontSize: 9
+    color:
+      rgb: "#cfe6f0"
     align: right
 - command: page.addText
   params:
@@ -159,9 +170,10 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 136
     width: 300
     text: 1   Member details
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
 - command: page.addText
   params:
     page: 1
@@ -170,8 +182,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 168
     width: 260
     text: Full name
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: page.addText
   params:
     page: 1
@@ -180,27 +193,28 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 168
     width: 200
     text: Date of birth
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 54
-      - 180
-      - 334
-      - 200
+    kind: text
+    frame:
+      x: 54
+      y: 180
+      width: 280
+      height: 20
     name: full_name
 - command: form.addField
   params:
     page: 1
-    type: date
-    rect:
-      - 350
-      - 180
-      - 558
-      - 200
+    kind: date
+    frame:
+      x: 350
+      y: 180
+      width: 208
+      height: 20
     name: date_of_birth
 - command: page.addText
   params:
@@ -210,8 +224,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 212
     width: 260
     text: Email
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: page.addText
   params:
     page: 1
@@ -220,27 +235,28 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 212
     width: 200
     text: Phone
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 54
-      - 224
-      - 334
-      - 244
+    kind: text
+    frame:
+      x: 54
+      y: 224
+      width: 280
+      height: 20
     name: email
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 350
-      - 224
-      - 558
-      - 244
+    kind: text
+    frame:
+      x: 350
+      y: 224
+      width: 208
+      height: 20
     name: phone
 - command: page.addText
   params:
@@ -250,17 +266,18 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 256
     width: 260
     text: Home address
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 54
-      - 268
-      - 558
-      - 288
+    kind: text
+    frame:
+      x: 54
+      y: 268
+      width: 504
+      height: 20
     name: address
 - command: page.addText
   params:
@@ -270,9 +287,10 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 310
     width: 300
     text: 2   Membership
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
 - command: page.addText
   params:
     page: 1
@@ -281,17 +299,18 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 342
     width: 260
     text: Membership type
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: radio
-    rect:
-      - 54
-      - 356
-      - 66
-      - 368
+    kind: radio
+    frame:
+      x: 54
+      y: 356
+      width: 12
+      height: 12
     group: membership
     export: Adult
 - command: page.addText
@@ -302,16 +321,16 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 356
     width: 60
     text: Adult
-    size: 10
+    fontSize: 10
 - command: form.addField
   params:
     page: 1
-    type: radio
-    rect:
-      - 124
-      - 356
-      - 136
-      - 368
+    kind: radio
+    frame:
+      x: 124
+      y: 356
+      width: 12
+      height: 12
     group: membership
     export: Family
 - command: page.addText
@@ -322,16 +341,16 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 356
     width: 60
     text: Family
-    size: 10
+    fontSize: 10
 - command: form.addField
   params:
     page: 1
-    type: radio
-    rect:
-      - 196
-      - 356
-      - 208
-      - 368
+    kind: radio
+    frame:
+      x: 196
+      y: 356
+      width: 12
+      height: 12
     group: membership
     export: Junior
 - command: page.addText
@@ -342,16 +361,16 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 356
     width: 60
     text: Junior
-    size: 10
+    fontSize: 10
 - command: form.addField
   params:
     page: 1
-    type: radio
-    rect:
-      - 266
-      - 356
-      - 278
-      - 368
+    kind: radio
+    frame:
+      x: 266
+      y: 356
+      width: 12
+      height: 12
     group: membership
     export: Senior
 - command: page.addText
@@ -362,7 +381,7 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 356
     width: 60
     text: Senior
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -371,17 +390,18 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 342
     width: 200
     text: Start month
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: combo
-    rect:
-      - 350
-      - 352
-      - 558
-      - 372
+    kind: combo
+    frame:
+      x: 350
+      y: 352
+      width: 208
+      height: 20
     name: start_month
     options:
       - January
@@ -398,17 +418,18 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 388
     width: 260
     text: Classes of interest (choose any)
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: list
-    rect:
-      - 54
-      - 400
-      - 300
-      - 478
+    kind: list
+    frame:
+      x: 54
+      y: 400
+      width: 246
+      height: 78
     name: classes
     multiSelect: true
     options:
@@ -420,12 +441,12 @@ and email required; `form.fill` then enters one member's answers, so every viewe
 - command: form.addField
   params:
     page: 1
-    type: checkbox
-    rect:
-      - 350
-      - 402
-      - 362
-      - 414
+    kind: checkbox
+    frame:
+      x: 350
+      y: 402
+      width: 12
+      height: 12
     name: newsletter
 - command: page.addText
   params:
@@ -435,16 +456,16 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 402
     width: 190
     text: Send me the monthly newsletter
-    size: 10
+    fontSize: 10
 - command: form.addField
   params:
     page: 1
-    type: checkbox
-    rect:
-      - 350
-      - 426
-      - 362
-      - 438
+    kind: checkbox
+    frame:
+      x: 350
+      y: 426
+      width: 12
+      height: 12
     name: volunteer
 - command: page.addText
   params:
@@ -454,16 +475,16 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 426
     width: 190
     text: I can help at gala weekends
-    size: 10
+    fontSize: 10
 - command: form.addField
   params:
     page: 1
-    type: checkbox
-    rect:
-      - 350
-      - 450
-      - 362
-      - 462
+    kind: checkbox
+    frame:
+      x: 350
+      y: 450
+      width: 12
+      height: 12
     name: photo_consent
 - command: page.addText
   params:
@@ -473,7 +494,7 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 450
     width: 190
     text: Club photos may include me
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -482,9 +503,10 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 486
     width: 300
     text: 3   Emergency contact
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
 - command: page.addText
   params:
     page: 1
@@ -493,8 +515,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 518
     width: 200
     text: Name
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: page.addText
   params:
     page: 1
@@ -503,8 +526,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 518
     width: 140
     text: Relationship
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: page.addText
   params:
     page: 1
@@ -513,37 +537,38 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 518
     width: 140
     text: Phone
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 54
-      - 530
-      - 240
-      - 550
+    kind: text
+    frame:
+      x: 54
+      y: 530
+      width: 186
+      height: 20
     name: contact_name
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 256
-      - 530
-      - 396
-      - 550
+    kind: text
+    frame:
+      x: 256
+      y: 530
+      width: 140
+      height: 20
     name: contact_relationship
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 412
-      - 530
-      - 558
-      - 550
+    kind: text
+    frame:
+      x: 412
+      y: 530
+      width: 146
+      height: 20
     name: contact_phone
 - command: page.addText
   params:
@@ -553,17 +578,18 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 566
     width: 504
     text: Medical notes the lifeguards should know about (optional)
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: text
-    rect:
-      - 54
-      - 578
-      - 558
-      - 596
+    kind: text
+    frame:
+      x: 54
+      y: 578
+      width: 504
+      height: 18
     name: medical_notes
 - command: page.addText
   params:
@@ -573,18 +599,19 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 622
     width: 300
     text: 4   Declaration
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#0b4f6c"
+    color:
+      rgb: "#0b4f6c"
 - command: form.addField
   params:
     page: 1
-    type: checkbox
-    rect:
-      - 54
-      - 648
-      - 66
-      - 660
+    kind: checkbox
+    frame:
+      x: 54
+      y: 648
+      width: 12
+      height: 12
     name: rules_agreed
 - command: page.addText
   params:
@@ -594,7 +621,7 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 648
     width: 486
     text: I have read the pool rules and confirm the member can swim 25 metres unaided.
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -603,8 +630,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 674
     width: 260
     text: Signature
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: page.addText
   params:
     page: 1
@@ -613,27 +641,28 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 674
     width: 200
     text: Date signed
-    size: 8.5
-    color: "#5b6770"
+    fontSize: 8.5
+    color:
+      rgb: "#5b6770"
 - command: form.addField
   params:
     page: 1
-    type: signature
-    rect:
-      - 54
-      - 686
-      - 334
-      - 720
+    kind: signature
+    frame:
+      x: 54
+      y: 686
+      width: 280
+      height: 34
     name: signature
 - command: form.addField
   params:
     page: 1
-    type: date
-    rect:
-      - 350
-      - 686
-      - 558
-      - 706
+    kind: date
+    frame:
+      x: 350
+      y: 686
+      width: 208
+      height: 20
     name: date_signed
 - command: page.addText
   params:
@@ -643,8 +672,9 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - 746
     width: 504
     text: Hand the form in at the pool office or send it to members@harbourside.example. Fees are taken on the first of the month.
-    size: 8
-    color: "#5b6770"
+    fontSize: 8
+    color:
+      rgb: "#5b6770"
     align: center
 - command: form.setProps
   params:
@@ -662,8 +692,10 @@ and email required; `form.fill` then enters one member's answers, so every viewe
       - medical_notes
       - date_signed
     appearance:
-      border: "#9db8c6"
-      fill: "#f3f8fb"
+      border:
+        rgb: "#9db8c6"
+      fill:
+        rgb: "#f3f8fb"
       width: 1
     fontSize: 10
 - command: form.setProps

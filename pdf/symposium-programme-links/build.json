@@ -12,8 +12,8 @@
   "commands": 52,
   "document": {
     "name": "symposium-programme-links.pdf",
-    "bytes": 694189,
-    "sha256": "d61fe2c26cd4c79047b34ab1597c84a22604e4e0137e02ce0c7307e3c61b9129"
+    "bytes": 694732,
+    "sha256": "7371567efb64a4b84a405b505ddb222d4b3b592872ed56a980e169afda86a64a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 640
+  "built_ms": 1023
 }

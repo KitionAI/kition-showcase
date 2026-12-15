@@ -12,7 +12,7 @@ A scaled plan of an allotment plot with a calibrated 1 pt = 5 cm viewport and me
 | Document | [allotment-plot-measurements.pdf](allotment-plot-measurements.pdf) (166 KB) |
 | Contents | 1 page |
 | Features | `pdf.measure`, `pdf.comments`, `pdf.content` |
-| Built by | `kition-pdf`: 31 commands in 58 ms |
+| Built by | `kition-pdf`: 31 commands in 335 ms |
 
 ## About
 
@@ -40,148 +40,169 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
 ```yaml
 - command: file.setBackground
   params:
-    color: "#fbfaf5"
+    color:
+      rgb: "#fbfaf5"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 106
-      - 160
-      - 506
-      - 460
-    color: "#4a5a3f"
-    fill: "#eef3e2"
+    kind: rectangle
+    frame:
+      x: 106
+      y: 160
+      width: 400
+      height: 300
+    color:
+      rgb: "#4a5a3f"
+    fill:
+      rgb: "#eef3e2"
     width: 2
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 106
-      - 290
-      - 506
-      - 312
-    color: "#d9c7a3"
-    fill: "#e8dcc2"
+    kind: rectangle
+    frame:
+      x: 106
+      y: 290
+      width: 400
+      height: 22
+    color:
+      rgb: "#d9c7a3"
+    fill:
+      rgb: "#e8dcc2"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 126
-      - 180
-      - 256
-      - 280
-    color: "#6b8f3e"
-    fill: "#a9c47f"
+    kind: rectangle
+    frame:
+      x: 126
+      y: 180
+      width: 130
+      height: 100
+    color:
+      rgb: "#6b8f3e"
+    fill:
+      rgb: "#a9c47f"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 276
-      - 180
-      - 406
-      - 280
-    color: "#6b8f3e"
-    fill: "#a9c47f"
+    kind: rectangle
+    frame:
+      x: 276
+      y: 180
+      width: 130
+      height: 100
+    color:
+      rgb: "#6b8f3e"
+    fill:
+      rgb: "#a9c47f"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 126
-      - 322
-      - 256
-      - 442
-    color: "#6b8f3e"
-    fill: "#a9c47f"
+    kind: rectangle
+    frame:
+      x: 126
+      y: 322
+      width: 130
+      height: 120
+    color:
+      rgb: "#6b8f3e"
+    fill:
+      rgb: "#a9c47f"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 426
-      - 180
-      - 490
-      - 240
-    color: "#7a5230"
-    fill: "#b98a5e"
+    kind: rectangle
+    frame:
+      x: 426
+      y: 180
+      width: 64
+      height: 60
+    color:
+      rgb: "#7a5230"
+    fill:
+      rgb: "#b98a5e"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 300
-      - 340
-      - 410
-      - 430
-    color: "#3d7ea6"
-    fill: "#9cc9e3"
+    kind: oval
+    frame:
+      x: 300
+      y: 340
+      width: 110
+      height: 90
+    color:
+      rgb: "#3d7ea6"
+    fill:
+      rgb: "#9cc9e3"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 440
-      - 360
-      - 490
-      - 410
-    color: "#4f7a33"
-    fill: "#7fae5a"
+    kind: oval
+    frame:
+      x: 440
+      y: 360
+      width: 50
+      height: 50
+    color:
+      rgb: "#4f7a33"
+    fill:
+      rgb: "#7fae5a"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: oval
-    rect:
-      - 450
-      - 320
-      - 480
-      - 350
-    color: "#4f7a33"
-    fill: "#7fae5a"
+    kind: oval
+    frame:
+      x: 450
+      y: 320
+      width: 30
+      height: 30
+    color:
+      rgb: "#4f7a33"
+    fill:
+      rgb: "#7fae5a"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 548
-      - 540
-      - 650
-    color: "#4a5a3f"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 548
+      width: 468
+      height: 102
+    color:
+      rgb: "#4a5a3f"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 380
       - 548
     to:
       - 380
       - 650
-    color: "#4a5a3f"
+    color:
+      rgb: "#4a5a3f"
     width: 1
 - command: file.flatten
   params:
@@ -194,9 +215,10 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 70
     width: 468
     text: Plot 14, Linden Road Allotments
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#2f3b28"
+    color:
+      rgb: "#2f3b28"
 - command: page.addText
   params:
     page: 1
@@ -205,8 +227,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 100
     width: 468
     text: Survey for the plot transfer  ·  measured from the site plan
-    size: 10.5
-    color: "#6b7563"
+    fontSize: 10.5
+    color:
+      rgb: "#6b7563"
 - command: page.addText
   params:
     page: 1
@@ -215,8 +238,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 224
     width: 110
     text: Brassicas
-    size: 9
-    color: "#2f3b28"
+    fontSize: 9
+    color:
+      rgb: "#2f3b28"
     align: center
 - command: page.addText
   params:
@@ -226,8 +250,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 224
     width: 110
     text: Potatoes
-    size: 9
-    color: "#2f3b28"
+    fontSize: 9
+    color:
+      rgb: "#2f3b28"
     align: center
 - command: page.addText
   params:
@@ -237,8 +262,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 376
     width: 110
     text: Soft fruit
-    size: 9
-    color: "#2f3b28"
+    fontSize: 9
+    color:
+      rgb: "#2f3b28"
     align: center
 - command: page.addText
   params:
@@ -248,8 +274,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 206
     width: 64
     text: Shed
-    size: 9
-    color: "#ffffff"
+    fontSize: 9
+    color:
+      rgb: "#ffffff"
     align: center
 - command: page.addText
   params:
@@ -259,8 +286,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 380
     width: 90
     text: Pond
-    size: 9
-    color: "#1f4e6b"
+    fontSize: 9
+    color:
+      rgb: "#1f4e6b"
     align: center
 - command: page.addText
   params:
@@ -270,9 +298,10 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 296
     width: 100
     text: Main path
-    size: 8
+    fontSize: 8
     italic: true
-    color: "#7a6a4a"
+    color:
+      rgb: "#7a6a4a"
     align: right
 - command: page.addText
   params:
@@ -282,9 +311,10 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 562
     width: 280
     text: SITE NOTES
-    size: 9
+    fontSize: 9
     bold: true
-    color: "#4a5a3f"
+    color:
+      rgb: "#4a5a3f"
 - command: page.addText
   params:
     page: 1
@@ -293,8 +323,9 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 580
     width: 280
     text: Boundary fence is post and wire on the north and east sides. Water trough is shared with plot 15. The pond is lined and must stay when the plot changes hands.
-    size: 9.5
-    color: "#2f3b28"
+    fontSize: 9.5
+    color:
+      rgb: "#2f3b28"
 - command: page.addText
   params:
     page: 1
@@ -303,9 +334,10 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       - 562
     width: 140
     text: SCALE
-    size: 9
+    fontSize: 9
     bold: true
-    color: "#4a5a3f"
+    color:
+      rgb: "#4a5a3f"
 - command: page.addText
   params:
     page: 1
@@ -317,16 +349,17 @@ the calculated values back from `measure.list` (a 20 m frontage, a 32.5 m² bed,
       1 pt = 5 cm on site
       Surveyed 2 Nov 2026
       Drawn by the plot committee
-    size: 9.5
-    color: "#2f3b28"
+    fontSize: 9.5
+    color:
+      rgb: "#2f3b28"
 - command: measure.setScale
   params:
     page: 1
-    rect:
-      - 86
-      - 140
-      - 526
-      - 500
+    frame:
+      x: 86
+      y: 140
+      width: 440
+      height: 360
     unitsPerPoint: 0.05
     unit: m
     name: Site plan

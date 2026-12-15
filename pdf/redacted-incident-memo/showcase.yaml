@@ -12,58 +12,58 @@ description: |
   checks confirm that a name can no longer be found in the page text.
 document: { name: redacted-incident-memo.pdf, width: 612, height: 792 }
 steps:
-  - { command: comment.add, params: { anchor: { page: "1" }, type: rectangle, rect: [72, 72, 540, 76], color: "#7a1f2b", fill: "#7a1f2b", width: 0 } }
-  - { command: comment.add, params: { anchor: { page: "1" }, type: line, from: [72, 214], to: [540, 214], color: "#9aa0a6", width: 0.75 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: rectangle, frame: { x: 72, y: 72, width: 468, height: 4 }, color: { rgb: "#7a1f2b" }, fill: { rgb: "#7a1f2b" }, width: 0 } }
+  - { command: comment.add, params: { anchor: { page: "1" }, kind: line, from: [72, 214], to: [540, 214], color: { rgb: "#9aa0a6" }, width: 0.75 } }
   - { command: file.flatten, params: { comments: true } }
-  - { command: page.addText, params: { page: 1, at: [72, 90], width: 300, text: "Ashcombe District Council", size: 11, bold: true, color: "#7a1f2b" } }
-  - { command: page.addText, params: { page: 1, at: [340, 90], width: 200, text: "Released under records request RR-2026-0418", size: 8.5, color: "#6b7280", align: right } }
-  - { command: page.addText, params: { page: 1, at: [72, 116], width: 468, text: MEMORANDUM, size: 20, bold: true, color: "#1f2937" } }
-  - { command: page.addText, params: { page: 1, at: [72, 146], width: 70, text: "To:\nFrom:\nDate:\nSubject:", size: 10, bold: true, color: "#374151" } }
-  - { command: page.addText, params: { page: 1, at: [142, 146], width: 398, text: "Parks and Open Spaces Committee\nRowan Achterberg, Parks Safety Officer\n12 August 2026\nPlayground equipment incident at Millbrook Park", size: 10, color: "#374151" } }
-  - { command: page.addText, params: { page: 1, at: [72, 234], width: 468, text: What happened, size: 12, bold: true, color: "#1f2937" } }
+  - { command: page.addText, params: { page: 1, at: [72, 90], width: 300, text: "Ashcombe District Council", fontSize: 11, bold: true, color: { rgb: "#7a1f2b" } } }
+  - { command: page.addText, params: { page: 1, at: [340, 90], width: 200, text: "Released under records request RR-2026-0418", fontSize: 8.5, color: { rgb: "#6b7280" }, align: right } }
+  - { command: page.addText, params: { page: 1, at: [72, 116], width: 468, text: MEMORANDUM, fontSize: 20, bold: true, color: { rgb: "#1f2937" } } }
+  - { command: page.addText, params: { page: 1, at: [72, 146], width: 70, text: "To:\nFrom:\nDate:\nSubject:", fontSize: 10, bold: true, color: { rgb: "#374151" } } }
+  - { command: page.addText, params: { page: 1, at: [142, 146], width: 398, text: "Parks and Open Spaces Committee\nRowan Achterberg, Parks Safety Officer\n12 August 2026\nPlayground equipment incident at Millbrook Park", fontSize: 10, color: { rgb: "#374151" } } }
+  - { command: page.addText, params: { page: 1, at: [72, 234], width: 468, text: What happened, fontSize: 12, bold: true, color: { rgb: "#1f2937" } } }
   - command: page.addText
     params:
       page: 1
       at: [72, 254]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "On the afternoon of 9 August a chain on the large swing at Millbrook Park parted at its top shackle. A child fell about one metre onto the safety surfacing and was checked by paramedics at the scene. The parent, Delphine Okoro, reported the fault by phone on 0161 555 0193 and by email to parks.safety@ashcombe.example the same evening."
-  - { command: page.addText, params: { page: 1, at: [72, 334], width: 468, text: Witness account, size: 12, bold: true, color: "#1f2937" } }
+  - { command: page.addText, params: { page: 1, at: [72, 334], width: 468, text: Witness account, fontSize: 12, bold: true, color: { rgb: "#1f2937" } } }
   - command: page.addText
     params:
       page: 1
       at: [72, 354]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "A neighbour who was walking a dog nearby said the swing had been creaking for several days and that older children often swung it sideways. She gave her name and address to the duty officer and agreed to be contacted again if the committee needs a statement."
-  - { command: page.addText, params: { page: 1, at: [72, 436], width: 468, text: Action taken, size: 12, bold: true, color: "#1f2937" } }
+  - { command: page.addText, params: { page: 1, at: [72, 436], width: 468, text: Action taken, fontSize: 12, bold: true, color: { rgb: "#1f2937" } } }
   - command: page.addText
     params:
       page: 1
       at: [72, 456]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "The swing bay was closed the next morning. The supplier inspected all four parks with the same model and replaced eleven shackles. Rowan Achterberg will report the inspection results in full at the September meeting; questions before then can go to 0161 555 0170."
-  - { command: page.addText, params: { page: 1, at: [72, 524], width: 468, text: Recommendation, size: 12, bold: true, color: "#1f2937" } }
+  - { command: page.addText, params: { page: 1, at: [72, 524], width: 468, text: Recommendation, fontSize: 12, bold: true, color: { rgb: "#1f2937" } } }
   - command: page.addText
     params:
       page: 1
       at: [72, 544]
       width: 468
-      size: 10.5
+      fontSize: 10.5
       align: justify
       text: "That the committee moves swing inspections from quarterly to monthly, and adds chain wear to the checklist the play inspectors use."
   # Mark, then apply.
   - { command: redaction.mark, params: { pattern: phone, codeSet: foia, codes: ["(b)(6)"] }, as: phones }
   - { command: redaction.mark, params: { pattern: email, codeSet: foia, codes: ["(b)(6)"] }, as: emails }
   - { command: redaction.mark, params: { words: [Delphine Okoro, Rowan Achterberg], codeSet: foia, codes: ["(b)(6)", "(b)(7)(C)"] }, as: names }
-  - { command: redaction.mark, params: { page: 1, rect: [70, 352, 542, 418], overlay: "Witness details withheld" }, as: witness }
+  - { command: redaction.mark, params: { page: 1, frame: { x: 70, y: 352, width: 472, height: 66 }, overlay: "Witness details withheld" }, as: witness }
   - { command: redaction.apply, as: applied }
-  - { command: text.find, params: { query: Okoro }, as: search }
-  - { command: text.find, params: { query: swing bay }, as: kept }
+  - { command: text.find, params: { text: Okoro }, as: search }
+  - { command: text.find, params: { text: swing bay }, as: kept }
 thumbnail: { area: [40, 40, 612, 600] }
 expected:
   - actual: inspect
@@ -73,7 +73,7 @@ expected:
     values:
       phones.marked: 2
       emails.marked: 1
-      names.matched_words: [{ word: Delphine Okoro, marked: 1 }, { word: Rowan Achterberg, marked: 2 }]
+      names.matchedWords: [{ word: Delphine Okoro, marked: 1 }, { word: Rowan Achterberg, marked: 2 }]
       applied.applied: 7
       search.matches: { count: 0 }
       kept.matches: { count: 1 }

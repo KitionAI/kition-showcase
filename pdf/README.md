@@ -3,7 +3,7 @@
 
 PDF documents: pages, text, annotations, forms, bookmarks, links and redaction. Saved as PDF. Every sample is built from `showcase.yaml` by the kit's own commands and drawn by its own engine (`kition-pdf`).
 
-**11 samples** · 5 categories · 19 features of `kition-pdf/features.yaml` · [all kits](../README.md)
+**11 samples** · 5 categories · 18 features of `kition-pdf/features.yaml` · [all kits](../README.md)
 
 [Annotations & Review](#annotations--review) (2) · [Bookmarks & Links](#bookmarks--links) (2) · [Forms](#forms) (3) · [Redaction](#redaction) (1) · [Reports & Documents](#reports--documents) (3)
 

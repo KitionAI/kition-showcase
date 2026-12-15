@@ -12,7 +12,7 @@ A large-print notice of a branch library's winter opening hours, given a documen
 | Document | [library-winter-hours-notice.pdf](library-winter-hours-notice.pdf) (222 KB) |
 | Contents | 1 page |
 | Features | `pdf.accessibility`, `pdf.content`, `pdf.document`, `pdf.page-marks` |
-| Built by | `kition-pdf`: 31 commands in 209 ms |
+| Built by | `kition-pdf`: 31 commands in 258 ms |
 
 ## About
 
@@ -41,71 +41,82 @@ remaining failures are the tagging rules: content added with `page.addText` is n
 ```yaml
 - command: file.setBackground
   params:
-    color: "#fffdf7"
+    color:
+      rgb: "#fffdf7"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 0
-      - 0
-      - 612
-      - 230
-    color: "#123c69"
-    fill: "#123c69"
+    kind: rectangle
+    frame:
+      x: 0
+      y: 0
+      width: 612
+      height: 230
+    color:
+      rgb: "#123c69"
+    fill:
+      rgb: "#123c69"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 300
-      - 540
-      - 342
-    color: "#e8eef5"
-    fill: "#e8eef5"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 300
+      width: 468
+      height: 42
+    color:
+      rgb: "#e8eef5"
+    fill:
+      rgb: "#e8eef5"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 384
-      - 540
-      - 426
-    color: "#e8eef5"
-    fill: "#e8eef5"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 384
+      width: 468
+      height: 42
+    color:
+      rgb: "#e8eef5"
+    fill:
+      rgb: "#e8eef5"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 468
-      - 540
-      - 510
-    color: "#e8eef5"
-    fill: "#e8eef5"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 468
+      width: 468
+      height: 42
+    color:
+      rgb: "#e8eef5"
+    fill:
+      rgb: "#e8eef5"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 590
-      - 540
-      - 662
-    color: "#f4b942"
-    fill: "#fdf1d6"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 590
+      width: 468
+      height: 72
+    color:
+      rgb: "#f4b942"
+    fill:
+      rgb: "#fdf1d6"
     width: 2
 - command: file.flatten
   params:
@@ -118,9 +129,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 60
     width: 468
     text: SALTMARSH BRANCH LIBRARY
-    size: 14
+    fontSize: 14
     bold: true
-    color: "#f4b942"
+    color:
+      rgb: "#f4b942"
 - command: page.addText
   params:
     page: 1
@@ -129,9 +141,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 86
     width: 468
     text: Winter opening hours
-    size: 40
+    fontSize: 40
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -140,8 +153,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 146
     width: 468
     text: From Monday 30 November 2026 until Sunday 28 February 2027
-    size: 16
-    color: "#d6e2ee"
+    fontSize: 16
+    color:
+      rgb: "#d6e2ee"
 - command: page.addText
   params:
     page: 1
@@ -150,9 +164,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 262
     width: 468
     text: Day
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#5a6b7d"
+    color:
+      rgb: "#5a6b7d"
 - command: page.addText
   params:
     page: 1
@@ -161,9 +176,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 262
     width: 200
     text: Open
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#5a6b7d"
+    color:
+      rgb: "#5a6b7d"
     align: right
 - command: page.addText
   params:
@@ -173,8 +189,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 311
     width: 250
     text: Monday and Tuesday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -183,9 +200,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 311
     width: 226
     text: 10:00 to 18:00
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -195,8 +213,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 353
     width: 250
     text: Wednesday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -205,9 +224,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 353
     width: 226
     text: 10:00 to 20:00
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -217,8 +237,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 395
     width: 250
     text: Thursday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -227,9 +248,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 395
     width: 226
     text: 10:00 to 18:00
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -239,8 +261,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 437
     width: 250
     text: Friday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -249,9 +272,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 437
     width: 226
     text: 10:00 to 17:00
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -261,8 +285,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 479
     width: 250
     text: Saturday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -271,9 +296,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 479
     width: 226
     text: 9:30 to 16:00
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -283,8 +309,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 521
     width: 250
     text: Sunday
-    size: 18
-    color: "#1b2733"
+    fontSize: 18
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -293,9 +320,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 521
     width: 226
     text: Closed
-    size: 18
+    fontSize: 18
     bold: true
-    color: "#1b2733"
+    color:
+      rgb: "#1b2733"
     align: right
 - command: page.addText
   params:
@@ -305,8 +333,9 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 606
     width: 420
     text: Closed on 25, 26 December and 1 January. Book returns stay open around the clock at the side door.
-    size: 15
-    color: "#1b2733"
+    fontSize: 15
+    color:
+      rgb: "#1b2733"
 - command: page.addText
   params:
     page: 1
@@ -315,9 +344,10 @@ remaining failures are the tagging rules: content added with `page.addText` is n
       - 700
     width: 468
     text: Large print and audio copies of this notice are at the help desk.
-    size: 12
+    fontSize: 12
     italic: true
-    color: "#5a6b7d"
+    color:
+      rgb: "#5a6b7d"
     align: center
 - command: accessibility.check
   params:
@@ -331,7 +361,7 @@ remaining failures are the tagging rules: content added with `page.addText` is n
   as: title
 - command: accessibility.fix
   params:
-    rule: primary-language
+    rule: primaryLanguage
     value: en-GB
   as: language
 - command: accessibility.check

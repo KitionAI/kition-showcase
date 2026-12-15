@@ -12,7 +12,7 @@ A report page marked up by two reviewers with highlights, a strikeout and replac
 | Document | [reviewed-quarterly-report.pdf](reviewed-quarterly-report.pdf) (264 KB) |
 | Contents | 1 page |
 | Features | `pdf.comments`, `pdf.content`, `pdf.text` |
-| Built by | `kition-pdf`: 40 commands in 174 ms |
+| Built by | `kition-pdf`: 40 commands in 555 ms |
 
 ## About
 
@@ -24,8 +24,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
 ## Checks
 
 - `inspect.pages`: `{"count":1}`
-- `results.comments.threads`: `{"count":9,"any":{"type":"Stamp"}}`
-- `results.comments.threads.0`: `{"type":"Text","reviewState":"completed","comments":{"count":2}}`
+- `results.comments.threads`: `{"count":9,"any":{"kind":"stamp"}}`
+- `results.comments.threads.0`: `{"kind":"note","reviewState":"completed","comments":{"count":2}}`
 - `results.comments.threads.0.comments.0.author`: `"Ines Faro"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -39,66 +39,74 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 330
-      - 540
-      - 352
-    color: "#2f4858"
-    fill: "#2f4858"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 330
+      width: 468
+      height: 22
+    color:
+      rgb: "#2f4858"
+    fill:
+      rgb: "#2f4858"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 374
-      - 540
-      - 396
-    color: "#eef2f4"
-    fill: "#eef2f4"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 374
+      width: 468
+      height: 22
+    color:
+      rgb: "#eef2f4"
+    fill:
+      rgb: "#eef2f4"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: rectangle
-    rect:
-      - 72
-      - 418
-      - 540
-      - 440
-    color: "#eef2f4"
-    fill: "#eef2f4"
+    kind: rectangle
+    frame:
+      x: 72
+      y: 418
+      width: 468
+      height: 22
+    color:
+      rgb: "#eef2f4"
+    fill:
+      rgb: "#eef2f4"
     width: 0
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 72
       - 462
     to:
       - 540
       - 462
-    color: "#2f4858"
+    color:
+      rgb: "#2f4858"
     width: 1
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: line
+    kind: line
     from:
       - 72
       - 112
     to:
       - 540
       - 112
-    color: "#2f4858"
+    color:
+      rgb: "#2f4858"
     width: 2
 - command: file.flatten
   params:
@@ -111,9 +119,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 64
     width: 400
     text: Q3 Operations Report
-    size: 22
+    fontSize: 22
     bold: true
-    color: "#2f4858"
+    color:
+      rgb: "#2f4858"
 - command: page.addText
   params:
     page: 1
@@ -122,8 +131,9 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 92
     width: 400
     text: Northgate Bike Share  ·  Prepared for the board, October 2026
-    size: 10
-    color: "#6c7a83"
+    fontSize: 10
+    color:
+      rgb: "#6c7a83"
 - command: page.addText
   params:
     page: 1
@@ -132,9 +142,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 130
     width: 468
     text: Summary
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#2f4858"
+    color:
+      rgb: "#2f4858"
 - command: page.addText
   params:
     page: 1
@@ -142,7 +153,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 72
       - 150
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: Ridership grew for the third quarter in a row, helped by the twelve new docking stations along the canal path. Average trip length fell slightly as more riders used the bikes for short hops between the rail station and the business park. Fleet availability stayed above target in every month.
 - command: page.addText
@@ -152,7 +163,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 72
       - 210
     width: 468
-    size: 10.5
+    fontSize: 10.5
     align: justify
     text: Maintenance costs rose because of the brake recall in August, which took forty bikes out of service for nine days. We expect costs to return to normal in Q4. The winter pricing trial starts in December and will be reported on in the next issue.
 - command: page.addText
@@ -163,9 +174,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 304
     width: 468
     text: Key figures
-    size: 13
+    fontSize: 13
     bold: true
-    color: "#2f4858"
+    color:
+      rgb: "#2f4858"
 - command: page.addText
   params:
     page: 1
@@ -174,9 +186,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 335
     width: 200
     text: Measure
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
 - command: page.addText
   params:
     page: 1
@@ -185,9 +198,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 335
     width: 110
     text: Q2
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
 - command: page.addText
   params:
@@ -197,9 +211,10 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 335
     width: 110
     text: Q3
-    size: 10
+    fontSize: 10
     bold: true
-    color: "#ffffff"
+    color:
+      rgb: "#ffffff"
     align: right
 - command: page.addText
   params:
@@ -209,7 +224,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 358
     width: 200
     text: Trips
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -218,7 +233,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 358
     width: 110
     text: 184,200
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -228,7 +243,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 358
     width: 110
     text: 212,900
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -238,7 +253,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 380
     width: 200
     text: Active members
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -247,7 +262,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 380
     width: 110
     text: 9,420
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -257,7 +272,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 380
     width: 110
     text: 10,150
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -267,7 +282,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 402
     width: 200
     text: Fleet availability
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -276,7 +291,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 402
     width: 110
     text: 96.1%
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -286,7 +301,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 402
     width: 110
     text: 95.4%
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -296,7 +311,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 424
     width: 200
     text: Maintenance cost
-    size: 10
+    fontSize: 10
 - command: page.addText
   params:
     page: 1
@@ -305,7 +320,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 424
     width: 110
     text: 41,300
-    size: 10
+    fontSize: 10
     align: right
 - command: page.addText
   params:
@@ -315,7 +330,7 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 424
     width: 110
     text: 58,700
-    size: 10
+    fontSize: 10
     align: right
     bold: true
 - command: page.addText
@@ -326,41 +341,46 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 478
     width: 468
     text: Figures are unaudited. Costs are in thousands of credits.
-    size: 8.5
+    fontSize: 8.5
     italic: true
-    color: "#6c7a83"
+    color:
+      rgb: "#6c7a83"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: highlight
+    kind: highlight
     find: twelve new docking stations
-    color: yellow
+    color:
+      rgb: "#FFEF00"
     author: Ines Faro
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: highlight
+    kind: highlight
     find: brake recall in August
-    color: "#ffb3c1"
+    color:
+      rgb: "#ffb3c1"
     author: Tomas Bekele
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: replace
+    kind: replace
     find: slightly
     body: by 6 percent
-    color: blue
+    color:
+      rgb: "#0078D6"
     author: Ines Faro
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: squiggly
+    kind: squiggly
     find: next issue
-    color: green
+    color:
+      rgb: "#2E9E5C"
     author: Tomas Bekele
 - command: comment.add
   params:
@@ -369,10 +389,11 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       point:
         x: 548
         y: 146
-    type: note
+    kind: note
     body: Name the stations or link the map in the appendix.
     author: Ines Faro
-    color: yellow
+    color:
+      rgb: "#FFEF00"
   as: note1
 - command: comment.reply
   params:
@@ -391,15 +412,16 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       point:
         x: 548
         y: 206
-    type: note
+    kind: note
     body: Say how many days the recall cost in total, not per bike.
     author: Tomas Bekele
-    color: "#ff8fa3"
+    color:
+      rgb: "#ff8fa3"
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: cloud
+    kind: cloud
     points:
       - - 478
         - 424
@@ -409,19 +431,20 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
         - 436
       - - 478
         - 436
-    color: red
+    color:
+      rgb: "#E32222"
     width: 1.5
     author: Tomas Bekele
 - command: comment.add
   params:
     anchor:
       page: "1"
-    type: callout
-    rect:
-      - 300
-      - 500
-      - 440
-      - 544
+    kind: callout
+    frame:
+      x: 300
+      y: 500
+      width: 140
+      height: 44
     to:
       - 478
       - 440
@@ -429,7 +452,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       - 462
       - 522
     body: "42% up on Q2: split the recall from routine work."
-    color: red
+    color:
+      rgb: "#E32222"
     fontSize: 9.5
     author: Tomas Bekele
 - command: comment.add
@@ -439,8 +463,8 @@ point at the figure the reviewers questioned. `comment.list` reads them back wit
       point:
         x: 150
         y: 536
-    type: stamp
-    stamp: preliminary results
+    kind: stamp
+    stamp: preliminaryResults
     author: Ines Faro
 - command: comment.list
   params:

@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "design-services-agreement.pdf",
-    "bytes": 651444,
-    "sha256": "0531ff400175cb437e882fc642e0104f36c6542a006e46deadc2d08db8cded1e"
+    "bytes": 652078,
+    "sha256": "bd5690b8356422c294e9b471cab49f90bd07a4c8457e60a61fd564acc9484246"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -30,10 +30,16 @@
       "message": "The font Helvetica is not embedded; it is one of the standard 14 fonts, which viewers supply.",
       "severity": "info",
       "target": {
-        "page": 1,
-        "path": "font:Helvetica"
+        "objectId": "page:p4",
+        "part": "page:p4"
       }
+    },
+    {
+      "code": "pdf.scripts-not-run",
+      "message": "The document holds scripts; Kition does not run them and keeps them in the file as they are.",
+      "severity": "info",
+      "target": {}
     }
   ],
-  "built_ms": 483
+  "built_ms": 1194
 }
