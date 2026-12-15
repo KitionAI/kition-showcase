@@ -1,0 +1,40 @@
+{
+  "id": "slide/big-sur-poster",
+  "kit": {
+    "repo": "kition-slide",
+    "dirty": false
+  },
+  "size": [
+    1040,
+    620
+  ],
+  "stats": "1 slide; 960 × 540 pt",
+  "commands": 40,
+  "document": {
+    "name": "big-sur-poster.pptx",
+    "bytes": 56999,
+    "sha256": "b68e99dd4c66ee03de08ef80a29c9d11b293e5f837f7e7cd1995bdc6be53ff3d"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      360
+    ],
+    "sha256": "495cc37eccc052d21fd0603b0347a5ef14c87721bac344387f35e8c437f840ac"
+  },
+  "preview": null,
+  "diagnostics": [
+    {
+      "code": "slide.small-text",
+      "message": "Slide 1. \"TextBox 33\" has text under 15 pt, hard to read when presented. Keep body text at 18 pt or more.",
+      "severity": "info",
+      "target": {
+        "objectId": "shape:ebe5e67d13967bf4b6ec9bd8f6af0765",
+        "part": "slide:257",
+        "path": "shape:ebe5e67d13967bf4b6ec9bd8f6af0765"
+      }
+    }
+  ],
+  "built_ms": 117
+}
