@@ -31,8 +31,8 @@ document: { name: aurora-title-card.kfilm, width: 1280, height: 720 }
 fonts: [droid-sans-fallback/DroidSansFallbackFull.ttf]   # optional: files under ../kition-fonts/fonts
 prelude: demo-footage               # optional: steps the kit defines in tools/kits.mjs
 steps:                              # the kit's engine commands, in order
-  - { command: timeline.place, params: { item: 6, track: V1, seconds: 0 }, as: footage }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 112, seconds: 4 } }
+  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.12, time: { seconds: 4 } } }
 thumbnail: { at: 2 }                # film: the second to show; optional `max` (640) and `steps`
 preview: { from: 0, to: 3, fps: 10, max: 400 }   # film only: the animated preview
 expected:                           # checks on the result (at least one; see below)
@@ -62,7 +62,7 @@ and checks paths in it (`a.b.0.c`; negative indexes count from the end) with the
 | Matcher | Holds when |
 |---|---|
 | a plain value | equal (deep) |
-| `{ name: Title, kind: Type }` | every named field matches (other fields are ignored) |
+| `{ name: Title, kind: text }` | every named field matches (other fields are ignored) |
 | `{ count: 3 }` | a list or string has that length |
 | `{ approx: 0.4, tol: 0.01 }` | a number within `tol` |
 | `{ min: 2 }`, `{ max: 9 }` | a number (or a length) in range |
@@ -89,7 +89,8 @@ catalogue with every command's parameters:
 
 ### Film
 
-- Times are `seconds` in parameters (or `frame`, or `time` in ticks: 254 016 000 000 per second).
+- Times are `time: { seconds: n }` (or `{ frames: n }`, or a plain number of ticks: 254 016 000 000
+  per second); lengths are `duration: { seconds: n }` or `{ frames: n }` the same way.
 - `prelude: demo-footage` brings the kit's procedural footage: items **5** Ocean_Sunset (18 s),
   **6** Aurora_Timelapse (16 s), **7** City_Night_Drive (14 s), **8** Desert_Dunes (15 s),
   **9** Misty_Forest (12 s), **10** Neon_Loop (10 s), all with sound; **11** Ambient_Score.wav
@@ -102,17 +103,23 @@ catalogue with every command's parameters:
   audio track counts); it opens the new sequence. Without the prelude the new document already has
   an empty `Sequence 01`: set it up with `sequence.settings { name, width, height, fps }` instead, or
   the check reports the empty one (`film.empty-sequence`).
-- `timeline.place` answers `clips` (video and linked audio); `graphics.newText` answers `clip`;
-  `timeline.razor` answers the pieces it made. A shape's `position` is its centre; path `points` and
-  mask vertices are frame pixels. A graphic clip's layers start at effect index 3 (after motion,
-  opacity and time_remap). Scale Width is refused while Uniform Scale is on (`uniform_scale: false`).
-- Effects, parameters and choices may be named (`effect: "Gaussian Blur"`, `blend: Screen`); marker
-  colours take names (Red, Orange…) and markers take `seconds`. In the inspection, parameter values
-  are JSON and keyframes list `{ time, value, interpolation }` (times in ticks).
+- `timeline.place` answers `clips` (video and linked audio); `graphics.newText` and the shape
+  commands answer `clip`; `timeline.razor` answers `clips`, the right-hand piece of each cut. A
+  rectangle, ellipse or polygon takes `frame: { x, y, width, height }` with `x`, `y` its top-left
+  corner; path `points` and mask vertices are frame pixels. A graphic clip's layers start at effect
+  index 3 (after `motion`, `opacity` and `timeRemap`). `scaleWidth` is refused while Uniform Scale
+  is on (`uniformScale: false`).
+- Effects and parameters are camelCase ids (`effect: gaussianBlur`, `param: scaleWidth`); a choice
+  takes its option's name (`param: blend, value: screen`). Motion's `scale` and Opacity's `opacity`
+  are ratios: 1 is 100 %. Colours are `{ rgb: "#RRGGBB" }`; marker colours are label words
+  (`color: rose`, `mango`, `forest`, `cerulean`), and markers take `time: { seconds: n }`. In the
+  inspection, parameter values are JSON, choices read back as `{ option: Screen }`, keyframes list
+  `{ time, value, interpolation }` (times in ticks, `interpolation` such as `easeIn` or `hold`), and
+  the frame rate is `sequence.settings.frameRate: { num, den }`.
 - Renders use no machine fonts (`KITION_FILM_NO_SYSTEM_FONTS`): name only fonts loaded with `fonts:`
   (or Inter); any other family is reported as `film.font-missing`.
-- Opacity and dissolves blend in linear light: a black layer at
-  50 % over white looks about 74 % white, so dark bands need 85–90 % opacity.
+- Opacity and dissolves blend in linear light: a black layer at opacity 0.5 over white looks
+  about 74 % white, so dark bands need opacity 0.85–0.9.
 - Categories: **Titles & Graphics**, **Editing & Timeline**, **Transitions**, **Effects & Color**,
   **Keyframes & Motion**, **Audio**, **Markers & Captions**, **Formats & Social**.
 
@@ -123,12 +130,16 @@ catalogue with every command's parameters:
 - There are no photographs: make pictures from fill layers, shapes, `filter.render.*` (clouds,
   fibers, lens flare, lighting, flame, tree, picture frame), noise and blur filters and adjustment
   layers.
-- Shape and type commands answer `layer`; `layer.new.*` answers the new layer.
+- `shape.add` (`kind: rectangle`, `roundedRectangle`, `ellipse`, … in a `frame: { x, y, width,
+  height }`; `kind: path` with a `path`), `text.add` (`x`, `y`, or a paragraph `frame`) and the
+  new-layer commands (`layer.new.*`, `layer.newFillLayer.*`, `layer.newAdjustmentLayer.*`) answer `layer`; colours are
+  `{ rgb: "#RRGGBB" }`. In the inspection a layer's `kind` is a word such as `raster`, `text`,
+  `shape`, `fill`, `adjustment`, `smart` or `group`.
 - Fonts: Inter is built in as Regular, Medium and SemiBold; load `inter/Inter-Variable.ttf` for other
   weights (Light, Bold, Black) and axes. Colour emoji draw from `noto-color-emoji/Noto-COLRv1.ttf`.
   Add others with `fonts:` (see `../kition-fonts/fonts`: Lora, Bricolage
   Grotesque, Arimo, Tinos, Cousine, Carlito, Caladea, JetBrains Mono, Droid Sans Fallback for
-  Chinese and Japanese, Noto Color Emoji) and name the family in `font`.
+  Chinese and Japanese, Noto Color Emoji) and name the family in `fontFamily`.
 - Categories: **Posters & Marketing**, **Social Media**, **Typography**, **Adjustments & Color**,
   **Layer Styles**, **Masks & Compositing**, **Shapes & Illustration**, **Filters & Textures**,
   **UI & Web Design**, **Print & Stationery**.
