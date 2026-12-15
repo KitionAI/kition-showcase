@@ -1,0 +1,87 @@
+{
+  "id": "scene/flux-recorder",
+  "kit": {
+    "repo": "kition-scene",
+    "dirty": false
+  },
+  "size": [
+    1024,
+    576
+  ],
+  "stats": "193 meshes; 20 materials; 7 lights",
+  "commands": 1944,
+  "document": {
+    "name": "flux-recorder.kscene",
+    "bytes": 57288,
+    "sha256": "29c5b6b9f43167f26768493fb087587c37aecaf9a700b9b9a639be558c7658b7"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      360
+    ],
+    "sha256": "2c13feb8f118354a19fb4e2f81dff2da9847270cd1b309ab4948f0eedf933052"
+  },
+  "preview": null,
+  "diagnostics": [
+    {
+      "code": "scene.outOfShot",
+      "fix": {
+        "command": "object.lookAt",
+        "params": {
+          "id": "object:4",
+          "target": [
+            -8.648181915283203,
+            0.7698696851730347,
+            0.9214931130409241
+          ]
+        }
+      },
+      "message": "Print K I T I O N    /    0 7 is outside the camera's view, so renders will not show it",
+      "severity": "info",
+      "target": {
+        "objectId": "object:129089799"
+      }
+    },
+    {
+      "code": "scene.outOfShot",
+      "fix": {
+        "command": "object.lookAt",
+        "params": {
+          "id": "object:4",
+          "target": [
+            -8.648181915283203,
+            0.07234104722738266,
+            0.5506105422973633
+          ]
+        }
+      },
+      "message": "Print FLUX is outside the camera's view, so renders will not show it",
+      "severity": "info",
+      "target": {
+        "objectId": "object:129089800"
+      }
+    },
+    {
+      "code": "scene.outOfShot",
+      "fix": {
+        "command": "object.lookAt",
+        "params": {
+          "id": "object:4",
+          "target": [
+            -8.648181915283203,
+            -0.6640372276306152,
+            0.15907126665115356
+          ]
+        }
+      },
+      "message": "Print O P E N   R E E L is outside the camera's view, so renders will not show it",
+      "severity": "info",
+      "target": {
+        "objectId": "object:129089801"
+      }
+    }
+  ],
+  "built_ms": 41550
+}

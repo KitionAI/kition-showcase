@@ -107,11 +107,11 @@
 <code>lathe</code> <code>screw-modifier</code> <code>curves</code> <code>array</code> <code>depth-of-field</code>
 </td>
 <td width="33%" valign="top">
-<i>not built yet</i><br>
+<a href="flux-recorder/"><img src="flux-recorder/thumb.png" alt="FLUX Recorder" width="100%"></a><br>
 <sub>Scene</sub><br>
 <b><a href="flux-recorder/">FLUX Recorder</a></b><br>
 <sub>A twin-reel tape recorder on a dark studio stage, with a 384-frame animation that opens the deck into an exploded view and closes it again.</sub><br>
-
+<sub><i>193 meshes; 20 materials; 7 lights</i></sub><br>
 <code>product-shot</code> <code>animation</code> <code>keyframes</code> <code>exploded-view</code> <code>text</code> <code>depth-of-field</code>
 </td>
 </tr>
