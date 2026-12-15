@@ -12,7 +12,7 @@ A release plan under review, with comment threads anchored to quoted text, repli
 | Document | [release-plan-review.md](release-plan-review.md) (1 KB) |
 | Contents | 1 page; 109 words; 5 headings |
 | Features | `note.comments`, `note.structure`, `note.text.edit`, `note.tasks` |
-| Built by | `kition-note`: 12 commands in 14 ms |
+| Built by | `kition-note`: 12 commands in 7 ms |
 
 ## About
 
@@ -91,16 +91,16 @@ the threads back with the text each is anchored to.
   as: date
 - command: comment.reply
   params:
-    id: $scope.thread
+    id: $scope.id
     body: "Yes: the battery fix landed in October. Measured at under 1% a day."
     author: Priya
     created: 2026-11-09T12:00:00Z
 - command: comment.resolve
   params:
-    id: $scope.thread
+    id: $scope.id
 - command: comment.reply
   params:
-    id: $beta.thread
+    id: $beta.id
     body: Agreed. I'll make it two to three weeks and move the candidate date with it.
     author: Priya
     created: 2026-11-09T12:05:00Z

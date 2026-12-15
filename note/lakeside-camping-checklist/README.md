@@ -12,11 +12,11 @@ A packing checklist for a three-night canoe camping trip, with tasks nested unde
 | Document | [lakeside-camping-checklist.md](lakeside-camping-checklist.md) (1 KB) |
 | Contents | 1 page; 155 words; 5 headings |
 | Features | `note.tasks`, `note.structure`, `note.text.edit` |
-| Built by | `kition-note`: 16 commands in 8 ms |
+| Built by | `kition-note`: 16 commands in 9 ms |
 
 ## About
 
-Tasks grouped by bag, some with sub-tasks. The packing happens with `task.toggle` on the lines
+Tasks grouped by bag, some with sub-tasks. The packing happens with `task.set` on the lines
 `task.list` answers, so the checklist ends with 12 of 20 items ticked; `section.move` then puts
 the "Day before" section first, where it belongs on the morning of departure.
 
@@ -74,54 +74,54 @@ the "Day before" section first, where it belongs on the morning of departure.
       - [ ] Seal the map in its case
 - command: task.list
   as: all
-- command: task.toggle
+- command: task.set
   params:
     line: $all.tasks.0.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.1.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.3.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.4.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.6.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.7.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.8.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.10.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.11.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.16.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.17.line
-    done: true
-- command: task.toggle
+    checked: true
+- command: task.set
   params:
     line: $all.tasks.19.line
-    done: true
+    checked: true
 - command: section.move
   params:
     heading:

@@ -44,9 +44,9 @@ steps:
   - { command: comment.add, params: { anchor: { quote: "Two weeks of beta with the twelve pilot marinas." }, body: "Two weeks is tight if the deposit certification slips. Can we say two to three?", author: Aleksander, created: "2026-11-09T10:12:00Z" }, as: beta }
   - { command: comment.add, params: { anchor: { quote: "## Scope" }, body: "Is the tide widget really in? It was cut from 2.9 for battery use.", author: Wen, created: "2026-11-09T10:40:00Z" }, as: scope }
   - { command: comment.add, params: { anchor: { quote: "2 March 2027" }, body: "Marketing needs the date fixed by the end of January.", author: Tomasz, created: "2026-11-09T11:05:00Z" }, as: date }
-  - { command: comment.reply, params: { id: $scope.thread, body: "Yes: the battery fix landed in October. Measured at under 1% a day.", author: Priya, created: "2026-11-09T12:00:00Z" } }
-  - { command: comment.resolve, params: { id: $scope.thread } }
-  - { command: comment.reply, params: { id: $beta.thread, body: "Agreed. I'll make it two to three weeks and move the candidate date with it.", author: Priya, created: "2026-11-09T12:05:00Z" } }
+  - { command: comment.reply, params: { id: $scope.id, body: "Yes: the battery fix landed in October. Measured at under 1% a day.", author: Priya, created: "2026-11-09T12:00:00Z" } }
+  - { command: comment.resolve, params: { id: $scope.id } }
+  - { command: comment.reply, params: { id: $beta.id, body: "Agreed. I'll make it two to three weeks and move the candidate date with it.", author: Priya, created: "2026-11-09T12:05:00Z" } }
   - { command: section.move, params: { heading: [Harbourmaster 3.0 Release Plan, Risks], position: end, toHeading: [Harbourmaster 3.0 Release Plan, Plan] } }
   - { command: heading.setLevel, params: { heading: [Harbourmaster 3.0 Release Plan, Risks], level: 3 } }
   - command: section.replace

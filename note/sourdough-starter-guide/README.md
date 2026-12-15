@@ -12,7 +12,7 @@ A knowledge-base article that links to neighbouring notes with wikilinks, warns 
 | Document | [sourdough-starter-guide.md](sourdough-starter-guide.md) (1 KB) |
 | Contents | 1 page; 236 words; 3 headings |
 | Features | `note.links`, `note.text.edit`, `note.structure`, `note.insert`, `note.format` |
-| Built by | `kition-note`: 7 commands in 8 ms |
+| Built by | `kition-note`: 7 commands in 4 ms |
 
 ## About
 
@@ -74,11 +74,11 @@ notes can embed it with `![[Sourdough Starter Guide#^feeding]]`. `link.list` rea
   as: related
 - command: text.insert
   params:
-    at: $related.matches.0.to
+    at: $related.matches.0.end
     text: ", "
 - command: link.insert
   params:
-    at: $related.matches.0.to
+    at: $related.matches.0.end
     destination: Hydration Ratios
     style: wikilink
   as: added
@@ -89,7 +89,7 @@ notes can embed it with `![[Sourdough Starter Guide#^feeding]]`. `link.list` rea
 - command: block.setId
   params:
     line: $schedule.matches.0.line
-    id: feeding
+    to: feeding
 - command: link.list
   as: links
 ```

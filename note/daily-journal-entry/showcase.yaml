@@ -53,7 +53,7 @@ steps:
   - { command: property.set, params: { key: mood, value: 4 } }
   - { command: property.set, params: { key: exercise, value: true } }
   - { command: text.find, params: { find: "the hard part of the outline was choosing what to leave out." }, as: thought }
-  - { command: select.set, params: { anchor: $thought.matches.0.from, focus: $thought.matches.0.to } }
+  - { command: select.set, params: { anchor: $thought.matches.0.start, focus: $thought.matches.0.end } }
   - { command: format.highlight }
   - { command: property.list, as: props }
   - { command: text.find, params: { find: "==the hard part" }, as: marked }

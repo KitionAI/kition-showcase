@@ -12,7 +12,7 @@ An open-source project README with install and usage code blocks, a configuratio
 | Document | [tidewater-project-readme.md](tidewater-project-readme.md) (1 KB) |
 | Contents | 2 pages; 171 words; 7 headings; 1 table |
 | Features | `note.text.edit`, `note.structure`, `note.tables`, `note.code-diagrams`, `note.format` |
-| Built by | `kition-note`: 6 commands in 16 ms |
+| Built by | `kition-note`: 6 commands in 4 ms |
 
 ## About
 
@@ -29,8 +29,8 @@ Code blocks carry their languages (shell, Rust, TOML) for highlighting.
 - `inspect.callouts`: `1`
 - `results.outline.headings`: `{"count":7}`
 - `results.outline.headings.5`: `{"path":["tidewater","Contributing"]}`
-- `results.config.rows`: `{"count":3}`
-- `results.config.rows.2.0`: `"`cache_days`"`
+- `results.config.cells`: `{"count":4}`
+- `results.config.cells.3.0`: `"`cache_days`"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 

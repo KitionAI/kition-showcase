@@ -89,7 +89,7 @@ expected:
     values:
       outline.headings: { count: 7 }
       outline.headings.5: { path: [tidewater, Contributing] }
-      config.rows: { count: 3 }
-      config.rows.2.0: "`cache_days`"
+      config.cells: { count: 4 }
+      config.cells.3.0: "`cache_days`"
 diagnostics: []
 since: "2026-11-09"

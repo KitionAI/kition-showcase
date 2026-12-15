@@ -46,10 +46,10 @@ steps:
 
         [^float]: The float test is a rough guide; a wet starter can sink even when active.
   - { command: text.find, params: { find: "Related: " }, as: related }
-  - { command: text.insert, params: { at: $related.matches.0.to, text: ", " } }
-  - { command: link.insert, params: { at: $related.matches.0.to, destination: Hydration Ratios, style: wikilink }, as: added }
+  - { command: text.insert, params: { at: $related.matches.0.end, text: ", " } }
+  - { command: link.insert, params: { at: $related.matches.0.end, destination: Hydration Ratios, style: wikilink }, as: added }
   - { command: text.find, params: { find: "Feed once a day for the first week" }, as: schedule }
-  - { command: block.setId, params: { line: $schedule.matches.0.line, id: feeding } }
+  - { command: block.setId, params: { line: $schedule.matches.0.line, to: feeding } }
   - { command: link.list, as: links }
 thumbnail: { area: [0, 0, 816, 1056] }
 expected:

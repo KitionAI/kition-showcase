@@ -28,7 +28,7 @@ steps:
 
         > [!SUCCESS] Goal check
         > Five finished by May, two of them non-fiction. On track.
-  - { command: table.add, params: { heading: [Reading List 2027, Books], position: start, columns: 4, rows: 0, header: [Title, Author, Status, Rating] } }
+  - { command: table.add, params: { heading: [Reading List 2027, Books], position: start, columns: 4, rows: 1, header: [Title, Author, Status, Rating] } }
   - { command: table.insertRow, params: { table: 0, at: 1, cells: [The Salt Road, Ines Carvalho, Finished, ★★★★★] } }
   - { command: table.insertRow, params: { table: 0, at: 2, cells: [Rivers of Iron, T. M. Achebe-Lund, Finished, ★★★★] } }
   - { command: table.insertRow, params: { table: 0, at: 3, cells: [A Field Guide to Clouds, Harriet Vale, Finished, ★★★] } }
@@ -50,10 +50,10 @@ expected:
       callouts: 2
   - actual: results
     values:
-      books.header: [Title, Author, Status, Rating]
-      books.rows: { count: 6 }
-      books.rows.0: [The Long Quiet, Oskar Brenner, Reading, ""]
-      books.rows.1: [Small Machines, Leilani Park, Reading, ""]
+      books.cells.0: [Title, Author, Status, Rating]
+      books.cells: { count: 7 }
+      books.cells.1: [The Long Quiet, Oskar Brenner, Reading, ""]
+      books.cells.2: [Small Machines, Leilani Park, Reading, ""]
       books.align: [none, none, none, center]
 diagnostics: []
 since: "2026-11-09"

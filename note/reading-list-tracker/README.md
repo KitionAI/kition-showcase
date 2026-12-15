@@ -12,7 +12,7 @@ A year's reading list kept as a Markdown table that grows row by row, with a sta
 | Document | [reading-list-tracker.md](reading-list-tracker.md) (1 KB) |
 | Contents | 1 page; 102 words; 3 headings; 1 table |
 | Features | `note.tables`, `note.text.edit`, `note.structure` |
-| Built by | `kition-note`: 15 commands in 7 ms |
+| Built by | `kition-note`: 15 commands in 4 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ the columns line up. The checks read the finished table back cell by cell.
 
 - `inspect.tables`: `{"count":1,"all":{"columns":4,"rows":7}}`
 - `inspect.callouts`: `2`
-- `results.books.header`: `["Title","Author","Status","Rating"]`
-- `results.books.rows`: `{"count":6}`
-- `results.books.rows.0`: `["The Long Quiet","Oskar Brenner","Reading",""]`
-- `results.books.rows.1`: `["Small Machines","Leilani Park","Reading",""]`
+- `results.books.cells.0`: `["Title","Author","Status","Rating"]`
+- `results.books.cells`: `{"count":7}`
+- `results.books.cells.1`: `["The Long Quiet","Oskar Brenner","Reading",""]`
+- `results.books.cells.2`: `["Small Machines","Leilani Park","Reading",""]`
 - `results.books.align`: `["none","none","none","center"]`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -61,7 +61,7 @@ the columns line up. The checks read the finished table back cell by cell.
       - Books
     position: start
     columns: 4
-    rows: 0
+    rows: 1
     header:
       - Title
       - Author

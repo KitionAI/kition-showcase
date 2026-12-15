@@ -12,7 +12,7 @@ A daily note with typed properties for mood, sleep and weather, a morning intent
 | Document | [daily-journal-entry.md](daily-journal-entry.md) (1 KB) |
 | Contents | 1 page; 148 words; 5 headings |
 | Features | `note.properties`, `note.text.edit`, `note.format`, `note.tasks` |
-| Built by | `kition-note`: 8 commands in 5 ms |
+| Built by | `kition-note`: 8 commands in 6 ms |
 
 ## About
 
@@ -90,8 +90,8 @@ worth finding again. The inspection reads the property types back.
   as: thought
 - command: select.set
   params:
-    anchor: $thought.matches.0.from
-    focus: $thought.matches.0.to
+    anchor: $thought.matches.0.start
+    focus: $thought.matches.0.end
 - command: format.highlight
 - command: property.list
   as: props

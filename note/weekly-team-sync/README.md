@@ -12,13 +12,13 @@ Meeting notes with front-matter properties, a decision callout, an agenda table 
 | Document | [weekly-team-sync.md](weekly-team-sync.md) (1 KB) |
 | Contents | 1 page; 147 words; 5 headings; 1 table |
 | Features | `note.text.edit`, `note.properties`, `note.tasks`, `note.tables`, `note.comments`, `note.format` |
-| Built by | `kition-note`: 6 commands in 9 ms |
+| Built by | `kition-note`: 6 commands in 4 ms |
 
 ## About
 
 `note.write` lays down the notes in Obsidian-flavoured Markdown: properties for the date,
 attendees and project, an agenda table, a decision callout and a task list with owners. After
-the meeting `task.toggle` ticks two actions, `property.set` marks the notes as reviewed and
+the meeting `task.set` ticks two actions, `property.set` marks the notes as reviewed and
 `comment.add` starts a thread on the decision. The inspection counts the tasks, tables and
 callouts and the open comment thread.
 
@@ -83,15 +83,15 @@ callouts and the open comment thread.
       - Widget for the lock screen
 - command: task.list
   as: before
-- command: task.toggle
+- command: task.set
   params:
     line: $before.tasks.0.line
-    done: true
+    checked: true
   as: first
-- command: task.toggle
+- command: task.set
   params:
     line: $before.tasks.3.line
-    done: true
+    checked: true
   as: second
 - command: property.set
   params:
