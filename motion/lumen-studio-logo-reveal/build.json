@@ -12,8 +12,8 @@
   "commands": 25,
   "document": {
     "name": "lumen-studio-logo-reveal.kmotion",
-    "bytes": 326375,
-    "sha256": "d8038384af22dee7f75e4e767e501676be341a0f2ae3539e4203e8e81eb35cca"
+    "bytes": 26216,
+    "sha256": "3e5cee30b61908ff6cbde1220cca4079dcdafb7794b0f7faec77d6dc3e0f709b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 26344
   },
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 148
 }

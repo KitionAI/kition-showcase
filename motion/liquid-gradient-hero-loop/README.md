@@ -11,10 +11,10 @@ A looping liquid-colour background for a website hero, with a calm headline set 
 
 | | |
 |---|---|
-| Document | [liquid-gradient-hero-loop.kmotion](liquid-gradient-hero-loop.kmotion) (282 KB) |
+| Document | [liquid-gradient-hero-loop.kmotion](liquid-gradient-hero-loop.kmotion) (23 KB) |
 | Contents | 8 s at 30 fps; 5 layers; 3 animated layers |
 | Features | `motion.effect.apply`, `motion.keys.properties`, `motion.text.animate`, `motion.layer.styles`, `motion.layer.basics` |
-| Built by | `kition-motion`: 24 commands in 28 ms |
+| Built by | `kition-motion`: 24 commands in 355 ms |
 
 ## About
 
@@ -25,9 +25,9 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Hero Loop","duration":8}`
+- `inspect.comp`: `{"name":"Hero Loop","duration":2032128000000}`
 - `inspect.info.layers`: `{"count":5}`
-- `inspect.info.layers.4`: `{"name":"Liquid","type":"Solid","animated":[{"name":"Point 1","times":[0,8]},{"name":"Point 2","times":[0,8]}]}`
+- `inspect.info.layers.4`: `{"name":"Liquid","kind":"solid","animated":[{"name":"Point 1","times":[0,2032128000000]},{"name":"Point 2","times":[0,2032128000000]}]}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -39,12 +39,14 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
 - command: comp.settings
   params:
     name: Hero Loop
-    duration: 8
+    duration:
+      seconds: 8
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Liquid
-    color: "#2a1a5e"
+    color:
+      rgb: "#2a1a5e"
   as: liquid
 - command: effect.apply
   params:
@@ -52,10 +54,14 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $liquid.layer
     effect: 4-Color Gradient
     params:
-      positionsColors/color1: "#ff6a88"
-      positionsColors/color2: "#6a5cff"
-      positionsColors/color3: "#1fc8db"
-      positionsColors/color4: "#2b0f4c"
+      positionsColors/color1:
+        rgb: "#ff6a88"
+      positionsColors/color2:
+        rgb: "#6a5cff"
+      positionsColors/color3:
+        rgb: "#1fc8db"
+      positionsColors/color4:
+        rgb: "#2b0f4c"
       positionsColors/point3:
         - 180
         - 640
@@ -66,7 +72,8 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point1
-    time: 0
+    time:
+      seconds: 0
     value:
       - 160
       - 120
@@ -74,7 +81,8 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point1
-    time: 8
+    time:
+      seconds: 8
     value:
       - 520
       - 260
@@ -82,7 +90,8 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point2
-    time: 0
+    time:
+      seconds: 0
     value:
       - 1150
       - 110
@@ -90,7 +99,8 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point2
-    time: 8
+    time:
+      seconds: 8
     value:
       - 880
       - 330
@@ -100,11 +110,11 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $liquid.layer
     effect: Turbulent Displace
     params:
-      displacement: 3
+      displacement: turbulentSmoother
       amount: 260
       size: 240
       complexity: 2
-      pinning: 1
+      pinning: pinAll
 - command: prop.setExpression
   params:
     layer: $liquid.layer
@@ -116,11 +126,11 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $liquid.layer
     effect: Fractal Noise
     params:
-      fractalType: 1
-      contrast: 60
+      fractalType: turbulentSmooth
+      contrast: 0.6
       complexity: 3
-      opacity: 30
-      blendingMode: 6
+      opacity: 0.3
+      blendingMode: softLight
 - command: prop.setExpression
   params:
     layer: $liquid.layer
@@ -132,7 +142,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $liquid.layer
     effect: CC Vignette
     params:
-      amount: 65
+      amount: 0.65
       center:
         - 640
         - 360
@@ -142,10 +152,11 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
     position:
       - 640
       - 360
-    size: 96
-    font: Inter
+    fontSize: 96
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
   as: head
 - command: layer.style.add
@@ -154,14 +165,15 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $head.layer
     style: dropShadow
     params:
-      opacity: 35
+      opacity: 0.35
       size: 40
       distance: 10
 - command: layer.applyTextPreset
   params:
     layer: $head.layer
     preset: blurSlide
-    start: 0.3
+    start:
+      seconds: 0.3
   as: headIn
 - command: layer.newText
   params:
@@ -169,10 +181,11 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
     position:
       - 640
       - 420
-    size: 30
-    font: Inter
+    fontSize: 30
+    fontFamily: Inter
     style: Medium
-    fill: "#f2eaff"
+    fill:
+      rgb: "#f2eaff"
     justify: center
   as: sub
 - command: layer.applyTextPreset
@@ -180,15 +193,17 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start: 0.9
+    start:
+      seconds: 0.9
 - command: layer.newShape
   params:
-    kind: rounded
+    kind: roundedRectangle
     name: Button
     size:
       - 230
       - 62
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     position:
       - 640
       - 500
@@ -199,31 +214,34 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
       - $btn.layer
     style: dropShadow
     params:
-      opacity: 40
+      opacity: 0.4
       size: 30
       distance: 10
 - command: prop.addKey
   params:
     layer: $btn.layer
     path: transform/opacity
-    time: 1.4
+    time:
+      seconds: 1.4
     value: 0
 - command: prop.addKey
   params:
     layer: $btn.layer
     path: transform/opacity
-    time: 1.8
-    value: 100
+    time:
+      seconds: 1.8
+    value: 1
 - command: layer.newText
   params:
     text: Start free
     position:
       - 640
       - 510
-    size: 26
-    font: Inter
+    fontSize: 26
+    fontFamily: Inter
     style: Bold
-    fill: "#3a1f7a"
+    fill:
+      rgb: "#3a1f7a"
     justify: center
   as: cta
 - command: layer.applyTextPreset
@@ -234,7 +252,8 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layers:
       - $cta.layer
-    start: 1.5
+    startTime:
+      seconds: 1.5
 ```
 
 </details>

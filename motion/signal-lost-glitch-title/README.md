@@ -11,10 +11,10 @@ A cyber-thriller title scrambles in, then tears apart in bursts of digital glitc
 
 | | |
 |---|---|
-| Document | [signal-lost-glitch-title.kmotion](signal-lost-glitch-title.kmotion) (240 KB) |
+| Document | [signal-lost-glitch-title.kmotion](signal-lost-glitch-title.kmotion) (19 KB) |
 | Contents | 5 s at 30 fps; 4 layers; 3 animated layers |
 | Features | `motion.effect.apply`, `motion.text.animate`, `motion.keys.properties`, `motion.layer.styles`, `motion.layer.basics` |
-| Built by | `kition-motion`: 22 commands in 9 ms |
+| Built by | `kition-motion`: 22 commands in 347 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Signal Lost","duration":5}`
+- `inspect.comp`: `{"name":"Signal Lost","duration":1270080000000}`
 - `inspect.info.layers`: `{"count":4}`
 - `inspect.info.layers.0`: `{"name":"Glitch","animated":[{"name":"Master Amplitude"}]}`
 - `inspect.info.layers.0.animated.0.times`: `{"count":8}`
@@ -40,12 +40,14 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
 - command: comp.settings
   params:
     name: Signal Lost
-    duration: 5
+    duration:
+      seconds: 5
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Backdrop
-    color: "#05070c"
+    color:
+      rgb: "#05070c"
   as: bg
 - command: effect.apply
   params:
@@ -53,15 +55,17 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
       - $bg.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 360
       end:
         - 640
         - 1000
-      startColor: "#10233a"
-      endColor: "#020306"
+      startColor:
+        rgb: "#10233a"
+      endColor:
+        rgb: "#020306"
 - command: effect.apply
   params:
     layers:
@@ -70,19 +74,21 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
     params:
       width: 48
       border: 1
-      color: "#1be3ff"
-      opacity: 12
-      blendingMode: 4
+      color:
+        rgb: "#1be3ff"
+      opacity: 0.12
+      blendingMode: screen
 - command: layer.newText
   params:
     text: SIGNAL LOST
     position:
       - 640
       - 388
-    size: 132
-    font: Inter
+    fontSize: 132
+    fontFamily: Inter
     style: Bold
-    fill: "#e8fbff"
+    fill:
+      rgb: "#e8fbff"
     justify: center
     tracking: 80
   as: title
@@ -92,8 +98,9 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
       - $title.layer
     style: outerGlow
     params:
-      color: "#1be3ff"
-      opacity: 70
+      color:
+        rgb: "#1be3ff"
+      opacity: 0.7
       size: 30
 - command: layer.style.add
   params:
@@ -101,8 +108,9 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
       - $title.layer
     style: dropShadow
     params:
-      color: "#ff2a5f"
-      opacity: 80
+      color:
+        rgb: "#ff2a5f"
+      opacity: 0.8
       size: 0
       distance: 7
       angle: 160
@@ -117,16 +125,18 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
     position:
       - 640
       - 470
-    size: 26
-    font: Inter
+    fontSize: 26
+    fontFamily: Inter
     style: SemiBold
-    fill: "#7fe9ff"
+    fill:
+      rgb: "#7fe9ff"
     justify: center
     tracking: 300
   as: sub
 - command: time.set
   params:
-    time: 1.5
+    time:
+      seconds: 1.5
 - command: layer.applyTextPreset
   params:
     layer: $sub.layer
@@ -143,54 +153,62 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
     params:
       masterAmplitude: 0
       distortionRate: 12
-      scanlines: 30
+      scanlines: 0.3
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 0
-    value: 80
+    time:
+      seconds: 0
+    value: 0.8
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 0.3
+    time:
+      seconds: 0.3
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 2.2
+    time:
+      seconds: 2.2
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 2.3
-    value: 35
+    time:
+      seconds: 2.3
+    value: 0.35
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 2.5
+    time:
+      seconds: 2.5
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 3.6
+    time:
+      seconds: 3.6
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 3.7
-    value: 60
+    time:
+      seconds: 3.7
+    value: 0.6
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time: 3.9
+    time:
+      seconds: 3.9
     value: 0
 - command: effect.apply
   params:
@@ -198,7 +216,7 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
       - $glitch.layer
     effect: CC Vignette
     params:
-      amount: 55
+      amount: 0.55
       center:
         - 640
         - 360

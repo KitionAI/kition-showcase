@@ -11,10 +11,10 @@ A gold ring draws itself on, the prism mark pops inside it and the wordmark wipe
 
 | | |
 |---|---|
-| Document | [lumen-studio-logo-reveal.kmotion](lumen-studio-logo-reveal.kmotion) (319 KB) |
+| Document | [lumen-studio-logo-reveal.kmotion](lumen-studio-logo-reveal.kmotion) (26 KB) |
 | Contents | 5 s at 30 fps; 5 layers; 4 animated layers |
 | Features | `motion.shape.paths`, `motion.keys.basics`, `motion.effect.apply`, `motion.layer.styles`, `motion.layer.basics` |
-| Built by | `kition-motion`: 25 commands in 15 ms |
+| Built by | `kition-motion`: 25 commands in 148 ms |
 
 ## About
 
@@ -25,14 +25,14 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Lumen Ident","duration":5}`
+- `inspect.comp`: `{"name":"Lumen Ident","duration":1270080000000}`
 - `inspect.info.layers`: `{"count":5}`
-- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[2.2,3.8]}}`
-- `inspect.info.layers.3`: `{"name":"Ring","type":"Shape"}`
-- `inspect.info.layers.3.animated`: `{"all":{"times":[0.2,1.3]},"count":2}`
-- `inspect.info.layers.2.animated`: `{"any":{"name":"Scale","times":[1,1.5]}}`
-- `inspect.info.layers.1.animated`: `{"any":{"name":"Transition Completion","times":[1.4,2.3]}}`
-- `results.trim.path`: `"contents/trim"`
+- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[558835200000,965260800000]}}`
+- `inspect.info.layers.3`: `{"name":"Ring","kind":"shape"}`
+- `inspect.info.layers.3.animated`: `{"all":{"times":[50803200000,330220800000]},"count":2}`
+- `inspect.info.layers.2.animated`: `{"any":{"name":"Scale","times":[254016000000,381024000000]}}`
+- `inspect.info.layers.1.animated`: `{"any":{"name":"Transition Completion","times":[355622400000,584236800000]}}`
+- `results.trim.path`: `"contents/trimPaths"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -44,12 +44,14 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
 - command: comp.settings
   params:
     name: Lumen Ident
-    duration: 5
+    duration:
+      seconds: 5
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Backdrop
-    color: "#0a0f1e"
+    color:
+      rgb: "#0a0f1e"
   as: bg
 - command: effect.apply
   params:
@@ -57,15 +59,17 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
       - $bg.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 300
       end:
         - 640
         - 980
-      startColor: "#1d2748"
-      endColor: "#04060c"
+      startColor:
+        rgb: "#1d2748"
+      endColor:
+        rgb: "#04060c"
 - command: layer.newShape
   params:
     kind: ellipse
@@ -74,7 +78,8 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
       - 240
       - 240
     fill: false
-    stroke: "#f2c46d"
+    stroke:
+      rgb: "#f2c46d"
     strokeWidth: 10
     position:
       - 640
@@ -83,47 +88,54 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
 - command: layer.addShapeItem
   params:
     layer: $ring.layer
-    kind: trim
+    kind: trimPaths
   as: trim
 - command: prop.addKey
   params:
     layer: $ring.layer
-    path: contents/trim/end
-    time: 0.2
+    path: contents/trimPaths/end
+    time:
+      seconds: 0.2
     value: 0
 - command: prop.addKey
   params:
     layer: $ring.layer
-    path: contents/trim/end
-    time: 1.3
-    value: 100
+    path: contents/trimPaths/end
+    time:
+      seconds: 1.3
+    value: 1
 - command: prop.addKey
   params:
     layer: $ring.layer
-    path: contents/trim/offset
-    time: 0.2
+    path: contents/trimPaths/offset
+    time:
+      seconds: 0.2
     value: -90
 - command: prop.addKey
   params:
     layer: $ring.layer
-    path: contents/trim/offset
-    time: 1.3
+    path: contents/trimPaths/offset
+    time:
+      seconds: 1.3
     value: 0
 - command: keyframe.applyEase
   params:
     layer: $ring.layer
-    path: contents/trim/end
+    path: contents/trimPaths/end
     preset: smooth
-    from: 0.2
-    to: 1.3
+    start:
+      seconds: 0.2
+    end:
+      seconds: 1.3
 - command: layer.style.add
   params:
     layers:
       - $ring.layer
     style: outerGlow
     params:
-      color: "#ffb347"
-      opacity: 80
+      color:
+        rgb: "#ffb347"
+      opacity: 0.8
       size: 30
 - command: layer.newShape
   params:
@@ -133,8 +145,8 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
       - 150
       - 150
     fillGradient:
-      - "#fff1c9"
-      - "#e9a23b"
+      - rgb: "#fff1c9"
+      - rgb: "#e9a23b"
     fillAngle: 90
     position:
       - 640
@@ -149,27 +161,31 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $prism.layer
     path: transform/scale
-    time: 1
+    time:
+      seconds: 1
     value:
       - 0
       - 0
-      - 100
+      - 1
 - command: prop.addKey
   params:
     layer: $prism.layer
     path: transform/scale
-    time: 1.5
+    time:
+      seconds: 1.5
     value:
-      - 100
-      - 100
-      - 100
+      - 1
+      - 1
+      - 1
 - command: keyframe.applyEase
   params:
     layer: $prism.layer
     path: transform/scale
     preset: pop
-    from: 1
-    to: 1.5
+    start:
+      seconds: 1
+    end:
+      seconds: 1.5
 - command: effect.apply
   params:
     layers:
@@ -177,7 +193,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
       - $prism.layer
     effect: Glow
     params:
-      threshold: 50
+      threshold: 0.5
       radius: 24
       intensity: 0.8
 - command: layer.newText
@@ -186,10 +202,11 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
     position:
       - 640
       - 520
-    size: 78
-    font: Inter
+    fontSize: 78
+    fontFamily: Inter
     style: Bold
-    fill: "#f6efe0"
+    fill:
+      rgb: "#f6efe0"
     justify: center
     tracking: 260
   as: word
@@ -199,7 +216,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
       - $word.layer
     style: dropShadow
     params:
-      opacity: 55
+      opacity: 0.55
       size: 20
       distance: 6
 - command: effect.apply
@@ -214,20 +231,24 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $word.layer
     path: effects/#1/completion
-    time: 1.4
-    value: 100
+    time:
+      seconds: 1.4
+    value: 1
 - command: prop.addKey
   params:
     layer: $word.layer
     path: effects/#1/completion
-    time: 2.3
+    time:
+      seconds: 2.3
     value: 0
 - command: light.sheen
   params:
     layer: $word.layer
-    start: 2.4
+    start:
+      seconds: 2.4
     frames: 30
-    color: "#fff4d6"
+    color:
+      rgb: "#fff4d6"
   as: sheen
 - command: layer.newText
   params:
@@ -235,10 +256,11 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
     position:
       - 640
       - 590
-    size: 26
-    font: Inter
+    fontSize: 26
+    fontFamily: Inter
     style: SemiBold
-    fill: "#c9a96a"
+    fill:
+      rgb: "#c9a96a"
     justify: center
     tracking: 500
   as: tag
@@ -246,7 +268,8 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $tag.layer
     preset: trackingIn
-    start: 2.2
+    start:
+      seconds: 2.2
   as: tagIn
 ```
 

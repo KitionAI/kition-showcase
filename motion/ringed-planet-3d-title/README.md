@@ -11,10 +11,10 @@ A lit 3D planet and its tilted ring turn slowly beside a science-documentary tit
 
 | | |
 |---|---|
-| Document | [ringed-planet-3d-title.kmotion](ringed-planet-3d-title.kmotion) (210 KB) |
+| Document | [ringed-planet-3d-title.kmotion](ringed-planet-3d-title.kmotion) (18 KB) |
 | Contents | 6 s at 30 fps; 7 layers; 1 animated layer |
 | Features | `motion.view.3d`, `motion.camera.lights`, `motion.layer.basics`, `motion.keys.basics`, `motion.text.animate`, `motion.layer.styles` |
-| Built by | `kition-motion`: 18 commands in 8 ms |
+| Built by | `kition-motion`: 18 commands in 83 ms |
 
 ## About
 
@@ -26,11 +26,11 @@ title rises in with Blur Slide.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Outer Worlds","duration":6}`
+- `inspect.comp`: `{"name":"Outer Worlds","duration":1524096000000}`
 - `inspect.info.layers`: `{"count":7}`
-- `inspect.info.layers.3`: `{"name":"Sun Key","type":"Light"}`
-- `inspect.info.layers.4`: `{"name":"Ring","type":"3D Primitive"}`
-- `inspect.info.layers.5`: `{"name":"Planet","type":"3D Primitive","animated":[{"name":"Y Rotation","times":[0,6]}]}`
+- `inspect.info.layers.3`: `{"name":"Sun Key","kind":"light"}`
+- `inspect.info.layers.4`: `{"name":"Ring","kind":"primitive"}`
+- `inspect.info.layers.5`: `{"name":"Planet","kind":"primitive","animated":[{"name":"Y Rotation","times":[0,1524096000000]}]}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,12 +42,14 @@ title rises in with Blur Slide.
 - command: comp.settings
   params:
     name: Outer Worlds
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Space
-    color: "#03040a"
+    color:
+      rgb: "#03040a"
   as: space
 - command: effect.apply
   params:
@@ -55,15 +57,17 @@ title rises in with Blur Slide.
       - $space.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 960
         - 360
       end:
         - 200
         - 900
-      startColor: "#1b2350"
-      endColor: "#020308"
+      startColor:
+        rgb: "#1b2350"
+      endColor:
+        rgb: "#020308"
       blend: 0
 - command: effect.apply
   params:
@@ -71,11 +75,11 @@ title rises in with Blur Slide.
       - $space.layer
     effect: Fractal Noise
     params:
-      contrast: 140
-      brightness: -45
+      contrast: 1.4
+      brightness: -0.45
       complexity: 4
-      opacity: 35
-      blendingMode: 4
+      opacity: 0.35
+      blendingMode: screen
       transform/scale: 420
 - command: layer.new3dPrimitive
   params:
@@ -88,8 +92,9 @@ title rises in with Blur Slide.
       - 960
       - 360
       - 0
-    baseColor: "#d98a4e"
-    roughness: 90
+    baseColor:
+      rgb: "#d98a4e"
+    roughness: 0.9
     metallic: 0
   as: planet
 - command: layer.new3dPrimitive
@@ -104,18 +109,19 @@ title rises in with Blur Slide.
       - 960
       - 360
       - 0
-    baseColor: "#e9d3a8"
-    roughness: 45
-    metallic: 20
+    baseColor:
+      rgb: "#e9d3a8"
+    roughness: 0.45
+    metallic: 0.2
   as: ring
 - command: prop.set
   params:
     layer: $ring.layer
     path: transform/scale
     value:
-      - 100
-      - 30
-      - 100
+      - 1
+      - 0.3
+      - 1
 - command: prop.set
   params:
     layer: $ring.layer
@@ -130,35 +136,39 @@ title rises in with Blur Slide.
   params:
     layer: $planet.layer
     path: transform/rotationY
-    time: 0
+    time:
+      seconds: 0
     value: 0
 - command: prop.addKey
   params:
     layer: $planet.layer
     path: transform/rotationY
-    time: 6
+    time:
+      seconds: 6
     value: 40
 - command: layer.newLight
   params:
-    kind: Parallel
+    kind: parallel
     name: Sun Key
-    color: "#fff1dc"
-    intensity: 130
+    color:
+      rgb: "#fff1dc"
+    intensity: 1.3
     position:
       - 60
       - 80
       - -420
-    poi:
+    pointOfInterest:
       - 960
       - 360
       - 0
   as: key
 - command: layer.newLight
   params:
-    kind: Ambient
+    kind: ambient
     name: Fill
-    color: "#5a6cff"
-    intensity: 22
+    color:
+      rgb: "#5a6cff"
+    intensity: 0.22
   as: fill
 - command: layer.newText
   params:
@@ -166,10 +176,11 @@ title rises in with Blur Slide.
     position:
       - 96
       - 350
-    size: 74
-    font: Inter
+    fontSize: 74
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: left
     tracking: 60
   as: title
@@ -177,17 +188,19 @@ title rises in with Blur Slide.
   params:
     layer: $title.layer
     preset: blurSlide
-    start: 0.5
+    start:
+      seconds: 0.5
 - command: layer.newText
   params:
     text: EPISODE ONE  ·  THE GAS GIANTS
     position:
       - 104
       - 408
-    size: 24
-    font: Inter
+    fontSize: 24
+    fontFamily: Inter
     style: SemiBold
-    fill: "#f2b37a"
+    fill:
+      rgb: "#f2b37a"
     justify: left
     tracking: 260
   as: sub
@@ -196,15 +209,17 @@ title rises in with Blur Slide.
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start: 1.1
+    start:
+      seconds: 1.1
 - command: layer.style.add
   params:
     layers:
       - $title.layer
     style: outerGlow
     params:
-      color: "#7d8cff"
-      opacity: 35
+      color:
+        rgb: "#7d8cff"
+      opacity: 0.35
       size: 30
 ```
 

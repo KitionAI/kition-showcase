@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "livestream-countdown-ring.kmotion",
-    "bytes": 474652,
-    "sha256": "db529f88e40fe60fcb2782206617b6bd8e4fad5ab7f1b6f634002dfb21667e8c"
+    "bytes": 37369,
+    "sha256": "a63ef26dc65abc1d5a67ccecea47777aace61bfdc2b8ee9d1a54bc69349c55e5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 34008
   },
   "diagnostics": [],
-  "built_ms": 17
+  "built_ms": 183
 }

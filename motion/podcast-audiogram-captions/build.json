@@ -12,8 +12,8 @@
   "commands": 55,
   "document": {
     "name": "podcast-audiogram-captions.kmotion",
-    "bytes": 670972,
-    "sha256": "4f3d637ded229a1274c55ce3fb98c3e0ca0878b24834e9bd82f87d6dfdd9eeb1"
+    "bytes": 49870,
+    "sha256": "594b5f4427e99a5fcfbda143df45c987d6f5e3e7b28cd5014a6cccba19604181"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 110822
   },
   "diagnostics": [],
-  "built_ms": 41
+  "built_ms": 1027
 }

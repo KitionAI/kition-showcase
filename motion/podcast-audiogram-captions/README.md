@@ -11,10 +11,10 @@ A podcast clip card with a pulsing waveform and a caption whose words light up a
 
 | | |
 |---|---|
-| Document | [podcast-audiogram-captions.kmotion](podcast-audiogram-captions.kmotion) (655 KB) |
+| Document | [podcast-audiogram-captions.kmotion](podcast-audiogram-captions.kmotion) (49 KB) |
 | Contents | 6 s at 30 fps; 8 layers; 1 animated layer |
 | Features | `motion.text.animate`, `motion.keys.properties`, `motion.shape.paths`, `motion.layer.styles`, `motion.layer.basics` |
-| Built by | `kition-motion`: 55 commands in 41 ms |
+| Built by | `kition-motion`: 55 commands in 1027 ms |
 
 ## About
 
@@ -26,8 +26,8 @@ with a drop shadow.
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Audiogram","duration":6}`
-- `inspect.info.layers`: `{"count":8,"any":{"name":"Caption","type":"Text","animated":[{"name":"End","times":[0.5,4.5]}]}}`
+- `inspect.comp`: `{"name":"Audiogram","duration":1524096000000}`
+- `inspect.info.layers`: `{"count":8,"any":{"name":"Caption","kind":"text","animated":[{"name":"End","times":[127008000000,1143072000000]}]}}`
 - `results.spoken.animator`: `{"min":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -40,12 +40,14 @@ with a drop shadow.
 - command: comp.settings
   params:
     name: Audiogram
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
 - command: layer.newSolid
   params:
     name: Backdrop
-    color: "#13111c"
+    color:
+      rgb: "#13111c"
   as: bg
 - command: effect.apply
   params:
@@ -53,25 +55,27 @@ with a drop shadow.
       - $bg.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 500
         - 260
       end:
         - 640
         - 1150
-      startColor: "#2b2342"
-      endColor: "#08070d"
+      startColor:
+        rgb: "#2b2342"
+      endColor:
+        rgb: "#08070d"
 - command: layer.newShape
   params:
-    kind: rounded
+    kind: roundedRectangle
     name: Cover Art
     size:
       - 260
       - 260
     fillGradient:
-      - "#ff8a5c"
-      - "#c2338f"
+      - rgb: "#ff8a5c"
+      - rgb: "#c2338f"
     fillAngle: 135
     position:
       - 260
@@ -83,7 +87,7 @@ with a drop shadow.
       - $cover.layer
     style: dropShadow
     params:
-      opacity: 60
+      opacity: 0.6
       size: 36
       distance: 14
 - command: layer.newText
@@ -93,10 +97,11 @@ with a drop shadow.
     position:
       - 260
       - 300
-    size: 66
-    font: Inter
+    fontSize: 66
+    fontFamily: Inter
     style: Bold
-    fill: "#ffffff"
+    fill:
+      rgb: "#ffffff"
     justify: center
     tracking: 40
   as: c1
@@ -107,10 +112,11 @@ with a drop shadow.
     position:
       - 260
       - 344
-    size: 34
-    font: Inter
+    fontSize: 34
+    fontFamily: Inter
     style: Bold
-    fill: "#ffe3d6"
+    fill:
+      rgb: "#ffe3d6"
     justify: center
     tracking: 60
   as: c2
@@ -118,211 +124,231 @@ with a drop shadow.
   params:
     layer: $c1.layer
     preset: letterpress
-    start: 0
+    start:
+      seconds: 0
 - command: layer.applyTextPreset
   params:
     layer: $c2.layer
     preset: letterpress
-    start: 0.2
+    start:
+      seconds: 0.2
 - command: shape.newShape
   params:
     name: Waveform
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 60
     position:
       - 539
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
   as: wave
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 90
     position:
       - 565
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 130
     position:
       - 591
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 80
     position:
       - 617
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 150
     position:
       - 643
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 110
     position:
       - 669
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 170
     position:
       - 695
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 120
     position:
       - 721
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 90
     position:
       - 747
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 160
     position:
       - 773
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 140
     position:
       - 799
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 100
     position:
       - 825
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 175
     position:
       - 851
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 95
     position:
       - 877
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 130
     position:
       - 903
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 70
     position:
       - 929
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 110
     position:
       - 955
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: shape.newShape
   params:
     layer: $wave.layer
-    kind: rounded
+    kind: roundedRectangle
     size:
       - 14
       - 60
     position:
       - 981
       - 300
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
 - command: prop.setExpression
   params:
     layer: $wave.layer
@@ -419,8 +445,9 @@ with a drop shadow.
       - $wave.layer
     style: outerGlow
     params:
-      color: "#ffb347"
-      opacity: 55
+      color:
+        rgb: "#ffb347"
+      opacity: 0.55
       size: 22
 - command: layer.newText
   params:
@@ -428,10 +455,11 @@ with a drop shadow.
     position:
       - 530
       - 170
-    size: 22
-    font: Inter
+    fontSize: 22
+    fontFamily: Inter
     style: Bold
-    fill: "#a99bd6"
+    fill:
+      rgb: "#a99bd6"
     justify: left
     tracking: 200
   as: ep
@@ -440,7 +468,8 @@ with a drop shadow.
     layer: $ep.layer
     preset: blurSlide
     variant: subtitle
-    start: 0.2
+    start:
+      seconds: 0.2
 - command: layer.newText
   params:
     text: The best ideas start as small, stubborn questions.
@@ -448,10 +477,11 @@ with a drop shadow.
     position:
       - 640
       - 560
-    size: 40
-    font: Inter
+    fontSize: 40
+    fontFamily: Inter
     style: Bold
-    fill: "#8d86a6"
+    fill:
+      rgb: "#8d86a6"
     justify: center
   as: cap
 - command: layer.addTextAnimator
@@ -465,32 +495,36 @@ with a drop shadow.
   params:
     layer: $cap.layer
     path: text/animators/animator/properties/fillColor
-    value: "#ffffff"
+    value:
+      rgb: "#ffffff"
 - command: prop.set
   params:
     layer: $cap.layer
     path: text/animators/animator/selectors/rangeSelector/advanced/basedOn
-    value: 2
+    value: words
 - command: prop.addKey
   params:
     layer: $cap.layer
     path: text/animators/animator/selectors/rangeSelector/end
-    time: 0.5
+    time:
+      seconds: 0.5
     value: 0
 - command: prop.addKey
   params:
     layer: $cap.layer
     path: text/animators/animator/selectors/rangeSelector/end
-    time: 4.5
-    value: 100
+    time:
+      seconds: 4.5
+    value: 1
 - command: layer.newShape
   params:
-    kind: rounded
+    kind: roundedRectangle
     name: Caption Underline
     size:
       - 120
       - 6
-    fill: "#ffd166"
+    fill:
+      rgb: "#ffd166"
     position:
       - 640
       - 600

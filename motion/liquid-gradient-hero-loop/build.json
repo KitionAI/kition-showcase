@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "liquid-gradient-hero-loop.kmotion",
-    "bytes": 289193,
-    "sha256": "1efb7361ce2dfc3a59f3f06c138fb5d71dbcf2c9678457ad454626595c123ffd"
+    "bytes": 23234,
+    "sha256": "d75367aeceffc2f6e83a292b6659ec1d3d7301eb5fd8e8cdcaf6af13bdab3c05"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 20920
   },
   "diagnostics": [],
-  "built_ms": 28
+  "built_ms": 355
 }

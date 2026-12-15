@@ -94,7 +94,7 @@ export function prelude(sample) {
 function request(sample, out, work) {
   const kit = KITS[sample.kit];
   const thumbnail = sample.thumbnail ?? {};
-  const seekTo = (seconds) => (seconds === undefined || !kit.seek ? [] : [{ command: kit.seek, params: { [kit.seekParam ?? "seconds"]: seconds } }]);
+  const seekTo = (seconds) => (seconds === undefined || !kit.seek ? [] : [{ command: kit.seek, params: { [kit.seekParam ?? "seconds"]: kit.seekValue ? kit.seekValue(seconds) : seconds } }]);
   return {
     create: { name: sample.document.name, width: sample.document.width, height: sample.document.height },
     fonts: (sample.fonts ?? kit.defaultFonts ?? []).map((font) => path.join(FONTS, font)),

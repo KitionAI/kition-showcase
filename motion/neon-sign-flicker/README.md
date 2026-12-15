@@ -11,10 +11,10 @@ A late-night café sign buzzes to life, its tubes flickering before they hold a 
 
 | | |
 |---|---|
-| Document | [neon-sign-flicker.kmotion](neon-sign-flicker.kmotion) (285 KB) |
+| Document | [neon-sign-flicker.kmotion](neon-sign-flicker.kmotion) (22 KB) |
 | Contents | 6 s at 30 fps; 4 layers; 2 animated layers |
 | Features | `motion.layer.basics`, `motion.layer.styles`, `motion.effect.apply`, `motion.keys.properties` |
-| Built by | `kition-motion`: 16 commands in 17 ms |
+| Built by | `kition-motion`: 16 commands in 945 ms |
 
 ## About
 
@@ -24,12 +24,12 @@ is an expression on each layer's Opacity: it stutters for the first second and a
 
 ## Checks
 
-- `inspect.comp`: `{"name":"Night Owl Sign","duration":6}`
+- `inspect.comp`: `{"name":"Night Owl Sign","duration":1524096000000}`
 - `inspect.info.layers`: `{"count":4}`
-- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[1.2,2.8]}}`
-- `inspect.info.layers.1`: `{"name":"NIGHT OWL","type":"Text"}`
+- `inspect.info.layers.0.animated`: `{"any":{"name":"Tracking Amount","times":[304819200000,711244800000]}}`
+- `inspect.info.layers.1`: `{"name":"NIGHT OWL","kind":"text"}`
 - `inspect.info.layers.1.animated`: `{"any":{"name":"Scale"}}`
-- `inspect.info.layers.2`: `{"name":"Tube Frame","type":"Shape"}`
+- `inspect.info.layers.2`: `{"name":"Tube Frame","kind":"shape"}`
 - `results.tracking.animators`: `{"count":1}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -42,13 +42,16 @@ is an expression on each layer's Opacity: it stutters for the first second and a
 - command: comp.settings
   params:
     name: Night Owl Sign
-    duration: 6
+    duration:
+      seconds: 6
     frameRate: 30
-    background: "#07050c"
+    background:
+      rgb: "#07050c"
 - command: layer.newSolid
   params:
     name: Wall
-    color: "#160d1f"
+    color:
+      rgb: "#160d1f"
   as: wall
 - command: effect.apply
   params:
@@ -56,34 +59,37 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - $wall.layer
     effect: Gradient Ramp
     params:
-      shape: 1
+      shape: radialRamp
       start:
         - 640
         - 340
       end:
         - 640
         - 1100
-      startColor: "#3a1838"
-      endColor: "#050308"
+      startColor:
+        rgb: "#3a1838"
+      endColor:
+        rgb: "#050308"
 - command: effect.apply
   params:
     layers:
       - $wall.layer
     effect: CC Vignette
     params:
-      amount: 70
+      amount: 0.7
       center:
         - 640
         - 360
 - command: layer.newShape
   params:
-    kind: rounded
+    kind: roundedRectangle
     name: Tube Frame
     size:
       - 980
       - 430
     fill: false
-    stroke: "#ffd1f0"
+    stroke:
+      rgb: "#ffd1f0"
     strokeWidth: 8
     position:
       - 640
@@ -95,8 +101,9 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - $frame.layer
     style: outerGlow
     params:
-      color: "#ff2fb4"
-      opacity: 90
+      color:
+        rgb: "#ff2fb4"
+      opacity: 0.9
       size: 40
 - command: layer.newText
   params:
@@ -104,10 +111,11 @@ is an expression on each layer's Opacity: it stutters for the first second and a
     position:
       - 640
       - 350
-    size: 124
-    font: Inter
+    fontSize: 124
+    fontFamily: Inter
     style: Bold
-    fill: "#ffe6f6"
+    fill:
+      rgb: "#ffe6f6"
     justify: center
     tracking: 40
   as: title
@@ -117,8 +125,9 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - $title.layer
     style: outerGlow
     params:
-      color: "#ff2fb4"
-      opacity: 95
+      color:
+        rgb: "#ff2fb4"
+      opacity: 0.95
       size: 48
 - command: layer.newText
   params:
@@ -126,10 +135,11 @@ is an expression on each layer's Opacity: it stutters for the first second and a
     position:
       - 640
       - 460
-    size: 36
-    font: Inter
+    fontSize: 36
+    fontFamily: Inter
     style: Bold
-    fill: "#d9fbff"
+    fill:
+      rgb: "#d9fbff"
     justify: center
     tracking: 200
   as: sub
@@ -139,8 +149,9 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - $sub.layer
     style: outerGlow
     params:
-      color: "#21d4ff"
-      opacity: 90
+      color:
+        rgb: "#21d4ff"
+      opacity: 0.9
       size: 26
 - command: effect.apply
   params:
@@ -150,7 +161,7 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - $frame.layer
     effect: Glow
     params:
-      threshold: 40
+      threshold: 0.4
       radius: 30
       intensity: 1.2
 - command: prop.setExpression
@@ -167,26 +178,29 @@ is an expression on each layer's Opacity: it stutters for the first second and a
   params:
     layer: $sub.layer
     preset: trackingIn
-    start: 1.2
+    start:
+      seconds: 1.2
   as: tracking
 - command: prop.addKey
   params:
     layer: $title.layer
     path: transform/scale
     value:
-      - 96
-      - 96
-      - 100
-    time: 0
+      - 0.96
+      - 0.96
+      - 1
+    time:
+      seconds: 0
 - command: prop.addKey
   params:
     layer: $title.layer
     path: transform/scale
     value:
-      - 100
-      - 100
-      - 100
-    time: 6
+      - 1
+      - 1
+      - 1
+    time:
+      seconds: 6
 ```
 
 </details>

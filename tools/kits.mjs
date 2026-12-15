@@ -172,8 +172,9 @@ export const KITS = {
     defaultFonts: ["lora/Lora-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     stats: (i) => `${i.width} × ${i.height} px; ${(String(i.source ?? "").length / 1024).toFixed(1)} KB of HTML`,
     tagline: "Web pages drawn by Kition's own HTML and CSS renderer: layout, typography, flex, grid and tables. Saved as .html." },
-  motion: { repo: "kition-motion", package: "kition-motion-kit", title: "Motion", extensions: [".kmotion"], seek: "time.set", seekParam: "time",
-    stats: (i) => [`${i.comp?.duration} s at ${i.comp?.frameRate} fps`, plural(i.info?.layers?.length ?? 0, "layer"), plural((i.info?.layers ?? []).filter((l) => (l.animated ?? []).length).length, "animated layer")].join("; "),
+  motion: { repo: "kition-motion", package: "kition-motion-kit", title: "Motion", extensions: [".kmotion"], seek: "time.set", seekParam: "time", seekValue: (seconds) => ({ seconds }),
+    // A comp's duration is in ticks, 254016000000 a second.
+    stats: (i) => [`${(i.comp?.duration ?? 0) / 254016000000} s at ${i.comp?.frameRate} fps`, plural(i.info?.layers?.length ?? 0, "layer"), plural((i.info?.layers ?? []).filter((l) => (l.animated ?? []).length).length, "animated layer")].join("; "),
     tagline: "Motion graphics and visual effects: layers, shapes, text animators, keyframes and effects. Saved as .kmotion." },
   scene: { repo: "kition-scene", package: "kition-scene-kit", title: "Scene", extensions: [".kscene"],
     stats: (i) => { const of = (t) => (i.objects ?? []).filter((o) => o.type === t).length; return [plural(of("mesh"), "mesh", "meshes"), plural(i.materials?.length ?? 0, "material"), plural(of("light"), "light")].join("; "); },

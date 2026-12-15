@@ -12,8 +12,8 @@
   "commands": 22,
   "document": {
     "name": "signal-lost-glitch-title.kmotion",
-    "bytes": 245876,
-    "sha256": "02b4d6850af745707d5c6811e752171984a683f61b7b9d00ad78377ca50dcfca"
+    "bytes": 18985,
+    "sha256": "a95366456994a9236546fa520ad82937e46d45d5969201709b767ade48e16d27"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 69816
   },
   "diagnostics": [],
-  "built_ms": 9
+  "built_ms": 347
 }

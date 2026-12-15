@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "ringed-planet-3d-title.kmotion",
-    "bytes": 215037,
-    "sha256": "ab709654fb71818e2d01df62d91ec4236a00b5d7dcecfabdad428defd9efc439"
+    "bytes": 18331,
+    "sha256": "36f020a2b2201f3c963dbaa999ec00b358aa74f29475bb9e328df9da0f2f5fec"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 25662
   },
   "diagnostics": [],
-  "built_ms": 8
+  "built_ms": 83
 }

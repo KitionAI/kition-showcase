@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "milestone-confetti-burst.kmotion",
-    "bytes": 382944,
-    "sha256": "abeae988d535f604ccd6bb40d2eff95e2570442b42bf4d23c1582c7104d5c9a5"
+    "bytes": 29667,
+    "sha256": "d3a8300278aee30d7cb2d4c7b5e1a9d7858beac07498372cd03f41c3677e72ac"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -29,5 +29,5 @@
     "bytes": 53494
   },
   "diagnostics": [],
-  "built_ms": 10
+  "built_ms": 722
 }
