@@ -12,8 +12,8 @@
   "commands": 40,
   "document": {
     "name": "market-share-doughnut.xlsx",
-    "bytes": 10205,
-    "sha256": "2782ed0a8000995b05f9a4321684914a8ac06d87d4400a0e9ef9a00acacfd2d6"
+    "bytes": 10213,
+    "sha256": "47d3ffa3af5a11310393c18f70df32b924dd02bcd940e5cae2b5a93e227bab87"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 23
 }

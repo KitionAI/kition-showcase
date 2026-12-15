@@ -12,7 +12,7 @@ A seven-day meal grid with wrapped text, merged cells for batch-cooked meals and
 | Document | [weekly-meal-planner.xlsx](weekly-meal-planner.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:H18 |
 | Features | `sheet.format.alignment`, `sheet.format.font`, `sheet.formulas.functions`, `sheet.format.number` |
-| Built by | `kition-sheet`: 50 commands in 40 ms |
+| Built by | `kition-sheet`: 50 commands in 31 ms |
 
 ## About
 
@@ -159,39 +159,43 @@ totals its estimated cost and counts what is already in the pantry.
 - command: format.fontSize
   params:
     range: A1
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#365314"
+    color:
+      rgb: "#365314"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: B4:H4
-    color: "#365314"
+    color:
+      rgb: "#365314"
 - command: format.color
   params:
     range: B4:H4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:H8
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: B5:H8
-    on: false
+    bold: false
 - command: format.alignCenter
   params:
     range: B4:H4
@@ -207,61 +211,72 @@ totals its estimated cost and counts what is already in the pantry.
 - command: format.fillColor
   params:
     range: A5:H5
-    color: "#fef9c3"
+    color:
+      rgb: "#FEF9C3"
 - command: format.fillColor
   params:
     range: A6:H6
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: format.fillColor
   params:
     range: A7:H7
-    color: "#ffedd5"
+    color:
+      rgb: "#FFEDD5"
 - command: format.fillColor
   params:
     range: A8:H8
-    color: "#ede9fe"
+    color:
+      rgb: "#EDE9FE"
 - command: format.color
   params:
     range: A5
-    color: "#854d0e"
+    color:
+      rgb: "#854D0E"
 - command: format.color
   params:
     range: A6
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     range: A7
-    color: "#9a3412"
+    color:
+      rgb: "#9A3412"
 - command: format.color
   params:
     range: A8
-    color: "#5b21b6"
+    color:
+      rgb: "#5B21B6"
 - command: format.borders
   params:
     range: A4:H8
     preset: all
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     style: medium
 - command: format.italic
   params:
     range: B6:C7
-    on: true
+    italic: true
 - command: format.fillColor
   params:
     range: A10:F10
-    color: "#365314"
+    color:
+      rgb: "#365314"
 - command: format.color
   params:
     range: A10:F10
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A10:F10
-    on: true
+    bold: true
 - command: format.numberFormat
   params:
     range: E11:E18
-    format: $$0.00
+    code: $$0.00
 - command: format.alignCenter
   params:
     range: D10:D17
@@ -275,51 +290,53 @@ totals its estimated cost and counts what is already in the pantry.
   params:
     range: F11:F17
     rule:
-      type: expression
+      kind: expression
       formula: =F11="Yes"
       style:
         font:
           color:
-            Rgb: 1475653
+            rgb: "#168445"
           bold: true
 - command: format.borders
   params:
     range: A11:F17
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: A18:F18
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A18:F18
     preset: topDoubleBottom
-    color: "#365314"
+    color:
+      rgb: "#365314"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 78
+    width: 58.5
 - command: column.setWidth
   params:
     cols: B:H
-    width: 106
+    width: 79.5
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 30
+    height: 22.5
 - command: row.setHeight
   params:
     rows: 4:4
-    height: 22
+    height: 16.5
 - command: row.setHeight
   params:
     rows: 5:8
-    height: 46
+    height: 34.5
 - command: row.setHeight
   params:
     rows: 9:9
-    height: 12
+    height: 9
 - command: cell.get
   params:
     cell: B7

@@ -12,7 +12,7 @@ Three store sheets with coloured tabs feed a summary sheet through cross-sheet a
 | Document | [cafe-chain-quarterly-rollup.xlsx](cafe-chain-quarterly-rollup.xlsx) (18 KB) |
 | Contents | 4 sheets; used range A1:F15 |
 | Features | `sheet.sheets.manage`, `sheet.formulas.functions`, `sheet.charts.design`, `sheet.format.number` |
-| Built by | `kition-sheet`: 96 commands in 96 ms |
+| Built by | `kition-sheet`: 96 commands in 93 ms |
 
 ## About
 
@@ -88,63 +88,69 @@ stacked column chart shows each store's months.
 - command: format.fontSize
   params:
     range: A1
-    size: 18
+    fontSize: 18
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.color
   params:
     range: A4:E4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:E4
-    on: true
+    bold: true
 - command: format.alignRight
   params:
     range: B4:E4
 - command: format.numberFormat
   params:
     range: B5:E10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.bold
   params:
     range: A10:E10
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: E5:E9
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A10:E10
     preset: topDoubleBottom
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: B:E
-    width: 76
+    width: 57
 - command: sheet.tabColor
   params:
     sheet: Riverside
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: sheet.insert
   params:
     name: Old Town
@@ -196,63 +202,69 @@ stacked column chart shows each store's months.
 - command: format.fontSize
   params:
     range: A1
-    size: 18
+    fontSize: 18
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: format.color
   params:
     range: A4:E4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:E4
-    on: true
+    bold: true
 - command: format.alignRight
   params:
     range: B4:E4
 - command: format.numberFormat
   params:
     range: B5:E10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.bold
   params:
     range: A10:E10
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: E5:E9
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A10:E10
     preset: topDoubleBottom
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: B:E
-    width: 76
+    width: 57
 - command: sheet.tabColor
   params:
     sheet: Old Town
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: sheet.insert
   params:
     name: Hilltop
@@ -304,63 +316,69 @@ stacked column chart shows each store's months.
 - command: format.fontSize
   params:
     range: A1
-    size: 18
+    fontSize: 18
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#4d7c0f"
+    color:
+      rgb: "#4D7C0F"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#4d7c0f"
+    color:
+      rgb: "#4D7C0F"
 - command: format.color
   params:
     range: A4:E4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:E4
-    on: true
+    bold: true
 - command: format.alignRight
   params:
     range: B4:E4
 - command: format.numberFormat
   params:
     range: B5:E10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.bold
   params:
     range: A10:E10
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: E5:E9
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A10:E10
     preset: topDoubleBottom
-    color: "#4d7c0f"
+    color:
+      rgb: "#4D7C0F"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: B:E
-    width: 76
+    width: 57
 - command: sheet.tabColor
   params:
     sheet: Hilltop
-    color: "#4d7c0f"
+    color:
+      rgb: "#4D7C0F"
 - command: sheet.insert
   params:
     name: Summary
@@ -430,47 +448,53 @@ stacked column chart shows each store's months.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:F4
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.fillColor
   params:
     range: A10:C10
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.color
   params:
     range: A4:F4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     range: A10:C10
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:F4
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: A10:C10
-    on: true
+    bold: true
 - command: format.alignRight
   params:
     range: B4:F4
@@ -483,89 +507,97 @@ stacked column chart shows each store's months.
 - command: format.fillColor
   params:
     range: A5
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.fillColor
   params:
     range: A6
-    color: "#b45309"
+    color:
+      rgb: "#B45309"
 - command: format.fillColor
   params:
     range: A7
-    color: "#4d7c0f"
+    color:
+      rgb: "#4D7C0F"
 - command: format.color
   params:
     range: A5:A7
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:A7
-    on: true
+    bold: true
 - command: format.numberFormat
   params:
     range: B5:E8
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: F5:F8
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: B11:B15
-    format: $$#,##0
+    code: $$#,##0
 - command: format.bold
   params:
     range: A8:F8
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A8:F8
     preset: topDoubleBottom
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.borders
   params:
     range: A11:C15
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A15:C15
     preset: bottom
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: B:C
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: D:F
-    width: 76
+    width: 57
 - command: column.setWidth
   params:
     cols: G:G
-    width: 20
+    width: 15
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:15
-    height: 21
+    height: 15.75
 - command: format.alignMiddle
   params:
     range: A4:F15
 - command: sheet.tabColor
   params:
     sheet: Summary
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: chart.insert
   params:
     range: A4:D7
-    type: column
+    kind: column
     subtype: stacked
     at: H4
     width: 400
@@ -575,16 +607,20 @@ stacked column chart shows each store's months.
   params: {}
 - command: drawing.chart
   params:
-    id: "1"
+    ids:
+      - "1"
     title: Q3 sales by month and store
     legend: bottom
     seriesFormat:
       - index: 0
-        color: "#0e7490"
+        color:
+          rgb: "#0E7490"
       - index: 1
-        color: "#b45309"
+        color:
+          rgb: "#B45309"
       - index: 2
-        color: "#4d7c0f"
+        color:
+          rgb: "#4D7C0F"
 - command: sheet.read
   params:
     range: A5:F8

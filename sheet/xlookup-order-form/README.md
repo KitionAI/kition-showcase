@@ -12,7 +12,7 @@ An order form that fills in item names, categories, prices and volume discounts 
 | Document | [xlookup-order-form.xlsx](xlookup-order-form.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:L21 |
 | Features | `sheet.formulas.functions`, `sheet.format.conditional`, `sheet.data.tools`, `sheet.format.number` |
-| Built by | `kition-sheet`: 60 commands in 29 ms |
+| Built by | `kition-sheet`: 60 commands in 26 ms |
 
 ## About
 
@@ -174,63 +174,73 @@ numbers from 1 to 500.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:G4
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     range: A4:G4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:G4
 - command: format.fillColor
   params:
     range: A5:A10
-    color: "#fefce8"
+    color:
+      rgb: "#FEFCE8"
 - command: format.fillColor
   params:
     range: E5:E10
-    color: "#fefce8"
+    color:
+      rgb: "#FEFCE8"
 - command: format.color
   params:
     range: A5:A10
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: E5:E10
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.borders
   params:
     range: A4:G10
     preset: insideHorizontal
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: format.borders
   params:
     range: A10:G10
     preset: bottom
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.numberFormat
   params:
     range: D5:D10
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.numberFormat
   params:
     range: F5:F10
-    format: 0%;;"-"
+    code: 0%;;"-"
 - command: format.alignRight
   params:
     range: D4:G4
@@ -243,7 +253,7 @@ numbers from 1 to 500.
 - command: format.numberFormat
   params:
     range: G5:G13
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.alignRight
   params:
     range: F11:F13
@@ -257,31 +267,34 @@ numbers from 1 to 500.
 - command: format.fillColor
   params:
     range: F13:G13
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: conditionalFormat.apply
   params:
     range: A5:G10
     rule:
-      type: expression
+      kind: expression
       formula: =$B5="Not in catalog"
       preset: lightRedFillDarkRedText
 - command: data.validation
   params:
     range: E5:E10
-    type: whole
+    kind: whole
     operator: between
-    formula1: "1"
-    formula2: "500"
+    value: "1"
+    secondValue: "500"
     errorTitle: Quantity
     errorMessage: Enter a whole number from 1 to 500.
 - command: format.fillColor
   params:
     range: I4:L4
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.fillColor
   params:
     range: I17:J17
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: I4:L4
@@ -291,29 +304,33 @@ numbers from 1 to 500.
 - command: format.color
   params:
     range: I5:L14
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.color
   params:
     range: I18:J21
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.numberFormat
   params:
     range: L5:L14
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.numberFormat
   params:
     range: J18:J21
-    format: 0%
+    code: 0%
 - command: format.borders
   params:
     range: I4:L14
     preset: outside
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: format.borders
   params:
     range: I17:J21
     preset: outside
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: cell.set
   params:
     cell: I3
@@ -332,55 +349,57 @@ numbers from 1 to 500.
 - command: format.color
   params:
     range: I3
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     range: I16
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: B:B
-    width: 140
+    width: 105
 - command: column.setWidth
   params:
     cols: C:C
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: D:D
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: E:E
-    width: 40
+    width: 30
 - command: column.setWidth
   params:
     cols: F:F
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: G:G
-    width: 80
-- command: column.setWidth
-  params:
-    cols: H:H
-    width: 24
-- command: column.setWidth
-  params:
-    cols: I:I
     width: 60
 - command: column.setWidth
   params:
+    cols: H:H
+    width: 18
+- command: column.setWidth
+  params:
+    cols: I:I
+    width: 45
+- command: column.setWidth
+  params:
     cols: J:J
-    width: 130
+    width: 97.5
 - command: column.setWidth
   params:
     cols: K:L
-    width: 58
+    width: 43.5
 - command: sheet.read
   params:
     range: A5:G10

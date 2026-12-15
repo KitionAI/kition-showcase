@@ -12,8 +12,8 @@
   "commands": 40,
   "document": {
     "name": "text-cleanup-functions.xlsx",
-    "bytes": 11052,
-    "sha256": "ff79a072c692022bd777e92025e11e226e2da452dfca1a07ec68ef512822dd1d"
+    "bytes": 11047,
+    "sha256": "6d2e3a36d1b26849c6eed488ff7cf8f4e922c7213eb7935f48f4aa78f47cbcf4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 32
+  "built_ms": 36
 }

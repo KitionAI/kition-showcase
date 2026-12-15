@@ -12,7 +12,7 @@ A seven-week project plan whose Gantt bars, progress fill and status-date column
 | Document | [website-relaunch-gantt.xlsx](website-relaunch-gantt.xlsx) (22 KB) |
 | Contents | 1 sheet; used range A1:AJ18 |
 | Features | `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 85 commands in 75 ms |
+| Built by | `kition-sheet`: 85 commands in 183 ms |
 
 ## About
 
@@ -224,84 +224,84 @@ start, a length or a percentage and the chart redraws itself. Task names are fro
 - command: format.numberFormat
   params:
     range: G4:AJ4
-    format: '"Week of "d mmm'
+    code: '"Week of "d mmm'
 - command: format.numberFormat
   params:
     range: G5:AJ5
-    format: d
+    code: d
 - command: format.numberFormat
   params:
     range: B3:F3
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.numberFormat
   params:
     range: C6:C18
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: E6:E18
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: F6:F18
-    format: 0%
+    code: 0%
 - command: conditionalFormat.apply
   params:
     range: G6:AJ18
     rule:
-      type: expression
+      kind: expression
       formula: =G$5=$E$3
       style:
         fill:
-          fg:
-            Rgb: 16774348
-          pattern: Solid
+          color:
+            rgb: "#FFF4CC"
 - command: conditionalFormat.apply
   params:
     range: G6:AJ18
     rule:
-      type: expression
+      kind: expression
       formula: =AND($C6<>"",G$5>=$C6,G$5<=$E6)
       style:
         fill:
-          fg:
-            Rgb: 10476536
-          pattern: Solid
+          color:
+            rgb: "#9FDBF8"
 - command: conditionalFormat.apply
   params:
     range: G6:AJ18
     rule:
-      type: expression
+      kind: expression
       formula: =AND($C6<>"",$F6>0,G$5>=$C6,G$5<WORKDAY($C6,ROUND($D6*$F6,0)))
       style:
         fill:
-          fg:
-            Rgb: 2585800
-          pattern: Solid
+          color:
+            rgb: "#2774C8"
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#1e3a5f"
+    color:
+      rgb: "#1E3A5F"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: A3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: cell.merge
   params:
     range: B3:C3
@@ -317,43 +317,49 @@ start, a length or a percentage and the chart redraws itself. Task names are fro
 - command: format.bold
   params:
     range: B3:F3
-    on: true
+    bold: true
 - command: format.color
   params:
     range: B3:F3
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.color
   params:
     range: D3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: E3:F3
-    color: "#fff4cc"
+    color:
+      rgb: "#FFF4CC"
 - command: format.fillColor
   params:
     range: A5:AJ5
-    color: "#1e3a5f"
+    color:
+      rgb: "#1E3A5F"
 - command: format.color
   params:
     range: A5:AJ5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:F5
-    on: true
+    bold: true
 - command: format.fontSize
   params:
     range: G4:AJ5
-    size: 9
+    fontSize: 9
 - command: format.color
   params:
     range: G4:AJ4
-    color: "#1e3a5f"
+    color:
+      rgb: "#1E3A5F"
 - command: format.bold
   params:
     range: G4:AJ4
-    on: true
+    bold: true
 - command: format.alignCenter
   params:
     range: G5:AJ5
@@ -363,39 +369,44 @@ start, a length or a percentage and the chart redraws itself. Task names are fro
 - command: format.fillColor
   params:
     range: A6:F6
-    color: "#e8eef5"
+    color:
+      rgb: "#E8EEF5"
 - command: format.fillColor
   params:
     range: A9:F9
-    color: "#e8eef5"
+    color:
+      rgb: "#E8EEF5"
 - command: format.fillColor
   params:
     range: A12:F12
-    color: "#e8eef5"
+    color:
+      rgb: "#E8EEF5"
 - command: format.fillColor
   params:
     range: A16:F16
-    color: "#e8eef5"
+    color:
+      rgb: "#E8EEF5"
 - command: format.bold
   params:
     range: A6
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: A9
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: A12
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: A16
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A6:A16
-    color: "#1e3a5f"
+    color:
+      rgb: "#1E3A5F"
 - command: format.increaseIndent
   params:
     range: A7:A8
@@ -411,100 +422,113 @@ start, a length or a percentage and the chart redraws itself. Task names are fro
 - command: format.color
   params:
     range: A7:A8
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.color
   params:
     range: A10:A11
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.color
   params:
     range: A13:A15
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.color
   params:
     range: A17:A18
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.color
   params:
     range: B6:F18
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.borders
   params:
     range: G6:AJ18
     preset: insideVertical
-    color: "#eef2f7"
+    color:
+      rgb: "#EEF2F7"
 - command: format.borders
   params:
     range: A6:AJ18
     preset: insideHorizontal
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     style: medium
 - command: format.borders
   params:
     range: K4:K18
     preset: right
-    color: "#c7d2e0"
+    color:
+      rgb: "#C7D2E0"
 - command: format.borders
   params:
     range: P4:P18
     preset: right
-    color: "#c7d2e0"
+    color:
+      rgb: "#C7D2E0"
 - command: format.borders
   params:
     range: U4:U18
     preset: right
-    color: "#c7d2e0"
+    color:
+      rgb: "#C7D2E0"
 - command: format.borders
   params:
     range: Z4:Z18
     preset: right
-    color: "#c7d2e0"
+    color:
+      rgb: "#C7D2E0"
 - command: format.borders
   params:
     range: AE4:AE18
     preset: right
-    color: "#c7d2e0"
+    color:
+      rgb: "#C7D2E0"
 - command: format.borders
   params:
     range: A18:AJ18
     preset: bottom
-    color: "#1e3a5f"
+    color:
+      rgb: "#1E3A5F"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 150
+    width: 112.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 50
+    width: 37.5
 - command: column.setWidth
   params:
     cols: C:C
-    width: 50
+    width: 37.5
 - command: column.setWidth
   params:
     cols: D:D
-    width: 34
+    width: 25.5
 - command: column.setWidth
   params:
     cols: E:E
-    width: 50
+    width: 37.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 40
+    width: 30
 - command: column.setWidth
   params:
     cols: G:AJ
-    width: 19
+    width: 14.25
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 6:18
-    height: 20
+    height: 15
 - command: view.freezePanes
   params:
     cell: G6

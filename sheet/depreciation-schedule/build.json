@@ -12,8 +12,8 @@
   "commands": 40,
   "document": {
     "name": "depreciation-schedule.xlsx",
-    "bytes": 12897,
-    "sha256": "ab3fd80aceb5eba51873a8dc594740f2fbf37fa14a2894dd5490203dbb898725"
+    "bytes": 12889,
+    "sha256": "0cf3a636ac31d1eeed6f1701ea6330a2a94fa3686788e5ae1489c56c67e59445"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 30
+  "built_ms": 58
 }

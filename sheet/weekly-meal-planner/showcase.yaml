@@ -40,46 +40,46 @@ steps:
   - { command: cell.merge, params: { range: "B7:C7" } }
   - { command: cell.mergeAcross, params: { range: "A11:B18" } }
   - { command: cell.merge, params: { range: "A10:B10" } }
-  - { command: format.fontSize, params: { range: A1, size: 22 } }
-  - { command: format.bold, params: { range: A1, on: true } }
-  - { command: format.color, params: { range: A1, color: "#365314" } }
-  - { command: format.italic, params: { range: A2, on: true } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "B4:H4", color: "#365314" } }
-  - { command: format.color, params: { range: "B4:H4", color: "#ffffff" } }
-  - { command: format.bold, params: { range: "A4:H8", on: true } }
-  - { command: format.bold, params: { range: "B5:H8", on: false } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 22 } }
+  - { command: format.bold, params: { range: A1, bold: true } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#365314" } } }
+  - { command: format.italic, params: { range: A2, italic: true } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "B4:H4", color: { rgb: "#365314" } } }
+  - { command: format.color, params: { range: "B4:H4", color: { rgb: "#FFFFFF" } } }
+  - { command: format.bold, params: { range: "A4:H8", bold: true } }
+  - { command: format.bold, params: { range: "B5:H8", bold: false } }
   - { command: format.alignCenter, params: { range: "B4:H4" } }
   - { command: format.wrapText, params: { range: "B5:H8" } }
   - { command: format.alignCenter, params: { range: "B5:H8" } }
   - { command: format.alignMiddle, params: { range: "A4:H8" } }
-  - { command: format.fillColor, params: { range: "A5:H5", color: "#fef9c3" } }
-  - { command: format.fillColor, params: { range: "A6:H6", color: "#dcfce7" } }
-  - { command: format.fillColor, params: { range: "A7:H7", color: "#ffedd5" } }
-  - { command: format.fillColor, params: { range: "A8:H8", color: "#ede9fe" } }
-  - { command: format.color, params: { range: "A5", color: "#854d0e" } }
-  - { command: format.color, params: { range: "A6", color: "#166534" } }
-  - { command: format.color, params: { range: "A7", color: "#9a3412" } }
-  - { command: format.color, params: { range: "A8", color: "#5b21b6" } }
-  - { command: format.borders, params: { range: "A4:H8", preset: all, color: "#ffffff", style: medium } }
-  - { command: format.italic, params: { range: "B6:C7", on: true } }
-  - { command: format.fillColor, params: { range: "A10:F10", color: "#365314" } }
-  - { command: format.color, params: { range: "A10:F10", color: "#ffffff" } }
-  - { command: format.bold, params: { range: "A10:F10", on: true } }
-  - { command: format.numberFormat, params: { range: "E11:E18", format: "$$0.00" } }
+  - { command: format.fillColor, params: { range: "A5:H5", color: { rgb: "#FEF9C3" } } }
+  - { command: format.fillColor, params: { range: "A6:H6", color: { rgb: "#DCFCE7" } } }
+  - { command: format.fillColor, params: { range: "A7:H7", color: { rgb: "#FFEDD5" } } }
+  - { command: format.fillColor, params: { range: "A8:H8", color: { rgb: "#EDE9FE" } } }
+  - { command: format.color, params: { range: A5, color: { rgb: "#854D0E" } } }
+  - { command: format.color, params: { range: A6, color: { rgb: "#166534" } } }
+  - { command: format.color, params: { range: A7, color: { rgb: "#9A3412" } } }
+  - { command: format.color, params: { range: A8, color: { rgb: "#5B21B6" } } }
+  - { command: format.borders, params: { range: "A4:H8", preset: all, color: { rgb: "#FFFFFF" }, style: medium } }
+  - { command: format.italic, params: { range: "B6:C7", italic: true } }
+  - { command: format.fillColor, params: { range: "A10:F10", color: { rgb: "#365314" } } }
+  - { command: format.color, params: { range: "A10:F10", color: { rgb: "#FFFFFF" } } }
+  - { command: format.bold, params: { range: "A10:F10", bold: true } }
+  - { command: format.numberFormat, params: { range: "E11:E18", code: "$$0.00" } }
   - { command: format.alignCenter, params: { range: "D10:D17" } }
   - { command: format.alignRight, params: { range: "E10" } }
   - { command: format.alignCenter, params: { range: "F10:F18" } }
-  - { command: conditionalFormat.apply, params: { range: "F11:F17", rule: { type: expression, formula: "=F11=\"Yes\"", style: { font: { color: { Rgb: 1475653 }, bold: true } } } } }
-  - { command: format.borders, params: { range: "A11:F17", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.bold, params: { range: "A18:F18", on: true } }
-  - { command: format.borders, params: { range: "A18:F18", preset: topDoubleBottom, color: "#365314" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 78 } }
-  - { command: column.setWidth, params: { cols: "B:H", width: 106 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 30 } }
-  - { command: row.setHeight, params: { rows: "4:4", height: 22 } }
-  - { command: row.setHeight, params: { rows: "5:8", height: 46 } }
-  - { command: row.setHeight, params: { rows: "9:9", height: 12 } }
+  - { command: conditionalFormat.apply, params: { range: "F11:F17", rule: { kind: expression, formula: "=F11=\"Yes\"", style: { font: { color: { rgb: "#168445" }, bold: true } } } } }
+  - { command: format.borders, params: { range: "A11:F17", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.bold, params: { range: "A18:F18", bold: true } }
+  - { command: format.borders, params: { range: "A18:F18", preset: topDoubleBottom, color: { rgb: "#365314" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 58.5 } }
+  - { command: column.setWidth, params: { cols: "B:H", width: 79.5 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 22.5 } }
+  - { command: row.setHeight, params: { rows: "4:4", height: 16.5 } }
+  - { command: row.setHeight, params: { rows: "5:8", height: 34.5 } }
+  - { command: row.setHeight, params: { rows: "9:9", height: 9 } }
   - { command: cell.get, params: { cell: B7 }, as: batch }
   - { command: sheet.read, params: { range: "E18:F18" }, as: shopping }
   - { command: file.inspect, params: {}, as: doc }

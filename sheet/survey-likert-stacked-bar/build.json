@@ -12,8 +12,8 @@
   "commands": 30,
   "document": {
     "name": "survey-likert-stacked-bar.xlsx",
-    "bytes": 11885,
-    "sha256": "18420dcaa580697f184df26e8f11163c58c334fd3977790b434247f3d1018859"
+    "bytes": 11877,
+    "sha256": "9a81df10a8e3d7a3a7d2cf8a885bd5dc1b9d0584f79f435a69b579ddbac18eb9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 16
+  "built_ms": 23
 }

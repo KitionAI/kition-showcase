@@ -12,7 +12,7 @@ How many coffee drippers a small pottery has to sell each month to cover its cos
 | Document | [break-even-analysis.xlsx](break-even-analysis.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:F20 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 44 commands in 70 ms |
+| Built by | `kition-sheet`: 44 commands in 105 ms |
 
 ## About
 
@@ -143,103 +143,114 @@ the break-even volume.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: B4:B7
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A4:B7
-    color: "#f0f9ff"
+    color:
+      rgb: "#F0F9FF"
 - command: format.borders
   params:
     range: A4:B7
     preset: outside
-    color: "#7dd3fc"
+    color:
+      rgb: "#7DD3FC"
 - command: format.numberFormat
   params:
     range: B4:B5
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.numberFormat
   params:
     range: B6
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B7
-    format: "#,##0"
+    code: "#,##0"
 - command: format.fillColor
   params:
     range: D4:E9
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: format.color
   params:
     range: D4:E9
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: E4:E9
 - command: format.numberFormat
   params:
     range: E4
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.numberFormat
   params:
     range: E5
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: E6
-    format: "#,##0.0"
+    code: "#,##0.0"
 - command: format.numberFormat
   params:
     range: E7
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: E8
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: E9
-    format: $$#,##0
+    code: $$#,##0
 - command: format.fillColor
   params:
     range: D6:E6
-    color: "#0369a1"
+    color:
+      rgb: "#0369A1"
 - command: format.fontSize
   params:
     range: D6:E6
-    size: 13
+    fontSize: 13
 - command: format.bold
   params:
     range: A11:F11
 - command: format.fillColor
   params:
     range: A11:F11
-    color: "#e0f2fe"
+    color:
+      rgb: "#E0F2FE"
 - command: format.color
   params:
     range: A11:F11
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: format.borders
   params:
     range: A11:F11
     preset: bottom
     style: medium
-    color: "#0c4a6e"
+    color:
+      rgb: "#0C4A6E"
 - command: format.alignRight
   params:
     range: A11:F11
@@ -249,45 +260,45 @@ the break-even volume.
 - command: format.numberFormat
   params:
     range: B12:F20
-    format: "#,##0;[Red](#,##0)"
+    code: "#,##0;[Red](#,##0)"
 - command: format.borders
   params:
     range: A12:F20
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: A12:F20
     rule:
-      type: expression
+      kind: expression
       formula: =AND($F12>=0,$F11<0)
       style:
         font:
           bold: true
         fill:
-          fg:
-            Rgb: 16707722
-          pattern: Solid
+          color:
+            rgb: "#FEF08A"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 130
+    width: 97.5
 - command: column.setWidth
   params:
     cols: B:C
-    width: 76
+    width: 57
 - command: column.setWidth
   params:
     cols: D:D
-    width: 132
+    width: 99
 - command: column.setWidth
   params:
     cols: E:F
-    width: 80
+    width: 60
 - command: chart.insert
   params:
     range: A11:C20
-    type: line
+    kind: line
   as: chart
 - command: chart.set
   params:
@@ -300,11 +311,13 @@ the break-even volume.
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#0284c7"
+    color:
+      rgb: "#0284C7"
 - command: chart.formatSelection
   params:
     series: 1
-    color: "#f97316"
+    color:
+      rgb: "#F97316"
 - command: sheet.read
   params:
     range: E4:E9

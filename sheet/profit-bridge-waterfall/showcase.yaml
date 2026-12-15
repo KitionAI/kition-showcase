@@ -29,34 +29,34 @@ steps:
         - [Currency, 185]
         - [This year, "=SUM(B5:B12)"]
   - { command: range.setValues, params: { range: A15, values: [["Change", "=B13-B5"], ["Change %", "=B13/B5-1"]] } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#0f3d3e" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#0F3D3E" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:B4", color: "#0f3d3e" } }
-  - { command: format.color, params: { range: "A4:B4", color: "#ffffff" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:B4", color: { rgb: "#0F3D3E" } } }
+  - { command: format.color, params: { range: "A4:B4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:B4" } }
   - { command: format.alignRight, params: { range: B4 } }
-  - { command: format.numberFormat, params: { range: "B5:B15", format: "#,##0;(#,##0)" } }
-  - { command: format.numberFormat, params: { range: "B6:B12", format: "+#,##0;(#,##0)" } }
-  - { command: format.numberFormat, params: { range: "B16", format: "+0.0%;-0.0%" } }
-  - { command: conditionalFormat.apply, params: { range: "B6:B12", rule: { type: expression, formula: "=B6>0", style: { font: { color: { Rgb: 1477711 } } } } } }
-  - { command: conditionalFormat.apply, params: { range: "B6:B12", rule: { type: expression, formula: "=B6<0", style: { font: { color: { Rgb: 12592682 } } } } } }
+  - { command: format.numberFormat, params: { range: "B5:B15", code: "#,##0;(#,##0)" } }
+  - { command: format.numberFormat, params: { range: "B6:B12", code: "+#,##0;(#,##0)" } }
+  - { command: format.numberFormat, params: { range: B16, code: "+0.0%;-0.0%" } }
+  - { command: conditionalFormat.apply, params: { range: "B6:B12", rule: { kind: expression, formula: "=B6>0", style: { font: { color: { rgb: "#168C4F" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "B6:B12", rule: { kind: expression, formula: "=B6<0", style: { font: { color: { rgb: "#C0262A" } } } } } }
   - { command: format.bold, params: { range: "A5:B5" } }
   - { command: format.bold, params: { range: "A13:B13" } }
-  - { command: format.fillColor, params: { range: "A5:B5", color: "#e6f0ef" } }
-  - { command: format.fillColor, params: { range: "A13:B13", color: "#e6f0ef" } }
+  - { command: format.fillColor, params: { range: "A5:B5", color: { rgb: "#E6F0EF" } } }
+  - { command: format.fillColor, params: { range: "A13:B13", color: { rgb: "#E6F0EF" } } }
   - { command: format.increaseIndent, params: { range: "A6:A12" } }
-  - { command: format.borders, params: { range: "A13:B13", preset: topDoubleBottom, color: "#0f3d3e" } }
-  - { command: format.color, params: { range: "A15:A16", color: "#6b7280" } }
+  - { command: format.borders, params: { range: "A13:B13", preset: topDoubleBottom, color: { rgb: "#0F3D3E" } } }
+  - { command: format.color, params: { range: "A15:A16", color: { rgb: "#6B7280" } } }
   - { command: format.bold, params: { range: "B15:B16" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 120 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 80 } }
-  - { command: column.setWidth, params: { cols: "C:C", width: 20 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "4:13", height: 21 } }
-  - { command: chart.insert, params: { range: "A4:B13", type: waterfall, totals: [0, 8], at: D4, width: 560, height: 300 }, as: chart }
+  - { command: column.setWidth, params: { cols: "A:A", width: 90 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 60 } }
+  - { command: column.setWidth, params: { cols: "C:C", width: 15 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "4:13", height: 15.75 } }
+  - { command: chart.insert, params: { range: "A4:B13", kind: waterfall, totals: [0, 8], at: D4, width: 560, height: 300 }, as: chart }
   - { command: chart.set, params: { title: "Operating profit, last year to this year", legend: none, dataLabels: true } }
   - { command: drawing.describe, params: {}, as: drawing }
   - { command: sheet.read, params: { range: "B13:B16" }, as: result }

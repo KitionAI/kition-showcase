@@ -137,11 +137,11 @@ reorders on its own.
 - command: format.numberFormat
   params:
     range: D5:D20
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: E5:E20
-    format: d mmm
+    code: d mmm
 - command: range.setValues
   params:
     range: G4
@@ -174,18 +174,20 @@ reorders on its own.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: G4
@@ -198,39 +200,45 @@ reorders on its own.
 - command: format.fontSize
   params:
     range: G4
-    size: 13
+    fontSize: 13
 - command: format.fontSize
   params:
     range: G11
-    size: 13
+    fontSize: 13
 - command: format.fontSize
   params:
     range: G19
-    size: 13
+    fontSize: 13
 - command: format.color
   params:
     range: G4
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: format.color
   params:
     range: G11
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: format.color
   params:
     range: G19
-    color: "#15803d"
+    color:
+      rgb: "#15803D"
 - command: format.fillColor
   params:
     range: G5:I5
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: format.fillColor
   params:
     range: G12:I12
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: format.fillColor
   params:
     range: G20:I20
-    color: "#dcfce7"
+    color:
+      rgb: "#DCFCE7"
 - command: format.bold
   params:
     range: G5:I5
@@ -244,17 +252,20 @@ reorders on its own.
   params:
     range: G5:I5
     preset: bottom
-    color: "#16a34a"
+    color:
+      rgb: "#16A34A"
 - command: format.borders
   params:
     range: G12:I12
     preset: bottom
-    color: "#16a34a"
+    color:
+      rgb: "#16A34A"
 - command: format.borders
   params:
     range: G20:I20
     preset: bottom
-    color: "#16a34a"
+    color:
+      rgb: "#16A34A"
 - command: format.alignRight
   params:
     range: H5:I5
@@ -267,64 +278,68 @@ reorders on its own.
 - command: format.numberFormat
   params:
     range: I6:I9
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: I13:I17
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: I21:I23
-    format: d mmm
+    code: d mmm
 - command: conditionalFormat.apply
   params:
     range: I6:I9
     rule:
-      type: dataBar
-      color: "#86efac"
+      kind: dataBar
+      color:
+        rgb: "#86EFAC"
 - command: format.borders
   params:
     range: G9:I9
     preset: bottom
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: format.borders
   params:
     range: G17:I17
     preset: bottom
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: format.borders
   params:
     range: G23:I23
     preset: bottom
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: B:B
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: C:C
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: D:E
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 28
+    width: 21
 - command: column.setWidth
   params:
     cols: G:H
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: I:I
-    width: 76
+    width: 57
 - command: sheet.read
   params:
     range: G6:I9

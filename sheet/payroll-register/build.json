@@ -12,8 +12,8 @@
   "commands": 50,
   "document": {
     "name": "payroll-register.xlsx",
-    "bytes": 11380,
-    "sha256": "9b79c3dec33fe1f3789f078d005e425c06abdfed6c0733e7d6500a6aa1c91ae2"
+    "bytes": 11377,
+    "sha256": "c82eafd727c83b62a6c8de985b443345d390a4c4ef8e84538b5d1e98aad079b0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 34
+  "built_ms": 38
 }

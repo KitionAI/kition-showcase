@@ -12,7 +12,7 @@ Twenty weeks of trial sign-ups as columns with a linear trendline, the fit worke
 | Document | [signup-trend-forecast.xlsx](signup-trend-forecast.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:F24 |
 | Features | `sheet.charts.design`, `sheet.formulas.functions`, `sheet.format.number` |
-| Built by | `kition-sheet`: 38 commands in 19 ms |
+| Built by | `kition-sheet`: 38 commands in 34 ms |
 
 ## About
 
@@ -128,29 +128,33 @@ The week-over-week column uses a signed format with green and red rules.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#5b21b6"
+    color:
+      rgb: "#5B21B6"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:C4
-    color: "#5b21b6"
+    color:
+      rgb: "#5B21B6"
 - command: format.color
   params:
     range: A4:C4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:C4
@@ -160,123 +164,132 @@ The week-over-week column uses a signed format with green and red rules.
 - command: format.numberFormat
   params:
     range: B5:B24
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: C5:C24
-    format: +#,##0;-#,##0;0
+    code: +#,##0;-#,##0;0
 - command: conditionalFormat.apply
   params:
     range: C6:C24
     rule:
-      type: expression
+      kind: expression
       formula: =C6>0
       style:
         font:
           color:
-            Rgb: 1477711
+            rgb: "#168C4F"
 - command: conditionalFormat.apply
   params:
     range: C6:C24
     rule:
-      type: expression
+      kind: expression
       formula: =C6<0
       style:
         font:
           color:
-            Rgb: 12592682
+            rgb: "#C0262A"
 - command: format.borders
   params:
     range: A5:C24
     preset: insideHorizontal
-    color: "#ede9fe"
+    color:
+      rgb: "#EDE9FE"
 - command: format.borders
   params:
     range: A24:C24
     preset: bottom
-    color: "#5b21b6"
+    color:
+      rgb: "#5B21B6"
 - command: cell.mergeAcross
   params:
     range: E4:F4
 - command: format.fillColor
   params:
     range: E4:F4
-    color: "#5b21b6"
+    color:
+      rgb: "#5B21B6"
 - command: format.color
   params:
     range: E4:F4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: E4:F4
 - command: format.fillColor
   params:
     range: E5:F8
-    color: "#f5f3ff"
+    color:
+      rgb: "#F5F3FF"
 - command: format.numberFormat
   params:
     range: F5:F6
-    format: "0.0"
+    code: "0.0"
 - command: format.numberFormat
   params:
     range: F7
-    format: "0.000"
+    code: "0.000"
 - command: format.numberFormat
   params:
     range: F8
-    format: "#,##0"
+    code: "#,##0"
 - command: format.bold
   params:
     range: F5:F8
 - command: column.setWidth
   params:
     cols: A:A
-    width: 56
+    width: 42
 - command: column.setWidth
   params:
     cols: B:C
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: D:D
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: E:E
-    width: 120
+    width: 90
 - command: column.setWidth
   params:
     cols: F:F
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: G:K
-    width: 66
+    width: 49.5
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: chart.insert
   params:
     range: A4:B24
-    type: column
+    kind: column
     at: E10
     width: 520
     height: 290
   as: chart
 - command: drawing.chart
   params:
-    id: "1"
+    ids:
+      - "1"
     title: Weekly sign-ups and linear trend
     legend: null
-    yAxis:
-      min: 0
-      max: 1000
-      major: 200
+    axes:
+      - id: 2
+        min: 0
+        max: 1000
+        major: 200
     seriesFormat:
       - index: 0
-        color: "#a78bfa"
-        trendline: linear
+        color:
+          rgb: "#A78BFA"
+        trendline:
+          kind: linear
 - command: drawing.describe
   params: {}
   as: drawing

@@ -12,8 +12,8 @@
   "commands": 18,
   "document": {
     "name": "household-budget.xlsx",
-    "bytes": 11196,
-    "sha256": "51a03564a56512706202304bac6a5bf3967e8d1b8adfe42c3f5a511460ee6916"
+    "bytes": 11204,
+    "sha256": "b8e4881b3a97b0c26077fff1105cc54e332fb60f25cb2061778dc7f02940d323"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 14
+  "built_ms": 22
 }

@@ -47,26 +47,26 @@ steps:
         - [SO-4126, 46381, South, Priya Nair, Standing desk, 8, 420, "=F27*G27"]
         - [SO-4127, 46382, South, Teo Alvarez, Footrest, 5, 35, "=F28*G28"]
         - [SO-4128, 46383, West, Ruth Abara, Cable tray, 2, 22, "=F29*G29"]
-  - { command: format.numberFormat, params: { range: "B2:B29", format: "d mmm yyyy" } }
-  - { command: format.numberFormat, params: { range: "G2:H29", format: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "B2:B29", code: d mmm yyyy } }
+  - { command: format.numberFormat, params: { range: "G2:H29", code: "$$#,##0" } }
   - { command: format.bold, params: { range: "A1:H1" } }
-  - { command: column.setWidth, params: { cols: "A:H", width: 84 } }
+  - { command: column.setWidth, params: { cols: "A:H", width: 63 } }
   - { command: pivot.insert, params: { source: "Orders!$A$1:$H$29", destination: new, name: SalesByRegion, rows: [Region], columns: [Product], values: [{ field: Amount, func: sum, name: Sales }] }, as: pivot }
   - { command: sheet.rename, params: { name: Summary } }
-  - { command: sheet.tabColor, params: { color: "#2563eb" } }
+  - { command: sheet.tabColor, params: { color: { rgb: "#2563EB" } } }
   - { command: pivot.valueSettings, params: { pivot: SalesByRegion, field: Sales, numberFormat: "$$#,##0" } }
   - { command: pivot.style, params: { pivot: SalesByRegion, style: PivotStyleMedium2 } }
   - { command: range.setValues, params: { range: A1, values: [["Sales by Region and Product"], ["Q4 office furniture orders · PivotTable over the Orders sheet; refresh after editing it"]] } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
-  - { command: format.bold, params: { range: A1, on: true } }
-  - { command: format.color, params: { range: A1, color: "#1e3a8a" } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
+  - { command: format.bold, params: { range: A1, bold: true } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#1E3A8A" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 96 } }
-  - { command: column.setWidth, params: { cols: "B:G", width: 84 } }
-  - { command: column.setWidth, params: { cols: "H:H", width: 92 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "3:9", height: 21 } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 72 } }
+  - { command: column.setWidth, params: { cols: "B:G", width: 63 } }
+  - { command: column.setWidth, params: { cols: "H:H", width: 69 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "3:9", height: 15.75 } }
   - { command: pivot.list, params: {}, as: pivots }
   - { command: sheet.read, params: {}, as: report }
 expected:

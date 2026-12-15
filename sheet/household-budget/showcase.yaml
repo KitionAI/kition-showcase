@@ -24,21 +24,21 @@ steps:
         - [Leisure, 140, 96.5, "=B11-C11", "=C11/B11"]
         - [Total, "=SUM(B5:B11)", "=SUM(C5:C11)", "=B12-C12", "=C12/B12"]
   # Carlito (Calibri's metrics, from kition-fonts) so the grid draws the same on every machine.
-  - { command: format.fontName, params: { range: "A1:E12", name: Carlito } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontName, params: { range: "A1:E12", fontFamily: Carlito } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: table.formatAs, params: { range: "A4:E11", style: TableStyleMedium2 } }
   - { command: format.accounting, params: { range: "B5:D12" } }
-  - { command: format.numberFormat, params: { range: "E5:E12", format: "0.0%" } }
+  - { command: format.numberFormat, params: { range: "E5:E12", code: "0.0%" } }
   - { command: format.bold, params: { range: "A12:E12" } }
   - { command: format.borders, params: { range: "A12:E12", preset: topDoubleBottom } }
-  - { command: conditionalFormat.apply, params: { range: "D5:D11", rule: { type: expression, formula: "=D5<0", preset: lightRedFillDarkRedText } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 110 } }
-  - { command: column.setWidth, params: { cols: "B:E", width: 82 } }
-  - { command: chart.insert, params: { range: "A4:C11", type: column, subtype: clustered }, as: chart }
+  - { command: conditionalFormat.apply, params: { range: "D5:D11", rule: { kind: expression, formula: "=D5<0", preset: lightRedFillDarkRedText } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 82.5 } }
+  - { command: column.setWidth, params: { cols: "B:E", width: 61.5 } }
+  - { command: chart.insert, params: { range: "A4:C11", kind: column, subtype: clustered }, as: chart }
   - { command: chart.set, params: { title: Planned vs actual, legend: bottom, at: G2, width: 520, height: 300 } }
-  - { command: conditionalFormat.apply, params: { range: "E5:E11", rule: { type: dataBar, color: "#93c5fd" } } }
+  - { command: conditionalFormat.apply, params: { range: "E5:E11", rule: { kind: dataBar, color: { rgb: "#93C5FD" } } } }
   - { command: sheet.read, params: { range: "B12:E12" }, as: totals }
 expected:
   - actual: results

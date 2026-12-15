@@ -45,8 +45,8 @@ steps:
         - ["2027-03-18", West, S. Moreau, Basic, 3, 147]
         - ["2027-03-21", South, M. Lindqvist, Enterprise, 2, 798]
   - { command: table.formatAs, params: { range: "A4:F28", style: TableStyleMedium2 } }
-  - { command: format.numberFormat, params: { range: "A5:A28", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "F5:F28", format: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "A5:A28", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "F5:F28", code: "#,##0" } }
   - command: range.setValues
     params:
       range: H4
@@ -66,43 +66,43 @@ steps:
         - [South, "=COUNTIFS($B$5:$B$28,H14)", "=SUMIFS($E$5:$E$28,$B$5:$B$28,H14)", "=AVERAGEIFS($F$5:$F$28,$B$5:$B$28,H14)", "=MAXIFS($F$5:$F$28,$B$5:$B$28,H14)", "=SUMIFS($F$5:$F$28,$B$5:$B$28,H14,$A$5:$A$28,\">=\"&DATE(2027,3,1))"]
         - [East, "=COUNTIFS($B$5:$B$28,H15)", "=SUMIFS($E$5:$E$28,$B$5:$B$28,H15)", "=AVERAGEIFS($F$5:$F$28,$B$5:$B$28,H15)", "=MAXIFS($F$5:$F$28,$B$5:$B$28,H15)", "=SUMIFS($F$5:$F$28,$B$5:$B$28,H15,$A$5:$A$28,\">=\"&DATE(2027,3,1))"]
         - [West, "=COUNTIFS($B$5:$B$28,H16)", "=SUMIFS($E$5:$E$28,$B$5:$B$28,H16)", "=AVERAGEIFS($F$5:$F$28,$B$5:$B$28,H16)", "=MAXIFS($F$5:$F$28,$B$5:$B$28,H16)", "=SUMIFS($F$5:$F$28,$B$5:$B$28,H16,$A$5:$A$28,\">=\"&DATE(2027,3,1))"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#1e3a8a" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "H4:L4", color: "#1e3a8a" } }
-  - { command: format.fillColor, params: { range: "H12:M12", color: "#1e3a8a" } }
-  - { command: format.color, params: { range: "H4:L4", color: "#ffffff" } }
-  - { command: format.color, params: { range: "H12:M12", color: "#ffffff" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#1E3A8A" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "H4:L4", color: { rgb: "#1E3A8A" } } }
+  - { command: format.fillColor, params: { range: "H12:M12", color: { rgb: "#1E3A8A" } } }
+  - { command: format.color, params: { range: "H4:L4", color: { rgb: "#FFFFFF" } } }
+  - { command: format.color, params: { range: "H12:M12", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "H4:L4" } }
   - { command: format.bold, params: { range: "H12:M12" } }
   - { command: format.alignRight, params: { range: "I4:L4" } }
   - { command: format.alignRight, params: { range: "I12:M12" } }
   - { command: format.bold, params: { range: "H5:H9" } }
   - { command: format.bold, params: { range: "H13:H16" } }
-  - { command: format.numberFormat, params: { range: "I5:L9", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "K13:M16", format: "#,##0" } }
-  - { command: conditionalFormat.apply, params: { range: "I5:K8", rule: { type: colorScale, colors: ["#ffffff", "#93c5fd"] } } }
+  - { command: format.numberFormat, params: { range: "I5:L9", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "K13:M16", code: "#,##0" } }
+  - { command: conditionalFormat.apply, params: { range: "I5:K8", rule: { kind: colorScale, stops: [{ threshold: { kind: min }, color: { rgb: "#FFFFFF" } }, { threshold: { kind: max }, color: { rgb: "#93C5FD" } }] } } }
   - { command: format.bold, params: { range: "H9:L9" } }
   - { command: format.bold, params: { range: "L5:L8" } }
   - { command: format.borders, params: { range: "H9:L9", preset: topDoubleBottom } }
-  - { command: format.borders, params: { range: "H5:L8", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "H13:M16", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "H16:M16", preset: bottom, color: "#1e3a8a" } }
-  - { command: conditionalFormat.apply, params: { range: "K13:K16", rule: { type: dataBar, color: "#93c5fd" } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 60 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 62 } }
-  - { command: column.setWidth, params: { cols: "C:C", width: 86 } }
-  - { command: column.setWidth, params: { cols: "D:D", width: 74 } }
-  - { command: column.setWidth, params: { cols: "E:F", width: 62 } }
-  - { command: column.setWidth, params: { cols: "G:G", width: 24 } }
-  - { command: column.setWidth, params: { cols: "H:H", width: 70 } }
-  - { command: column.setWidth, params: { cols: "I:M", width: 64 } }
-  - { command: chart.insert, params: { range: "H4:K8", type: column, subtype: stacked }, as: chart }
+  - { command: format.borders, params: { range: "H5:L8", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "H13:M16", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "H16:M16", preset: bottom, color: { rgb: "#1E3A8A" } } }
+  - { command: conditionalFormat.apply, params: { range: "K13:K16", rule: { kind: dataBar, color: { rgb: "#93C5FD" } } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 45 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 46.5 } }
+  - { command: column.setWidth, params: { cols: "C:C", width: 64.5 } }
+  - { command: column.setWidth, params: { cols: "D:D", width: 55.5 } }
+  - { command: column.setWidth, params: { cols: "E:F", width: 46.5 } }
+  - { command: column.setWidth, params: { cols: "G:G", width: 18 } }
+  - { command: column.setWidth, params: { cols: "H:H", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "I:M", width: 48 } }
+  - { command: chart.insert, params: { range: "H4:K8", kind: column, subtype: stacked }, as: chart }
   - { command: chart.set, params: { title: Revenue by region and plan, legend: right, at: H18, width: 420, height: 210 } }
-  - { command: chart.formatSelection, params: { series: 0, color: "#bfdbfe" } }
-  - { command: chart.formatSelection, params: { series: 1, color: "#3b82f6" } }
-  - { command: chart.formatSelection, params: { series: 2, color: "#1e3a8a" } }
+  - { command: chart.formatSelection, params: { series: 0, color: { rgb: "#BFDBFE" } } }
+  - { command: chart.formatSelection, params: { series: 1, color: { rgb: "#3B82F6" } } }
+  - { command: chart.formatSelection, params: { series: 2, color: { rgb: "#1E3A8A" } } }
   - { command: sheet.read, params: { range: "I5:L9" }, as: grid }
   - { command: sheet.read, params: { range: "I13:M16" }, as: stats }
 expected:

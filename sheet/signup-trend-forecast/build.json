@@ -12,8 +12,8 @@
   "commands": 38,
   "document": {
     "name": "signup-trend-forecast.xlsx",
-    "bytes": 12623,
-    "sha256": "765c3f736f4e38c6a3c34759f7a4d9c90ff31be771708020f81afceca5bfab5e"
+    "bytes": 12627,
+    "sha256": "8dbd6955a7208c785e4835e118773e26b9ac183bf26ad22860dd1bc6dbfb33ab"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 34
 }

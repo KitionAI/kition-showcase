@@ -50,37 +50,37 @@ steps:
         - [SO-4128, 46383, West, Ruth Abara, Cable tray, 2, 22, "=F33*G33"]
   - { command: data.sort, params: { range: "A5:H33", header: true, keys: [{ column: C, order: asc }, { column: H, order: desc }] } }
   - { command: data.filter, params: { range: "A5:H33" } }
-  - { command: data.filterBy, params: { column: H, custom: { op: ">=", value: "1000" } } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: data.filterBy, params: { column: H, custom: { operator: ">=", value: "1000" } } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#134e4a" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#134E4A" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: cell.merge, params: { range: "B3:C3" } }
-  - { command: format.color, params: { range: "A3:G3", color: "#6b7280" } }
+  - { command: format.color, params: { range: "A3:G3", color: { rgb: "#6B7280" } } }
   - { command: format.bold, params: { range: "B3:H3" } }
-  - { command: format.fillColor, params: { range: "A3:H3", color: "#ecfdf5" } }
-  - { command: format.numberFormat, params: { range: "E3", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "H3", format: "$$#,##0" } }
-  - { command: format.fillColor, params: { range: "A5:H5", color: "#134e4a" } }
-  - { command: format.color, params: { range: "A5:H5", color: "#ffffff" } }
+  - { command: format.fillColor, params: { range: "A3:H3", color: { rgb: "#ECFDF5" } } }
+  - { command: format.numberFormat, params: { range: E3, code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: H3, code: "$$#,##0" } }
+  - { command: format.fillColor, params: { range: "A5:H5", color: { rgb: "#134E4A" } } }
+  - { command: format.color, params: { range: "A5:H5", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A5:H5" } }
   - { command: format.alignRight, params: { range: "F5:H5" } }
-  - { command: format.numberFormat, params: { range: "B6:B33", format: "d mmm" } }
+  - { command: format.numberFormat, params: { range: "B6:B33", code: d mmm } }
   - { command: format.alignLeft, params: { range: "B6:B33" } }
-  - { command: format.numberFormat, params: { range: "G6:G33", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "H6:H33", format: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "G6:G33", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "H6:H33", code: "$$#,##0" } }
   - { command: format.bold, params: { range: "H6:H33" } }
-  - { command: format.borders, params: { range: "A6:H33", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: conditionalFormat.apply, params: { range: "H6:H33", rule: { type: dataBar, color: "#5eead4" } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 70 } }
-  - { command: column.setWidth, params: { cols: "B:C", width: 64 } }
-  - { command: column.setWidth, params: { cols: "D:D", width: 96 } }
-  - { command: column.setWidth, params: { cols: "E:E", width: 100 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 44 } }
-  - { command: column.setWidth, params: { cols: "G:H", width: 76 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "3:3", height: 22 } }
+  - { command: format.borders, params: { range: "A6:H33", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: conditionalFormat.apply, params: { range: "H6:H33", rule: { kind: dataBar, color: { rgb: "#5EEAD4" } } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "B:C", width: 48 } }
+  - { command: column.setWidth, params: { cols: "D:D", width: 72 } }
+  - { command: column.setWidth, params: { cols: "E:E", width: 75 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 33 } }
+  - { command: column.setWidth, params: { cols: "G:H", width: 57 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "3:3", height: 16.5 } }
   - { command: format.alignMiddle, params: { range: "A3:H3" } }
   - { command: view.freezePanes, params: { cell: A6 } }
   - { command: file.inspect, params: {}, as: doc }
@@ -89,7 +89,7 @@ steps:
 expected:
   - actual: results
     values:
-      doc.sheets.0.autofilter: { exists: true }
+      doc.sheets.0.autoFilter: { exists: true }
       doc.sheets.0.freeze: [5, 0]
       summary.values.0: ["Showing", "11 of 28 orders", null, "Visible total", 29077, null, "All orders", 35891]
       first.values.0: ["SO-4121", 46350, "East", "Sam Holt", "Monitor arm", 24, 89, 2136]

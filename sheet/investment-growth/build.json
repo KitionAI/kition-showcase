@@ -12,8 +12,8 @@
   "commands": 39,
   "document": {
     "name": "investment-growth.xlsx",
-    "bytes": 17432,
-    "sha256": "04c16ed29339bb60b0027eb7b52d7519f3738669f9dfadf937b596fc5671a9d8"
+    "bytes": 17418,
+    "sha256": "ea2e24ff60197c5c82cd4129457f4535c750c40b4c255b4a03f1f64d0441b6e3"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 25
+  "built_ms": 27
 }

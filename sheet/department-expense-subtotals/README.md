@@ -12,7 +12,7 @@ A month of expense claims sorted by department, with automatic subtotal rows, a 
 | Document | [department-expense-subtotals.xlsx](department-expense-subtotals.xlsx) (9 KB) |
 | Contents | 1 sheet; used range A1:E20 |
 | Features | `sheet.data.tools`, `sheet.data.sort-filter`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 32 commands in 21 ms |
+| Built by | `kition-sheet`: 32 commands in 25 ms |
 
 ## About
 
@@ -137,109 +137,117 @@ outline, so only its subtotal row shows.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#3f3f46"
+    color:
+      rgb: "#3F3F46"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#3f3f46"
+    color:
+      rgb: "#3F3F46"
 - command: format.color
   params:
     range: A4:E4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:E4
-    on: true
+    bold: true
 - command: format.alignRight
   params:
     range: E4
 - command: format.numberFormat
   params:
     range: B5:B19
-    format: ddd d mmm
+    code: ddd d mmm
 - command: format.alignLeft
   params:
     range: B5:B19
 - command: format.numberFormat
   params:
     range: E5:E20
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: conditionalFormat.apply
   params:
     range: A5:E19
     rule:
-      type: expression
+      kind: expression
       formula: =ISNUMBER(SEARCH("Total",$A5))
       style:
         font:
           bold: true
         fill:
-          fg:
-            Rgb: 15986934
-          pattern: Solid
+          color:
+            rgb: "#F3F0F6"
 - command: format.borders
   params:
     range: A10:E10
     preset: top
-    color: "#a1a1aa"
+    color:
+      rgb: "#A1A1AA"
 - command: format.borders
   params:
     range: A14:E14
     preset: top
-    color: "#a1a1aa"
+    color:
+      rgb: "#A1A1AA"
 - command: format.borders
   params:
     range: A19:E19
     preset: top
-    color: "#a1a1aa"
+    color:
+      rgb: "#A1A1AA"
 - command: format.bold
   params:
     range: A20:E20
-    on: true
+    bold: true
 - command: format.fillColor
   params:
     range: A20:E20
-    color: "#3f3f46"
+    color:
+      rgb: "#3F3F46"
 - command: format.color
   params:
     range: A20:E20
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: C:D
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: E:E
-    width: 84
+    width: 63
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: data.hideDetail
   params:
     rows: 11:13

@@ -12,7 +12,7 @@ A PivotTable that turns a quarter's order list into sales by region and product,
 | Document | [orders-pivot-summary.xlsx](orders-pivot-summary.xlsx) (19 KB) |
 | Contents | 2 sheets; used range A1:H9 |
 | Features | `sheet.pivot.tables`, `sheet.sheets.manage`, `sheet.format.number` |
-| Built by | `kition-sheet`: 24 commands in 23 ms |
+| Built by | `kition-sheet`: 24 commands in 21 ms |
 
 ## About
 
@@ -278,18 +278,18 @@ the pivot's cells back, so a change in grouping or totals shows up.
 - command: format.numberFormat
   params:
     range: B2:B29
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.numberFormat
   params:
     range: G2:H29
-    format: $$#,##0
+    code: $$#,##0
 - command: format.bold
   params:
     range: A1:H1
 - command: column.setWidth
   params:
     cols: A:H
-    width: 84
+    width: 63
 - command: pivot.insert
   params:
     source: Orders!$A$1:$H$29
@@ -309,7 +309,8 @@ the pivot's cells back, so a change in grouping or totals shows up.
     name: Summary
 - command: sheet.tabColor
   params:
-    color: "#2563eb"
+    color:
+      rgb: "#2563EB"
 - command: pivot.valueSettings
   params:
     pivot: SalesByRegion
@@ -328,42 +329,44 @@ the pivot's cells back, so a change in grouping or totals shows up.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: B:G
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: H:H
-    width: 92
+    width: 69
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 3:9
-    height: 21
+    height: 15.75
 - command: pivot.list
   params: {}
   as: pivots

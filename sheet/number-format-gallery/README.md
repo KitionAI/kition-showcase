@@ -12,7 +12,7 @@ A reference card that shows the same numbers, dates and codes through a dozen bu
 | Document | [number-format-gallery.xlsx](number-format-gallery.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:I15 |
 | Features | `sheet.format.number`, `sheet.format.font`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 73 commands in 263 ms |
+| Built by | `kition-sheet`: 73 commands in 144 ms |
 
 ## About
 
@@ -44,11 +44,11 @@ their display does, which the checks confirm by reading both the values and the 
 - command: format.numberFormat
   params:
     range: B5:B15
-    format: Text
+    preset: text
 - command: format.numberFormat
   params:
     range: H5:H15
-    format: Text
+    preset: text
 - command: range.setValues
   params:
     range: A1
@@ -162,121 +162,126 @@ their display does, which the checks confirm by reading both the values and the 
 - command: format.numberFormat
   params:
     range: C5:E5
-    format: General
+    code: General
 - command: format.numberFormat
   params:
     range: C6:E6
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.numberFormat
   params:
     range: C7:E7
-    format: $$#,##0.00;[Red]-$#,##0.00
+    code: $$#,##0.00;[Red]-$#,##0.00
 - command: format.numberFormat
   params:
     range: C8:E8
-    format: '_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)'
+    code: '_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)'
 - command: format.numberFormat
   params:
     range: C9:E9
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: C10:E10
-    format: '#,##0.0,"K"'
+    code: '#,##0.0,"K"'
 - command: format.numberFormat
   params:
     range: C11:E11
-    format: $$#,##0.00,,"M"
+    code: $$#,##0.00,,"M"
 - command: format.numberFormat
   params:
     range: C12:E12
-    format: "0.00E+00"
+    code: "0.00E+00"
 - command: format.numberFormat
   params:
     range: C13:E13
-    format: "# ?/?"
+    code: "# ?/?"
 - command: format.numberFormat
   params:
     range: C14:E14
-    format: '[Color10]▲ 0.0%;[Red]▼ 0.0%;"–"'
+    code: '[Color10]▲ 0.0%;[Red]▼ 0.0%;"–"'
 - command: format.numberFormat
   params:
     range: C15:E15
-    format: '#,##0;(#,##0);"–"'
+    code: '#,##0;(#,##0);"–"'
 - command: format.numberFormat
   params:
     range: I5
-    format: yyyy-mm-dd
+    code: yyyy-mm-dd
 - command: format.numberFormat
   params:
     range: I6
-    format: dddd, mmmm d, yyyy
+    code: dddd, mmmm d, yyyy
 - command: format.numberFormat
   params:
     range: I7
-    format: d mmm yy
+    code: d mmm yy
 - command: format.numberFormat
   params:
     range: I8
-    format: h:mm AM/PM
+    code: h:mm AM/PM
 - command: format.numberFormat
   params:
     range: I9
-    format: yyyy-mm-dd hh:mm
+    code: yyyy-mm-dd hh:mm
 - command: format.numberFormat
   params:
     range: I10
-    format: "[h]:mm"
+    code: "[h]:mm"
 - command: format.numberFormat
   params:
     range: I11
-    format: "00000"
+    code: "00000"
 - command: format.numberFormat
   params:
     range: I12
-    format: (000) 000-0000
+    code: (000) 000-0000
 - command: format.numberFormat
   params:
     range: I13
-    format: '"INV-"000000'
+    code: '"INV-"000000'
 - command: format.numberFormat
   params:
     range: I14
-    format: '"Qty: "0" pcs"'
+    code: '"Qty: "0" pcs"'
 - command: format.numberFormat
   params:
     range: I15
-    format: ;;;
+    code: ;;;
 - command: format.fontSize
   params:
     range: A1
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: format.fillColor
   params:
     range: G4:I4
-    color: "#7c3a5f"
+    color:
+      rgb: "#7C3A5F"
 - command: format.color
   params:
     range: A4:I4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:I4
@@ -289,27 +294,29 @@ their display does, which the checks confirm by reading both the values and the 
 - command: format.fontName
   params:
     range: B5:B15
-    name: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.fontName
   params:
     range: H5:H15
-    name: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.fontSize
   params:
     range: B5:B15
-    size: 9
+    fontSize: 9
 - command: format.fontSize
   params:
     range: H5:H15
-    size: 9
+    fontSize: 9
 - command: format.color
   params:
     range: B5:B15
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.color
   params:
     range: H5:H15
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.bold
   params:
     range: A5:A15
@@ -319,92 +326,104 @@ their display does, which the checks confirm by reading both the values and the 
 - command: format.fillColor
   params:
     range: A6:E6
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: A8:E8
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: A10:E10
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: A12:E12
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: A14:E14
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: G6:I6
-    color: "#fbf3f7"
+    color:
+      rgb: "#FBF3F7"
 - command: format.fillColor
   params:
     range: G8:I8
-    color: "#fbf3f7"
+    color:
+      rgb: "#FBF3F7"
 - command: format.fillColor
   params:
     range: G10:I10
-    color: "#fbf3f7"
+    color:
+      rgb: "#FBF3F7"
 - command: format.fillColor
   params:
     range: G12:I12
-    color: "#fbf3f7"
+    color:
+      rgb: "#FBF3F7"
 - command: format.fillColor
   params:
     range: G14:I14
-    color: "#fbf3f7"
+    color:
+      rgb: "#FBF3F7"
 - command: format.borders
   params:
     range: A15:E15
     preset: bottom
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: format.borders
   params:
     range: G15:I15
     preset: bottom
-    color: "#7c3a5f"
+    color:
+      rgb: "#7C3A5F"
 - command: format.alignRight
   params:
     range: I5:I15
 - command: column.setWidth
   params:
     cols: A:A
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: B:B
-    width: 215
+    width: 161.25
 - command: column.setWidth
   params:
     cols: C:E
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: F:F
-    width: 18
+    width: 13.5
 - command: column.setWidth
   params:
     cols: G:G
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: H:H
-    width: 128
+    width: 96
 - command: column.setWidth
   params:
     cols: I:I
-    width: 172
+    width: 129
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 30
+    height: 22.5
 - command: row.setHeight
   params:
     rows: 4:15
-    height: 20
+    height: 15
 - command: format.alignMiddle
   params:
     range: A4:I15

@@ -12,7 +12,7 @@ Five-point agreement answers for eight survey statements, shown as a 100% stacke
 | Document | [survey-likert-stacked-bar.xlsx](survey-likert-stacked-bar.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:H12 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.format.conditional`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 30 commands in 16 ms |
+| Built by | `kition-sheet`: 30 commands in 23 ms |
 
 ## About
 
@@ -24,7 +24,8 @@ the strongest statement comes first.
 
 ## Checks
 
-- `results.drawing.objects.0.chart.kind`: `"percentBar"`
+- `results.drawing.objects.0.chart.kind`: `"bar"`
+- `results.drawing.objects.0.chart.grouping`: `"percentStacked"`
 - `results.drawing.objects.0.chart.series`: `{"count":5,"all":{"values":{"count":8}}}`
 - `results.order.values.0.0`: `"My team works well together"`
 - `results.order.values.7.0`: `"Meetings use my time well"`
@@ -129,29 +130,33 @@ the strongest statement comes first.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:H4
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: format.color
   params:
     range: A4:H4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:H4
@@ -167,57 +172,70 @@ the strongest statement comes first.
 - command: format.numberFormat
   params:
     range: H5:H12
-    format: +0%;-0%;0%
+    code: +0%;-0%;0%
 - command: conditionalFormat.apply
   params:
     range: H5:H12
     rule:
-      type: colorScale
-      colors:
-        - "#f4a582"
-        - "#f7f7f7"
-        - "#92c5de"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#F4A582"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#F7F7F7"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#92C5DE"
 - command: format.bold
   params:
     range: H5:H12
 - command: format.color
   params:
     range: G5:G12
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.borders
   params:
     range: A5:H12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A12:H12
     preset: bottom
-    color: "#1f2937"
+    color:
+      rgb: "#1F2937"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 190
+    width: 142.5
 - command: column.setWidth
   params:
     cols: B:H
-    width: 60
+    width: 45
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:4
-    height: 32
+    height: 24
 - command: row.setHeight
   params:
     rows: 5:12
-    height: 21
+    height: 15.75
 - command: chart.insert
   params:
     range: A4:F12
-    type: bar
+    kind: bar
     subtype: stacked100
     at: A14
     width: 610
@@ -225,20 +243,26 @@ the strongest statement comes first.
   as: chart
 - command: drawing.chart
   params:
-    id: "1"
+    ids:
+      - "1"
     title: Share of responses by answer
     legend: bottom
     seriesFormat:
       - index: 0
-        color: "#ca0020"
+        color:
+          rgb: "#CA0020"
       - index: 1
-        color: "#f4a582"
+        color:
+          rgb: "#F4A582"
       - index: 2
-        color: "#d1d5db"
+        color:
+          rgb: "#D1D5DB"
       - index: 3
-        color: "#92c5de"
+        color:
+          rgb: "#92C5DE"
       - index: 4
-        color: "#0571b0"
+        color:
+          rgb: "#0571B0"
 - command: drawing.describe
   params: {}
   as: drawing

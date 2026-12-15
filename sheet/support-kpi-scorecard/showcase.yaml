@@ -32,56 +32,56 @@ steps:
         - [Net promoter score, Higher, 40, 46, "=IF(B12=\"Lower\",C12/D12,D12/C12)", 44, "=IF(B12=\"Lower\",F12-D12,D12-F12)/F12", "=IF(E12>=1,1,IF(E12>=0.9,0,-1))"]
   - { command: range.setValues, params: { range: A14, values: [["KPIs on target", "=COUNTIF(E5:E12,\">=1\")&\" of \"&COUNTA(A5:A12)"], ["Average attainment", "=AVERAGE(E5:E12)"]] } }
   # number formats per row
-  - { command: format.numberFormat, params: { range: "C5:D6", format: "0.0\" h\"" } }
-  - { command: format.numberFormat, params: { range: "F5:F6", format: "0.0\" h\"" } }
-  - { command: format.numberFormat, params: { range: "C7:D8", format: "0%" } }
-  - { command: format.numberFormat, params: { range: "F7:F8", format: "0%" } }
-  - { command: format.numberFormat, params: { range: "C9:D10", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "F9:F10", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "C11:D11", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "F11", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "C12:D12", format: "0" } }
-  - { command: format.numberFormat, params: { range: "F12", format: "0" } }
-  - { command: format.numberFormat, params: { range: "E5:E12", format: "0%" } }
-  - { command: format.numberFormat, params: { range: "G5:G12", format: "▲ 0.0%;▼ 0.0%;0.0%" } }
-  - { command: format.numberFormat, params: { range: "H5:H12", format: "\"On target\";\"Off track\";\"Watch\"" } }
-  - { command: format.numberFormat, params: { range: "B15", format: "0.0%" } }
+  - { command: format.numberFormat, params: { range: "C5:D6", code: "0.0\" h\"" } }
+  - { command: format.numberFormat, params: { range: "F5:F6", code: "0.0\" h\"" } }
+  - { command: format.numberFormat, params: { range: "C7:D8", code: "0%" } }
+  - { command: format.numberFormat, params: { range: "F7:F8", code: "0%" } }
+  - { command: format.numberFormat, params: { range: "C9:D10", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "F9:F10", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "C11:D11", code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: F11, code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: "C12:D12", code: "0" } }
+  - { command: format.numberFormat, params: { range: F12, code: "0" } }
+  - { command: format.numberFormat, params: { range: "E5:E12", code: "0%" } }
+  - { command: format.numberFormat, params: { range: "G5:G12", code: "▲ 0.0%;▼ 0.0%;0.0%" } }
+  - { command: format.numberFormat, params: { range: "H5:H12", code: "\"On target\";\"Off track\";\"Watch\"" } }
+  - { command: format.numberFormat, params: { range: B15, code: "0.0%" } }
   # conditional formats
-  - { command: conditionalFormat.apply, params: { range: "E5:E12", rule: { type: dataBar, color: "#5b8def", min: { type: num, value: 0 }, max: { type: num, value: 1.25 } } } }
-  - { command: conditionalFormat.apply, params: { range: "G5:G12", rule: { type: expression, formula: "=G5>0", style: { font: { color: { Rgb: 1475653 }, bold: true } } } } }
-  - { command: conditionalFormat.apply, params: { range: "G5:G12", rule: { type: expression, formula: "=G5<0", style: { font: { color: { Rgb: 12592682 }, bold: true } } } } }
-  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { type: expression, formula: "=H5=1", preset: greenFill } } }
-  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { type: expression, formula: "=H5=0", preset: yellowFill } } }
-  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { type: expression, formula: "=H5=-1", preset: lightRedFillDarkRedText } } }
+  - { command: conditionalFormat.apply, params: { range: "E5:E12", rule: { kind: dataBar, color: { rgb: "#5B8DEF" }, min: { kind: number, value: 0 }, max: { kind: number, value: 1.25 } } } }
+  - { command: conditionalFormat.apply, params: { range: "G5:G12", rule: { kind: expression, formula: "=G5>0", style: { font: { color: { rgb: "#168445" }, bold: true } } } } }
+  - { command: conditionalFormat.apply, params: { range: "G5:G12", rule: { kind: expression, formula: "=G5<0", style: { font: { color: { rgb: "#C0262A" }, bold: true } } } } }
+  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { kind: expression, formula: "=H5=1", preset: greenFillDarkGreenText } } }
+  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { kind: expression, formula: "=H5=0", preset: yellowFillDarkYellowText } } }
+  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { kind: expression, formula: "=H5=-1", preset: lightRedFillDarkRedText } } }
   # styling
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#12355b" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#12355B" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.fillColor, params: { range: "A4:H4", color: "#12355b" } }
-  - { command: format.color, params: { range: "A4:H4", color: "#ffffff" } }
+  - { command: format.fillColor, params: { range: "A4:H4", color: { rgb: "#12355B" } } }
+  - { command: format.color, params: { range: "A4:H4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:H4" } }
   - { command: format.alignCenter, params: { range: "B4:H4" } }
   - { command: format.alignCenter, params: { range: "B5:B12" } }
   - { command: format.alignCenter, params: { range: "H5:H12" } }
-  - { command: format.color, params: { range: "B5:B12", color: "#6b7280" } }
-  - { command: format.borders, params: { range: "A5:H12", preset: insideHorizontal, color: "#dbe3ee" } }
-  - { command: format.borders, params: { range: "A12:H12", preset: bottom, color: "#12355b", style: medium } }
+  - { command: format.color, params: { range: "B5:B12", color: { rgb: "#6B7280" } } }
+  - { command: format.borders, params: { range: "A5:H12", preset: insideHorizontal, color: { rgb: "#DBE3EE" } } }
+  - { command: format.borders, params: { range: "A12:H12", preset: bottom, color: { rgb: "#12355B" }, style: medium } }
   - { command: format.bold, params: { range: "A14:A15" } }
-  - { command: format.color, params: { range: "A14:A15", color: "#12355b" } }
+  - { command: format.color, params: { range: "A14:A15", color: { rgb: "#12355B" } } }
   - { command: format.bold, params: { range: "B14:B15" } }
   - { command: format.alignRight, params: { range: "B14:B15" } }
-  - { command: format.fillColor, params: { range: "A14:B15", color: "#eef3fa" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 150 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 92 } }
-  - { command: column.setWidth, params: { cols: "C:D", width: 66 } }
-  - { command: column.setWidth, params: { cols: "E:E", width: 110 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 74 } }
-  - { command: column.setWidth, params: { cols: "G:G", width: 80 } }
-  - { command: column.setWidth, params: { cols: "H:H", width: 96 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "4:15", height: 22 } }
+  - { command: format.fillColor, params: { range: "A14:B15", color: { rgb: "#EEF3FA" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 112.5 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 69 } }
+  - { command: column.setWidth, params: { cols: "C:D", width: 49.5 } }
+  - { command: column.setWidth, params: { cols: "E:E", width: 82.5 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 55.5 } }
+  - { command: column.setWidth, params: { cols: "G:G", width: 60 } }
+  - { command: column.setWidth, params: { cols: "H:H", width: 72 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "4:15", height: 16.5 } }
   - { command: format.alignMiddle, params: { range: "A4:H15" } }
   - { command: sheet.read, params: { range: "E5:E12" }, as: attainment }
   - { command: sheet.read, params: { range: "H5:H12", formatted: true }, as: status }

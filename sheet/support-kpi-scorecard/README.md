@@ -12,7 +12,7 @@ A monthly customer-support scorecard with attainment data bars, coloured trend a
 | Document | [support-kpi-scorecard.xlsx](support-kpi-scorecard.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:H15 |
 | Features | `sheet.format.conditional`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 56 commands in 32 ms |
+| Built by | `kition-sheet`: 56 commands in 73 ms |
 
 ## About
 
@@ -133,140 +133,145 @@ from two more rules; a COUNTIF at the bottom counts the KPIs on target.
 - command: format.numberFormat
   params:
     range: C5:D6
-    format: 0.0" h"
+    code: 0.0" h"
 - command: format.numberFormat
   params:
     range: F5:F6
-    format: 0.0" h"
+    code: 0.0" h"
 - command: format.numberFormat
   params:
     range: C7:D8
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: F7:F8
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: C9:D10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: F9:F10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: C11:D11
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: F11
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: C12:D12
-    format: "0"
+    code: "0"
 - command: format.numberFormat
   params:
     range: F12
-    format: "0"
+    code: "0"
 - command: format.numberFormat
   params:
     range: E5:E12
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: G5:G12
-    format: ▲ 0.0%;▼ 0.0%;0.0%
+    code: ▲ 0.0%;▼ 0.0%;0.0%
 - command: format.numberFormat
   params:
     range: H5:H12
-    format: '"On target";"Off track";"Watch"'
+    code: '"On target";"Off track";"Watch"'
 - command: format.numberFormat
   params:
     range: B15
-    format: 0.0%
+    code: 0.0%
 - command: conditionalFormat.apply
   params:
     range: E5:E12
     rule:
-      type: dataBar
-      color: "#5b8def"
+      kind: dataBar
+      color:
+        rgb: "#5B8DEF"
       min:
-        type: num
+        kind: number
         value: 0
       max:
-        type: num
+        kind: number
         value: 1.25
 - command: conditionalFormat.apply
   params:
     range: G5:G12
     rule:
-      type: expression
+      kind: expression
       formula: =G5>0
       style:
         font:
           color:
-            Rgb: 1475653
+            rgb: "#168445"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: G5:G12
     rule:
-      type: expression
+      kind: expression
       formula: =G5<0
       style:
         font:
           color:
-            Rgb: 12592682
+            rgb: "#C0262A"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: H5:H12
     rule:
-      type: expression
+      kind: expression
       formula: =H5=1
-      preset: greenFill
+      preset: greenFillDarkGreenText
 - command: conditionalFormat.apply
   params:
     range: H5:H12
     rule:
-      type: expression
+      kind: expression
       formula: =H5=0
-      preset: yellowFill
+      preset: yellowFillDarkYellowText
 - command: conditionalFormat.apply
   params:
     range: H5:H12
     rule:
-      type: expression
+      kind: expression
       formula: =H5=-1
       preset: lightRedFillDarkRedText
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#12355b"
+    color:
+      rgb: "#12355B"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.italic
   params:
     range: A2
 - command: format.fillColor
   params:
     range: A4:H4
-    color: "#12355b"
+    color:
+      rgb: "#12355B"
 - command: format.color
   params:
     range: A4:H4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:H4
@@ -282,17 +287,20 @@ from two more rules; a COUNTIF at the bottom counts the KPIs on target.
 - command: format.color
   params:
     range: B5:B12
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.borders
   params:
     range: A5:H12
     preset: insideHorizontal
-    color: "#dbe3ee"
+    color:
+      rgb: "#DBE3EE"
 - command: format.borders
   params:
     range: A12:H12
     preset: bottom
-    color: "#12355b"
+    color:
+      rgb: "#12355B"
     style: medium
 - command: format.bold
   params:
@@ -300,7 +308,8 @@ from two more rules; a COUNTIF at the bottom counts the KPIs on target.
 - command: format.color
   params:
     range: A14:A15
-    color: "#12355b"
+    color:
+      rgb: "#12355B"
 - command: format.bold
   params:
     range: B14:B15
@@ -310,43 +319,44 @@ from two more rules; a COUNTIF at the bottom counts the KPIs on target.
 - command: format.fillColor
   params:
     range: A14:B15
-    color: "#eef3fa"
+    color:
+      rgb: "#EEF3FA"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 150
+    width: 112.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: C:D
-    width: 66
+    width: 49.5
 - command: column.setWidth
   params:
     cols: E:E
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: G:G
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: H:H
-    width: 96
+    width: 72
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:15
-    height: 22
+    height: 16.5
 - command: format.alignMiddle
   params:
     range: A4:H15

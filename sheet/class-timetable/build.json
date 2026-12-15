@@ -12,8 +12,8 @@
   "commands": 75,
   "document": {
     "name": "class-timetable.xlsx",
-    "bytes": 10774,
-    "sha256": "a10cd26865d6c7497e86cfb171ac4bcea92d08e8929d75eb54002c3a6f4dccc9"
+    "bytes": 10777,
+    "sha256": "8b82526d588e0c9b123015c7dc507ced8d1a317c028da9c9f98432750ac57321"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 43
+  "built_ms": 64
 }

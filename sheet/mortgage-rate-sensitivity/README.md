@@ -12,7 +12,7 @@ A two-variable data table of monthly payments for every loan size and interest r
 | Document | [mortgage-rate-sensitivity.xlsx](mortgage-rate-sensitivity.xlsx) (9 KB) |
 | Contents | 1 sheet; used range A1:J12 |
 | Features | `sheet.data.what-if`, `sheet.formulas.functions`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 50 commands in 35 ms |
+| Built by | `kition-sheet`: 50 commands in 65 ms |
 
 ## About
 
@@ -83,109 +83,122 @@ inputs is outlined by an expression rule.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: B4:B6
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B8
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.numberFormat
   params:
     range: B4
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B5
-    format: 0.00%
+    code: 0.00%
 - command: format.numberFormat
   params:
     range: B7:B8
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.bold
   params:
     range: A7:B7
 - command: format.fillColor
   params:
     range: A4:B8
-    color: "#eff6ff"
+    color:
+      rgb: "#EFF6FF"
 - command: format.fillColor
   params:
     range: A7:B7
-    color: "#dbeafe"
+    color:
+      rgb: "#DBEAFE"
 - command: format.borders
   params:
     range: A4:B8
     preset: outside
-    color: "#93c5fd"
+    color:
+      rgb: "#93C5FD"
 - command: cell.mergeCenter
   params:
     range: E3:J3
 - command: format.fillColor
   params:
     range: E3:J4
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: E3:J4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: E3:J4
 - command: format.numberFormat
   params:
     range: E4:J4
-    format: 0.0%
+    code: 0.0%
 - command: format.alignCenter
   params:
     range: E4:J4
 - command: format.fillColor
   params:
     range: D5:D10
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: D5:D10
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: D5:D10
 - command: format.numberFormat
   params:
     range: D5:D10
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: D4
-    format: '"Loan";"Loan"'
+    code: '"Loan";"Loan"'
 - command: format.fillColor
   params:
     range: D4
-    color: "#172554"
+    color:
+      rgb: "#172554"
 - command: format.color
   params:
     range: D4
-    color: "#bfdbfe"
+    color:
+      rgb: "#BFDBFE"
 - command: format.italic
   params:
     range: D4
 - command: format.numberFormat
   params:
     range: E5:J10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.alignCenter
   params:
     range: E5:J10
@@ -193,16 +206,26 @@ inputs is outlined by an expression rule.
   params:
     range: E5:J10
     rule:
-      type: colorScale
-      colors:
-        - "#bbf7d0"
-        - "#fef9c3"
-        - "#fecaca"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#BBF7D0"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#FEF9C3"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#FECACA"
 - command: conditionalFormat.apply
   params:
     range: E5:J10
     rule:
-      type: expression
+      kind: expression
       formula: =E5>$B$8
       style:
         font:
@@ -211,36 +234,37 @@ inputs is outlined by an expression rule.
   params:
     range: E5:J10
     rule:
-      type: expression
+      kind: expression
       formula: =AND(E$4=$B$5,$D5=$B$4)
       style:
         font:
           bold: true
-          underline: Single
+          underline: single
           color:
-            Rgb: 1981066
+            rgb: "#1E3A8A"
         borders:
           left:
-            style: Medium
+            style: medium
             color:
-              Rgb: 1981066
+              rgb: "#1E3A8A"
           right:
-            style: Medium
+            style: medium
             color:
-              Rgb: 1981066
+              rgb: "#1E3A8A"
           top:
-            style: Medium
+            style: medium
             color:
-              Rgb: 1981066
+              rgb: "#1E3A8A"
           bottom:
-            style: Medium
+            style: medium
             color:
-              Rgb: 1981066
+              rgb: "#1E3A8A"
 - command: format.borders
   params:
     range: E5:J10
     preset: inside
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: range.setValues
   params:
     range: D12
@@ -252,35 +276,36 @@ inputs is outlined by an expression rule.
 - command: format.color
   params:
     range: D12
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fontSize
   params:
     range: D12
-    size: 9
+    fontSize: 9
 - command: column.setWidth
   params:
     cols: A:A
-    width: 112
-- command: column.setWidth
-  params:
-    cols: B:B
     width: 84
 - command: column.setWidth
   params:
+    cols: B:B
+    width: 63
+- command: column.setWidth
+  params:
     cols: C:C
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: D:D
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: E:J
-    width: 62
+    width: 46.5
 - command: row.setHeight
   params:
     rows: 5:10
-    height: 22
+    height: 16.5
 - command: format.alignMiddle
   params:
     range: D5:J10

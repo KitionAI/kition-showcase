@@ -12,8 +12,8 @@
   "commands": 36,
   "document": {
     "name": "mortgage-comparison.xlsx",
-    "bytes": 11543,
-    "sha256": "dc5a8a460f4736728c287531727e342fc78b3995b4f92022bb35902d6f19e6b1"
+    "bytes": 11538,
+    "sha256": "4b44e69844074380509d6e5901a19ad94ea4a43bb6381ab60d45414637592b59"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 18
+  "built_ms": 23
 }

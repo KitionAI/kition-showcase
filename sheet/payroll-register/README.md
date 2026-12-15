@@ -12,7 +12,7 @@ A fortnight's payroll for a small bistro, from hours and rates through overtime,
 | Document | [payroll-register.xlsx](payroll-register.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L14 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.format.conditional`, `sheet.view.window` |
-| Built by | `kition-sheet`: 50 commands in 34 ms |
+| Built by | `kition-sheet`: 50 commands in 38 ms |
 
 ## About
 
@@ -152,42 +152,50 @@ payee. Overtime is highlighted, and the net pay column carries data bars.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#78350f"
+    color:
+      rgb: "#78350F"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A3:H3
-    color: "#fffbeb"
+    color:
+      rgb: "#FFFBEB"
 - command: format.color
   params:
     range: A3:H3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: B3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: D3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: F3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: H3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.bold
   params:
     range: A3:H3
@@ -200,28 +208,31 @@ payee. Overtime is highlighted, and the net pay column carries data bars.
 - command: format.numberFormat
   params:
     range: D3
-    format: 0.0"×"
+    code: 0.0"×"
 - command: format.numberFormat
   params:
     range: F3
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: H3
-    format: 0.00%
+    code: 0.00%
 - command: format.borders
   params:
     range: A3:H3
     preset: outside
-    color: "#fcd34d"
+    color:
+      rgb: "#FCD34D"
 - command: format.fillColor
   params:
     range: A5:L5
-    color: "#78350f"
+    color:
+      rgb: "#78350F"
 - command: format.color
   params:
     range: A5:L5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:L5
@@ -231,35 +242,38 @@ payee. Overtime is highlighted, and the net pay column carries data bars.
 - command: format.numberFormat
   params:
     range: C6:C14
-    format: "0.0"
+    code: "0.0"
 - command: format.numberFormat
   params:
     range: D6:D13
-    format: "0.00"
+    code: "0.00"
 - command: format.numberFormat
   params:
     range: E6:G14
-    format: '#,##0.00;;"-"'
+    code: '#,##0.00;;"-"'
 - command: format.numberFormat
   params:
     range: H6:H13
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: I6:L14
-    format: '#,##0.00;;"-"'
+    code: '#,##0.00;;"-"'
 - command: format.color
   params:
     range: C6:D13
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: H6:H13
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B6:B13
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: G6:G14
@@ -269,32 +283,36 @@ payee. Overtime is highlighted, and the net pay column carries data bars.
 - command: format.color
   params:
     range: I6:K13
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: format.borders
   params:
     range: A6:L13
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: F6:F13
     rule:
-      type: expression
+      kind: expression
       formula: =F6>0
       preset: yellowFillDarkYellowText
 - command: conditionalFormat.apply
   params:
     range: L6:L13
     rule:
-      type: dataBar
-      color: "#fbbf24"
+      kind: dataBar
+      color:
+        rgb: "#FBBF24"
 - command: format.bold
   params:
     range: A14:L14
 - command: format.fillColor
   params:
     range: A14:L14
-    color: "#fef3c7"
+    color:
+      rgb: "#FEF3C7"
 - command: format.borders
   params:
     range: A14:L14
@@ -302,27 +320,27 @@ payee. Overtime is highlighted, and the net pay column carries data bars.
 - command: column.setWidth
   params:
     cols: A:A
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: B:B
-    width: 56
+    width: 42
 - command: column.setWidth
   params:
     cols: C:D
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: E:G
-    width: 68
+    width: 51
 - command: column.setWidth
   params:
     cols: H:H
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: I:L
-    width: 72
+    width: 54
 - command: view.freezePanes
   params:
     cell: B6

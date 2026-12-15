@@ -37,45 +37,45 @@ steps:
         - [Profitability index, "=(B15-B8)/-B8", "=(C15-B9)/-B9"]
         - [Payback (years), "=LET(n,COUNTIF(B11:H11,\"<0\"),n-1-INDEX(B11:H11,n)/INDEX(B8:H8,n+1))", "=LET(n,COUNTIF(B12:H12,\"<0\"),n-1-INDEX(B12:H12,n)/INDEX(B9:H9,n+1))"]
         - [Verdict, "=IF(AND(B15>0,B16>$B$4),\"Accept\",\"Reject\")", "=IF(AND(C15>0,C16>$B$4),\"Accept\",\"Reject\")"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#7c2d12" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.numberFormat, params: { range: "B4:B5", format: "0.0%" } }
-  - { command: format.color, params: { range: "B4:B5", color: "#1d4ed8" } }
-  - { command: format.fillColor, params: { range: "A4:B5", color: "#fff7ed" } }
-  - { command: format.borders, params: { range: "A4:B5", preset: outside, color: "#fdba74" } }
-  - { command: format.fillColor, params: { range: "A7:H7", color: "#7c2d12" } }
-  - { command: format.color, params: { range: "A7:H7", color: "#ffffff" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#7C2D12" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.numberFormat, params: { range: "B4:B5", code: "0.0%" } }
+  - { command: format.color, params: { range: "B4:B5", color: { rgb: "#1D4ED8" } } }
+  - { command: format.fillColor, params: { range: "A4:B5", color: { rgb: "#FFF7ED" } } }
+  - { command: format.borders, params: { range: "A4:B5", preset: outside, color: { rgb: "#FDBA74" } } }
+  - { command: format.fillColor, params: { range: "A7:H7", color: { rgb: "#7C2D12" } } }
+  - { command: format.color, params: { range: "A7:H7", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A7:H7" } }
   - { command: format.alignRight, params: { range: "B7:H7" } }
   - { command: format.bold, params: { range: "A10" } }
-  - { command: format.color, params: { range: "A10", color: "#7c2d12" } }
-  - { command: format.borders, params: { range: "A10:H10", preset: bottom, color: "#fdba74" } }
-  - { command: format.numberFormat, params: { range: "B8:H12", format: "#,##0;[Red](#,##0)" } }
-  - { command: format.color, params: { range: "B8:H9", color: "#1d4ed8" } }
+  - { command: format.color, params: { range: A10, color: { rgb: "#7C2D12" } } }
+  - { command: format.borders, params: { range: "A10:H10", preset: bottom, color: { rgb: "#FDBA74" } } }
+  - { command: format.numberFormat, params: { range: "B8:H12", code: "#,##0;[Red](#,##0)" } }
+  - { command: format.color, params: { range: "B8:H9", color: { rgb: "#1D4ED8" } } }
   - { command: format.increaseIndent, params: { range: "A11:A12" } }
-  - { command: format.fillColor, params: { range: "A14:C14", color: "#7c2d12" } }
-  - { command: format.color, params: { range: "A14:C14", color: "#ffffff" } }
+  - { command: format.fillColor, params: { range: "A14:C14", color: { rgb: "#7C2D12" } } }
+  - { command: format.color, params: { range: "A14:C14", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A14:C14" } }
   - { command: format.alignRight, params: { range: "B14:C14" } }
-  - { command: format.numberFormat, params: { range: "B15:C15", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "B16:C17", format: "0.00%" } }
-  - { command: format.numberFormat, params: { range: "B18:C18", format: "0.000" } }
-  - { command: format.numberFormat, params: { range: "B19:C19", format: "0.0 \"yrs\"" } }
-  - { command: format.borders, params: { range: "A15:C19", preset: insideHorizontal, color: "#e5e7eb" } }
+  - { command: format.numberFormat, params: { range: "B15:C15", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "B16:C17", code: "0.00%" } }
+  - { command: format.numberFormat, params: { range: "B18:C18", code: "0.000" } }
+  - { command: format.numberFormat, params: { range: "B19:C19", code: "0.0 \"yrs\"" } }
+  - { command: format.borders, params: { range: "A15:C19", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
   - { command: format.bold, params: { range: "A20:C20" } }
   - { command: format.alignRight, params: { range: "B20:C20" } }
   - { command: format.borders, params: { range: "A20:C20", preset: topDoubleBottom } }
-  - { command: conditionalFormat.apply, params: { range: "B20:C20", rule: { type: expression, formula: "=B20=\"Accept\"", preset: greenFillDarkGreenText } } }
-  - { command: conditionalFormat.apply, params: { range: "B15:C15", rule: { type: expression, formula: "=B15=MAX($B$15:$C$15)", style: { font: { bold: true } } } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 140 } }
-  - { command: column.setWidth, params: { cols: "B:H", width: 76 } }
-  - { command: column.setWidth, params: { cols: "B:C", width: 92 } }
-  - { command: chart.insert, params: { range: "A7:H9", type: column, subtype: clustered }, as: chart }
+  - { command: conditionalFormat.apply, params: { range: "B20:C20", rule: { kind: expression, formula: "=B20=\"Accept\"", preset: greenFillDarkGreenText } } }
+  - { command: conditionalFormat.apply, params: { range: "B15:C15", rule: { kind: expression, formula: "=B15=MAX($B$15:$C$15)", style: { font: { bold: true } } } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 105 } }
+  - { command: column.setWidth, params: { cols: "B:H", width: 57 } }
+  - { command: column.setWidth, params: { cols: "B:C", width: 69 } }
+  - { command: chart.insert, params: { range: "A7:H9", kind: column, subtype: clustered }, as: chart }
   - { command: chart.set, params: { title: Yearly cash flow, legend: bottom, at: E14, width: 380, height: 230 } }
-  - { command: chart.formatSelection, params: { series: 0, color: "#c2410c" } }
-  - { command: chart.formatSelection, params: { series: 1, color: "#facc15" } }
+  - { command: chart.formatSelection, params: { series: 0, color: { rgb: "#C2410C" } } }
+  - { command: chart.formatSelection, params: { series: 1, color: { rgb: "#FACC15" } } }
   - { command: sheet.read, params: { range: "B15:C20" }, as: measures }
 expected:
   - actual: results

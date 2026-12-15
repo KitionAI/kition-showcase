@@ -12,7 +12,7 @@ A quarter's deal log rolled up by region and product with SUMIFS, COUNTIFS, AVER
 | Document | [sumifs-regional-sales.xlsx](sumifs-regional-sales.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:M28 |
 | Features | `sheet.formulas.functions`, `sheet.tables.design`, `sheet.charts.design`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 46 commands in 19 ms |
+| Built by | `kition-sheet`: 46 commands in 24 ms |
 
 ## About
 
@@ -201,11 +201,11 @@ from `">="&DATE(2027,3,1)`.
 - command: format.numberFormat
   params:
     range: A5:A28
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: F5:F28
-    format: "#,##0"
+    code: "#,##0"
 - command: range.setValues
   params:
     range: H4
@@ -277,34 +277,40 @@ from `">="&DATE(2027,3,1)`.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: H4:L4
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.fillColor
   params:
     range: H12:M12
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: H4:L4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     range: H12:M12
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: H4:L4
@@ -326,19 +332,25 @@ from `">="&DATE(2027,3,1)`.
 - command: format.numberFormat
   params:
     range: I5:L9
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: K13:M16
-    format: "#,##0"
+    code: "#,##0"
 - command: conditionalFormat.apply
   params:
     range: I5:K8
     rule:
-      type: colorScale
-      colors:
-        - "#ffffff"
-        - "#93c5fd"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#FFFFFF"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#93C5FD"
 - command: format.bold
   params:
     range: H9:L9
@@ -353,59 +365,63 @@ from `">="&DATE(2027,3,1)`.
   params:
     range: H5:L8
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: H13:M16
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: H16:M16
     preset: bottom
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: conditionalFormat.apply
   params:
     range: K13:K16
     rule:
-      type: dataBar
-      color: "#93c5fd"
+      kind: dataBar
+      color:
+        rgb: "#93C5FD"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 60
+    width: 45
 - command: column.setWidth
   params:
     cols: B:B
-    width: 62
+    width: 46.5
 - command: column.setWidth
   params:
     cols: C:C
-    width: 86
+    width: 64.5
 - command: column.setWidth
   params:
     cols: D:D
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: E:F
-    width: 62
+    width: 46.5
 - command: column.setWidth
   params:
     cols: G:G
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: H:H
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: I:M
-    width: 64
+    width: 48
 - command: chart.insert
   params:
     range: H4:K8
-    type: column
+    kind: column
     subtype: stacked
   as: chart
 - command: chart.set
@@ -418,15 +434,18 @@ from `">="&DATE(2027,3,1)`.
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#bfdbfe"
+    color:
+      rgb: "#BFDBFE"
 - command: chart.formatSelection
   params:
     series: 1
-    color: "#3b82f6"
+    color:
+      rgb: "#3B82F6"
 - command: chart.formatSelection
   params:
     series: 2
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: sheet.read
   params:
     range: I5:L9

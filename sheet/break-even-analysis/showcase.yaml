@@ -40,44 +40,44 @@ steps:
         - ["'1,200", "=A18*$B$4", "=D18+E18", "=$B$6", "=A18*$B$5", "=B18-C18"]
         - ["'1,400", "=A19*$B$4", "=D19+E19", "=$B$6", "=A19*$B$5", "=B19-C19"]
         - ["'1,600", "=A20*$B$4", "=D20+E20", "=$B$6", "=A20*$B$5", "=B20-C20"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#0c4a6e" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.color, params: { range: "B4:B7", color: "#1d4ed8" } }
-  - { command: format.fillColor, params: { range: "A4:B7", color: "#f0f9ff" } }
-  - { command: format.borders, params: { range: "A4:B7", preset: outside, color: "#7dd3fc" } }
-  - { command: format.numberFormat, params: { range: "B4:B5", format: "$$#,##0.00" } }
-  - { command: format.numberFormat, params: { range: "B6", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "B7", format: "#,##0" } }
-  - { command: format.fillColor, params: { range: "D4:E9", color: "#0c4a6e" } }
-  - { command: format.color, params: { range: "D4:E9", color: "#ffffff" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#0C4A6E" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.color, params: { range: "B4:B7", color: { rgb: "#1D4ED8" } } }
+  - { command: format.fillColor, params: { range: "A4:B7", color: { rgb: "#F0F9FF" } } }
+  - { command: format.borders, params: { range: "A4:B7", preset: outside, color: { rgb: "#7DD3FC" } } }
+  - { command: format.numberFormat, params: { range: "B4:B5", code: "$$#,##0.00" } }
+  - { command: format.numberFormat, params: { range: B6, code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: B7, code: "#,##0" } }
+  - { command: format.fillColor, params: { range: "D4:E9", color: { rgb: "#0C4A6E" } } }
+  - { command: format.color, params: { range: "D4:E9", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "E4:E9" } }
-  - { command: format.numberFormat, params: { range: "E4", format: "$$#,##0.00" } }
-  - { command: format.numberFormat, params: { range: "E5", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "E6", format: "#,##0.0" } }
-  - { command: format.numberFormat, params: { range: "E7", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "E8", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "E9", format: "$$#,##0" } }
-  - { command: format.fillColor, params: { range: "D6:E6", color: "#0369a1" } }
-  - { command: format.fontSize, params: { range: "D6:E6", size: 13 } }
+  - { command: format.numberFormat, params: { range: E4, code: "$$#,##0.00" } }
+  - { command: format.numberFormat, params: { range: E5, code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: E6, code: "#,##0.0" } }
+  - { command: format.numberFormat, params: { range: E7, code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: E8, code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: E9, code: "$$#,##0" } }
+  - { command: format.fillColor, params: { range: "D6:E6", color: { rgb: "#0369A1" } } }
+  - { command: format.fontSize, params: { range: "D6:E6", fontSize: 13 } }
   - { command: format.bold, params: { range: "A11:F11" } }
-  - { command: format.fillColor, params: { range: "A11:F11", color: "#e0f2fe" } }
-  - { command: format.color, params: { range: "A11:F11", color: "#0c4a6e" } }
-  - { command: format.borders, params: { range: "A11:F11", preset: bottom, style: medium, color: "#0c4a6e" } }
+  - { command: format.fillColor, params: { range: "A11:F11", color: { rgb: "#E0F2FE" } } }
+  - { command: format.color, params: { range: "A11:F11", color: { rgb: "#0C4A6E" } } }
+  - { command: format.borders, params: { range: "A11:F11", preset: bottom, style: medium, color: { rgb: "#0C4A6E" } } }
   - { command: format.alignRight, params: { range: "A11:F11" } }
   - { command: format.alignRight, params: { range: "A12:A20" } }
-  - { command: format.numberFormat, params: { range: "B12:F20", format: "#,##0;[Red](#,##0)" } }
-  - { command: format.borders, params: { range: "A12:F20", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: conditionalFormat.apply, params: { range: "A12:F20", rule: { type: expression, formula: "=AND($F12>=0,$F11<0)", style: { font: { bold: true }, fill: { fg: { Rgb: 16707722 }, pattern: Solid } } } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 130 } }
-  - { command: column.setWidth, params: { cols: "B:C", width: 76 } }
-  - { command: column.setWidth, params: { cols: "D:D", width: 132 } }
-  - { command: column.setWidth, params: { cols: "E:F", width: 80 } }
-  - { command: chart.insert, params: { range: "A11:C20", type: line }, as: chart }
+  - { command: format.numberFormat, params: { range: "B12:F20", code: "#,##0;[Red](#,##0)" } }
+  - { command: format.borders, params: { range: "A12:F20", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: conditionalFormat.apply, params: { range: "A12:F20", rule: { kind: expression, formula: "=AND($F12>=0,$F11<0)", style: { font: { bold: true }, fill: { color: { rgb: "#FEF08A" } } } } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 97.5 } }
+  - { command: column.setWidth, params: { cols: "B:C", width: 57 } }
+  - { command: column.setWidth, params: { cols: "D:D", width: 99 } }
+  - { command: column.setWidth, params: { cols: "E:F", width: 60 } }
+  - { command: chart.insert, params: { range: "A11:C20", kind: line }, as: chart }
   - { command: chart.set, params: { title: Revenue meets cost, legend: bottom, xTitle: Units sold per month, at: H4, width: 440, height: 320 } }
-  - { command: chart.formatSelection, params: { series: 0, color: "#0284c7" } }
-  - { command: chart.formatSelection, params: { series: 1, color: "#f97316" } }
+  - { command: chart.formatSelection, params: { series: 0, color: { rgb: "#0284C7" } } }
+  - { command: chart.formatSelection, params: { series: 1, color: { rgb: "#F97316" } } }
   - { command: sheet.read, params: { range: "E4:E9" }, as: results }
   - { command: sheet.read, params: { range: "A16:F16" }, as: row800 }
   - { command: sheet.read, params: { range: "B20:F20" }, as: row1600 }

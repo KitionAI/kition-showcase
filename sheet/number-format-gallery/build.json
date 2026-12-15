@@ -13,7 +13,7 @@
   "document": {
     "name": "number-format-gallery.xlsx",
     "bytes": 10751,
-    "sha256": "7adaaa9481ccd4967c8fcc3054231fa5a1e3b6522509af15784eee904e967166"
+    "sha256": "95363810e529f38f94eceff2cef561f37f836a226aa4535b5e13237ed219affd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 263
+  "built_ms": 144
 }

@@ -12,7 +12,7 @@ A waterfall chart that walks operating profit from last year to this year throug
 | Document | [profit-bridge-waterfall.xlsx](profit-bridge-waterfall.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:B16 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 34 commands in 15 ms |
+| Built by | `kition-sheet`: 34 commands in 21 ms |
 
 ## About
 
@@ -75,29 +75,33 @@ formats with gains in green and losses in red, and the waterfall chart draws the
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#0f3d3e"
+    color:
+      rgb: "#0F3D3E"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:B4
-    color: "#0f3d3e"
+    color:
+      rgb: "#0F3D3E"
 - command: format.color
   params:
     range: A4:B4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:B4
@@ -107,35 +111,35 @@ formats with gains in green and losses in red, and the waterfall chart draws the
 - command: format.numberFormat
   params:
     range: B5:B15
-    format: "#,##0;(#,##0)"
+    code: "#,##0;(#,##0)"
 - command: format.numberFormat
   params:
     range: B6:B12
-    format: +#,##0;(#,##0)
+    code: +#,##0;(#,##0)
 - command: format.numberFormat
   params:
     range: B16
-    format: +0.0%;-0.0%
+    code: +0.0%;-0.0%
 - command: conditionalFormat.apply
   params:
     range: B6:B12
     rule:
-      type: expression
+      kind: expression
       formula: =B6>0
       style:
         font:
           color:
-            Rgb: 1477711
+            rgb: "#168C4F"
 - command: conditionalFormat.apply
   params:
     range: B6:B12
     rule:
-      type: expression
+      kind: expression
       formula: =B6<0
       style:
         font:
           color:
-            Rgb: 12592682
+            rgb: "#C0262A"
 - command: format.bold
   params:
     range: A5:B5
@@ -145,11 +149,13 @@ formats with gains in green and losses in red, and the waterfall chart draws the
 - command: format.fillColor
   params:
     range: A5:B5
-    color: "#e6f0ef"
+    color:
+      rgb: "#E6F0EF"
 - command: format.fillColor
   params:
     range: A13:B13
-    color: "#e6f0ef"
+    color:
+      rgb: "#E6F0EF"
 - command: format.increaseIndent
   params:
     range: A6:A12
@@ -157,38 +163,40 @@ formats with gains in green and losses in red, and the waterfall chart draws the
   params:
     range: A13:B13
     preset: topDoubleBottom
-    color: "#0f3d3e"
+    color:
+      rgb: "#0F3D3E"
 - command: format.color
   params:
     range: A15:A16
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: B15:B16
 - command: column.setWidth
   params:
     cols: A:A
-    width: 120
+    width: 90
 - command: column.setWidth
   params:
     cols: B:B
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: C:C
-    width: 20
+    width: 15
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:13
-    height: 21
+    height: 15.75
 - command: chart.insert
   params:
     range: A4:B13
-    type: waterfall
+    kind: waterfall
     totals:
       - 0
       - 8

@@ -12,7 +12,7 @@ A five-year car loan paid off month by month, with PMT, IPMT and PPMT splitting 
 | Document | [loan-amortization.xlsx](loan-amortization.xlsx) (29 KB) |
 | Contents | 1 sheet; used range A1:H69 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design`, `sheet.view.window` |
-| Built by | `kition-sheet`: 45 commands in 115 ms |
+| Built by | `kition-sheet`: 45 commands in 92 ms |
 
 ## About
 
@@ -103,30 +103,35 @@ interest share shrinking as the balance falls.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:B7
-    color: "#eef3f9"
+    color:
+      rgb: "#EEF3F9"
 - command: format.fillColor
   params:
     range: D4:E7
-    color: "#fdf6e7"
+    color:
+      rgb: "#FDF6E7"
 - command: format.color
   params:
     range: B4:B7
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.bold
   params:
     range: E4:E7
@@ -134,38 +139,42 @@ interest share shrinking as the balance falls.
   params:
     range: A4:B7
     preset: outside
-    color: "#b6c6dc"
+    color:
+      rgb: "#B6C6DC"
 - command: format.borders
   params:
     range: D4:E7
     preset: outside
-    color: "#e5cf9c"
+    color:
+      rgb: "#E5CF9C"
 - command: format.accounting
   params:
     range: B4
 - command: format.numberFormat
   params:
     range: B5
-    format: 0.00%
+    code: 0.00%
 - command: format.numberFormat
   params:
     range: B7
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.accounting
   params:
     range: E4:E6
 - command: format.numberFormat
   params:
     range: E7
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.fillColor
   params:
     range: A9:H9
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: format.color
   params:
     range: A9:H9
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A9:H9
@@ -181,61 +190,61 @@ interest share shrinking as the balance falls.
 - command: row.setHeight
   params:
     rows: 9:9
-    height: 30
+    height: 22.5
 - command: format.alignCenter
   params:
     range: A10:A69
 - command: format.numberFormat
   params:
     range: B10:B69
-    format: mmm yyyy
+    code: mmm yyyy
 - command: format.numberFormat
   params:
     range: C10:H69
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.borders
   params:
     range: A10:H69
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: A10:H69
     rule:
-      type: expression
+      kind: expression
       formula: =MOD($A10,12)=0
       style:
         fill:
-          fg:
-            Rgb: 15660025
-          pattern: Solid
+          color:
+            rgb: "#EEF3F9"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: B:B
-    width: 88
+    width: 66
 - command: column.setWidth
   params:
     cols: C:C
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: D:D
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: E:H
-    width: 80
+    width: 60
 - command: view.freezePanes
   params:
     cell: A10
 - command: chart.insert
   params:
     range: E9:F69
-    type: area
+    kind: area
     subtype: stacked
   as: chart
 - command: chart.set
@@ -248,11 +257,13 @@ interest share shrinking as the balance falls.
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#e8a33d"
+    color:
+      rgb: "#E8A33D"
 - command: chart.formatSelection
   params:
     series: 1
-    color: "#1f3a5f"
+    color:
+      rgb: "#1F3A5F"
 - command: sheet.read
   params:
     range: E4:E6

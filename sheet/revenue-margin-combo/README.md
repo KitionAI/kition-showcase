@@ -12,7 +12,7 @@ Monthly revenue and gross profit as columns with gross margin as a line on a sec
 | Document | [revenue-margin-combo.xlsx](revenue-margin-combo.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:D17 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 29 commands in 15 ms |
+| Built by | `kition-sheet`: 29 commands in 21 ms |
 
 ## About
 
@@ -107,29 +107,33 @@ the line follows the table; the year's totals sit under it.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:D4
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: format.color
   params:
     range: A4:D4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:D4
@@ -139,35 +143,41 @@ the line follows the table; the year's totals sit under it.
 - command: format.numberFormat
   params:
     range: B5:C17
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: D5:D17
-    format: 0.0%
+    code: 0.0%
 - command: format.fillColor
   params:
     range: A6:D6
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.fillColor
   params:
     range: A8:D8
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.fillColor
   params:
     range: A10:D10
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.fillColor
   params:
     range: A12:D12
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.fillColor
   params:
     range: A14:D14
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.fillColor
   params:
     range: A16:D16
-    color: "#f1f5fb"
+    color:
+      rgb: "#F1F5FB"
 - command: format.bold
   params:
     range: A17:D17
@@ -175,49 +185,55 @@ the line follows the table; the year's totals sit under it.
   params:
     range: A17:D17
     preset: topDoubleBottom
-    color: "#1e3a8a"
+    color:
+      rgb: "#1E3A8A"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 56
+    width: 42
 - command: column.setWidth
   params:
     cols: B:D
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: E:E
-    width: 20
+    width: 15
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: chart.insert
   params:
     range: A4:D16
-    type: column
+    kind: column
     at: F4
     width: 560
     height: 300
   as: chart
 - command: drawing.chart
   params:
-    id: "1"
+    ids:
+      - "1"
     title: Revenue, gross profit and margin
     legend: bottom
-    yAxis:
-      min: 0
-      max: 400
-      major: 100
+    axes:
+      - id: 2
+        min: 0
+        max: 400
+        major: 100
     seriesFormat:
       - index: 0
-        color: "#1e3a8a"
+        color:
+          rgb: "#1E3A8A"
       - index: 1
-        color: "#60a5fa"
+        color:
+          rgb: "#60A5FA"
       - index: 2
         kind: line
         secondary: true
-        color: "#f59e0b"
+        color:
+          rgb: "#F59E0B"
         lineWidth: 2.5
         marker: circle
 - command: drawing.describe

@@ -12,8 +12,8 @@
   "commands": 41,
   "document": {
     "name": "regional-sales-heat-map.xlsx",
-    "bytes": 13197,
-    "sha256": "2d556c4eae662c6bd6d6607eac6ece1252dcf5dcf3b2654ad79e31093d37f425"
+    "bytes": 13169,
+    "sha256": "8117a1caca41476e7aaf11f42002c9ff486f29f966f52ba8f408cb9fea8f5b3d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 26
+  "built_ms": 58
 }

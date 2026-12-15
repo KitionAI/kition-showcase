@@ -12,7 +12,7 @@ A bakery's year of cash in and cash out, month by month, with running balances, 
 | Document | [cash-flow-forecast.xlsx](cash-flow-forecast.xlsx) (15 KB) |
 | Contents | 1 sheet; used range A1:N25 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.format.conditional`, `sheet.view.window` |
-| Built by | `kition-sheet`: 48 commands in 77 ms |
+| Built by | `kition-sheet`: 48 commands in 90 ms |
 
 ## About
 
@@ -274,26 +274,30 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:N4
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A4:N4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:N4
@@ -303,23 +307,27 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: format.numberFormat
   params:
     range: B5:N20
-    format: "#,##0;[Red]-#,##0"
+    code: "#,##0;[Red]-#,##0"
 - command: format.color
   params:
     range: B5
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B7:M8
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B11:M12
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B14:M17
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.italic
   params:
     range: A5:N5
@@ -332,11 +340,13 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: format.color
   params:
     range: A6
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A10
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.increaseIndent
   params:
     range: A7:A8
@@ -353,16 +363,19 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
   params:
     range: A9:N9
     preset: top
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: format.borders
   params:
     range: A18:N18
     preset: top
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: format.fillColor
   params:
     range: A19:N19
-    color: "#fef3c7"
+    color:
+      rgb: "#FEF3C7"
 - command: format.bold
   params:
     range: A19:N20
@@ -373,48 +386,64 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: format.fillColor
   params:
     range: N4:N20
-    color: "#f3f4f6"
+    color:
+      rgb: "#F3F4F6"
 - command: format.fillColor
   params:
     range: N4
-    color: "#57200b"
+    color:
+      rgb: "#57200B"
 - command: format.fillColor
   params:
     range: N19
-    color: "#fde68a"
+    color:
+      rgb: "#FDE68A"
 - command: conditionalFormat.apply
   params:
     range: B19:M19
     rule:
-      type: colorScale
-      colors:
-        - "#f87171"
-        - "#fef3c7"
-        - "#4ade80"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#F87171"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#FEF3C7"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#4ADE80"
 - command: conditionalFormat.apply
   params:
     range: B20:M20
     rule:
-      type: expression
+      kind: expression
       formula: =B20<$B$22
       preset: lightRedFillDarkRedText
 - command: format.numberFormat
   params:
     range: B22:B24
-    format: "#,##0"
+    code: "#,##0"
 - command: format.color
   params:
     range: B22
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A22:B25
-    color: "#fff7ed"
+    color:
+      rgb: "#FFF7ED"
 - command: format.borders
   params:
     range: A22:B25
     preset: outside
-    color: "#fdba74"
+    color:
+      rgb: "#FDBA74"
 - command: format.alignRight
   params:
     range: B22:B25
@@ -424,15 +453,15 @@ find the lowest balance and its month with MIN, MATCH and INDEX.
 - command: column.setWidth
   params:
     cols: A:A
-    width: 150
+    width: 112.5
 - command: column.setWidth
   params:
     cols: B:M
-    width: 54
+    width: 40.5
 - command: column.setWidth
   params:
     cols: N:N
-    width: 62
+    width: 46.5
 - command: view.freezePanes
   params:
     cell: B5

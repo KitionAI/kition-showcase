@@ -12,8 +12,8 @@
   "commands": 50,
   "document": {
     "name": "weekly-meal-planner.xlsx",
-    "bytes": 10278,
-    "sha256": "0992a280e4a146581b98cb43e50b7cda2a1a9d6240460a206e826cfccf297aec"
+    "bytes": 10294,
+    "sha256": "105a3185cfc3339eaf03fbb4c4ddcd38e71c634ec72e3dc440e927eb202cf83a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 40
+  "built_ms": 31
 }

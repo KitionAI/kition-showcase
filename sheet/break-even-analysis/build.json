@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "break-even-analysis.xlsx",
-    "bytes": 12229,
-    "sha256": "162a32e2322a3234509a9e1871469e05398834c95ce7675d7aa9eb99f98fa533"
+    "bytes": 12233,
+    "sha256": "5d9b09de6bbfcf9a84323b6f8f5ff2fb6a949c9612b909c2988dc1ff410eee04"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 70
+  "built_ms": 105
 }

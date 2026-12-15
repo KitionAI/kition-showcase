@@ -12,7 +12,7 @@ A conference trip's receipts in two currencies, converted, split into company-pa
 | Document | [travel-expense-report.xlsx](travel-expense-report.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L16 |
 | Features | `sheet.formulas.functions`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 56 commands in 29 ms |
+| Built by | `kition-sheet`: 56 commands in 26 ms |
 
 ## About
 
@@ -174,34 +174,37 @@ where an approver looks first.
 - command: data.validation
   params:
     range: B6:B13
-    type: list
-    formula1: =$K$6:$K$11
+    kind: list
+    value: =$K$6:$K$11
     dropdown: true
 - command: data.validation
   params:
     range: D6:D13
-    type: list
-    formula1: Company card,Personal
+    kind: list
+    value: Company card,Personal
     dropdown: true
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: format.color
   params:
     range: A2:A3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: D2:D3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: B2:B3
@@ -212,19 +215,23 @@ where an approver looks first.
   params:
     range: A3:I3
     preset: bottom
-    color: "#bfdbfe"
+    color:
+      rgb: "#BFDBFE"
 - command: format.fillColor
   params:
     range: A5:I5
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: format.fillColor
   params:
     range: K5:L5
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: format.color
   params:
     range: A5:L5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:L5
@@ -240,51 +247,53 @@ where an approver looks first.
 - command: format.numberFormat
   params:
     range: A6:A13
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: E6:E13
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.alignCenter
   params:
     range: F6:F13
 - command: format.numberFormat
   params:
     range: G6:G13
-    format: "0.0000"
+    code: "0.0000"
 - command: format.color
   params:
     range: G6:G13
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.numberFormat
   params:
     range: H6:I16
-    format: '#,##0.00;(#,##0.00);"-"'
+    code: '#,##0.00;(#,##0.00);"-"'
 - command: format.numberFormat
   params:
     range: L6:L12
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: conditionalFormat.apply
   params:
     range: A6:I13
     rule:
-      type: expression
+      kind: expression
       formula: =$D6="Personal"
       style:
         fill:
-          fg:
-            Rgb: 14674942
-          pattern: Solid
+          color:
+            rgb: "#DFEBFE"
 - command: format.borders
   params:
     range: A6:I13
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A13:I13
     preset: bottom
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: format.bold
   params:
     range: G14:I14
@@ -294,14 +303,16 @@ where an approver looks first.
 - command: format.color
   params:
     range: H15
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: H16:I16
 - command: format.fillColor
   params:
     range: H16:I16
-    color: "#fde68a"
+    color:
+      rgb: "#FDE68A"
 - command: format.borders
   params:
     range: H16:I16
@@ -313,62 +324,65 @@ where an approver looks first.
   params:
     range: K12:L12
     preset: top
-    color: "#1e40af"
+    color:
+      rgb: "#1E40AF"
 - command: format.borders
   params:
     range: K6:L11
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: L6:L11
     rule:
-      type: dataBar
-      color: "#93c5fd"
+      kind: dataBar
+      color:
+        rgb: "#93C5FD"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 78
+    width: 58.5
 - command: column.setWidth
   params:
     cols: C:C
-    width: 176
+    width: 132
 - command: column.setWidth
   params:
     cols: D:D
-    width: 82
+    width: 61.5
 - command: column.setWidth
   params:
     cols: E:E
-    width: 66
+    width: 49.5
 - command: column.setWidth
   params:
     cols: F:G
-    width: 56
+    width: 42
 - command: column.setWidth
   params:
     cols: H:H
-    width: 100
+    width: 75
 - command: column.setWidth
   params:
     cols: I:I
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: J:J
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: K:K
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: L:L
-    width: 74
+    width: 55.5
 - command: view.freezePanes
   params:
     cell: A6

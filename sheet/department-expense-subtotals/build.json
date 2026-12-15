@@ -12,8 +12,8 @@
   "commands": 32,
   "document": {
     "name": "department-expense-subtotals.xlsx",
-    "bytes": 9425,
-    "sha256": "3393cf39398b421f15e47604eb96d7772449c6089c598668cd041c6c08d927be"
+    "bytes": 9424,
+    "sha256": "75a858add2d04d95881b29e4af0dc5ba6e8b81b421fc3078932d3330bc66adad"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 21
+  "built_ms": 25
 }

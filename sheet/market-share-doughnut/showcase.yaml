@@ -25,40 +25,40 @@ steps:
         - [Northbean, "=C8/$C$10", 195000, 0.142, "=(B8-D8)*100"]
         - [Other brands, "=C9/$C$10", 214000, 0.179, "=(B9-D9)*100"]
         - [Total, "=SUM(B5:B9)", "=SUM(C5:C9)", "=SUM(D5:D9)", null]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#1f2a37" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#1F2A37" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:E4", color: "#1f2a37" } }
-  - { command: format.color, params: { range: "A4:E4", color: "#ffffff" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:E4", color: { rgb: "#1F2A37" } } }
+  - { command: format.color, params: { range: "A4:E4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:E4" } }
   - { command: format.wrapText, params: { range: "A4:E4" } }
   - { command: format.alignRight, params: { range: "B4:E4" } }
   - { command: format.alignMiddle, params: { range: "A4:E10" } }
-  - { command: format.numberFormat, params: { range: "C5:C10", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "B5:B10", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "D5:D10", format: "0.0%" } }
-  - { command: format.numberFormat, params: { range: "E5:E9", format: "+0.0\" pts\";-0.0\" pts\";0.0\" pts\"" } }
-  - { command: conditionalFormat.apply, params: { range: "E5:E9", rule: { type: expression, formula: "=E5>0", preset: greenFill } } }
-  - { command: conditionalFormat.apply, params: { range: "E5:E9", rule: { type: expression, formula: "=E5<0", preset: lightRedFillDarkRedText } } }
-  - { command: format.fillColor, params: { range: "A5", color: "#156082" } }
-  - { command: format.fillColor, params: { range: "A6", color: "#e97132" } }
-  - { command: format.fillColor, params: { range: "A7", color: "#196b24" } }
-  - { command: format.fillColor, params: { range: "A8", color: "#0f9ed5" } }
-  - { command: format.fillColor, params: { range: "A9", color: "#a02b93" } }
-  - { command: format.color, params: { range: "A5:A9", color: "#ffffff" } }
+  - { command: format.numberFormat, params: { range: "C5:C10", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "B5:B10", code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: "D5:D10", code: "0.0%" } }
+  - { command: format.numberFormat, params: { range: "E5:E9", code: "+0.0\" pts\";-0.0\" pts\";0.0\" pts\"" } }
+  - { command: conditionalFormat.apply, params: { range: "E5:E9", rule: { kind: expression, formula: "=E5>0", preset: greenFillDarkGreenText } } }
+  - { command: conditionalFormat.apply, params: { range: "E5:E9", rule: { kind: expression, formula: "=E5<0", preset: lightRedFillDarkRedText } } }
+  - { command: format.fillColor, params: { range: A5, color: { rgb: "#156082" } } }
+  - { command: format.fillColor, params: { range: A6, color: { rgb: "#E97132" } } }
+  - { command: format.fillColor, params: { range: A7, color: { rgb: "#196B24" } } }
+  - { command: format.fillColor, params: { range: A8, color: { rgb: "#0F9ED5" } } }
+  - { command: format.fillColor, params: { range: A9, color: { rgb: "#A02B93" } } }
+  - { command: format.color, params: { range: "A5:A9", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A5:A9" } }
-  - { command: format.borders, params: { range: "A5:E9", preset: insideHorizontal, color: "#ffffff" } }
+  - { command: format.borders, params: { range: "A5:E9", preset: insideHorizontal, color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A10:E10" } }
-  - { command: format.borders, params: { range: "A10:E10", preset: topDoubleBottom, color: "#1f2a37" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 104 } }
-  - { command: column.setWidth, params: { cols: "B:E", width: 74 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 20 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "4:4", height: 32 } }
-  - { command: row.setHeight, params: { rows: "5:10", height: 22 } }
-  - { command: chart.insert, params: { range: "A4:B9", type: doughnut, at: G1, width: 400, height: 300 }, as: chart }
+  - { command: format.borders, params: { range: "A10:E10", preset: topDoubleBottom, color: { rgb: "#1F2A37" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 78 } }
+  - { command: column.setWidth, params: { cols: "B:E", width: 55.5 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 15 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "4:4", height: 24 } }
+  - { command: row.setHeight, params: { rows: "5:10", height: 16.5 } }
+  - { command: chart.insert, params: { range: "A4:B9", kind: doughnut, at: G1, width: 400, height: 300 }, as: chart }
   - { command: chart.set, params: { title: Share of units, legend: right, dataLabels: true } }
   - { command: drawing.describe, params: {}, as: drawing }
   - { command: sheet.read, params: { range: "B5:B10" }, as: shares }
@@ -67,7 +67,7 @@ expected:
   - actual: results
     values:
       drawing.objects.0.chart.kind: doughnut
-      drawing.objects.0.chart.dataLabels: true
+      drawing.objects.0.chart.labels.value: true
       drawing.objects.0.chart.series.0.name: Share
       drawing.objects.0.chart.series.0.values: { count: 5 }
       shares.values.0.0: { approx: 0.285324, tol: 0.00001 }

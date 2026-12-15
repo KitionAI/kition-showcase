@@ -12,8 +12,8 @@
   "commands": 43,
   "document": {
     "name": "swim-club-attendance.xlsx",
-    "bytes": 20471,
-    "sha256": "65d0208dc3f491f1dd3999c318e80cad940759f01c943b8b42b0e7f8720e67f0"
+    "bytes": 20459,
+    "sha256": "873be9a23652f531f605c6eb0a13da19ab806bde27d153b2577b16ecbb469034"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 176
+  "built_ms": 40
 }

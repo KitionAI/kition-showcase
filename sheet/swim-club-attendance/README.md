@@ -12,7 +12,7 @@ Twelve training sessions for 24 swimmers, with frozen names and dates, letter co
 | Document | [swim-club-attendance.xlsx](swim-club-attendance.xlsx) (20 KB) |
 | Contents | 1 sheet; used range A1:Q30 |
 | Features | `sheet.view.window`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 43 commands in 176 ms |
+| Built by | `kition-sheet`: 43 commands in 40 ms |
 
 ## About
 
@@ -512,208 +512,220 @@ session under a colour scale.
 - command: data.validation
   params:
     range: C6:N29
-    type: list
-    formula1: P,L,A,E
+    kind: list
+    value: P,L,A,E
     errorStyle: stop
     errorMessage: Use P, L, A or E.
 - command: conditionalFormat.apply
   params:
     range: C6:N29
     rule:
-      type: expression
+      kind: expression
       formula: =C6="P"
       style:
         fill:
-          fg:
-            Rgb: 14482663
-          pattern: Solid
+          color:
+            rgb: "#DCFCE7"
         font:
           color:
-            Rgb: 1467700
+            rgb: "#166534"
 - command: conditionalFormat.apply
   params:
     range: C6:N29
     rule:
-      type: expression
+      kind: expression
       formula: =C6="L"
       style:
         fill:
-          fg:
-            Rgb: 16708551
-          pattern: Solid
+          color:
+            rgb: "#FEF3C7"
         font:
           color:
-            Rgb: 9584654
+            rgb: "#92400E"
 - command: conditionalFormat.apply
   params:
     range: C6:N29
     rule:
-      type: expression
+      kind: expression
       formula: =C6="A"
       style:
         fill:
-          fg:
-            Rgb: 16704226
-          pattern: Solid
+          color:
+            rgb: "#FEE2E2"
         font:
           color:
-            Rgb: 12131356
+            rgb: "#B91C1C"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C6:N29
     rule:
-      type: expression
+      kind: expression
       formula: =C6="E"
       style:
         fill:
-          fg:
-            Rgb: 15857145
-          pattern: Solid
+          color:
+            rgb: "#F1F5F9"
         font:
           color:
-            Rgb: 6583435
+            rgb: "#64748B"
 - command: conditionalFormat.apply
   params:
     range: Q6:Q29
     rule:
-      type: expression
+      kind: expression
       formula: =Q6<0.75
       style:
         fill:
-          fg:
-            Rgb: 12131356
-          pattern: Solid
+          color:
+            rgb: "#B91C1C"
         font:
           color:
-            Rgb: 16777215
+            rgb: "#FFFFFF"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C30:N30
     rule:
-      type: colorScale
-      colors:
-        - "#fef9c3"
-        - "#7dd3fc"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#FEF9C3"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#7DD3FC"
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#075985"
+    color:
+      rgb: "#075985"
 - command: format.italic
   params:
     range: A2:A3
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2:A3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:Q5
-    color: "#075985"
+    color:
+      rgb: "#075985"
 - command: format.color
   params:
     range: A4:Q5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:Q4
-    on: true
+    bold: true
 - command: format.numberFormat
   params:
     range: C4:N4
-    format: ddd
+    code: ddd
 - command: format.numberFormat
   params:
     range: C5:N5
-    format: d mmm
+    code: d mmm
 - command: format.fontSize
   params:
     range: C5:N5
-    size: 9
+    fontSize: 9
 - command: format.numberFormat
   params:
     range: Q6:Q30
-    format: 0%
+    code: 0%
 - command: format.alignCenter
   params:
     range: C4:Q30
 - command: format.color
   params:
     range: B6:B29
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.borders
   params:
     range: C6:N29
     preset: all
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.borders
   params:
     range: A6:B29
     preset: insideHorizontal
-    color: "#eef2f7"
+    color:
+      rgb: "#EEF2F7"
 - command: format.borders
   params:
     range: O6:Q29
     preset: insideHorizontal
-    color: "#eef2f7"
+    color:
+      rgb: "#EEF2F7"
 - command: format.borders
   params:
     range: A13:Q13
     preset: bottom
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: format.borders
   params:
     range: A21:Q21
     preset: bottom
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: format.bold
   params:
     range: A30:Q30
-    on: true
+    bold: true
 - command: format.bold
   params:
     range: O6:O29
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A30:Q30
     preset: top
-    color: "#075985"
+    color:
+      rgb: "#075985"
     style: medium
 - command: column.setWidth
   params:
     cols: A:A
-    width: 108
+    width: 81
 - command: column.setWidth
   params:
     cols: B:B
-    width: 78
+    width: 58.5
 - command: column.setWidth
   params:
     cols: C:N
-    width: 42
+    width: 31.5
 - command: column.setWidth
   params:
     cols: O:P
-    width: 58
+    width: 43.5
 - command: column.setWidth
   params:
     cols: Q:Q
-    width: 46
+    width: 34.5
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: view.freezePanes
   params:
     cell: C6

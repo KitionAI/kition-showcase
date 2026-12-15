@@ -50,48 +50,48 @@ steps:
         - [Employee signature]
         - [null]
         - [Supervisor approval]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#155e75" } }
-  - { command: format.color, params: { range: "A2:A3", color: "#6b7280" } }
-  - { command: format.color, params: { range: "D2:D3", color: "#6b7280" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#155E75" } } }
+  - { command: format.color, params: { range: "A2:A3", color: { rgb: "#6B7280" } } }
+  - { command: format.color, params: { range: "D2:D3", color: { rgb: "#6B7280" } } }
   - { command: format.bold, params: { range: "B2:B3" } }
   - { command: format.bold, params: { range: "E2:E3" } }
-  - { command: format.color, params: { range: "E2:E3", color: "#1d4ed8" } }
-  - { command: format.numberFormat, params: { range: "E2", format: "d mmm yyyy" } }
-  - { command: format.numberFormat, params: { range: "E3", format: "$$0.00" } }
+  - { command: format.color, params: { range: "E2:E3", color: { rgb: "#1D4ED8" } } }
+  - { command: format.numberFormat, params: { range: E2, code: d mmm yyyy } }
+  - { command: format.numberFormat, params: { range: E3, code: "$$0.00" } }
   - { command: format.alignLeft, params: { range: "E2:E3" } }
-  - { command: format.fillColor, params: { range: "A5:I5", color: "#155e75" } }
-  - { command: format.color, params: { range: "A5:I5", color: "#ffffff" } }
+  - { command: format.fillColor, params: { range: "A5:I5", color: { rgb: "#155E75" } } }
+  - { command: format.color, params: { range: "A5:I5", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A5:I5" } }
   - { command: format.alignCenter, params: { range: "B5:I5" } }
-  - { command: format.numberFormat, params: { range: "B6:B12", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "C6:F12", format: "h:mm AM/PM" } }
+  - { command: format.numberFormat, params: { range: "B6:B12", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "C6:F12", code: "h:mm AM/PM" } }
   - { command: format.alignCenter, params: { range: "B6:F12" } }
-  - { command: format.color, params: { range: "C6:F12", color: "#1d4ed8" } }
-  - { command: format.numberFormat, params: { range: "G6:I13", format: "0.00;;\"\"" } }
+  - { command: format.color, params: { range: "C6:F12", color: { rgb: "#1D4ED8" } } }
+  - { command: format.numberFormat, params: { range: "G6:I13", code: "0.00;;\"\"" } }
   - { command: format.alignCenter, params: { range: "G6:I13" } }
   - { command: format.bold, params: { range: "G6:G13" } }
-  - { command: format.borders, params: { range: "A6:I12", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: conditionalFormat.apply, params: { range: "A6:I12", rule: { type: expression, formula: "=WEEKDAY($B6,2)>5", style: { fill: { fg: { Rgb: 14873076 }, pattern: Solid } } } } }
-  - { command: conditionalFormat.apply, params: { range: "I6:I12", rule: { type: expression, formula: "=I6>0", preset: yellowFillDarkYellowText } } }
+  - { command: format.borders, params: { range: "A6:I12", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: conditionalFormat.apply, params: { range: "A6:I12", rule: { kind: expression, formula: "=WEEKDAY($B6,2)>5", style: { fill: { color: { rgb: "#E2F1F4" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "I6:I12", rule: { kind: expression, formula: "=I6>0", preset: yellowFillDarkYellowText } } }
   - { command: format.bold, params: { range: "A13:I13" } }
-  - { command: format.fillColor, params: { range: "A13:I13", color: "#ecfeff" } }
+  - { command: format.fillColor, params: { range: "A13:I13", color: { rgb: "#ECFEFF" } } }
   - { command: format.borders, params: { range: "A13:I13", preset: topDoubleBottom } }
-  - { command: format.numberFormat, params: { range: "H15:H16", format: "0.00 \"h\"" } }
-  - { command: format.numberFormat, params: { range: "I15:I17", format: "$$#,##0.00" } }
-  - { command: format.color, params: { range: "F15:H16", color: "#4b5563" } }
+  - { command: format.numberFormat, params: { range: "H15:H16", code: "0.00 \"h\"" } }
+  - { command: format.numberFormat, params: { range: "I15:I17", code: "$$#,##0.00" } }
+  - { command: format.color, params: { range: "F15:H16", color: { rgb: "#4B5563" } } }
   - { command: format.bold, params: { range: "F17:I17" } }
-  - { command: format.fillColor, params: { range: "F17:I17", color: "#155e75" } }
-  - { command: format.color, params: { range: "F17:I17", color: "#ffffff" } }
-  - { command: format.borders, params: { range: "B15:D15", preset: bottom, color: "#6b7280" } }
-  - { command: format.borders, params: { range: "B17:D17", preset: bottom, color: "#6b7280" } }
-  - { command: format.color, params: { range: "A15:A17", color: "#6b7280" } }
+  - { command: format.fillColor, params: { range: "F17:I17", color: { rgb: "#155E75" } } }
+  - { command: format.color, params: { range: "F17:I17", color: { rgb: "#FFFFFF" } } }
+  - { command: format.borders, params: { range: "B15:D15", preset: bottom, color: { rgb: "#6B7280" } } }
+  - { command: format.borders, params: { range: "B17:D17", preset: bottom, color: { rgb: "#6B7280" } } }
+  - { command: format.color, params: { range: "A15:A17", color: { rgb: "#6B7280" } } }
   - { command: format.italic, params: { range: "A15:A17" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 118 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 92 } }
-  - { command: column.setWidth, params: { cols: "C:F", width: 80 } }
-  - { command: column.setWidth, params: { cols: "G:I", width: 66 } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 88.5 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 69 } }
+  - { command: column.setWidth, params: { cols: "C:F", width: 60 } }
+  - { command: column.setWidth, params: { cols: "G:I", width: 49.5 } }
   - { command: sheet.read, params: { range: "A6:B12" }, as: days }
   - { command: sheet.read, params: { range: "G6:I13" }, as: hours }
   - { command: sheet.read, params: { range: "I15:I17" }, as: pay }

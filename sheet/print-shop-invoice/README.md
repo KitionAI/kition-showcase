@@ -12,7 +12,7 @@ A ready-to-send invoice with line discounts, rounded sales tax, a deposit and th
 | Document | [print-shop-invoice.xlsx](print-shop-invoice.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:F24 |
 | Features | `sheet.format.font`, `sheet.format.number`, `sheet.format.alignment`, `sheet.view.window`, `sheet.page.setup` |
-| Built by | `kition-sheet`: 60 commands in 38 ms |
+| Built by | `kition-sheet`: 60 commands in 146 ms |
 
 ## About
 
@@ -150,22 +150,24 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
       - - Thank you for your order!
 - command: view.gridlines
   params:
-    on: false
+    showGridlines: false
 - command: format.fontSize
   params:
     range: A1
-    size: 16
+    fontSize: 16
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.color
   params:
     range: A2:A4
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: cell.merge
   params:
     range: E1:F1
@@ -175,25 +177,27 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
 - command: format.fontSize
   params:
     range: E1
-    size: 24
+    fontSize: 24
 - command: format.bold
   params:
     range: E1
 - command: format.color
   params:
     range: E1
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 34
+    height: 25.5
 - command: format.alignMiddle
   params:
     range: A1:F1
 - command: format.color
   params:
     range: E3:E6
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.alignRight
   params:
     range: E3:F6
@@ -203,38 +207,44 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
 - command: format.numberFormat
   params:
     range: F4:F5
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.fillColor
   params:
     range: E5:F5
-    color: "#ecfeff"
+    color:
+      rgb: "#ECFEFF"
 - command: format.bold
   params:
     range: A7
 - command: format.color
   params:
     range: A7
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.borders
   params:
     range: A7:B7
     preset: bottom
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.bold
   params:
     range: A8
 - command: format.color
   params:
     range: A9:A10
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.fillColor
   params:
     range: A12:F12
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.color
   params:
     range: A12:F12
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A12:F12
@@ -244,40 +254,44 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
 - command: format.color
   params:
     range: A13:A18
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.numberFormat
   params:
     range: C13:C18
-    format: General
+    code: General
 - command: format.numberFormat
   params:
     range: D13:D18
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.numberFormat
   params:
     range: E13:E18
-    format: 0%;;""
+    code: 0%;;""
 - command: format.numberFormat
   params:
     range: F13:F22
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.borders
   params:
     range: A13:F18
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A18:F18
     preset: bottom
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.alignRight
   params:
     range: E19:E23
 - command: format.color
   params:
     range: E19:E22
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.bold
   params:
     range: E21:F21
@@ -285,30 +299,33 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
   params:
     range: E21:F21
     preset: top
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: format.fillColor
   params:
     range: E23:F23
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: format.color
   params:
     range: E23:F23
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: E23:F23
 - command: format.fontSize
   params:
     range: E23:F23
-    size: 13
+    fontSize: 13
 - command: format.numberFormat
   params:
     range: F23
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: row.setHeight
   params:
     rows: 23:23
-    height: 24
+    height: 18
 - command: format.alignMiddle
   params:
     range: A23:F23
@@ -321,47 +338,49 @@ for A4 portrait and fitted to one page, and the print area covers the invoice ex
 - command: format.fontSize
   params:
     range: A23:A24
-    size: 9
+    fontSize: 9
 - command: format.color
   params:
     range: A23
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.italic
   params:
     range: A24
 - command: format.color
   params:
     range: A24
-    color: "#0e7490"
+    color:
+      rgb: "#0E7490"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 130
+    width: 97.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 260
+    width: 195
 - command: column.setWidth
   params:
     cols: C:C
-    width: 40
+    width: 30
 - command: column.setWidth
   params:
     cols: D:E
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: F:F
-    width: 92
+    width: 69
 - command: page.pageSetup
   params:
     orientation: portrait
-    paper: A4
-    fitToPage: true
-    fitWidth: 1
-    fitHeight: 1
+    paper: a4
+    fitTo:
+      width: 1
+      height: 1
     printArea: A1:F24
-    centerH: true
+    centerHorizontally: true
 - command: sheet.read
   params:
     range: F13:F23

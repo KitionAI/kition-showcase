@@ -12,7 +12,7 @@ A class's test scores described with AVERAGE, MEDIAN, MODE, STDEV, QUARTILE and 
 | Document | [exam-score-statistics.xlsx](exam-score-statistics.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:L28 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 52 commands in 32 ms |
+| Built by | `kition-sheet`: 52 commands in 167 ms |
 
 ## About
 
@@ -174,42 +174,50 @@ column chart of the bins is the histogram.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#065f46"
+    color:
+      rgb: "#065F46"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#065f46"
+    color:
+      rgb: "#065F46"
 - command: format.fillColor
   params:
     range: G4:H4
-    color: "#065f46"
+    color:
+      rgb: "#065F46"
 - command: format.fillColor
   params:
     range: G18:I18
-    color: "#065f46"
+    color:
+      rgb: "#065F46"
 - command: format.fillColor
   params:
     range: K18:L18
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: A4:L4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     range: G18:L18
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:L4
@@ -225,7 +233,7 @@ column chart of the bins is the histogram.
 - command: format.numberFormat
   params:
     range: D5:D28
-    format: +0.00;-0.00;0.00
+    code: +0.00;-0.00;0.00
 - command: format.bold
   params:
     range: E5:E28
@@ -233,53 +241,67 @@ column chart of the bins is the histogram.
   params:
     range: A5:E28
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: D5:D28
     rule:
-      type: colorScale
-      colors:
-        - "#f87171"
-        - "#ffffff"
-        - "#34d399"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#F87171"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#FFFFFF"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#34D399"
 - command: conditionalFormat.apply
   params:
     range: B5:B28
     rule:
-      type: expression
+      kind: expression
       formula: =B5<60
       preset: lightRedFillDarkRedText
 - command: format.numberFormat
   params:
     range: H6:H7
-    format: "0.0"
+    code: "0.0"
 - command: format.numberFormat
   params:
     range: H9
-    format: "0.00"
+    code: "0.00"
 - command: format.numberFormat
   params:
     range: H12:H14
-    format: 0.0#
+    code: 0.0#
 - command: format.numberFormat
   params:
     range: H15
-    format: 0.0%
+    code: 0.0%
 - command: format.borders
   params:
     range: G5:H15
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: G15:H15
     preset: bottom
-    color: "#065f46"
+    color:
+      rgb: "#065F46"
 - command: format.fillColor
   params:
     range: G6:H6
-    color: "#ecfdf5"
+    color:
+      rgb: "#ECFDF5"
 - command: format.bold
   params:
     range: G6:H6
@@ -289,56 +311,60 @@ column chart of the bins is the histogram.
 - command: format.color
   params:
     range: I19:I23
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.alignCenter
   params:
     range: K18:L23
 - command: format.color
   params:
     range: K19:L23
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.borders
   params:
     range: G19:I23
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: K18:L23
     preset: outside
-    color: "#9ca3af"
+    color:
+      rgb: "#9CA3AF"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: B:E
-    width: 54
+    width: 40.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: G:G
-    width: 118
+    width: 88.5
 - command: column.setWidth
   params:
     cols: H:I
-    width: 60
+    width: 45
 - command: column.setWidth
   params:
     cols: J:J
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: K:L
-    width: 48
+    width: 36
 - command: chart.insert
   params:
     range: G18:H23
-    type: column
+    kind: column
   as: chart
 - command: chart.set
   params:
@@ -351,7 +377,8 @@ column chart of the bins is the histogram.
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#10b981"
+    color:
+      rgb: "#10B981"
 - command: sheet.read
   params:
     range: A5:E10

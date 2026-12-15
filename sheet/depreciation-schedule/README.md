@@ -12,7 +12,7 @@ One machine depreciated four ways, with SLN, SYD, DDB and VDB side by side and t
 | Document | [depreciation-schedule.xlsx](depreciation-schedule.xlsx) (13 KB) |
 | Contents | 1 sheet; used range A1:H19 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design` |
-| Built by | `kition-sheet`: 40 commands in 30 ms |
+| Built by | `kition-sheet`: 40 commands in 58 ms |
 
 ## About
 
@@ -100,39 +100,44 @@ exactly on salvage, which plain DDB never reaches. The period number comes from
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#134e4a"
+    color:
+      rgb: "#134E4A"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.numberFormat
   params:
     range: B4:B5
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B7
-    format: $$#,##0
+    code: $$#,##0
 - command: format.color
   params:
     range: B4:B6
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A4:B7
-    color: "#f0fdfa"
+    color:
+      rgb: "#F0FDFA"
 - command: format.borders
   params:
     range: A4:B7
     preset: outside
-    color: "#5eead4"
+    color:
+      rgb: "#5EEAD4"
 - command: format.bold
   params:
     range: A7:B7
@@ -145,26 +150,31 @@ exactly on salvage, which plain DDB never reaches. The period number comes from
 - command: format.fillColor
   params:
     range: B9:E9
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.fillColor
   params:
     range: F9:H9
-    color: "#475569"
+    color:
+      rgb: "#475569"
 - command: format.color
   params:
     range: B9:H9
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A9:H10
 - command: format.fillColor
   params:
     range: A10:E10
-    color: "#ccfbf1"
+    color:
+      rgb: "#CCFBF1"
 - command: format.fillColor
   params:
     range: F10:H10
-    color: "#e2e8f0"
+    color:
+      rgb: "#E2E8F0"
 - command: format.wrapText
   params:
     range: A10:H10
@@ -177,24 +187,26 @@ exactly on salvage, which plain DDB never reaches. The period number comes from
 - command: row.setHeight
   params:
     rows: 10:10
-    height: 30
+    height: 22.5
 - command: format.alignCenter
   params:
     range: A11:A19
 - command: format.numberFormat
   params:
     range: B11:H19
-    format: "#,##0"
+    code: "#,##0"
 - command: format.borders
   params:
     range: A11:H18
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: F9:F19
     preset: left
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: format.bold
   params:
     range: A19:H19
@@ -206,20 +218,21 @@ exactly on salvage, which plain DDB never reaches. The period number comes from
   params:
     range: H11:H18
     rule:
-      type: dataBar
-      color: "#94a3b8"
+      kind: dataBar
+      color:
+        rgb: "#94A3B8"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 112
+    width: 84
 - command: column.setWidth
   params:
     cols: B:H
-    width: 74
+    width: 55.5
 - command: chart.insert
   params:
     range: A10:E18
-    type: column
+    kind: column
     subtype: clustered
   as: chart
 - command: chart.set

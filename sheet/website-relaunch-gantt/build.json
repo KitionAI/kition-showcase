@@ -12,8 +12,8 @@
   "commands": 85,
   "document": {
     "name": "website-relaunch-gantt.xlsx",
-    "bytes": 22038,
-    "sha256": "b90cc71ca0c561ad92ac0862cf2c601e3d18e2a27689ad63a18c5e5ded637d1a"
+    "bytes": 22054,
+    "sha256": "57ef6de3b3c8b532ad6b46b61cc40b271351127c9bcdcc3149270afbb7d7c688"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 75
+  "built_ms": 183
 }

@@ -12,8 +12,8 @@
   "commands": 60,
   "document": {
     "name": "print-shop-invoice.xlsx",
-    "bytes": 9978,
-    "sha256": "6b465332cfb5668493bc198f9d9243bac98b413e79c35f3fc01feadc5c58f864"
+    "bytes": 9994,
+    "sha256": "f91a447e5251edf89659864daafcbc3b72d0a24f5bac4b08ac801b3f2afa16a0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 38
+  "built_ms": 146
 }

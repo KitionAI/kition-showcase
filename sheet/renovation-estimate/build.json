@@ -12,8 +12,8 @@
   "commands": 71,
   "document": {
     "name": "renovation-estimate.xlsx",
-    "bytes": 10769,
-    "sha256": "845252778cc40b9f0677847ed647bc846b1f8cdfbbd368740126ccd41293d205"
+    "bytes": 10758,
+    "sha256": "830a2f1d963a26d0428ae811a95979ccaaed360ce2cea4f9e9c5983d09d36cb2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 48
+  "built_ms": 83
 }

@@ -12,8 +12,8 @@
   "commands": 44,
   "document": {
     "name": "project-appraisal-npv-irr.xlsx",
-    "bytes": 12696,
-    "sha256": "8183b83d823878762a5354ddefe7cc995afd9983eb5d45159e59454a78be861e"
+    "bytes": 12701,
+    "sha256": "2f12135a9e39e88416bc10a7d1a4bc45bb9cafa31c5231edcb4399304c216018"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 36
+  "built_ms": 46
 }

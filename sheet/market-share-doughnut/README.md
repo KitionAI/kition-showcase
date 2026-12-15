@@ -12,7 +12,7 @@ Unit sales of five coffee brands turned into shares, a change-in-points column a
 | Document | [market-share-doughnut.xlsx](market-share-doughnut.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:E10 |
 | Features | `sheet.charts.design`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 40 commands in 19 ms |
+| Built by | `kition-sheet`: 40 commands in 23 ms |
 
 ## About
 
@@ -24,7 +24,7 @@ brand names carry the colour of their slice, so the table doubles as the chart's
 ## Checks
 
 - `results.drawing.objects.0.chart.kind`: `"doughnut"`
-- `results.drawing.objects.0.chart.dataLabels`: `true`
+- `results.drawing.objects.0.chart.labels.value`: `true`
 - `results.drawing.objects.0.chart.series.0.name`: `"Share"`
 - `results.drawing.objects.0.chart.series.0.values`: `{"count":5}`
 - `results.shares.values.0.0`: `{"approx":0.285324,"tol":0.00001}`
@@ -86,29 +86,33 @@ brand names carry the colour of their slice, so the table doubles as the chart's
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#1f2a37"
+    color:
+      rgb: "#1F2A37"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:E4
-    color: "#1f2a37"
+    color:
+      rgb: "#1F2A37"
 - command: format.color
   params:
     range: A4:E4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:E4
@@ -124,57 +128,63 @@ brand names carry the colour of their slice, so the table doubles as the chart's
 - command: format.numberFormat
   params:
     range: C5:C10
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: B5:B10
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: D5:D10
-    format: 0.0%
+    code: 0.0%
 - command: format.numberFormat
   params:
     range: E5:E9
-    format: +0.0" pts";-0.0" pts";0.0" pts"
+    code: +0.0" pts";-0.0" pts";0.0" pts"
 - command: conditionalFormat.apply
   params:
     range: E5:E9
     rule:
-      type: expression
+      kind: expression
       formula: =E5>0
-      preset: greenFill
+      preset: greenFillDarkGreenText
 - command: conditionalFormat.apply
   params:
     range: E5:E9
     rule:
-      type: expression
+      kind: expression
       formula: =E5<0
       preset: lightRedFillDarkRedText
 - command: format.fillColor
   params:
     range: A5
-    color: "#156082"
+    color:
+      rgb: "#156082"
 - command: format.fillColor
   params:
     range: A6
-    color: "#e97132"
+    color:
+      rgb: "#E97132"
 - command: format.fillColor
   params:
     range: A7
-    color: "#196b24"
+    color:
+      rgb: "#196B24"
 - command: format.fillColor
   params:
     range: A8
-    color: "#0f9ed5"
+    color:
+      rgb: "#0F9ED5"
 - command: format.fillColor
   params:
     range: A9
-    color: "#a02b93"
+    color:
+      rgb: "#A02B93"
 - command: format.color
   params:
     range: A5:A9
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:A9
@@ -182,7 +192,8 @@ brand names carry the colour of their slice, so the table doubles as the chart's
   params:
     range: A5:E9
     preset: insideHorizontal
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A10:E10
@@ -190,35 +201,36 @@ brand names carry the colour of their slice, so the table doubles as the chart's
   params:
     range: A10:E10
     preset: topDoubleBottom
-    color: "#1f2a37"
+    color:
+      rgb: "#1F2A37"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: B:E
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 20
+    width: 15
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:4
-    height: 32
+    height: 24
 - command: row.setHeight
   params:
     rows: 5:10
-    height: 22
+    height: 16.5
 - command: chart.insert
   params:
     range: A4:B9
-    type: doughnut
+    kind: doughnut
     at: G1
     width: 400
     height: 300

@@ -12,7 +12,7 @@ An engineering team's skills grid with angled column headers, dot ratings from a
 | Document | [team-skills-matrix.xlsx](team-skills-matrix.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:L17 |
 | Features | `sheet.format.alignment`, `sheet.format.number`, `sheet.format.conditional`, `sheet.format.font` |
-| Built by | `kition-sheet`: 42 commands in 30 ms |
+| Built by | `kition-sheet`: 42 commands in 47 ms |
 
 ## About
 
@@ -210,11 +210,13 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 - command: format.color
   params:
     range: A1
-    color: "#0f4f4a"
+    color:
+      rgb: "#0F4F4A"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.italic
   params:
     range: A2
@@ -235,66 +237,69 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 - command: format.fontSize
   params:
     range: B4:L4
-    size: 10
+    fontSize: 10
 - command: format.alignBottom
   params:
     range: A4:L4
 - command: format.numberFormat
   params:
     range: B5:K14
-    format: '[=3]"●●●";[=2]"●●○";"●○○"'
+    code: '[=3]"●●●";[=2]"●●○";"●○○"'
 - command: format.numberFormat
   params:
     range: B17
-    format: '[=3]"●●●";[=2]"●●○";"●○○"'
+    code: '[=3]"●●●";[=2]"●●○";"●○○"'
 - command: format.numberFormat
   params:
     range: E17
-    format: '[=3]"●●●";[=2]"●●○";"●○○"'
+    code: '[=3]"●●●";[=2]"●●○";"●○○"'
 - command: format.numberFormat
   params:
     range: H17
-    format: '[=3]"●●●";[=2]"●●○";"●○○"'
+    code: '[=3]"●●●";[=2]"●●○";"●○○"'
 - command: format.alignCenter
   params:
     range: B5:L15
 - command: format.color
   params:
     range: B5:K14
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: format.color
   params:
     range: B17:H17
-    color: "#0f766e"
+    color:
+      rgb: "#0F766E"
 - command: conditionalFormat.apply
   params:
     range: B5:K14
     rule:
-      type: expression
+      kind: expression
       formula: =B5=3
       style:
         fill:
-          fg:
-            Rgb: 13431277
-          pattern: Solid
+          color:
+            rgb: "#CCF1ED"
 - command: conditionalFormat.apply
   params:
     range: B5:K14
     rule:
-      type: expression
+      kind: expression
       formula: =B5=1
       style:
         font:
           color:
-            Rgb: 10066329
+            rgb: "#999999"
 - command: format.fillColor
   params:
     range: B17
-    color: "#ccf0ed"
+    color:
+      rgb: "#CCF0ED"
 - command: format.color
   params:
     range: H17
-    color: "#999999"
+    color:
+      rgb: "#999999"
 - command: style.apply
   params:
     range: A15:L15
@@ -306,7 +311,7 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
   params:
     range: B15:K15
     rule:
-      type: expression
+      kind: expression
       formula: =B15<2
       preset: lightRedFillDarkRedText
 - command: format.bold
@@ -315,12 +320,14 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 - command: format.fillColor
   params:
     range: L4:L15
-    color: "#f3f4f6"
+    color:
+      rgb: "#F3F4F6"
 - command: format.borders
   params:
     range: A5:L14
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: A17
@@ -330,23 +337,24 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 - command: format.color
   params:
     range: C17:I17
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 118
+    width: 88.5
 - command: column.setWidth
   params:
     cols: B:L
-    width: 58
+    width: 43.5
 - command: row.setHeight
   params:
     rows: 4:4
-    height: 66
+    height: 49.5
 - command: row.setHeight
   params:
     rows: 5:15
-    height: 21
+    height: 15.75
 - command: format.alignMiddle
   params:
     range: A5:L17

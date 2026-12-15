@@ -178,7 +178,7 @@ rule paints every row that has fallen below its reorder point. The header row is
 - command: table.totalRow
   params:
     table: Inventory
-    on: true
+    totalRow: true
 - command: table.totalFunction
   params:
     table: Inventory
@@ -203,47 +203,49 @@ rule paints every row that has fallen below its reorder point. The header row is
   params:
     range: A5:H18
     rule:
-      type: expression
+      kind: expression
       formula: =$H5="Reorder"
       preset: lightRedFillDarkRedText
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#111827"
+    color:
+      rgb: "#111827"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.numberFormat
   params:
     range: D5:E19
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: F5:F18
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.numberFormat
   params:
     range: G5:G19
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.fontName
   params:
     range: A5:A18
-    name: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.fontSize
   params:
     range: A5:A18
-    size: 9
+    fontSize: 9
 - command: format.alignCenter
   params:
     range: H4:H19
@@ -253,27 +255,27 @@ rule paints every row that has fallen below its reorder point. The header row is
 - command: column.setWidth
   params:
     cols: A:A
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 140
+    width: 105
 - command: column.setWidth
   params:
     cols: C:C
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: D:G
-    width: 78
+    width: 58.5
 - command: column.setWidth
   params:
     cols: H:H
-    width: 100
+    width: 75
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: view.freezePanes
   params:
     cell: A5

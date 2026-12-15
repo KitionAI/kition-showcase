@@ -32,39 +32,39 @@ steps:
         - ["Experts per skill", "=COUNTIF(B5:B14,3)", "=COUNTIF(C5:C14,3)", "=COUNTIF(D5:D14,3)", "=COUNTIF(E5:E14,3)", "=COUNTIF(F5:F14,3)", "=COUNTIF(G5:G14,3)", "=COUNTIF(H5:H14,3)", "=COUNTIF(I5:I14,3)", "=COUNTIF(J5:J14,3)", "=COUNTIF(K5:K14,3)", "=SUM(L5:L14)"]
   - { command: range.setValues, params: { range: A17, values: [["Key", 3, "Expert", null, 2, "Practitioner", null, 1, "Learning"]] } }
   - { command: style.apply, params: { range: A1, name: Title } }
-  - { command: format.color, params: { range: A1, color: "#0f4f4a" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#0F4F4A" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: format.italic, params: { range: A2 } }
   - { command: style.apply, params: { range: "A4:L4", name: Heading 4 } }
   - { command: format.bold, params: { range: "B4:L4" } }
   - { command: format.orientation, params: { range: "B4:L4", angle: 60 } }
   - { command: format.wrapText, params: { range: "B4:L4" } }
-  - { command: format.fontSize, params: { range: "B4:L4", size: 10 } }
+  - { command: format.fontSize, params: { range: "B4:L4", fontSize: 10 } }
   - { command: format.alignBottom, params: { range: "A4:L4" } }
-  - { command: format.numberFormat, params: { range: "B5:K14", format: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
-  - { command: format.numberFormat, params: { range: "B17", format: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
-  - { command: format.numberFormat, params: { range: "E17", format: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
-  - { command: format.numberFormat, params: { range: "H17", format: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
+  - { command: format.numberFormat, params: { range: "B5:K14", code: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
+  - { command: format.numberFormat, params: { range: B17, code: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
+  - { command: format.numberFormat, params: { range: E17, code: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
+  - { command: format.numberFormat, params: { range: H17, code: "[=3]\"●●●\";[=2]\"●●○\";\"●○○\"" } }
   - { command: format.alignCenter, params: { range: "B5:L15" } }
-  - { command: format.color, params: { range: "B5:K14", color: "#0f766e" } }
-  - { command: format.color, params: { range: "B17:H17", color: "#0f766e" } }
-  - { command: conditionalFormat.apply, params: { range: "B5:K14", rule: { type: expression, formula: "=B5=3", style: { fill: { fg: { Rgb: 13431277 }, pattern: Solid } } } } }
-  - { command: conditionalFormat.apply, params: { range: "B5:K14", rule: { type: expression, formula: "=B5=1", style: { font: { color: { Rgb: 10066329 } } } } } }
-  - { command: format.fillColor, params: { range: "B17", color: "#ccf0ed" } }
-  - { command: format.color, params: { range: "H17", color: "#999999" } }
+  - { command: format.color, params: { range: "B5:K14", color: { rgb: "#0F766E" } } }
+  - { command: format.color, params: { range: "B17:H17", color: { rgb: "#0F766E" } } }
+  - { command: conditionalFormat.apply, params: { range: "B5:K14", rule: { kind: expression, formula: "=B5=3", style: { fill: { color: { rgb: "#CCF1ED" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "B5:K14", rule: { kind: expression, formula: "=B5=1", style: { font: { color: { rgb: "#999999" } } } } } }
+  - { command: format.fillColor, params: { range: B17, color: { rgb: "#CCF0ED" } } }
+  - { command: format.color, params: { range: H17, color: { rgb: "#999999" } } }
   - { command: style.apply, params: { range: "A15:L15", name: Total } }
   - { command: format.alignCenter, params: { range: "B15:L15" } }
-  - { command: conditionalFormat.apply, params: { range: "B15:K15", rule: { type: expression, formula: "=B15<2", preset: lightRedFillDarkRedText } } }
+  - { command: conditionalFormat.apply, params: { range: "B15:K15", rule: { kind: expression, formula: "=B15<2", preset: lightRedFillDarkRedText } } }
   - { command: format.bold, params: { range: "L5:L14" } }
-  - { command: format.fillColor, params: { range: "L4:L15", color: "#f3f4f6" } }
-  - { command: format.borders, params: { range: "A5:L14", preset: insideHorizontal, color: "#e5e7eb" } }
+  - { command: format.fillColor, params: { range: "L4:L15", color: { rgb: "#F3F4F6" } } }
+  - { command: format.borders, params: { range: "A5:L14", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
   - { command: format.bold, params: { range: A17 } }
   - { command: format.alignCenter, params: { range: "B17:H17" } }
-  - { command: format.color, params: { range: "C17:I17", color: "#4b5563" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 118 } }
-  - { command: column.setWidth, params: { cols: "B:L", width: 58 } }
-  - { command: row.setHeight, params: { rows: "4:4", height: 66 } }
-  - { command: row.setHeight, params: { rows: "5:15", height: 21 } }
+  - { command: format.color, params: { range: "C17:I17", color: { rgb: "#4B5563" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 88.5 } }
+  - { command: column.setWidth, params: { cols: "B:L", width: 43.5 } }
+  - { command: row.setHeight, params: { rows: "4:4", height: 49.5 } }
+  - { command: row.setHeight, params: { rows: "5:15", height: 15.75 } }
   - { command: format.alignMiddle, params: { range: "A5:L17" } }
   - { command: cell.get, params: { cell: C4 }, as: header }
   - { command: sheet.read, params: { range: "B15:L15" }, as: experts }

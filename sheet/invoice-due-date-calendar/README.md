@@ -12,7 +12,7 @@ Due dates that skip weekends and office holidays with WORKDAY, business days wit
 | Document | [invoice-due-date-calendar.xlsx](invoice-due-date-calendar.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:M19 |
 | Features | `sheet.formulas.functions`, `sheet.formulas.names`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 57 commands in 39 ms |
+| Built by | `kition-sheet`: 57 commands in 143 ms |
 
 ## About
 
@@ -154,40 +154,45 @@ summarise what is still owed and what falls due next.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#3730a3"
+    color:
+      rgb: "#3730A3"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: A3:B3
 - command: format.numberFormat
   params:
     range: B3
-    format: d mmmm yyyy
+    code: d mmmm yyyy
 - command: format.alignLeft
   params:
     range: B3
 - command: format.color
   params:
     range: B3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A5:K5
-    color: "#3730a3"
+    color:
+      rgb: "#3730A3"
 - command: format.color
   params:
     range: A5:K5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:K5
@@ -200,30 +205,30 @@ summarise what is still owed and what falls due next.
 - command: format.numberFormat
   params:
     range: C6:C13
-    format: "#,##0"
+    code: "#,##0"
 - command: format.numberFormat
   params:
     range: D6:D13
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: F6:F13
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: I6:I13
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: J6:J13
-    format: +0;-0;0
+    code: +0;-0;0
 - command: format.alignCenter
   params:
     range: D6:K13
 - command: format.numberFormat
   params:
     range: E6:E13
-    format: '"Net "0'
+    code: '"Net "0'
 - command: format.bold
   params:
     range: F6:F13
@@ -231,42 +236,44 @@ summarise what is still owed and what falls due next.
   params:
     range: A6:K13
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A13:K13
     preset: bottom
-    color: "#3730a3"
+    color:
+      rgb: "#3730A3"
 - command: conditionalFormat.apply
   params:
     range: F6:G13
     rule:
-      type: expression
+      kind: expression
       formula: =$F6<>$D6+$E6
       style:
         font:
           italic: true
           color:
-            Rgb: 10105874
+            rgb: "#9A3412"
 - command: conditionalFormat.apply
   params:
     range: K6:K13
     rule:
-      type: expression
+      kind: expression
       formula: =K6="Overdue"
       preset: lightRedFillDarkRedText
 - command: conditionalFormat.apply
   params:
     range: K6:K13
     rule:
-      type: expression
+      kind: expression
       formula: =K6="Paid"
       preset: greenFillDarkGreenText
 - command: conditionalFormat.apply
   params:
     range: K6:K13
     rule:
-      type: expression
+      kind: expression
       formula: =K6="Open"
       preset: yellowFillDarkYellowText
 - command: format.bold
@@ -275,78 +282,82 @@ summarise what is still owed and what falls due next.
 - command: format.numberFormat
   params:
     range: B15:B16
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B17
-    format: 0.00 "days"
+    code: 0.00 "days"
 - command: format.numberFormat
   params:
     range: B18
-    format: ddd d mmm yyyy
+    code: ddd d mmm yyyy
 - command: format.alignRight
   params:
     range: B15:B19
 - command: format.fillColor
   params:
     range: A15:B19
-    color: "#eef2ff"
+    color:
+      rgb: "#EEF2FF"
 - command: format.borders
   params:
     range: A15:B19
     preset: outside
-    color: "#a5b4fc"
+    color:
+      rgb: "#A5B4FC"
 - command: format.bold
   params:
     range: M4
 - command: format.color
   params:
     range: M4
-    color: "#3730a3"
+    color:
+      rgb: "#3730A3"
 - command: format.numberFormat
   params:
     range: M5:M9
-    format: ddd d mmm
+    code: ddd d mmm
 - command: format.fillColor
   params:
     range: M5:M9
-    color: "#f3f4f6"
+    color:
+      rgb: "#F3F4F6"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 136
+    width: 102
 - command: column.setWidth
   params:
     cols: B:B
-    width: 124
+    width: 93
 - command: column.setWidth
   params:
     cols: C:C
-    width: 60
+    width: 45
 - command: column.setWidth
   params:
     cols: D:G
-    width: 50
+    width: 37.5
 - command: column.setWidth
   params:
     cols: H:H
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: I:J
-    width: 60
+    width: 45
 - command: column.setWidth
   params:
     cols: K:K
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: L:L
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: M:M
-    width: 100
+    width: 75
 - command: sheet.read
   params:
     range: F6:K13

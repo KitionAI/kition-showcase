@@ -12,7 +12,7 @@ A contractor's bathroom quote with labour and materials, optional extras switche
 | Document | [renovation-estimate.xlsx](renovation-estimate.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:F26 |
 | Features | `sheet.formulas.functions`, `sheet.data.tools`, `sheet.format.conditional`, `sheet.format.number`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 71 commands in 48 ms |
+| Built by | `kition-sheet`: 71 commands in 83 ms |
 
 ## About
 
@@ -153,38 +153,41 @@ cent. The Include column is a drop-down list.
 - command: data.validation
   params:
     range: E9:E18
-    type: list
-    formula1: Yes,No
+    kind: list
+    value: Yes,No
     dropdown: true
 - command: view.gridlines
   params:
-    on: false
+    showGridlines: false
 - command: format.fontSize
   params:
     range: A1
-    size: 18
+    fontSize: 18
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.color
   params:
     range: A2
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.fontSize
   params:
     range: E1
-    size: 22
+    fontSize: 22
 - command: format.bold
   params:
     range: E1
 - command: format.color
   params:
     range: E1
-    color: "#c2410c"
+    color:
+      rgb: "#C2410C"
 - command: cell.merge
   params:
     range: E1:F1
@@ -197,19 +200,22 @@ cent. The Include column is a drop-down list.
 - command: format.color
   params:
     range: E2
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 30
+    height: 22.5
 - command: format.color
   params:
     range: A4:A5
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.color
   params:
     range: D4:D5
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.bold
   params:
     range: B4:B5
@@ -219,7 +225,7 @@ cent. The Include column is a drop-down list.
 - command: format.numberFormat
   params:
     range: E4:E5
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.alignRight
   params:
     range: E4:E5
@@ -227,15 +233,18 @@ cent. The Include column is a drop-down list.
   params:
     range: A5:F5
     preset: bottom
-    color: "#cbd5e1"
+    color:
+      rgb: "#CBD5E1"
 - command: format.fillColor
   params:
     range: A7:F7
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.color
   params:
     range: A7:F7
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A7:F7
@@ -263,21 +272,25 @@ cent. The Include column is a drop-down list.
 - command: format.color
   params:
     range: A8
-    color: "#c2410c"
+    color:
+      rgb: "#C2410C"
 - command: format.color
   params:
     range: A13
-    color: "#c2410c"
+    color:
+      rgb: "#C2410C"
 - command: format.borders
   params:
     range: A8:F8
     preset: bottom
-    color: "#fdba74"
+    color:
+      rgb: "#FDBA74"
 - command: format.borders
   params:
     range: A13:F13
     preset: bottom
-    color: "#fdba74"
+    color:
+      rgb: "#FDBA74"
 - command: format.increaseIndent
   params:
     range: A9:A12
@@ -287,7 +300,7 @@ cent. The Include column is a drop-down list.
 - command: format.numberFormat
   params:
     range: B9:B18
-    format: General
+    code: General
 - command: format.alignCenter
   params:
     range: C9:C18
@@ -297,64 +310,70 @@ cent. The Include column is a drop-down list.
 - command: format.numberFormat
   params:
     range: D9:D18
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.numberFormat
   params:
     range: F9:F26
-    format: "#,##0.00"
+    code: "#,##0.00"
 - command: format.borders
   params:
     range: A9:F12
     preset: insideHorizontal
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.borders
   params:
     range: A14:F18
     preset: insideHorizontal
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.borders
   params:
     range: A18:F18
     preset: bottom
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: conditionalFormat.apply
   params:
     range: A9:F18
     rule:
-      type: expression
+      kind: expression
       formula: =$E9="No"
       style:
         font:
           italic: true
           color:
-            Rgb: 10070453
+            rgb: "#99A9B5"
 - command: format.color
   params:
     range: D20:D24
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.bold
   params:
     range: D25:F25
 - command: format.fontSize
   params:
     range: D25:F25
-    size: 13
+    fontSize: 13
 - command: format.fillColor
   params:
     range: D25:F25
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.color
   params:
     range: D25:F25
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.numberFormat
   params:
     range: F25
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: row.setHeight
   params:
     rows: 25:25
-    height: 24
+    height: 18
 - command: format.alignMiddle
   params:
     range: D25:F25
@@ -364,38 +383,39 @@ cent. The Include column is a drop-down list.
 - command: format.color
   params:
     range: D26:F26
-    color: "#c2410c"
+    color:
+      rgb: "#C2410C"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 190
+    width: 142.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: C:C
-    width: 44
+    width: 33
 - command: column.setWidth
   params:
     cols: D:D
-    width: 72
+    width: 54
 - command: column.setWidth
   params:
     cols: E:E
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 92
+    width: 69
 - command: page.pageSetup
   params:
     orientation: portrait
-    paper: Letter
-    fitToPage: true
-    fitWidth: 1
-    fitHeight: 1
+    paper: letter
+    fitTo:
+      width: 1
+      height: 1
     printArea: A1:F26
 - command: sheet.read
   params:

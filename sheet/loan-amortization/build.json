@@ -12,8 +12,8 @@
   "commands": 45,
   "document": {
     "name": "loan-amortization.xlsx",
-    "bytes": 29937,
-    "sha256": "bb8f6dcf604afee21b3d8e09bd1beea5453cd628d8686fa5c2aa233f81467fac"
+    "bytes": 29869,
+    "sha256": "8dcfe45b19a42f1bccca5103fecb710dde3d18d9348b0eb465d60876ddc1076b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 115
+  "built_ms": 92
 }

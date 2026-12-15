@@ -12,8 +12,8 @@
   "commands": 60,
   "document": {
     "name": "xlookup-order-form.xlsx",
-    "bytes": 11804,
-    "sha256": "2aa9a7c3197e0a588265469b632855caf5af90cff761eff4720d530ba4234f4b"
+    "bytes": 11803,
+    "sha256": "a9dd66925c26d3192806696cd8f48699d00a6b43d5b46145de95bbd1cdca5868"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 29
+  "built_ms": 26
 }

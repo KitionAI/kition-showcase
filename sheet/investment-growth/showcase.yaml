@@ -33,38 +33,38 @@ steps:
         - [0, "=TEXT($B$8+A11,\"0\")", "=$B$4+$B$5*12*A11", "=FV($B$6/12,A11*12,-$B$5,-$B$4)", "=D11-C11", "=D11/(1+$B$7)^A11"]
         - ["=A11+1", "=TEXT($B$8+A12,\"0\")", "=$B$4+$B$5*12*A12", "=FV($B$6/12,A12*12,-$B$5,-$B$4)", "=D12-C12", "=D12/(1+$B$7)^A12"]
   - { command: edit.fillDown, params: { range: "A12:F36" } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#4c1d95" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.color, params: { range: "B4:B9", color: "#1d4ed8" } }
-  - { command: format.fillColor, params: { range: "A4:B9", color: "#f5f3ff" } }
-  - { command: format.borders, params: { range: "A4:B9", preset: outside, color: "#c4b5fd" } }
-  - { command: format.numberFormat, params: { range: "B4:B5", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "B6:B7", format: "0.0%" } }
-  - { command: format.fillColor, params: { range: "D4:E8", color: "#4c1d95" } }
-  - { command: format.color, params: { range: "D4:E8", color: "#ffffff" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#4C1D95" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.color, params: { range: "B4:B9", color: { rgb: "#1D4ED8" } } }
+  - { command: format.fillColor, params: { range: "A4:B9", color: { rgb: "#F5F3FF" } } }
+  - { command: format.borders, params: { range: "A4:B9", preset: outside, color: { rgb: "#C4B5FD" } } }
+  - { command: format.numberFormat, params: { range: "B4:B5", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "B6:B7", code: "0.0%" } }
+  - { command: format.fillColor, params: { range: "D4:E8", color: { rgb: "#4C1D95" } } }
+  - { command: format.color, params: { range: "D4:E8", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "E4:E8" } }
-  - { command: format.numberFormat, params: { range: "E4:E7", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "E8", format: "0.0%" } }
-  - { command: format.fontSize, params: { range: "E4", size: 14 } }
+  - { command: format.numberFormat, params: { range: "E4:E7", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: E8, code: "0.0%" } }
+  - { command: format.fontSize, params: { range: E4, fontSize: 14 } }
   - { command: format.bold, params: { range: "A10:F10" } }
-  - { command: format.color, params: { range: "A10:F10", color: "#4c1d95" } }
-  - { command: format.borders, params: { range: "A10:F10", preset: bottom, style: medium, color: "#4c1d95" } }
+  - { command: format.color, params: { range: "A10:F10", color: { rgb: "#4C1D95" } } }
+  - { command: format.borders, params: { range: "A10:F10", preset: bottom, style: medium, color: { rgb: "#4C1D95" } } }
   - { command: format.alignCenter, params: { range: "A10:B36" } }
   - { command: format.alignRight, params: { range: "C10:F10" } }
-  - { command: format.numberFormat, params: { range: "C11:F36", format: "#,##0" } }
-  - { command: conditionalFormat.apply, params: { range: "A11:F36", rule: { type: expression, formula: "=MOD($A11,5)=0", style: { fill: { fg: { Rgb: 16118783 }, pattern: Solid } } } } }
-  - { command: conditionalFormat.apply, params: { range: "E11:E36", rule: { type: dataBar, color: "#c4b5fd" } } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 128 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 64 } }
-  - { command: column.setWidth, params: { cols: "C:C", width: 70 } }
-  - { command: column.setWidth, params: { cols: "D:D", width: 104 } }
-  - { command: column.setWidth, params: { cols: "E:F", width: 92 } }
-  - { command: chart.insert, params: { range: "B10:D36", type: line }, as: chart }
+  - { command: format.numberFormat, params: { range: "C11:F36", code: "#,##0" } }
+  - { command: conditionalFormat.apply, params: { range: "A11:F36", rule: { kind: expression, formula: "=MOD($A11,5)=0", style: { fill: { color: { rgb: "#F5F3FF" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "E11:E36", rule: { kind: dataBar, color: { rgb: "#C4B5FD" } } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 96 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 48 } }
+  - { command: column.setWidth, params: { cols: "C:C", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "D:D", width: 78 } }
+  - { command: column.setWidth, params: { cols: "E:F", width: 69 } }
+  - { command: chart.insert, params: { range: "B10:D36", kind: line }, as: chart }
   - { command: chart.set, params: { title: Balance against money paid in, legend: bottom, at: H4, width: 460, height: 320 } }
-  - { command: chart.formatSelection, params: { series: 0, color: "#a3a3a3" } }
-  - { command: chart.formatSelection, params: { series: 1, color: "#6d28d9" } }
+  - { command: chart.formatSelection, params: { series: 0, color: { rgb: "#A3A3A3" } } }
+  - { command: chart.formatSelection, params: { series: 1, color: { rgb: "#6D28D9" } } }
   - { command: sheet.read, params: { range: "D4:E8" }, as: summary }
   - { command: sheet.read, params: { range: "A21:F21" }, as: year10 }
 expected:

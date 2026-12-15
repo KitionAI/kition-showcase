@@ -12,8 +12,8 @@
   "commands": 52,
   "document": {
     "name": "bug-triage-validation.xlsx",
-    "bytes": 13773,
-    "sha256": "5d9f30b7354316f6530707f4eb83cbdd1606425c6fd5b7a514174f975f201459"
+    "bytes": 13986,
+    "sha256": "8280bd99d05c0f1151e8497b98768411784616f74de1889b54deaff12e827abc"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 73
+  "built_ms": 63
 }

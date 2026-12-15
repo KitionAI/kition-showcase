@@ -12,7 +12,7 @@ A November habit grid where a 1 becomes a dot through a number format, with comp
 | Document | [monthly-habit-tracker.xlsx](monthly-habit-tracker.xlsx) (16 KB) |
 | Contents | 1 sheet; used range A1:AG13 |
 | Features | `sheet.format.number`, `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.alignment` |
-| Built by | `kition-sheet`: 41 commands in 114 ms |
+| Built by | `kition-sheet`: 41 commands in 76 ms |
 
 ## About
 
@@ -389,175 +389,191 @@ darker header.
 - command: format.numberFormat
   params:
     range: B3
-    format: '"day "0" of 30"'
+    code: '"day "0" of 30"'
 - command: format.numberFormat
   params:
     range: B6:AE12
-    format: '[=1]"●";;'
+    code: '[=1]"●";;'
 - command: format.numberFormat
   params:
     range: AG6:AG13
-    format: 0%
+    code: 0%
 - command: conditionalFormat.apply
   params:
     range: B6:AE12
     rule:
-      type: expression
+      kind: expression
       formula: =B$4>$B$3
       style:
         fill:
-          fg:
-            Rgb: 16250871
-          pattern: Solid
+          color:
+            rgb: "#F7F7F7"
 - command: conditionalFormat.apply
   params:
     range: B6:AE12
     rule:
-      type: expression
+      kind: expression
       formula: =B6=1
       style:
         fill:
-          fg:
-            Rgb: 12968900
-          pattern: Solid
+          color:
+            rgb: "#C5E3C4"
         font:
           color:
-            Rgb: 1475653
+            rgb: "#168445"
 - command: conditionalFormat.apply
   params:
     range: B13:AE13
     rule:
-      type: colorScale
-      colors:
-        - "#fef3c7"
-        - "#86efac"
-        - "#15803d"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#FEF3C7"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#86EFAC"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#15803D"
 - command: conditionalFormat.apply
   params:
     range: AG6:AG12
     rule:
-      type: dataBar
-      color: "#4ade80"
+      kind: dataBar
+      color:
+        rgb: "#4ADE80"
       min:
-        type: num
+        kind: number
         value: 0
       max:
-        type: num
+        kind: number
         value: 1
 - command: conditionalFormat.apply
   params:
     range: B4:AE5
     rule:
-      type: expression
+      kind: expression
       formula: =OR(B$5="S")
       style:
         fill:
-          fg:
-            Rgb: 1324600
-          pattern: Solid
+          color:
+            rgb: "#143638"
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#14532d"
+    color:
+      rgb: "#14532D"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: A3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: B3
-    on: true
+    bold: true
 - command: format.fillColor
   params:
     range: A4:AG5
-    color: "#166534"
+    color:
+      rgb: "#166534"
 - command: format.color
   params:
     range: A4:AG5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:AG4
-    on: true
+    bold: true
 - command: format.fontSize
   params:
     range: B4:AE5
-    size: 9
+    fontSize: 9
 - command: format.fontSize
   params:
     range: B13:AE13
-    size: 9
+    fontSize: 9
 - command: format.alignCenter
   params:
     range: B4:AG13
 - command: format.fontName
   params:
     range: B6:AE12
-    name: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.borders
   params:
     range: B6:AE12
     preset: all
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.borders
   params:
     range: A6:A12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: A13:AG13
-    on: true
+    bold: true
 - command: format.borders
   params:
     range: A13:AG13
     preset: top
-    color: "#166534"
+    color:
+      rgb: "#166534"
     style: medium
 - command: format.bold
   params:
     range: AF6:AF12
-    on: true
+    bold: true
 - command: column.setWidth
   params:
     cols: A:A
-    width: 132
+    width: 99
 - command: column.setWidth
   params:
     cols: B:AE
-    width: 19
+    width: 14.25
 - command: column.setWidth
   params:
     cols: AF:AF
-    width: 40
+    width: 30
 - command: column.setWidth
   params:
     cols: AG:AG
-    width: 64
+    width: 48
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 6:13
-    height: 21
+    height: 15.75
 - command: format.alignMiddle
   params:
     range: A4:AG13

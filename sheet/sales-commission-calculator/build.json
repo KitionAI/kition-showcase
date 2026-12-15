@@ -13,7 +13,7 @@
   "document": {
     "name": "sales-commission-calculator.xlsx",
     "bytes": 11777,
-    "sha256": "5af682dfffef0aee9d7f3de8550147e638b050117ceb60e4ea8cae6924343eb4"
+    "sha256": "72746d21f434233ace0f41a07a790098ef8a1ef082d8d03a9a9d7e4cf1ae16dd"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 31
+  "built_ms": 55
 }

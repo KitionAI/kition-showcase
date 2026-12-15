@@ -12,7 +12,7 @@ Clock-in and clock-out times turned into daily hours, daily overtime past eight 
 | Document | [weekly-timesheet.xlsx](weekly-timesheet.xlsx) (10 KB) |
 | Contents | 1 sheet; used range A1:I17 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 51 commands in 34 ms |
+| Built by | `kition-sheet`: 51 commands in 43 ms |
 
 ## About
 
@@ -149,22 +149,25 @@ signature block is ready for printing.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#155e75"
+    color:
+      rgb: "#155E75"
 - command: format.color
   params:
     range: A2:A3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: D2:D3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: B2:B3
@@ -174,26 +177,29 @@ signature block is ready for printing.
 - command: format.color
   params:
     range: E2:E3
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.numberFormat
   params:
     range: E2
-    format: d mmm yyyy
+    code: d mmm yyyy
 - command: format.numberFormat
   params:
     range: E3
-    format: $$0.00
+    code: $$0.00
 - command: format.alignLeft
   params:
     range: E2:E3
 - command: format.fillColor
   params:
     range: A5:I5
-    color: "#155e75"
+    color:
+      rgb: "#155E75"
 - command: format.color
   params:
     range: A5:I5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:I5
@@ -203,22 +209,23 @@ signature block is ready for printing.
 - command: format.numberFormat
   params:
     range: B6:B12
-    format: d mmm
+    code: d mmm
 - command: format.numberFormat
   params:
     range: C6:F12
-    format: h:mm AM/PM
+    code: h:mm AM/PM
 - command: format.alignCenter
   params:
     range: B6:F12
 - command: format.color
   params:
     range: C6:F12
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.numberFormat
   params:
     range: G6:I13
-    format: 0.00;;""
+    code: 0.00;;""
 - command: format.alignCenter
   params:
     range: G6:I13
@@ -229,23 +236,23 @@ signature block is ready for printing.
   params:
     range: A6:I12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: A6:I12
     rule:
-      type: expression
+      kind: expression
       formula: =WEEKDAY($B6,2)>5
       style:
         fill:
-          fg:
-            Rgb: 14873076
-          pattern: Solid
+          color:
+            rgb: "#E2F1F4"
 - command: conditionalFormat.apply
   params:
     range: I6:I12
     rule:
-      type: expression
+      kind: expression
       formula: =I6>0
       preset: yellowFillDarkYellowText
 - command: format.bold
@@ -254,7 +261,8 @@ signature block is ready for printing.
 - command: format.fillColor
   params:
     range: A13:I13
-    color: "#ecfeff"
+    color:
+      rgb: "#ECFEFF"
 - command: format.borders
   params:
     range: A13:I13
@@ -262,59 +270,65 @@ signature block is ready for printing.
 - command: format.numberFormat
   params:
     range: H15:H16
-    format: 0.00 "h"
+    code: 0.00 "h"
 - command: format.numberFormat
   params:
     range: I15:I17
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.color
   params:
     range: F15:H16
-    color: "#4b5563"
+    color:
+      rgb: "#4B5563"
 - command: format.bold
   params:
     range: F17:I17
 - command: format.fillColor
   params:
     range: F17:I17
-    color: "#155e75"
+    color:
+      rgb: "#155E75"
 - command: format.color
   params:
     range: F17:I17
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.borders
   params:
     range: B15:D15
     preset: bottom
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.borders
   params:
     range: B17:D17
     preset: bottom
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: A15:A17
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.italic
   params:
     range: A15:A17
 - command: column.setWidth
   params:
     cols: A:A
-    width: 118
+    width: 88.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 92
+    width: 69
 - command: column.setWidth
   params:
     cols: C:F
-    width: 80
+    width: 60
 - command: column.setWidth
   params:
     cols: G:I
-    width: 66
+    width: 49.5
 - command: sheet.read
   params:
     range: A6:B12

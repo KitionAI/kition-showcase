@@ -82,49 +82,49 @@ steps:
         - [70, C]
         - [80, B]
         - [90, A]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#065f46" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:E4", color: "#065f46" } }
-  - { command: format.fillColor, params: { range: "G4:H4", color: "#065f46" } }
-  - { command: format.fillColor, params: { range: "G18:I18", color: "#065f46" } }
-  - { command: format.fillColor, params: { range: "K18:L18", color: "#6b7280" } }
-  - { command: format.color, params: { range: "A4:L4", color: "#ffffff" } }
-  - { command: format.color, params: { range: "G18:L18", color: "#ffffff" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#065F46" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:E4", color: { rgb: "#065F46" } } }
+  - { command: format.fillColor, params: { range: "G4:H4", color: { rgb: "#065F46" } } }
+  - { command: format.fillColor, params: { range: "G18:I18", color: { rgb: "#065F46" } } }
+  - { command: format.fillColor, params: { range: "K18:L18", color: { rgb: "#6B7280" } } }
+  - { command: format.color, params: { range: "A4:L4", color: { rgb: "#FFFFFF" } } }
+  - { command: format.color, params: { range: "G18:L18", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:L4" } }
   - { command: format.bold, params: { range: "G18:L18" } }
   - { command: format.alignCenter, params: { range: "B4:E28" } }
   - { command: format.alignRight, params: { range: "H4" } }
-  - { command: format.numberFormat, params: { range: "D5:D28", format: "+0.00;-0.00;0.00" } }
+  - { command: format.numberFormat, params: { range: "D5:D28", code: "+0.00;-0.00;0.00" } }
   - { command: format.bold, params: { range: "E5:E28" } }
-  - { command: format.borders, params: { range: "A5:E28", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: conditionalFormat.apply, params: { range: "D5:D28", rule: { type: colorScale, colors: ["#f87171", "#ffffff", "#34d399"] } } }
-  - { command: conditionalFormat.apply, params: { range: "B5:B28", rule: { type: expression, formula: "=B5<60", preset: lightRedFillDarkRedText } } }
-  - { command: format.numberFormat, params: { range: "H6:H7", format: "0.0" } }
-  - { command: format.numberFormat, params: { range: "H9", format: "0.00" } }
-  - { command: format.numberFormat, params: { range: "H12:H14", format: "0.0#" } }
-  - { command: format.numberFormat, params: { range: "H15", format: "0.0%" } }
-  - { command: format.borders, params: { range: "G5:H15", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "G15:H15", preset: bottom, color: "#065f46" } }
-  - { command: format.fillColor, params: { range: "G6:H6", color: "#ecfdf5" } }
+  - { command: format.borders, params: { range: "A5:E28", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: conditionalFormat.apply, params: { range: "D5:D28", rule: { kind: colorScale, stops: [{ threshold: { kind: min }, color: { rgb: "#F87171" } }, { threshold: { kind: percentile, value: 0.5 }, color: { rgb: "#FFFFFF" } }, { threshold: { kind: max }, color: { rgb: "#34D399" } }] } } }
+  - { command: conditionalFormat.apply, params: { range: "B5:B28", rule: { kind: expression, formula: "=B5<60", preset: lightRedFillDarkRedText } } }
+  - { command: format.numberFormat, params: { range: "H6:H7", code: "0.0" } }
+  - { command: format.numberFormat, params: { range: H9, code: "0.00" } }
+  - { command: format.numberFormat, params: { range: "H12:H14", code: "0.0#" } }
+  - { command: format.numberFormat, params: { range: H15, code: "0.0%" } }
+  - { command: format.borders, params: { range: "G5:H15", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "G15:H15", preset: bottom, color: { rgb: "#065F46" } } }
+  - { command: format.fillColor, params: { range: "G6:H6", color: { rgb: "#ECFDF5" } } }
   - { command: format.bold, params: { range: "G6:H6" } }
   - { command: format.alignCenter, params: { range: "H18:I23" } }
-  - { command: format.color, params: { range: "I19:I23", color: "#6b7280" } }
+  - { command: format.color, params: { range: "I19:I23", color: { rgb: "#6B7280" } } }
   - { command: format.alignCenter, params: { range: "K18:L23" } }
-  - { command: format.color, params: { range: "K19:L23", color: "#4b5563" } }
-  - { command: format.borders, params: { range: "G19:I23", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "K18:L23", preset: outside, color: "#9ca3af" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 70 } }
-  - { command: column.setWidth, params: { cols: "B:E", width: 54 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 24 } }
-  - { command: column.setWidth, params: { cols: "G:G", width: 118 } }
-  - { command: column.setWidth, params: { cols: "H:I", width: 60 } }
-  - { command: column.setWidth, params: { cols: "J:J", width: 24 } }
-  - { command: column.setWidth, params: { cols: "K:L", width: 48 } }
-  - { command: chart.insert, params: { range: "G18:H23", type: column }, as: chart }
+  - { command: format.color, params: { range: "K19:L23", color: { rgb: "#4B5563" } } }
+  - { command: format.borders, params: { range: "G19:I23", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "K18:L23", preset: outside, color: { rgb: "#9CA3AF" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "B:E", width: 40.5 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 18 } }
+  - { command: column.setWidth, params: { cols: "G:G", width: 88.5 } }
+  - { command: column.setWidth, params: { cols: "H:I", width: 45 } }
+  - { command: column.setWidth, params: { cols: "J:J", width: 18 } }
+  - { command: column.setWidth, params: { cols: "K:L", width: 36 } }
+  - { command: chart.insert, params: { range: "G18:H23", kind: column }, as: chart }
   - { command: chart.set, params: { title: Score distribution, legend: none, dataLabels: true, at: J4, width: 330, height: 250 } }
-  - { command: chart.formatSelection, params: { series: 0, color: "#10b981" } }
+  - { command: chart.formatSelection, params: { series: 0, color: { rgb: "#10B981" } } }
   - { command: sheet.read, params: { range: "A5:E10" }, as: roster }
   - { command: sheet.read, params: { range: "H5:H15" }, as: stats }
   - { command: sheet.read, params: { range: "H19:H24" }, as: bins }

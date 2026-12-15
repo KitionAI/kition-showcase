@@ -12,7 +12,7 @@ Quarterly payouts for eight reps with tiered marginal commission from a named LA
 | Document | [sales-commission-calculator.xlsx](sales-commission-calculator.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:M13 |
 | Features | `sheet.formulas.functions`, `sheet.formulas.names`, `sheet.format.conditional`, `sheet.format.number` |
-| Built by | `kition-sheet`: 59 commands in 31 ms |
+| Built by | `kition-sheet`: 59 commands in 55 ms |
 
 ## About
 
@@ -143,26 +143,30 @@ performers and the reps below plan.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:J4
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.color
   params:
     range: A4:J4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:J4
@@ -178,26 +182,27 @@ performers and the reps below plan.
 - command: format.numberFormat
   params:
     range: C5:D13
-    format: "#,##0"
+    code: "#,##0"
 - command: format.color
   params:
     range: C5:D12
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.numberFormat
   params:
     range: E5:E13
-    format: 0.0%
+    code: 0.0%
 - command: format.alignCenter
   params:
     range: F5:G12
 - command: format.numberFormat
   params:
     range: G5:G12
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: H5:J13
-    format: $$#,##0
+    code: $$#,##0
 - command: format.bold
   params:
     range: J5:J13
@@ -205,14 +210,16 @@ performers and the reps below plan.
   params:
     range: A5:J12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: A13:J13
 - command: format.fillColor
   params:
     range: A13:J13
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.borders
   params:
     range: A13:J13
@@ -221,30 +228,30 @@ performers and the reps below plan.
   params:
     range: F5:F12
     rule:
-      type: expression
+      kind: expression
       formula: =F5="Elite"
       style:
         font:
           bold: true
           color:
-            Rgb: 1467700
+            rgb: "#166534"
         fill:
-          fg:
-            Rgb: 14482663
-          pattern: Solid
+          color:
+            rgb: "#DCFCE7"
 - command: conditionalFormat.apply
   params:
     range: F5:F12
     rule:
-      type: expression
+      kind: expression
       formula: =F5="Below plan"
       preset: lightRedFillDarkRedText
 - command: conditionalFormat.apply
   params:
     range: E5:E12
     rule:
-      type: dataBar
-      color: "#93c5fd"
+      kind: dataBar
+      color:
+        rgb: "#93C5FD"
 - command: format.bold
   params:
     range: L3
@@ -262,15 +269,18 @@ performers and the reps below plan.
 - command: format.color
   params:
     range: L3
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.fillColor
   params:
     range: L4:M4
-    color: "#e2e8f0"
+    color:
+      rgb: "#E2E8F0"
 - command: format.fillColor
   params:
     range: L10:M10
-    color: "#e2e8f0"
+    color:
+      rgb: "#E2E8F0"
 - command: format.bold
   params:
     range: L4:M4
@@ -280,73 +290,77 @@ performers and the reps below plan.
 - command: format.numberFormat
   params:
     range: L5:L7
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: M5:M7
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: L11:L12
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: M11:M12
-    format: $$#,##0
+    code: $$#,##0
 - command: format.color
   params:
     range: L5:M7
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: L11:M12
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.borders
   params:
     range: L4:M7
     preset: outside
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: format.borders
   params:
     range: L10:M12
     preset: outside
-    color: "#94a3b8"
+    color:
+      rgb: "#94A3B8"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 52
+    width: 39
 - command: column.setWidth
   params:
     cols: C:D
-    width: 66
+    width: 49.5
 - command: column.setWidth
   params:
     cols: E:E
-    width: 84
+    width: 63
 - command: column.setWidth
   params:
     cols: F:F
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: G:G
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: H:J
-    width: 72
+    width: 54
 - command: column.setWidth
   params:
     cols: K:K
-    width: 24
+    width: 18
 - command: column.setWidth
   params:
     cols: L:M
-    width: 72
+    width: 54
 - command: sheet.read
   params:
     range: E5:J13

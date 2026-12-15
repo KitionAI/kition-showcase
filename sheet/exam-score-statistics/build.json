@@ -12,8 +12,8 @@
   "commands": 52,
   "document": {
     "name": "exam-score-statistics.xlsx",
-    "bytes": 16351,
-    "sha256": "418dd858b4407beb017972de8dd5787f9abd853798170c46a8e299edfd2d239d"
+    "bytes": 16339,
+    "sha256": "4045112d44c96d71fa519e45ebc92138b5410727716fae86f59e95e963b88496"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 32
+  "built_ms": 167
 }

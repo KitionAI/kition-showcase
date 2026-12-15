@@ -12,7 +12,7 @@ Two capital projects compared on NPV, IRR, MIRR, profitability index and payback
 | Document | [project-appraisal-npv-irr.xlsx](project-appraisal-npv-irr.xlsx) (12 KB) |
 | Contents | 1 sheet; used range A1:H20 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 44 commands in 36 ms |
+| Built by | `kition-sheet`: 44 commands in 46 ms |
 
 ## About
 
@@ -127,43 +127,50 @@ red, and the verdict row says which projects clear the hurdle rate.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.numberFormat
   params:
     range: B4:B5
-    format: 0.0%
+    code: 0.0%
 - command: format.color
   params:
     range: B4:B5
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A4:B5
-    color: "#fff7ed"
+    color:
+      rgb: "#FFF7ED"
 - command: format.borders
   params:
     range: A4:B5
     preset: outside
-    color: "#fdba74"
+    color:
+      rgb: "#FDBA74"
 - command: format.fillColor
   params:
     range: A7:H7
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A7:H7
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A7:H7
@@ -176,31 +183,36 @@ red, and the verdict row says which projects clear the hurdle rate.
 - command: format.color
   params:
     range: A10
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.borders
   params:
     range: A10:H10
     preset: bottom
-    color: "#fdba74"
+    color:
+      rgb: "#FDBA74"
 - command: format.numberFormat
   params:
     range: B8:H12
-    format: "#,##0;[Red](#,##0)"
+    code: "#,##0;[Red](#,##0)"
 - command: format.color
   params:
     range: B8:H9
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.increaseIndent
   params:
     range: A11:A12
 - command: format.fillColor
   params:
     range: A14:C14
-    color: "#7c2d12"
+    color:
+      rgb: "#7C2D12"
 - command: format.color
   params:
     range: A14:C14
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A14:C14
@@ -210,24 +222,25 @@ red, and the verdict row says which projects clear the hurdle rate.
 - command: format.numberFormat
   params:
     range: B15:C15
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B16:C17
-    format: 0.00%
+    code: 0.00%
 - command: format.numberFormat
   params:
     range: B18:C18
-    format: "0.000"
+    code: "0.000"
 - command: format.numberFormat
   params:
     range: B19:C19
-    format: 0.0 "yrs"
+    code: 0.0 "yrs"
 - command: format.borders
   params:
     range: A15:C19
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.bold
   params:
     range: A20:C20
@@ -242,14 +255,14 @@ red, and the verdict row says which projects clear the hurdle rate.
   params:
     range: B20:C20
     rule:
-      type: expression
+      kind: expression
       formula: =B20="Accept"
       preset: greenFillDarkGreenText
 - command: conditionalFormat.apply
   params:
     range: B15:C15
     rule:
-      type: expression
+      kind: expression
       formula: =B15=MAX($B$15:$C$15)
       style:
         font:
@@ -257,19 +270,19 @@ red, and the verdict row says which projects clear the hurdle rate.
 - command: column.setWidth
   params:
     cols: A:A
-    width: 140
+    width: 105
 - command: column.setWidth
   params:
     cols: B:H
-    width: 76
+    width: 57
 - command: column.setWidth
   params:
     cols: B:C
-    width: 92
+    width: 69
 - command: chart.insert
   params:
     range: A7:H9
-    type: column
+    kind: column
     subtype: clustered
   as: chart
 - command: chart.set
@@ -282,11 +295,13 @@ red, and the verdict row says which projects clear the hurdle rate.
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#c2410c"
+    color:
+      rgb: "#C2410C"
 - command: chart.formatSelection
   params:
     series: 1
-    color: "#facc15"
+    color:
+      rgb: "#FACC15"
 - command: sheet.read
   params:
     range: B15:C20

@@ -12,8 +12,8 @@
   "commands": 41,
   "document": {
     "name": "monthly-habit-tracker.xlsx",
-    "bytes": 16587,
-    "sha256": "66455646a019d038ebfd5b71bd7aa7c9b08b6ae6ad2a66df9c04a33f54582e70"
+    "bytes": 16544,
+    "sha256": "a30d6edcc98cd1e47f8ff60fa6f4b24282c6a7fc6a17fce41ee7a9a5b51ad102"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 114
+  "built_ms": 76
 }

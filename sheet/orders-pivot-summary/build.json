@@ -12,8 +12,8 @@
   "commands": 24,
   "document": {
     "name": "orders-pivot-summary.xlsx",
-    "bytes": 19345,
-    "sha256": "80f07f07753ebf68843e70ff7a27143e3a80314e337a099cfeebd95a81834372"
+    "bytes": 19313,
+    "sha256": "9a8eb8f9071d14021b3918a33caa11b8c691b731526113b8178df86b34825f3a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 23
+  "built_ms": 21
 }

@@ -12,8 +12,8 @@
   "commands": 46,
   "document": {
     "name": "sumifs-regional-sales.xlsx",
-    "bytes": 16062,
-    "sha256": "1823fb47c9c1f8d226d6c7cb388fb6503315c3ff34219e30d3d4a98c30ec8003"
+    "bytes": 16063,
+    "sha256": "de7979e841081746cfca77f11ce9da92d7ebc6fb72acd6f4343c7381e408a4aa"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 19
+  "built_ms": 24
 }

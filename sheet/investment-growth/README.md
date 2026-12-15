@@ -12,7 +12,7 @@ Twenty-five years of monthly saving projected with FV, split into money paid in 
 | Document | [investment-growth.xlsx](investment-growth.xlsx) (17 KB) |
 | Contents | 1 sheet; used range A1:F36 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.number`, `sheet.charts.design` |
-| Built by | `kition-sheet`: 39 commands in 25 ms |
+| Built by | `kition-sheet`: 39 commands in 27 ms |
 
 ## About
 
@@ -103,75 +103,84 @@ filled down; the age column is text (TEXT) so the chart reads it as its categori
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#4c1d95"
+    color:
+      rgb: "#4C1D95"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.color
   params:
     range: B4:B9
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.fillColor
   params:
     range: A4:B9
-    color: "#f5f3ff"
+    color:
+      rgb: "#F5F3FF"
 - command: format.borders
   params:
     range: A4:B9
     preset: outside
-    color: "#c4b5fd"
+    color:
+      rgb: "#C4B5FD"
 - command: format.numberFormat
   params:
     range: B4:B5
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B6:B7
-    format: 0.0%
+    code: 0.0%
 - command: format.fillColor
   params:
     range: D4:E8
-    color: "#4c1d95"
+    color:
+      rgb: "#4C1D95"
 - command: format.color
   params:
     range: D4:E8
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: E4:E8
 - command: format.numberFormat
   params:
     range: E4:E7
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: E8
-    format: 0.0%
+    code: 0.0%
 - command: format.fontSize
   params:
     range: E4
-    size: 14
+    fontSize: 14
 - command: format.bold
   params:
     range: A10:F10
 - command: format.color
   params:
     range: A10:F10
-    color: "#4c1d95"
+    color:
+      rgb: "#4C1D95"
 - command: format.borders
   params:
     range: A10:F10
     preset: bottom
     style: medium
-    color: "#4c1d95"
+    color:
+      rgb: "#4C1D95"
 - command: format.alignCenter
   params:
     range: A10:B36
@@ -181,48 +190,48 @@ filled down; the age column is text (TEXT) so the chart reads it as its categori
 - command: format.numberFormat
   params:
     range: C11:F36
-    format: "#,##0"
+    code: "#,##0"
 - command: conditionalFormat.apply
   params:
     range: A11:F36
     rule:
-      type: expression
+      kind: expression
       formula: =MOD($A11,5)=0
       style:
         fill:
-          fg:
-            Rgb: 16118783
-          pattern: Solid
+          color:
+            rgb: "#F5F3FF"
 - command: conditionalFormat.apply
   params:
     range: E11:E36
     rule:
-      type: dataBar
-      color: "#c4b5fd"
+      kind: dataBar
+      color:
+        rgb: "#C4B5FD"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 128
+    width: 96
 - command: column.setWidth
   params:
     cols: B:B
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: C:C
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: D:D
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: E:F
-    width: 92
+    width: 69
 - command: chart.insert
   params:
     range: B10:D36
-    type: line
+    kind: line
   as: chart
 - command: chart.set
   params:
@@ -234,11 +243,13 @@ filled down; the age column is text (TEXT) so the chart reads it as its categori
 - command: chart.formatSelection
   params:
     series: 0
-    color: "#a3a3a3"
+    color:
+      rgb: "#A3A3A3"
 - command: chart.formatSelection
   params:
     series: 1
-    color: "#6d28d9"
+    color:
+      rgb: "#6D28D9"
 - command: sheet.read
   params:
     range: D4:E8

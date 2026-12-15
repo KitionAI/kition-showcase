@@ -9,10 +9,10 @@ A triage sheet with dropdown lists for severity, status and owner, number and da
 
 | | |
 |---|---|
-| Document | [bug-triage-validation.xlsx](bug-triage-validation.xlsx) (13 KB) |
+| Document | [bug-triage-validation.xlsx](bug-triage-validation.xlsx) (14 KB) |
 | Contents | 2 sheets; used range A1:G20 |
 | Features | `sheet.data.tools`, `sheet.review.comments`, `sheet.format.conditional`, `sheet.sheets.manage` |
-| Built by | `kition-sheet`: 52 commands in 73 ms |
+| Built by | `kition-sheet`: 52 commands in 63 ms |
 
 ## About
 
@@ -32,7 +32,7 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
 - `results.invalid.invalid`: `["F12"]`
 - `results.doc.sheets.0.validations`: `5`
 - `results.doc.sheets.0.comments`: `2`
-- `results.thread.comment`: `{"author":"Dana","threaded":true,"replies":[["Bilal","Yes: the app closes and unsaved work is lost."]]}`
+- `results.thread.comment`: `{"author":"Dana","threaded":true,"replies":[{"author":"Bilal","text":"Yes: the app closes and unsaved work is lost."}]}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -136,8 +136,8 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
 - command: data.validation
   params:
     range: C5:C20
-    type: list
-    formula1: Critical,High,Medium,Low
+    kind: list
+    value: Critical,High,Medium,Low
     inputTitle: Severity
     inputMessage: How bad is it for users?
     errorStyle: stop
@@ -146,24 +146,24 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
 - command: data.validation
   params:
     range: D5:D20
-    type: list
-    formula1: New,In progress,Blocked,Done
+    kind: list
+    value: New,In progress,Blocked,Done
     errorStyle: stop
     errorMessage: Choose a status from the list.
 - command: data.validation
   params:
     range: E5:E20
-    type: list
-    formula1: =Lists!$A$2:$A$6
+    kind: list
+    value: =Lists!$A$2:$A$6
     errorStyle: warning
     errorMessage: That person is not on the team list.
 - command: data.validation
   params:
     range: F5:F20
-    type: decimal
+    kind: decimal
     operator: between
-    formula1: "0.5"
-    formula2: "40"
+    value: "0.5"
+    secondValue: "40"
     inputTitle: Estimate
     inputMessage: Hours, from 0.5 to 40. Split anything larger.
     errorStyle: stop
@@ -172,10 +172,10 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
 - command: data.validation
   params:
     range: G5:G20
-    type: date
+    kind: date
     operator: between
-    formula1: =DATE(2026,11,2)
-    formula2: =DATE(2026,11,30)
+    value: =DATE(2026,11,2)
+    secondValue: =DATE(2026,11,30)
     errorStyle: stop
     errorMessage: Due dates must fall in the November release window.
 - command: comment.addNote
@@ -197,171 +197,178 @@ the checks find it. Notes and a threaded comment carry the triage discussion.
   params:
     range: C5:C20
     rule:
-      type: expression
+      kind: expression
       formula: =C5="Critical"
       style:
         font:
           color:
-            Rgb: 16777215
+            rgb: "#FFFFFF"
           bold: true
         fill:
-          fg:
-            Rgb: 12139568
-          pattern: Solid
+          color:
+            rgb: "#B93C30"
 - command: conditionalFormat.apply
   params:
     range: C5:C20
     rule:
-      type: expression
+      kind: expression
       formula: =C5="High"
       preset: lightRedFillDarkRedText
 - command: conditionalFormat.apply
   params:
     range: C5:C20
     rule:
-      type: expression
+      kind: expression
       formula: =C5="Medium"
-      preset: yellowFill
+      preset: yellowFillDarkYellowText
 - command: conditionalFormat.apply
   params:
     range: D5:D20
     rule:
-      type: expression
+      kind: expression
       formula: =D5="Done"
       style:
         font:
           color:
-            Rgb: 10066329
-          strike: true
+            rgb: "#999999"
+          strikethrough: single
 - command: conditionalFormat.apply
   params:
     range: D5:D20
     rule:
-      type: expression
+      kind: expression
       formula: =D5="Blocked"
       style:
         font:
           color:
-            Rgb: 12139568
+            rgb: "#B93C30"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: F5:F20
     rule:
-      type: expression
+      kind: expression
       formula: =AND(F5<>"",OR(F5<0.5,F5>40))
       style:
         font:
           color:
-            Rgb: 12139568
+            rgb: "#B93C30"
           bold: true
         fill:
-          fg:
-            Rgb: 16771304
-          pattern: Solid
+          color:
+            rgb: "#FFE8E8"
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#7f1d1d"
+    color:
+      rgb: "#7F1D1D"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:G4
-    color: "#262626"
+    color:
+      rgb: "#262626"
 - command: format.color
   params:
     range: A4:G4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:G4
-    on: true
+    bold: true
 - command: format.fontName
   params:
     range: A5:A12
-    name: JetBrains Mono
+    fontFamily: JetBrains Mono
 - command: format.fontSize
   params:
     range: A5:A12
-    size: 9
+    fontSize: 9
 - command: format.alignCenter
   params:
     range: C4:E12
 - command: format.numberFormat
   params:
     range: F5:F20
-    format: 0.0" h"
+    code: 0.0" h"
 - command: format.numberFormat
   params:
     range: G5:G20
-    format: ddd d mmm
+    code: ddd d mmm
 - command: format.alignRight
   params:
     range: F4:G4
 - command: format.fillColor
   params:
     range: C5:G12
-    color: "#fafafa"
+    color:
+      rgb: "#FAFAFA"
 - command: format.borders
   params:
     range: A5:G12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A12:G12
     preset: bottom
-    color: "#262626"
+    color:
+      rgb: "#262626"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: B:B
-    width: 230
+    width: 172.5
 - command: column.setWidth
   params:
     cols: C:E
-    width: 78
+    width: 58.5
 - command: column.setWidth
   params:
     cols: F:G
-    width: 82
+    width: 61.5
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:12
-    height: 21
+    height: 15.75
 - command: format.alignMiddle
   params:
     range: A4:G12
 - command: sheet.tabColor
   params:
     sheet: Triage
-    color: "#b91c1c"
+    color:
+      rgb: "#B91C1C"
 - command: sheet.tabColor
   params:
     sheet: Lists
-    color: "#737373"
+    color:
+      rgb: "#737373"
 - command: data.validate
   params:
     cell: C13

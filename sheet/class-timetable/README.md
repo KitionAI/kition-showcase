@@ -12,7 +12,7 @@ A secondary-school week with double lessons as merged cells, merged break rows a
 | Document | [class-timetable.xlsx](class-timetable.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:J12 |
 | Features | `sheet.format.alignment`, `sheet.format.conditional`, `sheet.formulas.functions`, `sheet.format.font` |
-| Built by | `kition-sheet`: 75 commands in 43 ms |
+| Built by | `kition-sheet`: 75 commands in 64 ms |
 
 ## About
 
@@ -179,203 +179,197 @@ lessons per subject with COUNTIF, where a merged double counts as one lesson.
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Mathematics
       style:
         fill:
-          fg:
-            Rgb: 14412542
-          pattern: Solid
+          color:
+            rgb: "#DBEAFE"
         font:
           color:
-            Rgb: 1982639
+            rgb: "#1E40AF"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Physics
       style:
         fill:
-          fg:
-            Rgb: 14739455
-          pattern: Solid
+          color:
+            rgb: "#E0E7FF"
         font:
           color:
-            Rgb: 3616931
+            rgb: "#3730A3"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Chemistry
       style:
         fill:
-          fg:
-            Rgb: 14739455
-          pattern: Solid
+          color:
+            rgb: "#E0E7FF"
         font:
           color:
-            Rgb: 3616931
+            rgb: "#3730A3"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Biology
       style:
         fill:
-          fg:
-            Rgb: 14482663
-          pattern: Solid
+          color:
+            rgb: "#DCFCE7"
         font:
           color:
-            Rgb: 1467700
+            rgb: "#166534"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: English
       style:
         fill:
-          fg:
-            Rgb: 16770278
-          pattern: Solid
+          color:
+            rgb: "#FFE4E6"
         font:
           color:
-            Rgb: 10424889
+            rgb: "#9F1239"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Spanish
       style:
         fill:
-          fg:
-            Rgb: 16770278
-          pattern: Solid
+          color:
+            rgb: "#FFE4E6"
         font:
           color:
-            Rgb: 10424889
+            rgb: "#9F1239"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: History
       style:
         fill:
-          fg:
-            Rgb: 16708551
-          pattern: Solid
+          color:
+            rgb: "#FEF3C7"
         font:
           color:
-            Rgb: 9584654
+            rgb: "#92400E"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Geography
       style:
         fill:
-          fg:
-            Rgb: 16708551
-          pattern: Solid
+          color:
+            rgb: "#FEF3C7"
         font:
           color:
-            Rgb: 9584654
+            rgb: "#92400E"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Art
       style:
         fill:
-          fg:
-            Rgb: 15984895
-          pattern: Solid
+          color:
+            rgb: "#F3E8FF"
         font:
           color:
-            Rgb: 7020968
+            rgb: "#6B21A8"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Music
       style:
         fill:
-          fg:
-            Rgb: 15984895
-          pattern: Solid
+          color:
+            rgb: "#F3E8FF"
         font:
           color:
-            Rgb: 7020968
+            rgb: "#6B21A8"
           bold: true
 - command: conditionalFormat.apply
   params:
     range: C5:G12
     rule:
-      type: containsText
+      kind: containsText
       text: Physical education
       style:
         fill:
-          fg:
-            Rgb: 13433841
-          pattern: Solid
+          color:
+            rgb: "#CCFBF1"
         font:
           color:
-            Rgb: 1138265
+            rgb: "#115E59"
           bold: true
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
-    on: true
+    bold: true
 - command: format.color
   params:
     range: A1
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.italic
   params:
     range: A2
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:G4
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.fillColor
   params:
     range: I4:J4
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.color
   params:
     range: A4:J4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:J4
-    on: true
+    bold: true
 - command: format.alignCenter
   params:
     range: A4:G12
@@ -388,131 +382,145 @@ lessons per subject with COUNTIF, where a merged double counts as one lesson.
 - command: format.bold
   params:
     range: A5:A12
-    on: true
+    bold: true
 - command: format.color
   params:
     range: B5:B12
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fontSize
   params:
     range: B5:B12
-    size: 9
+    fontSize: 9
 - command: format.fillColor
   params:
     range: A7:G7
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.fillColor
   params:
     range: A10:G10
-    color: "#f1f5f9"
+    color:
+      rgb: "#F1F5F9"
 - command: format.italic
   params:
     range: A7:G7
-    on: true
+    italic: true
 - command: format.italic
   params:
     range: A10:G10
-    on: true
+    italic: true
 - command: format.color
   params:
     range: A7:G7
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.color
   params:
     range: A10:G10
-    color: "#64748b"
+    color:
+      rgb: "#64748B"
 - command: format.borders
   params:
     range: A4:G12
     preset: all
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     style: medium
 - command: format.fillColor
   params:
     range: I5:J5
-    color: "#dbeafe"
+    color:
+      rgb: "#DBEAFE"
 - command: format.fillColor
   params:
     range: I6:J6
-    color: "#e0e7ff"
+    color:
+      rgb: "#E0E7FF"
 - command: format.fillColor
   params:
     range: I8:J8
-    color: "#ffe4e6"
+    color:
+      rgb: "#FFE4E6"
 - command: format.fillColor
   params:
     range: I9:J9
-    color: "#fef3c7"
+    color:
+      rgb: "#FEF3C7"
 - command: format.fillColor
   params:
     range: I11:J11
-    color: "#f3e8ff"
+    color:
+      rgb: "#F3E8FF"
 - command: format.bold
   params:
     range: I5:J12
-    on: true
+    bold: true
 - command: format.color
   params:
     range: I5:J12
-    color: "#334155"
+    color:
+      rgb: "#334155"
 - command: format.borders
   params:
     range: I4:J12
     preset: insideHorizontal
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
     style: medium
 - command: format.borders
   params:
     range: I12:J12
     preset: topBottom
-    color: "#0f172a"
+    color:
+      rgb: "#0F172A"
 - command: format.alignCenter
   params:
     range: J4:J12
 - command: column.setWidth
   params:
     cols: A:A
-    width: 46
+    width: 34.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 74
+    width: 55.5
 - command: column.setWidth
   params:
     cols: C:G
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: H:H
-    width: 20
+    width: 15
 - command: column.setWidth
   params:
     cols: I:I
-    width: 118
+    width: 88.5
 - command: column.setWidth
   params:
     cols: J:J
-    width: 54
+    width: 40.5
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:4
-    height: 24
+    height: 18
 - command: row.setHeight
   params:
     rows: 5:12
-    height: 34
+    height: 25.5
 - command: row.setHeight
   params:
     rows: 7:7
-    height: 20
+    height: 15
 - command: row.setHeight
   params:
     rows: 10:10
-    height: 20
+    height: 15
 - command: sheet.read
   params:
     range: J5:J12

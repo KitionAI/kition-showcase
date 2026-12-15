@@ -29,47 +29,38 @@ steps:
         - [Meetings use my time well, 26, 57, 60, 49, 18, "=SUM(B11:F11)", "=(E11+F11-B11-C11)/G11"]
         - [I would recommend working here, 7, 19, 41, 89, 56, "=SUM(B12:F12)", "=(E12+F12-B12-C12)/G12"]
   - { command: data.sort, params: { range: "A4:H12", header: true, keys: [{ column: H, order: desc }] } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#1f2937" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#1F2937" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:H4", color: "#1f2937" } }
-  - { command: format.color, params: { range: "A4:H4", color: "#ffffff" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:H4", color: { rgb: "#1F2937" } } }
+  - { command: format.color, params: { range: "A4:H4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:H4" } }
   - { command: format.wrapText, params: { range: "A4:H4" } }
   - { command: format.alignCenter, params: { range: "B4:H12" } }
   - { command: format.alignMiddle, params: { range: "A4:H12" } }
-  - { command: format.numberFormat, params: { range: "H5:H12", format: "+0%;-0%;0%" } }
-  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { type: colorScale, colors: ["#f4a582", "#f7f7f7", "#92c5de"] } } }
+  - { command: format.numberFormat, params: { range: "H5:H12", code: "+0%;-0%;0%" } }
+  - { command: conditionalFormat.apply, params: { range: "H5:H12", rule: { kind: colorScale, stops: [{ threshold: { kind: min }, color: { rgb: "#F4A582" } }, { threshold: { kind: percentile, value: 0.5 }, color: { rgb: "#F7F7F7" } }, { threshold: { kind: max }, color: { rgb: "#92C5DE" } }] } } }
   - { command: format.bold, params: { range: "H5:H12" } }
-  - { command: format.color, params: { range: "G5:G12", color: "#6b7280" } }
-  - { command: format.borders, params: { range: "A5:H12", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "A12:H12", preset: bottom, color: "#1f2937" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 190 } }
-  - { command: column.setWidth, params: { cols: "B:H", width: 60 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "4:4", height: 32 } }
-  - { command: row.setHeight, params: { rows: "5:12", height: 21 } }
-  - { command: chart.insert, params: { range: "A4:F12", type: bar, subtype: stacked100, at: A14, width: 610, height: 280 }, as: chart }
-  - command: drawing.chart
-    params:
-      id: "1"
-      title: Share of responses by answer
-      legend: bottom
-      seriesFormat:
-        - { index: 0, color: "#ca0020" }
-        - { index: 1, color: "#f4a582" }
-        - { index: 2, color: "#d1d5db" }
-        - { index: 3, color: "#92c5de" }
-        - { index: 4, color: "#0571b0" }
+  - { command: format.color, params: { range: "G5:G12", color: { rgb: "#6B7280" } } }
+  - { command: format.borders, params: { range: "A5:H12", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "A12:H12", preset: bottom, color: { rgb: "#1F2937" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 142.5 } }
+  - { command: column.setWidth, params: { cols: "B:H", width: 45 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "4:4", height: 24 } }
+  - { command: row.setHeight, params: { rows: "5:12", height: 15.75 } }
+  - { command: chart.insert, params: { range: "A4:F12", kind: bar, subtype: stacked100, at: A14, width: 610, height: 280 }, as: chart }
+  - { command: drawing.chart, params: { ids: ["1"], title: Share of responses by answer, legend: bottom, seriesFormat: [{ index: 0, color: { rgb: "#CA0020" } }, { index: 1, color: { rgb: "#F4A582" } }, { index: 2, color: { rgb: "#D1D5DB" } }, { index: 3, color: { rgb: "#92C5DE" } }, { index: 4, color: { rgb: "#0571B0" } }] } }
   - { command: drawing.describe, params: {}, as: drawing }
   - { command: sheet.read, params: { range: "A5:A12" }, as: order }
   - { command: sheet.read, params: { range: "G5:H5" }, as: top }
 expected:
   - actual: results
     values:
-      drawing.objects.0.chart.kind: percentBar
+      drawing.objects.0.chart.kind: bar
+      drawing.objects.0.chart.grouping: percentStacked
       drawing.objects.0.chart.series: { count: 5, all: { values: { count: 8 } } }
       order.values.0.0: My team works well together
       order.values.7.0: Meetings use my time well

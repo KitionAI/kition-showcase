@@ -12,8 +12,8 @@
   "commands": 48,
   "document": {
     "name": "cash-flow-forecast.xlsx",
-    "bytes": 15278,
-    "sha256": "5d4439cd0737fc7b7e2d7d7a0baa72a5220b90e3bb752f8b4cc6352acf86c4f1"
+    "bytes": 15269,
+    "sha256": "1dd78056f3c13376423e6f35287ff3690977f81b0f080ea385cfd6f1ba0c2d27"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 77
+  "built_ms": 90
 }

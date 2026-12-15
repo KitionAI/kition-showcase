@@ -48,46 +48,39 @@ steps:
         - [Starting level, "=INTERCEPT(B5:B24,SEQUENCE(20))"]
         - [R², "=RSQ(B5:B24,SEQUENCE(20))"]
         - ["Forecast, week 24", "=FORECAST.LINEAR(24,B5:B24,SEQUENCE(20))"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#5b21b6" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#5B21B6" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:C4", color: "#5b21b6" } }
-  - { command: format.color, params: { range: "A4:C4", color: "#ffffff" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:C4", color: { rgb: "#5B21B6" } } }
+  - { command: format.color, params: { range: "A4:C4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:C4" } }
   - { command: format.alignRight, params: { range: "B4:C4" } }
-  - { command: format.numberFormat, params: { range: "B5:B24", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "C5:C24", format: "+#,##0;-#,##0;0" } }
-  - { command: conditionalFormat.apply, params: { range: "C6:C24", rule: { type: expression, formula: "=C6>0", style: { font: { color: { Rgb: 1477711 } } } } } }
-  - { command: conditionalFormat.apply, params: { range: "C6:C24", rule: { type: expression, formula: "=C6<0", style: { font: { color: { Rgb: 12592682 } } } } } }
-  - { command: format.borders, params: { range: "A5:C24", preset: insideHorizontal, color: "#ede9fe" } }
-  - { command: format.borders, params: { range: "A24:C24", preset: bottom, color: "#5b21b6" } }
+  - { command: format.numberFormat, params: { range: "B5:B24", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "C5:C24", code: "+#,##0;-#,##0;0" } }
+  - { command: conditionalFormat.apply, params: { range: "C6:C24", rule: { kind: expression, formula: "=C6>0", style: { font: { color: { rgb: "#168C4F" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "C6:C24", rule: { kind: expression, formula: "=C6<0", style: { font: { color: { rgb: "#C0262A" } } } } } }
+  - { command: format.borders, params: { range: "A5:C24", preset: insideHorizontal, color: { rgb: "#EDE9FE" } } }
+  - { command: format.borders, params: { range: "A24:C24", preset: bottom, color: { rgb: "#5B21B6" } } }
   - { command: cell.mergeAcross, params: { range: "E4:F4" } }
-  - { command: format.fillColor, params: { range: "E4:F4", color: "#5b21b6" } }
-  - { command: format.color, params: { range: "E4:F4", color: "#ffffff" } }
+  - { command: format.fillColor, params: { range: "E4:F4", color: { rgb: "#5B21B6" } } }
+  - { command: format.color, params: { range: "E4:F4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "E4:F4" } }
-  - { command: format.fillColor, params: { range: "E5:F8", color: "#f5f3ff" } }
-  - { command: format.numberFormat, params: { range: "F5:F6", format: "0.0" } }
-  - { command: format.numberFormat, params: { range: "F7", format: "0.000" } }
-  - { command: format.numberFormat, params: { range: "F8", format: "#,##0" } }
+  - { command: format.fillColor, params: { range: "E5:F8", color: { rgb: "#F5F3FF" } } }
+  - { command: format.numberFormat, params: { range: "F5:F6", code: "0.0" } }
+  - { command: format.numberFormat, params: { range: F7, code: "0.000" } }
+  - { command: format.numberFormat, params: { range: F8, code: "#,##0" } }
   - { command: format.bold, params: { range: "F5:F8" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 56 } }
-  - { command: column.setWidth, params: { cols: "B:C", width: 70 } }
-  - { command: column.setWidth, params: { cols: "D:D", width: 24 } }
-  - { command: column.setWidth, params: { cols: "E:E", width: 120 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 70 } }
-  - { command: column.setWidth, params: { cols: "G:K", width: 66 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: chart.insert, params: { range: "A4:B24", type: column, at: E10, width: 520, height: 290 }, as: chart }
-  - command: drawing.chart
-    params:
-      id: "1"
-      title: Weekly sign-ups and linear trend
-      legend: null
-      yAxis: { min: 0, max: 1000, major: 200 }
-      seriesFormat:
-        - { index: 0, color: "#a78bfa", trendline: linear }
+  - { command: column.setWidth, params: { cols: "A:A", width: 42 } }
+  - { command: column.setWidth, params: { cols: "B:C", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "D:D", width: 18 } }
+  - { command: column.setWidth, params: { cols: "E:E", width: 90 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "G:K", width: 49.5 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: chart.insert, params: { range: "A4:B24", kind: column, at: E10, width: 520, height: 290 }, as: chart }
+  - { command: drawing.chart, params: { ids: ["1"], title: Weekly sign-ups and linear trend, legend: null, axes: [{ id: 2, min: 0, max: 1000, major: 200 }], seriesFormat: [{ index: 0, color: { rgb: "#A78BFA" }, trendline: { kind: linear } }] } }
   - { command: drawing.describe, params: {}, as: drawing }
   - { command: sheet.read, params: { range: "F5:F8" }, as: fit }
 expected:

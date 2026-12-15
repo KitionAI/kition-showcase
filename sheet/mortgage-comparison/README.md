@@ -12,7 +12,7 @@ Three ways to finance the same house side by side, from the monthly bill to the 
 | Document | [mortgage-comparison.xlsx](mortgage-comparison.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:D20 |
 | Features | `sheet.formulas.functions`, `sheet.format.number`, `sheet.charts.design`, `sheet.format.conditional` |
-| Built by | `kition-sheet`: 36 commands in 18 ms |
+| Built by | `kition-sheet`: 36 commands in 23 ms |
 
 ## About
 
@@ -118,34 +118,40 @@ chart breaks every monthly bill into its parts.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#14532d"
+    color:
+      rgb: "#14532D"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:D4
-    color: "#14532d"
+    color:
+      rgb: "#14532D"
 - command: format.fillColor
   params:
     range: A12:D12
-    color: "#14532d"
+    color:
+      rgb: "#14532D"
 - command: format.color
   params:
     range: A4:D4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.color
   params:
     range: A12:D12
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:D4
@@ -161,45 +167,50 @@ chart breaks every monthly bill into its parts.
 - command: format.color
   params:
     range: B5:D6
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B9:D10
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.color
   params:
     range: B16:D16
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.numberFormat
   params:
     range: B5:D8
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: B6:D6
-    format: 0%
+    code: 0%
 - command: format.numberFormat
   params:
     range: B9:D9
-    format: 0.00%
+    code: 0.00%
 - command: format.numberFormat
   params:
     range: B13:D17
-    format: $$#,##0.00
+    code: $$#,##0.00
 - command: format.numberFormat
   params:
     range: B19:D20
-    format: $$#,##0
+    code: $$#,##0
 - command: format.borders
   params:
     range: A5:D10
     preset: insideHorizontal
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: format.borders
   params:
     range: A13:D16
     preset: insideHorizontal
-    color: "#d1d5db"
+    color:
+      rgb: "#D1D5DB"
 - command: format.bold
   params:
     range: A17:D17
@@ -210,7 +221,8 @@ chart breaks every monthly bill into its parts.
 - command: format.fillColor
   params:
     range: A19:D20
-    color: "#f3f4f6"
+    color:
+      rgb: "#F3F4F6"
 - command: format.bold
   params:
     range: A19:A20
@@ -218,28 +230,28 @@ chart breaks every monthly bill into its parts.
   params:
     range: B17:D17
     rule:
-      type: expression
+      kind: expression
       formula: =B17=MIN($B$17:$D$17)
       preset: greenFillDarkGreenText
 - command: conditionalFormat.apply
   params:
     range: B19:D20
     rule:
-      type: expression
+      kind: expression
       formula: =B19=MIN($B19:$D19)
       preset: greenFillDarkGreenText
 - command: column.setWidth
   params:
     cols: A:A
-    width: 150
+    width: 112.5
 - command: column.setWidth
   params:
     cols: B:D
-    width: 104
+    width: 78
 - command: chart.insert
   params:
     range: A12:D16
-    type: column
+    kind: column
     subtype: stacked
   as: chart
 - command: chart.switchRowColumn

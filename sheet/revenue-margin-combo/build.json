@@ -12,8 +12,8 @@
   "commands": 29,
   "document": {
     "name": "revenue-margin-combo.xlsx",
-    "bytes": 11299,
-    "sha256": "d5f8659f35e1a74fbe2d0344fca29601da0b4745c7512b68110ddfbfd6bae281"
+    "bytes": 11326,
+    "sha256": "f717d1651f31586895ca908c1d1da2cb0accc0593fa542906e958c8efb46716b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 21
 }

@@ -13,7 +13,7 @@
   "document": {
     "name": "profit-bridge-waterfall.xlsx",
     "bytes": 11258,
-    "sha256": "2809fe6ec1f849834439f26f183356137b8c4d540344fde548e3032ab616e99c"
+    "sha256": "ce387ffbb09e85918993db7c3b4a7dcdfecc83e9fa4a1c139bcc9732fb6d2ac1"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 15
+  "built_ms": 21
 }

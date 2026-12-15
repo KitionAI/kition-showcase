@@ -12,8 +12,8 @@
   "commands": 56,
   "document": {
     "name": "travel-expense-report.xlsx",
-    "bytes": 11005,
-    "sha256": "63348a54f11e5588983af052ba8f5b5215bcdedaa70ff6e95fc1ad59a69ac4e7"
+    "bytes": 11004,
+    "sha256": "e756d7483f3051fe2ac85b5d41811131f3a8742d4f35222354a585b051fd3879"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 29
+  "built_ms": 26
 }

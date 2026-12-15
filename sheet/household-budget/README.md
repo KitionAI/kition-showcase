@@ -12,7 +12,7 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
 | Document | [household-budget.xlsx](household-budget.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:E12 |
 | Features | `sheet.cells.entry`, `sheet.format.number`, `sheet.format.font` |
-| Built by | `kition-sheet`: 18 commands in 14 ms |
+| Built by | `kition-sheet`: 18 commands in 22 ms |
 
 ## Checks
 
@@ -83,18 +83,19 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
 - command: format.fontName
   params:
     range: A1:E12
-    name: Carlito
+    fontFamily: Carlito
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: table.formatAs
   params:
     range: A4:E11
@@ -105,7 +106,7 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
 - command: format.numberFormat
   params:
     range: E5:E12
-    format: 0.0%
+    code: 0.0%
 - command: format.bold
   params:
     range: A12:E12
@@ -117,21 +118,21 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
   params:
     range: D5:D11
     rule:
-      type: expression
+      kind: expression
       formula: =D5<0
       preset: lightRedFillDarkRedText
 - command: column.setWidth
   params:
     cols: A:A
-    width: 110
+    width: 82.5
 - command: column.setWidth
   params:
     cols: B:E
-    width: 82
+    width: 61.5
 - command: chart.insert
   params:
     range: A4:C11
-    type: column
+    kind: column
     subtype: clustered
   as: chart
 - command: chart.set
@@ -145,8 +146,9 @@ A monthly budget with planned and actual spending, variance formulas, a total ro
   params:
     range: E5:E11
     rule:
-      type: dataBar
-      color: "#93c5fd"
+      kind: dataBar
+      color:
+        rgb: "#93C5FD"
 - command: sheet.read
   params:
     range: B12:E12

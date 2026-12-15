@@ -37,8 +37,8 @@ steps:
         - [Oskar S., Engineering, VIP, 260, "2027-02-24"]
         - [Priya F., Leadership, Standard, 120, "2027-02-26"]
   - { command: table.formatAs, params: { range: "A4:E20", style: TableStyleMedium7 } }
-  - { command: format.numberFormat, params: { range: "D5:D20", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "E5:E20", format: "d mmm" } }
+  - { command: format.numberFormat, params: { range: "D5:D20", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "E5:E20", code: d mmm } }
   - command: range.setValues
     params:
       range: G4
@@ -60,45 +60,45 @@ steps:
         - [Latest sign-ups]
         - [Name, Track, Registered]
         - ["=TAKE(SORTBY(CHOOSECOLS(A5:E20,1,2,5),E5:E20,-1),3)"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#15803d" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#15803D" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: format.bold, params: { range: "G4" } }
   - { command: format.bold, params: { range: "G11" } }
   - { command: format.bold, params: { range: "G19" } }
-  - { command: format.fontSize, params: { range: "G4", size: 13 } }
-  - { command: format.fontSize, params: { range: "G11", size: 13 } }
-  - { command: format.fontSize, params: { range: "G19", size: 13 } }
-  - { command: format.color, params: { range: "G4", color: "#15803d" } }
-  - { command: format.color, params: { range: "G11", color: "#15803d" } }
-  - { command: format.color, params: { range: "G19", color: "#15803d" } }
-  - { command: format.fillColor, params: { range: "G5:I5", color: "#dcfce7" } }
-  - { command: format.fillColor, params: { range: "G12:I12", color: "#dcfce7" } }
-  - { command: format.fillColor, params: { range: "G20:I20", color: "#dcfce7" } }
+  - { command: format.fontSize, params: { range: G4, fontSize: 13 } }
+  - { command: format.fontSize, params: { range: G11, fontSize: 13 } }
+  - { command: format.fontSize, params: { range: G19, fontSize: 13 } }
+  - { command: format.color, params: { range: G4, color: { rgb: "#15803D" } } }
+  - { command: format.color, params: { range: G11, color: { rgb: "#15803D" } } }
+  - { command: format.color, params: { range: G19, color: { rgb: "#15803D" } } }
+  - { command: format.fillColor, params: { range: "G5:I5", color: { rgb: "#DCFCE7" } } }
+  - { command: format.fillColor, params: { range: "G12:I12", color: { rgb: "#DCFCE7" } } }
+  - { command: format.fillColor, params: { range: "G20:I20", color: { rgb: "#DCFCE7" } } }
   - { command: format.bold, params: { range: "G5:I5" } }
   - { command: format.bold, params: { range: "G12:I12" } }
   - { command: format.bold, params: { range: "G20:I20" } }
-  - { command: format.borders, params: { range: "G5:I5", preset: bottom, color: "#16a34a" } }
-  - { command: format.borders, params: { range: "G12:I12", preset: bottom, color: "#16a34a" } }
-  - { command: format.borders, params: { range: "G20:I20", preset: bottom, color: "#16a34a" } }
+  - { command: format.borders, params: { range: "G5:I5", preset: bottom, color: { rgb: "#16A34A" } } }
+  - { command: format.borders, params: { range: "G12:I12", preset: bottom, color: { rgb: "#16A34A" } } }
+  - { command: format.borders, params: { range: "G20:I20", preset: bottom, color: { rgb: "#16A34A" } } }
   - { command: format.alignRight, params: { range: "H5:I5" } }
   - { command: format.alignRight, params: { range: "I12" } }
   - { command: format.alignRight, params: { range: "I20" } }
-  - { command: format.numberFormat, params: { range: "I6:I9", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "I13:I17", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "I21:I23", format: "d mmm" } }
-  - { command: conditionalFormat.apply, params: { range: "I6:I9", rule: { type: dataBar, color: "#86efac" } } }
-  - { command: format.borders, params: { range: "G9:I9", preset: bottom, color: "#d1d5db" } }
-  - { command: format.borders, params: { range: "G17:I17", preset: bottom, color: "#d1d5db" } }
-  - { command: format.borders, params: { range: "G23:I23", preset: bottom, color: "#d1d5db" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 84 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 84 } }
-  - { command: column.setWidth, params: { cols: "C:C", width: 64 } }
-  - { command: column.setWidth, params: { cols: "D:E", width: 70 } }
-  - { command: column.setWidth, params: { cols: "F:F", width: 28 } }
-  - { command: column.setWidth, params: { cols: "G:H", width: 84 } }
-  - { command: column.setWidth, params: { cols: "I:I", width: 76 } }
+  - { command: format.numberFormat, params: { range: "I6:I9", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: "I13:I17", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "I21:I23", code: d mmm } }
+  - { command: conditionalFormat.apply, params: { range: "I6:I9", rule: { kind: dataBar, color: { rgb: "#86EFAC" } } } }
+  - { command: format.borders, params: { range: "G9:I9", preset: bottom, color: { rgb: "#D1D5DB" } } }
+  - { command: format.borders, params: { range: "G17:I17", preset: bottom, color: { rgb: "#D1D5DB" } } }
+  - { command: format.borders, params: { range: "G23:I23", preset: bottom, color: { rgb: "#D1D5DB" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 63 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 63 } }
+  - { command: column.setWidth, params: { cols: "C:C", width: 48 } }
+  - { command: column.setWidth, params: { cols: "D:E", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "F:F", width: 21 } }
+  - { command: column.setWidth, params: { cols: "G:H", width: 63 } }
+  - { command: column.setWidth, params: { cols: "I:I", width: 57 } }
   - { command: sheet.read, params: { range: "G6:I9" }, as: tracks }
   - { command: sheet.read, params: { range: "G13:I18" }, as: vips }
   - { command: sheet.read, params: { range: "G21:I23" }, as: latest }

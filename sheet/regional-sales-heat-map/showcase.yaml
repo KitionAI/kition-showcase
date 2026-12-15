@@ -32,39 +32,39 @@ steps:
         - ["New England", 91.7, 90.3, 88.7, 99.0, 108.8, 117.9, 124.2, 102.1, 100.1, 107.9, 126.4, 150.3, "=SUM(B14:M14)"]
         - ["Total", "=SUM(B5:B14)", "=SUM(C5:C14)", "=SUM(D5:D14)", "=SUM(E5:E14)", "=SUM(F5:F14)", "=SUM(G5:G14)", "=SUM(H5:H14)", "=SUM(I5:I14)", "=SUM(J5:J14)", "=SUM(K5:K14)", "=SUM(L5:L14)", "=SUM(M5:M14)", "=SUM(N5:N14)"]
   - { command: range.setValues, params: { range: A17, values: [["Best region", "=INDEX(A5:A14,MATCH(MAX(N5:N14),N5:N14,0))", null, null, null, "Peak month", null, "=INDEX(B4:M4,MATCH(MAX(B15:M15),B15:M15,0))"]] } }
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#7a2e1d" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#7A2E1D" } } }
   - { command: format.italic, params: { range: A2 } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
-  - { command: format.fillColor, params: { range: "A4:N4", color: "#3b2f2a" } }
-  - { command: format.color, params: { range: "A4:N4", color: "#ffffff" } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
+  - { command: format.fillColor, params: { range: "A4:N4", color: { rgb: "#3B2F2A" } } }
+  - { command: format.color, params: { range: "A4:N4", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A4:N4" } }
   - { command: format.alignCenter, params: { range: "B4:N4" } }
-  - { command: format.numberFormat, params: { range: "B5:M15", format: "0" } }
-  - { command: format.numberFormat, params: { range: "N5:N15", format: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "B5:M15", code: "0" } }
+  - { command: format.numberFormat, params: { range: "N5:N15", code: "#,##0" } }
   - { command: format.alignCenter, params: { range: "B5:M15" } }
-  - { command: conditionalFormat.apply, params: { range: "B5:M14", rule: { type: colorScale, colors: ["#fdf6e3", "#f6c177", "#e0603f"] } } }
-  - { command: conditionalFormat.apply, params: { range: "N5:N14", rule: { type: dataBar, color: "#c9a38f" } } }
-  - { command: conditionalFormat.apply, params: { range: "N5:N14", rule: { type: iconSet, set: 3TrafficLights1 } } }
+  - { command: conditionalFormat.apply, params: { range: "B5:M14", rule: { kind: colorScale, stops: [{ threshold: { kind: min }, color: { rgb: "#FDF6E3" } }, { threshold: { kind: percentile, value: 0.5 }, color: { rgb: "#F6C177" } }, { threshold: { kind: max }, color: { rgb: "#E0603F" } }] } } }
+  - { command: conditionalFormat.apply, params: { range: "N5:N14", rule: { kind: dataBar, color: { rgb: "#C9A38F" } } } }
+  - { command: conditionalFormat.apply, params: { range: "N5:N14", rule: { kind: iconSet, set: "3TrafficLights1" } } }
   - { command: format.bold, params: { range: "A15:N15" } }
   - { command: format.bold, params: { range: "N5:N14" } }
-  - { command: format.borders, params: { range: "A15:N15", preset: topDoubleBottom, color: "#3b2f2a" } }
-  - { command: format.borders, params: { range: "B5:M14", preset: all, color: "#ffffff" } }
+  - { command: format.borders, params: { range: "A15:N15", preset: topDoubleBottom, color: { rgb: "#3B2F2A" } } }
+  - { command: format.borders, params: { range: "B5:M14", preset: all, color: { rgb: "#FFFFFF" } } }
   - { command: cell.merge, params: { range: "B17:D17" } }
   - { command: cell.merge, params: { range: "F17:G17" } }
   - { command: cell.merge, params: { range: "H17:I17" } }
-  - { command: format.fillColor, params: { range: "A17:D17", color: "#f7ede8" } }
-  - { command: format.fillColor, params: { range: "F17:I17", color: "#f7ede8" } }
+  - { command: format.fillColor, params: { range: "A17:D17", color: { rgb: "#F7EDE8" } } }
+  - { command: format.fillColor, params: { range: "F17:I17", color: { rgb: "#F7EDE8" } } }
   - { command: format.bold, params: { range: "B17" } }
   - { command: format.bold, params: { range: "H17" } }
-  - { command: format.color, params: { range: "A17", color: "#7a2e1d" } }
-  - { command: format.color, params: { range: "F17", color: "#7a2e1d" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 96 } }
-  - { command: column.setWidth, params: { cols: "B:M", width: 44 } }
-  - { command: column.setWidth, params: { cols: "N:N", width: 72 } }
-  - { command: row.setHeight, params: { rows: "1:1", height: 28 } }
-  - { command: row.setHeight, params: { rows: "4:15", height: 22 } }
+  - { command: format.color, params: { range: A17, color: { rgb: "#7A2E1D" } } }
+  - { command: format.color, params: { range: F17, color: { rgb: "#7A2E1D" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 72 } }
+  - { command: column.setWidth, params: { cols: "B:M", width: 33 } }
+  - { command: column.setWidth, params: { cols: "N:N", width: 54 } }
+  - { command: row.setHeight, params: { rows: "1:1", height: 21 } }
+  - { command: row.setHeight, params: { rows: "4:15", height: 16.5 } }
   - { command: format.alignMiddle, params: { range: "A4:N17" } }
   - { command: sheet.read, params: { range: "N5:N15" }, as: years }
   - { command: sheet.read, params: { range: "A17:H17" }, as: callouts }

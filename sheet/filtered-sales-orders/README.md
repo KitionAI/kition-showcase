@@ -12,7 +12,7 @@ A quarter's order list sorted by region and amount, with an AutoFilter that keep
 | Document | [filtered-sales-orders.xlsx](filtered-sales-orders.xlsx) (14 KB) |
 | Contents | 1 sheet; used range A1:H33 |
 | Features | `sheet.data.sort-filter`, `sheet.formulas.functions`, `sheet.format.number`, `sheet.view.window` |
-| Built by | `kition-sheet`: 41 commands in 24 ms |
+| Built by | `kition-sheet`: 41 commands in 35 ms |
 
 ## About
 
@@ -23,7 +23,7 @@ visible, so the summary follows the filter; the header row is frozen for scrolli
 
 ## Checks
 
-- `results.doc.sheets.0.autofilter`: `{"exists":true}`
+- `results.doc.sheets.0.autoFilter`: `{"exists":true}`
 - `results.doc.sheets.0.freeze`: `[5,0]`
 - `results.summary.values.0`: `["Showing","11 of 28 orders",null,"Visible total",29077,null,"All orders",35891]`
 - `results.first.values.0`: `["SO-4121",46350,"East","Sam Holt","Monitor arm",24,89,2136]`
@@ -305,56 +305,62 @@ visible, so the summary follows the filter; the header row is frozen for scrolli
   params:
     column: H
     custom:
-      op: ">="
+      operator: ">="
       value: "1000"
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#134e4a"
+    color:
+      rgb: "#134E4A"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: cell.merge
   params:
     range: B3:C3
 - command: format.color
   params:
     range: A3:G3
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.bold
   params:
     range: B3:H3
 - command: format.fillColor
   params:
     range: A3:H3
-    color: "#ecfdf5"
+    color:
+      rgb: "#ECFDF5"
 - command: format.numberFormat
   params:
     range: E3
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: H3
-    format: $$#,##0
+    code: $$#,##0
 - command: format.fillColor
   params:
     range: A5:H5
-    color: "#134e4a"
+    color:
+      rgb: "#134E4A"
 - command: format.color
   params:
     range: A5:H5
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A5:H5
@@ -364,18 +370,18 @@ visible, so the summary follows the filter; the header row is frozen for scrolli
 - command: format.numberFormat
   params:
     range: B6:B33
-    format: d mmm
+    code: d mmm
 - command: format.alignLeft
   params:
     range: B6:B33
 - command: format.numberFormat
   params:
     range: G6:G33
-    format: $$#,##0
+    code: $$#,##0
 - command: format.numberFormat
   params:
     range: H6:H33
-    format: $$#,##0
+    code: $$#,##0
 - command: format.bold
   params:
     range: H6:H33
@@ -383,45 +389,47 @@ visible, so the summary follows the filter; the header row is frozen for scrolli
   params:
     range: A6:H33
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: conditionalFormat.apply
   params:
     range: H6:H33
     rule:
-      type: dataBar
-      color: "#5eead4"
+      kind: dataBar
+      color:
+        rgb: "#5EEAD4"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 70
+    width: 52.5
 - command: column.setWidth
   params:
     cols: B:C
-    width: 64
+    width: 48
 - command: column.setWidth
   params:
     cols: D:D
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: E:E
-    width: 100
+    width: 75
 - command: column.setWidth
   params:
     cols: F:F
-    width: 44
+    width: 33
 - command: column.setWidth
   params:
     cols: G:H
-    width: 76
+    width: 57
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 3:3
-    height: 22
+    height: 16.5
 - command: format.alignMiddle
   params:
     range: A3:H3

@@ -12,7 +12,7 @@ A messy contact import tidied with TRIM, PROPER, TEXTBEFORE, TEXTAFTER, TEXTJOIN
 | Document | [text-cleanup-functions.xlsx](text-cleanup-functions.xlsx) (11 KB) |
 | Contents | 1 sheet; used range A1:H17 |
 | Features | `sheet.formulas.functions`, `sheet.edit.fill-clear`, `sheet.format.conditional`, `sheet.format.font` |
-| Built by | `kition-sheet`: 40 commands in 32 ms |
+| Built by | `kition-sheet`: 40 commands in 36 ms |
 
 ## About
 
@@ -93,60 +93,66 @@ shaded.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#9d174d"
+    color:
+      rgb: "#9D174D"
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:B4
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: C4:H4
-    color: "#9d174d"
+    color:
+      rgb: "#9D174D"
 - command: format.color
   params:
     range: A4:H4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:H4
 - command: format.fontName
   params:
     range: A5:B12
-    name: Courier New
+    fontFamily: Courier New
 - command: format.fontSize
   params:
     range: A5:B12
-    size: 10
+    fontSize: 10
 - command: format.color
   params:
     range: A5:B12
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A5:B12
-    color: "#f9fafb"
+    color:
+      rgb: "#F9FAFB"
 - command: conditionalFormat.apply
   params:
     range: A5:A12
     rule:
-      type: expression
+      kind: expression
       formula: =A5<>TRIM(A5)
       style:
         fill:
-          fg:
-            Rgb: 16573676
-          pattern: Solid
+          color:
+            rgb: "#FCE4EC"
 - command: format.bold
   params:
     range: C5:C12
@@ -156,23 +162,27 @@ shaded.
 - command: format.color
   params:
     range: H5:H12
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: format.borders
   params:
     range: A5:H12
     preset: insideHorizontal
-    color: "#e5e7eb"
+    color:
+      rgb: "#E5E7EB"
 - command: format.borders
   params:
     range: A12:H12
     preset: bottom
-    color: "#9d174d"
+    color:
+      rgb: "#9D174D"
 - command: format.borders
   params:
     range: C4:C12
     preset: left
     style: medium
-    color: "#9d174d"
+    color:
+      rgb: "#9D174D"
 - command: format.bold
   params:
     range: A14:A16
@@ -197,35 +207,36 @@ shaded.
 - command: format.color
   params:
     range: B16
-    color: "#1d4ed8"
+    color:
+      rgb: "#1D4ED8"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 150
+    width: 112.5
 - command: column.setWidth
   params:
     cols: B:B
-    width: 132
+    width: 99
 - command: column.setWidth
   params:
     cols: C:C
-    width: 104
+    width: 78
 - command: column.setWidth
   params:
     cols: D:E
-    width: 66
+    width: 49.5
 - command: column.setWidth
   params:
     cols: F:F
-    width: 50
+    width: 37.5
 - command: column.setWidth
   params:
     cols: G:G
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: H:H
-    width: 190
+    width: 142.5
 - command: sheet.read
   params:
     range: C5:H12

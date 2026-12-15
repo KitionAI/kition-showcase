@@ -12,7 +12,7 @@ Twelve months of sales for ten regions, shaded by a three-colour scale so the pe
 | Document | [regional-sales-heat-map.xlsx](regional-sales-heat-map.xlsx) (13 KB) |
 | Contents | 1 sheet; used range A1:N17 |
 | Features | `sheet.format.conditional`, `sheet.format.number`, `sheet.formulas.functions` |
-| Built by | `kition-sheet`: 41 commands in 26 ms |
+| Built by | `kition-sheet`: 41 commands in 58 ms |
 
 ## About
 
@@ -231,29 +231,33 @@ name the best region and the peak month.
 - command: format.fontSize
   params:
     range: A1
-    size: 20
+    fontSize: 20
 - command: format.bold
   params:
     range: A1
 - command: format.color
   params:
     range: A1
-    color: "#7a2e1d"
+    color:
+      rgb: "#7A2E1D"
 - command: format.italic
   params:
     range: A2
 - command: format.color
   params:
     range: A2
-    color: "#6b7280"
+    color:
+      rgb: "#6B7280"
 - command: format.fillColor
   params:
     range: A4:N4
-    color: "#3b2f2a"
+    color:
+      rgb: "#3B2F2A"
 - command: format.color
   params:
     range: A4:N4
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     range: A4:N4
@@ -263,11 +267,11 @@ name the best region and the peak month.
 - command: format.numberFormat
   params:
     range: B5:M15
-    format: "0"
+    code: "0"
 - command: format.numberFormat
   params:
     range: N5:N15
-    format: "#,##0"
+    code: "#,##0"
 - command: format.alignCenter
   params:
     range: B5:M15
@@ -275,22 +279,33 @@ name the best region and the peak month.
   params:
     range: B5:M14
     rule:
-      type: colorScale
-      colors:
-        - "#fdf6e3"
-        - "#f6c177"
-        - "#e0603f"
+      kind: colorScale
+      stops:
+        - threshold:
+            kind: min
+          color:
+            rgb: "#FDF6E3"
+        - threshold:
+            kind: percentile
+            value: 0.5
+          color:
+            rgb: "#F6C177"
+        - threshold:
+            kind: max
+          color:
+            rgb: "#E0603F"
 - command: conditionalFormat.apply
   params:
     range: N5:N14
     rule:
-      type: dataBar
-      color: "#c9a38f"
+      kind: dataBar
+      color:
+        rgb: "#C9A38F"
 - command: conditionalFormat.apply
   params:
     range: N5:N14
     rule:
-      type: iconSet
+      kind: iconSet
       set: 3TrafficLights1
 - command: format.bold
   params:
@@ -302,12 +317,14 @@ name the best region and the peak month.
   params:
     range: A15:N15
     preset: topDoubleBottom
-    color: "#3b2f2a"
+    color:
+      rgb: "#3B2F2A"
 - command: format.borders
   params:
     range: B5:M14
     preset: all
-    color: "#ffffff"
+    color:
+      rgb: "#FFFFFF"
 - command: cell.merge
   params:
     range: B17:D17
@@ -320,11 +337,13 @@ name the best region and the peak month.
 - command: format.fillColor
   params:
     range: A17:D17
-    color: "#f7ede8"
+    color:
+      rgb: "#F7EDE8"
 - command: format.fillColor
   params:
     range: F17:I17
-    color: "#f7ede8"
+    color:
+      rgb: "#F7EDE8"
 - command: format.bold
   params:
     range: B17
@@ -334,31 +353,33 @@ name the best region and the peak month.
 - command: format.color
   params:
     range: A17
-    color: "#7a2e1d"
+    color:
+      rgb: "#7A2E1D"
 - command: format.color
   params:
     range: F17
-    color: "#7a2e1d"
+    color:
+      rgb: "#7A2E1D"
 - command: column.setWidth
   params:
     cols: A:A
-    width: 96
+    width: 72
 - command: column.setWidth
   params:
     cols: B:M
-    width: 44
+    width: 33
 - command: column.setWidth
   params:
     cols: N:N
-    width: 72
+    width: 54
 - command: row.setHeight
   params:
     rows: 1:1
-    height: 28
+    height: 21
 - command: row.setHeight
   params:
     rows: 4:15
-    height: 22
+    height: 16.5
 - command: format.alignMiddle
   params:
     range: A4:N17

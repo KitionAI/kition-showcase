@@ -51,53 +51,53 @@ steps:
         - [Average days late (paid), "=AVERAGEIFS(J6:J13,K6:K13,\"Paid\")"]
         - [Next due date, "=MINIFS(F6:F13,K6:K13,\"Open\")"]
         - [Work days until then, "=NETWORKDAYS(B3,B18,Holidays)-1"]
-  - { command: format.fontSize, params: { range: A1, size: 20 } }
+  - { command: format.fontSize, params: { range: A1, fontSize: 20 } }
   - { command: format.bold, params: { range: A1 } }
-  - { command: format.color, params: { range: A1, color: "#3730a3" } }
-  - { command: format.color, params: { range: A2, color: "#6b7280" } }
+  - { command: format.color, params: { range: A1, color: { rgb: "#3730A3" } } }
+  - { command: format.color, params: { range: A2, color: { rgb: "#6B7280" } } }
   - { command: format.bold, params: { range: "A3:B3" } }
-  - { command: format.numberFormat, params: { range: "B3", format: "d mmmm yyyy" } }
+  - { command: format.numberFormat, params: { range: B3, code: d mmmm yyyy } }
   - { command: format.alignLeft, params: { range: "B3" } }
-  - { command: format.color, params: { range: "B3", color: "#1d4ed8" } }
-  - { command: format.fillColor, params: { range: "A5:K5", color: "#3730a3" } }
-  - { command: format.color, params: { range: "A5:K5", color: "#ffffff" } }
+  - { command: format.color, params: { range: B3, color: { rgb: "#1D4ED8" } } }
+  - { command: format.fillColor, params: { range: "A5:K5", color: { rgb: "#3730A3" } } }
+  - { command: format.color, params: { range: "A5:K5", color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { range: "A5:K5" } }
   - { command: format.alignCenter, params: { range: "D5:K5" } }
   - { command: format.alignRight, params: { range: "C5" } }
-  - { command: format.numberFormat, params: { range: "C6:C13", format: "#,##0" } }
-  - { command: format.numberFormat, params: { range: "D6:D13", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "F6:F13", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "I6:I13", format: "d mmm" } }
-  - { command: format.numberFormat, params: { range: "J6:J13", format: "+0;-0;0" } }
+  - { command: format.numberFormat, params: { range: "C6:C13", code: "#,##0" } }
+  - { command: format.numberFormat, params: { range: "D6:D13", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "F6:F13", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "I6:I13", code: d mmm } }
+  - { command: format.numberFormat, params: { range: "J6:J13", code: "+0;-0;0" } }
   - { command: format.alignCenter, params: { range: "D6:K13" } }
-  - { command: format.numberFormat, params: { range: "E6:E13", format: "\"Net \"0" } }
+  - { command: format.numberFormat, params: { range: "E6:E13", code: "\"Net \"0" } }
   - { command: format.bold, params: { range: "F6:F13" } }
-  - { command: format.borders, params: { range: "A6:K13", preset: insideHorizontal, color: "#e5e7eb" } }
-  - { command: format.borders, params: { range: "A13:K13", preset: bottom, color: "#3730a3" } }
-  - { command: conditionalFormat.apply, params: { range: "F6:G13", rule: { type: expression, formula: "=$F6<>$D6+$E6", style: { font: { italic: true, color: { Rgb: 10105874 } } } } } }
-  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { type: expression, formula: "=K6=\"Overdue\"", preset: lightRedFillDarkRedText } } }
-  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { type: expression, formula: "=K6=\"Paid\"", preset: greenFillDarkGreenText } } }
-  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { type: expression, formula: "=K6=\"Open\"", preset: yellowFillDarkYellowText } } }
+  - { command: format.borders, params: { range: "A6:K13", preset: insideHorizontal, color: { rgb: "#E5E7EB" } } }
+  - { command: format.borders, params: { range: "A13:K13", preset: bottom, color: { rgb: "#3730A3" } } }
+  - { command: conditionalFormat.apply, params: { range: "F6:G13", rule: { kind: expression, formula: "=$F6<>$D6+$E6", style: { font: { italic: true, color: { rgb: "#9A3412" } } } } } }
+  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { kind: expression, formula: "=K6=\"Overdue\"", preset: lightRedFillDarkRedText } } }
+  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { kind: expression, formula: "=K6=\"Paid\"", preset: greenFillDarkGreenText } } }
+  - { command: conditionalFormat.apply, params: { range: "K6:K13", rule: { kind: expression, formula: "=K6=\"Open\"", preset: yellowFillDarkYellowText } } }
   - { command: format.bold, params: { range: "A15:A19" } }
-  - { command: format.numberFormat, params: { range: "B15:B16", format: "$$#,##0" } }
-  - { command: format.numberFormat, params: { range: "B17", format: "0.00 \"days\"" } }
-  - { command: format.numberFormat, params: { range: "B18", format: "ddd d mmm yyyy" } }
+  - { command: format.numberFormat, params: { range: "B15:B16", code: "$$#,##0" } }
+  - { command: format.numberFormat, params: { range: B17, code: "0.00 \"days\"" } }
+  - { command: format.numberFormat, params: { range: B18, code: ddd d mmm yyyy } }
   - { command: format.alignRight, params: { range: "B15:B19" } }
-  - { command: format.fillColor, params: { range: "A15:B19", color: "#eef2ff" } }
-  - { command: format.borders, params: { range: "A15:B19", preset: outside, color: "#a5b4fc" } }
+  - { command: format.fillColor, params: { range: "A15:B19", color: { rgb: "#EEF2FF" } } }
+  - { command: format.borders, params: { range: "A15:B19", preset: outside, color: { rgb: "#A5B4FC" } } }
   - { command: format.bold, params: { range: "M4" } }
-  - { command: format.color, params: { range: "M4", color: "#3730a3" } }
-  - { command: format.numberFormat, params: { range: "M5:M9", format: "ddd d mmm" } }
-  - { command: format.fillColor, params: { range: "M5:M9", color: "#f3f4f6" } }
-  - { command: column.setWidth, params: { cols: "A:A", width: 136 } }
-  - { command: column.setWidth, params: { cols: "B:B", width: 124 } }
-  - { command: column.setWidth, params: { cols: "C:C", width: 60 } }
-  - { command: column.setWidth, params: { cols: "D:G", width: 50 } }
-  - { command: column.setWidth, params: { cols: "H:H", width: 64 } }
-  - { command: column.setWidth, params: { cols: "I:J", width: 60 } }
-  - { command: column.setWidth, params: { cols: "K:K", width: 70 } }
-  - { command: column.setWidth, params: { cols: "L:L", width: 24 } }
-  - { command: column.setWidth, params: { cols: "M:M", width: 100 } }
+  - { command: format.color, params: { range: M4, color: { rgb: "#3730A3" } } }
+  - { command: format.numberFormat, params: { range: "M5:M9", code: ddd d mmm } }
+  - { command: format.fillColor, params: { range: "M5:M9", color: { rgb: "#F3F4F6" } } }
+  - { command: column.setWidth, params: { cols: "A:A", width: 102 } }
+  - { command: column.setWidth, params: { cols: "B:B", width: 93 } }
+  - { command: column.setWidth, params: { cols: "C:C", width: 45 } }
+  - { command: column.setWidth, params: { cols: "D:G", width: 37.5 } }
+  - { command: column.setWidth, params: { cols: "H:H", width: 48 } }
+  - { command: column.setWidth, params: { cols: "I:J", width: 45 } }
+  - { command: column.setWidth, params: { cols: "K:K", width: 52.5 } }
+  - { command: column.setWidth, params: { cols: "L:L", width: 18 } }
+  - { command: column.setWidth, params: { cols: "M:M", width: 75 } }
   - { command: sheet.read, params: { range: "F6:K13" }, as: schedule }
   - { command: sheet.read, params: { range: "B15:B19" }, as: summary }
   - { command: name.manage, params: {}, as: names }
