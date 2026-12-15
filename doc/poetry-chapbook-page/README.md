@@ -9,10 +9,10 @@ A page from a small-format poetry chapbook — a 5½ × 8½ inch page inside a d
 
 | | |
 |---|---|
-| Document | [poetry-chapbook-page.docx](poetry-chapbook-page.docx) (7 KB) |
+| Document | [poetry-chapbook-page.docx](poetry-chapbook-page.docx) (8 KB) |
 | Contents | 1 page; 109 words |
 | Features | `doc.design.page`, `doc.layout.page-setup`, `doc.headers.footers`, `doc.styles.manage`, `doc.format.paragraph` |
-| Built by | `kition-doc`: 48 commands in 253 ms |
+| Built by | `kition-doc`: 48 commands in 194 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ section's page numbers start at 7, as if the poem sat in the middle of the bookl
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.pages.0.area`: `{"width":396,"height":612}`
-- `results.numbering.pageNumStart`: `7`
+- `results.numbering.pageNumberStart`: `7`
 - `results.numbering.pageBorders.top`: `{"style":"double"}`
 - `results.structure.blocks`: `{"count":6}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -58,7 +58,8 @@ section's page numbers start at 7, as if the poem sat in the middle of the bookl
   params:
     kind: box
     width: 2.25
-    color: 6B5B4B
+    color:
+      rgb: "#6B5B4B"
     style: double
   as: border
 - command: page.pageNumberFormat
@@ -75,34 +76,26 @@ section's page numbers start at 7, as if the poem sat in the middle of the bookl
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
+    marks:
+      fontSize: 11
       color:
-        Rgb:
-          - 40
-          - 34
-          - 30
-    para:
+        rgb: "#28221E"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 14
       indentLeft: 18
-      lineSpacing:
-        rule: multiple
-        value: 1.3
+      lineSpacing: 1.3
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Lora
-      size: 22
+    marks:
+      fontFamily: Lora
+      fontSize: 22
       italic: true
       color:
-        Rgb:
-          - 107
-          - 91
-          - 75
-    para:
+        rgb: "#6B5B4B"
+    paragraph:
       align: center
       indentLeft: 0
       spaceBefore: 30
@@ -114,15 +107,12 @@ section's page numbers start at 7, as if the poem sat in the middle of the bookl
 - command: style.set
   params:
     style: Epigraph
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       italic: true
       color:
-        Rgb:
-          - 110
-          - 98
-          - 88
-    para:
+        rgb: "#6E6258"
+    paragraph:
       align: center
       indentLeft: 0
       spaceAfter: 30
@@ -133,14 +123,11 @@ section's page numbers start at 7, as if the poem sat in the middle of the bookl
 - command: style.set
   params:
     style: Ornament
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       color:
-        Rgb:
-          - 107
-          - 91
-          - 75
-    para:
+        rgb: "#6B5B4B"
+    paragraph:
       align: center
       indentLeft: 0
       spaceBefore: 6

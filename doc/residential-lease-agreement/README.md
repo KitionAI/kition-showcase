@@ -12,7 +12,7 @@ A two-page tenancy agreement with a particulars table, two-level legal clause nu
 | Document | [residential-lease-agreement.docx](residential-lease-agreement.docx) (12 KB) |
 | Contents | 2 pages; 616 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 276 commands in 97 ms |
+| Built by | `kition-doc`: 276 commands in 864 ms |
 
 ## About
 
@@ -29,7 +29,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - `results.list.levels.0`: `{"format":"decimal","text":"%1.","bold":true,"indentAt":28}`
 - `results.list.levels.1`: `{"format":"decimal","text":"%1.%2","indentAt":28}`
 - `results.section.footers.default`: `{"exists":true}`
-- `results.section.marginLeft`: `80`
+- `results.section.margins.left`: `80`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -46,13 +46,11 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: page.margins
   params:
     top: 72
@@ -66,11 +64,11 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: format.set
   params:
     props:
-      size: 17
+      fontSize: 17
       bold: true
 - command: format.spacing
   params:
-    points: 1.5
+    spacing: 1.5
 - command: text.insert
   params:
     text: RESIDENTIAL TENANCY AGREEMENT
@@ -81,12 +79,12 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: format.set
   params:
     props:
-      size: 11
+      fontSize: 11
       bold: false
       italic: true
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: text.insert
   params:
     text: A fixed-term tenancy of a furnished flat
@@ -102,7 +100,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: table.insert
   params:
     rows: 7
-    cols: 2
+    columns: 2
 - command: table.borders
   params:
     kind: none
@@ -208,17 +206,19 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
   params:
     kind: top
     width: 1
-    color: "404040"
+    color:
+      rgb: "#404040"
 - command: table.borders
   params:
     kind: bottom
     width: 1
-    color: "404040"
+    color:
+      rgb: "#404040"
 - command: paragraph.spacing
   params:
     before: 0
     after: 0
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -266,7 +266,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -289,7 +289,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -339,7 +339,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -362,7 +362,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -388,7 +388,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -411,7 +411,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -445,7 +445,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -468,7 +468,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -498,7 +498,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -521,7 +521,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -547,7 +547,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -570,7 +570,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -596,7 +596,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -619,7 +619,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -643,7 +643,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -666,7 +666,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.listLevel
   params:
     level: 1
@@ -688,7 +688,7 @@ underscore tab leaders for the signature and date lines, and the footer shows "P
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: text.insert
   params:

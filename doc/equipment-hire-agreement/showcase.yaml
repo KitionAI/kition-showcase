@@ -22,30 +22,30 @@ fonts:
   - carlito/Carlito-Italic.ttf
 steps:
   - { command: spelling.proofing, as: proofing }
-  - { command: page.size, params: { name: A4 } }
+  - { command: page.size, params: { name: a4 } }
   - { command: page.margins, params: { top: 72, bottom: 68, left: 80, right: 76 } }
   - { command: theme.fonts, params: { heading: Caladea, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { align: justify, spaceBefore: 0, spaceAfter: 4, lineSpacing: { rule: multiple, value: 1.2 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Caladea, size: 22, bold: true, spacing: 1.5, color: { Rgb: [20, 20, 20] } }, para: { align: center, spaceBefore: 8, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 4, lineSpacing: 1.2 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Caladea, fontSize: 22, bold: true, spacing: 1.5, color: { rgb: "#141414" } }, paragraph: { align: center, spaceBefore: 8, spaceAfter: 4 } } }
   - { command: style.add, params: { name: Agreement Number, basedOn: Normal } }
-  - { command: style.set, params: { style: Agreement Number, chr: { size: 9.5, color: { Rgb: [100, 100, 100] } }, para: { align: right, spaceAfter: 14 } } }
+  - { command: style.set, params: { style: Agreement Number, marks: { fontSize: 9.5, color: { rgb: "#646464" } }, paragraph: { align: right, spaceAfter: 14 } } }
   - { command: style.add, params: { name: Party, basedOn: Normal } }
-  - { command: style.set, params: { style: Party, para: { spaceAfter: 3, tabs: [ { pos: 439, align: left } ] } } }
+  - { command: style.set, params: { style: Party, paragraph: { spaceAfter: 3, tabs: [{ pos: 439, align: left }] } } }
   - { command: style.add, params: { name: Article Heading, basedOn: Normal } }
-  - { command: style.set, params: { style: Article Heading, chr: { font: Caladea, size: 11.5, bold: true, color: { Rgb: [140, 20, 20] } }, para: { align: left, spaceBefore: 9, spaceAfter: 3, keepNext: true } } }
+  - { command: style.set, params: { style: Article Heading, marks: { fontFamily: Caladea, fontSize: 11.5, bold: true, color: { rgb: "#8C1414" } }, paragraph: { align: left, spaceBefore: 9, spaceAfter: 3, keepWithNext: true } } }
   - { command: style.add, params: { name: Article Text, basedOn: Normal } }
-  - { command: style.set, params: { style: Article Text, para: { indentLeft: 0 } } }
+  - { command: style.set, params: { style: Article Text, paragraph: { indentLeft: 0 } } }
   - { command: style.add, params: { name: Article Item, basedOn: Normal } }
-  - { command: style.set, params: { style: Article Item, para: { indentLeft: 22, indentFirst: -22, tabs: [ { pos: 22, align: left } ] } } }
+  - { command: style.set, params: { style: Article Item, paragraph: { indentLeft: 22, indentFirst: -22, tabs: [{ pos: 22, align: left }] } } }
   - { command: list.define, params: { name: Agreement Articles, apply: false, levels: [ { format: decimal, text: "Article %1", follow: space, alignedAt: 0, indentAt: 0, style: Article Heading } ] }, as: articles }
   # Footer: Page X of Y
   - { command: footer.insert, params: { text: "" }, as: footer }
   - { command: format.alignCenter }
-  - { command: format.fontSize, params: { size: 9 } }
+  - { command: format.fontSize, params: { fontSize: 9 } }
   - { command: text.insert, params: { text: "Page " } }
-  - { command: field.insert, params: { instr: "PAGE", result: "1" } }
+  - { command: field.insert, params: { code: PAGE, result: "1" } }
   - { command: text.insert, params: { text: " of " } }
-  - { command: field.insert, params: { instr: "NUMPAGES", result: "2" } }
+  - { command: field.insert, params: { code: NUMPAGES, result: "2" } }
   - { command: header.close }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: "EQUIPMENT HIRE AGREEMENT" } }
@@ -126,7 +126,7 @@ steps:
   - { command: text.newParagraph }
   - { command: paragraph.normal }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
-  - { command: table.insert, params: { rows: 4, cols: 2, style: Normal Table }, as: signatures }
+  - { command: table.insert, params: { rows: 4, columns: 2, style: Normal Table }, as: signatures }
   - { command: text.insert, params: { text: "For the Owner" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "For the Hirer" } }
@@ -165,7 +165,7 @@ expected:
       pages: { count: 2 }
   - actual: results
     values:
-      articles.num: { exists: true }
+      articles.list: { exists: true }
       count.words: { min: 350 }
       footer.story: { exists: true }
 diagnostics: []

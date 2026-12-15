@@ -12,7 +12,7 @@ A policy draft stamped with a diagonal DRAFT watermark on every page, a status h
 | Document | [draft-watermark-policy.docx](draft-watermark-policy.docx) (11 KB) |
 | Contents | 1 page; 213 words |
 | Features | `doc.design.page`, `doc.lists.bullets-numbering`, `doc.headers.footers`, `doc.tables.edit`, `doc.styles.manage` |
-| Built by | `kition-doc`: 104 commands in 44 ms |
+| Built by | `kition-doc`: 104 commands in 151 ms |
 
 ## About
 
@@ -45,45 +45,38 @@ with the list level, and a small version table records who changed what.
   params:
     text: DRAFT
     diagonal: true
-    color: F2C4C4
+    color:
+      rgb: "#F2C4C4"
   as: watermark
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 26
+    marks:
+      fontSize: 26
       bold: true
       color:
-        Rgb:
-          - 32
-          - 45
-          - 68
-    para:
+        rgb: "#202D44"
+    paragraph:
       align: left
       spaceAfter: 2
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      size: 11
+    marks:
+      fontSize: 11
       color:
-        Rgb:
-          - 120
-          - 120
-          - 120
-    para:
+        rgb: "#787878"
+    paragraph:
       align: left
       spaceAfter: 14
 - command: style.add
@@ -93,7 +86,7 @@ with the list level, and a small version table records who changed what.
 - command: style.set
   params:
     style: Clause
-    para:
+    paragraph:
       spaceAfter: 5
 - command: header.insert
   params:
@@ -102,10 +95,11 @@ with the list level, and a small version table records who changed what.
 - command: select.paragraph
 - command: format.fontSize
   params:
-    size: 9
+    fontSize: 9
 - command: format.color
   params:
-    color: B03030
+    color:
+      rgb: "#B03030"
 - command: format.alignRight
 - command: header.close
 - command: pageNumber.insert
@@ -252,12 +246,13 @@ with the list level, and a small version table records who changed what.
 - command: table.insert
   params:
     rows: 4
-    cols: 3
+    columns: 3
   as: versions
 - command: table.selectRow
 - command: table.shading
   params:
-    color: E4E8EF
+    color:
+      rgb: "#E4E8EF"
 - command: select.collapse
 - command: text.insert
   params:
@@ -311,7 +306,8 @@ with the list level, and a small version table records who changed what.
   params:
     kind: all
     width: 0.5
-    color: A0A8B8
+    color:
+      rgb: "#A0A8B8"
 - command: paragraph.spacing
   params:
     after: 0

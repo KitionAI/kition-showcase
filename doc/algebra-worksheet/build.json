@@ -12,8 +12,8 @@
   "commands": 100,
   "document": {
     "name": "algebra-worksheet.docx",
-    "bytes": 10056,
-    "sha256": "8683f91180373c7c57173c8c974fc8b012581d6ff195551321b1481bef2012ef"
+    "bytes": 10055,
+    "sha256": "2d67a405c1f466ce0c1814ab42c0c37d2ff08d07212c8f73d749abfa4e162f6f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 237
+  "built_ms": 232
 }

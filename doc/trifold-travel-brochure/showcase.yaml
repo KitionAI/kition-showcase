@@ -21,13 +21,13 @@ steps:
   - { command: page.margins, params: { top: 36, bottom: 36, left: 36, right: 36 } }
   - { command: page.columns, params: { count: 3, space: 72 }, as: panels }
   - { command: theme.fonts, params: { heading: Bricolage Grotesque, body: Inter } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10, color: { Rgb: [40, 48, 52] } }, para: { align: left, spaceBefore: 0, spaceAfter: 5, lineSpacing: { rule: multiple, value: 1.2 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 17, bold: true, color: { Rgb: [13, 92, 99] } }, para: { spaceBefore: 0, spaceAfter: 8, keepLines: false } } }
-  - { command: style.set, params: { style: Heading 2, chr: { size: 11, bold: true, color: { Rgb: [214, 116, 59] } }, para: { spaceBefore: 8, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10, color: { rgb: "#283034" } }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 5, lineSpacing: 1.2 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 17, bold: true, color: { rgb: "#0D5C63" } }, paragraph: { spaceBefore: 0, spaceAfter: 8, keepLinesTogether: false } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontSize: 11, bold: true, color: { rgb: "#D6743B" } }, paragraph: { spaceBefore: 8, spaceAfter: 2 } } }
   - { command: style.add, params: { name: Cover Title, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Title, chr: { size: 34, bold: true, color: { Rgb: [255, 255, 255] } }, para: { spaceBefore: 150, spaceAfter: 10, lineSpacing: { rule: multiple, value: 0.95 } } } }
+  - { command: style.set, params: { style: Cover Title, marks: { fontSize: 34, bold: true, color: { rgb: "#FFFFFF" } }, paragraph: { spaceBefore: 150, spaceAfter: 10, lineSpacing: 0.95 } } }
   - { command: style.add, params: { name: Cover Text, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Text, chr: { size: 11.5, color: { Rgb: [224, 244, 242] } }, para: { spaceAfter: 6 } } }
+  - { command: style.set, params: { style: Cover Text, marks: { fontSize: 11.5, color: { rgb: "#E0F4F2" } }, paragraph: { spaceAfter: 6 } } }
   # Panel 1: the itinerary
   - { command: paragraph.heading1 }
   - { command: text.insert, params: { text: "Three days, one coastline" } }
@@ -79,13 +79,13 @@ steps:
   - { command: text.newParagraph }
   - { command: text.insert, params: { text: "Groups are kept to twelve walkers. Prices are per person and include two nights' lodging, breakfasts, lunches, the boat crossing and luggage transfer." } }
   - { command: text.newParagraph }
-  - { command: table.insert, params: { rows: 4, cols: 2, style: Normal Table }, as: prices }
+  - { command: table.insert, params: { rows: 4, columns: 2, style: Normal Table }, as: prices }
   - { command: text.insert, params: { text: "Departure" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Price" } }
   - { command: table.selectRow }
-  - { command: table.shading, params: { color: "0D5C63" } }
-  - { command: format.color, params: { color: "FFFFFF" } }
+  - { command: table.shading, params: { color: { rgb: "#0D5C63" } } }
+  - { command: format.color, params: { color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { value: true } }
   - { command: select.collapse, params: { end: true } }
   - { command: text.tab }
@@ -101,8 +101,8 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "£395" } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: bottom, width: 1, color: "0D5C63" } }
-  - { command: table.cellMargins, params: { top: 3, bottom: 3, left: 6, right: 6 } }
+  - { command: table.borders, params: { kind: bottom, width: 1, color: { rgb: "#0D5C63" } } }
+  - { command: table.cellInsets, params: { top: 3, bottom: 3, left: 6, right: 6 } }
   - { command: caret.docEnd }
   - { command: paragraph.heading2 }
   - { command: paragraph.spacing, params: { before: 14 } }
@@ -116,8 +116,8 @@ steps:
   - { command: text.newParagraph }
   - { command: text.insert, params: { text: "Fleetmouth has trains every hour from the city. We meet at the station café at ten on the first morning; parking for the three days is free at the harbour." } }
   - { command: text.newParagraph }
-  - { command: paragraph.shading, params: { color: "FBEDE3" } }
-  - { command: paragraph.borders, params: { sides: { left: { style: single, width: 3, color: "D6743B" } } } }
+  - { command: paragraph.shading, params: { color: { rgb: "#FBEDE3" } } }
+  - { command: paragraph.borders, params: { sides: { left: { style: single, width: 3, color: { rgb: "#D6743B" } } } } }
   - { command: paragraph.indents, params: { left: 6 } }
   - { command: paragraph.spacing, params: { before: 14 } }
   - { command: text.insert, params: { text: "To book, call 01632 960 418 or write to walks@saltmarsh-coast.example. A deposit of £80 holds your place." } }
@@ -129,26 +129,26 @@ steps:
   # Panel 3: the cover
   - { command: paragraph.style, params: { style: Cover Text } }
   - { command: text.columnBreak }
-  - { command: format.set, params: { props: { bold: true, caps: true, spacing: 2 } } }
+  - { command: format.set, params: { props: { bold: true, caps: all, spacing: 2 } } }
   - { command: text.insert, params: { text: "Guided walking holidays · 2027" } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { bold: false, caps: false, spacing: 0 } } }
+  - { command: format.set, params: { props: { bold: false, caps: none, spacing: 0 } } }
   - { command: paragraph.style, params: { style: Cover Title } }
-  - { command: format.set, params: { props: { font: Bricolage Grotesque, bold: true } } }
+  - { command: format.set, params: { props: { fontFamily: Bricolage Grotesque, bold: true } } }
   - { command: text.insert, params: { text: "Three Days on the Saltmarsh Coast" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Cover Text } }
   - { command: text.insert, params: { text: "Sea walls, reed beds and a lighthouse at the end of the path — at walking pace, with the tide." } }
   # The cover's colour block and sun, anchored to the first paragraph and sent behind the text.
   - { command: caret.docStart }
-  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 552, y: 0, w: 240, h: 612 }, placement: { page: 0 }, fill: "#0D5C63", stroke: { none: true } }, as: coverBlock }
-  - { command: drawing.insert, params: { kind: shape, geometry: { preset: ellipse }, frame: { x: 600, y: 470, w: 150, h: 150 }, placement: { page: 0 }, fill: "#D6743B", stroke: { none: true } }, as: sun }
+  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 552, y: 0, width: 240, height: 612 }, placement: { page: "page:1" }, fill: { color: { rgb: "#0D5C63" } }, stroke: { none: true } }, as: coverBlock }
+  - { command: drawing.insert, params: { kind: shape, geometry: { preset: ellipse }, frame: { x: 600, y: 470, width: 150, height: 150 }, placement: { page: "page:1" }, fill: { color: { rgb: "#D6743B" } }, stroke: { none: true } }, as: sun }
   - { command: select.objects, params: { index: 0 } }
   - { command: arrange.wrap, params: { wrap: behindText } }
   - { command: select.objects, params: { index: 1 } }
   - { command: arrange.wrap, params: { wrap: behindText } }
-  - { command: arrange.bounds, params: { x: 600, y: 470, page: 0 }, as: moved }
-  - { command: drawing.describe, params: { ids: [1, 2] }, as: drawings }
+  - { command: arrange.bounds, params: { frame: { x: 600, y: 470 }, page: 0 }, as: moved }
+  - { command: drawing.describe, params: { ids: ["shape:1", "shape:2"] }, as: drawings }
 expected:
   - actual: inspect
     values:
@@ -156,7 +156,7 @@ expected:
       pages.0.area: { width: 792, height: 612 }
   - actual: results
     values:
-      landscape.landscape: true
+      landscape.orientation: landscape
       panels.columns: { count: 3, space: 72 }
       drawings.objects: { count: 2, all: { placement: { wrap: behindText } } }
 diagnostics: []

@@ -20,16 +20,16 @@ fonts:
 steps:
   - { command: spelling.proofing, as: proofing }
   - { command: theme.fonts, params: { heading: Caladea, body: Carlito } }
-  - { command: page.watermark, params: { text: DRAFT, diagonal: true, color: "F2C4C4" }, as: watermark }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { align: justify, spaceBefore: 0, spaceAfter: 6, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 26, bold: true, color: { Rgb: [32, 45, 68] } }, para: { align: left, spaceAfter: 2 } } }
-  - { command: style.set, params: { style: Subtitle, chr: { size: 11, color: { Rgb: [120, 120, 120] } }, para: { align: left, spaceAfter: 14 } } }
+  - { command: page.watermark, params: { text: DRAFT, diagonal: true, color: { rgb: "#F2C4C4" } }, as: watermark }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 6, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 26, bold: true, color: { rgb: "#202D44" } }, paragraph: { align: left, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Subtitle, marks: { fontSize: 11, color: { rgb: "#787878" } }, paragraph: { align: left, spaceAfter: 14 } } }
   - { command: style.add, params: { name: Clause, basedOn: Normal } }
-  - { command: style.set, params: { style: Clause, para: { spaceAfter: 5 } } }
+  - { command: style.set, params: { style: Clause, paragraph: { spaceAfter: 5 } } }
   - { command: header.insert, params: { text: "DRAFT v0.3 — for comment by the staff forum, not for circulation" }, as: header }
   - { command: select.paragraph }
-  - { command: format.fontSize, params: { size: 9 } }
-  - { command: format.color, params: { color: "B03030" } }
+  - { command: format.fontSize, params: { fontSize: 9 } }
+  - { command: format.color, params: { color: { rgb: "#B03030" } } }
   - { command: format.alignRight }
   - { command: header.close }
   - { command: pageNumber.insert, params: { position: bottom, align: right, format: "x of y" }, as: footer }
@@ -89,9 +89,9 @@ steps:
   - { command: text.newParagraph }
   - { command: format.bold, params: { value: false } }
   - { command: paragraph.spacing, params: { before: 0 } }
-  - { command: table.insert, params: { rows: 4, cols: 3 }, as: versions }
+  - { command: table.insert, params: { rows: 4, columns: 3 }, as: versions }
   - { command: table.selectRow }
-  - { command: table.shading, params: { color: "E4E8EF" } }
+  - { command: table.shading, params: { color: { rgb: "#E4E8EF" } } }
   - { command: select.collapse }
   - { command: text.insert, params: { text: "Version" } }
   - { command: text.tab }
@@ -117,7 +117,7 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "J. Osei" } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: all, width: 0.5, color: "A0A8B8" } }
+  - { command: table.borders, params: { kind: all, width: 0.5, color: { rgb: "#A0A8B8" } } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: format.alignLeft }
   - { command: caret.docEnd }

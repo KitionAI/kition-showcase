@@ -21,18 +21,18 @@ steps:
   - { command: spelling.proofing, as: proofing }
   - { command: theme.fonts, params: { heading: Tinos, body: Tinos } }
   - { command: page.lineNumbers, params: { value: continuous }, as: lines }
-  - { command: citation.style, params: { style: APA }, as: style }
-  - { command: style.set, params: { style: Normal, chr: { size: 12 }, para: { align: left, spaceBefore: 0, spaceAfter: 0, indentFirst: 36, lineSpacing: { rule: multiple, value: 2.0 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 14, bold: true, color: { Rgb: [0, 0, 0] } }, para: { align: center, indentFirst: 0, spaceAfter: 0, lineSpacing: { rule: multiple, value: 2.0 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 12, bold: true, color: { Rgb: [0, 0, 0] } }, para: { align: center, indentFirst: 0, spaceBefore: 0, spaceAfter: 0, lineSpacing: { rule: multiple, value: 2.0 } } } }
+  - { command: citation.style, params: { style: apa }, as: style }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 12 }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 0, indentFirst: 36, lineSpacing: 2 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 14, bold: true, color: { rgb: "#000000" } }, paragraph: { align: center, indentFirst: 0, spaceAfter: 0, lineSpacing: 2 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 12, bold: true, color: { rgb: "#000000" } }, paragraph: { align: center, indentFirst: 0, spaceBefore: 0, spaceAfter: 0, lineSpacing: 2 } } }
   - { command: style.add, params: { name: Centered Line, basedOn: Normal } }
-  - { command: style.set, params: { style: Centered Line, para: { align: center, indentFirst: 0 } } }
+  - { command: style.set, params: { style: Centered Line, paragraph: { align: center, indentFirst: 0 } } }
   - { command: header.insert, params: { text: "WIND AND BUMBLEBEE FORAGING" }, as: header }
-  - { command: format.fontSize, params: { size: 10 } }
+  - { command: format.fontSize, params: { fontSize: 10 } }
   - { command: paragraph.tabs, params: { tabs: [ { pos: 468, align: right } ] } }
   - { command: caret.docEnd }
   - { command: text.tab }
-  - { command: field.insert, params: { instr: "PAGE", result: "1" } }
+  - { command: field.insert, params: { code: PAGE, result: "1" } }
   - { command: header.close }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: "Gusts, Not Average Wind Speed, Limit Bumblebee Foraging on Upland Meadows" } }
@@ -77,7 +77,7 @@ expected:
   - actual: results
     values:
       lines.lineNumbers: { restart: continuous, countBy: 1 }
-      style.style: APA
+      style.style: apa
       first.tag: Moss19
       sources: { count: 3 }
 diagnostics: []

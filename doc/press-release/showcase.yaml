@@ -22,20 +22,20 @@ steps:
   # Typing ### and Enter would otherwise turn into a border line (AutoFormat as you type).
   - { command: autocorrect.options, params: { enabled: false } }
   - { command: theme.fonts, params: { heading: Tinos, body: Arimo } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 9, lineSpacing: { rule: multiple, value: 1.3 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Tinos, size: 26, bold: true, spacing: 0, color: { Rgb: [20, 33, 61] } }, para: { spaceBefore: 18, spaceAfter: 8, lineSpacing: { rule: multiple, value: 1.0 } } } }
-  - { command: style.set, params: { style: Subtitle, chr: { font: Tinos, size: 13, italic: true, spacing: 0, color: { Rgb: [84, 92, 107] } }, para: { spaceAfter: 18, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Heading 3, chr: { font: Arimo, size: 9, bold: true, spacing: 1, color: { Rgb: [192, 86, 33] } }, para: { spaceBefore: 6, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 9, lineSpacing: 1.3 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Tinos, fontSize: 26, bold: true, spacing: 0, color: { rgb: "#14213D" } }, paragraph: { spaceBefore: 18, spaceAfter: 8, lineSpacing: 1 } } }
+  - { command: style.set, params: { style: Subtitle, marks: { fontFamily: Tinos, fontSize: 13, italic: true, spacing: 0, color: { rgb: "#545C6B" } }, paragraph: { spaceAfter: 18, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Heading 3, marks: { fontFamily: Arimo, fontSize: 9, bold: true, spacing: 1, color: { rgb: "#C05621" } }, paragraph: { spaceBefore: 6, spaceAfter: 4 } } }
   - { command: page.margins, params: { top: 54, bottom: 54, left: 76, right: 76 } }
   # The release line.
   - { command: paragraph.tabs, params: { set: [ { pos: 460, align: right } ] } }
-  - { command: paragraph.borders, params: { sides: { top: { style: thick, width: 3, color: "14213D" }, bottom: { style: single, width: 0.75, color: "14213D" } } } }
+  - { command: paragraph.borders, params: { sides: { top: { style: thick, width: 3, color: { rgb: "#14213D" } }, bottom: { style: single, width: 0.75, color: { rgb: "#14213D" } } } } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: text.insert, params: { text: "FOR IMMEDIATE RELEASE\tTidewater Ferries · 9 November 2026" } }
   - { command: select.text, params: { text: FOR IMMEDIATE RELEASE } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.spacing, params: { points: 1 } }
-  - { command: format.color, params: { color: "C05621" } }
+  - { command: format.spacing, params: { spacing: 1 } }
+  - { command: format.color, params: { color: { rgb: "#C05621" } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   # Enter carries the release line's borders and tab stop; clear them before the headline.
@@ -55,11 +55,11 @@ steps:
   - { command: text.insert, params: { text: "The Halcyon replaces the forty-year-old diesel ferry Morwen, which made its final crossing on Sunday evening to a send-off from several hundred islanders. Timetables are unchanged, but the new vessel adds a dedicated cycle deck and step-free boarding at both ends of the route." } }
   - { command: text.newParagraph }
   - { command: paragraph.indents, params: { left: 14 } }
-  - { command: paragraph.borders, params: { sides: { left: { style: thick, width: 4, color: "C05621" } } } }
+  - { command: paragraph.borders, params: { sides: { left: { style: thick, width: 4, color: { rgb: "#C05621" } } } } }
   - { command: paragraph.spacing, params: { before: 4, after: 12 } }
   - { command: text.insert, params: { text: "“For islanders the ferry is the high street, the school run and the hospital appointment. Making it quiet and clean without making it dearer was the promise we gave our members five years ago, and today we have kept it.”  — Rosalind Achebe, General Manager, Tidewater Ferries" } }
   - { command: select.text, params: { text: "— Rosalind Achebe, General Manager, Tidewater Ferries" } }
-  - { command: format.set, params: { props: { italic: false, bold: true, size: 9 } } }
+  - { command: format.set, params: { props: { italic: false, bold: true, fontSize: 9 } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   - { command: style.inspectorClear, params: { level: paragraphFormatting } }
@@ -97,10 +97,10 @@ steps:
   - { command: text.insert, params: { text: NOTES TO EDITORS } }
   - { command: text.newParagraph }
   - { command: paragraph.normal }
-  - { command: paragraph.shading, params: { color: "F3F0EA" } }
+  - { command: paragraph.shading, params: { color: { rgb: "#F3F0EA" } } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: paragraph.lineSpacing, params: { value: 1.2 } }
-  - { command: format.fontSize, params: { size: 9 } }
+  - { command: format.fontSize, params: { fontSize: 9 } }
   - { command: text.insert, params: { text: "About Tidewater Ferries. Tidewater Ferries is a passenger cooperative owned by 6,400 island residents and businesses. It has run the Sound crossing since 1987 and carries around 900,000 passengers a year." } }
   - { command: text.lineBreak }
   - { command: text.insert, params: { text: "Media contact. Owain Pritchard, Communications Officer · press@tidewater.example · +44 1632 960 552. High-resolution photographs of the Halcyon are available on request." } }

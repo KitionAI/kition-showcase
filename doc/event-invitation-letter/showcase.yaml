@@ -16,23 +16,23 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Lora, body: Lora } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5, color: { Rgb: [43, 38, 33] } }, para: { spaceAfter: 6, lineSpacing: { rule: multiple, value: 1.2 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5, color: { rgb: "#2B2621" } }, paragraph: { spaceAfter: 6, lineSpacing: 1.2 } } }
   - { command: page.margins, params: { top: 80, bottom: 64, left: 96, right: 96 } }
-  - { command: page.borders, params: { kind: box, style: double, width: 3, color: "A88B4A" } }
+  - { command: page.borders, params: { kind: box, style: double, width: 3, color: { rgb: "#A88B4A" } } }
   # Masthead.
   - { command: format.alignCenter }
   - { command: paragraph.spacing, params: { after: 18 } }
   - { command: text.insert, params: { text: The Meridian Museum of Maps and Navigation } }
   - { command: select.paragraph }
-  - { command: format.set, params: { props: { smallCaps: true, size: 11, spacing: 2 } } }
-  - { command: format.color, params: { color: "8A6D2F" } }
+  - { command: format.set, params: { props: { caps: small, fontSize: 11, spacing: 2 } } }
+  - { command: format.color, params: { color: { rgb: "#8A6D2F" } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   - { command: paragraph.spacing, params: { after: 2 } }
   - { command: style.inspectorClear, params: { level: characterFormatting } }
   - { command: text.insert, params: { text: requests the pleasure of your company at } }
   - { command: select.paragraph }
-  - { command: format.set, params: { props: { italic: true, size: 12 } } }
+  - { command: format.set, params: { props: { italic: true, fontSize: 12 } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   - { command: style.inspectorClear, params: { level: characterFormatting } }
@@ -40,8 +40,8 @@ steps:
   - { command: paragraph.lineSpacing, params: { value: 1.0 } }
   - { command: text.insert, params: { text: An Evening Among the Charts } }
   - { command: select.paragraph }
-  - { command: format.set, params: { props: { size: 26, bold: true } } }
-  - { command: format.color, params: { color: "1F2F4A" } }
+  - { command: format.set, params: { props: { fontSize: 26, bold: true } } }
+  - { command: format.color, params: { color: { rgb: "#1F2F4A" } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   - { command: style.inspectorClear, params: { level: characterFormatting } }
@@ -49,7 +49,7 @@ steps:
   - { command: paragraph.spacing, params: { after: 16 } }
   - { command: text.insert, params: { text: "a members’ private view of Lines Across the Sea" } }
   - { command: select.paragraph }
-  - { command: format.set, params: { props: { italic: true, size: 12 } } }
+  - { command: format.set, params: { props: { italic: true, fontSize: 12 } } }
   - { command: caret.docEnd }
   - { command: text.newParagraph }
   - { command: style.inspectorClear, params: { level: characterFormatting } }
@@ -65,8 +65,8 @@ steps:
   - { command: text.newParagraph }
   # A short gold rule: an empty paragraph indented from both sides with a bottom border.
   - { command: paragraph.indents, params: { left: 170, right: 170 } }
-  - { command: paragraph.lineSpacing, params: { exactly: 6 } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "A88B4A" } }
+  - { command: paragraph.lineSpacing, params: { value: { points: 6 } } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#A88B4A" } } }
   - { command: text.newParagraph }
   # The letter.
   - { command: style.inspectorClear, params: { level: paragraphFormatting } }

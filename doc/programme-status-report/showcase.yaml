@@ -21,17 +21,17 @@ steps:
   - { command: theme.fonts, params: { heading: Inter, body: Carlito } }
   - { command: page.orientation, params: { value: landscape } }
   - { command: page.margins, params: { top: 54, bottom: 50, left: 54, right: 54 } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 4, lineSpacing: { rule: multiple, value: 1.1 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Inter, size: 20, bold: true, spacing: -0.4, color: { Rgb: [17, 24, 39] } }, para: { spaceAfter: 0 } } }
-  - { command: style.set, params: { style: Heading 2, chr: { font: Inter, size: 10, bold: true, spacing: 0.4, color: { Rgb: [55, 65, 81] } }, para: { spaceBefore: 8, spaceAfter: 3 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 4, lineSpacing: 1.1 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Inter, fontSize: 20, bold: true, spacing: -0.4, color: { rgb: "#111827" } }, paragraph: { spaceAfter: 0 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontFamily: Inter, fontSize: 10, bold: true, spacing: 0.4, color: { rgb: "#374151" } }, paragraph: { spaceBefore: 8, spaceAfter: 3 } } }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: Digital Services Programme } }
   - { command: text.newParagraph }
   - { command: paragraph.spacing, params: { after: 8 } }
-  - { command: format.color, params: { color: "6B7280" } }
+  - { command: format.color, params: { color: { rgb: "#6B7280" } } }
   - { command: text.insert, params: { text: "Status report 14 · Period ending 6 November 2026 · For the steering group meeting on 10 November" } }
   - { command: text.newParagraph }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: paragraph.style, params: { style: Heading 2 } }
   - { command: text.insert, params: { text: OVERALL STATUS } }
   - { command: text.newParagraph }
@@ -47,10 +47,10 @@ steps:
   - { command: text.newParagraph }
   - { command: paragraph.numbering, params: { off: true } }
   - { command: paragraph.spacing, params: { before: 6, after: 6 } }
-  - { command: table.insert, params: { rows: 7, cols: 7 } }
-  - { command: table.newStyle, params: { name: Status Grid, wholeTable: { borders: true, borderColor: "D1D5DB", borderWidth: 0.5, size: 9.5 }, headerRow: { fill: "111827", color: "FFFFFF", bold: true, font: Inter, size: 8.5 }, para: { spaceAfter: 0 }, apply: true } }
+  - { command: table.insert, params: { rows: 7, columns: 7 } }
+  - { command: table.newStyle, params: { name: Status Grid, wholeTable: { borders: true, borderColor: { rgb: "#D1D5DB" }, borderWidth: 0.5, fontSize: 9.5 }, headerRow: { fill: { rgb: "#111827" }, color: { rgb: "#FFFFFF" }, bold: true, fontFamily: Inter, fontSize: 8.5 }, paragraph: { spaceAfter: 0 }, apply: true } }
   - { command: table.look, params: { headerRow: true, bandedRows: false, firstColumn: true } }
-  - { command: table.cellMargins, params: { top: 4, bottom: 4, left: 6, right: 6 } }
+  - { command: table.cellInsets, params: { top: 4, bottom: 4, left: 6, right: 6 } }
   - { command: table.repeatHeader }
   - { command: text.insert, params: { text: "Workstream" } }
   - { command: table.columnWidth, params: { width: 118 } }
@@ -77,13 +77,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "R. Okafor" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "E3F1E4" } }
+  - { command: table.shading, params: { color: { rgb: "#E3F1E4" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "2E7D32" } }
+  - { command: format.color, params: { color: { rgb: "#2E7D32" } } }
   - { command: text.insert, params: { text: "● Green" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "80%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Beta opens to 500 households" } }
@@ -96,13 +96,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "M. Lindqvist" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "FFF1DB" } }
+  - { command: table.shading, params: { color: { rgb: "#FFF1DB" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "B26A00" } }
+  - { command: format.color, params: { color: { rgb: "#B26A00" } } }
   - { command: text.insert, params: { text: "● Amber" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "55%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Contractor API connected" } }
@@ -115,13 +115,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "S. Hartley" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "FBE4E2" } }
+  - { command: table.shading, params: { color: { rgb: "#FBE4E2" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "B3261E" } }
+  - { command: format.color, params: { color: { rgb: "#B3261E" } } }
   - { command: text.insert, params: { text: "● Red" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "35%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Rent accounts migrated" } }
@@ -134,13 +134,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "J. Mbeki" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "E3F1E4" } }
+  - { command: table.shading, params: { color: { rgb: "#E3F1E4" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "2E7D32" } }
+  - { command: format.color, params: { color: { rgb: "#2E7D32" } } }
   - { command: text.insert, params: { text: "● Green" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "70%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "New call routing live" } }
@@ -153,13 +153,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "A. Duarte" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "FFF1DB" } }
+  - { command: table.shading, params: { color: { rgb: "#FFF1DB" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "B26A00" } }
+  - { command: format.color, params: { color: { rgb: "#B26A00" } } }
   - { command: text.insert, params: { text: "● Amber" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "45%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Offline mode accepted" } }
@@ -172,13 +172,13 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "P. Novak" } }
   - { command: text.tab }
-  - { command: table.shading, params: { color: "E3F1E4" } }
+  - { command: table.shading, params: { color: { rgb: "#E3F1E4" } } }
   - { command: format.bold, params: { value: true } }
-  - { command: format.color, params: { color: "2E7D32" } }
+  - { command: format.color, params: { color: { rgb: "#2E7D32" } } }
   - { command: text.insert, params: { text: "● Green" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.insert, params: { text: "60%" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Board dashboard signed off" } }
@@ -204,11 +204,11 @@ steps:
   # Running header and footer.
   - { command: header.edit }
   - { command: paragraph.tabs, params: { clear: [234, 468], set: [ { pos: 684, align: right } ] } }
-  - { command: format.set, params: { props: { font: Inter, size: 8, bold: true, italic: false } } }
-  - { command: format.color, params: { color: "111827" } }
+  - { command: format.set, params: { props: { fontFamily: Inter, fontSize: 8, bold: true, italic: false } } }
+  - { command: format.color, params: { color: { rgb: "#111827" } } }
   - { command: text.insert, params: { text: "DIGITAL SERVICES PROGRAMME" } }
-  - { command: format.set, params: { props: { font: Carlito, size: 9, bold: false } } }
-  - { command: format.color, params: { color: "6B7280" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 9, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#6B7280" } } }
   - { command: text.insert, params: { text: "\tOfficial · Steering group only" } }
   - { command: header.close }
   - { command: pageNumber.insert, params: { position: bottom, align: right } }
@@ -222,8 +222,8 @@ expected:
       words: { min: 230, max: 320 }
   - actual: results
     values:
-      section.landscape: true
+      section.orientation: landscape
       grid.style: StatusGrid
-      grid.row.header: true
+      grid.row.repeatHeader: true
 diagnostics: []
 since: "2026-11-09"

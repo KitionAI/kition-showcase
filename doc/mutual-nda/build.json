@@ -12,8 +12,8 @@
   "commands": 269,
   "document": {
     "name": "mutual-nda.docx",
-    "bytes": 10199,
-    "sha256": "3ec373362f5af9877394c87374437a72b112018ff702ac05dfeffe922dbf05a7"
+    "bytes": 11510,
+    "sha256": "9445b496cfc44db2c91ee78f5e2bb125e4f255b382dd0005b24d3afb4a4d1238"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 90
+  "built_ms": 1031
 }

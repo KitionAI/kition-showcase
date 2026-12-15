@@ -12,8 +12,8 @@
   "commands": 88,
   "document": {
     "name": "press-release.docx",
-    "bytes": 8837,
-    "sha256": "88e626a8d1fe78fb6c102d51fad93aece168c3c71ce43cda39d7d611f83f4c87"
+    "bytes": 9910,
+    "sha256": "20f6150f9dc5aabe7f293a0f4ba0422c2e884fd741c61c4e8c2e05e288610be4"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 51
+  "built_ms": 205
 }

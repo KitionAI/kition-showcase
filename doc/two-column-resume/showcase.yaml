@@ -23,26 +23,26 @@ steps:
   - { command: theme.fonts, params: { heading: Lora, body: Carlito } }
   - { command: page.margins, params: { top: 36, bottom: 30, left: 36, right: 36 } }
   # Styles: headings, a role line with the dates on a right tab, and two styles of our own.
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 2, lineSpacing: { rule: multiple, value: 1.1 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 11.5, bold: true, caps: true, spacing: 1, color: { Rgb: [42, 111, 115] } }, para: { spaceBefore: 16, spaceAfter: 5, borders: { bottom: { style: single, width: 0.75, color: [42, 111, 115], space: 2 } } } } }
-  - { command: style.set, params: { style: Heading 2, chr: { font: Carlito, size: 11, bold: true, color: { Rgb: [30, 41, 59] } }, para: { spaceBefore: 9, spaceAfter: 0, tabs: [ { pos: 322, align: right, leader: none } ] } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 2, lineSpacing: 1.1 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 11.5, bold: true, caps: all, spacing: 1, color: { rgb: "#2A6F73" } }, paragraph: { spaceBefore: 16, spaceAfter: 5, borders: { bottom: { style: single, width: 0.75, color: { rgb: "#2A6F73" }, space: 2 } } } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontFamily: Carlito, fontSize: 11, bold: true, color: { rgb: "#1E293B" } }, paragraph: { spaceBefore: 9, spaceAfter: 0, tabs: [{ pos: 322, align: right, leader: none }] } } }
   - { command: style.add, params: { name: Organisation, basedOn: Normal } }
-  - { command: style.set, params: { style: Organisation, chr: { italic: true, color: { Rgb: [90, 100, 114] } }, para: { spaceAfter: 3 } } }
+  - { command: style.set, params: { style: Organisation, marks: { italic: true, color: { rgb: "#5A6472" } }, paragraph: { spaceAfter: 3 } } }
   - { command: style.add, params: { name: Sidebar, basedOn: Normal } }
-  - { command: style.set, params: { style: Sidebar, chr: { size: 10 }, para: { spaceAfter: 3, tabs: [ { pos: 158, align: right, leader: none } ] } } }
+  - { command: style.set, params: { style: Sidebar, marks: { fontSize: 10 }, paragraph: { spaceAfter: 3, tabs: [{ pos: 158, align: right, leader: none }] } } }
   - { command: style.add, params: { name: Resume Name, basedOn: Normal } }
-  - { command: style.set, params: { style: Resume Name, chr: { font: Lora, size: 25, bold: true, color: { Rgb: [30, 41, 59] } }, para: { spaceBefore: 12, spaceAfter: 4, lineSpacing: { rule: multiple, value: 0.92 } } } }
+  - { command: style.set, params: { style: Resume Name, marks: { fontFamily: Lora, fontSize: 25, bold: true, color: { rgb: "#1E293B" } }, paragraph: { spaceBefore: 12, spaceAfter: 4, lineSpacing: 0.92 } } }
   - { command: style.add, params: { name: Resume Role, basedOn: Normal } }
-  - { command: style.set, params: { style: Resume Role, chr: { size: 13, color: { Rgb: [42, 111, 115] } }, para: { spaceAfter: 0 } } }
+  - { command: style.set, params: { style: Resume Role, marks: { fontSize: 13, color: { rgb: "#2A6F73" } }, paragraph: { spaceAfter: 0 } } }
   # The page: one row, two cells, no borders.
-  - { command: table.insert, params: { rows: 1, cols: 2 } }
+  - { command: table.insert, params: { rows: 1, columns: 2 } }
   - { command: table.selectTable }
   - { command: table.borders, params: { kind: none } }
   - { command: select.collapse }
-  - { command: table.cellMargins, params: { top: 12, left: 14, right: 14, bottom: 12 } }
+  - { command: table.cellInsets, params: { top: 12, left: 14, right: 14, bottom: 12 } }
   - { command: table.rowHeight, params: { height: 684, rule: atLeast } }
   - { command: table.columnWidth, params: { width: 186 } }
-  - { command: table.shading, params: { color: "F3EEE6" } }
+  - { command: table.shading, params: { color: { rgb: "#F3EEE6" } } }
   # Sidebar.
   - { command: paragraph.style, params: { style: Resume Name } }
   - { command: text.insert, params: { text: Matteo Lindqvist } }
@@ -173,8 +173,8 @@ expected:
     values:
       main.borders.left.style: none
       main.columnWidth: 354
-      main.row.height: 684
-      styles: { any: { name: Organisation, type: paragraph, builtIn: false } }
-      doc.blocks: { count: 2, any: { type: table, rows: 1, cols: 2 } }
+      main.row.height: { atLeast: 684 }
+      styles: { any: { name: Organisation, kind: paragraph, builtIn: false } }
+      doc.blocks: { count: 2, any: { kind: table, rows: 1, columns: 2 } }
 diagnostics: []
 since: "2026-11-09"

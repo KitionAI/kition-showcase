@@ -12,8 +12,8 @@
   "commands": 140,
   "document": {
     "name": "meeting-minutes.docx",
-    "bytes": 10843,
-    "sha256": "f08917c81db7760c8b1c57656d189e94719e3c5238b1bdc69bd9dbde536d3df5"
+    "bytes": 10842,
+    "sha256": "994f0764a53b3c688519403686e6cc238f8de8024643bfb31d517c536a32c2f8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 45
+  "built_ms": 151
 }

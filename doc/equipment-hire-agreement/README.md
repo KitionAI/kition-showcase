@@ -9,10 +9,10 @@ A stage-equipment hire agreement whose Article 1, Article 2 … headings are num
 
 | | |
 |---|---|
-| Document | [equipment-hire-agreement.docx](equipment-hire-agreement.docx) (10 KB) |
+| Document | [equipment-hire-agreement.docx](equipment-hire-agreement.docx) (11 KB) |
 | Contents | 2 pages; 381 words |
 | Features | `doc.lists.bullets-numbering`, `doc.styles.manage`, `doc.tables.edit`, `doc.headers.footers`, `doc.format.character` |
-| Built by | `kition-doc`: 136 commands in 141 ms |
+| Built by | `kition-doc`: 136 commands in 280 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 ## Checks
 
 - `inspect.pages`: `{"count":2}`
-- `results.articles.num`: `{"exists":true}`
+- `results.articles.list`: `{"exists":true}`
 - `results.count.words`: `{"min":350}`
 - `results.footer.story`: `{"exists":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -41,7 +41,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
   as: proofing
 - command: page.size
   params:
-    name: A4
+    name: a4
 - command: page.margins
   params:
     top: 72
@@ -55,29 +55,24 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1.2
+      lineSpacing: 1.2
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Caladea
-      size: 22
+    marks:
+      fontFamily: Caladea
+      fontSize: 22
       bold: true
       spacing: 1.5
       color:
-        Rgb:
-          - 20
-          - 20
-          - 20
-    para:
+        rgb: "#141414"
+    paragraph:
       align: center
       spaceBefore: 8
       spaceAfter: 4
@@ -88,14 +83,11 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Agreement Number
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       color:
-        Rgb:
-          - 100
-          - 100
-          - 100
-    para:
+        rgb: "#646464"
+    paragraph:
       align: right
       spaceAfter: 14
 - command: style.add
@@ -105,7 +97,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Party
-    para:
+    paragraph:
       spaceAfter: 3
       tabs:
         - pos: 439
@@ -117,20 +109,17 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Article Heading
-    chr:
-      font: Caladea
-      size: 11.5
+    marks:
+      fontFamily: Caladea
+      fontSize: 11.5
       bold: true
       color:
-        Rgb:
-          - 140
-          - 20
-          - 20
-    para:
+        rgb: "#8C1414"
+    paragraph:
       align: left
       spaceBefore: 9
       spaceAfter: 3
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Article Text
@@ -138,7 +127,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Article Text
-    para:
+    paragraph:
       indentLeft: 0
 - command: style.add
   params:
@@ -147,7 +136,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Article Item
-    para:
+    paragraph:
       indentLeft: 22
       indentFirst: -22
       tabs:
@@ -172,20 +161,20 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 9
+    fontSize: 9
 - command: text.insert
   params:
     text: "Page "
 - command: field.insert
   params:
-    instr: PAGE
+    code: PAGE
     result: "1"
 - command: text.insert
   params:
     text: " of "
 - command: field.insert
   params:
-    instr: NUMPAGES
+    code: NUMPAGES
     result: "2"
 - command: header.close
 - command: paragraph.style
@@ -371,7 +360,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
 - command: table.insert
   params:
     rows: 4
-    cols: 2
+    columns: 2
     style: Normal Table
   as: signatures
 - command: text.insert

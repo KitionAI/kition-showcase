@@ -21,24 +21,24 @@ steps:
   - { command: page.orientation, params: { value: landscape }, as: card }
   - { command: page.margins, params: { top: 30, bottom: 26, left: 34, right: 34 } }
   - { command: theme.fonts, params: { heading: Lora, body: Inter } }
-  - { command: page.color, params: { color: "FBF6EC" } }
-  - { command: page.borders, params: { kind: box, width: 1, color: "C8553D", style: single } }
-  - { command: style.set, params: { style: Normal, chr: { size: 8.5, color: { Rgb: [52, 44, 40] } }, para: { align: left, spaceBefore: 0, spaceAfter: 3, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 24, bold: true, color: { Rgb: [200, 85, 61] } }, para: { align: left, spaceAfter: 0 } } }
+  - { command: page.color, params: { color: { rgb: "#FBF6EC" } } }
+  - { command: page.borders, params: { kind: box, width: 1, color: { rgb: "#C8553D" }, style: single } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 8.5, color: { rgb: "#342C28" } }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 3, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 24, bold: true, color: { rgb: "#C8553D" } }, paragraph: { align: left, spaceAfter: 0 } } }
   - { command: style.add, params: { name: Recipe Meta, basedOn: Normal } }
-  - { command: style.set, params: { style: Recipe Meta, chr: { size: 8, caps: true, spacing: 1, color: { Rgb: [120, 105, 95] } }, para: { spaceAfter: 10 } } }
+  - { command: style.set, params: { style: Recipe Meta, marks: { fontSize: 8, caps: all, spacing: 1, color: { rgb: "#78695F" } }, paragraph: { spaceAfter: 10 } } }
   - { command: style.add, params: { name: Card Heading, basedOn: Normal } }
-  - { command: style.set, params: { style: Card Heading, chr: { font: Lora, size: 11, bold: true, color: { Rgb: [46, 94, 78] } }, para: { spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Card Heading, marks: { fontFamily: Lora, fontSize: 11, bold: true, color: { rgb: "#2E5E4E" } }, paragraph: { spaceAfter: 4 } } }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: "Brown Butter Pear Cake" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Recipe Meta } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: "C8553D" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: { rgb: "#C8553D" } } }
   - { command: text.insert, params: { text: "Serves 8  ·  Prep 20 min  ·  Bake 45 min  ·  20 cm round tin" } }
   - { command: text.newParagraph }
   - { command: paragraph.borders, params: { kind: none } }
   - { command: page.break, params: { kind: continuous } }
-  - { command: page.columns, params: { widths: [[150, 22], [264, 0]] }, as: columns }
+  - { command: page.columns, params: { widths: [{ width: 150, spaceAfter: 22 }, { width: 264, spaceAfter: 0 }] }, as: columns }
   - { command: paragraph.style, params: { style: Card Heading } }
   - { command: text.insert, params: { text: "Ingredients" } }
   - { command: text.newParagraph }
@@ -84,7 +84,7 @@ steps:
   - { command: text.insert, params: { text: "Tip: firm pears hold their shape; very ripe ones melt into the crumb." } }
   - { command: select.paragraph }
   - { command: format.italic, params: { value: true } }
-  - { command: format.color, params: { color: "2E5E4E" } }
+  - { command: format.color, params: { color: { rgb: "#2E5E4E" } } }
   # Quantities in bold
   - { command: select.text, params: { text: "125 g" } }
   - { command: format.bold, params: { value: true } }
@@ -112,8 +112,8 @@ expected:
       pages.0.area: { width: 504, height: 360 }
   - actual: results
     values:
-      card.pageW: 504
-      card.pageH: 360
+      card.pageSize.width: 504
+      card.pageSize.height: 360
       columns.columns.count: 2
 diagnostics: []
 since: "2026-11-09"

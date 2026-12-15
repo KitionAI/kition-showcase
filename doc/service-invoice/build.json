@@ -12,8 +12,8 @@
   "commands": 239,
   "document": {
     "name": "service-invoice.docx",
-    "bytes": 10429,
-    "sha256": "debb48ba1ecf256e5b4b49c5f119b4f9c0c8fdc73ebd15f34e85a098ed4bdc79"
+    "bytes": 10430,
+    "sha256": "d50d58147bf532f2ee738736cb45b9fd0886ea6810540cf71c071809499bc6ec"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 76
+  "built_ms": 476
 }

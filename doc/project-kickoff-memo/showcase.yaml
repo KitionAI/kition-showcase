@@ -45,7 +45,7 @@ steps:
   - { command: text.insert, params: { text: Milestones } }
   - { command: text.newParagraph }
   - { command: paragraph.normal }
-  - { command: table.insert, params: { rows: 4, cols: 3 } }
+  - { command: table.insert, params: { rows: 4, columns: 3 } }
   - { command: text.insert, params: { text: Milestone } }
   - { command: text.tab }
   - { command: text.insert, params: { text: Owner } }

@@ -13,7 +13,7 @@
   "document": {
     "name": "neighbourhood-newsletter.docx",
     "bytes": 11262,
-    "sha256": "d047029b43d554e4257089450df401fde730eb4fc0b3164129bc5d1df11ed4e3"
+    "sha256": "3f6b3add2c401e1643f44e5f799e986914c8633bfce08d3d64e4e5268d896f2c"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 85
+  "built_ms": 390
 }

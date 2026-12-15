@@ -22,16 +22,16 @@ steps:
   - { command: theme.fonts, params: { heading: Lora, body: Inter } }
   - { command: page.margins, params: { top: 40, bottom: 40, left: 44, right: 44 } }
   - { command: page.hyphenation, as: hyphenation }
-  - { command: style.set, params: { style: Normal, chr: { size: 9.5 }, para: { align: justify, spaceBefore: 0, spaceAfter: 5, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 40, color: { Rgb: [31, 58, 52] } }, para: { align: center, spaceBefore: 0, spaceAfter: 0 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 17, bold: true, color: { Rgb: [31, 58, 52] } }, para: { align: left, spaceBefore: 4, spaceAfter: 4, keepNext: true, suppressHyphens: true, lineSpacing: { rule: multiple, value: 1.0 } } } }
-  - { command: style.set, params: { style: Heading 2, chr: { size: 12, bold: true, color: { Rgb: [178, 84, 40] } }, para: { align: left, spaceBefore: 8, spaceAfter: 3, keepNext: true } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 9.5 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 5, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 40, color: { rgb: "#1F3A34" } }, paragraph: { align: center, spaceBefore: 0, spaceAfter: 0 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 17, bold: true, color: { rgb: "#1F3A34" } }, paragraph: { align: left, spaceBefore: 4, spaceAfter: 4, keepWithNext: true, hyphenate: false, lineSpacing: 1 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontSize: 12, bold: true, color: { rgb: "#B25428" } }, paragraph: { align: left, spaceBefore: 8, spaceAfter: 3, keepWithNext: true } } }
   - { command: style.add, params: { name: Kicker, basedOn: Normal } }
-  - { command: style.set, params: { style: Kicker, chr: { size: 7.5, bold: true, caps: true, spacing: 1, color: { Rgb: [178, 84, 40] } }, para: { align: left, spaceAfter: 2, keepNext: true } } }
+  - { command: style.set, params: { style: Kicker, marks: { fontSize: 7.5, bold: true, caps: all, spacing: 1, color: { rgb: "#B25428" } }, paragraph: { align: left, spaceAfter: 2, keepWithNext: true } } }
   - { command: style.add, params: { name: Masthead Bar, basedOn: Normal } }
-  - { command: style.set, params: { style: Masthead Bar, chr: { size: 8.5, bold: true, color: { Rgb: [255, 255, 255] }, spacing: 0.5 }, para: { align: left, spaceBefore: 4, spaceAfter: 14 } } }
+  - { command: style.set, params: { style: Masthead Bar, marks: { fontSize: 8.5, bold: true, color: { rgb: "#FFFFFF" }, spacing: 0.5 }, paragraph: { align: left, spaceBefore: 4, spaceAfter: 14 } } }
   - { command: style.add, params: { name: Tagline, basedOn: Kicker } }
-  - { command: style.set, params: { style: Tagline, para: { align: center } } }
+  - { command: style.set, params: { style: Tagline, paragraph: { align: center } } }
   # Masthead
   - { command: paragraph.style, params: { style: Tagline } }
   - { command: text.insert, params: { text: "News and notices for the residents of Willow Street and Alder Row" } }
@@ -40,7 +40,7 @@ steps:
   - { command: text.insert, params: { text: "The Willow Street Gazette" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Masthead Bar } }
-  - { command: paragraph.shading, params: { color: "1F3A34" } }
+  - { command: paragraph.shading, params: { color: { rgb: "#1F3A34" } } }
   - { command: paragraph.tabs, params: { tabs: [ { pos: 262, align: center }, { pos: 524, align: right } ] } }
   - { command: text.insert, params: { text: " ISSUE 38" } }
   - { command: text.tab }
@@ -126,8 +126,8 @@ steps:
   - { command: text.newParagraph }
   - { command: paragraph.normal }
   - { command: format.alignLeft }
-  - { command: paragraph.shading, params: { color: "EEF2EF" } }
-  - { command: paragraph.borders, params: { sides: { left: { style: single, width: 3, color: "1F3A34" } } } }
+  - { command: paragraph.shading, params: { color: { rgb: "#EEF2EF" } } }
+  - { command: paragraph.borders, params: { sides: { left: { style: single, width: 3, color: { rgb: "#1F3A34" } } } } }
   - { command: text.insert, params: { text: "Found: a child's red mitten on the green. Now waiting on the post office windowsill." } }
   - { command: text.newParagraph }
   - { command: text.insert, params: { text: "For loan: ladder, wallpaper table and a cherry pitter. Ask at number 22." } }
@@ -136,7 +136,7 @@ steps:
   - { command: text.newParagraph }
   - { command: text.insert, params: { text: "Choir practice moves to Tuesdays from January; new voices welcome, no audition." } }
   # Pull quote floating over the middle column
-  - { command: drawing.insert, params: { kind: textBox, frame: { x: 402, y: 290, w: 166, h: 116 }, placement: { page: 0, wrap: topAndBottom }, fill: "#F4E9DF", stroke: { none: true }, paragraphs: [ { align: center, runs: [ { text: "“It finally feels like a garden you can lock, and a place you want to stay.”", italic: true, size: 13, font: Lora, color: "#1F3A34" } ] }, { align: center, runs: [ { text: "— Ruth, plot holder since 2009", size: 8, font: Inter, color: "#B25428" } ] } ], body: { anchor: middle, insets: [10, 8, 10, 8] } }, as: quote }
+  - { command: drawing.insert, params: { kind: textBox, frame: { x: 402, y: 290, width: 166, height: 116 }, placement: { page: "page:1", wrap: topAndBottom }, fill: { color: { rgb: "#F4E9DF" } }, stroke: { none: true }, text: { paragraphs: [{ align: center, runs: [{ text: "“It finally feels like a garden you can lock, and a place you want to stay.”", italic: true, fontSize: 13, fontFamily: Lora, color: { rgb: "#1F3A34" } }] }, { align: center, runs: [{ text: "— Ruth, plot holder since 2009", fontSize: 8, fontFamily: Inter, color: { rgb: "#B25428" } }] }], verticalAlign: center, insets: { left: 10, top: 8, right: 10, bottom: 8 } } }, as: quote }
   - { command: header.close }
   # The drop cap goes on last: a new paragraph would inherit it.
   - { command: select.text, params: { text: "After three winters" } }

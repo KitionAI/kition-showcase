@@ -12,7 +12,7 @@ A one-page pre-handover checklist with merged, shaded group rows, tick-box colum
 | Document | [site-inspection-checklist.docx](site-inspection-checklist.docx) (11 KB) |
 | Contents | 1 page; 222 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 544 commands in 180 ms |
+| Built by | `kition-doc`: 544 commands in 1312 ms |
 
 ## About
 
@@ -26,11 +26,11 @@ leaders ending exactly at the right margin.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.words`: `{"min":200,"max":245}`
-- `results.doc.blocks.5`: `{"type":"table","rows":21,"cols":6}`
+- `results.doc.blocks.5`: `{"kind":"table","rows":21,"columns":6}`
 - `results.doc.blocks.5.cells.1`: `["A   Exterior and roof"]`
 - `results.doc.blocks.5.cells.2`: `{"count":6}`
 - `results.doc.blocks.5.cells.16`: `["D   Doors, windows and finishes"]`
-- `results.checkTable.cellMargins`: `[4,5,4,5]`
+- `results.checkTable.cellInsets`: `{"top":4,"left":5,"bottom":4,"right":5}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,13 +47,11 @@ leaders ending exactly at the right margin.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 9.5
-    para:
+    marks:
+      fontSize: 9.5
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1.05
+      lineSpacing: 1.05
 - command: page.margins
   params:
     top: 50
@@ -63,14 +61,15 @@ leaders ending exactly at the right margin.
 - command: format.set
   params:
     props:
-      size: 8
+      fontSize: 8
       bold: true
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: format.spacing
   params:
-    points: 1.5
+    spacing: 1.5
 - command: text.insert
   params:
     text: HOLLINS & DAKE CONSTRUCTION · QUALITY FORM QF-07
@@ -78,19 +77,21 @@ leaders ending exactly at the right margin.
 - command: format.set
   params:
     props:
-      size: 19
+      fontSize: 19
       bold: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: paragraph.borders
   params:
     kind: bottom
     width: 3
-    color: E0A526
+    color:
+      rgb: "#E0A526"
 - command: paragraph.spacing
   params:
     before: 2
@@ -109,21 +110,23 @@ leaders ending exactly at the right margin.
 - command: format.set
   params:
     props:
-      size: 9.5
+      fontSize: 9.5
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: table.insert
   params:
     rows: 2
-    cols: 4
+    columns: 4
   as: details
 - command: table.borders
   params:
     kind: all
     width: 0.5
-    color: B9C7C2
+    color:
+      rgb: "#B9C7C2"
 - command: table.columnWidth
   params:
     width: 78
@@ -144,13 +147,15 @@ leaders ending exactly at the right margin.
 - command: text.backTab
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: Site
@@ -159,7 +164,8 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -167,13 +173,15 @@ leaders ending exactly at the right margin.
 - command: text.tab
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: Inspection date
@@ -182,7 +190,8 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -190,13 +199,15 @@ leaders ending exactly at the right margin.
 - command: text.tab
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: Unit type
@@ -205,7 +216,8 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -213,13 +225,15 @@ leaders ending exactly at the right margin.
 - command: text.tab
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: Inspector
@@ -228,12 +242,13 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
     text: Leonie Farrant
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -246,18 +261,19 @@ leaders ending exactly at the right margin.
     after: 0
 - command: format.fontSize
   params:
-    size: 6
+    fontSize: 6
 - command: text.newParagraph
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: paragraph.spacing
   params:
     before: 0
     after: 8
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: format.italic
   params:
     value: true
@@ -269,18 +285,20 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: table.insert
   params:
     rows: 21
-    cols: 6
+    columns: 6
   as: checklist
 - command: table.borders
   params:
     kind: all
     width: 0.5
-    color: B9C7C2
+    color:
+      rgb: "#B9C7C2"
 - command: table.columnWidth
   params:
     width: 30
@@ -312,16 +330,18 @@ leaders ending exactly at the right margin.
 - command: table.selectRow
 - command: table.shading
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: select.collapse
 - command: format.set
   params:
     props:
       bold: true
-      size: 8.5
+      fontSize: 8.5
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: text.insert
   params:
     text: No.
@@ -352,23 +372,26 @@ leaders ending exactly at the right margin.
   params:
     props:
       bold: false
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: table.selectRow
 - command: table.merge
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.set
   params:
     props:
       bold: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: A   Exterior and roof
@@ -378,17 +401,20 @@ leaders ending exactly at the right margin.
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: A1
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -397,46 +423,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: A2
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -445,46 +473,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: A3
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -493,46 +523,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: A4
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -541,49 +573,51 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: table.selectRow
 - command: table.merge
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.set
   params:
     props:
       bold: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: B   Electrical
@@ -593,17 +627,20 @@ leaders ending exactly at the right margin.
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: B1
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -612,46 +649,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: B2
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -660,46 +699,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: B3
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -708,46 +749,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: B4
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -756,49 +799,51 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: table.selectRow
 - command: table.merge
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.set
   params:
     props:
       bold: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: C   Plumbing and heating
@@ -808,17 +853,20 @@ leaders ending exactly at the right margin.
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: C1
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -827,46 +875,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: C2
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -875,46 +925,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: C3
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -923,46 +975,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: C4
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -971,49 +1025,51 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: table.selectRow
 - command: table.merge
 - command: table.shading
   params:
-    color: E4ECE9
+    color:
+      rgb: "#E4ECE9"
 - command: format.set
   params:
     props:
       bold: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: D   Doors, windows and finishes
@@ -1023,17 +1079,20 @@ leaders ending exactly at the right margin.
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: D1
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -1042,46 +1101,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: D2
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -1090,46 +1151,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: D3
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -1138,46 +1201,48 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: text.tab
 - command: format.color
   params:
-    color: 5F6B68
+    color:
+      rgb: "#5F6B68"
 - command: text.insert
   params:
     text: D4
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -1186,37 +1251,37 @@ leaders ending exactly at the right margin.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.tab
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -1229,10 +1294,11 @@ leaders ending exactly at the right margin.
   params:
     props:
       italic: false
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 14
@@ -1242,7 +1308,8 @@ leaders ending exactly at the right margin.
     value: true
 - command: format.color
   params:
-    color: 1E3A34
+    color:
+      rgb: "#1E3A34"
 - command: text.insert
   params:
     text: Overall result
@@ -1251,19 +1318,20 @@ leaders ending exactly at the right margin.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: "      "
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.insert
   params:
     text: "  Accepted"
@@ -1272,13 +1340,13 @@ leaders ending exactly at the right margin.
     text: "      "
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.insert
   params:
     text: "  Accepted with snags"
@@ -1287,13 +1355,13 @@ leaders ending exactly at the right margin.
     text: "      "
 - command: format.fontSize
   params:
-    size: 12
+    fontSize: 12
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 9.5
+    fontSize: 9.5
 - command: text.insert
   params:
     text: "  Not accepted, re-inspect"

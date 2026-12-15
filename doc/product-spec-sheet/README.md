@@ -12,7 +12,7 @@ A one-page technical data sheet with a two-column overview section and a specifi
 | Document | [product-spec-sheet.docx](product-spec-sheet.docx) (10 KB) |
 | Contents | 1 page; 294 words |
 | Features | `doc.layout.page-setup`, `doc.tables.edit`, `doc.lists.bullets-numbering`, `doc.format.character` |
-| Built by | `kition-doc`: 171 commands in 83 ms |
+| Built by | `kition-doc`: 171 commands in 555 ms |
 
 ## About
 
@@ -50,52 +50,45 @@ the property names in bold in a narrow first column.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 5
-      lineSpacing:
-        rule: multiple
-        value: 1.12
+      lineSpacing: 1.12
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Bricolage Grotesque
-      size: 30
+    marks:
+      fontFamily: Bricolage Grotesque
+      fontSize: 30
       bold: true
       spacing: -0.6
       color:
-        Rgb:
-          - 28
-          - 28
-          - 28
-    para:
+        rgb: "#1C1C1C"
+    paragraph:
       spaceAfter: 0
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      font: Bricolage Grotesque
-      size: 12
+    marks:
+      fontFamily: Bricolage Grotesque
+      fontSize: 12
       bold: true
       color:
-        Rgb:
-          - 181
-          - 68
-          - 26
-    para:
+        rgb: "#B5441A"
+    paragraph:
       spaceBefore: 10
       spaceAfter: 4
 - command: format.set
   params:
     props:
-      size: 9
+      fontSize: 9
       bold: true
       spacing: 2
 - command: format.color
   params:
-    color: B5441A
+    color:
+      rgb: "#B5441A"
 - command: text.insert
   params:
     text: CALLOWAY WORKS · TECHNICAL DATA SHEET
@@ -103,12 +96,13 @@ the property names in bold in a narrow first column.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
       bold: false
       spacing: 0
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.style
   params:
     style: Title
@@ -123,15 +117,17 @@ the property names in bold in a narrow first column.
   params:
     kind: bottom
     width: 2
-    color: B5441A
+    color:
+      rgb: "#B5441A"
 - command: format.set
   params:
     props:
-      size: 13
+      fontSize: 13
       italic: true
 - command: format.color
   params:
-    color: "555555"
+    color:
+      rgb: "#555555"
 - command: text.insert
   params:
     text: A single-dose flat-burr grinder for espresso and filter, built to be repaired.
@@ -142,11 +138,12 @@ the property names in bold in a narrow first column.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
       italic: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: page.break
   params:
     kind: continuous
@@ -246,7 +243,7 @@ the property names in bold in a narrow first column.
 - command: table.insert
   params:
     rows: 13
-    cols: 2
+    columns: 2
 - command: table.selectTable
 - command: table.borders
   params:
@@ -255,18 +252,20 @@ the property names in bold in a narrow first column.
   params:
     kind: inside
     width: 0.5
-    color: E2D6CE
+    color:
+      rgb: "#E2D6CE"
 - command: table.borders
   params:
     kind: bottom
     width: 0.5
-    color: E2D6CE
+    color:
+      rgb: "#E2D6CE"
 - command: paragraph.spacing
   params:
     before: 0
     after: 0
 - command: select.collapse
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 2
     bottom: 2
@@ -284,17 +283,19 @@ the property names in bold in a narrow first column.
 - command: table.merge
 - command: table.shading
   params:
-    color: F3E9E2
+    color:
+      rgb: "#F3E9E2"
 - command: select.collapse
 - command: format.set
   params:
     props:
       bold: true
-      size: 8.5
+      fontSize: 8.5
       spacing: 1
 - command: format.color
   params:
-    color: B5441A
+    color:
+      rgb: "#B5441A"
 - command: text.insert
   params:
     text: GRINDING
@@ -303,11 +304,12 @@ the property names in bold in a narrow first column.
   params:
     props:
       bold: true
-      size: 10
+      fontSize: 10
       spacing: 0
 - command: format.color
   params:
-    color: 1C1C1C
+    color:
+      rgb: "#1C1C1C"
 - command: text.insert
   params:
     text: Burr set
@@ -365,17 +367,19 @@ the property names in bold in a narrow first column.
 - command: table.merge
 - command: table.shading
   params:
-    color: F3E9E2
+    color:
+      rgb: "#F3E9E2"
 - command: select.collapse
 - command: format.set
   params:
     props:
       bold: true
-      size: 8.5
+      fontSize: 8.5
       spacing: 1
 - command: format.color
   params:
-    color: B5441A
+    color:
+      rgb: "#B5441A"
 - command: text.insert
   params:
     text: CAPACITY
@@ -384,11 +388,12 @@ the property names in bold in a narrow first column.
   params:
     props:
       bold: true
-      size: 10
+      fontSize: 10
       spacing: 0
 - command: format.color
   params:
-    color: 1C1C1C
+    color:
+      rgb: "#1C1C1C"
 - command: text.insert
   params:
     text: Hopper
@@ -418,17 +423,19 @@ the property names in bold in a narrow first column.
 - command: table.merge
 - command: table.shading
   params:
-    color: F3E9E2
+    color:
+      rgb: "#F3E9E2"
 - command: select.collapse
 - command: format.set
   params:
     props:
       bold: true
-      size: 8.5
+      fontSize: 8.5
       spacing: 1
 - command: format.color
   params:
-    color: B5441A
+    color:
+      rgb: "#B5441A"
 - command: text.insert
   params:
     text: SIZE AND POWER
@@ -437,11 +444,12 @@ the property names in bold in a narrow first column.
   params:
     props:
       bold: true
-      size: 10
+      fontSize: 10
       spacing: 0
 - command: format.color
   params:
-    color: 1C1C1C
+    color:
+      rgb: "#1C1C1C"
 - command: text.insert
   params:
     text: Dimensions
@@ -503,11 +511,12 @@ the property names in bold in a narrow first column.
 - command: format.set
   params:
     props:
-      size: 8.5
+      fontSize: 8.5
       italic: true
 - command: format.color
   params:
-    color: "777777"
+    color:
+      rgb: "#777777"
 - command: text.insert
   params:
     text: Document CW-M64-DS rev. C. Specifications may change as we improve the product; check the website for the current sheet.

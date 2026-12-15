@@ -18,12 +18,12 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Bricolage Grotesque, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 6, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Heading 2, chr: { size: 13, bold: true, color: { Rgb: [28, 43, 36] } }, para: { spaceBefore: 12, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 6, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontSize: 13, bold: true, color: { rgb: "#1C2B24" } }, paragraph: { spaceBefore: 12, spaceAfter: 4 } } }
   - { command: page.margins, params: { top: 54, bottom: 54, left: 72, right: 72 } }
   # Title block, from two styles so no direct formatting runs on into the body.
-  - { command: style.set, params: { style: Subtitle, chr: { font: Carlito, size: 9, bold: true, spacing: 1.5, color: { Rgb: [46, 125, 91] } }, para: { spaceAfter: 2 } } }
-  - { command: style.set, params: { style: Title, chr: { font: Bricolage Grotesque, size: 24, bold: true, spacing: 0, color: { Rgb: [28, 43, 36] } }, para: { spaceAfter: 10, borders: { bottom: { style: single, width: 2.25, color: [46, 125, 91], space: 4 } } } } }
+  - { command: style.set, params: { style: Subtitle, marks: { fontFamily: Carlito, fontSize: 9, bold: true, spacing: 1.5, color: { rgb: "#2E7D5B" } }, paragraph: { spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Bricolage Grotesque, fontSize: 24, bold: true, spacing: 0, color: { rgb: "#1C2B24" } }, paragraph: { spaceAfter: 10, borders: { bottom: { style: single, width: 2.25, color: { rgb: "#2E7D5B" }, space: 4 } } } } }
   - { command: paragraph.style, params: { style: Subtitle } }
   - { command: text.insert, params: { text: RIVERSIDE ALLOTMENT SOCIETY } }
   - { command: text.newParagraph }
@@ -32,7 +32,7 @@ steps:
   - { command: text.newParagraph }
   - { command: paragraph.normal }
   # Meeting details.
-  - { command: table.insert, params: { rows: 5, cols: 2 }, as: details }
+  - { command: table.insert, params: { rows: 5, columns: 2 }, as: details }
   - { command: table.columnWidth, params: { width: 84 } }
   - { command: text.tab }
   - { command: table.columnWidth, params: { width: 384 } }
@@ -68,9 +68,9 @@ steps:
   - { command: text.insert, params: { text: Priya Raman } }
   - { command: table.selectTable }
   - { command: table.borders, params: { kind: none } }
-  - { command: table.borders, params: { kind: bottom, width: 0.5, color: "C9D6CF" } }
+  - { command: table.borders, params: { kind: bottom, width: 0.5, color: { rgb: "#C9D6CF" } } }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
-  - { command: table.cellMargins, params: { top: 3, bottom: 3, left: 0, right: 4 } }
+  - { command: table.cellInsets, params: { top: 3, bottom: 3, left: 0, right: 4 } }
   - { command: caret.docEnd }
   # Agenda items, numbered through Heading 2.
   - { command: paragraph.heading2 }
@@ -102,8 +102,8 @@ steps:
   - { command: paragraph.heading2 }
   - { command: text.insert, params: { text: Actions } }
   - { command: text.newParagraph }
-  - { command: table.insert, params: { rows: 6, cols: 3 }, as: actions }
-  - { command: table.newStyle, params: { name: Minutes Actions, wholeTable: { borders: false, size: 10 }, headerRow: { fill: "2E7D5B", color: "FFFFFF", bold: true }, bandedRows: { fill: "EEF4F0" }, apply: true } }
+  - { command: table.insert, params: { rows: 6, columns: 3 }, as: actions }
+  - { command: table.newStyle, params: { name: Minutes Actions, wholeTable: { borders: false, fontSize: 10 }, headerRow: { fill: { rgb: "#2E7D5B" }, color: { rgb: "#FFFFFF" }, bold: true }, bandedRows: { fill: { rgb: "#EEF4F0" } }, apply: true } }
   - { command: table.columnWidth, params: { width: 268 } }
   - { command: text.tab }
   - { command: table.columnWidth, params: { width: 116 } }
@@ -148,16 +148,16 @@ steps:
   - { command: text.insert, params: { text: 31 January } }
   - { command: table.selectTable }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
-  - { command: table.cellMargins, params: { top: 4, bottom: 4, left: 6, right: 6 } }
+  - { command: table.cellInsets, params: { top: 4, bottom: 4, left: 6, right: 6 } }
   - { command: table.properties, as: actionTable }
   - { command: caret.docEnd }
   - { command: paragraph.spacing, params: { before: 12 } }
   - { command: format.italic, params: { value: true } }
-  - { command: format.color, params: { color: "55615B" } }
+  - { command: format.color, params: { color: { rgb: "#55615B" } } }
   - { command: text.insert, params: { text: "Next meeting: Tuesday 1 December 2026 at 19:00 in the pavilion hut." } }
   - { command: footer.insert, params: { text: "Riverside Allotment Society · Committee minutes, 3 November 2026 · Draft until approved" } }
   - { command: page.section, as: section }
-  - { command: list.get, params: { num: $agenda.num }, as: agendaList }
+  - { command: list.get, params: { list: "$agenda.list" }, as: agendaList }
   - { command: file.inspect, as: structure }
 expected:
   - actual: inspect
@@ -169,7 +169,7 @@ expected:
       agendaList.levels.0: { format: decimal, text: "%1.", style: Heading 2 }
       actionTable.style: MinutesActions
       section.footers.default: { exists: true }
-      actionTable.look.headerRow: true
-      structure.blocks: { any: { type: table, rows: 6, cols: 3 } }
+      actionTable.headerRow: true
+      structure.blocks: { any: { kind: table, rows: 6, columns: 3 } }
 diagnostics: []
 since: "2026-11-09"

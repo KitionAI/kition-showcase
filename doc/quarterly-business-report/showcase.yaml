@@ -20,14 +20,14 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Arimo, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 6, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Arimo, size: 24, bold: true, spacing: -0.5, color: { Rgb: [23, 37, 84] } }, para: { spaceAfter: 2 } } }
-  - { command: style.set, params: { style: Subtitle, chr: { size: 12, color: { Rgb: [100, 112, 130] } }, para: { spaceAfter: 14 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { font: Arimo, size: 13, bold: true, color: { Rgb: [23, 37, 84] } }, para: { spaceBefore: 16, spaceAfter: 6 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 6, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Arimo, fontSize: 24, bold: true, spacing: -0.5, color: { rgb: "#172554" } }, paragraph: { spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Subtitle, marks: { fontSize: 12, color: { rgb: "#647082" } }, paragraph: { spaceAfter: 14 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontFamily: Arimo, fontSize: 13, bold: true, color: { rgb: "#172554" } }, paragraph: { spaceBefore: 16, spaceAfter: 6 } } }
   - { command: style.add, params: { name: KPI Value, basedOn: Normal } }
-  - { command: style.set, params: { style: KPI Value, chr: { font: Arimo, size: 20, bold: true, color: { Rgb: [23, 37, 84] } }, para: { spaceAfter: 0, lineSpacing: { rule: multiple, value: 1 } } } }
+  - { command: style.set, params: { style: KPI Value, marks: { fontFamily: Arimo, fontSize: 20, bold: true, color: { rgb: "#172554" } }, paragraph: { spaceAfter: 0, lineSpacing: 1 } } }
   - { command: style.add, params: { name: KPI Label, basedOn: Normal } }
-  - { command: style.set, params: { style: KPI Label, chr: { size: 9, color: { Rgb: [90, 100, 116] } }, para: { spaceAfter: 0, lineSpacing: { rule: multiple, value: 1 } } } }
+  - { command: style.set, params: { style: KPI Label, marks: { fontSize: 9, color: { rgb: "#5A6474" } }, paragraph: { spaceAfter: 0, lineSpacing: 1 } } }
   - { command: page.margins, params: { top: 64, bottom: 64, left: 64, right: 64 } }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: Third Quarter Report 2026 } }
@@ -36,13 +36,13 @@ steps:
   - { command: text.insert, params: { text: "Fernhill Outdoor Co. · Board meeting, 12 November 2026" } }
   - { command: text.newParagraph }
   # KPI strip: one row, four tinted cells.
-  - { command: table.insert, params: { rows: 1, cols: 4 } }
+  - { command: table.insert, params: { rows: 1, columns: 4 } }
   - { command: table.selectTable }
   - { command: table.borders, params: { kind: none } }
-  - { command: table.borders, params: { kind: inside, width: 6, color: "FFFFFF" } }
-  - { command: table.shading, params: { color: "EEF2F8" } }
+  - { command: table.borders, params: { kind: inside, width: 6, color: { rgb: "#FFFFFF" } } }
+  - { command: table.shading, params: { color: { rgb: "#EEF2F8" } } }
   - { command: select.collapse }
-  - { command: table.cellMargins, params: { top: 8, bottom: 8, left: 10, right: 10 } }
+  - { command: table.cellInsets, params: { top: 8, bottom: 8, left: 10, right: 10 } }
   - { command: paragraph.style, params: { style: KPI Value } }
   - { command: text.insert, params: { text: "£8.42m" } }
   - { command: text.newParagraph }
@@ -75,24 +75,24 @@ steps:
   - { command: paragraph.style, params: { style: Heading 1 } }
   - { command: text.insert, params: { text: Monthly revenue against last year } }
   - { command: text.newParagraph }
-  - { command: drawing.insert, params: { kind: chart, frame: { w: 484, h: 230 }, chart: { kind: column, title: "Revenue by month, £000", categories: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep], series: [ { name: "2025", values: [540, 510, 620, 700, 790, 860, 910, 880, 690], color: "B8C4D9" }, { name: "2026", values: [590, 560, 700, 760, 880, 950, 1020, 1010, 880], color: "172554" } ], legend: bottom, gridlines: true } }, as: chart }
+  - { command: drawing.insert, params: { kind: chart, frame: { width: 484, height: 230 }, chart: { kind: column, title: "Revenue by month, £000", categories: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep], series: [{ name: "2025", values: [540, 510, 620, 700, 790, 860, 910, 880, 690], color: { rgb: "#B8C4D9" } }, { name: "2026", values: [590, 560, 700, 760, 880, 950, 1020, 1010, 880], color: { rgb: "#172554" } }], legend: bottom, axes: [{ id: 2, majorGridlines: {} }] } }, as: chart }
   - { command: caret.end }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { size: 9, italic: true } } }
-  - { command: format.color, params: { color: "64707F" } }
+  - { command: format.set, params: { props: { fontSize: 9, italic: true } } }
+  - { command: format.color, params: { color: { rgb: "#64707F" } } }
   - { command: text.insert, params: { text: "Figure 1. September 2026 was 28% above September 2025, the largest monthly gain of the year." } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { size: 10.5, italic: false } } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.set, params: { props: { fontSize: 10.5, italic: false } } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: paragraph.style, params: { style: Heading 1 } }
   - { command: paragraph.pageBreakBefore }
   - { command: text.insert, params: { text: Results by region } }
   - { command: text.newParagraph }
   - { command: paragraph.pageBreakBefore }
-  - { command: table.insert, params: { rows: 6, cols: 4 } }
-  - { command: table.newStyle, params: { name: Results, wholeTable: { borders: false, size: 10 }, headerRow: { fill: "172554", color: "FFFFFF", bold: true }, bandedRows: { fill: "F1F4F9" }, lastRow: { bold: true, fill: "DCE3EE" }, apply: true } }
+  - { command: table.insert, params: { rows: 6, columns: 4 } }
+  - { command: table.newStyle, params: { name: Results, wholeTable: { borders: false, fontSize: 10 }, headerRow: { fill: { rgb: "#172554" }, color: { rgb: "#FFFFFF" }, bold: true }, bandedRows: { fill: { rgb: "#F1F4F9" } }, lastRow: { bold: true, fill: { rgb: "#DCE3EE" } }, apply: true } }
   - { command: table.look, params: { headerRow: true, bandedRows: true, totalRow: true, firstColumn: false } }
-  - { command: table.cellMargins, params: { top: 4, bottom: 4, left: 8, right: 8 } }
+  - { command: table.cellInsets, params: { top: 4, bottom: 4, left: 8, right: 8 } }
   - { command: text.insert, params: { text: Region } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Revenue (£000)" } }
@@ -183,13 +183,13 @@ steps:
   # Running header and footer, set last so their formatting stays out of the body.
   - { command: header.edit }
   - { command: paragraph.tabs, params: { clear: [234, 468], set: [ { pos: 484, align: right } ] } }
-  - { command: format.set, params: { props: { font: Arimo, size: 8.5, bold: true, italic: false } } }
-  - { command: format.color, params: { color: "172554" } }
+  - { command: format.set, params: { props: { fontFamily: Arimo, fontSize: 8.5, bold: true, italic: false } } }
+  - { command: format.color, params: { color: { rgb: "#172554" } } }
   - { command: text.insert, params: { text: FERNHILL OUTDOOR CO. } }
-  - { command: format.set, params: { props: { font: Carlito, size: 9, bold: false } } }
-  - { command: format.color, params: { color: "64707F" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 9, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#64707F" } } }
   - { command: text.insert, params: { text: "\tQ3 2026 · Board pack · Confidential" } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: "C8D0DC" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: { rgb: "#C8D0DC" } } }
   - { command: header.close }
   - { command: footer.insert, params: { preset: pageNumber } }
   - { command: header.close }
@@ -203,7 +203,7 @@ expected:
     values:
       chart.id: { exists: true }
       results.style: Results
-      results.look.totalRow: true
+      results.totalRow: true
       section.headers.default: { exists: true }
       section.footers.default: { exists: true }
 diagnostics: [doc.missing-alt-text]

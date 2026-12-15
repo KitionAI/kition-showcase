@@ -12,7 +12,7 @@ A two-page staff policy whose sections and clauses are numbered 1, 1.1 and 1.1.1
 | Document | [hybrid-working-policy.docx](hybrid-working-policy.docx) (11 KB) |
 | Contents | 2 pages; 405 words |
 | Features | `doc.lists.bullets-numbering`, `doc.styles.manage`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 115 commands in 43 ms |
+| Built by | `kition-doc`: 115 commands in 232 ms |
 
 ## About
 
@@ -46,44 +46,36 @@ under the title, and the footer counts pages as "Page x of y".
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.12
+      lineSpacing: 1.12
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Arimo
-      size: 22
+    marks:
+      fontFamily: Arimo
+      fontSize: 22
       bold: true
       spacing: -0.3
       color:
-        Rgb:
-          - 122
-          - 30
-          - 52
-    para:
+        rgb: "#7A1E34"
+    paragraph:
       spaceAfter: 4
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      font: Arimo
-      size: 12
+    marks:
+      fontFamily: Arimo
+      fontSize: 12
       bold: true
       color:
-        Rgb:
-          - 122
-          - 30
-          - 52
-    para:
+        rgb: "#7A1E34"
+    paragraph:
       spaceBefore: 14
       spaceAfter: 6
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Clause
@@ -91,7 +83,7 @@ under the title, and the footer counts pages as "Page x of y".
 - command: style.set
   params:
     style: Clause
-    para:
+    paragraph:
       align: justify
 - command: style.add
   params:
@@ -100,7 +92,7 @@ under the title, and the footer counts pages as "Page x of y".
 - command: style.set
   params:
     style: Sub-clause
-    para:
+    paragraph:
       align: justify
       spaceAfter: 4
 - command: page.margins
@@ -121,27 +113,30 @@ under the title, and the footer counts pages as "Page x of y".
     after: 10
 - command: format.color
   params:
-    color: 5B5B66
+    color:
+      rgb: "#5B5B66"
 - command: text.insert
   params:
     text: Harbourline Housing Association · Human Resources · Policy HR-14
 - command: text.newParagraph
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     after: 6
 - command: table.insert
   params:
     rows: 2
-    cols: 4
+    columns: 4
 - command: table.selectTable
 - command: table.borders
   params:
     kind: all
     width: 0.5
-    color: C9B8BE
+    color:
+      rgb: "#C9B8BE"
 - command: paragraph.spacing
   params:
     before: 0
@@ -149,17 +144,18 @@ under the title, and the footer counts pages as "Page x of y".
 - command: format.set
   params:
     props:
-      size: 9
+      fontSize: 9
 - command: select.collapse
 - command: table.selectRow
 - command: table.shading
   params:
-    color: F4ECEE
+    color:
+      rgb: "#F4ECEE"
 - command: format.bold
   params:
     value: true
 - command: select.collapse
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 3
     bottom: 3
@@ -355,13 +351,14 @@ under the title, and the footer counts pages as "Page x of y".
 - command: format.set
   params:
     props:
-      font: Arimo
-      size: 8
+      fontFamily: Arimo
+      fontSize: 8
       bold: false
       italic: false
 - command: format.color
   params:
-    color: 7A1E34
+    color:
+      rgb: "#7A1E34"
 - command: text.insert
   params:
     text: HR-14 · Hybrid Working Policy · Version 3.0

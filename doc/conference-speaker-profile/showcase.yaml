@@ -19,22 +19,22 @@ fonts:
   - carlito/Carlito-Italic.ttf
 steps:
   - { command: spelling.proofing, as: proofing }
-  - { command: page.size, params: { name: A4 } }
+  - { command: page.size, params: { name: a4 } }
   - { command: page.margins, params: { top: 44, bottom: 40, left: 62, right: 62 } }
   - { command: theme.fonts, params: { heading: Inter, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5, color: { Rgb: [45, 45, 45] } }, para: { align: left, spaceBefore: 0, spaceAfter: 2, lineSpacing: { rule: multiple, value: 1.2 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5, color: { rgb: "#2D2D2D" } }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 2, lineSpacing: 1.2 } } }
   - { command: style.add, params: { name: Speaker Name, basedOn: Normal } }
-  - { command: style.set, params: { style: Speaker Name, chr: { font: Inter, size: 26, bold: true, color: { Rgb: [22, 78, 99] } }, para: { align: left, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Speaker Name, marks: { fontFamily: Inter, fontSize: 26, bold: true, color: { rgb: "#164E63" } }, paragraph: { align: left, spaceAfter: 2 } } }
   - { command: style.add, params: { name: Session Line, basedOn: Normal } }
-  - { command: style.set, params: { style: Session Line, chr: { size: 13, color: { Rgb: [200, 110, 40] } }, para: { align: left, spaceAfter: 8 } } }
+  - { command: style.set, params: { style: Session Line, marks: { fontSize: 13, color: { rgb: "#C86E28" } }, paragraph: { align: left, spaceAfter: 8 } } }
   - { command: style.add, params: { name: Contact Line, basedOn: Normal } }
-  - { command: style.set, params: { style: Contact Line, chr: { size: 10, color: { Rgb: [90, 90, 90] } }, para: { align: left, spaceAfter: 1 } } }
+  - { command: style.set, params: { style: Contact Line, marks: { fontSize: 10, color: { rgb: "#5A5A5A" } }, paragraph: { align: left, spaceAfter: 1 } } }
   - { command: style.add, params: { name: Section Heading, basedOn: Normal } }
-  - { command: style.set, params: { style: Section Heading, chr: { font: Inter, size: 11.5, bold: true, spacing: 0.5, color: { Rgb: [22, 78, 99] } }, para: { align: left, spaceBefore: 12, spaceAfter: 5, keepNext: true } } }
+  - { command: style.set, params: { style: Section Heading, marks: { fontFamily: Inter, fontSize: 11.5, bold: true, spacing: 0.5, color: { rgb: "#164E63" } }, paragraph: { align: left, spaceBefore: 12, spaceAfter: 5, keepWithNext: true } } }
   - { command: style.add, params: { name: Entry, basedOn: Normal } }
-  - { command: style.set, params: { style: Entry, chr: { bold: true, color: { Rgb: [30, 30, 30] } }, para: { align: left, spaceBefore: 5, spaceAfter: 1, tabs: [ { pos: 471, align: right } ] } } }
+  - { command: style.set, params: { style: Entry, marks: { bold: true, color: { rgb: "#1E1E1E" } }, paragraph: { align: left, spaceBefore: 5, spaceAfter: 1, tabs: [{ pos: 471, align: right }] } } }
   - { command: style.add, params: { name: Entry Detail, basedOn: Normal } }
-  - { command: style.set, params: { style: Entry Detail, para: { indentLeft: 14 } } }
+  - { command: style.set, params: { style: Entry Detail, paragraph: { indentLeft: 14 } } }
   # Name block
   - { command: paragraph.style, params: { style: Speaker Name } }
   - { command: text.insert, params: { text: "Dr Maya Castell" } }
@@ -51,7 +51,7 @@ steps:
   - { command: text.newParagraph }
   # About
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "ABOUT THE SPEAKER" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry Detail } }
@@ -61,7 +61,7 @@ steps:
   - { command: text.newParagraph }
   # Current roles
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "CURRENT ROLES" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry } }
@@ -89,7 +89,7 @@ steps:
   - { command: paragraph.bullets, params: { off: true } }
   # Recent talks
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "RECENT TALKS" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry } }
@@ -119,7 +119,7 @@ steps:
   - { command: text.newParagraph }
   # Topics
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "SPEAKS ABOUT" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry Detail } }
@@ -134,7 +134,7 @@ steps:
   - { command: paragraph.bullets, params: { off: true } }
   # Publications
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "SELECTED WRITING" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry } }
@@ -156,7 +156,7 @@ steps:
   - { command: text.newParagraph }
   # Notes for the chair
   - { command: paragraph.style, params: { style: Section Heading } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: "164E63" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1.5, color: { rgb: "#164E63" } } }
   - { command: text.insert, params: { text: "NOTES FOR THE CHAIR" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Entry Detail } }
@@ -164,7 +164,7 @@ steps:
   - { command: paragraph.indents, params: { left: 0 } }
   - { command: text.insert, params: { text: "Pronounced \"MY-uh kas-TELL\". Happy to take questions from the floor for ten minutes; slides will be shared with delegates after the session." } }
   # Photo frame, top right
-  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 437, y: 44, w: 96, h: 124 }, placement: { page: 0 }, fill: "#EEF3F5", stroke: { color: "#9FB5BF", width: 1 }, paragraphs: [ { align: center, runs: [ { text: "Photo", size: 11, color: "#7A8F99" } ] } ], body: { anchor: middle } }, as: photo }
+  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 437, y: 44, width: 96, height: 124 }, placement: { page: "page:1" }, fill: { color: { rgb: "#EEF3F5" } }, stroke: { color: { rgb: "#9FB5BF" }, width: 1 }, text: { paragraphs: [{ align: center, runs: [{ text: Photo, fontSize: 11, color: { rgb: "#7A8F99" } }] }], verticalAlign: center } }, as: photo }
   - { command: header.close }
   - { command: caret.docEnd }
   - { command: file.wordCount, as: count }

@@ -12,8 +12,8 @@
   "commands": 136,
   "document": {
     "name": "equipment-hire-agreement.docx",
-    "bytes": 9965,
-    "sha256": "f34be9ea7bed7031e01022ad1324b19d7c09d027e01568c4a9d1877125765486"
+    "bytes": 10879,
+    "sha256": "49a8c500b30df4e9fb774e5b8594995b053fde4e3cf4963355d46d4cabc1050b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 141
+  "built_ms": 280
 }

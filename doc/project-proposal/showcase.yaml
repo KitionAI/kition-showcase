@@ -21,25 +21,25 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Caladea, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { spaceAfter: 8, lineSpacing: { rule: multiple, value: 1.15 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 20, color: { Rgb: [30, 77, 58] } }, para: { spaceBefore: 24, spaceAfter: 8 } } }
-  - { command: style.set, params: { style: Heading 2, chr: { size: 14, color: { Rgb: [46, 110, 84] } }, para: { spaceBefore: 14, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { spaceAfter: 8, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 20, color: { rgb: "#1E4D3A" } }, paragraph: { spaceBefore: 24, spaceAfter: 8 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontSize: 14, color: { rgb: "#2E6E54" } }, paragraph: { spaceBefore: 14, spaceAfter: 4 } } }
   # Cover styles, so none of their formatting follows the cover onto the next pages.
   - { command: style.add, params: { name: Cover Kicker, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Kicker, chr: { size: 10, bold: true, spacing: 2, color: { Rgb: [185, 216, 167] } }, para: { spaceBefore: 110, spaceAfter: 14 } } }
+  - { command: style.set, params: { style: Cover Kicker, marks: { fontSize: 10, bold: true, spacing: 2, color: { rgb: "#B9D8A7" } }, paragraph: { spaceBefore: 110, spaceAfter: 14 } } }
   - { command: style.add, params: { name: Cover Title, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Title, chr: { font: Caladea, size: 40, bold: true, color: { Rgb: [255, 255, 255] } }, para: { spaceAfter: 10, lineSpacing: { rule: multiple, value: 0.95 } } } }
+  - { command: style.set, params: { style: Cover Title, marks: { fontFamily: Caladea, fontSize: 40, bold: true, color: { rgb: "#FFFFFF" } }, paragraph: { spaceAfter: 10, lineSpacing: 0.95 } } }
   - { command: style.add, params: { name: Cover Subtitle, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Subtitle, chr: { size: 15, color: { Rgb: [227, 239, 220] } }, para: { spaceAfter: 0, indentRight: 60 } } }
+  - { command: style.set, params: { style: Cover Subtitle, marks: { fontSize: 15, color: { rgb: "#E3EFDC" } }, paragraph: { spaceAfter: 0, indentRight: 60 } } }
   - { command: style.add, params: { name: Cover Label, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Label, chr: { size: 9.5, bold: true, spacing: 1.5, color: { Rgb: [30, 77, 58] } }, para: { spaceAfter: 2, keepNext: true } } }
+  - { command: style.set, params: { style: Cover Label, marks: { fontSize: 9.5, bold: true, spacing: 1.5, color: { rgb: "#1E4D3A" } }, paragraph: { spaceAfter: 2, keepWithNext: true } } }
   - { command: style.add, params: { name: Cover Value, basedOn: Normal } }
-  - { command: style.set, params: { style: Cover Value, chr: { size: 12, color: { Rgb: [51, 51, 51] } }, para: { spaceAfter: 16 } } }
+  - { command: style.set, params: { style: Cover Value, marks: { fontSize: 12, color: { rgb: "#333333" } }, paragraph: { spaceAfter: 16 } } }
   # The contents title starts its own page and is not numbered like Heading 1.
-  - { command: style.set, params: { style: TOC Heading, para: { pageBreakBefore: true, numbering: { num: 0, level: 0 } } } }
+  - { command: style.set, params: { style: TOC Heading, paragraph: { pageBreakBefore: true, numbering: { list: 0, level: 0 } } } }
   # Cover: a full-width band behind the title.
   - { command: paragraph.style, params: { style: Cover Kicker } }
-  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 0, y: 0, w: 612, h: 400 }, fill: "#1E4D3A", stroke: { none: true } } }
+  - { command: drawing.insert, params: { kind: shape, geometry: { preset: rect }, frame: { x: 0, y: 0, width: 612, height: 400 }, fill: { color: { rgb: "#1E4D3A" } }, stroke: { none: true } } }
   - { command: arrange.wrap, params: { wrap: behindText } }
   - { command: select.collapse }
   - { command: caret.docEnd }
@@ -113,10 +113,10 @@ steps:
   - { command: paragraph.pageBreakBefore }
   - { command: text.insert, params: { text: "The capital cost is estimated at £612,000. The table below sets out the main items; a detailed cost plan is available on request." } }
   - { command: text.newParagraph }
-  - { command: table.insert, params: { rows: 6, cols: 2 } }
-  - { command: table.newStyle, params: { name: Proposal Table, wholeTable: { borders: false, size: 10.5 }, para: { spaceAfter: 0, lineSpacing: { rule: multiple, value: 1 } }, headerRow: { fill: "1E4D3A", color: "FFFFFF", bold: true }, bandedRows: { fill: "EEF4EA" }, lastRow: { bold: true, fill: "D5E6CC" }, apply: true } }
+  - { command: table.insert, params: { rows: 6, columns: 2 } }
+  - { command: table.newStyle, params: { name: Proposal Table, wholeTable: { borders: false, fontSize: 10.5 }, paragraph: { spaceAfter: 0, lineSpacing: 1 }, headerRow: { fill: { rgb: "#1E4D3A" }, color: { rgb: "#FFFFFF" }, bold: true }, bandedRows: { fill: { rgb: "#EEF4EA" } }, lastRow: { bold: true, fill: { rgb: "#D5E6CC" } }, apply: true } }
   - { command: table.look, params: { headerRow: true, bandedRows: true, totalRow: true, firstColumn: false } }
-  - { command: table.cellMargins, params: { top: 4, bottom: 4, left: 8, right: 8 } }
+  - { command: table.cellInsets, params: { top: 4, bottom: 4, left: 8, right: 8 } }
   - { command: text.insert, params: { text: Item } }
   - { command: text.tab }
   - { command: text.insert, params: { text: Cost }  }
@@ -181,10 +181,10 @@ expected:
       words: { min: 420, max: 520 }
   - actual: results
     values:
-      headings.num: { min: 1 }
+      headings.list: { min: 1 }
       budget.style: ProposalTable
-      budget.look.totalRow: true
-      section.titlePage: true
+      budget.totalRow: true
+      section.differentFirstPage: true
       section.footers.default: { exists: true }
 diagnostics: []
 since: "2026-11-09"

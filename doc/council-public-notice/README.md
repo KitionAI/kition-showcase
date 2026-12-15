@@ -9,10 +9,10 @@ A borough council's official notice — red masthead and rule, reference number,
 
 | | |
 |---|---|
-| Document | [council-public-notice.docx](council-public-notice.docx) (8 KB) |
+| Document | [council-public-notice.docx](council-public-notice.docx) (9 KB) |
 | Contents | 1 page; 232 words |
 | Features | `doc.layout.document-grid`, `doc.format.paragraph`, `doc.headers.footers`, `doc.layout.page-setup` |
-| Built by | `kition-doc`: 89 commands in 122 ms |
+| Built by | `kition-doc`: 89 commands in 166 ms |
 
 ## About
 
@@ -27,9 +27,9 @@ loaded with the sample.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.pages.0.area`: `{"width":{"approx":595.3,"tol":0.5},"height":{"approx":841.9,"tol":0.5}}`
-- `results.grid.grid`: `{"kind":"lines","linePitch":400}`
-- `results.page.marginTop`: `{"approx":78,"tol":0.1}`
-- `results.page.pageW`: `{"approx":595.3,"tol":0.5}`
+- `results.grid.grid`: `{"kind":"lines","lineHeight":20}`
+- `results.page.margins.top`: `{"approx":78,"tol":0.1}`
+- `results.page.pageSize.width`: `{"approx":595.3,"tol":0.5}`
 - `results.count.words`: `{"min":220}`
 - `results.footer.story`: `{"exists":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -47,11 +47,11 @@ loaded with the sample.
     section:
       grid:
         kind: lines
-        linePitch: 400
+        lineHeight: 20
   as: grid
 - command: page.size
   params:
-    name: A4
+    name: a4
 - command: page.margins
   params:
     top: 78
@@ -66,15 +66,13 @@ loaded with the sample.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 12
-    para:
+    marks:
+      fontSize: 12
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: Masthead
@@ -82,16 +80,13 @@ loaded with the sample.
 - command: style.set
   params:
     style: Masthead
-    chr:
-      size: 30
+    marks:
+      fontSize: 30
       bold: true
       spacing: 1
       color:
-        Rgb:
-          - 204
-          - 0
-          - 0
-    para:
+        rgb: "#CC0000"
+    paragraph:
       align: center
       spaceBefore: 0
       spaceAfter: 18
@@ -102,7 +97,7 @@ loaded with the sample.
 - command: style.set
   params:
     style: Reference
-    para:
+    paragraph:
       align: center
       spaceAfter: 6
 - command: style.add
@@ -112,10 +107,10 @@ loaded with the sample.
 - command: style.set
   params:
     style: Notice Title
-    chr:
-      size: 17
+    marks:
+      fontSize: 17
       bold: true
-    para:
+    paragraph:
       align: center
       spaceBefore: 20
       spaceAfter: 14
@@ -126,7 +121,7 @@ loaded with the sample.
 - command: style.set
   params:
     style: Notice Body
-    para:
+    paragraph:
       spaceAfter: 0
 - command: style.add
   params:
@@ -135,11 +130,11 @@ loaded with the sample.
 - command: style.set
   params:
     style: Section Heading
-    chr:
+    marks:
       bold: true
-    para:
+    paragraph:
       spaceBefore: 6
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Sub Item
@@ -147,7 +142,7 @@ loaded with the sample.
 - command: style.set
   params:
     style: Sub Item
-    para:
+    paragraph:
       indentLeft: 24
       indentFirst: -24
       tabs:
@@ -160,7 +155,7 @@ loaded with the sample.
 - command: format.alignCenter
 - command: format.fontSize
   params:
-    size: 11
+    fontSize: 11
 - command: text.insert
   params:
     text: "– "
@@ -188,7 +183,8 @@ loaded with the sample.
   params:
     kind: bottom
     width: 2.25
-    color: CC0000
+    color:
+      rgb: "#CC0000"
 - command: text.newParagraph
 - command: paragraph.style
   params:
@@ -303,7 +299,7 @@ loaded with the sample.
     after: 0
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "Copies to: Office of the Chief Executive; Finance Department."
@@ -313,11 +309,13 @@ loaded with the sample.
       top:
         style: single
         width: 1
-        color: "000000"
+        color:
+          rgb: "#000000"
       bottom:
         style: single
         width: 0.5
-        color: "000000"
+        color:
+          rgb: "#000000"
 - command: text.newParagraph
 - command: paragraph.spacing
   params:
@@ -340,7 +338,8 @@ loaded with the sample.
       bottom:
         style: single
         width: 1
-        color: "000000"
+        color:
+          rgb: "#000000"
 - command: file.wordCount
   as: count
 ```

@@ -17,37 +17,37 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Lora, body: Inter } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 9, lineSpacing: { rule: multiple, value: 1.25 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 9, lineSpacing: 1.25 } } }
   - { command: page.margins, params: { top: 54, bottom: 72, left: 80, right: 80 } }
   # The name banner.
   - { command: paragraph.indents, params: { left: -12, right: -12 } }
-  - { command: paragraph.shading, params: { color: "1E4D4A" } }
+  - { command: paragraph.shading, params: { color: { rgb: "#1E4D4A" } } }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
-  - { command: paragraph.lineSpacing, params: { exactly: 54 } }
-  - { command: format.set, params: { props: { font: Lora, size: 30, bold: true } } }
-  - { command: format.color, params: { color: "FFFFFF" } }
+  - { command: paragraph.lineSpacing, params: { value: { points: 54 } } }
+  - { command: format.set, params: { props: { fontFamily: Lora, fontSize: 30, bold: true } } }
+  - { command: format.color, params: { color: { rgb: "#FFFFFF" } } }
   - { command: text.insert, params: { text: " Imogen Varga-Lindqvist" } }
   - { command: text.newParagraph }
-  - { command: paragraph.lineSpacing, params: { exactly: 20 } }
-  - { command: format.set, params: { props: { font: Inter, size: 9.5, bold: false, spacing: 1 } } }
-  - { command: format.color, params: { color: "D8E6E2" } }
+  - { command: paragraph.lineSpacing, params: { value: { points: 20 } } }
+  - { command: format.set, params: { props: { fontFamily: Inter, fontSize: 9.5, bold: false, spacing: 1 } } }
+  - { command: format.color, params: { color: { rgb: "#D8E6E2" } } }
   - { command: text.insert, params: { text: "  SENIOR LANDSCAPE ECOLOGIST" } }
   - { command: text.newParagraph }
-  - { command: paragraph.lineSpacing, params: { exactly: 12 } }
+  - { command: paragraph.lineSpacing, params: { value: { points: 12 } } }
   - { command: text.newParagraph }
   - { command: paragraph.shading, params: { color: null } }
   - { command: paragraph.indents, params: { left: 0, right: 0 } }
   - { command: paragraph.lineSpacing, params: { value: 1.25 } }
   - { command: paragraph.spacing, params: { before: 10, after: 30 } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: "B9C9C5" } }
-  - { command: format.set, params: { props: { size: 8.5, spacing: 0.5 } } }
-  - { command: format.color, params: { color: "4F5B59" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: { rgb: "#B9C9C5" } } }
+  - { command: format.set, params: { props: { fontSize: 8.5, spacing: 0.5 } } }
+  - { command: format.color, params: { color: { rgb: "#4F5B59" } } }
   - { command: text.insert, params: { text: "Fenwick Road 27, Halden   ·   +44 7700 900 318   ·   imogen.vl@mailbox.example" } }
   - { command: text.newParagraph }
   - { command: paragraph.borders, params: { kind: none } }
   - { command: paragraph.spacing, params: { before: 0, after: 9 } }
-  - { command: format.set, params: { props: { size: 10.5, spacing: 0 } } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.set, params: { props: { fontSize: 10.5, spacing: 0 } } }
+  - { command: format.color, params: { color: { auto: true } } }
   # The letter.
   - { command: text.insert, params: { text: 9 November 2026 } }
   - { command: text.newParagraph }
@@ -74,12 +74,12 @@ steps:
   - { command: text.insert, params: { text: "With kind regards," } }
   - { command: text.newParagraph }
   - { command: paragraph.spacing, params: { after: 0 } }
-  - { command: format.set, params: { props: { font: Lora, size: 14, bold: true } } }
-  - { command: format.color, params: { color: "1E4D4A" } }
+  - { command: format.set, params: { props: { fontFamily: Lora, fontSize: 14, bold: true } } }
+  - { command: format.color, params: { color: { rgb: "#1E4D4A" } } }
   - { command: text.insert, params: { text: Imogen Varga-Lindqvist } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { font: Inter, size: 9, bold: false } } }
-  - { command: format.color, params: { color: "4F5B59" } }
+  - { command: format.set, params: { props: { fontFamily: Inter, fontSize: 9, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#4F5B59" } } }
   - { command: text.insert, params: { text: "Enclosures: Curriculum vitae; River Lisle and Coldbrook project summaries" } }
   - { command: caret.docStart }
   - { command: file.paragraph, params: { path: [0] }, as: banner }
@@ -91,7 +91,7 @@ expected:
   - actual: results
     values:
       banner.paragraph.text: { contains: Imogen }
-      banner.paragraph.props.shading: [30, 77, 74]
+      banner.paragraph.props.shading: { rgb: "#1E4D4A" }
       banner.paragraph.props.indentLeft: -12
 diagnostics: []
 since: "2026-11-09"

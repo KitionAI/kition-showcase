@@ -22,16 +22,16 @@ steps:
   - { command: spelling.proofing, as: proofing }
   - { command: theme.fonts, params: { heading: Arimo, body: Tinos } }
   - { command: page.margins, params: { top: 50, bottom: 50, left: 68, right: 68 } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { align: justify, spaceBefore: 0, spaceAfter: 5, lineSpacing: { rule: multiple, value: 1.08 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 22, bold: true, color: { Rgb: [24, 24, 24] } }, para: { align: left, spaceAfter: 4 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 13, bold: true, color: { Rgb: [0, 94, 104] } }, para: { align: left, spaceBefore: 10, spaceAfter: 3, keepNext: true } } }
-  - { command: style.set, params: { style: Caption, chr: { size: 9.5, italic: false, bold: true, color: { Rgb: [60, 60, 60] } }, para: { align: left, spaceBefore: 8, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 5, lineSpacing: 1.08 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 22, bold: true, color: { rgb: "#181818" } }, paragraph: { align: left, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 13, bold: true, color: { rgb: "#005E68" } }, paragraph: { align: left, spaceBefore: 10, spaceAfter: 3, keepWithNext: true } } }
+  - { command: style.set, params: { style: Caption, marks: { fontSize: 9.5, italic: false, bold: true, color: { rgb: "#3C3C3C" } }, paragraph: { align: left, spaceBefore: 8, spaceAfter: 4 } } }
   - { command: style.add, params: { name: Report Details, basedOn: Normal } }
-  - { command: style.set, params: { style: Report Details, chr: { size: 10, color: { Rgb: [80, 80, 80] } }, para: { align: left, spaceAfter: 0, tabs: [ { pos: 70, align: left }, { pos: 260, align: left }, { pos: 330, align: left } ] } } }
+  - { command: style.set, params: { style: Report Details, marks: { fontSize: 10, color: { rgb: "#505050" } }, paragraph: { align: left, spaceAfter: 0, tabs: [{ pos: 70, align: left }, { pos: 260, align: left }, { pos: 330, align: left }] } } }
   - { command: header.insert, params: { text: "PHYS 101 · Mechanics Laboratory · Experiment 3" }, as: header }
   - { command: format.alignRight }
-  - { command: format.fontSize, params: { size: 9 } }
-  - { command: format.color, params: { color: "777777" } }
+  - { command: format.fontSize, params: { fontSize: 9 } }
+  - { command: format.color, params: { color: { rgb: "#777777" } } }
   - { command: header.close }
   - { command: pageNumber.insert, params: { position: bottom, align: center, format: "x of y" }, as: footer }
   - { command: header.close }
@@ -54,7 +54,7 @@ steps:
   - { command: text.insert, params: { text: "Date:" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "4 November 2026" } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: "005E68" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: { rgb: "#005E68" } } }
   - { command: paragraph.spacing, params: { after: 6 } }
   - { command: text.newParagraph }
   - { command: paragraph.borders, params: { kind: none } }
@@ -90,9 +90,9 @@ steps:
   - { command: caption.insert, params: { label: Table, text: "Period of the pendulum at five lengths" }, as: caption }
   - { command: text.newParagraph }
   - { command: paragraph.normal }
-  - { command: table.insert, params: { rows: 6, cols: 4, style: Normal Table } }
+  - { command: table.insert, params: { rows: 6, columns: 4, style: Normal Table } }
   - { command: table.selectRow }
-  - { command: table.shading, params: { color: "DCEFF0" } }
+  - { command: table.shading, params: { color: { rgb: "#DCEFF0" } } }
   - { command: format.bold, params: { value: true } }
   - { command: select.collapse }
   - { command: text.insert, params: { text: "Length L (m)" } }
@@ -143,9 +143,9 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "9.81" } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: top, width: 1, color: "005E68" } }
-  - { command: table.borders, params: { kind: bottom, width: 1, color: "005E68" } }
-  - { command: table.cellMargins, params: { top: 2, bottom: 2, left: 6, right: 6 } }
+  - { command: table.borders, params: { kind: top, width: 1, color: { rgb: "#005E68" } } }
+  - { command: table.borders, params: { kind: bottom, width: 1, color: { rgb: "#005E68" } } }
+  - { command: table.cellInsets, params: { top: 2, bottom: 2, left: 6, right: 6 } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: format.alignRight }
   - { command: caret.docEnd }

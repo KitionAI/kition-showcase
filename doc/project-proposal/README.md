@@ -9,10 +9,10 @@ A four-page project proposal with a full-bleed cover, a table of contents, numbe
 
 | | |
 |---|---|
-| Document | [project-proposal.docx](project-proposal.docx) (11 KB) |
+| Document | [project-proposal.docx](project-proposal.docx) (12 KB) |
 | Contents | 4 pages; 478 words |
 | Features | `doc.styles.manage`, `doc.lists.bullets-numbering`, `doc.references.notes-toc`, `doc.tables.edit`, `doc.headers.footers`, `doc.drawing.objects` |
-| Built by | `kition-doc`: 149 commands in 74 ms |
+| Built by | `kition-doc`: 149 commands in 386 ms |
 
 ## About
 
@@ -25,10 +25,10 @@ so its page numbers are right. The footer shows the page number on every page ex
 
 - `inspect.pages`: `{"count":4}`
 - `inspect.words`: `{"min":420,"max":520}`
-- `results.headings.num`: `{"min":1}`
+- `results.headings.list`: `{"min":1}`
 - `results.budget.style`: `"ProposalTable"`
-- `results.budget.look.totalRow`: `true`
-- `results.section.titlePage`: `true`
+- `results.budget.totalRow`: `true`
+- `results.section.differentFirstPage`: `true`
 - `results.section.footers.default`: `{"exists":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -46,37 +46,29 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 8
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 20
+    marks:
+      fontSize: 20
       color:
-        Rgb:
-          - 30
-          - 77
-          - 58
-    para:
+        rgb: "#1E4D3A"
+    paragraph:
       spaceBefore: 24
       spaceAfter: 8
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 14
+    marks:
+      fontSize: 14
       color:
-        Rgb:
-          - 46
-          - 110
-          - 84
-    para:
+        rgb: "#2E6E54"
+    paragraph:
       spaceBefore: 14
       spaceAfter: 4
 - command: style.add
@@ -86,16 +78,13 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Cover Kicker
-    chr:
-      size: 10
+    marks:
+      fontSize: 10
       bold: true
       spacing: 2
       color:
-        Rgb:
-          - 185
-          - 216
-          - 167
-    para:
+        rgb: "#B9D8A7"
+    paragraph:
       spaceBefore: 110
       spaceAfter: 14
 - command: style.add
@@ -105,20 +94,15 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Cover Title
-    chr:
-      font: Caladea
-      size: 40
+    marks:
+      fontFamily: Caladea
+      fontSize: 40
       bold: true
       color:
-        Rgb:
-          - 255
-          - 255
-          - 255
-    para:
+        rgb: "#FFFFFF"
+    paragraph:
       spaceAfter: 10
-      lineSpacing:
-        rule: multiple
-        value: 0.95
+      lineSpacing: 0.95
 - command: style.add
   params:
     name: Cover Subtitle
@@ -126,14 +110,11 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Cover Subtitle
-    chr:
-      size: 15
+    marks:
+      fontSize: 15
       color:
-        Rgb:
-          - 227
-          - 239
-          - 220
-    para:
+        rgb: "#E3EFDC"
+    paragraph:
       spaceAfter: 0
       indentRight: 60
 - command: style.add
@@ -143,18 +124,15 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Cover Label
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       bold: true
       spacing: 1.5
       color:
-        Rgb:
-          - 30
-          - 77
-          - 58
-    para:
+        rgb: "#1E4D3A"
+    paragraph:
       spaceAfter: 2
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Cover Value
@@ -162,22 +140,19 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: style.set
   params:
     style: Cover Value
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       color:
-        Rgb:
-          - 51
-          - 51
-          - 51
-    para:
+        rgb: "#333333"
+    paragraph:
       spaceAfter: 16
 - command: style.set
   params:
     style: TOC Heading
-    para:
+    paragraph:
       pageBreakBefore: true
       numbering:
-        num: 0
+        list: 0
         level: 0
 - command: paragraph.style
   params:
@@ -190,9 +165,11 @@ so its page numbers are right. The footer shows the page number on every page ex
     frame:
       x: 0
       y: 0
-      w: 612
-      h: 400
-    fill: "#1E4D3A"
+      width: 612
+      height: 400
+    fill:
+      color:
+        rgb: "#1E4D3A"
     stroke:
       none: true
 - command: arrange.wrap
@@ -350,27 +327,29 @@ so its page numbers are right. The footer shows the page number on every page ex
 - command: table.insert
   params:
     rows: 6
-    cols: 2
+    columns: 2
 - command: table.newStyle
   params:
     name: Proposal Table
     wholeTable:
       borders: false
-      size: 10.5
-    para:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
     headerRow:
-      fill: 1E4D3A
-      color: FFFFFF
+      fill:
+        rgb: "#1E4D3A"
+      color:
+        rgb: "#FFFFFF"
       bold: true
     bandedRows:
-      fill: EEF4EA
+      fill:
+        rgb: "#EEF4EA"
     lastRow:
       bold: true
-      fill: D5E6CC
+      fill:
+        rgb: "#D5E6CC"
     apply: true
 - command: table.look
   params:
@@ -378,7 +357,7 @@ so its page numbers are right. The footer shows the page number on every page ex
     bandedRows: true
     totalRow: true
     firstColumn: false
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4

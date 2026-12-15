@@ -21,7 +21,7 @@ steps:
   # Proper names would otherwise carry spelling squiggles into the render.
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Caladea, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { spaceAfter: 8, lineSpacing: { rule: multiple, value: 1.1 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { spaceAfter: 8, lineSpacing: 1.1 } } }
   - { command: page.margins, params: { top: 108, bottom: 72, left: 90, right: 90 } }
   # The letter.
   - { command: text.insert, params: { text: 9 November 2026 } }
@@ -62,33 +62,33 @@ steps:
   - { command: paragraph.spacing, params: { after: 20 } }
   - { command: text.insert, params: { text: "Director and Chartered Architect" } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { italic: true, size: 10 } } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.set, params: { props: { italic: true, fontSize: 10 } } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "Enclosure: Feasibility study, Millbrook library and reading garden (24 pages)" } }
   # Letterhead in the header.
   - { command: header.edit }
   - { command: paragraph.tabs, params: { clear: [234, 468], set: [ { pos: 432, align: right } ] } }
-  - { command: format.set, params: { props: { font: Caladea, size: 20, bold: true, italic: false } } }
-  - { command: format.color, params: { color: "1F3A5F" } }
+  - { command: format.set, params: { props: { fontFamily: Caladea, fontSize: 20, bold: true, italic: false } } }
+  - { command: format.color, params: { color: { rgb: "#1F3A5F" } } }
   - { command: text.insert, params: { text: Kestrel Point Architects } }
-  - { command: format.set, params: { props: { font: Carlito, size: 9, bold: false } } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 9, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "\t14 Quarry Lane, Elmsford" } }
   - { command: text.newParagraph }
   - { command: paragraph.tabs, params: { clear: [234, 468], set: [ { pos: 432, align: right } ] } }
-  - { command: format.set, params: { props: { font: Carlito, size: 9, bold: false, italic: true } } }
-  - { command: format.color, params: { color: "8A6D3B" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 9, bold: false, italic: true } } }
+  - { command: format.color, params: { color: { rgb: "#8A6D3B" } } }
   - { command: text.insert, params: { text: Buildings for slow living } }
   - { command: format.set, params: { props: { italic: false } } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "\t+44 1632 960 418 · studio@kestrelpoint.example" } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 1, color: "1F3A5F" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 1, color: { rgb: "#1F3A5F" } } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: header.close }
   - { command: footer.edit }
   - { command: format.alignCenter }
-  - { command: format.set, params: { props: { font: Carlito, size: 8, bold: false, italic: false } } }
-  - { command: format.color, params: { color: "6B7380" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 8, bold: false, italic: false } } }
+  - { command: format.color, params: { color: { rgb: "#6B7380" } } }
   - { command: text.insert, params: { text: "Kestrel Point Architects Ltd · Registered in England No. 0000 4127 · VAT GB 000 1234 56" } }
   - { command: header.close }
   - { command: page.section, as: section }

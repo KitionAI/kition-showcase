@@ -12,8 +12,8 @@
   "commands": 141,
   "document": {
     "name": "two-column-resume.docx",
-    "bytes": 10082,
-    "sha256": "f7d4ac781963cc0a96101eae50c7c1c148c95684956ffc62a9997af09826c504"
+    "bytes": 10081,
+    "sha256": "e81f59d8c3b4d0fa4ad5dd45843b5f6a702173f9858194ad4ae1e70f4ad15711"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 88
+  "built_ms": 405
 }

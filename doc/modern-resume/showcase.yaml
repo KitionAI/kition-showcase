@@ -20,26 +20,26 @@ steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Bricolage Grotesque, body: Carlito } }
   - { command: page.margins, params: { top: 50, bottom: 50, left: 62, right: 62 } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { spaceAfter: 3, lineSpacing: { rule: multiple, value: 1.1 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 12, bold: true, smallCaps: true, color: { Rgb: [31, 58, 95] } }, para: { spaceBefore: 18, spaceAfter: 6, borders: { bottom: { style: single, width: 0.75, color: [31, 58, 95], space: 2 } } } } }
-  - { command: style.set, params: { style: Heading 2, chr: { font: Carlito, size: 11, bold: true, color: { Rgb: [33, 37, 41] } }, para: { spaceBefore: 10, spaceAfter: 1, tabs: [ { pos: 488, align: right, leader: none } ] } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { spaceAfter: 3, lineSpacing: 1.1 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 12, bold: true, caps: small, color: { rgb: "#1F3A5F" } }, paragraph: { spaceBefore: 18, spaceAfter: 6, borders: { bottom: { style: single, width: 0.75, color: { rgb: "#1F3A5F" }, space: 2 } } } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontFamily: Carlito, fontSize: 11, bold: true, color: { rgb: "#212529" } }, paragraph: { spaceBefore: 10, spaceAfter: 1, tabs: [{ pos: 488, align: right, leader: none }] } } }
   # Name and contact line.
-  - { command: format.set, params: { props: { font: Bricolage Grotesque, size: 30, bold: true } } }
-  - { command: format.color, params: { color: "1F3A5F" } }
+  - { command: format.set, params: { props: { fontFamily: Bricolage Grotesque, fontSize: 30, bold: true } } }
+  - { command: format.color, params: { color: { rgb: "#1F3A5F" } } }
   - { command: text.insert, params: { text: "Priya Venkataraman" } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { font: Bricolage Grotesque, size: 13, bold: false } } }
-  - { command: format.color, params: { color: "C2571A" } }
+  - { command: format.set, params: { props: { fontFamily: Bricolage Grotesque, fontSize: 13, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#C2571A" } } }
   - { command: text.insert, params: { text: "Senior Product Designer" } }
   - { command: paragraph.spacing, params: { after: 4 } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { font: Carlito, size: 10, bold: false } } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.set, params: { props: { fontFamily: Carlito, fontSize: 10, bold: false } } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "Leeds, UK  ·  +44 7700 900 318  ·  priya.v@mailbox.example  ·  portfolio.example/priya" } }
   - { command: paragraph.spacing, params: { after: 0 } }
   - { command: text.newParagraph }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: paragraph.heading1 }
   - { command: text.insert, params: { text: "Profile" } }
   - { command: text.newParagraph }
@@ -52,10 +52,10 @@ steps:
   - { command: text.insert, params: { text: "Lead Product Designer, Fernhill Health\tMarch 2022 – present" } }
   - { command: text.newParagraph }
   - { command: format.italic, params: { value: true } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "Patient booking and records platform used by 140 clinics" } }
   - { command: format.italic, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.newParagraph }
   - { command: paragraph.bullets }
   - { command: text.insert, params: { text: "Redesigned online booking end to end; abandoned bookings fell from 31% to 12% in two quarters." } }
@@ -69,10 +69,10 @@ steps:
   - { command: text.insert, params: { text: "Product Designer, Larchmont Freight\tJune 2019 – February 2022" } }
   - { command: text.newParagraph }
   - { command: format.italic, params: { value: true } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "Route planning and driver apps for a regional haulage network" } }
   - { command: format.italic, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.newParagraph }
   - { command: paragraph.bullets }
   - { command: text.insert, params: { text: "Designed the driver app's offline mode, cutting missed delivery scans by 40%." } }
@@ -86,10 +86,10 @@ steps:
   - { command: text.insert, params: { text: "UX Designer, Brightwater Studio\tSeptember 2016 – May 2019" } }
   - { command: text.newParagraph }
   - { command: format.italic, params: { value: true } }
-  - { command: format.color, params: { color: "5A6472" } }
+  - { command: format.color, params: { color: { rgb: "#5A6472" } } }
   - { command: text.insert, params: { text: "Digital agency working with museums, charities and local councils" } }
   - { command: format.italic, params: { value: false } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: text.newParagraph }
   - { command: paragraph.bullets }
   - { command: text.insert, params: { text: "Delivered fourteen websites and two kiosk apps, from first workshop to launch." } }

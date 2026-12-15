@@ -12,8 +12,8 @@
   "commands": 52,
   "document": {
     "name": "manuscript-line-numbers.docx",
-    "bytes": 8372,
-    "sha256": "6aa5f7735c5ad5522b0bb02fbe77cffbc220d865ff8278ce8cb873bdd7cf08a2"
+    "bytes": 9468,
+    "sha256": "1127c2902252d50f8374e3f2eb2c292d1b4879ebfd7b2a8682d1d87d1d62c0f9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 27
+  "built_ms": 56
 }

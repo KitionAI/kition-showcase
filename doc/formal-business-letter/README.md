@@ -9,10 +9,10 @@ A one-page letter on letterhead, with a ruled header, an address block, a subjec
 
 | | |
 |---|---|
-| Document | [formal-business-letter.docx](formal-business-letter.docx) (9 KB) |
+| Document | [formal-business-letter.docx](formal-business-letter.docx) (10 KB) |
 | Contents | 1 page; 233 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.headers.footers` |
-| Built by | `kition-doc`: 71 commands in 32 ms |
+| Built by | `kition-doc`: 71 commands in 75 ms |
 
 ## About
 
@@ -42,13 +42,11 @@ block spacing, a bold subject line and room for a handwritten signature.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 8
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: page.margins
   params:
     top: 108
@@ -145,10 +143,11 @@ block spacing, a bold subject line and room for a handwritten signature.
   params:
     props:
       italic: true
-      size: 10
+      fontSize: 10
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: "Enclosure: Feasibility study, Millbrook library and reading garden (24 pages)"
@@ -164,25 +163,27 @@ block spacing, a bold subject line and room for a handwritten signature.
 - command: format.set
   params:
     props:
-      font: Caladea
-      size: 20
+      fontFamily: Caladea
+      fontSize: 20
       bold: true
       italic: false
 - command: format.color
   params:
-    color: 1F3A5F
+    color:
+      rgb: "#1F3A5F"
 - command: text.insert
   params:
     text: Kestrel Point Architects
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 9
+      fontFamily: Carlito
+      fontSize: 9
       bold: false
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: "\t14 Quarry Lane, Elmsford"
@@ -198,13 +199,14 @@ block spacing, a bold subject line and room for a handwritten signature.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 9
+      fontFamily: Carlito
+      fontSize: 9
       bold: false
       italic: true
 - command: format.color
   params:
-    color: 8A6D3B
+    color:
+      rgb: "#8A6D3B"
 - command: text.insert
   params:
     text: Buildings for slow living
@@ -214,7 +216,8 @@ block spacing, a bold subject line and room for a handwritten signature.
       italic: false
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: "\t+44 1632 960 418 · studio@kestrelpoint.example"
@@ -222,7 +225,8 @@ block spacing, a bold subject line and room for a handwritten signature.
   params:
     kind: bottom
     width: 1
-    color: 1F3A5F
+    color:
+      rgb: "#1F3A5F"
 - command: paragraph.spacing
   params:
     after: 0
@@ -232,13 +236,14 @@ block spacing, a bold subject line and room for a handwritten signature.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 8
+      fontFamily: Carlito
+      fontSize: 8
       bold: false
       italic: false
 - command: format.color
   params:
-    color: 6B7380
+    color:
+      rgb: "#6B7380"
 - command: text.insert
   params:
     text: Kestrel Point Architects Ltd · Registered in England No. 0000 4127 · VAT GB 000 1234 56

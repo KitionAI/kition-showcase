@@ -18,35 +18,35 @@ fonts:
 steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Arimo, body: Tinos } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 6, lineSpacing: { rule: multiple, value: 1.12 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Arimo, size: 22, bold: true, spacing: -0.3, color: { Rgb: [122, 30, 52] } }, para: { spaceAfter: 4 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { font: Arimo, size: 12, bold: true, color: { Rgb: [122, 30, 52] } }, para: { spaceBefore: 14, spaceAfter: 6, keepNext: true } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 6, lineSpacing: 1.12 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Arimo, fontSize: 22, bold: true, spacing: -0.3, color: { rgb: "#7A1E34" } }, paragraph: { spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontFamily: Arimo, fontSize: 12, bold: true, color: { rgb: "#7A1E34" } }, paragraph: { spaceBefore: 14, spaceAfter: 6, keepWithNext: true } } }
   - { command: style.add, params: { name: Clause, basedOn: Normal } }
-  - { command: style.set, params: { style: Clause, para: { align: justify } } }
+  - { command: style.set, params: { style: Clause, paragraph: { align: justify } } }
   - { command: style.add, params: { name: Sub-clause, basedOn: Normal } }
-  - { command: style.set, params: { style: Sub-clause, para: { align: justify, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Sub-clause, paragraph: { align: justify, spaceAfter: 4 } } }
   - { command: page.margins, params: { top: 72, bottom: 72, left: 80, right: 80 } }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: Hybrid Working Policy } }
   - { command: text.newParagraph }
   - { command: paragraph.spacing, params: { after: 10 } }
-  - { command: format.color, params: { color: "5B5B66" } }
+  - { command: format.color, params: { color: { rgb: "#5B5B66" } } }
   - { command: text.insert, params: { text: "Harbourline Housing Association · Human Resources · Policy HR-14" } }
   - { command: text.newParagraph }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: paragraph.spacing, params: { after: 6 } }
   # Document control.
-  - { command: table.insert, params: { rows: 2, cols: 4 } }
+  - { command: table.insert, params: { rows: 2, columns: 4 } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: all, width: 0.5, color: "C9B8BE" } }
+  - { command: table.borders, params: { kind: all, width: 0.5, color: { rgb: "#C9B8BE" } } }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
-  - { command: format.set, params: { props: { size: 9 } } }
+  - { command: format.set, params: { props: { fontSize: 9 } } }
   - { command: select.collapse }
   - { command: table.selectRow }
-  - { command: table.shading, params: { color: "F4ECEE" } }
+  - { command: table.shading, params: { color: { rgb: "#F4ECEE" } } }
   - { command: format.bold, params: { value: true } }
   - { command: select.collapse }
-  - { command: table.cellMargins, params: { top: 3, bottom: 3, left: 6, right: 6 } }
+  - { command: table.cellInsets, params: { top: 3, bottom: 3, left: 6, right: 6 } }
   - { command: text.insert, params: { text: Version } }
   - { command: text.tab }
   - { command: text.insert, params: { text: Owner } }
@@ -127,8 +127,8 @@ steps:
   # Running header and footer.
   - { command: header.edit }
   - { command: format.alignRight }
-  - { command: format.set, params: { props: { font: Arimo, size: 8, bold: false, italic: false } } }
-  - { command: format.color, params: { color: "7A1E34" } }
+  - { command: format.set, params: { props: { fontFamily: Arimo, fontSize: 8, bold: false, italic: false } } }
+  - { command: format.color, params: { color: { rgb: "#7A1E34" } } }
   - { command: text.insert, params: { text: "HR-14 · Hybrid Working Policy · Version 3.0" } }
   - { command: header.close }
   - { command: pageNumber.insert, params: { position: bottom, align: center, format: "x of y" } }

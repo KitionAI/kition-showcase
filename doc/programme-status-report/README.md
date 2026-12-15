@@ -12,7 +12,7 @@ A landscape status report whose wide table gives each workstream a red, amber or
 | Document | [programme-status-report.docx](programme-status-report.docx) (12 KB) |
 | Contents | 1 page; 277 words |
 | Features | `doc.layout.page-setup`, `doc.tables.edit`, `doc.format.character`, `doc.headers.footers` |
-| Built by | `kition-doc`: 196 commands in 68 ms |
+| Built by | `kition-doc`: 196 commands in 488 ms |
 
 ## About
 
@@ -26,9 +26,9 @@ and two decisions for the steering group; the running header names the programme
 - `inspect.pages`: `{"count":1}`
 - `inspect.pages.0.area`: `{"width":792,"height":612}`
 - `inspect.words`: `{"min":230,"max":320}`
-- `results.section.landscape`: `true`
+- `results.section.orientation`: `"landscape"`
 - `results.grid.style`: `"StatusGrid"`
-- `results.grid.row.header`: `true`
+- `results.grid.row.repeatHeader`: `true`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -54,42 +54,34 @@ and two decisions for the steering group; the running header names the programme
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Inter
-      size: 20
+    marks:
+      fontFamily: Inter
+      fontSize: 20
       bold: true
       spacing: -0.4
       color:
-        Rgb:
-          - 17
-          - 24
-          - 39
-    para:
+        rgb: "#111827"
+    paragraph:
       spaceAfter: 0
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      font: Inter
-      size: 10
+    marks:
+      fontFamily: Inter
+      fontSize: 10
       bold: true
       spacing: 0.4
       color:
-        Rgb:
-          - 55
-          - 65
-          - 81
-    para:
+        rgb: "#374151"
+    paragraph:
       spaceBefore: 8
       spaceAfter: 3
 - command: paragraph.style
@@ -104,14 +96,16 @@ and two decisions for the steering group; the running header names the programme
     after: 8
 - command: format.color
   params:
-    color: 6B7280
+    color:
+      rgb: "#6B7280"
 - command: text.insert
   params:
     text: Status report 14 · Period ending 6 November 2026 · For the steering group meeting on 10 November
 - command: text.newParagraph
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.style
   params:
     style: Heading 2
@@ -151,22 +145,25 @@ and two decisions for the steering group; the running header names the programme
 - command: table.insert
   params:
     rows: 7
-    cols: 7
+    columns: 7
 - command: table.newStyle
   params:
     name: Status Grid
     wholeTable:
       borders: true
-      borderColor: D1D5DB
+      borderColor:
+        rgb: "#D1D5DB"
       borderWidth: 0.5
-      size: 9.5
+      fontSize: 9.5
     headerRow:
-      fill: "111827"
-      color: FFFFFF
+      fill:
+        rgb: "#111827"
+      color:
+        rgb: "#FFFFFF"
       bold: true
-      font: Inter
-      size: 8.5
-    para:
+      fontFamily: Inter
+      fontSize: 8.5
+    paragraph:
       spaceAfter: 0
     apply: true
 - command: table.look
@@ -174,7 +171,7 @@ and two decisions for the steering group; the running header names the programme
     headerRow: true
     bandedRows: false
     firstColumn: true
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -240,13 +237,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: E3F1E4
+    color:
+      rgb: "#E3F1E4"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 2E7D32
+    color:
+      rgb: "#2E7D32"
 - command: text.insert
   params:
     text: ● Green
@@ -256,7 +255,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 80%
@@ -283,13 +283,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: FFF1DB
+    color:
+      rgb: "#FFF1DB"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: B26A00
+    color:
+      rgb: "#B26A00"
 - command: text.insert
   params:
     text: ● Amber
@@ -299,7 +301,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 55%
@@ -326,13 +329,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: FBE4E2
+    color:
+      rgb: "#FBE4E2"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: B3261E
+    color:
+      rgb: "#B3261E"
 - command: text.insert
   params:
     text: ● Red
@@ -342,7 +347,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 35%
@@ -369,13 +375,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: E3F1E4
+    color:
+      rgb: "#E3F1E4"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 2E7D32
+    color:
+      rgb: "#2E7D32"
 - command: text.insert
   params:
     text: ● Green
@@ -385,7 +393,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 70%
@@ -412,13 +421,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: FFF1DB
+    color:
+      rgb: "#FFF1DB"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: B26A00
+    color:
+      rgb: "#B26A00"
 - command: text.insert
   params:
     text: ● Amber
@@ -428,7 +439,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 45%
@@ -455,13 +467,15 @@ and two decisions for the steering group; the running header names the programme
 - command: text.tab
 - command: table.shading
   params:
-    color: E3F1E4
+    color:
+      rgb: "#E3F1E4"
 - command: format.bold
   params:
     value: true
 - command: format.color
   params:
-    color: 2E7D32
+    color:
+      rgb: "#2E7D32"
 - command: text.insert
   params:
     text: ● Green
@@ -471,7 +485,8 @@ and two decisions for the steering group; the running header names the programme
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 60%
@@ -530,25 +545,27 @@ and two decisions for the steering group; the running header names the programme
 - command: format.set
   params:
     props:
-      font: Inter
-      size: 8
+      fontFamily: Inter
+      fontSize: 8
       bold: true
       italic: false
 - command: format.color
   params:
-    color: "111827"
+    color:
+      rgb: "#111827"
 - command: text.insert
   params:
     text: DIGITAL SERVICES PROGRAMME
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 9
+      fontFamily: Carlito
+      fontSize: 9
       bold: false
 - command: format.color
   params:
-    color: 6B7280
+    color:
+      rgb: "#6B7280"
 - command: text.insert
   params:
     text: "\tOfficial · Steering group only"

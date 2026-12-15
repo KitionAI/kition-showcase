@@ -12,8 +12,8 @@
   "commands": 127,
   "document": {
     "name": "phonics-poem-card.docx",
-    "bytes": 8078,
-    "sha256": "6388fb21a18b3a47101fb401ac3dcd470b1207051f9b9ed188d426100aa2df21"
+    "bytes": 8993,
+    "sha256": "766ab75bdb699db0a212e86f1be4e06e66aaacc4fd1065e39e0b2118ef8abc11"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 68
+  "built_ms": 415
 }

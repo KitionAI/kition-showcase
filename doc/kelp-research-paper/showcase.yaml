@@ -23,20 +23,20 @@ steps:
   - { command: theme.fonts, params: { heading: Tinos, body: Tinos } }
   - { command: page.margins, params: { top: 54, bottom: 54, left: 54, right: 54 } }
   - { command: page.hyphenation, as: hyphenation }
-  - { command: style.set, params: { style: Normal, chr: { size: 10 }, para: { align: justify, spaceBefore: 0, spaceAfter: 3, lineSpacing: { rule: multiple, value: 1.0 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 20, bold: true, color: { Rgb: [0, 0, 0] } }, para: { align: center, spaceAfter: 8 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 10.5, bold: true, smallCaps: true, color: { Rgb: [0, 0, 0] } }, para: { align: left, spaceBefore: 9, spaceAfter: 3 } } }
-  - { command: style.set, params: { style: Caption, chr: { size: 8.5, italic: false, color: { Rgb: [40, 40, 40] } }, para: { align: center, spaceBefore: 6, spaceAfter: 4 } } }
-  - { command: style.set, params: { style: Footnote Text, chr: { size: 8 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 3, lineSpacing: 1 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 20, bold: true, color: { rgb: "#000000" } }, paragraph: { align: center, spaceAfter: 8 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 10.5, bold: true, caps: small, color: { rgb: "#000000" } }, paragraph: { align: left, spaceBefore: 9, spaceAfter: 3 } } }
+  - { command: style.set, params: { style: Caption, marks: { fontSize: 8.5, italic: false, color: { rgb: "#282828" } }, paragraph: { align: center, spaceBefore: 6, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Footnote Text, marks: { fontSize: 8 } } }
   # Paragraph styles for the title block, so no direct formatting carries from one paragraph to the next.
   - { command: style.add, params: { name: Authors, basedOn: Normal } }
-  - { command: style.set, params: { style: Authors, chr: { size: 11 }, para: { align: center, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Authors, marks: { fontSize: 11 }, paragraph: { align: center, spaceAfter: 2 } } }
   - { command: style.add, params: { name: Affiliation, basedOn: Normal } }
-  - { command: style.set, params: { style: Affiliation, chr: { size: 9.5, italic: true }, para: { align: center, spaceAfter: 12 } } }
+  - { command: style.set, params: { style: Affiliation, marks: { fontSize: 9.5, italic: true }, paragraph: { align: center, spaceAfter: 12 } } }
   - { command: style.add, params: { name: Abstract, basedOn: Normal } }
-  - { command: style.set, params: { style: Abstract, chr: { size: 9.5 }, para: { align: justify, indentLeft: 36, indentRight: 36, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Abstract, marks: { fontSize: 9.5 }, paragraph: { align: justify, indentLeft: 36, indentRight: 36, spaceAfter: 4 } } }
   - { command: style.add, params: { name: Reference, basedOn: Normal } }
-  - { command: style.set, params: { style: Reference, chr: { size: 8.5 }, para: { align: left, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: Reference, marks: { fontSize: 8.5 }, paragraph: { align: left, spaceAfter: 2 } } }
   # Title block, full width
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: "Tidal Timing of Kelp Canopy Recovery in Sheltered Bays" } }
@@ -92,12 +92,12 @@ steps:
   - { command: caption.insert, params: { label: Table, text: "Regrowth and weighted exposure by bay" }, as: caption }
   - { command: text.newParagraph }
   - { command: paragraph.normal }
-  - { command: table.insert, params: { rows: 4, cols: 3 } }
+  - { command: table.insert, params: { rows: 4, columns: 3 } }
   # Journal rules: the table's top and bottom edges, and a hairline under the header row.
   - { command: table.selectTable }
   - { command: table.borders, params: { kind: none } }
-  - { command: table.borders, params: { kind: top, width: 1, color: "000000" } }
-  - { command: table.borders, params: { kind: bottom, width: 1, color: "000000" } }
+  - { command: table.borders, params: { kind: top, width: 1, color: { rgb: "#000000" } } }
+  - { command: table.borders, params: { kind: bottom, width: 1, color: { rgb: "#000000" } } }
   - { command: select.collapse }
   - { command: text.insert, params: { text: "Bay" } }
   - { command: text.tab }
@@ -105,7 +105,7 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "Exposure (°C·h)" } }
   - { command: table.selectRow }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.5, color: "000000" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.5, color: { rgb: "#000000" } } }
   - { command: select.collapse }
   - { command: caret.down }
   - { command: text.insert, params: { text: "Linden" } }

@@ -23,19 +23,19 @@ steps:
   - { command: theme.fonts, params: { heading: Lora, body: Caladea } }
   - { command: page.margins, params: { top: 54, bottom: 54, left: 60, right: 60 } }
   - { command: page.hyphenation, as: hyphenation }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { align: justify, spaceBefore: 0, spaceAfter: 0, indentFirst: 14, lineSpacing: { rule: multiple, value: 1.12 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 0, indentFirst: 14, lineSpacing: 1.12 } } }
   - { command: style.add, params: { name: Section Tag, basedOn: Normal } }
-  - { command: style.set, params: { style: Section Tag, chr: { font: Inter, size: 8, bold: true, caps: true, spacing: 2, color: { Rgb: [176, 58, 46] } }, para: { align: left, indentFirst: 0, spaceAfter: 8 } } }
+  - { command: style.set, params: { style: Section Tag, marks: { fontFamily: Inter, fontSize: 8, bold: true, caps: all, spacing: 2, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 8 } } }
   - { command: style.add, params: { name: Headline, basedOn: Normal } }
-  - { command: style.set, params: { style: Headline, chr: { font: Lora, size: 44, bold: true, color: { Rgb: [28, 28, 28] } }, para: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: { rule: multiple, value: 0.95 } } } }
+  - { command: style.set, params: { style: Headline, marks: { fontFamily: Lora, fontSize: 44, bold: true, color: { rgb: "#1C1C1C" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: 0.95 } } }
   - { command: style.add, params: { name: Standfirst, basedOn: Normal } }
-  - { command: style.set, params: { style: Standfirst, chr: { font: Lora, size: 15, italic: true, color: { Rgb: [70, 70, 70] } }, para: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: { rule: multiple, value: 1.15 } } } }
+  - { command: style.set, params: { style: Standfirst, marks: { fontFamily: Lora, fontSize: 15, italic: true, color: { rgb: "#464646" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: 1.15 } } }
   - { command: style.add, params: { name: Byline, basedOn: Normal } }
-  - { command: style.set, params: { style: Byline, chr: { font: Inter, size: 8.5, caps: true, spacing: 1, color: { Rgb: [110, 110, 110] } }, para: { align: left, indentFirst: 0, spaceAfter: 16 } } }
+  - { command: style.set, params: { style: Byline, marks: { fontFamily: Inter, fontSize: 8.5, caps: all, spacing: 1, color: { rgb: "#6E6E6E" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 16 } } }
   - { command: style.add, params: { name: Crosshead, basedOn: Normal } }
-  - { command: style.set, params: { style: Crosshead, chr: { font: Lora, size: 12, bold: true, color: { Rgb: [176, 58, 46] } }, para: { align: left, indentFirst: 0, spaceBefore: 10, spaceAfter: 4, keepNext: true } } }
+  - { command: style.set, params: { style: Crosshead, marks: { fontFamily: Lora, fontSize: 12, bold: true, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirst: 0, spaceBefore: 10, spaceAfter: 4, keepWithNext: true } } }
   - { command: style.add, params: { name: First Paragraph, basedOn: Normal } }
-  - { command: style.set, params: { style: First Paragraph, para: { indentFirst: 0 } } }
+  - { command: style.set, params: { style: First Paragraph, paragraph: { indentFirst: 0 } } }
   - { command: paragraph.style, params: { style: Section Tag } }
   - { command: text.insert, params: { text: "Waterways · Long read" } }
   - { command: text.newParagraph }
@@ -46,7 +46,7 @@ steps:
   - { command: text.insert, params: { text: "For forty-one years, one boat and one man have carried a village across the lake. Next spring a bridge opens. We spent a week on the crossing before it goes quiet." } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Byline } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: "B03A2E" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.75, color: { rgb: "#B03A2E" } } }
   - { command: text.insert, params: { text: "Words by Imogen Hale · Illustrations by Caro Venn" } }
   - { command: text.newParagraph }
   - { command: paragraph.borders, params: { kind: none } }
@@ -80,7 +80,7 @@ steps:
   - { command: format.alignRight }
   - { command: text.insert, params: { text: "■" } }
   # Pull quote in the second column
-  - { command: drawing.insert, params: { kind: textBox, frame: { x: 318, y: 440, w: 234, h: 84 }, placement: { page: 0 }, fill: "#FFFFFF", stroke: { none: true }, paragraphs: [ { align: center, runs: [ { text: "“Nobody has ever missed the boat. I have waited for all of them.”", italic: true, size: 16, font: Lora, color: "#B03A2E" } ] } ], body: { anchor: middle, insets: [8, 10, 8, 10] } }, as: quote }
+  - { command: drawing.insert, params: { kind: textBox, frame: { x: 318, y: 440, width: 234, height: 84 }, placement: { page: "page:1" }, fill: { color: { rgb: "#FFFFFF" } }, stroke: { none: true }, text: { paragraphs: [{ align: center, runs: [{ text: "“Nobody has ever missed the boat. I have waited for all of them.”", italic: true, fontSize: 16, fontFamily: Lora, color: { rgb: "#B03A2E" } }] }], verticalAlign: center, insets: { left: 8, top: 10, right: 8, bottom: 10 } } }, as: quote }
   - { command: header.close }
   # drawing.insert ignores placement.wrap, so the wrap is set on the selected object.
   - { command: select.objects, params: { index: 0 } }

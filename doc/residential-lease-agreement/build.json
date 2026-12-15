@@ -12,8 +12,8 @@
   "commands": 276,
   "document": {
     "name": "residential-lease-agreement.docx",
-    "bytes": 11883,
-    "sha256": "1747087d9ea3ca588c74b94e36c97f3ed381e46e623d4c2dfc031cb6d252deb3"
+    "bytes": 11884,
+    "sha256": "efbab3411a309d4f7a98a9f5e1789b1314627716f77ac34687e47d5a26775c46"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 97
+  "built_ms": 864
 }

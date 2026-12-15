@@ -12,8 +12,8 @@
   "commands": 149,
   "document": {
     "name": "project-proposal.docx",
-    "bytes": 10818,
-    "sha256": "1b04818bead553be337c0ce498f027786ebbe0bcdc46713e852bcc9e12c2d9cf"
+    "bytes": 12238,
+    "sha256": "c402e87852020560344e9da8b9939924122105304a7921775dba29684fa00c06"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 74
+  "built_ms": 386
 }

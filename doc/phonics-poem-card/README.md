@@ -9,10 +9,10 @@ An early-reader poem card with a sound-it-out guide set above every word by Phon
 
 | | |
 |---|---|
-| Document | [phonics-poem-card.docx](phonics-poem-card.docx) (8 KB) |
+| Document | [phonics-poem-card.docx](phonics-poem-card.docx) (9 KB) |
 | Contents | 1 page; 82 words |
 | Features | `doc.layout.eq-field`, `doc.design.page`, `doc.styles.manage`, `doc.format.paragraph` |
-| Built by | `kition-doc`: 127 commands in 68 ms |
+| Built by | `kition-doc`: 127 commands in 415 ms |
 
 ## About
 
@@ -28,8 +28,8 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - `inspect.pages`: `{"count":1}`
 - `results.paper`: `{"exists":true}`
 - `results.border`: `{"exists":true}`
-- `results.structure.blocks.1.objects`: `{"count":3,"all":{"type":"field","instr":{"matches":"^EQ "}}}`
-- `results.structure.blocks.3.objects`: `{"count":5,"all":{"type":"field","instr":{"matches":"\\\\o\\\\ad\\("}}}`
+- `results.structure.blocks.1.objects`: `{"count":3,"all":{"kind":"field","code":{"matches":"^EQ "}}}`
+- `results.structure.blocks.3.objects`: `{"count":5,"all":{"kind":"field","code":{"matches":"\\\\o\\\\ad\\("}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -42,7 +42,7 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
   as: proofing
 - command: page.size
   params:
-    name: A4
+    name: a4
 - command: page.margins
   params:
     top: 64
@@ -55,32 +55,29 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     body: Inter
 - command: page.color
   params:
-    color: FAF5E9
+    color:
+      rgb: "#FAF5E9"
   as: paper
 - command: page.borders
   params:
     kind: box
     width: 3
-    color: 9C4A2F
+    color:
+      rgb: "#9C4A2F"
     style: double
   as: border
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
+    marks:
+      fontSize: 11
       color:
-        Rgb:
-          - 60
-          - 50
-          - 40
-    para:
+        rgb: "#3C3228"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1.25
+      lineSpacing: 1.25
 - command: style.add
   params:
     name: Series
@@ -88,16 +85,13 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Series
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       bold: true
       spacing: 2
       color:
-        Rgb:
-          - 156
-          - 74
-          - 47
-    para:
+        rgb: "#9C4A2F"
+    paragraph:
       align: center
       spaceAfter: 18
 - command: style.add
@@ -107,22 +101,17 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Poem Title
-    chr:
-      font: Lora
-      size: 36
+    marks:
+      fontFamily: Lora
+      fontSize: 36
       bold: true
       color:
-        Rgb:
-          - 40
-          - 32
-          - 26
-    para:
+        rgb: "#28201A"
+    paragraph:
       align: center
       spaceBefore: 6
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: Poet
@@ -130,16 +119,13 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Poet
-    chr:
-      font: Lora
-      size: 12
+    marks:
+      fontFamily: Lora
+      fontSize: 12
       italic: true
       color:
-        Rgb:
-          - 120
-          - 100
-          - 85
-    para:
+        rgb: "#786455"
+    paragraph:
       align: center
       spaceAfter: 10
 - command: style.add
@@ -149,21 +135,16 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Poem Line
-    chr:
-      font: Lora
-      size: 28
+    marks:
+      fontFamily: Lora
+      fontSize: 28
       color:
-        Rgb:
-          - 40
-          - 32
-          - 26
-    para:
+        rgb: "#28201A"
+    paragraph:
       align: center
       spaceBefore: 14
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: Card Heading
@@ -171,16 +152,13 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Card Heading
-    chr:
-      font: Lora
-      size: 13
+    marks:
+      fontFamily: Lora
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 156
-          - 74
-          - 47
-    para:
+        rgb: "#9C4A2F"
+    paragraph:
       spaceBefore: 16
       spaceAfter: 4
 - command: style.add
@@ -190,16 +168,14 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: style.set
   params:
     style: Trace Word
-    chr:
-      font: Lora
-      size: 22
-    para:
+    marks:
+      fontFamily: Lora
+      fontSize: 22
+    paragraph:
       align: center
       spaceBefore: 0
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: paragraph.style
   params:
     style: Series
@@ -212,19 +188,19 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     style: Poem Title
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps24 \o\ad(\s\up 40(AF-ter),After)
+    code: EQ \* jc2 \* hps24 \o\ad(\s\up 40(AF-ter),After)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps24 \o\ad(\s\up 40(thuh),the)
+    code: EQ \* jc2 \* hps24 \o\ad(\s\up 40(thuh),the)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps24 \o\ad(\s\up 40(rayn),Rain)
+    code: EQ \* jc2 \* hps24 \o\ad(\s\up 40(rayn),Rain)
 - command: text.newParagraph
 - command: paragraph.style
   params:
@@ -238,31 +214,31 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     style: Poem Line
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bryt),Bright)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bryt),Bright)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(PUD-uhlz),puddles)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(PUD-uhlz),puddles)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(fil),fill)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(fil),fill)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(thuh),the)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(thuh),the)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(layn),lane)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(layn),lane)
 - command: text.insert
   params:
     text: ","
@@ -272,31 +248,31 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     style: Poem Line
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(green),Green)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(green),Green)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(leevz),leaves)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(leevz),leaves)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(drip),drip)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(drip),drip)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(with),with)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(with),with)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(rayn),rain)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(rayn),rain)
 - command: text.insert
   params:
     text: .
@@ -306,25 +282,25 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     style: Poem Line
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(my),My)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(my),My)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(PUP-ee),puppy)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(PUP-ee),puppy)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(SPLASH-iz),splashes)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(SPLASH-iz),splashes)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(throo),through)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(throo),through)
 - command: text.insert
   params:
     text: ","
@@ -334,31 +310,31 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     style: Poem Line
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(then),Then)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(then),Then)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(skyz),skies)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(skyz),skies)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(wosht),washed)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(wosht),washed)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bryt),bright)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bryt),bright)
 - command: text.insert
   params:
     text: " "
 - command: field.insert
   params:
-    instr: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bloo),blue)
+    code: EQ \* jc2 \* hps22 \o\ad(\s\up 32(bloo),blue)
 - command: text.insert
   params:
     text: .
@@ -370,7 +346,8 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
   params:
     kind: top
     width: 0.75
-    color: C9A98F
+    color:
+      rgb: "#C9A98F"
 - command: text.insert
   params:
     text: Word notes
@@ -412,7 +389,7 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: table.insert
   params:
     rows: 2
-    cols: 6
+    columns: 6
   as: practice
 - command: text.insert
   params:
@@ -442,7 +419,8 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
   params:
     kind: all
     width: 1
-    color: C98F72
+    color:
+      rgb: "#C98F72"
 - command: paragraph.style
   params:
     style: Trace Word
@@ -457,7 +435,8 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
 - command: table.selectRow
 - command: format.color
   params:
-    color: D2C2B2
+    color:
+      rgb: "#D2C2B2"
 - command: select.collapse
 - command: caret.down
 - command: table.rowHeight
@@ -472,7 +451,8 @@ trace. The poem is original. Set in Lora and Inter, loaded with the sample.
     after: 0
 - command: paragraph.lineSpacing
   params:
-    exactly: 1
+    value:
+      points: 1
 - command: file.wordCount
   as: count
 - command: file.inspect

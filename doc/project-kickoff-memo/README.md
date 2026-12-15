@@ -12,7 +12,7 @@ A one-page internal memo with a title, built-in heading styles, a bulleted list 
 | Document | [project-kickoff-memo.docx](project-kickoff-memo.docx) (9 KB) |
 | Contents | 1 page; 106 words |
 | Features | `doc.text.typing`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit` |
-| Built by | `kition-doc`: 53 commands in 21 ms |
+| Built by | `kition-doc`: 53 commands in 42 ms |
 
 ## Checks
 
@@ -85,7 +85,7 @@ A one-page internal memo with a title, built-in heading styles, a bulleted list 
 - command: table.insert
   params:
     rows: 4
-    cols: 3
+    columns: 3
 - command: text.insert
   params:
     text: Milestone

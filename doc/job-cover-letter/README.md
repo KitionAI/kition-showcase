@@ -9,10 +9,10 @@ A one-page application letter with a shaded name banner, a contact line and a sh
 
 | | |
 |---|---|
-| Document | [job-cover-letter.docx](job-cover-letter.docx) (8 KB) |
+| Document | [job-cover-letter.docx](job-cover-letter.docx) (9 KB) |
 | Contents | 1 page; 261 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.styles.manage`, `doc.layout.page-setup` |
-| Built by | `kition-doc`: 66 commands in 24 ms |
+| Built by | `kition-doc`: 66 commands in 100 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ letter itself is plain typing.
 - `inspect.pages`: `{"count":1}`
 - `inspect.words`: `{"min":230,"max":300}`
 - `results.banner.paragraph.text`: `{"contains":"Imogen"}`
-- `results.banner.paragraph.props.shading`: `[30,77,74]`
+- `results.banner.paragraph.props.shading`: `{"rgb":"#1E4D4A"}`
 - `results.banner.paragraph.props.indentLeft`: `-12`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -44,13 +44,11 @@ letter itself is plain typing.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 9
-      lineSpacing:
-        rule: multiple
-        value: 1.25
+      lineSpacing: 1.25
 - command: page.margins
   params:
     top: 54
@@ -63,47 +61,53 @@ letter itself is plain typing.
     right: -12
 - command: paragraph.shading
   params:
-    color: 1E4D4A
+    color:
+      rgb: "#1E4D4A"
 - command: paragraph.spacing
   params:
     before: 0
     after: 0
 - command: paragraph.lineSpacing
   params:
-    exactly: 54
+    value:
+      points: 54
 - command: format.set
   params:
     props:
-      font: Lora
-      size: 30
+      fontFamily: Lora
+      fontSize: 30
       bold: true
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: text.insert
   params:
     text: " Imogen Varga-Lindqvist"
 - command: text.newParagraph
 - command: paragraph.lineSpacing
   params:
-    exactly: 20
+    value:
+      points: 20
 - command: format.set
   params:
     props:
-      font: Inter
-      size: 9.5
+      fontFamily: Inter
+      fontSize: 9.5
       bold: false
       spacing: 1
 - command: format.color
   params:
-    color: D8E6E2
+    color:
+      rgb: "#D8E6E2"
 - command: text.insert
   params:
     text: "  SENIOR LANDSCAPE ECOLOGIST"
 - command: text.newParagraph
 - command: paragraph.lineSpacing
   params:
-    exactly: 12
+    value:
+      points: 12
 - command: text.newParagraph
 - command: paragraph.shading
   params:
@@ -123,15 +127,17 @@ letter itself is plain typing.
   params:
     kind: bottom
     width: 0.75
-    color: B9C9C5
+    color:
+      rgb: "#B9C9C5"
 - command: format.set
   params:
     props:
-      size: 8.5
+      fontSize: 8.5
       spacing: 0.5
 - command: format.color
   params:
-    color: 4F5B59
+    color:
+      rgb: "#4F5B59"
 - command: text.insert
   params:
     text: Fenwick Road 27, Halden   ·   +44 7700 900 318   ·   imogen.vl@mailbox.example
@@ -146,11 +152,12 @@ letter itself is plain typing.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
       spacing: 0
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 9 November 2026
@@ -209,12 +216,13 @@ letter itself is plain typing.
 - command: format.set
   params:
     props:
-      font: Lora
-      size: 14
+      fontFamily: Lora
+      fontSize: 14
       bold: true
 - command: format.color
   params:
-    color: 1E4D4A
+    color:
+      rgb: "#1E4D4A"
 - command: text.insert
   params:
     text: Imogen Varga-Lindqvist
@@ -222,12 +230,13 @@ letter itself is plain typing.
 - command: format.set
   params:
     props:
-      font: Inter
-      size: 9
+      fontFamily: Inter
+      fontSize: 9
       bold: false
 - command: format.color
   params:
-    color: 4F5B59
+    color:
+      rgb: "#4F5B59"
 - command: text.insert
   params:
     text: "Enclosures: Curriculum vitae; River Lisle and Coldbrook project summaries"

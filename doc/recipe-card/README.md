@@ -9,10 +9,10 @@ A 7 × 5 inch recipe card — title and timing line over unequal columns, ingred
 
 | | |
 |---|---|
-| Document | [recipe-card.docx](recipe-card.docx) (8 KB) |
+| Document | [recipe-card.docx](recipe-card.docx) (9 KB) |
 | Contents | 1 page; 154 words |
 | Features | `doc.layout.page-setup`, `doc.lists.bullets-numbering`, `doc.design.page`, `doc.styles.manage`, `doc.format.paragraph` |
-| Built by | `kition-doc`: 88 commands in 34 ms |
+| Built by | `kition-doc`: 88 commands in 83 ms |
 
 ## About
 
@@ -25,8 +25,8 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.pages.0.area`: `{"width":504,"height":360}`
-- `results.card.pageW`: `504`
-- `results.card.pageH`: `360`
+- `results.card.pageSize.width`: `504`
+- `results.card.pageSize.height`: `360`
 - `results.columns.columns.count`: `2`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -58,42 +58,36 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
     body: Inter
 - command: page.color
   params:
-    color: FBF6EC
+    color:
+      rgb: "#FBF6EC"
 - command: page.borders
   params:
     kind: box
     width: 1
-    color: C8553D
+    color:
+      rgb: "#C8553D"
     style: single
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 8.5
+    marks:
+      fontSize: 8.5
       color:
-        Rgb:
-          - 52
-          - 44
-          - 40
-    para:
+        rgb: "#342C28"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 3
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 24
+    marks:
+      fontSize: 24
       bold: true
       color:
-        Rgb:
-          - 200
-          - 85
-          - 61
-    para:
+        rgb: "#C8553D"
+    paragraph:
       align: left
       spaceAfter: 0
 - command: style.add
@@ -103,16 +97,13 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
 - command: style.set
   params:
     style: Recipe Meta
-    chr:
-      size: 8
-      caps: true
+    marks:
+      fontSize: 8
+      caps: all
       spacing: 1
       color:
-        Rgb:
-          - 120
-          - 105
-          - 95
-    para:
+        rgb: "#78695F"
+    paragraph:
       spaceAfter: 10
 - command: style.add
   params:
@@ -121,16 +112,13 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
 - command: style.set
   params:
     style: Card Heading
-    chr:
-      font: Lora
-      size: 11
+    marks:
+      fontFamily: Lora
+      fontSize: 11
       bold: true
       color:
-        Rgb:
-          - 46
-          - 94
-          - 78
-    para:
+        rgb: "#2E5E4E"
+    paragraph:
       spaceAfter: 4
 - command: paragraph.style
   params:
@@ -146,7 +134,8 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
   params:
     kind: bottom
     width: 0.75
-    color: C8553D
+    color:
+      rgb: "#C8553D"
 - command: text.insert
   params:
     text: Serves 8  ·  Prep 20 min  ·  Bake 45 min  ·  20 cm round tin
@@ -160,10 +149,10 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
 - command: page.columns
   params:
     widths:
-      - - 150
-        - 22
-      - - 264
-        - 0
+      - width: 150
+        spaceAfter: 22
+      - width: 264
+        spaceAfter: 0
   as: columns
 - command: paragraph.style
   params:
@@ -263,7 +252,8 @@ bold, the method is a numbered list, and the card has a cream page colour and a 
     value: true
 - command: format.color
   params:
-    color: 2E5E4E
+    color:
+      rgb: "#2E5E4E"
 - command: select.text
   params:
     text: 125 g

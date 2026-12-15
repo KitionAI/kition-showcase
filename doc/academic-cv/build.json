@@ -12,8 +12,8 @@
   "commands": 161,
   "document": {
     "name": "academic-cv.docx",
-    "bytes": 11561,
-    "sha256": "2fae6bd632abfd397be36bbe53af94181bd661b6b6d05cd304f32e44b7509b56"
+    "bytes": 11559,
+    "sha256": "232929722b911aeaf2ddec95054461bbbba4be56d874006812acccb1cd8159d5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 112
+  "built_ms": 323
 }

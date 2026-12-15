@@ -12,7 +12,7 @@ The written record of an engineering team's post-incident review on A4 — a sha
 | Document | [incident-review-record.docx](incident-review-record.docx) (10 KB) |
 | Contents | 1 page; 283 words |
 | Features | `doc.tables.edit`, `doc.format.paragraph`, `doc.styles.manage`, `doc.headers.footers` |
-| Built by | `kition-doc`: 163 commands in 54 ms |
+| Built by | `kition-doc`: 163 commands in 401 ms |
 
 ## About
 
@@ -39,7 +39,7 @@ with the sample.
   as: proofing
 - command: page.size
   params:
-    name: A4
+    name: a4
 - command: page.margins
   params:
     top: 72
@@ -53,56 +53,45 @@ with the sample.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1.2
+      lineSpacing: 1.2
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 22
+    marks:
+      fontSize: 22
       bold: true
       spacing: 0
       color:
-        Rgb:
-          - 30
-          - 30
-          - 30
-    para:
+        rgb: "#1E1E1E"
+    paragraph:
       align: center
       spaceBefore: 6
       spaceAfter: 4
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      size: 10
+    marks:
+      fontSize: 10
       color:
-        Rgb:
-          - 110
-          - 110
-          - 110
-    para:
+        rgb: "#6E6E6E"
+    paragraph:
       align: center
       spaceAfter: 14
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 20
-          - 70
-          - 120
-    para:
+        rgb: "#144678"
+    paragraph:
       align: left
       spaceBefore: 12
       spaceAfter: 4
@@ -113,7 +102,7 @@ with the sample.
 - command: style.set
   params:
     style: Numbered Point
-    para:
+    paragraph:
       indentLeft: 18
       indentFirst: -18
       tabs:
@@ -126,13 +115,11 @@ with the sample.
 - command: style.set
   params:
     style: Table Text
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: header.insert
   params:
     text: Tidewater Systems · Platform Engineering
@@ -142,7 +129,8 @@ with the sample.
   params:
     kind: bottom
     width: 0.5
-    color: "999999"
+    color:
+      rgb: "#999999"
 - command: header.close
 - command: paragraph.style
   params:
@@ -164,7 +152,7 @@ with the sample.
 - command: table.insert
   params:
     rows: 3
-    cols: 4
+    columns: 4
   as: details
 - command: table.columnWidth
   params:
@@ -175,7 +163,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: table.columnWidth
@@ -194,7 +183,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: table.columnWidth
@@ -210,7 +200,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: text.insert
@@ -223,7 +214,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: text.insert
@@ -236,7 +228,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: text.insert
@@ -249,7 +242,8 @@ with the sample.
 - command: table.selectCell
 - command: table.shading
   params:
-    color: E8EEF5
+    color:
+      rgb: "#E8EEF5"
 - command: select.collapse
 - command: text.tab
 - command: text.insert
@@ -260,13 +254,14 @@ with the sample.
   params:
     kind: all
     width: 0.5
-    color: 9AA9BC
+    color:
+      rgb: "#9AA9BC"
 - command: paragraph.style
   params:
     style: Table Text
 - command: table.cellAlign
   params:
-    value: centerLeft
+    value: left
 - command: table.rowHeight
   params:
     height: 20
@@ -317,15 +312,17 @@ with the sample.
 - command: table.insert
   params:
     rows: 5
-    cols: 4
+    columns: 4
   as: actions
 - command: table.selectRow
 - command: table.shading
   params:
-    color: 1F4E79
+    color:
+      rgb: "#1F4E79"
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     value: true
@@ -426,13 +423,14 @@ with the sample.
   params:
     kind: all
     width: 0.5
-    color: 9AA9BC
+    color:
+      rgb: "#9AA9BC"
 - command: paragraph.style
   params:
     style: Table Text
 - command: table.cellAlign
   params:
-    value: centerLeft
+    value: left
 - command: table.rowHeight
   params:
     height: 20

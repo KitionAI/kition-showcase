@@ -12,7 +12,7 @@ Minutes of a society's committee meeting, with a details table, numbered agenda 
 | Document | [meeting-minutes.docx](meeting-minutes.docx) (11 KB) |
 | Contents | 1 page; 284 words |
 | Features | `doc.text.typing`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit`, `doc.styles.manage`, `doc.headers.footers` |
-| Built by | `kition-doc`: 140 commands in 45 ms |
+| Built by | `kition-doc`: 140 commands in 151 ms |
 
 ## About
 
@@ -27,8 +27,8 @@ a table with a custom table style: a dark header row with white bold text and li
 - `results.agendaList.levels.0`: `{"format":"decimal","text":"%1.","style":"Heading 2"}`
 - `results.actionTable.style`: `"MinutesActions"`
 - `results.section.footers.default`: `{"exists":true}`
-- `results.actionTable.look.headerRow`: `true`
-- `results.structure.blocks`: `{"any":{"type":"table","rows":6,"cols":3}}`
+- `results.actionTable.headerRow`: `true`
+- `results.structure.blocks`: `{"any":{"kind":"table","rows":6,"columns":3}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -45,25 +45,20 @@ a table with a custom table style: a dark header row with white bold text and li
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 28
-          - 43
-          - 36
-    para:
+        rgb: "#1C2B24"
+    paragraph:
       spaceBefore: 12
       spaceAfter: 4
 - command: page.margins
@@ -75,41 +70,33 @@ a table with a custom table style: a dark header row with white bold text and li
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      font: Carlito
-      size: 9
+    marks:
+      fontFamily: Carlito
+      fontSize: 9
       bold: true
       spacing: 1.5
       color:
-        Rgb:
-          - 46
-          - 125
-          - 91
-    para:
+        rgb: "#2E7D5B"
+    paragraph:
       spaceAfter: 2
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Bricolage Grotesque
-      size: 24
+    marks:
+      fontFamily: Bricolage Grotesque
+      fontSize: 24
       bold: true
       spacing: 0
       color:
-        Rgb:
-          - 28
-          - 43
-          - 36
-    para:
+        rgb: "#1C2B24"
+    paragraph:
       spaceAfter: 10
       borders:
         bottom:
           style: single
           width: 2.25
           color:
-            - 46
-            - 125
-            - 91
+            rgb: "#2E7D5B"
           space: 4
 - command: paragraph.style
   params:
@@ -129,7 +116,7 @@ a table with a custom table style: a dark header row with white bold text and li
 - command: table.insert
   params:
     rows: 5
-    cols: 2
+    columns: 2
   as: details
 - command: table.columnWidth
   params:
@@ -216,12 +203,13 @@ a table with a custom table style: a dark header row with white bold text and li
   params:
     kind: bottom
     width: 0.5
-    color: C9D6CF
+    color:
+      rgb: "#C9D6CF"
 - command: paragraph.spacing
   params:
     before: 0
     after: 0
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 3
     bottom: 3
@@ -292,20 +280,23 @@ a table with a custom table style: a dark header row with white bold text and li
 - command: table.insert
   params:
     rows: 6
-    cols: 3
+    columns: 3
   as: actions
 - command: table.newStyle
   params:
     name: Minutes Actions
     wholeTable:
       borders: false
-      size: 10
+      fontSize: 10
     headerRow:
-      fill: 2E7D5B
-      color: FFFFFF
+      fill:
+        rgb: "#2E7D5B"
+      color:
+        rgb: "#FFFFFF"
       bold: true
     bandedRows:
-      fill: EEF4F0
+      fill:
+        rgb: "#EEF4F0"
     apply: true
 - command: table.columnWidth
   params:
@@ -396,7 +387,7 @@ a table with a custom table style: a dark header row with white bold text and li
   params:
     before: 0
     after: 0
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -413,7 +404,8 @@ a table with a custom table style: a dark header row with white bold text and li
     value: true
 - command: format.color
   params:
-    color: 55615B
+    color:
+      rgb: "#55615B"
 - command: text.insert
   params:
     text: "Next meeting: Tuesday 1 December 2026 at 19:00 in the pavilion hut."
@@ -424,7 +416,7 @@ a table with a custom table style: a dark header row with white bold text and li
   as: section
 - command: list.get
   params:
-    num: $agenda.num
+    list: $agenda.list
   as: agendaList
 - command: file.inspect
   as: structure

@@ -12,8 +12,8 @@
   "commands": 120,
   "document": {
     "name": "modern-resume.docx",
-    "bytes": 8788,
-    "sha256": "5af58ca9039a050f474120eec55e108a4f5039ee034e2f4242fae93940759e95"
+    "bytes": 9965,
+    "sha256": "f5629174c4b509d67b874c464133e8d3b8801ede9f8066182503a9ffa1e33bd9"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 70
+  "built_ms": 183
 }

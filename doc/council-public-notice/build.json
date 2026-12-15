@@ -12,8 +12,8 @@
   "commands": 89,
   "document": {
     "name": "council-public-notice.docx",
-    "bytes": 8584,
-    "sha256": "999d89d342eb7f8379e9eed5a8ab2ad95cfaf7b2f9a7c24ce8e7182bf0d3718f"
+    "bytes": 9497,
+    "sha256": "e23c0c0cc30caa13fa2e316faa26d95e128fe2c6fcaca3e6d7dc655787d3841a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 122
+  "built_ms": 166
 }

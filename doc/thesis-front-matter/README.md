@@ -12,7 +12,7 @@ A master's thesis opening — a title page, front matter numbered i, ii, iii and
 | Document | [thesis-front-matter.docx](thesis-front-matter.docx) (11 KB) |
 | Contents | 10 pages; 612 words |
 | Features | `doc.references.notes-toc`, `doc.headers.footers`, `doc.layout.page-setup`, `doc.layout.section-pages`, `doc.styles.manage` |
-| Built by | `kition-doc`: 163 commands in 77 ms |
+| Built by | `kition-doc`: 163 commands in 446 ms |
 
 ## About
 
@@ -25,12 +25,12 @@ arabic ones of the third section. The thumbnail shows the contents page.
 ## Checks
 
 - `inspect.pages`: `{"count":10}`
-- `results.roman.pageNumFormat`: `"lowerRoman"`
-- `results.roman.pageNumStart`: `1`
-- `results.arabic.pageNumFormat`: `"decimal"`
-- `results.arabic.pageNumStart`: `1`
-- `results.centred.marginLeft`: `90`
-- `results.frontTop.valign`: `"top"`
+- `results.roman.pageNumberFormat`: `"lowerRoman"`
+- `results.roman.pageNumberStart`: `1`
+- `results.arabic.pageNumberFormat`: `"decimal"`
+- `results.arabic.pageNumberStart`: `1`
+- `results.centred.margins.left`: `90`
+- `results.frontTop.verticalAlign`: `"top"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -48,87 +48,70 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 12
-    para:
+    marks:
+      fontSize: 12
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 8
-      lineSpacing:
-        rule: multiple
-        value: 1.5
+      lineSpacing: 1.5
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 20
+    marks:
+      fontSize: 20
       bold: true
       color:
-        Rgb:
-          - 26
-          - 43
-          - 74
-    para:
+        rgb: "#1A2B4A"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 18
       pageBreakBefore: true
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 14
+    marks:
+      fontSize: 14
       bold: true
       color:
-        Rgb:
-          - 26
-          - 43
-          - 74
-    para:
+        rgb: "#1A2B4A"
+    paragraph:
       align: left
       spaceBefore: 14
       spaceAfter: 6
 - command: style.set
   params:
     style: TOC Heading
-    chr:
-      size: 20
+    marks:
+      fontSize: 20
       bold: true
       color:
-        Rgb:
-          - 26
-          - 43
-          - 74
-    para:
+        rgb: "#1A2B4A"
+    paragraph:
       spaceBefore: 0
       spaceAfter: 24
       pageBreakBefore: false
 - command: style.set
   params:
     style: TOC 1
-    chr:
+    marks:
       bold: true
-      size: 12
-    para:
+      fontSize: 12
+    paragraph:
       spaceBefore: 10
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.set
   params:
     style: TOC 2
-    chr:
-      size: 12
-    para:
+    marks:
+      fontSize: 12
+    paragraph:
       indentLeft: 22
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: Title Page
@@ -136,14 +119,12 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Title Page
-    chr:
-      size: 13
-    para:
+    marks:
+      fontSize: 13
+    paragraph:
       align: center
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.add
   params:
     name: Institution
@@ -151,8 +132,8 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Institution
-    chr:
-      smallCaps: true
+    marks:
+      caps: small
       spacing: 0.6
 - command: style.add
   params:
@@ -161,15 +142,12 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Thesis Title
-    chr:
-      size: 26
+    marks:
+      fontSize: 26
       bold: true
       color:
-        Rgb:
-          - 26
-          - 43
-          - 74
-    para:
+        rgb: "#1A2B4A"
+    paragraph:
       spaceBefore: 150
       spaceAfter: 16
 - command: style.add
@@ -179,8 +157,8 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Thesis Subtitle
-    chr:
-      size: 15
+    marks:
+      fontSize: 15
       italic: true
 - command: style.add
   params:
@@ -189,7 +167,7 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Title Page Gap
-    para:
+    paragraph:
       spaceBefore: 90
 - command: style.add
   params:
@@ -198,10 +176,10 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Thesis Author
-    chr:
+    marks:
       bold: true
-      size: 14
-    para:
+      fontSize: 14
+    paragraph:
       spaceBefore: 150
 - command: style.add
   params:
@@ -210,27 +188,23 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: style.set
   params:
     style: Front Heading
-    chr:
-      size: 20
+    marks:
+      fontSize: 20
       bold: true
       color:
-        Rgb:
-          - 26
-          - 43
-          - 74
-    para:
+        rgb: "#1A2B4A"
+    paragraph:
       align: left
       spaceAfter: 24
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: page.pageSetup
   params:
     section:
-      marginTop: 72
-      marginBottom: 72
-      marginLeft: 90
-      marginRight: 72
+      margins:
+        top: 72
+        bottom: 72
+        left: 90
+        right: 72
   as: centred
 - command: paragraph.style
   params:
@@ -298,12 +272,13 @@ arabic ones of the third section. The thumbnail shows the contents page.
 - command: page.pageSetup
   params:
     section:
-      valign: top
+      verticalAlign: top
       start: nextPage
-      marginTop: 72
-      marginBottom: 72
-      marginLeft: 90
-      marginRight: 72
+      margins:
+        top: 72
+        bottom: 72
+        left: 90
+        right: 72
   as: frontTop
 - command: page.pageNumberFormat
   params:

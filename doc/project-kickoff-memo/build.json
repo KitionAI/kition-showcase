@@ -13,7 +13,7 @@
   "document": {
     "name": "project-kickoff-memo.docx",
     "bytes": 8890,
-    "sha256": "1e7c8669defff1ed08c00ad273cd8ff2d922d2f1fcffc0ce11eda0f2e6c31a42"
+    "sha256": "77cdf3f91781ce6f754f15f07178b9f0c8697f341c7ef344238c1042f4457b5f"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 21
+  "built_ms": 42
 }

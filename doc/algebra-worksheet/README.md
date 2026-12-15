@@ -12,7 +12,7 @@ A printable algebra worksheet — name and date lines, a shaded formula box with
 | Document | [algebra-worksheet.docx](algebra-worksheet.docx) (10 KB) |
 | Contents | 1 page; 65 words |
 | Features | `doc.equations.edit`, `doc.lists.bullets-numbering`, `doc.layout.page-setup`, `doc.format.paragraph`, `doc.headers.footers` |
-| Built by | `kition-doc`: 100 commands in 237 ms |
+| Built by | `kition-doc`: 100 commands in 232 ms |
 
 ## About
 
@@ -28,7 +28,7 @@ class and date lines are underlined tabs, and the footer carries the page number
 - `results.columns.columns.count`: `2`
 - `results.formula.display`: `true`
 - `results.first.display`: `false`
-- `results.structure.blocks`: `{"any":{"style":"Problem","objects":{"any":{"type":"equation"}}}}`
+- `results.structure.blocks`: `{"any":{"style":"Problem","objects":{"any":{"kind":"equation"}}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -52,54 +52,43 @@ class and date lines are underlined tabs, and the footer carries the page number
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 12
-    para:
+    marks:
+      fontSize: 12
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 28
+    marks:
+      fontSize: 28
       bold: true
       color:
-        Rgb:
-          - 33
-          - 64
-          - 154
-    para:
+        rgb: "#21409A"
+    paragraph:
       align: left
       spaceAfter: 0
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       color:
-        Rgb:
-          - 110
-          - 110
-          - 110
-    para:
+        rgb: "#6E6E6E"
+    paragraph:
       align: left
       spaceAfter: 12
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 33
-          - 64
-          - 154
-    para:
+        rgb: "#21409A"
+    paragraph:
       spaceBefore: 14
       spaceAfter: 6
 - command: style.add
@@ -109,7 +98,7 @@ class and date lines are underlined tabs, and the footer carries the page number
 - command: style.set
   params:
     style: Student Line
-    para:
+    paragraph:
       spaceAfter: 14
       tabs:
         - pos: 250
@@ -127,9 +116,9 @@ class and date lines are underlined tabs, and the footer carries the page number
 - command: style.set
   params:
     style: Problem
-    chr:
-      size: 12.5
-    para:
+    marks:
+      fontSize: 12.5
+    paragraph:
       spaceAfter: 80
 - command: footer.insert
   params:
@@ -137,7 +126,7 @@ class and date lines are underlined tabs, and the footer carries the page number
   as: footer
 - command: format.fontSize
   params:
-    size: 9
+    fontSize: 9
 - command: header.close
 - command: paragraph.style
   params:
@@ -200,18 +189,20 @@ class and date lines are underlined tabs, and the footer carries the page number
 - command: table.insert
   params:
     rows: 1
-    cols: 1
+    columns: 1
   as: box
 - command: table.selectTable
 - command: table.shading
   params:
-    color: EEF2FB
+    color:
+      rgb: "#EEF2FB"
 - command: table.borders
   params:
     kind: all
     width: 1.25
-    color: 21409A
-- command: table.cellMargins
+    color:
+      rgb: "#21409A"
+- command: table.cellInsets
   params:
     top: 6
     bottom: 2

@@ -12,7 +12,7 @@ A one-page membership form with shaded section bands, underscore tab-leader blan
 | Document | [registration-form.docx](registration-form.docx) (9 KB) |
 | Contents | 1 page; 174 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit` |
-| Built by | `kition-doc`: 217 commands in 72 ms |
+| Built by | `kition-doc`: 217 commands in 532 ms |
 
 ## About
 
@@ -28,9 +28,9 @@ a bordered, shaded paragraph group.
 - `inspect.pages`: `{"count":1}`
 - `inspect.words`: `{"min":150,"max":200}`
 - `results.contacts.table`: `{"count":1}`
-- `results.contactTable.borders.inside_v`: `{"style":"single","width":0.5}`
-- `results.contactTable.row`: `{"height":24,"heightRule":"atLeast"}`
-- `results.section.marginTop`: `54`
+- `results.contactTable.borders.insideV`: `{"style":"single","width":0.5}`
+- `results.contactTable.row`: `{"height":{"atLeast":24}}`
+- `results.section.margins.top`: `54`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -47,13 +47,11 @@ a bordered, shaded paragraph group.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: page.margins
   params:
     top: 54
@@ -62,7 +60,8 @@ a bordered, shaded paragraph group.
     right: 72
 - command: paragraph.shading
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: paragraph.spacing
   params:
     before: 8
@@ -70,11 +69,12 @@ a bordered, shaded paragraph group.
 - command: format.set
   params:
     props:
-      size: 22
+      fontSize: 22
       bold: true
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: text.insert
   params:
     text: " Riverside Rowing Club"
@@ -86,11 +86,12 @@ a bordered, shaded paragraph group.
 - command: format.set
   params:
     props:
-      size: 12
+      fontSize: 12
       bold: false
 - command: format.color
   params:
-    color: CFE5E5
+    color:
+      rgb: "#CFE5E5"
 - command: text.insert
   params:
     text: " Membership registration form · 2027 season"
@@ -104,11 +105,12 @@ a bordered, shaded paragraph group.
     after: 4
 - command: format.color
   params:
-    color: 5E6B6C
+    color:
+      rgb: "#5E6B6C"
 - command: format.set
   params:
     props:
-      size: 9.5
+      fontSize: 9.5
       italic: true
 - command: text.insert
   params:
@@ -118,18 +120,21 @@ a bordered, shaded paragraph group.
   params:
     props:
       italic: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.shading
   params:
-    color: E3EFEF
+    color:
+      rgb: "#E3EFEF"
 - command: paragraph.borders
   params:
     kind: left
     width: 3
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: paragraph.spacing
   params:
     before: 12
@@ -138,10 +143,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: 1   About you
@@ -156,10 +162,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 0
@@ -254,12 +261,14 @@ a bordered, shaded paragraph group.
     clearAll: true
 - command: paragraph.shading
   params:
-    color: E3EFEF
+    color:
+      rgb: "#E3EFEF"
 - command: paragraph.borders
   params:
     kind: left
     width: 3
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: paragraph.spacing
   params:
     before: 12
@@ -268,10 +277,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: 2   Membership type
@@ -286,10 +296,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 0
@@ -305,71 +316,73 @@ a bordered, shaded paragraph group.
     after: 4
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Adult rower\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Student\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Junior (12–17)\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Social member"
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 5E6B6C
+    color:
+      rgb: "#5E6B6C"
 - command: format.set
   params:
     props:
-      size: 9.5
+      fontSize: 9.5
 - command: text.insert
   params:
     text: £295 a year	£140 a year	£95 a year	£40 a year
 - command: text.newParagraph
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
 - command: paragraph.spacing
   params:
     before: 8
@@ -382,13 +395,13 @@ a bordered, shaded paragraph group.
     text: "\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Never rowed"
@@ -397,13 +410,13 @@ a bordered, shaded paragraph group.
     text: "\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Learn-to-row course"
@@ -412,13 +425,13 @@ a bordered, shaded paragraph group.
     text: "\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Raced before"
@@ -428,25 +441,25 @@ a bordered, shaded paragraph group.
     text: "Can you swim 50 metres in light clothing?\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  Yes\t"
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "  No"
@@ -460,12 +473,14 @@ a bordered, shaded paragraph group.
     after: 0
 - command: paragraph.shading
   params:
-    color: E3EFEF
+    color:
+      rgb: "#E3EFEF"
 - command: paragraph.borders
   params:
     kind: left
     width: 3
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: paragraph.spacing
   params:
     before: 12
@@ -474,10 +489,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: 3   Emergency contact
@@ -492,10 +508,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 0
@@ -503,21 +520,23 @@ a bordered, shaded paragraph group.
 - command: table.insert
   params:
     rows: 3
-    cols: 3
+    columns: 3
   as: contacts
 - command: table.borders
   params:
     kind: all
     width: 0.5
-    color: 9DB7B8
+    color:
+      rgb: "#9DB7B8"
 - command: format.set
   params:
     props:
       bold: true
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: Name
@@ -526,10 +545,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: Relationship
@@ -538,10 +558,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: Telephone
@@ -550,7 +571,8 @@ a bordered, shaded paragraph group.
 - command: table.selectRow
 - command: table.shading
   params:
-    color: E3EFEF
+    color:
+      rgb: "#E3EFEF"
 - command: select.collapse
 - command: table.rowHeight
   params:
@@ -570,12 +592,14 @@ a bordered, shaded paragraph group.
 - command: caret.docEnd
 - command: paragraph.shading
   params:
-    color: E3EFEF
+    color:
+      rgb: "#E3EFEF"
 - command: paragraph.borders
   params:
     kind: left
     width: 3
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: paragraph.spacing
   params:
     before: 12
@@ -584,10 +608,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 0F5257
+    color:
+      rgb: "#0F5257"
 - command: text.insert
   params:
     text: 4   Health and consent
@@ -602,10 +627,11 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 0
@@ -619,52 +645,52 @@ a bordered, shaded paragraph group.
     after: 5
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "\tI have no medical condition that makes rowing unsafe for me, or I have described it overleaf."
 - command: text.newParagraph
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "\tI agree to follow the club's water safety rules and the instructions of coaches and safety launches."
 - command: text.newParagraph
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "\tI consent to the club keeping these details for membership and safety purposes only."
 - command: text.newParagraph
 - command: format.fontSize
   params:
-    size: 14
+    fontSize: 14
 - command: text.insert
   params:
     text: □
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: text.insert
   params:
     text: "\tI am happy for photographs of club events that include me to appear in the newsletter."
@@ -700,10 +726,12 @@ a bordered, shaded paragraph group.
   params:
     kind: outside
     width: 0.75
-    color: 9DB7B8
+    color:
+      rgb: "#9DB7B8"
 - command: paragraph.shading
   params:
-    color: F4F6F6
+    color:
+      rgb: "#F4F6F6"
 - command: paragraph.indents
   params:
     left: 6
@@ -716,13 +744,14 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: true
-      size: 9
+      fontSize: 9
 - command: format.color
   params:
-    color: 5E6B6C
+    color:
+      rgb: "#5E6B6C"
 - command: format.spacing
   params:
-    points: 1
+    spacing: 1
 - command: text.insert
   params:
     text: OFFICE USE ONLY
@@ -731,10 +760,10 @@ a bordered, shaded paragraph group.
   params:
     props:
       bold: false
-      size: 9.5
+      fontSize: 9.5
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: paragraph.spacing
   params:
     before: 4

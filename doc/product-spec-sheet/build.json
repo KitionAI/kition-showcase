@@ -13,7 +13,7 @@
   "document": {
     "name": "product-spec-sheet.docx",
     "bytes": 10418,
-    "sha256": "bfcf64efa1a82ac2756682521ced91cc5f23fb14df8159643eae5e8d11ffdfee"
+    "sha256": "2c628c73d34d797140547c7ffee5e4248d89927356e2ec003721795429101088"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 83
+  "built_ms": 555
 }

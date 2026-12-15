@@ -12,8 +12,8 @@
   "commands": 142,
   "document": {
     "name": "conference-speaker-profile.docx",
-    "bytes": 9643,
-    "sha256": "0f01a6d857e5f4d442031d44c918aeb0d4f7e9b28fd03b50beac2c9b1b440491"
+    "bytes": 10556,
+    "sha256": "7bc04e15f2753a5e2deafe2b34e8b8f453d0e119f0112f8c1720f8c50d9e97f8"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 190
+  "built_ms": 536
 }

@@ -12,7 +12,7 @@ A landscape tri-fold brochure — three panels set as three columns with column 
 | Document | [trifold-travel-brochure.docx](trifold-travel-brochure.docx) (10 KB) |
 | Contents | 1 page; 283 words; 1 shape |
 | Features | `doc.layout.page-setup`, `doc.drawing.objects`, `doc.arrange.objects`, `doc.tables.edit`, `doc.styles.manage`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 129 commands in 92 ms |
+| Built by | `kition-doc`: 129 commands in 399 ms |
 
 ## About
 
@@ -25,7 +25,7 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 
 - `inspect.pages`: `{"count":1}`
 - `inspect.pages.0.area`: `{"width":792,"height":612}`
-- `results.landscape.landscape`: `true`
+- `results.landscape.orientation`: `"landscape"`
 - `results.panels.columns`: `{"count":3,"space":72}`
 - `results.drawings.objects`: `{"count":2,"all":{"placement":{"wrap":"behindText"}}}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -60,47 +60,36 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10
+    marks:
+      fontSize: 10
       color:
-        Rgb:
-          - 40
-          - 48
-          - 52
-    para:
+        rgb: "#283034"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 5
-      lineSpacing:
-        rule: multiple
-        value: 1.2
+      lineSpacing: 1.2
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 17
+    marks:
+      fontSize: 17
       bold: true
       color:
-        Rgb:
-          - 13
-          - 92
-          - 99
-    para:
+        rgb: "#0D5C63"
+    paragraph:
       spaceBefore: 0
       spaceAfter: 8
-      keepLines: false
+      keepLinesTogether: false
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 11
+    marks:
+      fontSize: 11
       bold: true
       color:
-        Rgb:
-          - 214
-          - 116
-          - 59
-    para:
+        rgb: "#D6743B"
+    paragraph:
       spaceBefore: 8
       spaceAfter: 2
 - command: style.add
@@ -110,20 +99,15 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: style.set
   params:
     style: Cover Title
-    chr:
-      size: 34
+    marks:
+      fontSize: 34
       bold: true
       color:
-        Rgb:
-          - 255
-          - 255
-          - 255
-    para:
+        rgb: "#FFFFFF"
+    paragraph:
       spaceBefore: 150
       spaceAfter: 10
-      lineSpacing:
-        rule: multiple
-        value: 0.95
+      lineSpacing: 0.95
 - command: style.add
   params:
     name: Cover Text
@@ -131,14 +115,11 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: style.set
   params:
     style: Cover Text
-    chr:
-      size: 11.5
+    marks:
+      fontSize: 11.5
       color:
-        Rgb:
-          - 224
-          - 244
-          - 242
-    para:
+        rgb: "#E0F4F2"
+    paragraph:
       spaceAfter: 6
 - command: paragraph.heading1
 - command: text.insert
@@ -240,7 +221,7 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: table.insert
   params:
     rows: 4
-    cols: 2
+    columns: 2
     style: Normal Table
   as: prices
 - command: text.insert
@@ -253,10 +234,12 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: table.selectRow
 - command: table.shading
   params:
-    color: 0D5C63
+    color:
+      rgb: "#0D5C63"
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: format.bold
   params:
     value: true
@@ -292,8 +275,9 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
   params:
     kind: bottom
     width: 1
-    color: 0D5C63
-- command: table.cellMargins
+    color:
+      rgb: "#0D5C63"
+- command: table.cellInsets
   params:
     top: 3
     bottom: 3
@@ -326,14 +310,16 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: text.newParagraph
 - command: paragraph.shading
   params:
-    color: FBEDE3
+    color:
+      rgb: "#FBEDE3"
 - command: paragraph.borders
   params:
     sides:
       left:
         style: single
         width: 3
-        color: D6743B
+        color:
+          rgb: "#D6743B"
 - command: paragraph.indents
   params:
     left: 6
@@ -364,7 +350,7 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
   params:
     props:
       bold: true
-      caps: true
+      caps: all
       spacing: 2
 - command: text.insert
   params:
@@ -374,7 +360,7 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
   params:
     props:
       bold: false
-      caps: false
+      caps: none
       spacing: 0
 - command: paragraph.style
   params:
@@ -382,7 +368,7 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
 - command: format.set
   params:
     props:
-      font: Bricolage Grotesque
+      fontFamily: Bricolage Grotesque
       bold: true
 - command: text.insert
   params:
@@ -403,11 +389,13 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
     frame:
       x: 552
       y: 0
-      w: 240
-      h: 612
+      width: 240
+      height: 612
     placement:
-      page: 0
-    fill: "#0D5C63"
+      page: page:1
+    fill:
+      color:
+        rgb: "#0D5C63"
     stroke:
       none: true
   as: coverBlock
@@ -419,11 +407,13 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
     frame:
       x: 600
       y: 470
-      w: 150
-      h: 150
+      width: 150
+      height: 150
     placement:
-      page: 0
-    fill: "#D6743B"
+      page: page:1
+    fill:
+      color:
+        rgb: "#D6743B"
     stroke:
       none: true
   as: sun
@@ -441,15 +431,16 @@ and the cover panel's colour is a full-height rectangle placed behind the text.
     wrap: behindText
 - command: arrange.bounds
   params:
-    x: 600
-    y: 470
+    frame:
+      x: 600
+      y: 470
     page: 0
   as: moved
 - command: drawing.describe
   params:
     ids:
-      - 1
-      - 2
+      - shape:1
+      - shape:2
   as: drawings
 ```
 

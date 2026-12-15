@@ -20,27 +20,27 @@ steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Bricolage Grotesque, body: Carlito } }
   - { command: page.margins, params: { top: 48, bottom: 40, left: 60, right: 60 } }
-  - { command: style.set, params: { style: Normal, chr: { size: 10.5 }, para: { spaceAfter: 5, lineSpacing: { rule: multiple, value: 1.12 } } } }
-  - { command: style.set, params: { style: Title, chr: { font: Bricolage Grotesque, size: 30, bold: true, spacing: -0.6, color: { Rgb: [28, 28, 28] } }, para: { spaceAfter: 0 } } }
-  - { command: style.set, params: { style: Heading 2, chr: { font: Bricolage Grotesque, size: 12, bold: true, color: { Rgb: [181, 68, 26] } }, para: { spaceBefore: 10, spaceAfter: 4 } } }
-  - { command: format.set, params: { props: { size: 9, bold: true, spacing: 2 } } }
-  - { command: format.color, params: { color: "B5441A" } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 5, lineSpacing: 1.12 } } }
+  - { command: style.set, params: { style: Title, marks: { fontFamily: Bricolage Grotesque, fontSize: 30, bold: true, spacing: -0.6, color: { rgb: "#1C1C1C" } }, paragraph: { spaceAfter: 0 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontFamily: Bricolage Grotesque, fontSize: 12, bold: true, color: { rgb: "#B5441A" } }, paragraph: { spaceBefore: 10, spaceAfter: 4 } } }
+  - { command: format.set, params: { props: { fontSize: 9, bold: true, spacing: 2 } } }
+  - { command: format.color, params: { color: { rgb: "#B5441A" } } }
   - { command: text.insert, params: { text: "CALLOWAY WORKS · TECHNICAL DATA SHEET" } }
   - { command: text.newParagraph }
-  - { command: format.set, params: { props: { size: 10.5, bold: false, spacing: 0 } } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.set, params: { props: { fontSize: 10.5, bold: false, spacing: 0 } } }
+  - { command: format.color, params: { color: { auto: true } } }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: Meridian 64 Coffee Grinder } }
   - { command: text.newParagraph }
   - { command: paragraph.spacing, params: { after: 6 } }
-  - { command: paragraph.borders, params: { kind: bottom, width: 2, color: "B5441A" } }
-  - { command: format.set, params: { props: { size: 13, italic: true } } }
-  - { command: format.color, params: { color: "555555" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 2, color: { rgb: "#B5441A" } } }
+  - { command: format.set, params: { props: { fontSize: 13, italic: true } } }
+  - { command: format.color, params: { color: { rgb: "#555555" } } }
   - { command: text.insert, params: { text: "A single-dose flat-burr grinder for espresso and filter, built to be repaired." } }
   - { command: text.newParagraph }
   - { command: paragraph.borders, params: { kind: none } }
-  - { command: format.set, params: { props: { size: 10.5, italic: false } } }
-  - { command: format.color, params: { color: auto } }
+  - { command: format.set, params: { props: { fontSize: 10.5, italic: false } } }
+  - { command: format.color, params: { color: { auto: true } } }
   # Two-column overview in its own continuous section.
   - { command: page.break, params: { kind: continuous } }
   - { command: page.columns, params: { count: 2, space: 28, separator: true } }
@@ -84,28 +84,28 @@ steps:
   - { command: paragraph.style, params: { style: Heading 2 } }
   - { command: text.insert, params: { text: Specifications } }
   - { command: text.newParagraph }
-  - { command: table.insert, params: { rows: 13, cols: 2 } }
+  - { command: table.insert, params: { rows: 13, columns: 2 } }
   - { command: table.selectTable }
   - { command: table.borders, params: { kind: none } }
-  - { command: table.borders, params: { kind: inside, width: 0.5, color: "E2D6CE" } }
-  - { command: table.borders, params: { kind: bottom, width: 0.5, color: "E2D6CE" } }
+  - { command: table.borders, params: { kind: inside, width: 0.5, color: { rgb: "#E2D6CE" } } }
+  - { command: table.borders, params: { kind: bottom, width: 0.5, color: { rgb: "#E2D6CE" } } }
   - { command: paragraph.spacing, params: { before: 0, after: 0 } }
   - { command: select.collapse }
-  - { command: table.cellMargins, params: { top: 2, bottom: 2, left: 6, right: 6 } }
+  - { command: table.cellInsets, params: { top: 2, bottom: 2, left: 6, right: 6 } }
   - { command: table.columnWidth, params: { width: 150 } }
   - { command: text.tab }
   - { command: table.columnWidth, params: { width: 342 } }
   - { command: text.backTab }
   - { command: table.selectRow }
   - { command: table.merge }
-  - { command: table.shading, params: { color: "F3E9E2" } }
+  - { command: table.shading, params: { color: { rgb: "#F3E9E2" } } }
   - { command: select.collapse }
-  - { command: format.set, params: { props: { bold: true, size: 8.5, spacing: 1 } } }
-  - { command: format.color, params: { color: "B5441A" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 8.5, spacing: 1 } } }
+  - { command: format.color, params: { color: { rgb: "#B5441A" } } }
   - { command: text.insert, params: { text: "GRINDING" } }
   - { command: text.tab }
-  - { command: format.set, params: { props: { bold: true, size: 10, spacing: 0 } } }
-  - { command: format.color, params: { color: "1C1C1C" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 10, spacing: 0 } } }
+  - { command: format.color, params: { color: { rgb: "#1C1C1C" } } }
   - { command: text.insert, params: { text: "Burr set" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
@@ -131,14 +131,14 @@ steps:
   - { command: text.tab }
   - { command: table.selectRow }
   - { command: table.merge }
-  - { command: table.shading, params: { color: "F3E9E2" } }
+  - { command: table.shading, params: { color: { rgb: "#F3E9E2" } } }
   - { command: select.collapse }
-  - { command: format.set, params: { props: { bold: true, size: 8.5, spacing: 1 } } }
-  - { command: format.color, params: { color: "B5441A" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 8.5, spacing: 1 } } }
+  - { command: format.color, params: { color: { rgb: "#B5441A" } } }
   - { command: text.insert, params: { text: "CAPACITY" } }
   - { command: text.tab }
-  - { command: format.set, params: { props: { bold: true, size: 10, spacing: 0 } } }
-  - { command: format.color, params: { color: "1C1C1C" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 10, spacing: 0 } } }
+  - { command: format.color, params: { color: { rgb: "#1C1C1C" } } }
   - { command: text.insert, params: { text: "Hopper" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
@@ -152,14 +152,14 @@ steps:
   - { command: text.tab }
   - { command: table.selectRow }
   - { command: table.merge }
-  - { command: table.shading, params: { color: "F3E9E2" } }
+  - { command: table.shading, params: { color: { rgb: "#F3E9E2" } } }
   - { command: select.collapse }
-  - { command: format.set, params: { props: { bold: true, size: 8.5, spacing: 1 } } }
-  - { command: format.color, params: { color: "B5441A" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 8.5, spacing: 1 } } }
+  - { command: format.color, params: { color: { rgb: "#B5441A" } } }
   - { command: text.insert, params: { text: "SIZE AND POWER" } }
   - { command: text.tab }
-  - { command: format.set, params: { props: { bold: true, size: 10, spacing: 0 } } }
-  - { command: format.color, params: { color: "1C1C1C" } }
+  - { command: format.set, params: { props: { bold: true, fontSize: 10, spacing: 0 } } }
+  - { command: format.color, params: { color: { rgb: "#1C1C1C" } } }
   - { command: text.insert, params: { text: "Dimensions" } }
   - { command: text.tab }
   - { command: format.bold, params: { value: false } }
@@ -185,8 +185,8 @@ steps:
   - { command: table.properties, as: specs }
   - { command: caret.docEnd }
   - { command: paragraph.spacing, params: { before: 10 } }
-  - { command: format.set, params: { props: { size: 8.5, italic: true } } }
-  - { command: format.color, params: { color: "777777" } }
+  - { command: format.set, params: { props: { fontSize: 8.5, italic: true } } }
+  - { command: format.color, params: { color: { rgb: "#777777" } } }
   - { command: text.insert, params: { text: "Document CW-M64-DS rev. C. Specifications may change as we improve the product; check the website for the current sheet." } }
   - { command: file.inspect, as: doc }
 expected:

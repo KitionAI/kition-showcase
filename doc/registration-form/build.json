@@ -12,8 +12,8 @@
   "commands": 217,
   "document": {
     "name": "registration-form.docx",
-    "bytes": 9250,
-    "sha256": "2c70e928ca09db4529c8ae125d7da2c427100ceb24c677b1c6884e41edf3c724"
+    "bytes": 9249,
+    "sha256": "96c0f794ea8afab92308278bd5e6c78ceea06a9935e4b012787ac4ee1c70c1d0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 72
+  "built_ms": 532
 }

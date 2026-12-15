@@ -12,7 +12,7 @@ A one-page annual impact summary with a drop-cap opening, a pull quote, headline
 | Document | [charity-impact-report.docx](charity-impact-report.docx) (12 KB) |
 | Contents | 1 page; 178 words |
 | Features | `doc.drawing.objects`, `doc.insert.objects`, `doc.format.paragraph`, `doc.tables.edit` |
-| Built by | `kition-doc`: 77 commands in 83 ms |
+| Built by | `kition-doc`: 77 commands in 173 ms |
 
 ## About
 
@@ -27,7 +27,7 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - `inspect.pages`: `{"count":1}`
 - `inspect.words`: `{"min":160,"max":240}`
 - `results.chart.id`: `{"exists":true}`
-- `results.figures.cell.borders`: `null`
+- `results.figures.cell.borders`: `{"exists":false}`
 - `results.opening.paragraph.props.dropCap`: `3`
 - diagnostics: `doc.missing-alt-text`
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -51,38 +51,30 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Lora
-      size: 28
+    marks:
+      fontFamily: Lora
+      fontSize: 28
       color:
-        Rgb:
-          - 20
-          - 83
-          - 75
-    para:
+        rgb: "#14534B"
+    paragraph:
       spaceAfter: 2
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      font: Lora
-      size: 15
+    marks:
+      fontFamily: Lora
+      fontSize: 15
       color:
-        Rgb:
-          - 20
-          - 83
-          - 75
-    para:
+        rgb: "#14534B"
+    paragraph:
       spaceBefore: 14
       spaceAfter: 6
 - command: style.add
@@ -92,21 +84,16 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: style.set
   params:
     style: Figure Value
-    chr:
-      font: Lora
-      size: 26
+    marks:
+      fontFamily: Lora
+      fontSize: 26
       bold: true
       color:
-        Rgb:
-          - 214
-          - 104
-          - 64
-    para:
+        rgb: "#D66840"
+    paragraph:
       align: center
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: Figure Label
@@ -114,31 +101,27 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: style.set
   params:
     style: Figure Label
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       color:
-        Rgb:
-          - 70
-          - 80
-          - 80
-    para:
+        rgb: "#465050"
+    paragraph:
       align: center
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: paragraph.style
   params:
     style: Normal
 - command: format.set
   params:
     props:
-      size: 9
+      fontSize: 9
       bold: true
       spacing: 2
 - command: format.color
   params:
-    color: D66840
+    color:
+      rgb: "#D66840"
 - command: text.insert
   params:
     text: IMPACT REPORT 2025–26
@@ -146,12 +129,13 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: format.set
   params:
     props:
-      size: 11
+      fontSize: 11
       bold: false
       spacing: 0
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.style
   params:
     style: Title
@@ -166,7 +150,7 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: table.insert
   params:
     rows: 1
-    cols: 3
+    columns: 3
 - command: table.selectTable
 - command: table.borders
   params:
@@ -175,9 +159,10 @@ spending divides. Charts cannot carry alternative text yet, so the check names
   params:
     kind: inside
     width: 0.75
-    color: E5D9D2
+    color:
+      rgb: "#E5D9D2"
 - command: select.collapse
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 6
     bottom: 6
@@ -238,8 +223,8 @@ spending divides. Charts cannot carry alternative text yet, so the check names
   params:
     kind: chart
     frame:
-      w: 480
-      h: 210
+      width: 480
+      height: 210
     chart:
       kind: doughnut
       categories:
@@ -257,7 +242,8 @@ spending divides. Charts cannot carry alternative text yet, so the check names
             - 12
             - 10
       legend: right
-      dataLabels: false
+      labels:
+        value: false
       title: null
   as: chart
 - command: caret.end
@@ -275,7 +261,8 @@ spending divides. Charts cannot carry alternative text yet, so the check names
       left:
         style: single
         width: 3
-        color: D66840
+        color:
+          rgb: "#D66840"
 - command: paragraph.spacing
   params:
     before: 10
@@ -283,12 +270,13 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: format.set
   params:
     props:
-      font: Lora
-      size: 13
+      fontFamily: Lora
+      fontSize: 13
       italic: true
 - command: format.color
   params:
-    color: 14534B
+    color:
+      rgb: "#14534B"
 - command: text.insert
   params:
     text: “I came for a food parcel when my hours were cut. Now I run the Thursday cookery class, and three of the people in it have gone on to work in kitchens.”
@@ -296,12 +284,13 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 10
+      fontFamily: Carlito
+      fontSize: 10
       italic: false
 - command: format.color
   params:
-    color: 5A6464
+    color:
+      rgb: "#5A6464"
 - command: text.insert
   params:
     text: — Marisol, volunteer since 2023
@@ -320,10 +309,11 @@ spending divides. Charts cannot carry alternative text yet, so the check names
 - command: format.set
   params:
     props:
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Next year we will open a second hub in Lowfield and start a holiday lunch club, so that no child in our area goes hungry when school is out. Registered charity no. 1190000.
@@ -338,10 +328,11 @@ spending divides. Charts cannot carry alternative text yet, so the check names
     extend: true
 - command: format.fontName
   params:
-    name: Lora
+    fontFamily: Lora
 - command: format.color
   params:
-    color: 14534B
+    color:
+      rgb: "#14534B"
 - command: file.paragraph
   params:
     path:

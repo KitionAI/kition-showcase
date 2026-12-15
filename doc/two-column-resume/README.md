@@ -12,7 +12,7 @@ A one-page resume built on a borderless two-column table, with a shaded sidebar 
 | Document | [two-column-resume.docx](two-column-resume.docx) (10 KB) |
 | Contents | 1 page; 214 words |
 | Features | `doc.tables.edit`, `doc.styles.manage`, `doc.format.paragraph`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 141 commands in 88 ms |
+| Built by | `kition-doc`: 141 commands in 405 ms |
 
 ## About
 
@@ -28,9 +28,9 @@ hold almost no direct formatting.
 - `inspect.words`: `{"min":190,"max":260}`
 - `results.main.borders.left.style`: `"none"`
 - `results.main.columnWidth`: `354`
-- `results.main.row.height`: `684`
-- `results.styles`: `{"any":{"name":"Organisation","type":"paragraph","builtIn":false}}`
-- `results.doc.blocks`: `{"count":2,"any":{"type":"table","rows":1,"cols":2}}`
+- `results.main.row.height`: `{"atLeast":684}`
+- `results.styles`: `{"any":{"name":"Organisation","kind":"paragraph","builtIn":false}}`
+- `results.doc.blocks`: `{"count":2,"any":{"kind":"table","rows":1,"columns":2}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -53,27 +53,22 @@ hold almost no direct formatting.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 11.5
+    marks:
+      fontSize: 11.5
       bold: true
-      caps: true
+      caps: all
       spacing: 1
       color:
-        Rgb:
-          - 42
-          - 111
-          - 115
-    para:
+        rgb: "#2A6F73"
+    paragraph:
       spaceBefore: 16
       spaceAfter: 5
       borders:
@@ -81,23 +76,18 @@ hold almost no direct formatting.
           style: single
           width: 0.75
           color:
-            - 42
-            - 111
-            - 115
+            rgb: "#2A6F73"
           space: 2
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      font: Carlito
-      size: 11
+    marks:
+      fontFamily: Carlito
+      fontSize: 11
       bold: true
       color:
-        Rgb:
-          - 30
-          - 41
-          - 59
-    para:
+        rgb: "#1E293B"
+    paragraph:
       spaceBefore: 9
       spaceAfter: 0
       tabs:
@@ -111,14 +101,11 @@ hold almost no direct formatting.
 - command: style.set
   params:
     style: Organisation
-    chr:
+    marks:
       italic: true
       color:
-        Rgb:
-          - 90
-          - 100
-          - 114
-    para:
+        rgb: "#5A6472"
+    paragraph:
       spaceAfter: 3
 - command: style.add
   params:
@@ -127,9 +114,9 @@ hold almost no direct formatting.
 - command: style.set
   params:
     style: Sidebar
-    chr:
-      size: 10
-    para:
+    marks:
+      fontSize: 10
+    paragraph:
       spaceAfter: 3
       tabs:
         - pos: 158
@@ -142,21 +129,16 @@ hold almost no direct formatting.
 - command: style.set
   params:
     style: Resume Name
-    chr:
-      font: Lora
-      size: 25
+    marks:
+      fontFamily: Lora
+      fontSize: 25
       bold: true
       color:
-        Rgb:
-          - 30
-          - 41
-          - 59
-    para:
+        rgb: "#1E293B"
+    paragraph:
       spaceBefore: 12
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 0.92
+      lineSpacing: 0.92
 - command: style.add
   params:
     name: Resume Role
@@ -164,25 +146,22 @@ hold almost no direct formatting.
 - command: style.set
   params:
     style: Resume Role
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       color:
-        Rgb:
-          - 42
-          - 111
-          - 115
-    para:
+        rgb: "#2A6F73"
+    paragraph:
       spaceAfter: 0
 - command: table.insert
   params:
     rows: 1
-    cols: 2
+    columns: 2
 - command: table.selectTable
 - command: table.borders
   params:
     kind: none
 - command: select.collapse
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 12
     left: 14
@@ -197,7 +176,8 @@ hold almost no direct formatting.
     width: 186
 - command: table.shading
   params:
-    color: F3EEE6
+    color:
+      rgb: "#F3EEE6"
 - command: paragraph.style
   params:
     style: Resume Name

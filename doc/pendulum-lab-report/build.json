@@ -13,7 +13,7 @@
   "document": {
     "name": "pendulum-lab-report.docx",
     "bytes": 11041,
-    "sha256": "995d8201e1e9aad94fcd6f752c0a63c6475a6cac2b40692a9c6bc6f1147adb2a"
+    "sha256": "efa4c77740c227e241c72525dffed21951d76387ff00f473517d3e3d914326e0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 49
+  "built_ms": 204
 }

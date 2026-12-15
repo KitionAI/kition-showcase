@@ -12,7 +12,7 @@ A first-year physics lab report on measuring g with a pendulum — header block,
 | Document | [pendulum-lab-report.docx](pendulum-lab-report.docx) (11 KB) |
 | Contents | 1 page; 319 words |
 | Features | `doc.equations.edit`, `doc.tables.edit`, `doc.references.notes-toc`, `doc.headers.footers`, `doc.styles.manage` |
-| Built by | `kition-doc`: 140 commands in 49 ms |
+| Built by | `kition-doc`: 140 commands in 204 ms |
 
 ## About
 
@@ -52,58 +52,47 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 5
-      lineSpacing:
-        rule: multiple
-        value: 1.08
+      lineSpacing: 1.08
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 22
+    marks:
+      fontSize: 22
       bold: true
       color:
-        Rgb:
-          - 24
-          - 24
-          - 24
-    para:
+        rgb: "#181818"
+    paragraph:
       align: left
       spaceAfter: 4
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 0
-          - 94
-          - 104
-    para:
+        rgb: "#005E68"
+    paragraph:
       align: left
       spaceBefore: 10
       spaceAfter: 3
-      keepNext: true
+      keepWithNext: true
 - command: style.set
   params:
     style: Caption
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       italic: false
       bold: true
       color:
-        Rgb:
-          - 60
-          - 60
-          - 60
-    para:
+        rgb: "#3C3C3C"
+    paragraph:
       align: left
       spaceBefore: 8
       spaceAfter: 4
@@ -114,14 +103,11 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
 - command: style.set
   params:
     style: Report Details
-    chr:
-      size: 10
+    marks:
+      fontSize: 10
       color:
-        Rgb:
-          - 80
-          - 80
-          - 80
-    para:
+        rgb: "#505050"
+    paragraph:
       align: left
       spaceAfter: 0
       tabs:
@@ -138,10 +124,11 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
 - command: format.alignRight
 - command: format.fontSize
   params:
-    size: 9
+    fontSize: 9
 - command: format.color
   params:
-    color: "777777"
+    color:
+      rgb: "#777777"
 - command: header.close
 - command: pageNumber.insert
   params:
@@ -195,7 +182,8 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
   params:
     kind: bottom
     width: 0.75
-    color: "005E68"
+    color:
+      rgb: "#005E68"
 - command: paragraph.spacing
   params:
     after: 6
@@ -272,12 +260,13 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
 - command: table.insert
   params:
     rows: 6
-    cols: 4
+    columns: 4
     style: Normal Table
 - command: table.selectRow
 - command: table.shading
   params:
-    color: DCEFF0
+    color:
+      rgb: "#DCEFF0"
 - command: format.bold
   params:
     value: true
@@ -382,13 +371,15 @@ measurements sit in a table with a shaded header row, right-aligned numbers and 
   params:
     kind: top
     width: 1
-    color: "005E68"
+    color:
+      rgb: "#005E68"
 - command: table.borders
   params:
     kind: bottom
     width: 1
-    color: "005E68"
-- command: table.cellMargins
+    color:
+      rgb: "#005E68"
+- command: table.cellInsets
   params:
     top: 2
     bottom: 2

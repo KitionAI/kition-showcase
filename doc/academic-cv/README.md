@@ -12,7 +12,7 @@ A two-page academic curriculum vitae in a serif face, with dated entries on hang
 | Document | [academic-cv.docx](academic-cv.docx) (11 KB) |
 | Contents | 2 pages; 485 words |
 | Features | `doc.text.typing`, `doc.styles.manage`, `doc.lists.bullets-numbering`, `doc.format.paragraph`, `doc.headers.footers` |
-| Built by | `kition-doc`: 161 commands in 112 ms |
+| Built by | `kition-doc`: 161 commands in 323 ms |
 
 ## About
 
@@ -52,27 +52,22 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 4
-      lineSpacing:
-        rule: multiple
-        value: 1.08
+      lineSpacing: 1.08
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       bold: true
-      smallCaps: true
+      caps: small
       spacing: 0.5
       color:
-        Rgb:
-          - 92
-          - 26
-          - 27
-    para:
+        rgb: "#5C1A1B"
+    paragraph:
       spaceBefore: 16
       spaceAfter: 6
       borders:
@@ -80,9 +75,7 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
           style: single
           width: 0.5
           color:
-            - 92
-            - 26
-            - 27
+            rgb: "#5C1A1B"
           space: 1
 - command: style.add
   params:
@@ -91,7 +84,7 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: style.set
   params:
     style: Dated Entry
-    para:
+    paragraph:
       indentLeft: 90
       indentFirst: -90
       spaceAfter: 4
@@ -106,7 +99,7 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: style.set
   params:
     style: Grant Entry
-    para:
+    paragraph:
       tabs:
         - pos: 90
           align: left
@@ -121,12 +114,12 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: style.set
   params:
     style: CV Name
-    chr:
-      size: 24
+    marks:
+      fontSize: 24
       bold: false
-      smallCaps: true
+      caps: small
       spacing: 1.5
-    para:
+    paragraph:
       align: center
       spaceAfter: 2
 - command: style.add
@@ -136,14 +129,11 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: style.set
   params:
     style: CV Address
-    chr:
-      size: 10.5
+    marks:
+      fontSize: 10.5
       color:
-        Rgb:
-          - 80
-          - 80
-          - 80
-    para:
+        rgb: "#505050"
+    paragraph:
       align: center
       spaceAfter: 0
 - command: paragraph.style
@@ -463,26 +453,27 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
 - command: format.set
   params:
     props:
-      font: Tinos
-      size: 9
+      fontFamily: Tinos
+      fontSize: 9
       bold: false
       italic: true
 - command: format.color
   params:
-    color: 5C1A1B
+    color:
+      rgb: "#5C1A1B"
 - command: text.insert
   params:
     text: "Helena Marwick — Curriculum Vitae\tPage "
 - command: field.insert
   params:
-    instr: PAGE
+    code: PAGE
     result: "1"
 - command: text.insert
   params:
     text: " of "
 - command: field.insert
   params:
-    instr: NUMPAGES
+    code: NUMPAGES
     result: "2"
 - command: header.close
 - command: page.section

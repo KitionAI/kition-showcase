@@ -12,7 +12,7 @@ A two-page board report with a KPI strip, a column chart of revenue against last
 | Document | [quarterly-business-report.docx](quarterly-business-report.docx) (15 KB) |
 | Contents | 2 pages; 271 words |
 | Features | `doc.drawing.objects`, `doc.tables.edit`, `doc.styles.manage`, `doc.headers.footers`, `doc.format.paragraph` |
-| Built by | `kition-doc`: 174 commands in 64 ms |
+| Built by | `kition-doc`: 174 commands in 407 ms |
 
 ## About
 
@@ -28,7 +28,7 @@ text yet, so the check names `doc.missing-alt-text`.
 - `inspect.words`: `{"min":240,"max":330}`
 - `results.chart.id`: `{"exists":true}`
 - `results.results.style`: `"Results"`
-- `results.results.look.totalRow`: `true`
+- `results.results.totalRow`: `true`
 - `results.section.headers.default`: `{"exists":true}`
 - `results.section.footers.default`: `{"exists":true}`
 - diagnostics: `doc.missing-alt-text`
@@ -47,53 +47,42 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Arimo
-      size: 24
+    marks:
+      fontFamily: Arimo
+      fontSize: 24
       bold: true
       spacing: -0.5
       color:
-        Rgb:
-          - 23
-          - 37
-          - 84
-    para:
+        rgb: "#172554"
+    paragraph:
       spaceAfter: 2
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       color:
-        Rgb:
-          - 100
-          - 112
-          - 130
-    para:
+        rgb: "#647082"
+    paragraph:
       spaceAfter: 14
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      font: Arimo
-      size: 13
+    marks:
+      fontFamily: Arimo
+      fontSize: 13
       bold: true
       color:
-        Rgb:
-          - 23
-          - 37
-          - 84
-    para:
+        rgb: "#172554"
+    paragraph:
       spaceBefore: 16
       spaceAfter: 6
 - command: style.add
@@ -103,20 +92,15 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: style.set
   params:
     style: KPI Value
-    chr:
-      font: Arimo
-      size: 20
+    marks:
+      fontFamily: Arimo
+      fontSize: 20
       bold: true
       color:
-        Rgb:
-          - 23
-          - 37
-          - 84
-    para:
+        rgb: "#172554"
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.add
   params:
     name: KPI Label
@@ -124,18 +108,13 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: style.set
   params:
     style: KPI Label
-    chr:
-      size: 9
+    marks:
+      fontSize: 9
       color:
-        Rgb:
-          - 90
-          - 100
-          - 116
-    para:
+        rgb: "#5A6474"
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: page.margins
   params:
     top: 64
@@ -159,7 +138,7 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: table.insert
   params:
     rows: 1
-    cols: 4
+    columns: 4
 - command: table.selectTable
 - command: table.borders
   params:
@@ -168,12 +147,14 @@ text yet, so the check names `doc.missing-alt-text`.
   params:
     kind: inside
     width: 6
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: table.shading
   params:
-    color: EEF2F8
+    color:
+      rgb: "#EEF2F8"
 - command: select.collapse
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 8
     bottom: 8
@@ -257,8 +238,8 @@ text yet, so the check names `doc.missing-alt-text`.
   params:
     kind: chart
     frame:
-      w: 484
-      h: 230
+      width: 484
+      height: 230
     chart:
       kind: column
       title: Revenue by month, £000
@@ -284,7 +265,8 @@ text yet, so the check names `doc.missing-alt-text`.
             - 910
             - 880
             - 690
-          color: B8C4D9
+          color:
+            rgb: "#B8C4D9"
         - name: "2026"
           values:
             - 590
@@ -296,20 +278,24 @@ text yet, so the check names `doc.missing-alt-text`.
             - 1020
             - 1010
             - 880
-          color: "172554"
+          color:
+            rgb: "#172554"
       legend: bottom
-      gridlines: true
+      axes:
+        - id: 2
+          majorGridlines: {}
   as: chart
 - command: caret.end
 - command: text.newParagraph
 - command: format.set
   params:
     props:
-      size: 9
+      fontSize: 9
       italic: true
 - command: format.color
   params:
-    color: 64707F
+    color:
+      rgb: "#64707F"
 - command: text.insert
   params:
     text: Figure 1. September 2026 was 28% above September 2025, the largest monthly gain of the year.
@@ -317,11 +303,12 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
       italic: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.style
   params:
     style: Heading 1
@@ -334,22 +321,26 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: table.insert
   params:
     rows: 6
-    cols: 4
+    columns: 4
 - command: table.newStyle
   params:
     name: Results
     wholeTable:
       borders: false
-      size: 10
+      fontSize: 10
     headerRow:
-      fill: "172554"
-      color: FFFFFF
+      fill:
+        rgb: "#172554"
+      color:
+        rgb: "#FFFFFF"
       bold: true
     bandedRows:
-      fill: F1F4F9
+      fill:
+        rgb: "#F1F4F9"
     lastRow:
       bold: true
-      fill: DCE3EE
+      fill:
+        rgb: "#DCE3EE"
     apply: true
 - command: table.look
   params:
@@ -357,7 +348,7 @@ text yet, so the check names `doc.missing-alt-text`.
     bandedRows: true
     totalRow: true
     firstColumn: false
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 4
     bottom: 4
@@ -535,25 +526,27 @@ text yet, so the check names `doc.missing-alt-text`.
 - command: format.set
   params:
     props:
-      font: Arimo
-      size: 8.5
+      fontFamily: Arimo
+      fontSize: 8.5
       bold: true
       italic: false
 - command: format.color
   params:
-    color: "172554"
+    color:
+      rgb: "#172554"
 - command: text.insert
   params:
     text: FERNHILL OUTDOOR CO.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 9
+      fontFamily: Carlito
+      fontSize: 9
       bold: false
 - command: format.color
   params:
-    color: 64707F
+    color:
+      rgb: "#64707F"
 - command: text.insert
   params:
     text: "\tQ3 2026 · Board pack · Confidential"
@@ -561,7 +554,8 @@ text yet, so the check names `doc.missing-alt-text`.
   params:
     kind: bottom
     width: 0.75
-    color: C8D0DC
+    color:
+      rgb: "#C8D0DC"
 - command: header.close
 - command: footer.insert
   params:

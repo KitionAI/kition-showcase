@@ -9,10 +9,10 @@ A one-page resume with a bold name line, small-caps section headings over a thin
 
 | | |
 |---|---|
-| Document | [modern-resume.docx](modern-resume.docx) (9 KB) |
+| Document | [modern-resume.docx](modern-resume.docx) (10 KB) |
 | Contents | 1 page; 279 words |
 | Features | `doc.text.typing`, `doc.styles.manage`, `doc.format.paragraph`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 120 commands in 70 ms |
+| Built by | `kition-doc`: 120 commands in 183 ms |
 
 ## About
 
@@ -51,26 +51,21 @@ achievements as a tight bulleted list.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       spaceAfter: 3
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       bold: true
-      smallCaps: true
+      caps: small
       color:
-        Rgb:
-          - 31
-          - 58
-          - 95
-    para:
+        rgb: "#1F3A5F"
+    paragraph:
       spaceBefore: 18
       spaceAfter: 6
       borders:
@@ -78,23 +73,18 @@ achievements as a tight bulleted list.
           style: single
           width: 0.75
           color:
-            - 31
-            - 58
-            - 95
+            rgb: "#1F3A5F"
           space: 2
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      font: Carlito
-      size: 11
+    marks:
+      fontFamily: Carlito
+      fontSize: 11
       bold: true
       color:
-        Rgb:
-          - 33
-          - 37
-          - 41
-    para:
+        rgb: "#212529"
+    paragraph:
       spaceBefore: 10
       spaceAfter: 1
       tabs:
@@ -104,12 +94,13 @@ achievements as a tight bulleted list.
 - command: format.set
   params:
     props:
-      font: Bricolage Grotesque
-      size: 30
+      fontFamily: Bricolage Grotesque
+      fontSize: 30
       bold: true
 - command: format.color
   params:
-    color: 1F3A5F
+    color:
+      rgb: "#1F3A5F"
 - command: text.insert
   params:
     text: Priya Venkataraman
@@ -120,12 +111,13 @@ achievements as a tight bulleted list.
 - command: format.set
   params:
     props:
-      font: Bricolage Grotesque
-      size: 13
+      fontFamily: Bricolage Grotesque
+      fontSize: 13
       bold: false
 - command: format.color
   params:
-    color: C2571A
+    color:
+      rgb: "#C2571A"
 - command: text.insert
   params:
     text: Senior Product Designer
@@ -136,12 +128,13 @@ achievements as a tight bulleted list.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 10
+      fontFamily: Carlito
+      fontSize: 10
       bold: false
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: Leeds, UK  ·  +44 7700 900 318  ·  priya.v@mailbox.example  ·  portfolio.example/priya
@@ -151,7 +144,8 @@ achievements as a tight bulleted list.
 - command: text.newParagraph
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.heading1
 - command: text.insert
   params:
@@ -176,7 +170,8 @@ achievements as a tight bulleted list.
     value: true
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: Patient booking and records platform used by 140 clinics
@@ -185,7 +180,8 @@ achievements as a tight bulleted list.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: paragraph.bullets
 - command: text.insert
@@ -213,7 +209,8 @@ achievements as a tight bulleted list.
     value: true
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: Route planning and driver apps for a regional haulage network
@@ -222,7 +219,8 @@ achievements as a tight bulleted list.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: paragraph.bullets
 - command: text.insert
@@ -250,7 +248,8 @@ achievements as a tight bulleted list.
     value: true
 - command: format.color
   params:
-    color: 5A6472
+    color:
+      rgb: "#5A6472"
 - command: text.insert
   params:
     text: Digital agency working with museums, charities and local councils
@@ -259,7 +258,8 @@ achievements as a tight bulleted list.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: paragraph.bullets
 - command: text.insert

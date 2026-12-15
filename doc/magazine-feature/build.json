@@ -13,7 +13,7 @@
   "document": {
     "name": "magazine-feature.docx",
     "bytes": 9943,
-    "sha256": "89af7ade651531305b51c2548013d6d7395ad3a2b93c8c3a1bc658702feea937"
+    "sha256": "ef9248e8b4f64b70b3ea2bab65888ee81889bc751ce4e0ad6fa7e856c3dedf62"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 112
+  "built_ms": 133
 }

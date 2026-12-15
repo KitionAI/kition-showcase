@@ -9,10 +9,10 @@ A one-page speaker profile for a conference programme — name block beside a ph
 
 | | |
 |---|---|
-| Document | [conference-speaker-profile.docx](conference-speaker-profile.docx) (9 KB) |
+| Document | [conference-speaker-profile.docx](conference-speaker-profile.docx) (10 KB) |
 | Contents | 1 page; 312 words |
 | Features | `doc.format.paragraph`, `doc.styles.manage`, `doc.drawing.objects`, `doc.lists.bullets-numbering` |
-| Built by | `kition-doc`: 142 commands in 190 ms |
+| Built by | `kition-doc`: 142 commands in 536 ms |
 
 ## About
 
@@ -39,7 +39,7 @@ Inter and Carlito, loaded with the sample.
   as: proofing
 - command: page.size
   params:
-    name: A4
+    name: a4
 - command: page.margins
   params:
     top: 44
@@ -53,20 +53,15 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
+    marks:
+      fontSize: 10.5
       color:
-        Rgb:
-          - 45
-          - 45
-          - 45
-    para:
+        rgb: "#2D2D2D"
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 2
-      lineSpacing:
-        rule: multiple
-        value: 1.2
+      lineSpacing: 1.2
 - command: style.add
   params:
     name: Speaker Name
@@ -74,16 +69,13 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Speaker Name
-    chr:
-      font: Inter
-      size: 26
+    marks:
+      fontFamily: Inter
+      fontSize: 26
       bold: true
       color:
-        Rgb:
-          - 22
-          - 78
-          - 99
-    para:
+        rgb: "#164E63"
+    paragraph:
       align: left
       spaceAfter: 2
 - command: style.add
@@ -93,14 +85,11 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Session Line
-    chr:
-      size: 13
+    marks:
+      fontSize: 13
       color:
-        Rgb:
-          - 200
-          - 110
-          - 40
-    para:
+        rgb: "#C86E28"
+    paragraph:
       align: left
       spaceAfter: 8
 - command: style.add
@@ -110,14 +99,11 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Contact Line
-    chr:
-      size: 10
+    marks:
+      fontSize: 10
       color:
-        Rgb:
-          - 90
-          - 90
-          - 90
-    para:
+        rgb: "#5A5A5A"
+    paragraph:
       align: left
       spaceAfter: 1
 - command: style.add
@@ -127,21 +113,18 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Section Heading
-    chr:
-      font: Inter
-      size: 11.5
+    marks:
+      fontFamily: Inter
+      fontSize: 11.5
       bold: true
       spacing: 0.5
       color:
-        Rgb:
-          - 22
-          - 78
-          - 99
-    para:
+        rgb: "#164E63"
+    paragraph:
       align: left
       spaceBefore: 12
       spaceAfter: 5
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Entry
@@ -149,14 +132,11 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Entry
-    chr:
+    marks:
       bold: true
       color:
-        Rgb:
-          - 30
-          - 30
-          - 30
-    para:
+        rgb: "#1E1E1E"
+    paragraph:
       align: left
       spaceBefore: 5
       spaceAfter: 1
@@ -170,7 +150,7 @@ Inter and Carlito, loaded with the sample.
 - command: style.set
   params:
     style: Entry Detail
-    para:
+    paragraph:
       indentLeft: 14
 - command: paragraph.style
   params:
@@ -208,7 +188,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: ABOUT THE SPEAKER
@@ -233,7 +214,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: CURRENT ROLES
@@ -300,7 +282,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: RECENT TALKS
@@ -369,7 +352,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: SPEAKS ABOUT
@@ -405,7 +389,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: SELECTED WRITING
@@ -456,7 +441,8 @@ Inter and Carlito, loaded with the sample.
   params:
     kind: bottom
     width: 1.5
-    color: "164E63"
+    color:
+      rgb: "#164E63"
 - command: text.insert
   params:
     text: NOTES FOR THE CHAIR
@@ -481,22 +467,26 @@ Inter and Carlito, loaded with the sample.
     frame:
       x: 437
       y: 44
-      w: 96
-      h: 124
+      width: 96
+      height: 124
     placement:
-      page: 0
-    fill: "#EEF3F5"
+      page: page:1
+    fill:
+      color:
+        rgb: "#EEF3F5"
     stroke:
-      color: "#9FB5BF"
+      color:
+        rgb: "#9FB5BF"
       width: 1
-    paragraphs:
-      - align: center
-        runs:
-          - text: Photo
-            size: 11
-            color: "#7A8F99"
-    body:
-      anchor: middle
+    text:
+      paragraphs:
+        - align: center
+          runs:
+            - text: Photo
+              fontSize: 11
+              color:
+                rgb: "#7A8F99"
+      verticalAlign: center
   as: photo
 - command: header.close
 - command: caret.docEnd

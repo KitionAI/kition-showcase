@@ -20,16 +20,16 @@ steps:
   - { command: spelling.proofing }
   - { command: theme.fonts, params: { heading: Tinos, body: Tinos } }
   - { command: page.margins, params: { top: 64, bottom: 64, left: 72, right: 72 } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { spaceAfter: 4, lineSpacing: { rule: multiple, value: 1.08 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 12, bold: true, smallCaps: true, spacing: 0.5, color: { Rgb: [92, 26, 27] } }, para: { spaceBefore: 16, spaceAfter: 6, borders: { bottom: { style: single, width: 0.5, color: [92, 26, 27], space: 1 } } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { spaceAfter: 4, lineSpacing: 1.08 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 12, bold: true, caps: small, spacing: 0.5, color: { rgb: "#5C1A1B" } }, paragraph: { spaceBefore: 16, spaceAfter: 6, borders: { bottom: { style: single, width: 0.5, color: { rgb: "#5C1A1B" }, space: 1 } } } } }
   - { command: style.add, params: { name: Dated Entry, basedOn: Normal } }
-  - { command: style.set, params: { style: Dated Entry, para: { indentLeft: 90, indentFirst: -90, spaceAfter: 4, tabs: [ { pos: 90, align: left, leader: none } ] } } }
+  - { command: style.set, params: { style: Dated Entry, paragraph: { indentLeft: 90, indentFirst: -90, spaceAfter: 4, tabs: [{ pos: 90, align: left, leader: none }] } } }
   - { command: style.add, params: { name: Grant Entry, basedOn: Dated Entry } }
-  - { command: style.set, params: { style: Grant Entry, para: { tabs: [ { pos: 90, align: left, leader: none }, { pos: 468, align: right, leader: dot } ] } } }
+  - { command: style.set, params: { style: Grant Entry, paragraph: { tabs: [{ pos: 90, align: left, leader: none }, { pos: 468, align: right, leader: dot }] } } }
   - { command: style.add, params: { name: CV Name, basedOn: Normal } }
-  - { command: style.set, params: { style: CV Name, chr: { size: 24, bold: false, smallCaps: true, spacing: 1.5 }, para: { align: center, spaceAfter: 2 } } }
+  - { command: style.set, params: { style: CV Name, marks: { fontSize: 24, bold: false, caps: small, spacing: 1.5 }, paragraph: { align: center, spaceAfter: 2 } } }
   - { command: style.add, params: { name: CV Address, basedOn: Normal } }
-  - { command: style.set, params: { style: CV Address, chr: { size: 10.5, color: { Rgb: [80, 80, 80] } }, para: { align: center, spaceAfter: 0 } } }
+  - { command: style.set, params: { style: CV Address, marks: { fontSize: 10.5, color: { rgb: "#505050" } }, paragraph: { align: center, spaceAfter: 0 } } }
   # Name block.
   - { command: paragraph.style, params: { style: CV Name } }
   - { command: text.insert, params: { text: "Helena Marwick, PhD" } }
@@ -172,12 +172,12 @@ steps:
   - { command: caret.docEnd }
   - { command: footer.edit }
   - { command: paragraph.tabs, params: { clear: [234, 468], set: [ { pos: 468, align: right } ] } }
-  - { command: format.set, params: { props: { font: Tinos, size: 9, bold: false, italic: true } } }
-  - { command: format.color, params: { color: "5C1A1B" } }
+  - { command: format.set, params: { props: { fontFamily: Tinos, fontSize: 9, bold: false, italic: true } } }
+  - { command: format.color, params: { color: { rgb: "#5C1A1B" } } }
   - { command: text.insert, params: { text: "Helena Marwick — Curriculum Vitae\tPage " } }
-  - { command: field.insert, params: { instr: PAGE, result: "1" } }
+  - { command: field.insert, params: { code: PAGE, result: "1" } }
   - { command: text.insert, params: { text: " of " } }
-  - { command: field.insert, params: { instr: NUMPAGES, result: "2" } }
+  - { command: field.insert, params: { code: NUMPAGES, result: "2" } }
   - { command: header.close }
   - { command: page.section, as: section }
   - { command: file.inspect, as: doc }

@@ -12,8 +12,8 @@
   "commands": 174,
   "document": {
     "name": "quarterly-business-report.docx",
-    "bytes": 15470,
-    "sha256": "be944fb1c07fe945b1dad23c1fdc276988aa3124a05da23d68b1a0e0646d1f99"
+    "bytes": 15469,
+    "sha256": "b09801caf0bf08ff3332e5c9499ccfe0bbefefaa82288eb320ea2b34a1a0bf2d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -28,15 +28,20 @@
     {
       "code": "doc.missing-alt-text",
       "fix": {
-        "command": "image.altText"
+        "command": "image.altText",
+        "params": {
+          "ids": [
+            "shape:1"
+          ]
+        }
       },
       "message": "A picture or chart has no alternative text: screen readers cannot describe it.",
       "severity": "info",
       "target": {
-        "page": 1,
-        "path": "body:6"
+        "objectId": "shape:1",
+        "part": "page:1"
       }
     }
   ],
-  "built_ms": 64
+  "built_ms": 407
 }

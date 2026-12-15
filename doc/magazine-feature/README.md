@@ -12,7 +12,7 @@ A magazine feature page — oversized serif headline, italic standfirst and byli
 | Document | [magazine-feature.docx](magazine-feature.docx) (10 KB) |
 | Contents | 1 page; 557 words |
 | Features | `doc.format.paragraph`, `doc.layout.page-setup`, `doc.drawing.objects`, `doc.layout.float-position`, `doc.styles.manage` |
-| Built by | `kition-doc`: 68 commands in 112 ms |
+| Built by | `kition-doc`: 68 commands in 133 ms |
 
 ## About
 
@@ -52,16 +52,14 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 0
       indentFirst: 14
-      lineSpacing:
-        rule: multiple
-        value: 1.12
+      lineSpacing: 1.12
 - command: style.add
   params:
     name: Section Tag
@@ -69,18 +67,15 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Section Tag
-    chr:
-      font: Inter
-      size: 8
+    marks:
+      fontFamily: Inter
+      fontSize: 8
       bold: true
-      caps: true
+      caps: all
       spacing: 2
       color:
-        Rgb:
-          - 176
-          - 58
-          - 46
-    para:
+        rgb: "#B03A2E"
+    paragraph:
       align: left
       indentFirst: 0
       spaceAfter: 8
@@ -91,22 +86,17 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Headline
-    chr:
-      font: Lora
-      size: 44
+    marks:
+      fontFamily: Lora
+      fontSize: 44
       bold: true
       color:
-        Rgb:
-          - 28
-          - 28
-          - 28
-    para:
+        rgb: "#1C1C1C"
+    paragraph:
       align: left
       indentFirst: 0
       spaceAfter: 10
-      lineSpacing:
-        rule: multiple
-        value: 0.95
+      lineSpacing: 0.95
 - command: style.add
   params:
     name: Standfirst
@@ -114,22 +104,17 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Standfirst
-    chr:
-      font: Lora
-      size: 15
+    marks:
+      fontFamily: Lora
+      fontSize: 15
       italic: true
       color:
-        Rgb:
-          - 70
-          - 70
-          - 70
-    para:
+        rgb: "#464646"
+    paragraph:
       align: left
       indentFirst: 0
       spaceAfter: 10
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.add
   params:
     name: Byline
@@ -137,17 +122,14 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Byline
-    chr:
-      font: Inter
-      size: 8.5
-      caps: true
+    marks:
+      fontFamily: Inter
+      fontSize: 8.5
+      caps: all
       spacing: 1
       color:
-        Rgb:
-          - 110
-          - 110
-          - 110
-    para:
+        rgb: "#6E6E6E"
+    paragraph:
       align: left
       indentFirst: 0
       spaceAfter: 16
@@ -158,21 +140,18 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: Crosshead
-    chr:
-      font: Lora
-      size: 12
+    marks:
+      fontFamily: Lora
+      fontSize: 12
       bold: true
       color:
-        Rgb:
-          - 176
-          - 58
-          - 46
-    para:
+        rgb: "#B03A2E"
+    paragraph:
       align: left
       indentFirst: 0
       spaceBefore: 10
       spaceAfter: 4
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: First Paragraph
@@ -180,7 +159,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
 - command: style.set
   params:
     style: First Paragraph
-    para:
+    paragraph:
       indentFirst: 0
 - command: paragraph.style
   params:
@@ -210,7 +189,8 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
   params:
     kind: bottom
     width: 0.75
-    color: B03A2E
+    color:
+      rgb: "#B03A2E"
 - command: text.insert
   params:
     text: Words by Imogen Hale · Illustrations by Caro Venn
@@ -287,28 +267,31 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
     frame:
       x: 318
       y: 440
-      w: 234
-      h: 84
+      width: 234
+      height: 84
     placement:
-      page: 0
-    fill: "#FFFFFF"
+      page: page:1
+    fill:
+      color:
+        rgb: "#FFFFFF"
     stroke:
       none: true
-    paragraphs:
-      - align: center
-        runs:
-          - text: “Nobody has ever missed the boat. I have waited for all of them.”
-            italic: true
-            size: 16
-            font: Lora
-            color: "#B03A2E"
-    body:
-      anchor: middle
+    text:
+      paragraphs:
+        - align: center
+          runs:
+            - text: “Nobody has ever missed the boat. I have waited for all of them.”
+              italic: true
+              fontSize: 16
+              fontFamily: Lora
+              color:
+                rgb: "#B03A2E"
+      verticalAlign: center
       insets:
-        - 8
-        - 10
-        - 8
-        - 10
+        left: 8
+        top: 10
+        right: 8
+        bottom: 10
   as: quote
 - command: header.close
 - command: select.objects

@@ -9,10 +9,10 @@ A mutual non-disclosure agreement with numbered parties, lettered recitals, two-
 
 | | |
 |---|---|
-| Document | [mutual-nda.docx](mutual-nda.docx) (10 KB) |
+| Document | [mutual-nda.docx](mutual-nda.docx) (11 KB) |
 | Contents | 2 pages; 395 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 269 commands in 90 ms |
+| Built by | `kition-doc`: 269 commands in 1031 ms |
 
 ## About
 
@@ -26,10 +26,10 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 
 - `inspect.pages`: `{"count":2}`
 - `inspect.words`: `{"min":360,"max":430}`
-- `results.parties.num`: `{"min":1}`
-- `results.list.levels.0`: `{"text":"%1.","bold":true,"color":"23395B"}`
+- `results.parties.list`: `{"min":1}`
+- `results.list.levels.0`: `{"text":"%1.","bold":true,"color":{"rgb":"#23395B"}}`
 - `results.list.levels.1`: `{"text":"%1.%2","indentAt":26}`
-- `results.sigtable.borders.inside_v.style`: `"none"`
+- `results.sigtable.borders.insideV.style`: `"none"`
 - `results.sigtable.borders.left.style`: `"none"`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
@@ -47,13 +47,11 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 5
-      lineSpacing:
-        rule: multiple
-        value: 1.12
+      lineSpacing: 1.12
 - command: page.margins
   params:
     top: 64
@@ -67,12 +65,13 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      font: Caladea
-      size: 20
+      fontFamily: Caladea
+      fontSize: 20
       bold: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Mutual Non-Disclosure Agreement
@@ -84,19 +83,21 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
   params:
     kind: bottom
     width: 1.5
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 10
+      fontFamily: Carlito
+      fontSize: 10
       bold: false
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: format.spacing
   params:
-    points: 1
+    spacing: 1
 - command: text.insert
   params:
     text: DATED 9 NOVEMBER 2026
@@ -112,13 +113,14 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: paragraph.spacing
   params:
     before: 10
@@ -126,16 +128,17 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
 - command: format.set
   params:
     props:
-      font: Caladea
+      fontFamily: Caladea
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Parties
@@ -143,7 +146,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.spacing
   params:
     before: 0
@@ -151,12 +154,13 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      font: Carlito
+      fontFamily: Carlito
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: list.define
   params:
     levels:
@@ -225,16 +229,17 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
 - command: format.set
   params:
     props:
-      font: Caladea
+      fontFamily: Caladea
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Background
@@ -242,7 +247,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.spacing
   params:
     before: 0
@@ -250,12 +255,13 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      font: Carlito
+      fontFamily: Carlito
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: list.define
   params:
     levels:
@@ -294,16 +300,17 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
 - command: format.set
   params:
     props:
-      font: Caladea
+      fontFamily: Caladea
       bold: true
-      size: 11
+      fontSize: 11
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Agreed terms
@@ -311,7 +318,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
 - command: paragraph.spacing
   params:
     before: 0
@@ -319,12 +326,13 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      font: Carlito
+      fontFamily: Carlito
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: list.define
   params:
     levels:
@@ -333,7 +341,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
         alignedAt: 0
         indentAt: 26
         bold: true
-        color: 23395B
+        color:
+          rgb: "#23395B"
       - format: decimal
         text: "%1.%2"
         alignedAt: 0
@@ -345,7 +354,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -356,7 +365,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Confidential Information
@@ -365,7 +375,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -373,11 +384,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -436,7 +448,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -447,7 +459,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Obligations of the Recipient
@@ -456,7 +469,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -464,11 +478,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -491,7 +506,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -502,7 +517,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Required disclosure
@@ -511,7 +527,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -519,11 +536,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -542,7 +560,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -553,7 +571,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Return and destruction
@@ -562,7 +581,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -570,11 +590,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -593,7 +614,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -604,7 +625,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: Term
@@ -613,7 +635,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -621,11 +644,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -644,7 +668,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
       contextualSpacing: false
 - command: paragraph.spacing
   params:
@@ -655,7 +679,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: General
@@ -664,7 +689,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.newParagraph
 - command: select.paragraph
 - command: format.bold
@@ -672,11 +698,12 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.set
   params:
     props:
-      keepNext: false
+      keepWithNext: false
       contextualSpacing: false
 - command: paragraph.listLevel
   params:
@@ -695,7 +722,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: text.newParagraph
 - command: list.get
   params:
-    num: $clauses.num
+    list: $clauses.list
   as: list
 - command: paragraph.numbering
   params:
@@ -707,7 +734,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: paragraph.set
   params:
     props:
-      keepNext: true
+      keepWithNext: true
 - command: text.insert
   params:
     text: Signed by the authorised representatives of the parties on the date above.
@@ -715,7 +742,7 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: table.insert
   params:
     rows: 5
-    cols: 2
+    columns: 2
   as: sig
 - command: table.selectTable
 - command: table.borders
@@ -737,7 +764,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: true
 - command: format.color
   params:
-    color: 23395B
+    color:
+      rgb: "#23395B"
 - command: text.insert
   params:
     text: For Fernhollow Robotics Ltd
@@ -750,7 +778,8 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     value: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: paragraph.spacing
   params:
@@ -774,13 +803,15 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     after: 0
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: text.insert
   params:
     text: "Name   "
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Ines Valcourt
@@ -791,13 +822,15 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     after: 0
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: text.insert
   params:
     text: "Name   "
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Rahul Menon-Ash
@@ -808,13 +841,15 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     after: 0
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: text.insert
   params:
     text: "Title   "
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Chief Operating Officer
@@ -825,13 +860,15 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
     after: 0
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: text.insert
   params:
     text: "Title   "
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Data Steward
@@ -869,19 +906,20 @@ the footer carries a confidentiality line with a PAGE field at a right tab.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 8.5
+      fontFamily: Carlito
+      fontSize: 8.5
       bold: false
       italic: false
 - command: format.color
   params:
-    color: 5B6575
+    color:
+      rgb: "#5B6575"
 - command: text.insert
   params:
     text: "Mutual NDA · Fernhollow / Brightwater · Confidential\tPage "
 - command: field.insert
   params:
-    instr: PAGE
+    code: PAGE
     result: "1"
 - command: header.close
 ```

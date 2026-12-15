@@ -20,28 +20,28 @@ fonts:
 steps:
   - { command: spelling.proofing, as: proofing }
   - { command: theme.fonts, params: { heading: Caladea, body: Caladea } }
-  - { command: style.set, params: { style: Normal, chr: { size: 12 }, para: { align: justify, spaceBefore: 0, spaceAfter: 8, lineSpacing: { rule: multiple, value: 1.5 } } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 20, bold: true, color: { Rgb: [26, 43, 74] } }, para: { align: left, spaceBefore: 0, spaceAfter: 18, pageBreakBefore: true, lineSpacing: { rule: multiple, value: 1.0 } } } }
-  - { command: style.set, params: { style: Heading 2, chr: { size: 14, bold: true, color: { Rgb: [26, 43, 74] } }, para: { align: left, spaceBefore: 14, spaceAfter: 6 } } }
-  - { command: style.set, params: { style: TOC Heading, chr: { size: 20, bold: true, color: { Rgb: [26, 43, 74] } }, para: { spaceBefore: 0, spaceAfter: 24, pageBreakBefore: false } } }
-  - { command: style.set, params: { style: TOC 1, chr: { bold: true, size: 12 }, para: { spaceBefore: 10, spaceAfter: 2, lineSpacing: { rule: multiple, value: 1.0 } } } }
-  - { command: style.set, params: { style: TOC 2, chr: { size: 12 }, para: { indentLeft: 22, spaceAfter: 2, lineSpacing: { rule: multiple, value: 1.0 } } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 12 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 8, lineSpacing: 1.5 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 20, bold: true, color: { rgb: "#1A2B4A" } }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 18, pageBreakBefore: true, lineSpacing: 1 } } }
+  - { command: style.set, params: { style: Heading 2, marks: { fontSize: 14, bold: true, color: { rgb: "#1A2B4A" } }, paragraph: { align: left, spaceBefore: 14, spaceAfter: 6 } } }
+  - { command: style.set, params: { style: TOC Heading, marks: { fontSize: 20, bold: true, color: { rgb: "#1A2B4A" } }, paragraph: { spaceBefore: 0, spaceAfter: 24, pageBreakBefore: false } } }
+  - { command: style.set, params: { style: TOC 1, marks: { bold: true, fontSize: 12 }, paragraph: { spaceBefore: 10, spaceAfter: 2, lineSpacing: 1 } } }
+  - { command: style.set, params: { style: TOC 2, marks: { fontSize: 12 }, paragraph: { indentLeft: 22, spaceAfter: 2, lineSpacing: 1 } } }
   - { command: style.add, params: { name: Title Page, basedOn: Normal } }
-  - { command: style.set, params: { style: Title Page, chr: { size: 13 }, para: { align: center, spaceAfter: 2, lineSpacing: { rule: multiple, value: 1.15 } } } }
+  - { command: style.set, params: { style: Title Page, marks: { fontSize: 13 }, paragraph: { align: center, spaceAfter: 2, lineSpacing: 1.15 } } }
   - { command: style.add, params: { name: Institution, basedOn: Title Page } }
-  - { command: style.set, params: { style: Institution, chr: { smallCaps: true, spacing: 0.6 } } }
+  - { command: style.set, params: { style: Institution, marks: { caps: small, spacing: 0.6 } } }
   - { command: style.add, params: { name: Thesis Title, basedOn: Title Page } }
-  - { command: style.set, params: { style: Thesis Title, chr: { size: 26, bold: true, color: { Rgb: [26, 43, 74] } }, para: { spaceBefore: 150, spaceAfter: 16 } } }
+  - { command: style.set, params: { style: Thesis Title, marks: { fontSize: 26, bold: true, color: { rgb: "#1A2B4A" } }, paragraph: { spaceBefore: 150, spaceAfter: 16 } } }
   - { command: style.add, params: { name: Thesis Subtitle, basedOn: Title Page } }
-  - { command: style.set, params: { style: Thesis Subtitle, chr: { size: 15, italic: true } } }
+  - { command: style.set, params: { style: Thesis Subtitle, marks: { fontSize: 15, italic: true } } }
   - { command: style.add, params: { name: Title Page Gap, basedOn: Title Page } }
-  - { command: style.set, params: { style: Title Page Gap, para: { spaceBefore: 90 } } }
+  - { command: style.set, params: { style: Title Page Gap, paragraph: { spaceBefore: 90 } } }
   - { command: style.add, params: { name: Thesis Author, basedOn: Title Page Gap } }
-  - { command: style.set, params: { style: Thesis Author, chr: { bold: true, size: 14 }, para: { spaceBefore: 150 } } }
+  - { command: style.set, params: { style: Thesis Author, marks: { bold: true, fontSize: 14 }, paragraph: { spaceBefore: 150 } } }
   - { command: style.add, params: { name: Front Heading, basedOn: Normal } }
-  - { command: style.set, params: { style: Front Heading, chr: { size: 20, bold: true, color: { Rgb: [26, 43, 74] } }, para: { align: left, spaceAfter: 24, lineSpacing: { rule: multiple, value: 1.0 } } } }
+  - { command: style.set, params: { style: Front Heading, marks: { fontSize: 20, bold: true, color: { rgb: "#1A2B4A" } }, paragraph: { align: left, spaceAfter: 24, lineSpacing: 1 } } }
   # Section 1: the title page, no footer
-  - { command: page.pageSetup, params: { section: { marginTop: 72, marginBottom: 72, marginLeft: 90, marginRight: 72 } }, as: centred }
+  - { command: page.pageSetup, params: { section: { margins: { top: 72, bottom: 72, left: 90, right: 72 } } }, as: centred }
   - { command: paragraph.style, params: { style: Institution } }
   - { command: text.insert, params: { text: "Westharbour Institute of Technology" } }
   - { command: text.newParagraph }
@@ -70,7 +70,7 @@ steps:
   - { command: text.insert, params: { text: "November 2026" } }
   # Section 2: front matter, numbered i, ii, iii
   - { command: page.break, params: { kind: nextPage } }
-  - { command: page.pageSetup, params: { section: { valign: top, start: nextPage, marginTop: 72, marginBottom: 72, marginLeft: 90, marginRight: 72 } }, as: frontTop }
+  - { command: page.pageSetup, params: { section: { verticalAlign: top, start: nextPage, margins: { top: 72, bottom: 72, left: 90, right: 72 } } }, as: frontTop }
   - { command: page.pageNumberFormat, params: { format: lowerRoman, start: 1 }, as: roman }
   - { command: footer.insert, params: { preset: pageNumber }, as: footer }
   - { command: header.close }
@@ -190,12 +190,12 @@ expected:
       pages: { count: 10 }
   - actual: results
     values:
-      roman.pageNumFormat: lowerRoman
-      roman.pageNumStart: 1
-      arabic.pageNumFormat: decimal
-      arabic.pageNumStart: 1
-      centred.marginLeft: 90
-      frontTop.valign: top
+      roman.pageNumberFormat: lowerRoman
+      roman.pageNumberStart: 1
+      arabic.pageNumberFormat: decimal
+      arabic.pageNumberStart: 1
+      centred.margins.left: 90
+      frontTop.verticalAlign: top
 diagnostics: []
 thumbnail: { area: $inspect.pages.2.area }
 since: "2026-11-09"

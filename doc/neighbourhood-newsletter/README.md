@@ -12,7 +12,7 @@ A one-page community newsletter — a shaded masthead over three columns, a drop
 | Document | [neighbourhood-newsletter.docx](neighbourhood-newsletter.docx) (11 KB) |
 | Contents | 1 page; 556 words |
 | Features | `doc.layout.page-setup`, `doc.format.paragraph`, `doc.drawing.objects`, `doc.layout.float-position`, `doc.styles.manage` |
-| Built by | `kition-doc`: 121 commands in 85 ms |
+| Built by | `kition-doc`: 121 commands in 390 ms |
 
 ## About
 
@@ -55,65 +55,52 @@ place.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 9.5
-    para:
+    marks:
+      fontSize: 9.5
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 5
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 40
+    marks:
+      fontSize: 40
       color:
-        Rgb:
-          - 31
-          - 58
-          - 52
-    para:
+        rgb: "#1F3A34"
+    paragraph:
       align: center
       spaceBefore: 0
       spaceAfter: 0
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 17
+    marks:
+      fontSize: 17
       bold: true
       color:
-        Rgb:
-          - 31
-          - 58
-          - 52
-    para:
+        rgb: "#1F3A34"
+    paragraph:
       align: left
       spaceBefore: 4
       spaceAfter: 4
-      keepNext: true
-      suppressHyphens: true
-      lineSpacing:
-        rule: multiple
-        value: 1
+      keepWithNext: true
+      hyphenate: false
+      lineSpacing: 1
 - command: style.set
   params:
     style: Heading 2
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       bold: true
       color:
-        Rgb:
-          - 178
-          - 84
-          - 40
-    para:
+        rgb: "#B25428"
+    paragraph:
       align: left
       spaceBefore: 8
       spaceAfter: 3
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Kicker
@@ -121,20 +108,17 @@ place.
 - command: style.set
   params:
     style: Kicker
-    chr:
-      size: 7.5
+    marks:
+      fontSize: 7.5
       bold: true
-      caps: true
+      caps: all
       spacing: 1
       color:
-        Rgb:
-          - 178
-          - 84
-          - 40
-    para:
+        rgb: "#B25428"
+    paragraph:
       align: left
       spaceAfter: 2
-      keepNext: true
+      keepWithNext: true
 - command: style.add
   params:
     name: Masthead Bar
@@ -142,16 +126,13 @@ place.
 - command: style.set
   params:
     style: Masthead Bar
-    chr:
-      size: 8.5
+    marks:
+      fontSize: 8.5
       bold: true
       color:
-        Rgb:
-          - 255
-          - 255
-          - 255
+        rgb: "#FFFFFF"
       spacing: 0.5
-    para:
+    paragraph:
       align: left
       spaceBefore: 4
       spaceAfter: 14
@@ -162,7 +143,7 @@ place.
 - command: style.set
   params:
     style: Tagline
-    para:
+    paragraph:
       align: center
 - command: paragraph.style
   params:
@@ -183,7 +164,8 @@ place.
     style: Masthead Bar
 - command: paragraph.shading
   params:
-    color: 1F3A34
+    color:
+      rgb: "#1F3A34"
 - command: paragraph.tabs
   params:
     tabs:
@@ -359,14 +341,16 @@ place.
 - command: format.alignLeft
 - command: paragraph.shading
   params:
-    color: EEF2EF
+    color:
+      rgb: "#EEF2EF"
 - command: paragraph.borders
   params:
     sides:
       left:
         style: single
         width: 3
-        color: 1F3A34
+        color:
+          rgb: "#1F3A34"
 - command: text.insert
   params:
     text: "Found: a child's red mitten on the green. Now waiting on the post office windowsill."
@@ -388,35 +372,39 @@ place.
     frame:
       x: 402
       y: 290
-      w: 166
-      h: 116
+      width: 166
+      height: 116
     placement:
-      page: 0
+      page: page:1
       wrap: topAndBottom
-    fill: "#F4E9DF"
+    fill:
+      color:
+        rgb: "#F4E9DF"
     stroke:
       none: true
-    paragraphs:
-      - align: center
-        runs:
-          - text: “It finally feels like a garden you can lock, and a place you want to stay.”
-            italic: true
-            size: 13
-            font: Lora
-            color: "#1F3A34"
-      - align: center
-        runs:
-          - text: — Ruth, plot holder since 2009
-            size: 8
-            font: Inter
-            color: "#B25428"
-    body:
-      anchor: middle
+    text:
+      paragraphs:
+        - align: center
+          runs:
+            - text: “It finally feels like a garden you can lock, and a place you want to stay.”
+              italic: true
+              fontSize: 13
+              fontFamily: Lora
+              color:
+                rgb: "#1F3A34"
+        - align: center
+          runs:
+            - text: — Ruth, plot holder since 2009
+              fontSize: 8
+              fontFamily: Inter
+              color:
+                rgb: "#B25428"
+      verticalAlign: center
       insets:
-        - 10
-        - 8
-        - 10
-        - 8
+        left: 10
+        top: 8
+        right: 10
+        bottom: 8
   as: quote
 - command: header.close
 - command: select.text

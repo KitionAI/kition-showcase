@@ -12,7 +12,7 @@ A centred invitation letter inside a double page border, with a drop cap, an eve
 | Document | [event-invitation-letter.docx](event-invitation-letter.docx) (8 KB) |
 | Contents | 1 page; 217 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.design.page`, `doc.insert.objects`, `doc.layout.page-setup` |
-| Built by | `kition-doc`: 98 commands in 35 ms |
+| Built by | `kition-doc`: 98 commands in 105 ms |
 
 ## About
 
@@ -43,18 +43,13 @@ dot leader, so the times line up however long each item is.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
+    marks:
+      fontSize: 10.5
       color:
-        Rgb:
-          - 43
-          - 38
-          - 33
-    para:
+        rgb: "#2B2621"
+    paragraph:
       spaceAfter: 6
-      lineSpacing:
-        rule: multiple
-        value: 1.2
+      lineSpacing: 1.2
 - command: page.margins
   params:
     top: 80
@@ -66,7 +61,8 @@ dot leader, so the times line up however long each item is.
     kind: box
     style: double
     width: 3
-    color: A88B4A
+    color:
+      rgb: "#A88B4A"
 - command: format.alignCenter
 - command: paragraph.spacing
   params:
@@ -78,12 +74,13 @@ dot leader, so the times line up however long each item is.
 - command: format.set
   params:
     props:
-      smallCaps: true
-      size: 11
+      caps: small
+      fontSize: 11
       spacing: 2
 - command: format.color
   params:
-    color: 8A6D2F
+    color:
+      rgb: "#8A6D2F"
 - command: caret.docEnd
 - command: text.newParagraph
 - command: paragraph.spacing
@@ -100,7 +97,7 @@ dot leader, so the times line up however long each item is.
   params:
     props:
       italic: true
-      size: 12
+      fontSize: 12
 - command: caret.docEnd
 - command: text.newParagraph
 - command: style.inspectorClear
@@ -119,11 +116,12 @@ dot leader, so the times line up however long each item is.
 - command: format.set
   params:
     props:
-      size: 26
+      fontSize: 26
       bold: true
 - command: format.color
   params:
-    color: 1F2F4A
+    color:
+      rgb: "#1F2F4A"
 - command: caret.docEnd
 - command: text.newParagraph
 - command: style.inspectorClear
@@ -143,7 +141,7 @@ dot leader, so the times line up however long each item is.
   params:
     props:
       italic: true
-      size: 12
+      fontSize: 12
 - command: caret.docEnd
 - command: text.newParagraph
 - command: style.inspectorClear
@@ -177,12 +175,14 @@ dot leader, so the times line up however long each item is.
     right: 170
 - command: paragraph.lineSpacing
   params:
-    exactly: 6
+    value:
+      points: 6
 - command: paragraph.borders
   params:
     kind: bottom
     width: 1.5
-    color: A88B4A
+    color:
+      rgb: "#A88B4A"
 - command: text.newParagraph
 - command: style.inspectorClear
   params:

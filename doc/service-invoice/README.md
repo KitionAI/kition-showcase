@@ -12,7 +12,7 @@ A one-page invoice with a table letterhead, right-aligned billing details, a cus
 | Document | [service-invoice.docx](service-invoice.docx) (10 KB) |
 | Contents | 1 page; 175 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.tables.edit`, `doc.headers.footers` |
-| Built by | `kition-doc`: 239 commands in 76 ms |
+| Built by | `kition-doc`: 239 commands in 476 ms |
 
 ## About
 
@@ -28,8 +28,7 @@ the total are typed. The company registration line sits in the footer.
 - `inspect.words`: `{"min":160,"max":195}`
 - `results.subtotal.result`: `"840.75"`
 - `results.style.id`: `"InvoiceLines"`
-- `results.itemsTable`: `{"style":"InvoiceLines","cellMargins":[6,6,6,6]}`
-- `results.itemsTable.look`: `{"headerRow":true,"bandedRows":true,"totalRow":true}`
+- `results.itemsTable`: `{"style":"InvoiceLines","cellInsets":{"top":6,"left":6,"bottom":6,"right":6},"headerRow":true,"bandedRows":true,"totalRow":true}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -46,13 +45,11 @@ the total are typed. The company registration line sits in the footer.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 1.1
+      lineSpacing: 1.1
 - command: page.margins
   params:
     top: 60
@@ -62,7 +59,7 @@ the total are typed. The company registration line sits in the footer.
 - command: table.insert
   params:
     rows: 1
-    cols: 2
+    columns: 2
   as: head
 - command: table.borders
   params:
@@ -70,11 +67,12 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      font: Bricolage Grotesque
-      size: 20
+      fontFamily: Bricolage Grotesque
+      fontSize: 20
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: text.insert
   params:
     text: Lumen & Lathe
@@ -82,11 +80,12 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 9.5
+      fontFamily: Carlito
+      fontSize: 9.5
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: Furniture restoration and joinery
@@ -103,20 +102,21 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      font: Bricolage Grotesque
-      size: 30
+      fontFamily: Bricolage Grotesque
+      fontSize: 30
 - command: format.color
   params:
-    color: C8553D
+    color:
+      rgb: "#C8553D"
 - command: format.spacing
   params:
-    points: 2
+    spacing: 2
 - command: text.insert
   params:
     text: INVOICE
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: caret.docEnd
 - command: paragraph.spacing
   params:
@@ -126,12 +126,13 @@ the total are typed. The company registration line sits in the footer.
   params:
     kind: bottom
     width: 1.5
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 4
+      fontFamily: Carlito
+      fontSize: 4
 - command: text.newParagraph
 - command: paragraph.borders
   params:
@@ -139,10 +140,11 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 14
@@ -150,7 +152,7 @@ the total are typed. The company registration line sits in the footer.
 - command: table.insert
   params:
     rows: 1
-    cols: 2
+    columns: 2
   as: meta
 - command: table.borders
   params:
@@ -158,14 +160,15 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      size: 8.5
+      fontSize: 8.5
       bold: true
 - command: format.color
   params:
-    color: C8553D
+    color:
+      rgb: "#C8553D"
 - command: format.spacing
   params:
-    points: 1
+    spacing: 1
 - command: text.insert
   params:
     text: BILL TO
@@ -173,14 +176,15 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      size: 10.5
+      fontSize: 10.5
       bold: true
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: text.insert
   params:
     text: The Old Granary Guest House
@@ -191,7 +195,8 @@ the total are typed. The company registration line sits in the footer.
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: "Attn: Priya Calloway"
@@ -207,13 +212,15 @@ the total are typed. The company registration line sits in the footer.
 - command: format.alignRight
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Invoice no.   "
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.bold
   params:
     value: true
@@ -226,13 +233,15 @@ the total are typed. The company registration line sits in the footer.
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Issue date   "
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.bold
   params:
     value: true
@@ -245,13 +254,15 @@ the total are typed. The company registration line sits in the footer.
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Due date   "
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.bold
   params:
     value: true
@@ -264,13 +275,15 @@ the total are typed. The company registration line sits in the footer.
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Order ref.   "
 - command: format.color
   params:
-    color: 2B2D42
+    color:
+      rgb: "#2B2D42"
 - command: format.bold
   params:
     value: true
@@ -283,22 +296,23 @@ the total are typed. The company registration line sits in the footer.
 - command: caret.docEnd
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: paragraph.spacing
   params:
     before: 0
     after: 10
 - command: format.fontSize
   params:
-    size: 6
+    fontSize: 6
 - command: text.newParagraph
 - command: format.fontSize
   params:
-    size: 10.5
+    fontSize: 10.5
 - command: table.insert
   params:
     rows: 9
-    cols: 4
+    columns: 4
   as: items
 - command: table.newStyle
   params:
@@ -306,14 +320,18 @@ the total are typed. The company registration line sits in the footer.
     wholeTable:
       borders: false
     headerRow:
-      fill: 2B2D42
-      color: FFFFFF
+      fill:
+        rgb: "#2B2D42"
+      color:
+        rgb: "#FFFFFF"
       bold: true
-      size: 9.5
+      fontSize: 9.5
     bandedRows:
-      fill: F4F4F7
+      fill:
+        rgb: "#F4F4F7"
     lastRow:
-      fill: F3E3DF
+      fill:
+        rgb: "#F3E3DF"
       bold: true
     apply: true
   as: style
@@ -345,10 +363,11 @@ the total are typed. The company registration line sits in the footer.
   params:
     props:
       bold: true
-      size: 9.5
+      fontSize: 9.5
 - command: format.color
   params:
-    color: FFFFFF
+    color:
+      rgb: "#FFFFFF"
 - command: text.insert
   params:
     text: Description
@@ -371,10 +390,11 @@ the total are typed. The company registration line sits in the footer.
   params:
     props:
       bold: false
-      size: 10.5
+      fontSize: 10.5
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.tab
 - command: text.insert
   params:
@@ -510,7 +530,7 @@ the total are typed. The company registration line sits in the footer.
 - command: text.insert
   params:
     text: 1,008.90
-- command: table.cellMargins
+- command: table.cellInsets
   params:
     top: 6
     bottom: 6
@@ -526,14 +546,15 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      size: 8.5
+      fontSize: 8.5
       bold: true
 - command: format.color
   params:
-    color: C8553D
+    color:
+      rgb: "#C8553D"
 - command: format.spacing
   params:
-    points: 1
+    spacing: 1
 - command: text.insert
   params:
     text: PAYMENT
@@ -541,14 +562,15 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      size: 10
+      fontSize: 10
       bold: false
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: format.spacing
   params:
-    points: 0
+    spacing: 0
 - command: paragraph.spacing
   params:
     before: 0
@@ -563,39 +585,45 @@ the total are typed. The company registration line sits in the footer.
       - pos: 90
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Account name\t"
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: Lumen & Lathe Ltd
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Sort code\t"
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 00-00-00
 - command: text.newParagraph
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: "Account no.\t"
 - command: format.color
   params:
-    color: auto
+    color:
+      auto: true
 - command: text.insert
   params:
     text: 0000 4418
@@ -613,7 +641,8 @@ the total are typed. The company registration line sits in the footer.
     value: true
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: Thank you — it was a pleasure to bring the Granary's dining room back to life.
@@ -628,13 +657,14 @@ the total are typed. The company registration line sits in the footer.
 - command: format.set
   params:
     props:
-      font: Carlito
-      size: 8.5
+      fontFamily: Carlito
+      fontSize: 8.5
       bold: false
       italic: false
 - command: format.color
   params:
-    color: 6C7080
+    color:
+      rgb: "#6C7080"
 - command: text.insert
   params:
     text: Lumen & Lathe Ltd · Registered in England and Wales No. 0000 9917 · VAT No. GB 000 4471 82

@@ -13,7 +13,7 @@
   "document": {
     "name": "site-inspection-checklist.docx",
     "bytes": 11191,
-    "sha256": "5ab2d65b980f0e59760ae9fc5ec5e31d2370c360452c36b12f2e0ebfbe6defcf"
+    "sha256": "988bfea0903d73495fb01df30bce6dd6fc6caa4878b19790bf9249824ff01440"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 180
+  "built_ms": 1312
 }

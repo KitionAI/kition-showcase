@@ -12,8 +12,8 @@
   "commands": 71,
   "document": {
     "name": "formal-business-letter.docx",
-    "bytes": 8837,
-    "sha256": "74eaac50ca09d6423a098fc899706afd342ecf72896ab010b96564568ba11e2c"
+    "bytes": 9960,
+    "sha256": "c397778b4237a3f52f4b3ccf30715167b4b4e837eabee962df9966bf5a6554cf"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 32
+  "built_ms": 75
 }

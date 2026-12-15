@@ -18,21 +18,21 @@ fonts:
   - carlito/Carlito-Italic.ttf
 steps:
   - { command: spelling.proofing, as: proofing }
-  - { command: page.size, params: { name: A4 } }
+  - { command: page.size, params: { name: a4 } }
   - { command: page.margins, params: { top: 72, bottom: 64, left: 72, right: 72 } }
   - { command: theme.fonts, params: { heading: Carlito, body: Carlito } }
-  - { command: style.set, params: { style: Normal, chr: { size: 11 }, para: { align: left, spaceBefore: 0, spaceAfter: 4, lineSpacing: { rule: multiple, value: 1.2 } } } }
-  - { command: style.set, params: { style: Title, chr: { size: 22, bold: true, spacing: 0, color: { Rgb: [30, 30, 30] } }, para: { align: center, spaceBefore: 6, spaceAfter: 4 } } }
-  - { command: style.set, params: { style: Subtitle, chr: { size: 10, color: { Rgb: [110, 110, 110] } }, para: { align: center, spaceAfter: 14 } } }
-  - { command: style.set, params: { style: Heading 1, chr: { size: 13, bold: true, color: { Rgb: [20, 70, 120] } }, para: { align: left, spaceBefore: 12, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { align: left, spaceBefore: 0, spaceAfter: 4, lineSpacing: 1.2 } } }
+  - { command: style.set, params: { style: Title, marks: { fontSize: 22, bold: true, spacing: 0, color: { rgb: "#1E1E1E" } }, paragraph: { align: center, spaceBefore: 6, spaceAfter: 4 } } }
+  - { command: style.set, params: { style: Subtitle, marks: { fontSize: 10, color: { rgb: "#6E6E6E" } }, paragraph: { align: center, spaceAfter: 14 } } }
+  - { command: style.set, params: { style: Heading 1, marks: { fontSize: 13, bold: true, color: { rgb: "#144678" } }, paragraph: { align: left, spaceBefore: 12, spaceAfter: 4 } } }
   - { command: style.add, params: { name: Numbered Point, basedOn: Normal } }
-  - { command: style.set, params: { style: Numbered Point, para: { indentLeft: 18, indentFirst: -18, tabs: [ { pos: 18, align: left } ] } } }
+  - { command: style.set, params: { style: Numbered Point, paragraph: { indentLeft: 18, indentFirst: -18, tabs: [{ pos: 18, align: left }] } } }
   - { command: style.add, params: { name: Table Text, basedOn: Normal } }
-  - { command: style.set, params: { style: Table Text, chr: { size: 10.5 }, para: { spaceAfter: 0, lineSpacing: { rule: multiple, value: 1.0 } } } }
+  - { command: style.set, params: { style: Table Text, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 0, lineSpacing: 1 } } }
   # Running header
   - { command: header.insert, params: { text: "Tidewater Systems · Platform Engineering" }, as: header }
   - { command: format.alignRight }
-  - { command: paragraph.borders, params: { kind: bottom, width: 0.5, color: "999999" } }
+  - { command: paragraph.borders, params: { kind: bottom, width: 0.5, color: { rgb: "#999999" } } }
   - { command: header.close }
   - { command: paragraph.style, params: { style: Title } }
   - { command: text.insert, params: { text: "Post-Incident Review: Payments API Outage" } }
@@ -41,11 +41,11 @@ steps:
   - { command: text.insert, params: { text: "Record PIR-2026-11-04 · Blameless review" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Table Text } }
-  - { command: table.insert, params: { rows: 3, cols: 4 }, as: details }
+  - { command: table.insert, params: { rows: 3, columns: 4 }, as: details }
   - { command: table.columnWidth, params: { width: 72 } }
   - { command: text.insert, params: { text: "Date" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: table.columnWidth, params: { width: 160 } }
@@ -54,7 +54,7 @@ steps:
   - { command: table.columnWidth, params: { width: 72 } }
   - { command: text.insert, params: { text: "Location" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: table.columnWidth, params: { width: 147 } }
@@ -62,35 +62,35 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "Facilitator" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Lena Ortiz (Engineering Manager)" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Recorder" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Sam Okafor" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Attendees" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Priya Raman, Tom Becker, Ana Silva, Jonah Price, Mei Lindqvist, Sam Okafor" } }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Absent" } }
   - { command: table.selectCell }
-  - { command: table.shading, params: { color: "E8EEF5" } }
+  - { command: table.shading, params: { color: { rgb: "#E8EEF5" } } }
   - { command: select.collapse }
   - { command: text.tab }
   - { command: text.insert, params: { text: "Ruth Adeyemi (on leave)" } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: all, width: 0.5, color: "9AA9BC" } }
+  - { command: table.borders, params: { kind: all, width: 0.5, color: { rgb: "#9AA9BC" } } }
   - { command: paragraph.style, params: { style: Table Text } }
-  - { command: table.cellAlign, params: { value: centerLeft } }
+  - { command: table.cellAlign, params: { value: left } }
   - { command: table.rowHeight, params: { height: 20, rule: atLeast } }
   - { command: caret.docEnd }
   - { command: paragraph.heading1 }
@@ -115,10 +115,10 @@ steps:
   - { command: text.insert, params: { text: "3. Action items" } }
   - { command: text.newParagraph }
   - { command: paragraph.style, params: { style: Table Text } }
-  - { command: table.insert, params: { rows: 5, cols: 4 }, as: actions }
+  - { command: table.insert, params: { rows: 5, columns: 4 }, as: actions }
   - { command: table.selectRow }
-  - { command: table.shading, params: { color: "1F4E79" } }
-  - { command: format.color, params: { color: "FFFFFF" } }
+  - { command: table.shading, params: { color: { rgb: "#1F4E79" } } }
+  - { command: format.color, params: { color: { rgb: "#FFFFFF" } } }
   - { command: format.bold, params: { value: true } }
   - { command: select.collapse }
   - { command: table.columnWidth, params: { width: 32 } }
@@ -165,9 +165,9 @@ steps:
   - { command: text.tab }
   - { command: text.insert, params: { text: "4 December" } }
   - { command: table.selectTable }
-  - { command: table.borders, params: { kind: all, width: 0.5, color: "9AA9BC" } }
+  - { command: table.borders, params: { kind: all, width: 0.5, color: { rgb: "#9AA9BC" } } }
   - { command: paragraph.style, params: { style: Table Text } }
-  - { command: table.cellAlign, params: { value: centerLeft } }
+  - { command: table.cellAlign, params: { value: left } }
   - { command: table.rowHeight, params: { height: 20, rule: atLeast } }
   - { command: caret.docEnd }
   - { command: paragraph.normal }

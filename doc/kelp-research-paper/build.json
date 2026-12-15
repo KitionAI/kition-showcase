@@ -13,7 +13,7 @@
   "document": {
     "name": "kelp-research-paper.docx",
     "bytes": 12323,
-    "sha256": "376cf8bac94925fd430ba6141f0ee5e8025591c0b02f11fa7555252a3c325a8c"
+    "sha256": "a325e3ea60426aa04bf432bb8a6e47fe4bfd7ada152768e55d3df4ce87b850b6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 83
+  "built_ms": 263
 }

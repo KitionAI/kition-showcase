@@ -9,10 +9,10 @@ A news release with an embargo line, headline and standfirst, a dateline, a pull
 
 | | |
 |---|---|
-| Document | [press-release.docx](press-release.docx) (9 KB) |
+| Document | [press-release.docx](press-release.docx) (10 KB) |
 | Contents | 1 page; 373 words |
 | Features | `doc.text.typing`, `doc.format.character`, `doc.format.paragraph`, `doc.lists.bullets-numbering`, `doc.styles.manage` |
-| Built by | `kition-doc`: 88 commands in 51 ms |
+| Built by | `kition-doc`: 88 commands in 205 ms |
 
 ## About
 
@@ -47,64 +47,49 @@ mark and a boxed notes-to-editors section.
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10.5
-    para:
+    marks:
+      fontSize: 10.5
+    paragraph:
       spaceAfter: 9
-      lineSpacing:
-        rule: multiple
-        value: 1.3
+      lineSpacing: 1.3
 - command: style.set
   params:
     style: Title
-    chr:
-      font: Tinos
-      size: 26
+    marks:
+      fontFamily: Tinos
+      fontSize: 26
       bold: true
       spacing: 0
       color:
-        Rgb:
-          - 20
-          - 33
-          - 61
-    para:
+        rgb: "#14213D"
+    paragraph:
       spaceBefore: 18
       spaceAfter: 8
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.set
   params:
     style: Subtitle
-    chr:
-      font: Tinos
-      size: 13
+    marks:
+      fontFamily: Tinos
+      fontSize: 13
       italic: true
       spacing: 0
       color:
-        Rgb:
-          - 84
-          - 92
-          - 107
-    para:
+        rgb: "#545C6B"
+    paragraph:
       spaceAfter: 18
-      lineSpacing:
-        rule: multiple
-        value: 1.15
+      lineSpacing: 1.15
 - command: style.set
   params:
     style: Heading 3
-    chr:
-      font: Arimo
-      size: 9
+    marks:
+      fontFamily: Arimo
+      fontSize: 9
       bold: true
       spacing: 1
       color:
-        Rgb:
-          - 192
-          - 86
-          - 33
-    para:
+        rgb: "#C05621"
+    paragraph:
       spaceBefore: 6
       spaceAfter: 4
 - command: page.margins
@@ -124,11 +109,13 @@ mark and a boxed notes-to-editors section.
       top:
         style: thick
         width: 3
-        color: 14213D
+        color:
+          rgb: "#14213D"
       bottom:
         style: single
         width: 0.75
-        color: 14213D
+        color:
+          rgb: "#14213D"
 - command: paragraph.spacing
   params:
     after: 0
@@ -143,10 +130,11 @@ mark and a boxed notes-to-editors section.
     value: true
 - command: format.spacing
   params:
-    points: 1
+    spacing: 1
 - command: format.color
   params:
-    color: C05621
+    color:
+      rgb: "#C05621"
 - command: caret.docEnd
 - command: text.newParagraph
 - command: style.inspectorClear
@@ -191,7 +179,8 @@ mark and a boxed notes-to-editors section.
       left:
         style: thick
         width: 4
-        color: C05621
+        color:
+          rgb: "#C05621"
 - command: paragraph.spacing
   params:
     before: 4
@@ -207,7 +196,7 @@ mark and a boxed notes-to-editors section.
     props:
       italic: false
       bold: true
-      size: 9
+      fontSize: 9
 - command: caret.docEnd
 - command: text.newParagraph
 - command: style.inspectorClear
@@ -288,7 +277,8 @@ mark and a boxed notes-to-editors section.
 - command: paragraph.normal
 - command: paragraph.shading
   params:
-    color: F3F0EA
+    color:
+      rgb: "#F3F0EA"
 - command: paragraph.spacing
   params:
     after: 0
@@ -297,7 +287,7 @@ mark and a boxed notes-to-editors section.
     value: 1.2
 - command: format.fontSize
   params:
-    size: 9
+    fontSize: 9
 - command: text.insert
   params:
     text: About Tidewater Ferries. Tidewater Ferries is a passenger cooperative owned by 6,400 island residents and businesses. It has run the Sound crossing since 1987 and carries around 900,000 passengers a year.

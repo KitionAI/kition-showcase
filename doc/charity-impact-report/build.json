@@ -13,7 +13,7 @@
   "document": {
     "name": "charity-impact-report.docx",
     "bytes": 12106,
-    "sha256": "2f0b9af415dc820a2e766fe9b48b1fc80aa4b838382f3f82ca4b6a135b910b42"
+    "sha256": "8f2d0ade8282586ecddcfb9759a29546751d2e75926a83709e5c5beeffc17a51"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -28,15 +28,20 @@
     {
       "code": "doc.missing-alt-text",
       "fix": {
-        "command": "image.altText"
+        "command": "image.altText",
+        "params": {
+          "ids": [
+            "shape:1"
+          ]
+        }
       },
       "message": "A picture or chart has no alternative text: screen readers cannot describe it.",
       "severity": "info",
       "target": {
-        "page": 1,
-        "path": "body:5"
+        "objectId": "shape:1",
+        "part": "page:1"
       }
     }
   ],
-  "built_ms": 83
+  "built_ms": 173
 }

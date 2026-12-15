@@ -9,10 +9,10 @@ A double-spaced journal submission with continuous line numbers for reviewers, a
 
 | | |
 |---|---|
-| Document | [manuscript-line-numbers.docx](manuscript-line-numbers.docx) (8 KB) |
+| Document | [manuscript-line-numbers.docx](manuscript-line-numbers.docx) (9 KB) |
 | Contents | 2 pages; 318 words |
 | Features | `doc.layout.line-numbers`, `doc.references.citations-index`, `doc.headers.footers`, `doc.styles.manage`, `doc.layout.page-setup` |
-| Built by | `kition-doc`: 52 commands in 27 ms |
+| Built by | `kition-doc`: 52 commands in 56 ms |
 
 ## About
 
@@ -26,7 +26,7 @@ they generate, with hanging indents.
 
 - `inspect.pages`: `{"count":2}`
 - `results.lines.lineNumbers`: `{"restart":"continuous","countBy":1}`
-- `results.style.style`: `"APA"`
+- `results.style.style`: `"apa"`
 - `results.first.tag`: `"Moss19"`
 - `results.sources`: `{"count":3}`
 - diagnostics: none (the kit's check finds nothing wrong)
@@ -49,58 +49,46 @@ they generate, with hanging indents.
   as: lines
 - command: citation.style
   params:
-    style: APA
+    style: apa
   as: style
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 12
-    para:
+    marks:
+      fontSize: 12
+    paragraph:
       align: left
       spaceBefore: 0
       spaceAfter: 0
       indentFirst: 36
-      lineSpacing:
-        rule: multiple
-        value: 2
+      lineSpacing: 2
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 14
+    marks:
+      fontSize: 14
       bold: true
       color:
-        Rgb:
-          - 0
-          - 0
-          - 0
-    para:
+        rgb: "#000000"
+    paragraph:
       align: center
       indentFirst: 0
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 2
+      lineSpacing: 2
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 12
+    marks:
+      fontSize: 12
       bold: true
       color:
-        Rgb:
-          - 0
-          - 0
-          - 0
-    para:
+        rgb: "#000000"
+    paragraph:
       align: center
       indentFirst: 0
       spaceBefore: 0
       spaceAfter: 0
-      lineSpacing:
-        rule: multiple
-        value: 2
+      lineSpacing: 2
 - command: style.add
   params:
     name: Centered Line
@@ -108,7 +96,7 @@ they generate, with hanging indents.
 - command: style.set
   params:
     style: Centered Line
-    para:
+    paragraph:
       align: center
       indentFirst: 0
 - command: header.insert
@@ -117,7 +105,7 @@ they generate, with hanging indents.
   as: header
 - command: format.fontSize
   params:
-    size: 10
+    fontSize: 10
 - command: paragraph.tabs
   params:
     tabs:
@@ -127,7 +115,7 @@ they generate, with hanging indents.
 - command: text.tab
 - command: field.insert
   params:
-    instr: PAGE
+    code: PAGE
     result: "1"
 - command: header.close
 - command: paragraph.style

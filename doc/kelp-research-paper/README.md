@@ -12,7 +12,7 @@ A conference paper with a full-width abstract over a two-column body, a numbered
 | Document | [kelp-research-paper.docx](kelp-research-paper.docx) (12 KB) |
 | Contents | 1 page; 628 words |
 | Features | `doc.layout.page-setup`, `doc.equations.edit`, `doc.references.notes-toc`, `doc.tables.edit`, `doc.lists.bullets-numbering`, `doc.styles.manage` |
-| Built by | `kition-doc`: 135 commands in 83 ms |
+| Built by | `kition-doc`: 135 commands in 263 ms |
 
 ## About
 
@@ -55,65 +55,54 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: style.set
   params:
     style: Normal
-    chr:
-      size: 10
-    para:
+    marks:
+      fontSize: 10
+    paragraph:
       align: justify
       spaceBefore: 0
       spaceAfter: 3
-      lineSpacing:
-        rule: multiple
-        value: 1
+      lineSpacing: 1
 - command: style.set
   params:
     style: Title
-    chr:
-      size: 20
+    marks:
+      fontSize: 20
       bold: true
       color:
-        Rgb:
-          - 0
-          - 0
-          - 0
-    para:
+        rgb: "#000000"
+    paragraph:
       align: center
       spaceAfter: 8
 - command: style.set
   params:
     style: Heading 1
-    chr:
-      size: 10.5
+    marks:
+      fontSize: 10.5
       bold: true
-      smallCaps: true
+      caps: small
       color:
-        Rgb:
-          - 0
-          - 0
-          - 0
-    para:
+        rgb: "#000000"
+    paragraph:
       align: left
       spaceBefore: 9
       spaceAfter: 3
 - command: style.set
   params:
     style: Caption
-    chr:
-      size: 8.5
+    marks:
+      fontSize: 8.5
       italic: false
       color:
-        Rgb:
-          - 40
-          - 40
-          - 40
-    para:
+        rgb: "#282828"
+    paragraph:
       align: center
       spaceBefore: 6
       spaceAfter: 4
 - command: style.set
   params:
     style: Footnote Text
-    chr:
-      size: 8
+    marks:
+      fontSize: 8
 - command: style.add
   params:
     name: Authors
@@ -121,9 +110,9 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: style.set
   params:
     style: Authors
-    chr:
-      size: 11
-    para:
+    marks:
+      fontSize: 11
+    paragraph:
       align: center
       spaceAfter: 2
 - command: style.add
@@ -133,10 +122,10 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: style.set
   params:
     style: Affiliation
-    chr:
-      size: 9.5
+    marks:
+      fontSize: 9.5
       italic: true
-    para:
+    paragraph:
       align: center
       spaceAfter: 12
 - command: style.add
@@ -146,9 +135,9 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: style.set
   params:
     style: Abstract
-    chr:
-      size: 9.5
-    para:
+    marks:
+      fontSize: 9.5
+    paragraph:
       align: justify
       indentLeft: 36
       indentRight: 36
@@ -160,9 +149,9 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: style.set
   params:
     style: Reference
-    chr:
-      size: 8.5
-    para:
+    marks:
+      fontSize: 8.5
+    paragraph:
       align: left
       spaceAfter: 2
 - command: paragraph.style
@@ -287,7 +276,7 @@ address is a real footnote, and the references are a list defined with a "[1]" n
 - command: table.insert
   params:
     rows: 4
-    cols: 3
+    columns: 3
 - command: table.selectTable
 - command: table.borders
   params:
@@ -296,12 +285,14 @@ address is a real footnote, and the references are a list defined with a "[1]" n
   params:
     kind: top
     width: 1
-    color: "000000"
+    color:
+      rgb: "#000000"
 - command: table.borders
   params:
     kind: bottom
     width: 1
-    color: "000000"
+    color:
+      rgb: "#000000"
 - command: select.collapse
 - command: text.insert
   params:
@@ -319,7 +310,8 @@ address is a real footnote, and the references are a list defined with a "[1]" n
   params:
     kind: bottom
     width: 0.5
-    color: "000000"
+    color:
+      rgb: "#000000"
 - command: select.collapse
 - command: caret.down
 - command: text.insert
