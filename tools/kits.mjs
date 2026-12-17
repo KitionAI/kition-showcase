@@ -37,8 +37,8 @@ export const KITS = {
     // The command that moves the frame being rendered, for thumbnails and previews.
     seek: "playhead.set",
     seekParam: "time",
-    // playhead.set takes a time as ticks or {seconds}, not a plain number.
-    seekValue: (seconds) => ({ seconds }),
+    // playhead.set takes a time as ticks only (254016000000 a second), not {seconds}.
+    seekValue: (seconds) => Math.round(seconds * 254016000000),
     // Only the bundled fonts and the sample's `fonts:`: the machine's own fonts differ between machines.
     env: { KITION_FILM_NO_SYSTEM_FONTS: "1" },
     // Steps a sample can start with (`prelude: <name>`).
@@ -175,7 +175,9 @@ export const KITS = {
     defaultFonts: ["lora/Lora-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     stats: (i) => `${i.width} × ${i.height} px; ${(String(i.source ?? "").length / 1024).toFixed(1)} KB of HTML`,
     tagline: "Web pages drawn by Kition's own HTML and CSS renderer: layout, typography, flex, grid and tables. Saved as .html." },
-  motion: { repo: "kition-motion", package: "kition-motion-kit", title: "Motion", extensions: [".kmotion"], seek: "time.set", seekParam: "time", seekValue: (seconds) => ({ seconds }),
+  motion: { repo: "kition-motion", package: "kition-motion-kit", title: "Motion", extensions: [".kmotion"], seek: "time.set", seekParam: "time",
+    // time.set takes a time as ticks only (254016000000 a second), not {seconds}.
+    seekValue: (seconds) => Math.round(seconds * 254016000000),
     // A comp's duration is in ticks, 254016000000 a second.
     stats: (i) => [`${(i.comp?.duration ?? 0) / 254016000000} s at ${i.comp?.frameRate} fps`, plural(i.info?.layers?.length ?? 0, "layer"), plural((i.info?.layers ?? []).filter((l) => (l.animated ?? []).length).length, "animated layer")].join("; "),
     tagline: "Motion graphics and visual effects: layers, shapes, text animators, keyframes and effects. Saved as .kmotion." },

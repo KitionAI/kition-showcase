@@ -11,7 +11,7 @@ The closing shot shrinks into a feathered circle around the setting sun, an anim
 
 | | |
 |---|---|
-| Document | [iris-out-ending.kfilm](iris-out-ending.kfilm) (17 KB) |
+| Document | [iris-out-ending.kfilm](iris-out-ending.kfilm) (18 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 6.0 s; 2 video clips; 1 effect; 1 animated effect |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 14 commands in 371 ms |
@@ -53,8 +53,7 @@ end card fades in once the iris has shut.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 1270080000000
     duration: 1524096000000
     audio: false
@@ -83,8 +82,7 @@ end card fades in once the iris has shut.
     mask: 0
     param: expansion
     value: 1200
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -92,8 +90,7 @@ end card fades in once the iris has shut.
     mask: 0
     param: expansion
     value: 0
-    time:
-      seconds: 3.5
+    time: 889056000000
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -124,10 +121,8 @@ end card fades in once the iris has shut.
       - 960
       - 700
     fontSize: 72
-    duration:
-      seconds: 3
-    time:
-      frames: 72
+    duration: 762048000000
+    time: 762048000000
     track: 1
   as: card
 - command: graphics.set
@@ -144,16 +139,14 @@ end card fades in once the iris has shut.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 4
+    time: 1016064000000
 ```
 
 </details>

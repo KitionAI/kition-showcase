@@ -14,27 +14,27 @@ document: { name: creative-look-lut-grid.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Look Test, width: 1920, height: 1080, fps: 24, video: 5, audio: 1 } }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: q1 }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, duration: 2540160000000, audio: false }, as: q1 }
   - { command: effect.setParam, params: { clip: $q1.clips.0, effect: motion, param: scale, value: 0.496 } }
   - { command: effect.setParam, params: { clip: $q1.clips.0, effect: motion, param: position, value: [480, 270] } }
   - { command: effect.apply, params: { clips: [$q1.clips.0], effect: color } }
   - { command: color.setLook, params: { clip: $q1.clips.0, lut: "builtin:look-warm-film" } }
-  - { command: timeline.place, params: { item: 8, track: V2, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: q2 }
+  - { command: timeline.place, params: { item: 8, track: V2, time: 0, duration: 2540160000000, audio: false }, as: q2 }
   - { command: effect.setParam, params: { clip: $q2.clips.0, effect: motion, param: scale, value: 0.496 } }
   - { command: effect.setParam, params: { clip: $q2.clips.0, effect: motion, param: position, value: [1440, 270] } }
   - { command: effect.apply, params: { clips: [$q2.clips.0], effect: color } }
   - { command: color.setLook, params: { clip: $q2.clips.0, lut: "builtin:look-cool-blue" } }
-  - { command: timeline.place, params: { item: 8, track: V3, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: q3 }
+  - { command: timeline.place, params: { item: 8, track: V3, time: 0, duration: 2540160000000, audio: false }, as: q3 }
   - { command: effect.setParam, params: { clip: $q3.clips.0, effect: motion, param: scale, value: 0.496 } }
   - { command: effect.setParam, params: { clip: $q3.clips.0, effect: motion, param: position, value: [480, 810] } }
   - { command: effect.apply, params: { clips: [$q3.clips.0], effect: color } }
   - { command: color.setLook, params: { clip: $q3.clips.0, lut: "builtin:look-bleach-bypass" } }
-  - { command: timeline.place, params: { item: 8, track: V4, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: q4 }
+  - { command: timeline.place, params: { item: 8, track: V4, time: 0, duration: 2540160000000, audio: false }, as: q4 }
   - { command: effect.setParam, params: { clip: $q4.clips.0, effect: motion, param: scale, value: 0.496 } }
   - { command: effect.setParam, params: { clip: $q4.clips.0, effect: motion, param: position, value: [1440, 810] } }
   - { command: effect.apply, params: { clips: [$q4.clips.0], effect: color } }
   - { command: color.setLook, params: { clip: $q4.clips.0, lut: "builtin:look-night" } }
-  - { command: graphics.newText, params: { text: WARM FILM, position: [30, 495], fontSize: 30, duration: { seconds: 10 }, track: 4, time: 0 }, as: labels }
+  - { command: graphics.newText, params: { text: WARM FILM, position: [30, 495], fontSize: 30, duration: 2540160000000, track: 4, time: 0 }, as: labels }
   - { command: graphics.set, params: { clip: $labels.clip, props: { fontStyle: Bold, tracking: 150, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#000000" }, backgroundOpacity: 0.6, backgroundSize: 14 } } }
   - { command: graphics.newText, params: { clip: $labels.clip, text: COOL BLUE, position: [990, 495], fontSize: 30 } }
   - { command: graphics.set, params: { clip: $labels.clip, props: { fontStyle: Bold, tracking: 150, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#000000" }, backgroundOpacity: 0.6, backgroundSize: 14 } } }

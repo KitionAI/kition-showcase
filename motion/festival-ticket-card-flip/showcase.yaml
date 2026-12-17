@@ -12,7 +12,7 @@ description: |
   turn real perspective, and a long, slow Y Rotation drift keeps it alive after it lands; the type arrives with Blur Slide and Typewriter presets.
 document: { name: festival-ticket-card-flip.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Ticket Flip, duration: { seconds: 6 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Ticket Flip, duration: 1524096000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Stage Haze, color: { rgb: "#1a0f2e" } }, as: bg }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: Gradient Ramp, params: { shape: radialRamp, start: [640, 300], end: [640, 1200], startColor: { rgb: "#4a2a6e" }, endColor: { rgb: "#08040f" } } } }
   - { command: layer.newNull, params: { name: Card Rig }, as: rig }
@@ -25,16 +25,16 @@ steps:
   - { command: layer.setSwitch, params: { layers: [$rig.layer, $card.layer, $perf.layer, $title.layer, $date.layer, $admit.layer], switch: threeD, value: true } }
   - { command: prop.set, params: { layer: $rig.layer, path: transform/position, value: [690, 360, 0] } }
   - { command: layer.setParent, params: { layers: [$card.layer, $perf.layer, $title.layer, $date.layer, $admit.layer], parent: $rig.layer } }
-  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: { seconds: 0.2 }, value: 90 } }
-  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: { seconds: 1.4 }, value: -16 } }
-  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: { seconds: 6 }, value: -8 } }
-  - { command: keyframe.applyEase, params: { layer: $rig.layer, path: transform/rotationY, preset: cardFlip, start: { seconds: 0.2 }, end: { seconds: 1.4 } } }
-  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationX, time: { seconds: 0.2 }, value: 12 } }
-  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationX, time: { seconds: 1.4 }, value: 6 } }
+  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: 50803200000, value: 90 } }
+  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: 355622400000, value: -16 } }
+  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationY, time: 1524096000000, value: -8 } }
+  - { command: keyframe.applyEase, params: { layer: $rig.layer, path: transform/rotationY, preset: cardFlip, start: 50803200000, end: 355622400000 } }
+  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationX, time: 50803200000, value: 12 } }
+  - { command: prop.addKey, params: { layer: $rig.layer, path: transform/rotationX, time: 355622400000, value: 6 } }
   - { command: layer.newCamera, params: { name: Camera, preset: lens35mm, position: [640, 330, -1150], pointOfInterest: [640, 360, 0] }, as: cam }
-  - { command: layer.applyTextPreset, params: { layer: $title.layer, preset: blurSlide, start: { seconds: 1.1 } } }
-  - { command: layer.applyTextPreset, params: { layer: $date.layer, preset: blurSlide, variant: subtitle, start: { seconds: 1.4 } } }
-  - { command: layer.applyTextPreset, params: { layer: $admit.layer, preset: typewriter, start: { seconds: 1.4 } }, as: typed }
+  - { command: layer.applyTextPreset, params: { layer: $title.layer, preset: blurSlide, start: 279417600000 } }
+  - { command: layer.applyTextPreset, params: { layer: $date.layer, preset: blurSlide, variant: subtitle, start: 355622400000 } }
+  - { command: layer.applyTextPreset, params: { layer: $admit.layer, preset: typewriter, start: 355622400000 }, as: typed }
   - { command: layer.style.add, params: { layers: [$card.layer], style: dropShadow, params: { opacity: 0.55, size: 40, distance: 18 } } }
 thumbnail: { at: 3.6 }
 preview: { from: 0, to: 3.5, fps: 10, max: 400 }

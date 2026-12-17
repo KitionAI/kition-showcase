@@ -11,7 +11,7 @@ A split-screen comparison of an aurora shot, ungraded on the left and colour-gra
 
 | | |
 |---|---|
-| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (24 KB) |
+| Document | [before-after-grade-split.kfilm](before-after-grade-split.kfilm) (25 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 16.0 s; 3 video clips; 5 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 17 commands in 166 ms |
@@ -52,16 +52,14 @@ the halves: the usual way to show a client what the grade does.
   params:
     item: 6
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: before
 - command: timeline.place
   params:
     item: 6
     track: V2
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: after
 - command: effect.apply
@@ -117,8 +115,7 @@ the halves: the usual way to show a client what the grade does.
       y: 0
       width: 6
       height: 1080
-    duration:
-      seconds: 16
+    duration: 4064256000000
     track: 2
     time: 0
   as: labels

@@ -337,7 +337,7 @@ below; the saved file plays the full 60-frame shot.
 - command: camera.set
   params:
     object: Camera
-    lens: 38
+    lens: 0.038
 - command: frame.set
   params:
     frame: 60

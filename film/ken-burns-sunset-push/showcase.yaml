@@ -15,22 +15,22 @@ document: { name: ken-burns-sunset-push.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Chapter Opener, width: 1920, height: 1080, fps: 24, video: 2, audio: 1 } }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, audio: false }, as: sea }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1.5, time: { seconds: 6 } } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [960, 540], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [950, 640], time: { seconds: 6 } } }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, audio: false }, as: sea }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1, time: 0 } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 1.5, time: 1524096000000 } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [960, 540], time: 0 } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [950, 640], time: 1524096000000 } }
   # mediaTime is the clip's own time in ticks (254 016 000 000 per second): 0 and 6 s.
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: scale, mediaTime: 0, interpolation: easeOut } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: scale, mediaTime: 1524096000000, interpolation: easeIn } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: position, mediaTime: 0, interpolation: easeOut } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: position, mediaTime: 1524096000000, interpolation: easeIn } }
-  - { command: graphics.newText, params: { text: CHAPTER THREE, position: [960, 860], fontSize: 40, duration: { seconds: 10 }, track: 1, time: { frames: 24 } }, as: card }
+  - { command: graphics.newText, params: { text: CHAPTER THREE, position: [960, 860], fontSize: 40, duration: 2540160000000, track: 1, time: 254016000000 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { align: center, tracking: 500, fillColor: { rgb: "#ffe7c2" }, shadow: true } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: The Long Way West, position: [960, 950], fontSize: 84 } }
   - { command: graphics.set, params: { clip: $card.clip, props: { fontStyle: Bold, align: center, fillColor: { rgb: "#ffffff" }, shadow: true } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 2 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 508032000000 } }
 thumbnail: { at: 4 }
 preview: { from: 0, to: 6, fps: 8, max: 400 }
 expected:

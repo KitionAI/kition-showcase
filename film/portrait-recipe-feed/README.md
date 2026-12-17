@@ -11,7 +11,7 @@ A 4:5 feed video for a quick recipe, with wrapped paragraph steps and a filling 
 
 | | |
 |---|---|
-| Document | [portrait-recipe-feed.kfilm](portrait-recipe-feed.kfilm) (14 KB) |
+| Document | [portrait-recipe-feed.kfilm](portrait-recipe-feed.kfilm) (15 KB) |
 | Contents | 1080 × 1350 @ 30 fps; 8.0 s; 2 video clips; 7 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.effects.keyframes` |
 | Built by | `kition-film`: 24 commands in 714 ms |
@@ -54,15 +54,13 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
   params:
     color:
       rgb: "#f6efe3"
-    duration:
-      seconds: 8
+    duration: 2032128000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newRectangle
   params:
     frame:
@@ -70,8 +68,7 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
       y: 0
       width: 1080
       height: 460
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: recipe
@@ -231,16 +228,14 @@ Scale off, so keyframing Scale Width from 0 to 100 fills it left to right over t
     effect: 8
     param: scaleWidth
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $recipe.clip
     effect: 8
     param: scaleWidth
     value: 1
-    time:
-      seconds: 8
+    time: 2032128000000
 - command: graphics.newText
   params:
     clip: $recipe.clip

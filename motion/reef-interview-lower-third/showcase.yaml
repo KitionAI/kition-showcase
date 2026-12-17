@@ -13,7 +13,7 @@ description: |
   bokeh discs and a vignette.
 document: { name: reef-interview-lower-third.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Lower Third, duration: { seconds: 6 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Lower Third, duration: 1524096000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Footage Stand-in, color: { rgb: "#1d3b47" } }, as: bg }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: "4-Color Gradient", params: { positionsColors/point1: [120, 80], positionsColors/color1: { rgb: "#2f6f7a" }, positionsColors/point2: [1160, 60], positionsColors/color2: { rgb: "#c98a5a" }, positionsColors/point3: [100, 700], positionsColors/color3: { rgb: "#0d1f2a" }, positionsColors/point4: [1180, 680], positionsColors/color4: { rgb: "#1b3a4f" } } } }
   - { command: layer.newShape, params: { kind: ellipse, name: Bokeh 1, size: [260, 260], fill: { rgb: "#ffd9a8" }, position: [980, 200] }, as: b1 }
@@ -26,16 +26,16 @@ steps:
   - { command: layer.newShape, params: { kind: rectangle, name: Plate, size: [720, 150], fill: { rgb: "#0e1a22" }, position: [460, 585] }, as: plate }
   - { command: layer.style.add, params: { layers: [$plate.layer], style: dropShadow, params: { opacity: 0.6, size: 30, distance: 12 } } }
   - { command: layer.newShape, params: { kind: rectangle, name: Accent, size: [14, 150], fill: { rgb: "#ff6b4a" }, position: [107, 585] }, as: accent }
-  - { command: prop.addKey, params: { layer: $plate.layer, path: transform/position, time: { seconds: 0.3 }, value: [-380, 585, 0] } }
-  - { command: prop.addKey, params: { layer: $plate.layer, path: transform/position, time: { seconds: 1 }, value: [460, 585, 0] } }
-  - { command: keyframe.applyEase, params: { layer: $plate.layer, path: transform/position, preset: snappy, start: { seconds: 0.3 }, end: { seconds: 1 } } }
-  - { command: prop.addKey, params: { layer: $accent.layer, path: transform/position, time: { seconds: 0.2 }, value: [-20, 585, 0] } }
-  - { command: prop.addKey, params: { layer: $accent.layer, path: transform/position, time: { seconds: 0.8 }, value: [107, 585, 0] } }
-  - { command: keyframe.applyEase, params: { layer: $accent.layer, path: transform/position, preset: snappy, start: { seconds: 0.2 }, end: { seconds: 0.8 } } }
+  - { command: prop.addKey, params: { layer: $plate.layer, path: transform/position, time: 76204800000, value: [-380, 585, 0] } }
+  - { command: prop.addKey, params: { layer: $plate.layer, path: transform/position, time: 254016000000, value: [460, 585, 0] } }
+  - { command: keyframe.applyEase, params: { layer: $plate.layer, path: transform/position, preset: snappy, start: 76204800000, end: 254016000000 } }
+  - { command: prop.addKey, params: { layer: $accent.layer, path: transform/position, time: 50803200000, value: [-20, 585, 0] } }
+  - { command: prop.addKey, params: { layer: $accent.layer, path: transform/position, time: 203212800000, value: [107, 585, 0] } }
+  - { command: keyframe.applyEase, params: { layer: $accent.layer, path: transform/position, preset: snappy, start: 50803200000, end: 203212800000 } }
   - { command: layer.newText, params: { text: Amara Osei, position: [146, 584], fontSize: 58, fontFamily: Inter, style: Bold, fill: { rgb: "#ffffff" }, justify: left }, as: name }
   - { command: layer.newText, params: { text: MARINE BIOLOGIST  ·  CORAL RESTORATION LAB, name: Role, position: [148, 630], fontSize: 22, fontFamily: Inter, style: Bold, fill: { rgb: "#ff8a6b" }, justify: left, tracking: 80 }, as: role }
-  - { command: layer.applyTextPreset, params: { layer: $name.layer, preset: blurSlide, start: { seconds: 0.7 } }, as: nameIn }
-  - { command: layer.applyTextPreset, params: { layer: $role.layer, preset: blurSlide, variant: subtitle, start: { seconds: 0.9 } }, as: roleIn }
+  - { command: layer.applyTextPreset, params: { layer: $name.layer, preset: blurSlide, start: 177811200000 }, as: nameIn }
+  - { command: layer.applyTextPreset, params: { layer: $role.layer, preset: blurSlide, variant: subtitle, start: 228614400000 }, as: roleIn }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2.5, fps: 10, max: 400 }
 expected:

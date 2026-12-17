@@ -16,17 +16,17 @@ document: { name: music-ducking-under-dialogue.kfilm, width: 1920, height: 1080 
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Interview Mix, width: 1920, height: 1080, fps: 24, video: 3, audio: 2 } }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: city }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, audio: false }, as: city }
   - { command: effect.apply, params: { clips: [$city.clips.0], effect: gaussianBlur } }
   - { command: effect.setParam, params: { clip: $city.clips.0, effect: gaussianBlur, param: blurriness, value: 40 } }
   - { command: effect.apply, params: { clips: [$city.clips.0], effect: brightnessContrast } }
   - { command: effect.setParam, params: { clip: $city.clips.0, effect: brightnessContrast, param: brightness, value: -30 } }
-  - { command: timeline.place, params: { item: 9, track: A1, time: { seconds: 2 }, duration: 762048000000, video: false }, as: answer1 }
-  - { command: timeline.place, params: { item: 9, track: A1, time: { seconds: 8 }, duration: 762048000000, video: false }, as: answer2 }
+  - { command: timeline.place, params: { item: 9, track: A1, time: 508032000000, duration: 762048000000, video: false }, as: answer1 }
+  - { command: timeline.place, params: { item: 9, track: A1, time: 2032128000000, duration: 762048000000, video: false }, as: answer2 }
   - { command: audioMixing.setType, params: { clips: [$answer1.clips.0, $answer2.clips.0], kind: dialogue }, as: tagged }
   - { command: audio.bed, params: { item: 11, duck: { against: dialogue, reduceDb: -15 } }, as: bed }
   # The diagram: time runs from x 200 (0 s) to x 1720 (14 s); the music line is a path in frame pixels.
-  - { command: graphics.newText, params: { text: MUSIC DUCKING, position: [200, 220], fontSize: 72, duration: { seconds: 14 }, track: 1, time: 0 }, as: diagram }
+  - { command: graphics.newText, params: { text: MUSIC DUCKING, position: [200, 220], fontSize: 72, duration: 3556224000000, track: 1, time: 0 }, as: diagram }
   - { command: graphics.set, params: { clip: $diagram.clip, props: { fontStyle: Bold, tracking: 120, fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newText, params: { clip: $diagram.clip, text: The score drops 15 dB under each interview answer, position: [200, 290], fontSize: 40 } }
   - { command: graphics.set, params: { clip: $diagram.clip, props: { fillColor: { rgb: "#c9d3ff" } } } }
@@ -40,10 +40,10 @@ steps:
   - { command: graphics.set, params: { clip: $diagram.clip, props: { fontStyle: Bold, tracking: 200, fillColor: { rgb: "#6ee7f0" } } } }
   - { command: graphics.newShape, params: { clip: $diagram.clip, shape: path, points: [[200, 920], [308.6, 750], [328.1, 750], [415, 840], [745, 840], [831.9, 750], [979.5, 750], [1066.4, 840], [1396.5, 840], [1483.3, 750], [1535.4, 750], [1720, 920]] } }
   - { command: graphics.set, params: { clip: $diagram.clip, props: { fillColor: { rgb: "#6ee7f0" }, opacity: 0.85 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 957, y: 320, width: 6, height: 440 }, duration: { seconds: 14 }, track: 2, time: 0 }, as: playhead }
+  - { command: graphics.newRectangle, params: { frame: { x: 957, y: 320, width: 6, height: 440 }, duration: 3556224000000, track: 2, time: 0 }, as: playhead }
   - { command: graphics.set, params: { clip: $playhead.clip, props: { fillColor: { rgb: "#ffffff" } } } }
-  - { command: effect.setParam, params: { clip: $playhead.clip, effect: motion, param: position, value: [200, 715], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $playhead.clip, effect: motion, param: position, value: [1720, 715], time: { seconds: 14 } } }
+  - { command: effect.setParam, params: { clip: $playhead.clip, effect: motion, param: position, value: [200, 715], time: 0 } }
+  - { command: effect.setParam, params: { clip: $playhead.clip, effect: motion, param: position, value: [1720, 715], time: 3556224000000 } }
 thumbnail: { at: 3.5 }
 preview: { from: 0, to: 14, fps: 4, max: 400 }
 expected:

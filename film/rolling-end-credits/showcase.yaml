@@ -13,14 +13,14 @@ description: |
 document: { name: rolling-end-credits.kfilm, width: 1280, height: 720 }
 steps:
   - { command: sequence.settings, params: { name: End Credits, width: 1280, height: 720, fps: 24 }, as: sequence }
-  - { command: item.newColorMatte, params: { color: { rgb: "#0d1117" }, duration: { seconds: 12 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } }, as: background }
+  - { command: item.newColorMatte, params: { color: { rgb: "#0d1117" }, duration: 3048192000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 }, as: background }
   - command: graphics.newText
     params:
       text: "THE LAST LIGHTHOUSE\n\n\nDirected by\nIlse Marrow\n\nWritten by\nTomas Ferreira\nIlse Marrow\n\nProduced by\nJuno Okafor\nBastian Leclair\n\nDirector of Photography\nRen Takahara\n\nEditor\nPriya Venkataraman\n\nProduction Design\nOdile Brandt\n\nOriginal Music\nThe Saltmarsh Quartet\n\nSound Design\nKofi Mensah-Arden\n\n\n\nFilmed on location along the northern coast\n\n\nSaltmarsh Pictures"
       position: [640, 120]
       fontSize: 34
-      duration: { seconds: 12 }
+      duration: 3048192000000
       track: 1
       time: 0
     as: credits

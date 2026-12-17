@@ -54,15 +54,13 @@ below the frame and ends above it, so the text needs no position keyframes.
   params:
     color:
       rgb: "#0d1117"
-    duration:
-      seconds: 12
+    duration: 3048192000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
   as: background
 - command: graphics.newText
   params:
@@ -106,8 +104,7 @@ below the frame and ends above it, so the text needs no position keyframes.
       - 640
       - 120
     fontSize: 34
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 1
     time: 0
   as: credits

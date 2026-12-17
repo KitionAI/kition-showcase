@@ -14,8 +14,8 @@ document: { name: news-ticker-crawl.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: City Desk, width: 1280, height: 720, fps: 24, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 634, width: 1280, height: 56 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: bar }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, audio: false }, as: footage }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 634, width: 1280, height: 56 }, duration: 2540160000000, track: 1, time: 0 }, as: bar }
   - { command: graphics.set, params: { clip: $bar.clip, layer: 0, props: { name: Ticker Bar, fillColor: { rgb: "#0f1626" }, opacity: 0.92 } } }
   - { command: graphics.newRectangle, params: { clip: $bar.clip, frame: { x: 0, y: 518, width: 1280, height: 116 } } }
   - { command: graphics.set, params: { clip: $bar.clip, layer: 1, props: { name: Headline Bar, fillColor: { rgb: "#f5f6f8" } } } }
@@ -26,7 +26,7 @@ steps:
   - { command: graphics.newText, params: { clip: $bar.clip, text: LIVE, position: [110, 591], fontSize: 30, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $bar.clip, layer: 4, props: { name: Label, align: center, tracking: 120, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#d7263d" }, backgroundOpacity: 1, backgroundSize: 22 } } }
   - command: graphics.newText
-    params: { text: "Traffic flowing on all six lanes  •  Night bus routes return to normal from Monday  •  Tide warning lifted for the east quay  •  Riverside market extends hours through the weekend  •", position: [0, 671], fontSize: 24, duration: { seconds: 10 }, track: 2, time: 0 }
+    params: { text: "Traffic flowing on all six lanes  •  Night bus routes return to normal from Monday  •  Tide warning lifted for the east quay  •  Riverside market extends hours through the weekend  •", position: [0, 671], fontSize: 24, duration: 2540160000000, track: 2, time: 0 }
     as: crawl
   - { command: graphics.set, params: { clip: $crawl.clip, layer: 0, props: { name: Crawl, fillColor: { rgb: "#e6ebf2" } } } }
   - { command: graphics.setRoll, params: { clip: $crawl.clip, mode: crawlLeft, startOffScreen: true, endOffScreen: true }, as: roll }

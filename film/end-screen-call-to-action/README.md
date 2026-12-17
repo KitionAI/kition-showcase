@@ -11,7 +11,7 @@ A channel end screen with two watch-next slots, a round channel badge and a subs
 
 | | |
 |---|---|
-| Document | [end-screen-call-to-action.kfilm](end-screen-call-to-action.kfilm) (35 KB) |
+| Document | [end-screen-call-to-action.kfilm](end-screen-call-to-action.kfilm) (36 KB) |
 | Contents | 1280 × 720 @ 30 fps; 14.0 s; 2 video clips; 11 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.effects.basics` |
 | Built by | `kition-film`: 28 commands in 490 ms |
@@ -56,8 +56,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: effect.apply
@@ -84,8 +83,7 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
       y: 0
       width: 1280
       height: 720
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: card
@@ -288,16 +286,14 @@ is softened with Gaussian Blur (36, repeat edge pixels) and a navy shade.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: graphics.list
   params:
     clip: $card.clip

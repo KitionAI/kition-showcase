@@ -9,7 +9,7 @@ A screen-recording style order card with the customer's name and address pixelat
 
 | | |
 |---|---|
-| Document | [privacy-mosaic-redaction.kfilm](privacy-mosaic-redaction.kfilm) (20 KB) |
+| Document | [privacy-mosaic-redaction.kfilm](privacy-mosaic-redaction.kfilm) (21 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 8.0 s; 3 video clips; 10 effects |
 | Features | `film.effects.basics`, `film.file.new-items`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 29 commands in 86 ms |
@@ -45,15 +45,13 @@ the order number and the items, stays sharp.
   params:
     color:
       rgb: "#dfe5ec"
-    duration:
-      seconds: 8
+    duration: 2032128000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newRectangle
   params:
     frame:
@@ -61,8 +59,7 @@ the order number and the items, stays sharp.
       y: 160
       width: 1200
       height: 760
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: card
@@ -193,15 +190,13 @@ the order number and the items, stays sharp.
         rgb: "#1d2533"
 - command: item.newAdjustmentLayer
   params:
-    duration:
-      seconds: 8
+    duration: 2032128000000
   as: adjustment
 - command: timeline.place
   params:
     item: $adjustment.item
     track: V3
-    time:
-      seconds: 0
+    time: 0
   as: blur
 - command: effect.apply
   params:

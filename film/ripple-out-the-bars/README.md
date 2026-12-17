@@ -11,7 +11,7 @@ A cleanup pass ripple-deletes a stray bars-and-tone clip and closes a one-second
 
 | | |
 |---|---|
-| Document | [ripple-out-the-bars.kfilm](ripple-out-the-bars.kfilm) (17 KB) |
+| Document | [ripple-out-the-bars.kfilm](ripple-out-the-bars.kfilm) (18 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 3 video clips; 3 audio clips |
 | Features | `film.timeline.edit`, `film.sequence.manage` |
 | Built by | `kition-film`: 7 commands in 37 ms |
@@ -53,8 +53,7 @@ sunset.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 508032000000
     duration: 1016064000000
   as: ocean
@@ -62,16 +61,14 @@ sunset.
   params:
     item: 12
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     duration: 508032000000
   as: bars
 - command: timeline.place
   params:
     item: 8
     track: V1
-    time:
-      seconds: 6
+    time: 1524096000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: dunes
@@ -79,8 +76,7 @@ sunset.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 11
+    time: 2794176000000
     sourceIn: 508032000000
     duration: 1016064000000
   as: city

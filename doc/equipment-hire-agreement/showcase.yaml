@@ -36,7 +36,7 @@ steps:
   - { command: style.add, params: { name: Article Text, basedOn: Normal } }
   - { command: style.set, params: { style: Article Text, paragraph: { indentLeft: 0 } } }
   - { command: style.add, params: { name: Article Item, basedOn: Normal } }
-  - { command: style.set, params: { style: Article Item, paragraph: { indentLeft: 22, indentFirst: -22, tabs: [{ pos: 22, align: left }] } } }
+  - { command: style.set, params: { style: Article Item, paragraph: { indentLeft: 22, indentFirstLine: -22, tabs: [{ pos: 22, align: left }] } } }
   - { command: list.define, params: { name: Agreement Articles, apply: false, levels: [ { format: decimal, text: "Article %1", follow: space, alignedAt: 0, indentAt: 0, style: Article Heading } ] }, as: articles }
   # Footer: Page X of Y
   - { command: footer.insert, params: { text: "" }, as: footer }

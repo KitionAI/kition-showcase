@@ -15,10 +15,10 @@ document: { name: documentary-chapter-cards.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Three Places, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, duration: 1016064000000, audio: false }, as: shot1 }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 4 }, duration: 1016064000000, audio: false }, as: shot2 }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 8 }, duration: 1016064000000, audio: false }, as: shot3 }
-  - { command: graphics.newText, params: { text: "01", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: { seconds: 4 }, track: 1, time: 0 }, as: card1 }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, duration: 1016064000000, audio: false }, as: shot1 }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 1016064000000, duration: 1016064000000, audio: false }, as: shot2 }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 2032128000000, duration: 1016064000000, audio: false }, as: shot3 }
+  - { command: graphics.newText, params: { text: "01", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: 1016064000000, track: 1, time: 0 }, as: card1 }
   - { command: graphics.set, params: { clip: $card1.clip, layer: 0, props: { name: Number, fill: false, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 3, strokeType: center, opacity: 0.85 } } }
   - { command: graphics.newText, params: { clip: $card1.clip, text: CHAPTER 01, position: [128, 520], fontSize: 22, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card1.clip, layer: 1, props: { name: Kicker, tracking: 300, fillColor: { rgb: "#ffd27a" } } } }
@@ -26,11 +26,11 @@ steps:
   - { command: graphics.set, params: { clip: $card1.clip, layer: 2, props: { name: Chapter, fillColor: { rgb: "#ffffff" }, shadow: true, shadowOpacity: 0.6, shadowBlur: 30, shadowDistance: 2 } } }
   - { command: graphics.newText, params: { clip: $card1.clip, text: "Where the tide keeps time", position: [128, 630], fontSize: 24 } }
   - { command: graphics.set, params: { clip: $card1.clip, layer: 3, props: { name: Subtitle, fillColor: { rgb: "#e8edf2" }, fauxItalic: true } } }
-  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0.3 } } }
-  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 3.2 } } }
-  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 3.8 } } }
-  - { command: graphics.newText, params: { text: "02", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: { seconds: 4 }, track: 1, time: 1016064000000 }, as: card2 }
+  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 0, time: 76204800000 } }
+  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 1, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 1, time: 812851200000 } }
+  - { command: effect.setParam, params: { clip: $card1.clip, effect: opacity, param: opacity, value: 0, time: 965260800000 } }
+  - { command: graphics.newText, params: { text: "02", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: 1016064000000, track: 1, time: 1016064000000 }, as: card2 }
   - { command: graphics.set, params: { clip: $card2.clip, layer: 0, props: { name: Number, fill: false, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 3, strokeType: center, opacity: 0.85 } } }
   - { command: graphics.newText, params: { clip: $card2.clip, text: CHAPTER 02, position: [128, 520], fontSize: 22, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card2.clip, layer: 1, props: { name: Kicker, tracking: 300, fillColor: { rgb: "#ffd27a" } } } }
@@ -38,11 +38,11 @@ steps:
   - { command: graphics.set, params: { clip: $card2.clip, layer: 2, props: { name: Chapter, fillColor: { rgb: "#ffffff" }, shadow: true, shadowOpacity: 0.6, shadowBlur: 30, shadowDistance: 2 } } }
   - { command: graphics.newText, params: { clip: $card2.clip, text: "Fog, moss and old trees", position: [128, 630], fontSize: 24 } }
   - { command: graphics.set, params: { clip: $card2.clip, layer: 3, props: { name: Subtitle, fillColor: { rgb: "#e8edf2" }, fauxItalic: true } } }
-  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 4.3 } } }
-  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 5 } } }
-  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 7.2 } } }
-  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 7.8 } } }
-  - { command: graphics.newText, params: { text: "03", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: { seconds: 4 }, track: 1, time: 2032128000000 }, as: card3 }
+  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 0, time: 1092268800000 } }
+  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 1, time: 1270080000000 } }
+  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 1, time: 1828915200000 } }
+  - { command: effect.setParam, params: { clip: $card2.clip, effect: opacity, param: opacity, value: 0, time: 1981324800000 } }
+  - { command: graphics.newText, params: { text: "03", position: [120, 470], fontSize: 220, fontStyle: Bold, duration: 1016064000000, track: 1, time: 2032128000000 }, as: card3 }
   - { command: graphics.set, params: { clip: $card3.clip, layer: 0, props: { name: Number, fill: false, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 3, strokeType: center, opacity: 0.85 } } }
   - { command: graphics.newText, params: { clip: $card3.clip, text: CHAPTER 03, position: [128, 520], fontSize: 22, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card3.clip, layer: 1, props: { name: Kicker, tracking: 300, fillColor: { rgb: "#ffd27a" } } } }
@@ -50,10 +50,10 @@ steps:
   - { command: graphics.set, params: { clip: $card3.clip, layer: 2, props: { name: Chapter, fillColor: { rgb: "#ffffff" }, shadow: true, shadowOpacity: 0.6, shadowBlur: 30, shadowDistance: 2 } } }
   - { command: graphics.newText, params: { clip: $card3.clip, text: "Lights that never sleep", position: [128, 630], fontSize: 24 } }
   - { command: graphics.set, params: { clip: $card3.clip, layer: 3, props: { name: Subtitle, fillColor: { rgb: "#e8edf2" }, fauxItalic: true } } }
-  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 8.3 } } }
-  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 9 } } }
-  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 11.2 } } }
-  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 11.8 } } }
+  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 0, time: 2108332800000 } }
+  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 1, time: 2286144000000 } }
+  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 1, time: 2844979200000 } }
+  - { command: effect.setParam, params: { clip: $card3.clip, effect: opacity, param: opacity, value: 0, time: 2997388800000 } }
   - { command: graphics.list, params: { clip: $card2.clip }, as: list }
 thumbnail: { at: 2 }
 preview: { from: 0, to: 12, fps: 4, max: 400 }

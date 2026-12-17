@@ -16,7 +16,7 @@ steps:
   - { command: layer.setProps, params: { layer: $wallpaper.layer, name: Wallpaper } }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 135, y: 120, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#1c9a8f" }], [1, { rgb: "#4fd1c5" }]], angle: -90 } }, name: "Journal Icon" }, as: i0 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $i0.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
-  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 175, y: 152, width: 74, height: 88 }, radii: [6, 14, 14, 6], fill: { rgb: "#f4fffd" }, name: "Journal Glyph" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 175, y: 152, width: 74, height: 88 }, radii: { topLeft: 6, topRight: 14, bottomRight: 14, bottomLeft: 6 }, fill: { rgb: "#f4fffd" }, name: "Journal Glyph" } }
   - { command: shape.add, params: { kind: rectangle, frame: { x: 175, y: 152, width: 12, height: 88 }, fill: { rgb: "#127a71" }, name: "Journal Spine" } }
   - { command: shape.add, params: { kind: path, fill: { rgb: "#ff7a59" }, name: "Journal Ribbon", path: { subpaths: [{ knots: [[227, 152], [239, 152], [239, 186], [233, 180], [227, 186]] }] } } }
   - { command: text.add, params: { x: 210, y: 306, text: Journal, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Journal Label" } }
@@ -63,7 +63,7 @@ steps:
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 135, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#6d3df0" }], [1, { rgb: "#b18cff" }]], angle: -90 } }, name: "Planner Icon" }, as: i8 }
   - { command: layer.layerStyle.dropShadow, params: { layer: $i8.layer, color: { rgb: "#070414" }, opacity: 0.35, distance: 8, size: 18, angle: -90 } }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 165, y: 674, width: 90, height: 84 }, radii: 14, fill: { rgb: "#ffffff" }, name: "Planner Page" } }
-  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 165, y: 674, width: 90, height: 22 }, radii: [14, 14, 0, 0], fill: { rgb: "#2e1a73" }, name: "Planner Header" } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 165, y: 674, width: 90, height: 22 }, radii: { topLeft: 14, topRight: 14, bottomRight: 0, bottomLeft: 0 }, fill: { rgb: "#2e1a73" }, name: "Planner Header" } }
   - { command: text.add, params: { x: 210, y: 746, text: "17", fontFamily: Inter, fontSize: 42, weight: 600, color: { rgb: "#6d3df0" }, align: center, name: "Planner Glyph" } }
   - { command: text.add, params: { x: 210, y: 826, text: Planner, fontFamily: Inter, fontSize: 20, weight: 500, color: { rgb: "#ffffff" }, align: center, name: "Planner Label" } }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 395, y: 640, width: 150, height: 150 }, radii: 34, fill: { gradient: { stops: [[0, { rgb: "#b832c9" }], [1, { rgb: "#ff8ad8" }]], angle: -90 } }, name: "Voice Icon" }, as: i9 }

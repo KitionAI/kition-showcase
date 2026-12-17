@@ -11,7 +11,7 @@ A gold ring draws itself on, the prism mark pops inside it and the wordmark wipe
 
 | | |
 |---|---|
-| Document | [lumen-studio-logo-reveal.kmotion](lumen-studio-logo-reveal.kmotion) (26 KB) |
+| Document | [lumen-studio-logo-reveal.kmotion](lumen-studio-logo-reveal.kmotion) (27 KB) |
 | Contents | 5 s at 30 fps; 5 layers; 4 animated layers |
 | Features | `motion.shape.paths`, `motion.keys.basics`, `motion.effect.apply`, `motion.layer.styles`, `motion.layer.basics` |
 | Built by | `kition-motion`: 25 commands in 148 ms |
@@ -44,8 +44,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
 - command: comp.settings
   params:
     name: Lumen Ident
-    duration:
-      seconds: 5
+    duration: 1270080000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -94,39 +93,33 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 0.2
+    time: 50803200000
     value: 0
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 1.3
+    time: 330220800000
     value: 1
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/offset
-    time:
-      seconds: 0.2
+    time: 50803200000
     value: -90
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/offset
-    time:
-      seconds: 1.3
+    time: 330220800000
     value: 0
 - command: keyframe.applyEase
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
     preset: smooth
-    start:
-      seconds: 0.2
-    end:
-      seconds: 1.3
+    start: 50803200000
+    end: 330220800000
 - command: layer.style.add
   params:
     layers:
@@ -161,8 +154,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $prism.layer
     path: transform/scale
-    time:
-      seconds: 1
+    time: 254016000000
     value:
       - 0
       - 0
@@ -171,8 +163,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $prism.layer
     path: transform/scale
-    time:
-      seconds: 1.5
+    time: 381024000000
     value:
       - 1
       - 1
@@ -182,10 +173,8 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
     layer: $prism.layer
     path: transform/scale
     preset: pop
-    start:
-      seconds: 1
-    end:
-      seconds: 1.5
+    start: 254016000000
+    end: 381024000000
 - command: effect.apply
   params:
     layers:
@@ -231,21 +220,18 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $word.layer
     path: effects/#1/completion
-    time:
-      seconds: 1.4
+    time: 355622400000
     value: 1
 - command: prop.addKey
   params:
     layer: $word.layer
     path: effects/#1/completion
-    time:
-      seconds: 2.3
+    time: 584236800000
     value: 0
 - command: light.sheen
   params:
     layer: $word.layer
-    start:
-      seconds: 2.4
+    start: 609638400000
     frames: 30
     color:
       rgb: "#fff4d6"
@@ -268,8 +254,7 @@ a light sheen (light.sheen) passes across it. Glow and an Outer Glow style give 
   params:
     layer: $tag.layer
     preset: trackingIn
-    start:
-      seconds: 2.2
+    start: 558835200000
   as: tagIn
 ```
 

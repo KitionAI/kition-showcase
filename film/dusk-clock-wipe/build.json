@@ -12,8 +12,8 @@
   "commands": 4,
   "document": {
     "name": "dusk-clock-wipe.kfilm",
-    "bytes": 16070,
-    "sha256": "bbebf79db9862e5c42603a06846949cc1591266ccad659098c09c550c189d3bc"
+    "bytes": 16560,
+    "sha256": "6550f9c46f90de6178228cf541618762b3c7445a2e1ba0f09828ed4d07874af3"
   },
   "thumbnail": {
     "file": "thumb.png",

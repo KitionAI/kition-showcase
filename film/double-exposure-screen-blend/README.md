@@ -48,8 +48,7 @@ so the colour reads; the title sits on top.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: forest
 - command: effect.apply
@@ -73,8 +72,7 @@ so the colour reads; the title sits on top.
   params:
     item: 6
     track: V2
-    time:
-      seconds: 0
+    time: 0
     duration: 3048192000000
     audio: false
   as: aurora
@@ -97,8 +95,7 @@ so the colour reads; the title sits on top.
       - 960
       - 860
     fontSize: 96
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 2
     time: 0
   as: title

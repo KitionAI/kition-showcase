@@ -11,7 +11,7 @@ A guided-meditation video hands its first music bed to the second with a two-sec
 
 | | |
 |---|---|
-| Document | [meditation-score-crossfade.kfilm](meditation-score-crossfade.kfilm) (20 KB) |
+| Document | [meditation-score-crossfade.kfilm](meditation-score-crossfade.kfilm) (21 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 2 audio clips; 2 effects; 1 animated effect; 1 transition |
 | Features | `film.transitions.basics`, `film.audio.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 11 commands in 111 ms |
@@ -54,24 +54,21 @@ forest on Video 1 (its own sound left out) with the session's chapter title arri
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: forest
 - command: timeline.place
   params:
     item: 11
     track: A1
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
   as: bedA
 - command: timeline.place
   params:
     item: 11
     track: A1
-    time:
-      seconds: 10
+    time: 2540160000000
     sourceIn: 10160640000000
     duration: 508032000000
   as: bedB
@@ -79,8 +76,7 @@ forest on Video 1 (its own sound left out) with the session's chapter title arri
   params:
     clip: $bedB.clips.0
     effect: constantPower
-    duration:
-      frames: 48
+    duration: 508032000000
   as: crossfade
 - command: graphics.newText
   params:
@@ -89,8 +85,7 @@ forest on Video 1 (its own sound left out) with the session's chapter title arri
       - 640
       - 330
     fontSize: 34
-    duration:
-      seconds: 3
+    duration: 762048000000
     track: 1
     time: 2286144000000
   as: card
@@ -127,16 +122,14 @@ forest on Video 1 (its own sound left out) with the session's chapter title arri
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 9
+    time: 2286144000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 10
+    time: 2540160000000
 ```
 
 </details>

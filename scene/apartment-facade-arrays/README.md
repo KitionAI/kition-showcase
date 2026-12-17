@@ -311,7 +311,7 @@ warm, low sun throws long shadows across the facade under a pale blue sky.
 - command: camera.set
   params:
     object: Camera
-    lens: 30
+    lens: 0.03
 - command: edit.deselectAll
 - command: view.overlays
   params:

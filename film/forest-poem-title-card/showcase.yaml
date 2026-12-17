@@ -15,8 +15,8 @@ fonts: [lora/Lora-Variable.ttf]
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Mountain Verse, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: graphics.newRectangle, params: { frame: { x: 750, y: 110, width: 420, height: 500 }, duration: { seconds: 8 }, track: 1, time: 0 }, as: verse }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: footage }
+  - { command: graphics.newRectangle, params: { frame: { x: 750, y: 110, width: 420, height: 500 }, duration: 2032128000000, track: 1, time: 0 }, as: verse }
   - { command: graphics.set, params: { clip: $verse.clip, layer: 0, props: { name: Paper, fillColor: { rgb: "#f3efe6" }, opacity: 0.88, cornerRadius: 6, shadow: true, shadowOpacity: 0.3, shadowBlur: 40, shadowDistance: 6 } } }
   - { command: graphics.newText, params: { clip: $verse.clip, text: "Morning mist\nwalks into the pines;", position: [960, 268], fontSize: 42, fontFamily: Lora } }
   - { command: graphics.set, params: { clip: $verse.clip, layer: 1, props: { name: Line One, align: center, fillColor: { rgb: "#1f2a26" } } } }
@@ -28,8 +28,8 @@ steps:
   - { command: graphics.set, params: { clip: $verse.clip, layer: 4, props: { name: Seal Mark, align: center, fillColor: { rgb: "#f8efe4" } } } }
   - { command: graphics.newText, params: { clip: $verse.clip, text: IN THE PINES, position: [960, 176], fontSize: 20 } }
   - { command: graphics.set, params: { clip: $verse.clip, layer: 5, props: { name: Heading, align: center, tracking: 400, fillColor: { rgb: "#8a4a32" } } } }
-  - { command: effect.setParam, params: { clip: $verse.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $verse.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 1.2 } } }
+  - { command: effect.setParam, params: { clip: $verse.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $verse.clip, effect: opacity, param: opacity, value: 1, time: 304819200000 } }
   - { command: graphics.list, params: { clip: $verse.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2.5, fps: 10, max: 400 }

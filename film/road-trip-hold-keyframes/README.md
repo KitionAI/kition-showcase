@@ -11,7 +11,7 @@ A travel-map graphic where a marker jumps from town to town on hold keyframes in
 
 | | |
 |---|---|
-| Document | [road-trip-hold-keyframes.kfilm](road-trip-hold-keyframes.kfilm) (21 KB) |
+| Document | [road-trip-hold-keyframes.kfilm](road-trip-hold-keyframes.kfilm) (22 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 6.0 s; 3 video clips; 11 effects; 1 animated effect |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics`, `film.file.new-items` |
 | Built by | `kition-film`: 33 commands in 536 ms |
@@ -44,15 +44,13 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
   params:
     color:
       rgb: "#efe4cc"
-    duration:
-      seconds: 6
+    duration: 1524096000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newShape
   params:
     shape: path
@@ -73,8 +71,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
         - 412.8
       - - 356.1
         - 755.4
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 0
   as: map
@@ -223,8 +220,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
       y: 508
       width: 64
       height: 64
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 2
     time: 0
   as: marker
@@ -247,8 +243,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 360
       - 760
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -257,8 +252,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 760
       - 420
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -267,8 +261,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 1180
       - 640
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $marker.clip
@@ -277,8 +270,7 @@ put for a second and then jumps to the next town, the stop-motion look of a trav
     value:
       - 1560
       - 300
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setInterpolation
   params:
     clip: $marker.clip

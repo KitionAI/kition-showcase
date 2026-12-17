@@ -57,29 +57,25 @@ demo footage, in the document's own first sequence.
   as: sequence
 - command: item.newBarsAndTone
   params:
-    duration:
-      seconds: 5
+    duration: 1270080000000
   as: bars
 - command: item.newColorMatte
   params:
     color:
       rgb: "#0e0f12"
-    duration:
-      seconds: 5
+    duration: 1270080000000
   as: matte
 - command: timeline.place
   params:
     item: $bars.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
   as: barsClip
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 5
+    time: 1270080000000
   as: card
 - command: graphics.newText
   params:
@@ -89,8 +85,7 @@ demo footage, in the document's own first sequence.
       - 52
     fontSize: 24
     fontFamily: JetBrains Mono
-    duration:
-      seconds: 5
+    duration: 1270080000000
     track: 1
     time: 0
   as: label
@@ -115,8 +110,7 @@ demo footage, in the document's own first sequence.
       - 170
     fontSize: 44
     fontStyle: Bold
-    duration:
-      seconds: 5
+    duration: 1270080000000
     track: 1
     time: 1270080000000
   as: slate

@@ -11,7 +11,7 @@ A city-desk news bar with a red label and a headline crawl moving right to left.
 
 | | |
 |---|---|
-| Document | [news-ticker-crawl.kfilm](news-ticker-crawl.kfilm) (27 KB) |
+| Document | [news-ticker-crawl.kfilm](news-ticker-crawl.kfilm) (28 KB) |
 | Contents | 1280 × 720 @ 24 fps; 14.0 s; 3 video clips; 6 effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 16 commands in 808 ms |
@@ -53,8 +53,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
@@ -64,8 +63,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
       y: 634
       width: 1280
       height: 56
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: bar
@@ -158,8 +156,7 @@ move right to left across the ticker band with graphics.setRoll in crawlLeft mod
       - 0
       - 671
     fontSize: 24
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 2
     time: 0
   as: crawl

@@ -9,7 +9,7 @@ A three-page magazine — cover and a feature spread whose story threads from on
 
 | | |
 |---|---|
-| Document | [tideline-magazine-feature.klayout](tideline-magazine-feature.klayout) (15 KB) |
+| Document | [tideline-magazine-feature.klayout](tideline-magazine-feature.klayout) (14 KB) |
 | Contents | 3 pages; 9 stories; 16 paragraph styles |
 | Features | `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages`, `layout.object.fill-stroke`, `layout.object.options`, `layout.color.swatches` |
 | Built by | `kition-layout`: 114 commands in 1808 ms |
@@ -750,10 +750,10 @@ marker live on a two-page parent, B-Feature; the cover uses none. Colours are CM
       - $pull.id
     mode: boundingBox
     offset:
-      - 12
-      - 0
-      - 12
-      - 0
+      top: 12
+      left: 0
+      bottom: 12
+      right: 0
 - command: frame.add
   params:
     spread: 1

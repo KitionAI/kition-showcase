@@ -11,7 +11,7 @@ A short film nests its three-shot flashback and its date card into one clip, the
 
 | | |
 |---|---|
-| Document | [nested-flashback-look.kfilm](nested-flashback-look.kfilm) (29 KB) |
+| Document | [nested-flashback-look.kfilm](nested-flashback-look.kfilm) (30 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 3 video clips; 3 audio clips; 2 effects |
 | Features | `film.clip.properties`, `film.sequence.manage`, `film.effects.basics` |
 | Built by | `kition-film`: 12 commands in 40 ms |
@@ -54,8 +54,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 254016000000
     duration: 762048000000
   as: city
@@ -63,8 +62,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 3
+    time: 762048000000
     sourceIn: 254016000000
     duration: 508032000000
   as: dunes
@@ -72,8 +70,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 5
+    time: 1270080000000
     sourceIn: 1016064000000
     duration: 508032000000
   as: ocean
@@ -81,8 +78,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 7
+    time: 1778112000000
     sourceIn: 254016000000
     duration: 508032000000
   as: forest
@@ -90,8 +86,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
   params:
     item: 10
     track: V1
-    time:
-      seconds: 9
+    time: 2286144000000
     duration: 762048000000
   as: neon
 - command: graphics.newText
@@ -101,8 +96,7 @@ clip, instead of to every shot. The thumbnail is inside the flashback.
       - 1184
       - 640
     fontSize: 44
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 762048000000
   as: date

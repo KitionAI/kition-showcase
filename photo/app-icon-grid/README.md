@@ -87,10 +87,10 @@ the waves) and type. The wallpaper is a gradient fill layer.
       width: 74
       height: 88
     radii:
-      - 6
-      - 14
-      - 14
-      - 6
+      topLeft: 6
+      topRight: 14
+      bottomRight: 14
+      bottomLeft: 6
     fill:
       rgb: "#f4fffd"
     name: Journal Glyph
@@ -856,10 +856,10 @@ the waves) and type. The wallpaper is a gradient fill layer.
       width: 90
       height: 22
     radii:
-      - 14
-      - 14
-      - 0
-      - 0
+      topLeft: 14
+      topRight: 14
+      bottomRight: 0
+      bottomLeft: 0
     fill:
       rgb: "#2e1a73"
     name: Planner Header

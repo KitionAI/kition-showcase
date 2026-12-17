@@ -9,7 +9,7 @@ A design-system tokens page — colour variables with Light and Dark modes bound
 
 | | |
 |---|---|
-| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (8 KB) |
+| Document | [design-tokens-light-dark.kdesign](design-tokens-light-dark.kdesign) (9 KB) |
 | Contents | 1 page; 60 layers; 1200 × 690 design |
 | Features | `design.variable.manage`, `design.variable.bound`, `design.style.manage`, `design.text.format`, `design.layout.auto` |
 | Built by | `kition-design`: 110 commands in 261 ms |
@@ -997,10 +997,10 @@ The type scale on the left is four text styles (Display, Title, Body, Caption) m
     props:
       layout: horizontal
       padding:
-        - 10
-        - 16
-        - 10
-        - 16
+        top: 10
+        right: 16
+        bottom: 10
+        left: 16
       cornerRadius: 10
       mainAlign: center
       sizingH: fill

@@ -272,7 +272,7 @@ a warm rim behind the glass and a dim fill.
 - command: camera.set
   params:
     object: Camera
-    lens: 50
+    lens: 0.05
 - command: edit.deselectAll
 - command: view.overlays
   params:

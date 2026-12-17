@@ -15,21 +15,21 @@ document: { name: iris-out-ending.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Final Shot, width: 1920, height: 1080, fps: 24, video: 2, audio: 1 } }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 1270080000000, duration: 1524096000000, audio: false }, as: sea }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, sourceIn: 1270080000000, duration: 1524096000000, audio: false }, as: sea }
   - { command: mask.add, params: { clip: $sea.clips.0, shape: ellipse, center: [974, 508], size: [180, 180] }, as: iris }
   - { command: mask.set, params: { clip: $sea.clips.0, mask: 0, name: Iris, feather: 40 } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: opacity, mask: 0, param: expansion, value: 1200, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: opacity, mask: 0, param: expansion, value: 0, time: { seconds: 3.5 } } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: opacity, mask: 0, param: expansion, value: 1200, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: opacity, mask: 0, param: expansion, value: 0, time: 889056000000 } }
   # Keyframe times on a clip are media times: the clip starts 5 s into the source, so 3.5 s on the
   # timeline is 8.5 s of media (2 159 136 000 000 ticks).
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: opacity, param: expansion, mask: 0, mediaTime: 2159136000000, interpolation: easeIn } }
   - { command: mask.list, params: { clip: $sea.clips.0, time: 127008000000 }, as: open }
   - { command: mask.list, params: { clip: $sea.clips.0, time: 508032000000 }, as: closing }
   - { command: mask.list, params: { clip: $sea.clips.0, time: 1016064000000 }, as: closed }
-  - { command: graphics.newText, params: { text: THE END, position: [960, 700], fontSize: 72, duration: { seconds: 3 }, time: { frames: 72 }, track: 1 }, as: card }
+  - { command: graphics.newText, params: { text: THE END, position: [960, 700], fontSize: 72, duration: 762048000000, time: 762048000000, track: 1 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { align: center, tracking: 600, fillColor: { rgb: "#f3e3c3" } } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 3 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 4 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 762048000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 1016064000000 } }
 thumbnail: { at: 4.2 }
 preview: { from: 0, to: 5, fps: 10, max: 400 }
 expected:

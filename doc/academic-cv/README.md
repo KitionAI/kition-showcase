@@ -86,7 +86,7 @@ bracketed numbers, journal titles in italics. The footer carries the name and "P
     style: Dated Entry
     paragraph:
       indentLeft: 90
-      indentFirst: -90
+      indentFirstLine: -90
       spaceAfter: 4
       tabs:
         - pos: 90

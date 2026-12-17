@@ -12,13 +12,13 @@ description: |
   vignette keeps the edges dark. The headline and button arrive with Blur Slide.
 document: { name: liquid-gradient-hero-loop.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Hero Loop, duration: { seconds: 8 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Hero Loop, duration: 2032128000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Liquid, color: { rgb: "#2a1a5e" } }, as: liquid }
   - { command: effect.apply, params: { layers: [$liquid.layer], effect: "4-Color Gradient", params: { positionsColors/color1: { rgb: "#ff6a88" }, positionsColors/color2: { rgb: "#6a5cff" }, positionsColors/color3: { rgb: "#1fc8db" }, positionsColors/color4: { rgb: "#2b0f4c" }, positionsColors/point3: [180, 640], positionsColors/point4: [1120, 650] } } }
-  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point1", time: { seconds: 0 }, value: [160, 120] } }
-  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point1", time: { seconds: 8 }, value: [520, 260] } }
-  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point2", time: { seconds: 0 }, value: [1150, 110] } }
-  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point2", time: { seconds: 8 }, value: [880, 330] } }
+  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point1", time: 0, value: [160, 120] } }
+  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point1", time: 2032128000000, value: [520, 260] } }
+  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point2", time: 0, value: [1150, 110] } }
+  - { command: prop.addKey, params: { layer: $liquid.layer, path: "effects/#1/positionsColors/point2", time: 2032128000000, value: [880, 330] } }
   - { command: effect.apply, params: { layers: [$liquid.layer], effect: Turbulent Displace, params: { displacement: turbulentSmoother, amount: 260, size: 240, complexity: 2, pinning: pinAll } } }
   - { command: prop.setExpression, params: { layer: $liquid.layer, path: "effects/#2/evolution", expression: "time * 60" } }
   - { command: effect.apply, params: { layers: [$liquid.layer], effect: Fractal Noise, params: { fractalType: turbulentSmooth, contrast: 0.6, complexity: 3, opacity: 0.3, blendingMode: softLight } } }
@@ -26,16 +26,16 @@ steps:
   - { command: effect.apply, params: { layers: [$liquid.layer], effect: CC Vignette, params: { amount: 0.65, center: [640, 360] } } }
   - { command: layer.newText, params: { text: Move like water., position: [640, 360], fontSize: 96, fontFamily: Inter, style: Bold, fill: { rgb: "#ffffff" }, justify: center }, as: head }
   - { command: layer.style.add, params: { layers: [$head.layer], style: dropShadow, params: { opacity: 0.35, size: 40, distance: 10 } } }
-  - { command: layer.applyTextPreset, params: { layer: $head.layer, preset: blurSlide, start: { seconds: 0.3 } }, as: headIn }
+  - { command: layer.applyTextPreset, params: { layer: $head.layer, preset: blurSlide, start: 76204800000 }, as: headIn }
   - { command: layer.newText, params: { text: Calm tools for teams that ship every day, position: [640, 420], fontSize: 30, fontFamily: Inter, style: Medium, fill: { rgb: "#f2eaff" }, justify: center }, as: sub }
-  - { command: layer.applyTextPreset, params: { layer: $sub.layer, preset: blurSlide, variant: subtitle, start: { seconds: 0.9 } } }
+  - { command: layer.applyTextPreset, params: { layer: $sub.layer, preset: blurSlide, variant: subtitle, start: 228614400000 } }
   - { command: layer.newShape, params: { kind: roundedRectangle, name: Button, size: [230, 62], fill: { rgb: "#ffffff" }, position: [640, 500] }, as: btn }
   - { command: layer.style.add, params: { layers: [$btn.layer], style: dropShadow, params: { opacity: 0.4, size: 30, distance: 10 } } }
-  - { command: prop.addKey, params: { layer: $btn.layer, path: transform/opacity, time: { seconds: 1.4 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $btn.layer, path: transform/opacity, time: { seconds: 1.8 }, value: 1 } }
+  - { command: prop.addKey, params: { layer: $btn.layer, path: transform/opacity, time: 355622400000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $btn.layer, path: transform/opacity, time: 457228800000, value: 1 } }
   - { command: layer.newText, params: { text: Start free, position: [640, 510], fontSize: 26, fontFamily: Inter, style: Bold, fill: { rgb: "#3a1f7a" }, justify: center }, as: cta }
   - { command: layer.applyTextPreset, params: { layer: $cta.layer, preset: fadeUpCharacters } }
-  - { command: layer.timing, params: { layers: [$cta.layer], startTime: { seconds: 1.5 } } }
+  - { command: layer.timing, params: { layers: [$cta.layer], startTime: 381024000000 } }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 4, fps: 10, max: 400 }
 expected:

@@ -15,15 +15,15 @@ fonts: [lora/Lora-Variable.ttf]
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Tide Line, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: graphics.newText, params: { text: Between the Tides, position: [640, 534], fontSize: 80, fontFamily: Lora, fontStyle: Medium, duration: { seconds: 8 }, track: 1, time: 0 }, as: title }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, audio: false }, as: footage }
+  - { command: graphics.newText, params: { text: Between the Tides, position: [640, 534], fontSize: 80, fontFamily: Lora, fontStyle: Medium, duration: 2032128000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, layer: 0, props: { align: center, tracking: 20, fillColor: { rgb: "#fff4e6" }, shadow: true, shadowOpacity: 0.4, shadowBlur: 30 } } }
   - { command: graphics.newText, params: { clip: $title.clip, text: A FILM BY ISLA MORVEN, position: [640, 604], fontSize: 22 } }
   - { command: graphics.set, params: { clip: $title.clip, layer: 1, props: { align: center, tracking: 420, fillColor: { rgb: "#ffd9a8" } } } }
   - { command: graphics.newRectangle, params: { clip: $title.clip, frame: { x: 592, y: 567, width: 96, height: 2 } } }
   - { command: graphics.set, params: { clip: $title.clip, layer: 2, props: { name: Rule, fillColor: { rgb: "#ffd9a8" } } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 1.5 } } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: 381024000000 } }
   - { command: graphics.list, params: { clip: $title.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 3, fps: 10, max: 400 }

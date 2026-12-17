@@ -12,7 +12,7 @@ description: |
   cyan outer glow plus a hard red drop shadow give the chromatic fringe.
 document: { name: signal-lost-glitch-title.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Signal Lost, duration: { seconds: 5 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Signal Lost, duration: 1270080000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Backdrop, color: { rgb: "#05070c" } }, as: bg }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: Gradient Ramp, params: { shape: radialRamp, start: [640, 360], end: [640, 1000], startColor: { rgb: "#10233a" }, endColor: { rgb: "#020306" } } } }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: Grid, params: { width: 48, border: 1, color: { rgb: "#1be3ff" }, opacity: 0.12, blendingMode: screen } } }
@@ -21,18 +21,18 @@ steps:
   - { command: layer.style.add, params: { layers: [$title.layer], style: dropShadow, params: { color: { rgb: "#ff2a5f" }, opacity: 0.8, size: 0, distance: 7, angle: 160 } } }
   - { command: layer.applyTextPreset, params: { layer: $title.layer, preset: scramble }, as: scramble }
   - { command: layer.newText, params: { text: A NEW SERIES  ·  STREAMING THIS WINTER, position: [640, 470], fontSize: 26, fontFamily: Inter, style: SemiBold, fill: { rgb: "#7fe9ff" }, justify: center, tracking: 300 }, as: sub }
-  - { command: time.set, params: { time: { seconds: 1.5 } } }
+  - { command: time.set, params: { time: 381024000000 } }
   - { command: layer.applyTextPreset, params: { layer: $sub.layer, preset: fadeUpCharacters } }
   - { command: layer.newAdjustment, params: { name: Glitch }, as: glitch }
   - { command: effect.apply, params: { layers: [$glitch.layer], effect: VR Digital Glitch, params: { masterAmplitude: 0, distortionRate: 12, scanlines: 0.3 } } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 0 }, value: 0.8 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 0.3 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 2.2 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 2.3 }, value: 0.35 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 2.5 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 3.6 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 3.7 }, value: 0.6 } }
-  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: { seconds: 3.9 }, value: 0 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 0, value: 0.8 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 76204800000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 558835200000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 584236800000, value: 0.35 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 635040000000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 914457600000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 939859200000, value: 0.6 } }
+  - { command: prop.addKey, params: { layer: $glitch.layer, path: "effects/#1/masterAmplitude", time: 990662400000, value: 0 } }
   - { command: effect.apply, params: { layers: [$glitch.layer], effect: CC Vignette, params: { amount: 0.55, center: [640, 360] } } }
 thumbnail: { at: 3.7 }
 preview: { from: 0, to: 4, fps: 10, max: 400 }

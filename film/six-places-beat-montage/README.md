@@ -11,7 +11,7 @@ A summer travel recap cuts six scenes on the bar lines of its music, marked firs
 
 | | |
 |---|---|
-| Document | [six-places-beat-montage.kfilm](six-places-beat-montage.kfilm) (23 KB) |
+| Document | [six-places-beat-montage.kfilm](six-places-beat-montage.kfilm) (24 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 7 video clips; 1 audio clip; 2 effects; 7 markers |
 | Features | `film.timeline.basics`, `film.timeline.edit`, `film.markers.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 21 commands in 52 ms |
@@ -59,65 +59,56 @@ the recap's title.
   params:
     item: 11
     track: A1
-    time:
-      seconds: 0
+    time: 0
     duration: 5080320000000
   as: score
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 0
+    time: 0
     name: Bar 1
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 2
+    time: 508032000000
     name: Bar 2
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 4
+    time: 1016064000000
     name: Bar 3
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 6
+    time: 1524096000000
     name: Bar 4
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 8
+    time: 2032128000000
     name: Bar 5
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 10
+    time: 2540160000000
     name: Bar 6
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 12
+    time: 3048192000000
     name: End
     color: rose
 - command: timeline.place
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 762048000000
     duration: 508032000000
     audio: false
@@ -126,8 +117,7 @@ the recap's title.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 2.08
+    time: 528353280000
     sourceIn: 254016000000
     duration: 508032000000
     audio: false
@@ -137,8 +127,7 @@ the recap's title.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 3.92
+    time: 995742720000
     sourceIn: 508032000000
     duration: 508032000000
     audio: false
@@ -148,8 +137,7 @@ the recap's title.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 6.1
+    time: 1549497600000
     sourceIn: 1016064000000
     duration: 508032000000
     audio: false
@@ -159,8 +147,7 @@ the recap's title.
   params:
     item: 10
     track: V1
-    time:
-      seconds: 7.95
+    time: 2019427200000
     duration: 508032000000
     audio: false
     snap: markers
@@ -169,8 +156,7 @@ the recap's title.
   params:
     item: 6
     track: V1
-    time:
-      seconds: 10.05
+    time: 2552860800000
     sourceIn: 1016064000000
     duration: 508032000000
     audio: false
@@ -191,8 +177,7 @@ the recap's title.
       - 640
       - 328
     fontSize: 36
-    duration:
-      seconds: 2
+    duration: 508032000000
     track: 1
     time: 2540160000000
   as: card

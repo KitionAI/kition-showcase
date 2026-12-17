@@ -11,7 +11,7 @@ A customer quote in a serif face on a floating card with a shadow, over a warm m
 
 | | |
 |---|---|
-| Document | [testimonial-quote-card.kfilm](testimonial-quote-card.kfilm) (12 KB) |
+| Document | [testimonial-quote-card.kfilm](testimonial-quote-card.kfilm) (13 KB) |
 | Contents | 1280 × 720 @ 24 fps; 6.0 s; 2 video clips; 6 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.file.new-items` |
 | Built by | `kition-film`: 20 commands in 64 ms |
@@ -51,15 +51,13 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
   params:
     color:
       rgb: "#e9dccb"
-    duration:
-      seconds: 6
+    duration: 1524096000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newRectangle
   params:
     frame:
@@ -67,8 +65,7 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
       y: 135
       width: 760
       height: 450
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 0
   as: card
@@ -184,8 +181,7 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     value:
       - 640
       - 390
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -194,24 +190,21 @@ carries the name and the tracked role line. The card rises 30 px while it fades 
     value:
       - 640
       - 360
-    time:
-      seconds: 0.7
+    time: 177811200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 0.7
+    time: 177811200000
 - command: graphics.list
   params:
     clip: $card.clip

@@ -60,7 +60,7 @@ they generate, with hanging indents.
       align: left
       spaceBefore: 0
       spaceAfter: 0
-      indentFirst: 36
+      indentFirstLine: 36
       lineSpacing: 2
 - command: style.set
   params:
@@ -72,7 +72,7 @@ they generate, with hanging indents.
         rgb: "#000000"
     paragraph:
       align: center
-      indentFirst: 0
+      indentFirstLine: 0
       spaceAfter: 0
       lineSpacing: 2
 - command: style.set
@@ -85,7 +85,7 @@ they generate, with hanging indents.
         rgb: "#000000"
     paragraph:
       align: center
-      indentFirst: 0
+      indentFirstLine: 0
       spaceBefore: 0
       spaceAfter: 0
       lineSpacing: 2
@@ -98,7 +98,7 @@ they generate, with hanging indents.
     style: Centered Line
     paragraph:
       align: center
-      indentFirst: 0
+      indentFirstLine: 0
 - command: header.insert
   params:
     text: WIND AND BUMBLEBEE FORAGING

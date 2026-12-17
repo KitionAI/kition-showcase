@@ -15,7 +15,7 @@ description: |
 document: { name: matchday-versus-split.kfilm, width: 1280, height: 720 }
 steps:
   - { command: sequence.settings, params: { name: Matchday, width: 1280, height: 720, fps: 25 } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 720 }, duration: { seconds: 6 }, track: 0, time: 0 }, as: card }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 720 }, duration: 1524096000000, track: 0, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Away Side, fillColor: { rgb: "#b3202f" } } } }
   - { command: graphics.newShape, params: { clip: $card.clip, shape: path, position: [0, 0], points: [[0, 0], [720, 0], [560, 720], [0, 720]] } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Home Side, fillColor: { rgb: "#0f2a52" }, shadow: true, shadowOpacity: 0.6, shadowDistance: 0, shadowBlur: 50, shadowSize: 0 } } }
@@ -27,17 +27,17 @@ steps:
   - { command: graphics.set, params: { clip: $card.clip, layer: 4, props: { name: Versus, align: center, fillColor: { rgb: "#ffd23f" }, stroke: true, strokeColor: { rgb: "#111111" }, strokeWidth: 8, stroke2: true, stroke2Color: { rgb: "#ffd23f" }, stroke2Width: 16 } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: "SAT 19:30  ·  EASTPORT GROUND  ·  LEAGUE ROUND 7", position: [640, 640], fontSize: 24, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 5, props: { name: Fixture, align: center, tracking: 120, fillColor: { rgb: "#111111" }, background: true, backgroundColor: { rgb: "#ffffff" }, backgroundOpacity: 1, backgroundSize: 16, backgroundRadius: 4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 4, param: position, value: [-760, 0], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 4, param: position, value: [0, 0], time: { seconds: 0.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 5, param: position, value: [-460, 300], time: { seconds: 0.1 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 5, param: position, value: [300, 300], time: { seconds: 0.7 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 6, param: position, value: [1500, 300], time: { seconds: 0.1 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 6, param: position, value: [990, 300], time: { seconds: 0.7 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 0, time: { seconds: 0.7 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 1.3, time: { seconds: 0.9 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 1, time: { seconds: 1.05 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 8, param: opacity, value: 0, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 8, param: opacity, value: 1, time: { seconds: 1.4 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 4, param: position, value: [-760, 0], time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 4, param: position, value: [0, 0], time: 152409600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 5, param: position, value: [-460, 300], time: 25401600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 5, param: position, value: [300, 300], time: 177811200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 6, param: position, value: [1500, 300], time: 25401600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 6, param: position, value: [990, 300], time: 177811200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 0, time: 177811200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 1.3, time: 228614400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 7, param: scale, value: 1, time: 266716800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 8, param: opacity, value: 0, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 8, param: opacity, value: 1, time: 355622400000 } }
   - { command: graphics.list, params: { clip: $card.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2, fps: 12, max: 400 }

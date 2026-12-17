@@ -15,11 +15,11 @@ document: { name: end-screen-call-to-action.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: End Screen, width: 1280, height: 720, fps: 30, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, audio: false }, as: footage }
   - { command: effect.apply, params: { clips: [$footage.clips.0], effect: gaussianBlur } }
   - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussianBlur, param: blurriness, value: 36 } }
   - { command: effect.setParam, params: { clip: $footage.clips.0, effect: gaussianBlur, param: repeatEdge, value: true } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 720 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: card }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 720 }, duration: 2540160000000, track: 1, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Shade, fillColor: { rgb: "#0c0a1a" }, opacity: 0.55 } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: THANKS FOR WATCHING, position: [640, 132], fontSize: 46, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Heading, align: center, tracking: 200, fillColor: { rgb: "#ffffff" } } } }
@@ -39,8 +39,8 @@ steps:
   - { command: graphics.set, params: { clip: $card.clip, layer: 8, props: { name: Prompt, fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: SUBSCRIBE, position: [522, 598], fontSize: 20, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 9, props: { name: Button, tracking: 200, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#ff3e7f" }, backgroundOpacity: 1, backgroundSize: 8, backgroundRadius: 6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.6 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 152409600000 } }
   - { command: graphics.list, params: { clip: $card.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2, fps: 10, max: 400 }

@@ -11,7 +11,7 @@ A travel vlog freezes the city drive for two seconds and stamps the day's title 
 
 | | |
 |---|---|
-| Document | [freeze-frame-day-one.kfilm](freeze-frame-day-one.kfilm) (23 KB) |
+| Document | [freeze-frame-day-one.kfilm](freeze-frame-day-one.kfilm) (24 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 4 video clips; 2 audio clips; 3 effects |
 | Features | `film.clip.properties`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 9 commands in 34 ms |
@@ -53,8 +53,7 @@ frozen frame with its title.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 254016000000
     duration: 1524096000000
   as: drive
@@ -62,8 +61,7 @@ frozen frame with its title.
   params:
     clip: $drive.clips.0
     time: 635040000000
-    duration:
-      seconds: 2
+    duration: 508032000000
   as: hold
 - command: graphics.newShape
   params:
@@ -73,8 +71,7 @@ frozen frame with its title.
       y: 460
       width: 1280
       height: 260
-    duration:
-      seconds: 2
+    duration: 508032000000
     track: 1
     time: 635040000000
   as: card

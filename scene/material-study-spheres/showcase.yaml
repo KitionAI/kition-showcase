@@ -32,7 +32,7 @@ steps:
   - { command: object.shadeSmooth, params: { objects: [Gold, Steel, Glass, Plastic, Clay] } }
   - { command: object.transform, params: { objects: [Camera], location: [0, -7.2, 1.6] } }
   - { command: object.lookAt, params: { object: Camera, target: [0, 0, 0.45] } }
-  - { command: camera.set, params: { object: Camera, lens: 38 } }
+  - { command: camera.set, params: { object: Camera, lens: 0.038 } }
   - { command: object.addLight, params: { name: Softbox Key, lightKind: area, power: 900, color: "#fff4e8", location: [-3, -2, 7.5] } }
   - { command: object.lookAt, params: { object: Softbox Key, target: [0, 0, 0.5] } }
   - { command: light.set, params: { object: Softbox Key, radius: 1.5 } }

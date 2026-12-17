@@ -11,7 +11,7 @@ A documentary leaves the city at night through a two-second dip to black and com
 
 | | |
 |---|---|
-| Document | [chapter-break-dip-to-black.kfilm](chapter-break-dip-to-black.kfilm) (21 KB) |
+| Document | [chapter-break-dip-to-black.kfilm](chapter-break-dip-to-black.kfilm) (22 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 3 video clips; 2 audio clips; 2 effects; 1 animated effect; 1 transition |
 | Features | `film.transitions.basics`, `film.graphics.text-basics`, `film.effects.keyframes` |
 | Built by | `kition-film`: 12 commands in 112 ms |
@@ -55,16 +55,14 @@ coming up out of black.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 1524096000000
   as: city
 - command: timeline.place
   params:
     item: 8
     track: V1
-    time:
-      seconds: 6
+    time: 1524096000000
     sourceIn: 508032000000
     duration: 1524096000000
   as: desert
@@ -73,8 +71,7 @@ coming up out of black.
     clip: $desert.clips.0
     edge: in
     effect: dipToBlack
-    duration:
-      frames: 48
+    duration: 508032000000
   as: dip
 - command: graphics.newText
   params:
@@ -83,8 +80,7 @@ coming up out of black.
       - 640
       - 318
     fontSize: 30
-    duration:
-      seconds: 4.5
+    duration: 1143072000000
     track: 1
     time: 1397088000000
   as: card
@@ -123,32 +119,28 @@ coming up out of black.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 5.5
+    time: 1397088000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 6.2
+    time: 1574899200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 9.4
+    time: 2387750400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 10
+    time: 2540160000000
 ```
 
 </details>

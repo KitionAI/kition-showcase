@@ -20,7 +20,7 @@ steps:
   - { command: node.set, params: { ids: [$initial.selection.0], props: { name: Login, fill: { rgb: "#FBFAF6" }, clip: true } } }
   - { command: node.add, params: { kind: ellipse, parent: $initial.selection.0, name: Glow, x: 200, y: 640, width: 300, height: 300, props: { fill: { rgb: "#E4F2E8" } } }, as: glow }
   - { command: node.add, params: { kind: ellipse, parent: $initial.selection.0, name: Glow Small, x: -60, y: 760, width: 140, height: 140, props: { fill: { rgb: "#EEF6F0" } } }, as: glow2 }
-  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Content, x: 0, y: 0, width: 390, props: { fill: none, layout: vertical, padding: [104, 24, 36, 24], gap: 32, sizingV: hug } }, as: content }
+  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Content, x: 0, y: 0, width: 390, props: { fill: none, layout: vertical, padding: { top: 104, right: 24, bottom: 36, left: 24 }, gap: 32, sizingV: hug } }, as: content }
   # Brand.
   - { command: node.add, params: { kind: frame, parent: $content.id, name: Brand, props: { layout: vertical, gap: 14, fill: none, sizingH: fill, sizingV: hug } }, as: brand }
   - { command: node.add, params: { kind: frame, parent: $brand.id, name: Logo, width: 56, height: 56, props: { cornerRadius: 16, fills: [{ kind: linearGradient, stops: [{ rgb: "#3FAE6A" }, { rgb: "#1E6B4F" }] }] } }, as: logo }
@@ -31,26 +31,26 @@ steps:
   - { command: node.add, params: { kind: frame, parent: $content.id, name: Form, props: { layout: vertical, gap: 16, fill: none, sizingH: fill, sizingV: hug } }, as: form }
   - { command: node.add, params: { kind: frame, parent: $form.id, name: Email, props: { layout: vertical, gap: 6, fill: none, sizingH: fill, sizingV: hug } }, as: email }
   - { command: text.add, params: { text: Email, x: 0, y: 0, parent: $email.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#33413A" }] } } }
-  - { command: node.add, params: { kind: frame, parent: $email.id, name: Input, props: { layout: horizontal, padding: [15, 16, 15, 16], fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#D5DCD7" }, strokeWeight: 1, cornerRadius: 12, sizingH: fill, sizingV: hug } }, as: emailInput }
+  - { command: node.add, params: { kind: frame, parent: $email.id, name: Input, props: { layout: horizontal, padding: { top: 15, right: 16, bottom: 15, left: 16 }, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#D5DCD7" }, strokeWeight: 1, cornerRadius: 12, sizingH: fill, sizingV: hug } }, as: emailInput }
   - { command: text.add, params: { text: ana@greenhouse.example, x: 0, y: 0, parent: $emailInput.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 16, fills: [{ rgb: "#17261E" }] } } }
   - { command: node.add, params: { kind: frame, parent: $form.id, name: Password, props: { layout: vertical, gap: 6, fill: none, sizingH: fill, sizingV: hug } }, as: password }
   - { command: text.add, params: { text: Password, x: 0, y: 0, parent: $password.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#33413A" }] } } }
-  - { command: node.add, params: { kind: frame, parent: $password.id, name: Input, props: { layout: horizontal, padding: [15, 16, 15, 16], mainAlign: spaceBetween, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#3FAE6A" }, strokeWeight: 2, cornerRadius: 12, sizingH: fill, sizingV: hug } }, as: passInput }
+  - { command: node.add, params: { kind: frame, parent: $password.id, name: Input, props: { layout: horizontal, padding: { top: 15, right: 16, bottom: 15, left: 16 }, mainAlign: spaceBetween, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#3FAE6A" }, strokeWeight: 2, cornerRadius: 12, sizingH: fill, sizingV: hug } }, as: passInput }
   - { command: text.add, params: { text: "••••••••••", x: 0, y: 0, parent: $passInput.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 16, letterSpacing: "10%", fills: [{ rgb: "#17261E" }] } } }
   - { command: text.add, params: { text: Show, x: 0, y: 0, parent: $passInput.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 14, fills: [{ rgb: "#1E6B4F" }] } } }
   - { command: text.add, params: { text: Forgot password?, x: 0, y: 0, parent: $form.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 14, fills: [{ rgb: "#1E6B4F" }] } }, as: forgot }
   # Actions.
   - { command: node.add, params: { kind: frame, parent: $content.id, name: Actions, props: { layout: vertical, gap: 14, fill: none, sizingH: fill, sizingV: hug, crossAlign: center } }, as: actions }
-  - { command: node.add, params: { kind: frame, parent: $actions.id, name: Primary Button, props: { layout: horizontal, padding: [16, 24, 16, 24], mainAlign: center, fill: { rgb: "#1E6B4F" }, cornerRadius: 14, sizingH: fill, sizingV: hug, effects: [{ kind: dropShadow, color: { rgb: "#1E6B4F", alpha: 0.251 }, offset: [0, 6], radius: 16 }] } }, as: primary }
+  - { command: node.add, params: { kind: frame, parent: $actions.id, name: Primary Button, props: { layout: horizontal, padding: { top: 16, right: 24, bottom: 16, left: 24 }, mainAlign: center, fill: { rgb: "#1E6B4F" }, cornerRadius: 14, sizingH: fill, sizingV: hug, effects: [{ kind: dropShadow, color: { rgb: "#1E6B4F", alpha: 0.251 }, offset: { x: 0, y: 6 }, radius: 16 }] } }, as: primary }
   - { command: text.add, params: { text: Sign in, x: 0, y: 0, parent: $primary.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: text.add, params: { text: or, x: 0, y: 0, parent: $actions.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 13, fills: [{ rgb: "#8A968F" }] } } }
-  - { command: node.add, params: { kind: frame, parent: $actions.id, name: Secondary Button, props: { layout: horizontal, gap: 10, padding: [15, 24, 15, 24], mainAlign: center, crossAlign: center, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#C9D3CD" }, strokeWeight: 1, cornerRadius: 14, sizingH: fill, sizingV: hug } }, as: secondary }
+  - { command: node.add, params: { kind: frame, parent: $actions.id, name: Secondary Button, props: { layout: horizontal, gap: 10, padding: { top: 15, right: 24, bottom: 15, left: 24 }, mainAlign: center, crossAlign: center, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#C9D3CD" }, strokeWeight: 1, cornerRadius: 14, sizingH: fill, sizingV: hug } }, as: secondary }
   - { command: node.add, params: { kind: ellipse, parent: $secondary.id, name: Key, width: 14, height: 14, props: { fill: none, stroke: { rgb: "#17261E" }, strokeWeight: 2 } } }
   - { command: text.add, params: { text: Continue with a passkey, x: 0, y: 0, parent: $secondary.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 16, fills: [{ rgb: "#17261E" }] } } }
   - { command: text.add, params: { text: New here? Create an account, x: 0, y: 0, parent: $actions.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 14, fills: [{ rgb: "#5D6B63" }] } }, as: footer }
   - { command: text.style, params: { id: $footer.id, start: 10, end: 27, fontStyle: Semi Bold, textFills: [{ rgb: "#1E6B4F" }] } }
   # System chrome.
-  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Status Bar, x: 0, y: 0, width: 390, height: 48, props: { fill: none, layout: horizontal, padding: [16, 28, 0, 32], mainAlign: spaceBetween, sizingV: fixed } }, as: status }
+  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Status Bar, x: 0, y: 0, width: 390, height: 48, props: { fill: none, layout: horizontal, padding: { top: 16, right: 28, bottom: 0, left: 32 }, mainAlign: spaceBetween, sizingV: fixed } }, as: status }
   - { command: text.add, params: { text: "9:41", x: 0, y: 0, parent: $status.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 16, fills: [{ rgb: "#17261E" }] } } }
   - { command: node.add, params: { kind: rectangle, parent: $status.id, name: Battery, width: 26, height: 12, props: { cornerRadius: 3, fill: { rgb: "#17261E" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $initial.selection.0, name: Home Indicator, x: 128, y: 830, width: 134, height: 5, props: { cornerRadius: 3, fill: { rgb: "#17261E" } } } }

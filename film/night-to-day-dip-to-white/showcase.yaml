@@ -13,9 +13,9 @@ document: { name: night-to-day-dip-to-white.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Next Morning, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, sourceIn: 762048000000, duration: 1016064000000 }, as: night }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 4 }, sourceIn: 254016000000, duration: 1016064000000 }, as: morning }
-  - { command: sequence.applyVideoTransition, params: { clip: $morning.clips.0, edge: in, effect: dipToWhite, duration: { frames: 20 } }, as: flash }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 0, sourceIn: 762048000000, duration: 1016064000000 }, as: night }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 1016064000000, sourceIn: 254016000000, duration: 1016064000000 }, as: morning }
+  - { command: sequence.applyVideoTransition, params: { clip: $morning.clips.0, edge: in, effect: dipToWhite, duration: 211680000000 }, as: flash }
 thumbnail: { at: 4.17 }
 preview: { from: 2.5, to: 5.5, fps: 10, max: 400 }
 expected:

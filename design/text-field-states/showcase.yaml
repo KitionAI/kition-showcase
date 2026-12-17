@@ -20,22 +20,22 @@ steps:
   - { command: text.add, params: { text: "4 states  ·  Label (text)  ·  Show hint (boolean)", x: 48, y: 82, parent: $initial.selection.0, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 15, fills: [{ rgb: "#475569" }] } } }
   - { command: node.add, params: { kind: component, parent: $initial.selection.0, name: "State=Default", x: 60, y: 600, width: 300, props: { layout: vertical, gap: 6, fill: none, sizingV: hug } }, as: c0 }
   - { command: text.add, params: { text: Label, x: 0, y: 0, parent: $c0.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#334155" }] } }, as: lab0 }
-  - { command: node.add, params: { kind: frame, parent: $c0.id, name: Field, props: { layout: horizontal, padding: [12, 14, 12, 14], cornerRadius: 10, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#CBD5E1" }, strokeWeight: 1, sizingH: fill, sizingV: hug } }, as: f0 }
+  - { command: node.add, params: { kind: frame, parent: $c0.id, name: Field, props: { layout: horizontal, padding: { top: 12, right: 14, bottom: 12, left: 14 }, cornerRadius: 10, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#CBD5E1" }, strokeWeight: 1, sizingH: fill, sizingV: hug } }, as: f0 }
   - { command: text.add, params: { text: Value, x: 0, y: 0, parent: $f0.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 15, fills: [{ rgb: "#0F172A" }] } }, as: val0 }
   - { command: text.add, params: { text: "Helper text goes here", x: 0, y: 0, parent: $c0.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 12, fills: [{ rgb: "#64748B" }] } }, as: hint0 }
   - { command: node.add, params: { kind: component, parent: $initial.selection.0, name: "State=Focused", x: 70, y: 600, width: 300, props: { layout: vertical, gap: 6, fill: none, sizingV: hug } }, as: c1 }
   - { command: text.add, params: { text: Label, x: 0, y: 0, parent: $c1.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#334155" }] } }, as: lab1 }
-  - { command: node.add, params: { kind: frame, parent: $c1.id, name: Field, props: { layout: horizontal, padding: [12, 14, 12, 14], cornerRadius: 10, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#2563EB" }, strokeWeight: 2, sizingH: fill, sizingV: hug } }, as: f1 }
+  - { command: node.add, params: { kind: frame, parent: $c1.id, name: Field, props: { layout: horizontal, padding: { top: 12, right: 14, bottom: 12, left: 14 }, cornerRadius: 10, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#2563EB" }, strokeWeight: 2, sizingH: fill, sizingV: hug } }, as: f1 }
   - { command: text.add, params: { text: Value, x: 0, y: 0, parent: $f1.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 15, fills: [{ rgb: "#0F172A" }] } }, as: val1 }
   - { command: text.add, params: { text: "Helper text goes here", x: 0, y: 0, parent: $c1.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 12, fills: [{ rgb: "#64748B" }] } }, as: hint1 }
   - { command: node.add, params: { kind: component, parent: $initial.selection.0, name: "State=Error", x: 80, y: 600, width: 300, props: { layout: vertical, gap: 6, fill: none, sizingV: hug } }, as: c2 }
   - { command: text.add, params: { text: Label, x: 0, y: 0, parent: $c2.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#334155" }] } }, as: lab2 }
-  - { command: node.add, params: { kind: frame, parent: $c2.id, name: Field, props: { layout: horizontal, padding: [12, 14, 12, 14], cornerRadius: 10, fill: { rgb: "#FEF2F2" }, stroke: { rgb: "#DC2626" }, strokeWeight: 2, sizingH: fill, sizingV: hug } }, as: f2 }
+  - { command: node.add, params: { kind: frame, parent: $c2.id, name: Field, props: { layout: horizontal, padding: { top: 12, right: 14, bottom: 12, left: 14 }, cornerRadius: 10, fill: { rgb: "#FEF2F2" }, stroke: { rgb: "#DC2626" }, strokeWeight: 2, sizingH: fill, sizingV: hug } }, as: f2 }
   - { command: text.add, params: { text: Value, x: 0, y: 0, parent: $f2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 15, fills: [{ rgb: "#0F172A" }] } }, as: val2 }
   - { command: text.add, params: { text: "This doesn't look right", x: 0, y: 0, parent: $c2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 12, fills: [{ rgb: "#B91C1C" }] } }, as: hint2 }
   - { command: node.add, params: { kind: component, parent: $initial.selection.0, name: "State=Disabled", x: 90, y: 600, width: 300, props: { layout: vertical, gap: 6, fill: none, sizingV: hug, opacity: 0.6 } }, as: c3 }
   - { command: text.add, params: { text: Label, x: 0, y: 0, parent: $c3.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 13, fills: [{ rgb: "#334155" }] } }, as: lab3 }
-  - { command: node.add, params: { kind: frame, parent: $c3.id, name: Field, props: { layout: horizontal, padding: [12, 14, 12, 14], cornerRadius: 10, fill: { rgb: "#F1F5F9" }, stroke: { rgb: "#E2E8F0" }, strokeWeight: 1, sizingH: fill, sizingV: hug } }, as: f3 }
+  - { command: node.add, params: { kind: frame, parent: $c3.id, name: Field, props: { layout: horizontal, padding: { top: 12, right: 14, bottom: 12, left: 14 }, cornerRadius: 10, fill: { rgb: "#F1F5F9" }, stroke: { rgb: "#E2E8F0" }, strokeWeight: 1, sizingH: fill, sizingV: hug } }, as: f3 }
   - { command: text.add, params: { text: Value, x: 0, y: 0, parent: $f3.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 15, fills: [{ rgb: "#475569" }] } }, as: val3 }
   - { command: text.add, params: { text: "Helper text goes here", x: 0, y: 0, parent: $c3.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 12, fills: [{ rgb: "#64748B" }] } }, as: hint3 }
   - { command: component.combineVariants, params: { ids: [$c0.id, $c1.id, $c2.id, $c3.id] }, as: set }
@@ -52,7 +52,7 @@ steps:
   - { command: component.bindProperty, params: { layer: $val1.id, property: Value, field: characters } }
   - { command: component.bindProperty, params: { layer: $val2.id, property: Value, field: characters } }
   - { command: component.bindProperty, params: { layer: $val3.id, property: Value, field: characters } }
-  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Sign-up Form, x: 520, y: 130, width: 420, props: { layout: vertical, gap: 18, padding: 32, cornerRadius: 20, fill: { rgb: "#FFFFFF" }, sizingV: hug, effects: [{ kind: dropShadow, color: { rgb: "#0F172A", alpha: 0.078 }, offset: [0, 16], radius: 40 }] } }, as: form }
+  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Sign-up Form, x: 520, y: 130, width: 420, props: { layout: vertical, gap: 18, padding: 32, cornerRadius: 20, fill: { rgb: "#FFFFFF" }, sizingV: hug, effects: [{ kind: dropShadow, color: { rgb: "#0F172A", alpha: 0.078 }, offset: { x: 0, y: 16 }, radius: 40 }] } }, as: form }
   - { command: text.add, params: { text: Create your account, x: 0, y: 0, parent: $form.id, props: { fontFamily: Inter, fontStyle: Bold, fontSize: 22, fills: [{ rgb: "#0F172A" }] } } }
   - { command: instance.add, params: { component: $set.id, parent: $form.id }, as: in0 }
   - { command: instance.setProperties, params: { ids: [$in0.id], properties: { Label: "Full name", Value: "Robin Achterberg", "Show hint": true } } }
@@ -66,7 +66,7 @@ steps:
   - { command: instance.add, params: { component: $set.id, parent: $form.id }, as: in3 }
   - { command: instance.setProperties, params: { ids: [$in3.id], properties: { Label: "Invite code", Value: "—", "Show hint": false, State: Disabled } } }
   - { command: node.set, params: { ids: [$in3.id], props: { sizingH: fill } } }
-  - { command: node.add, params: { kind: frame, parent: $form.id, name: Submit, props: { layout: horizontal, mainAlign: center, padding: [13, 20, 13, 20], cornerRadius: 10, fill: { rgb: "#2563EB" }, sizingH: fill, sizingV: hug } }, as: submit }
+  - { command: node.add, params: { kind: frame, parent: $form.id, name: Submit, props: { layout: horizontal, mainAlign: center, padding: { top: 13, right: 20, bottom: 13, left: 20 }, cornerRadius: 10, fill: { rgb: "#2563EB" }, sizingH: fill, sizingV: hug } }, as: submit }
   - { command: text.add, params: { text: Create account, x: 0, y: 0, parent: $submit.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 15, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: component.properties, params: { id: $set.id }, as: props }
   - { command: component.properties, params: { id: $in2.id }, as: errorField }

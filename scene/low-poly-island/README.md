@@ -375,7 +375,7 @@ a sky-blue world light the scene.
 - command: camera.set
   params:
     object: Camera
-    lens: 38
+    lens: 0.038
 - command: edit.deselectAll
 - command: view.overlays
   params:

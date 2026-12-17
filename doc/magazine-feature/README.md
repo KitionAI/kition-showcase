@@ -58,7 +58,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
       align: justify
       spaceBefore: 0
       spaceAfter: 0
-      indentFirst: 14
+      indentFirstLine: 14
       lineSpacing: 1.12
 - command: style.add
   params:
@@ -77,7 +77,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
         rgb: "#B03A2E"
     paragraph:
       align: left
-      indentFirst: 0
+      indentFirstLine: 0
       spaceAfter: 8
 - command: style.add
   params:
@@ -94,7 +94,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
         rgb: "#1C1C1C"
     paragraph:
       align: left
-      indentFirst: 0
+      indentFirstLine: 0
       spaceAfter: 10
       lineSpacing: 0.95
 - command: style.add
@@ -112,7 +112,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
         rgb: "#464646"
     paragraph:
       align: left
-      indentFirst: 0
+      indentFirstLine: 0
       spaceAfter: 10
       lineSpacing: 1.15
 - command: style.add
@@ -131,7 +131,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
         rgb: "#6E6E6E"
     paragraph:
       align: left
-      indentFirst: 0
+      indentFirstLine: 0
       spaceAfter: 16
 - command: style.add
   params:
@@ -148,7 +148,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
         rgb: "#B03A2E"
     paragraph:
       align: left
-      indentFirst: 0
+      indentFirstLine: 0
       spaceBefore: 10
       spaceAfter: 4
       keepWithNext: true
@@ -160,7 +160,7 @@ in the second column with top-and-bottom wrapping, so the column breaks above it
   params:
     style: First Paragraph
     paragraph:
-      indentFirst: 0
+      indentFirstLine: 0
 - command: paragraph.style
   params:
     style: Section Tag

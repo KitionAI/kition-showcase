@@ -11,7 +11,7 @@ A 3D festival ticket swings round into view in front of a camera and settles at 
 
 | | |
 |---|---|
-| Document | [festival-ticket-card-flip.kmotion](festival-ticket-card-flip.kmotion) (23 KB) |
+| Document | [festival-ticket-card-flip.kmotion](festival-ticket-card-flip.kmotion) (24 KB) |
 | Contents | 6 s at 30 fps; 8 layers; 2 animated layers |
 | Features | `motion.view.3d`, `motion.camera.lights`, `motion.layer.basics`, `motion.keys.basics`, `motion.layer.styles` |
 | Built by | `kition-motion`: 24 commands in 201 ms |
@@ -40,8 +40,7 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
 - command: comp.settings
   params:
     name: Ticket Flip
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -178,45 +177,38 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time:
-      seconds: 0.2
+    time: 50803200000
     value: 90
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time:
-      seconds: 1.4
+    time: 355622400000
     value: -16
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationY
-    time:
-      seconds: 6
+    time: 1524096000000
     value: -8
 - command: keyframe.applyEase
   params:
     layer: $rig.layer
     path: transform/rotationY
     preset: cardFlip
-    start:
-      seconds: 0.2
-    end:
-      seconds: 1.4
+    start: 50803200000
+    end: 355622400000
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationX
-    time:
-      seconds: 0.2
+    time: 50803200000
     value: 12
 - command: prop.addKey
   params:
     layer: $rig.layer
     path: transform/rotationX
-    time:
-      seconds: 1.4
+    time: 355622400000
     value: 6
 - command: layer.newCamera
   params:
@@ -235,21 +227,18 @@ turn real perspective, and a long, slow Y Rotation drift keeps it alive after it
   params:
     layer: $title.layer
     preset: blurSlide
-    start:
-      seconds: 1.1
+    start: 279417600000
 - command: layer.applyTextPreset
   params:
     layer: $date.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 1.4
+    start: 355622400000
 - command: layer.applyTextPreset
   params:
     layer: $admit.layer
     preset: typewriter
-    start:
-      seconds: 1.4
+    start: 355622400000
   as: typed
 - command: layer.style.add
   params:

@@ -11,7 +11,7 @@ A gold badge pops in for a 100K-listener milestone while rays and two rings of d
 
 | | |
 |---|---|
-| Document | [milestone-confetti-burst.kmotion](milestone-confetti-burst.kmotion) (29 KB) |
+| Document | [milestone-confetti-burst.kmotion](milestone-confetti-burst.kmotion) (30 KB) |
 | Contents | 4 s at 30 fps; 7 layers; 4 animated layers |
 | Features | `motion.shape.paths`, `motion.keys.basics`, `motion.layer.styles`, `motion.text.animate`, `motion.layer.basics` |
 | Built by | `kition-motion`: 44 commands in 722 ms |
@@ -40,8 +40,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
 - command: comp.settings
   params:
     name: Milestone
-    duration:
-      seconds: 4
+    duration: 1016064000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -104,8 +103,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $rays.layer
     path: contents/group/transform/position
-    time:
-      seconds: 0.3
+    time: 76204800000
     value:
       - 0
       - -150
@@ -113,8 +111,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $rays.layer
     path: contents/group/transform/position
-    time:
-      seconds: 1.3
+    time: 330220800000
     value:
       - 0
       - -240
@@ -123,16 +120,13 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
     layer: $rays.layer
     path: contents/group/transform/position
     preset: snappy
-    start:
-      seconds: 0.3
-    end:
-      seconds: 1.3
+    start: 76204800000
+    end: 330220800000
 - command: prop.addKey
   params:
     layer: $rays.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 0.3
+    time: 76204800000
     value:
       - 1
       - 1.6
@@ -140,8 +134,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $rays.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 1.3
+    time: 330220800000
     value:
       - 0.6
       - 0
@@ -188,8 +181,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $dots.layer
     path: contents/group/transform/position
-    time:
-      seconds: 0.4
+    time: 101606400000
     value:
       - 0
       - -160
@@ -197,8 +189,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $dots.layer
     path: contents/group/transform/position
-    time:
-      seconds: 1.6
+    time: 406425600000
     value:
       - 0
       - -280
@@ -207,16 +198,13 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
     layer: $dots.layer
     path: contents/group/transform/position
     preset: snappy
-    start:
-      seconds: 0.4
-    end:
-      seconds: 1.6
+    start: 101606400000
+    end: 406425600000
 - command: prop.addKey
   params:
     layer: $dots.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 1
+    time: 254016000000
     value:
       - 1
       - 1
@@ -224,8 +212,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $dots.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 1.8
+    time: 457228800000
     value:
       - 0
       - 0
@@ -267,8 +254,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $mint.layer
     path: contents/group/transform/position
-    time:
-      seconds: 0.5
+    time: 127008000000
     value:
       - 0
       - -170
@@ -276,8 +262,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $mint.layer
     path: contents/group/transform/position
-    time:
-      seconds: 2
+    time: 508032000000
     value:
       - 0
       - -360
@@ -286,16 +271,13 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
     layer: $mint.layer
     path: contents/group/transform/position
     preset: out
-    start:
-      seconds: 0.5
-    end:
-      seconds: 2
+    start: 127008000000
+    end: 508032000000
 - command: prop.addKey
   params:
     layer: $mint.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 1.2
+    time: 304819200000
     value:
       - 1
       - 1
@@ -303,8 +285,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $mint.layer
     path: contents/group/transform/scale
-    time:
-      seconds: 2
+    time: 508032000000
     value:
       - 0
       - 0
@@ -339,8 +320,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $badge.layer
     path: transform/scale
-    time:
-      seconds: 0.1
+    time: 25401600000
     value:
       - 0
       - 0
@@ -349,8 +329,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $badge.layer
     path: transform/scale
-    time:
-      seconds: 0.6
+    time: 152409600000
     value:
       - 1
       - 1
@@ -360,10 +339,8 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
     layer: $badge.layer
     path: transform/scale
     preset: pop
-    start:
-      seconds: 0.1
-    end:
-      seconds: 0.6
+    start: 25401600000
+    end: 152409600000
 - command: layer.style.add
   params:
     layers:
@@ -391,8 +368,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
   params:
     layer: $num.layer
     preset: letterpress
-    start:
-      seconds: 0.4
+    start: 101606400000
 - command: layer.newText
   params:
     text: LISTENERS  ·  THANK YOU
@@ -412,8 +388,7 @@ speeds and colours, and the badge pops in with the `pop` curve before the number
     layer: $thanks.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0.3
+    start: 76204800000
 ```
 
 </details>

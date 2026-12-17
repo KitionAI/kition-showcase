@@ -14,15 +14,15 @@ document: { name: spotlight-mask-callout.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Explainer, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, audio: false }, as: dimmed }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, audio: false }, as: dimmed }
   - { command: effect.apply, params: { clips: [$dimmed.clips.0], effect: color } }
   - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: color, param: exposure, value: -1.5 } }
   - { command: effect.setParam, params: { clip: $dimmed.clips.0, effect: color, param: saturation, value: 30 } }
-  - { command: timeline.place, params: { item: 8, track: V2, time: { seconds: 0 }, audio: false }, as: lit }
+  - { command: timeline.place, params: { item: 8, track: V2, time: 0, audio: false }, as: lit }
   - { command: mask.add, params: { clip: $lit.clips.0, shape: ellipse, center: [1380, 330], size: [560, 460] }, as: spot }
   - { command: mask.set, params: { clip: $lit.clips.0, mask: 0, feather: 80, name: Spotlight } }
   - { command: mask.list, params: { clip: $lit.clips.0 }, as: masks }
-  - { command: graphics.newText, params: { text: THE SUN AT 4 PM, position: [1380, 660], fontSize: 46, duration: { seconds: 15 }, track: 2, time: 0 }, as: caption }
+  - { command: graphics.newText, params: { text: THE SUN AT 4 PM, position: [1380, 660], fontSize: 46, duration: 3810240000000, track: 2, time: 0 }, as: caption }
   - { command: graphics.set, params: { clip: $caption.clip, props: { fontStyle: Bold, align: center, tracking: 120, fillColor: { rgb: "#ffffff" }, shadow: true } } }
   - { command: graphics.newText, params: { clip: $caption.clip, text: "38° above the horizon, still hot enough to move sand", position: [1380, 720], fontSize: 32 } }
   - { command: graphics.set, params: { clip: $caption.clip, props: { align: center, fillColor: { rgb: "#f3d9b5" }, shadow: true } } }

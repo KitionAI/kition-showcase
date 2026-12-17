@@ -56,21 +56,18 @@ The title fades in once the wall is complete.
   params:
     color:
       rgb: "#101418"
-    duration:
-      seconds: 10
+    duration: 2540160000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: timeline.place
   params:
     item: 5
     track: V2
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: sea
@@ -88,16 +85,14 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
     effect: motion
     param: scale
     value: 0.485
-    time:
-      seconds: 0.75
+    time: 190512000000
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -109,8 +104,7 @@ The title fades in once the wall is complete.
   params:
     item: 6
     track: V3
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: aurora
@@ -128,16 +122,14 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0.25
+    time: 63504000000
 - command: effect.setParam
   params:
     clip: $aurora.clips.0
     effect: motion
     param: scale
     value: 0.485
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setInterpolation
   params:
     clip: $aurora.clips.0
@@ -149,8 +141,7 @@ The title fades in once the wall is complete.
   params:
     item: 8
     track: V4
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: dunes
@@ -168,16 +159,14 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $dunes.clips.0
     effect: motion
     param: scale
     value: 0.485
-    time:
-      seconds: 1.25
+    time: 317520000000
 - command: effect.setInterpolation
   params:
     clip: $dunes.clips.0
@@ -189,8 +178,7 @@ The title fades in once the wall is complete.
   params:
     item: 9
     track: V5
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: forest
@@ -208,16 +196,14 @@ The title fades in once the wall is complete.
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0.75
+    time: 190512000000
 - command: effect.setParam
   params:
     clip: $forest.clips.0
     effect: motion
     param: scale
     value: 0.485
-    time:
-      seconds: 1.5
+    time: 381024000000
 - command: effect.setInterpolation
   params:
     clip: $forest.clips.0
@@ -232,11 +218,9 @@ The title fades in once the wall is complete.
       - 960
       - 556
     fontSize: 44
-    duration:
-      seconds: 8.75
+    duration: 2222640000000
     track: 5
-    time:
-      frames: 30
+    time: 317520000000
   as: title
 - command: graphics.set
   params:

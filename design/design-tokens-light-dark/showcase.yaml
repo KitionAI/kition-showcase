@@ -112,7 +112,7 @@ steps:
   - { command: variable.bind, params: { ids: [$cardTitle.id], field: fills/0/color, variable: $v_text.id } }
   - { command: text.add, params: { text: Twelve new articles from the people you follow., x: 0, y: 0, parent: $card.id, width: 196, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 14, lineHeight: "145%", textAutoResize: height, sizingH: fill } }, as: cardBody }
   - { command: variable.bind, params: { ids: [$cardBody.id], field: fills/0/color, variable: $v_muted.id } }
-  - { command: node.add, params: { kind: frame, parent: $card.id, name: Button, props: { layout: horizontal, padding: [10, 16, 10, 16], cornerRadius: 10, mainAlign: center, sizingH: fill, sizingV: hug } }, as: cardBtn }
+  - { command: node.add, params: { kind: frame, parent: $card.id, name: Button, props: { layout: horizontal, padding: { top: 10, right: 16, bottom: 10, left: 16 }, cornerRadius: 10, mainAlign: center, sizingH: fill, sizingV: hug } }, as: cardBtn }
   - { command: variable.bind, params: { ids: [$cardBtn.id], field: fills/0/color, variable: $v_accent.id } }
   - { command: text.add, params: { text: Read now, x: 0, y: 0, parent: $cardBtn.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 14, fills: [{ rgb: "#FFFFFF" }] } }, as: btnText }
   - { command: variable.bind, params: { ids: [$btnText.id], field: fills/0/color, variable: $v_onaccent.id } }

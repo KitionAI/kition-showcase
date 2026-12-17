@@ -11,7 +11,7 @@ A 9:16 night-market promo for short-video feeds, with footage filled to the tall
 
 | | |
 |---|---|
-| Document | [vertical-reels-promo.kfilm](vertical-reels-promo.kfilm) (30 KB) |
+| Document | [vertical-reels-promo.kfilm](vertical-reels-promo.kfilm) (31 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 14.0 s; 3 video clips; 7 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.clip.properties`, `film.effects.keyframes` |
 | Built by | `kition-film`: 22 commands in 452 ms |
@@ -58,8 +58,7 @@ The headline lands with a quick scale-down while the copy fades in.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -73,8 +72,7 @@ The headline lands with a quick scale-down while the copy fades in.
       y: 0
       width: 1080
       height: 1920
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: shade
@@ -95,8 +93,7 @@ The headline lands with a quick scale-down while the copy fades in.
       - 640
     fontSize: 44
     fontStyle: Bold
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 2
     time: 0
   as: copy
@@ -216,32 +213,28 @@ The headline lands with a quick scale-down while the copy fades in.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: 4
     param: scale
     value: 1.25
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $copy.clip
     effect: 4
     param: scale
     value: 1
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: graphics.list
   params:
     clip: $copy.clip

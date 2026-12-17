@@ -15,9 +15,9 @@ document: { name: story-launch-countdown.kfilm, width: 1080, height: 1920 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Drop Countdown Story, width: 1080, height: 1920, fps: 30, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 10, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: timeline.place, params: { item: 10, track: V1, time: 0, audio: false }, as: footage }
   - { command: clip.fillFrame, params: { clips: [$footage.clips.0] } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 1920 }, duration: { seconds: 5 }, track: 1, time: 0 }, as: story }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 1920 }, duration: 1270080000000, track: 1, time: 0 }, as: story }
   - { command: graphics.set, params: { clip: $story.clip, layer: 0, props: { name: Shade, fillColor: { rgb: "#120a24" }, opacity: 0.88 } } }
   - { command: graphics.newText, params: { clip: $story.clip, text: THE AUTUMN DROP, position: [540, 520], fontSize: 44, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $story.clip, layer: 1, props: { name: Tag, align: center, tracking: 200, fillColor: { rgb: "#120a24" }, background: true, backgroundColor: { rgb: "#c6ff4d" }, backgroundOpacity: 1, backgroundSize: 24, backgroundRadius: 40 } } }
@@ -32,23 +32,23 @@ steps:
   - { command: graphics.newText, params: { clip: $story.clip, text: Tap the link to shop the collection, position: [540, 1490], fontSize: 38 } }
   - { command: graphics.set, params: { clip: $story.clip, layer: 6, props: { name: Prompt, align: center, fillColor: { rgb: "#cbbfe6" } } } }
   # Source Text holds between keyframes: 3, 2, 1, then empty while NOW LIVE takes over
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "3", time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "2", time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "1", time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "", time: { seconds: 3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: opacity, value: 0, time: { seconds: 3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: opacity, value: 1, time: { seconds: 3.1 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: scale, value: 1.4, time: { seconds: 3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: scale, value: 1, time: { seconds: 3.3 } } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "3", time: 0 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "2", time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "1", time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 6, param: text, value: "", time: 762048000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: opacity, value: 0, time: 762048000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: opacity, value: 1, time: 787449600000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: scale, value: 1.4, time: 762048000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 7, param: scale, value: 1, time: 838252800000 } }
   # the ring pulses on every count
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: { seconds: 0.3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: { seconds: 1.3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: { seconds: 2.3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.25, time: { seconds: 3 } } }
-  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: { seconds: 3.3 } } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: 0 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: 76204800000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: 330220800000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.12, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: 584236800000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1.25, time: 762048000000 } }
+  - { command: effect.setParam, params: { clip: $story.clip, effect: 5, param: scale, value: 1, time: 838252800000 } }
   - { command: graphics.list, params: { clip: $story.clip }, as: list }
 thumbnail: { at: 1.5 }
 preview: { from: 0, to: 4, fps: 10, max: 400 }

@@ -144,7 +144,7 @@ loaded with the sample.
     style: Sub Item
     paragraph:
       indentLeft: 24
-      indentFirst: -24
+      indentFirstLine: -24
       tabs:
         - pos: 24
           align: left

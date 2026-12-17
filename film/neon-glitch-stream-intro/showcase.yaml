@@ -14,19 +14,19 @@ document: { name: neon-glitch-stream-intro.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Starting Soon, width: 1920, height: 1080, fps: 30, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 10, track: V1, time: { seconds: 0 }, audio: false }, as: neon }
+  - { command: timeline.place, params: { item: 10, track: V1, time: 0, audio: false }, as: neon }
   - { command: effect.apply, params: { clips: [$neon.clips.0], effect: color } }
   - { command: effect.setParam, params: { clip: $neon.clips.0, effect: color, param: exposure, value: -2.2 } }
   - { command: effect.setParam, params: { clip: $neon.clips.0, effect: color, param: saturation, value: 85 } }
   - { command: effect.apply, params: { clips: [$neon.clips.0], effect: vrDigitalGlitch } }
   - { command: effect.setParam, params: { clip: $neon.clips.0, effect: vrDigitalGlitch, param: amplitude, value: 60 } }
-  - { command: graphics.newText, params: { text: STARTING SOON, position: [960, 580], fontSize: 180, duration: { seconds: 10 }, track: 1, time: 0 }, as: title }
+  - { command: graphics.newText, params: { text: STARTING SOON, position: [960, 580], fontSize: 180, duration: 2540160000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 40, fillColor: { rgb: "#ffffff" } } } }
   - { command: effect.apply, params: { clips: [$title.clip], effect: rgbSplit } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: rgbSplit, param: amount, value: 60, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: rgbSplit, param: amount, value: 12, time: { seconds: 1 } } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: rgbSplit, param: amount, value: 60, time: 0 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: rgbSplit, param: amount, value: 12, time: 254016000000 } }
   - { command: effect.apply, params: { clips: [$title.clip], effect: wonderGlow } }
-  - { command: graphics.newText, params: { text: THE STREAM BEGINS IN A MOMENT, position: [960, 690], fontSize: 40, duration: { seconds: 10 }, track: 2, time: 0 }, as: subtitle }
+  - { command: graphics.newText, params: { text: THE STREAM BEGINS IN A MOMENT, position: [960, 690], fontSize: 40, duration: 2540160000000, track: 2, time: 0 }, as: subtitle }
   - { command: graphics.set, params: { clip: $subtitle.clip, props: { align: center, tracking: 300, fillColor: { rgb: "#9ff6ff" } } } }
 thumbnail: { at: 2 }
 preview: { from: 0, to: 2, fps: 15, max: 400 }

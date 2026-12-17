@@ -11,7 +11,7 @@ A video podcast card with cover art, episode title and an animated waveform over
 
 | | |
 |---|---|
-| Document | [podcast-episode-card.kfilm](podcast-episode-card.kfilm) (73 KB) |
+| Document | [podcast-episode-card.kfilm](podcast-episode-card.kfilm) (77 KB) |
 | Contents | 1280 × 720 @ 30 fps; 8.0 s; 2 video clips; 1 audio clip; 31 effects; 24 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes`, `film.audio.basics` |
 | Built by | `kition-film`: 211 commands in 14710 ms |
@@ -56,21 +56,18 @@ under the card on A1.
   params:
     color:
       rgb: "#10302e"
-    duration:
-      seconds: 8
+    duration: 2032128000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: timeline.place
   params:
     item: 11
     track: A1
-    time:
-      seconds: 0
+    time: 0
     duration: 2032128000000
   as: music
 - command: graphics.newRectangle
@@ -80,8 +77,7 @@ under the card on A1.
       y: 180
       width: 320
       height: 320
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: card
@@ -646,1152 +642,1008 @@ under the card on A1.
     effect: 10
     param: height
     value: 30
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
     param: height
     value: 104
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
     param: height
     value: 88
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
     param: height
     value: 80
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
     param: height
     value: 120
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 10
     param: height
     value: 30
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 58
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 76
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 62
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 92
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 96
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 11
     param: height
     value: 58
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 92
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 50
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 30
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 104
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 88
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 12
     param: height
     value: 92
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 64
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 110
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 84
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 76
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 62
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 13
     param: height
     value: 64
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 120
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 64
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 60
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 50
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 30
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 14
     param: height
     value: 120
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 84
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 140
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 128
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 110
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 84
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 15
     param: height
     value: 84
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 46
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 40
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 34
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 64
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 60
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 16
     param: height
     value: 46
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 104
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 98
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 58
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 140
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 128
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 17
     param: height
     value: 104
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 140
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 56
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 46
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 40
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 34
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 18
     param: height
     value: 140
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 96
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 120
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 112
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 98
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 58
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 19
     param: height
     value: 96
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 60
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 96
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 70
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 56
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 46
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 20
     param: height
     value: 60
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 112
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 88
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 80
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 120
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 112
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 21
     param: height
     value: 112
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 76
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 62
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 92
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 96
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 70
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 22
     param: height
     value: 76
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 40
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 30
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 104
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 88
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 80
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 23
     param: height
     value: 40
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 88
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 84
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 76
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 62
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 92
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 24
     param: height
     value: 88
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 128
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 60
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 50
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 30
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 104
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 25
     param: height
     value: 128
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 70
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 128
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 110
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 84
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 76
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 26
     param: height
     value: 70
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 50
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 34
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 64
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 60
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 50
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 27
     param: height
     value: 50
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 98
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 58
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 140
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 128
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 110
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 28
     param: height
     value: 98
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 62
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 46
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 40
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 34
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 64
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 29
     param: height
     value: 62
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 34
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 112
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 98
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 58
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 140
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 30
     param: height
     value: 34
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 80
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 70
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 56
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 46
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 40
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 31
     param: height
     value: 80
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 110
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 80
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 120
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 112
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 98
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 32
     param: height
     value: 110
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 56
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 92
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 96
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 70
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 56
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 33
     param: height
     value: 56
-    time:
-      seconds: 2
+    time: 508032000000
 - command: graphics.list
   params:
     clip: $card.clip

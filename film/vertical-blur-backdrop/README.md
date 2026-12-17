@@ -11,7 +11,7 @@ A landscape clip fitted into a 9:16 vertical frame over a blurred, enlarged copy
 
 | | |
 |---|---|
-| Document | [vertical-blur-backdrop.kfilm](vertical-blur-backdrop.kfilm) (20 KB) |
+| Document | [vertical-blur-backdrop.kfilm](vertical-blur-backdrop.kfilm) (21 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 18.0 s; 3 video clips; 4 effects |
 | Features | `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 14 commands in 401 ms |
@@ -51,8 +51,7 @@ matches the frame. A caption names the moment.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: backdrop
 - command: effect.setParam
@@ -93,8 +92,7 @@ matches the frame. A caption names the moment.
   params:
     item: 5
     track: V2
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: picture
 - command: effect.setParam
@@ -110,8 +108,7 @@ matches the frame. A caption names the moment.
       - 540
       - 560
     fontSize: 64
-    duration:
-      seconds: 18
+    duration: 4572288000000
     track: 2
     time: 0
   as: caption

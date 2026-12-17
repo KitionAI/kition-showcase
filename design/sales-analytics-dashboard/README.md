@@ -9,7 +9,7 @@ A 1440 × 900 desktop dashboard — sidebar navigation, KPI cards that share the
 
 | | |
 |---|---|
-| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (15 KB) |
+| Document | [sales-analytics-dashboard.kdesign](sales-analytics-dashboard.kdesign) (17 KB) |
 | Contents | 1 page; 134 layers; 1440 × 900 design |
 | Features | `design.layout.auto`, `design.layout.auto-row`, `design.object.frames-shapes-text`, `design.shape.primitives`, `design.paint.fill-stroke`, `design.text.format` |
 | Built by | `kition-design`: 139 commands in 1808 ms |
@@ -63,10 +63,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: vertical
       padding:
-        - 28
-        - 20
-        - 28
-        - 20
+        top: 28
+        right: 20
+        bottom: 28
+        left: 20
       gap: 6
       fill:
         rgb: "#0F172A"
@@ -84,10 +84,10 @@ list is rows with space-between alignment and status pills that hug their text.
       crossAlign: center
       fill: none
       padding:
-        - 0
-        - 8
-        - 24
-        - 8
+        top: 0
+        right: 8
+        bottom: 24
+        left: 8
       sizingH: fill
       sizingV: hug
   as: logoRow
@@ -127,10 +127,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill:
         rgb: "#1E293B"
@@ -170,10 +170,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill: none
       sizingH: fill
@@ -212,10 +212,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill: none
       sizingH: fill
@@ -254,10 +254,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill: none
       sizingH: fill
@@ -296,10 +296,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill: none
       sizingH: fill
@@ -338,10 +338,10 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 12
-        - 11
-        - 12
+        top: 11
+        right: 12
+        bottom: 11
+        left: 12
       cornerRadius: 10
       fill: none
       sizingH: fill
@@ -378,10 +378,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: vertical
       padding:
-        - 28
-        - 32
-        - 28
-        - 32
+        top: 28
+        right: 32
+        bottom: 28
+        left: 32
       gap: 24
       fill: none
       sizingH: fill
@@ -445,10 +445,10 @@ list is rows with space-between alignment and status pills that hug their text.
       layout: horizontal
       gap: 8
       padding:
-        - 9
-        - 14
-        - 9
-        - 14
+        top: 9
+        right: 14
+        bottom: 9
+        left: 14
       cornerRadius: 10
       fill:
         rgb: "#FFFFFF"
@@ -532,10 +532,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#DCFCE7"
@@ -604,10 +604,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#DCFCE7"
@@ -676,10 +676,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#DCFCE7"
@@ -748,10 +748,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#E0F2FE"
@@ -847,18 +847,18 @@ list is rows with space-between alignment and status pills that hug their text.
       gap: 14
       crossAlign: max
       padding:
-        - 0
-        - 4
-        - 0
-        - 4
+        top: 0
+        right: 4
+        bottom: 0
+        left: 4
       fill: none
       stroke:
         rgb: "#E2E8F0"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: fixed
@@ -872,10 +872,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 76
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -888,10 +888,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 88
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -904,10 +904,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 102
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -920,10 +920,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 98
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -936,10 +936,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 120
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -952,10 +952,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 144
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -968,10 +968,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 138
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -984,10 +984,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 156
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -1000,10 +1000,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 166
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -1016,10 +1016,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 182
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -1032,10 +1032,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 192
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#C7D2FE"
       sizingH: fill
@@ -1048,10 +1048,10 @@ list is rows with space-between alignment and status pills that hug their text.
     height: 208
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 0
-        - 0
+        topLeft: 6
+        topRight: 6
+        bottomRight: 0
+        bottomLeft: 0
       fill:
         rgb: "#6366F1"
       sizingH: fill
@@ -1064,10 +1064,10 @@ list is rows with space-between alignment and status pills that hug their text.
       layout: horizontal
       mainAlign: spaceBetween
       padding:
-        - 0
-        - 6
-        - 0
-        - 6
+        top: 0
+        right: 6
+        bottom: 0
+        left: 6
       fill: none
       sizingH: fill
       sizingV: hug
@@ -1476,10 +1476,10 @@ list is rows with space-between alignment and status pills that hug their text.
       layout: vertical
       gap: 0
       padding:
-        - 16
-        - 20
-        - 8
-        - 20
+        top: 16
+        right: 20
+        bottom: 8
+        left: 20
       cornerRadius: 14
       fill:
         rgb: "#FFFFFF"
@@ -1497,10 +1497,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 0
-        - 0
-        - 8
-        - 0
+        top: 0
+        right: 0
+        bottom: 8
+        left: 0
       fill: none
       sizingH: fill
       sizingV: hug
@@ -1527,18 +1527,18 @@ list is rows with space-between alignment and status pills that hug their text.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 10
-        - 0
-        - 10
-        - 0
+        top: 10
+        right: 0
+        bottom: 10
+        left: 0
       fill: none
       stroke:
         rgb: "#F1F5F9"
       strokeSides:
-        - 1
-        - 0
-        - 0
-        - 0
+        top: 1
+        right: 0
+        bottom: 0
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -1592,10 +1592,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 10
-        - 3
-        - 10
+        top: 3
+        right: 10
+        bottom: 3
+        left: 10
       cornerRadius: 999
       fill:
         rgb: "#DCFCE7"
@@ -1624,18 +1624,18 @@ list is rows with space-between alignment and status pills that hug their text.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 10
-        - 0
-        - 10
-        - 0
+        top: 10
+        right: 0
+        bottom: 10
+        left: 0
       fill: none
       stroke:
         rgb: "#F1F5F9"
       strokeSides:
-        - 1
-        - 0
-        - 0
-        - 0
+        top: 1
+        right: 0
+        bottom: 0
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -1689,10 +1689,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 10
-        - 3
-        - 10
+        top: 3
+        right: 10
+        bottom: 3
+        left: 10
       cornerRadius: 999
       fill:
         rgb: "#E0F2FE"
@@ -1721,18 +1721,18 @@ list is rows with space-between alignment and status pills that hug their text.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 10
-        - 0
-        - 10
-        - 0
+        top: 10
+        right: 0
+        bottom: 10
+        left: 0
       fill: none
       stroke:
         rgb: "#F1F5F9"
       strokeSides:
-        - 1
-        - 0
-        - 0
-        - 0
+        top: 1
+        right: 0
+        bottom: 0
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -1786,10 +1786,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 10
-        - 3
-        - 10
+        top: 3
+        right: 10
+        bottom: 3
+        left: 10
       cornerRadius: 999
       fill:
         rgb: "#FEF3C7"
@@ -1818,18 +1818,18 @@ list is rows with space-between alignment and status pills that hug their text.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 10
-        - 0
-        - 10
-        - 0
+        top: 10
+        right: 0
+        bottom: 10
+        left: 0
       fill: none
       stroke:
         rgb: "#F1F5F9"
       strokeSides:
-        - 1
-        - 0
-        - 0
-        - 0
+        top: 1
+        right: 0
+        bottom: 0
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -1883,10 +1883,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 10
-        - 3
-        - 10
+        top: 3
+        right: 10
+        bottom: 3
+        left: 10
       cornerRadius: 999
       fill:
         rgb: "#DCFCE7"
@@ -1915,18 +1915,18 @@ list is rows with space-between alignment and status pills that hug their text.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 10
-        - 0
-        - 10
-        - 0
+        top: 10
+        right: 0
+        bottom: 10
+        left: 0
       fill: none
       stroke:
         rgb: "#F1F5F9"
       strokeSides:
-        - 1
-        - 0
-        - 0
-        - 0
+        top: 1
+        right: 0
+        bottom: 0
+        left: 0
       strokeWeight: 1
       sizingH: fill
       sizingV: hug
@@ -1980,10 +1980,10 @@ list is rows with space-between alignment and status pills that hug their text.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 10
-        - 3
-        - 10
+        top: 3
+        right: 10
+        bottom: 3
+        left: 10
       cornerRadius: 999
       fill:
         rgb: "#F1F5F9"

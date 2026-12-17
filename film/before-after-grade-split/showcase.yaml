@@ -14,8 +14,8 @@ document: { name: before-after-grade-split.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Grade Comparison, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, audio: false }, as: before }
-  - { command: timeline.place, params: { item: 6, track: V2, time: { seconds: 0 }, audio: false }, as: after }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 0, audio: false }, as: before }
+  - { command: timeline.place, params: { item: 6, track: V2, time: 0, audio: false }, as: after }
   - { command: effect.apply, params: { clips: [$after.clips.0], effect: color } }
   - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: exposure, value: 0.6 } }
   - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: contrast, value: 30 } }
@@ -24,7 +24,7 @@ steps:
   - { command: effect.setParam, params: { clip: $after.clips.0, effect: color, param: vibrance, value: 30 } }
   - { command: effect.apply, params: { clips: [$after.clips.0], effect: crop } }
   - { command: effect.setParam, params: { clip: $after.clips.0, effect: crop, param: left, value: 50 } }
-  - { command: graphics.newRectangle, params: { frame: { x: 957, y: 0, width: 6, height: 1080 }, duration: { seconds: 16 }, track: 2, time: 0 }, as: labels }
+  - { command: graphics.newRectangle, params: { frame: { x: 957, y: 0, width: 6, height: 1080 }, duration: 4064256000000, track: 2, time: 0 }, as: labels }
   - { command: graphics.set, params: { clip: $labels.clip, props: { fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newText, params: { clip: $labels.clip, text: BEFORE, position: [80, 120], fontSize: 44 } }
   - { command: graphics.set, params: { clip: $labels.clip, props: { fontStyle: Bold, tracking: 200, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#000000" }, backgroundOpacity: 0.55, backgroundSize: 18 } } }

@@ -14,9 +14,9 @@ description: |
 document: { name: privacy-mosaic-redaction.kfilm, width: 1920, height: 1080 }
 steps:
   - { command: sequence.settings, params: { name: Support Walkthrough, fps: 30 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#dfe5ec" }, duration: { seconds: 8 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 160, width: 1200, height: 760 }, duration: { seconds: 8 }, track: 1, time: 0 }, as: card }
+  - { command: item.newColorMatte, params: { color: { rgb: "#dfe5ec" }, duration: 2032128000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 160, width: 1200, height: 760 }, duration: 2032128000000, track: 1, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { fillColor: { rgb: "#ffffff" }, shadow: true } } }
   - { command: graphics.newRectangle, params: { clip: $card.clip, frame: { x: 360, y: 160, width: 1200, height: 100 } } }
   - { command: graphics.set, params: { clip: $card.clip, props: { fillColor: { rgb: "#2f4b7c" } } } }
@@ -34,8 +34,8 @@ steps:
   - { command: graphics.set, params: { clip: $card.clip, props: { fillColor: { rgb: "#1d2533" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: 1 × Linen tea towel, position: [410, 736], fontSize: 44 } }
   - { command: graphics.set, params: { clip: $card.clip, props: { fillColor: { rgb: "#1d2533" } } } }
-  - { command: item.newAdjustmentLayer, params: { duration: { seconds: 8 } }, as: adjustment }
-  - { command: timeline.place, params: { item: $adjustment.item, track: V3, time: { seconds: 0 } }, as: blur }
+  - { command: item.newAdjustmentLayer, params: { duration: 2032128000000 }, as: adjustment }
+  - { command: timeline.place, params: { item: $adjustment.item, track: V3, time: 0 }, as: blur }
   - { command: effect.apply, params: { clips: [$blur.clips.0], effect: mosaic } }
   - { command: effect.setParam, params: { clip: $blur.clips.0, effect: mosaic, param: horizontal, value: 96 } }
   - { command: effect.setParam, params: { clip: $blur.clips.0, effect: mosaic, param: vertical, value: 54 } }

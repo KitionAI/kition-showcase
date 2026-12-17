@@ -343,7 +343,7 @@ random turn. A plate, a linen-coloured table and a window-like area light finish
 - command: camera.set
   params:
     object: Camera
-    lens: 50
+    lens: 0.05
 - command: frame.set
   params:
     frame: 2

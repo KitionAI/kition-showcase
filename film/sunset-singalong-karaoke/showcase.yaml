@@ -14,31 +14,31 @@ document: { name: sunset-singalong-karaoke.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Golden Hour Lyric Video, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 508032000000, duration: 2032128000000, audio: false }, as: sea }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 0 }, duration: 2032128000000 }, as: song }
-  - { command: caption.newTrack, params: { format: Subtitle, name: Lyrics, language: en }, as: lyrics }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, sourceIn: 508032000000, duration: 2032128000000, audio: false }, as: sea }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 0, duration: 2032128000000 }, as: song }
+  - { command: caption.newTrack, params: { format: subtitle, name: Lyrics, language: en }, as: lyrics }
   - { command: caption.setStyle, params: { track: $lyrics.track, fontSize: 60, color: { rgb: "#ffffff" }, background: false, outline: 6, outlineColor: { rgb: "#2a1630" }, highlightColor: { rgb: "#ffc94a" }, highlightScale: 1.15, margin: 0.1 } }
   - command: caption.add
     params:
       track: $lyrics.track
       words:
-        - { text: Hold, start: { seconds: 0.5 }, end: { seconds: 0.9 } }
-        - { text: on, start: { seconds: 0.9 }, end: { seconds: 1.2 } }
-        - { text: to, start: { seconds: 1.2 }, end: { seconds: 1.4 } }
-        - { text: the, start: { seconds: 1.4 }, end: { seconds: 1.6 } }
-        - { text: golden, start: { seconds: 1.6 }, end: { seconds: 2.3 } }
-        - { text: light, start: { seconds: 2.3 }, end: { seconds: 3.4 } }
+        - { text: Hold, start: 127008000000, end: 228614400000 }
+        - { text: on, start: 228614400000, end: 304819200000 }
+        - { text: to, start: 304819200000, end: 355622400000 }
+        - { text: the, start: 355622400000, end: 406425600000 }
+        - { text: golden, start: 406425600000, end: 584236800000 }
+        - { text: light, start: 584236800000, end: 863654400000 }
     as: line1
   - command: caption.add
     params:
       track: $lyrics.track
       words:
-        - { text: We, start: { seconds: 3.75 }, end: { seconds: 4 } }
-        - { text: were, start: { seconds: 4 }, end: { seconds: 4.3 } }
-        - { text: never, start: { seconds: 4.3 }, end: { seconds: 4.9 } }
-        - { text: meant, start: { seconds: 4.9 }, end: { seconds: 5.4 } }
-        - { text: to, start: { seconds: 5.4 }, end: { seconds: 5.6 } }
-        - { text: stay, start: { seconds: 5.6 }, end: { seconds: 6.8 } }
+        - { text: We, start: 952560000000, end: 1016064000000 }
+        - { text: were, start: 1016064000000, end: 1092268800000 }
+        - { text: never, start: 1092268800000, end: 1244678400000 }
+        - { text: meant, start: 1244678400000, end: 1371686400000 }
+        - { text: to, start: 1371686400000, end: 1422489600000 }
+        - { text: stay, start: 1422489600000, end: 1727308800000 }
     as: line2
   - { command: caption.list, params: { track: $lyrics.track }, as: list }
 thumbnail: { at: 4.6 }

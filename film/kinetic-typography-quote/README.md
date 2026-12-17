@@ -55,15 +55,13 @@ Scale is turned off.
   params:
     color:
       rgb: "#1b1f3b"
-    duration:
-      seconds: 6
+    duration: 1524096000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newText
   params:
     text: MAKE IT SIMPLE.
@@ -72,8 +70,7 @@ Scale is turned off.
       - 270
     fontSize: 96
     fontStyle: Bold
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 0
   as: quote
@@ -145,112 +142,98 @@ Scale is turned off.
     effect: 3
     param: opacity
     value: 0
-    time:
-      seconds: 0.2
+    time: 50803200000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: opacity
     value: 1
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: scale
     value: 1.6
-    time:
-      seconds: 0.2
+    time: 50803200000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 3
     param: scale
     value: 1
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: opacity
     value: 0
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: opacity
     value: 1
-    time:
-      seconds: 1.1
+    time: 279417600000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: scale
     value: 1.6
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 4
     param: scale
     value: 1
-    time:
-      seconds: 1.1
+    time: 279417600000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: opacity
     value: 0
-    time:
-      seconds: 1.4
+    time: 355622400000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: opacity
     value: 1
-    time:
-      seconds: 1.7
+    time: 431827200000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: scale
     value: 1.6
-    time:
-      seconds: 1.4
+    time: 355622400000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 1.7
+    time: 431827200000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 6
     param: scaleWidth
     value: 0
-    time:
-      seconds: 1.8
+    time: 457228800000
 - command: effect.setParam
   params:
     clip: $quote.clip
     effect: 6
     param: scaleWidth
     value: 1
-    time:
-      seconds: 2.2
+    time: 558835200000
 - command: effect.setInterpolation
   params:
     clip: $quote.clip

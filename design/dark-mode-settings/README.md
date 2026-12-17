@@ -9,7 +9,7 @@ A dark-theme mobile settings screen of grouped lists, built from a Toggle compon
 
 | | |
 |---|---|
-| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (6 KB) |
+| Document | [dark-mode-settings.kdesign](dark-mode-settings.kdesign) (7 KB) |
 | Contents | 1 page; 56 layers; 588 × 844 design |
 | Features | `design.component.manage`, `design.component.instances`, `design.layout.auto`, `design.object.frames-shapes-text`, `design.text.format` |
 | Built by | `kition-design`: 58 commands in 25 ms |
@@ -53,10 +53,10 @@ and controls stay at the edges.
       layout: vertical
       gap: 22
       padding:
-        - 60
-        - 16
-        - 32
-        - 16
+        top: 60
+        right: 16
+        bottom: 32
+        left: 16
 - command: node.add
   params:
     kind: component
@@ -306,10 +306,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -317,10 +317,10 @@ and controls stay at the edges.
       stroke:
         rgb: "#2C2C2E"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: r0_0
 - command: text.add
@@ -350,10 +350,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -361,10 +361,10 @@ and controls stay at the edges.
       stroke:
         rgb: "#2C2C2E"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: r0_1
 - command: text.add
@@ -394,10 +394,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -476,10 +476,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -487,10 +487,10 @@ and controls stay at the edges.
       stroke:
         rgb: "#2C2C2E"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: r1_0
 - command: text.add
@@ -520,10 +520,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -531,10 +531,10 @@ and controls stay at the edges.
       stroke:
         rgb: "#2C2C2E"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: r1_1
 - command: text.add
@@ -570,10 +570,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -653,10 +653,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug
@@ -664,10 +664,10 @@ and controls stay at the edges.
       stroke:
         rgb: "#2C2C2E"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: r2_0
 - command: text.add
@@ -703,10 +703,10 @@ and controls stay at the edges.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 12
-        - 16
-        - 12
-        - 16
+        top: 12
+        right: 16
+        bottom: 12
+        left: 16
       fill: none
       sizingH: fill
       sizingV: hug

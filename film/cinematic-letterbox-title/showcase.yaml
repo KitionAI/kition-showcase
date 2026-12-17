@@ -14,23 +14,23 @@ document: { name: cinematic-letterbox-title.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: The Long Crossing, width: 1280, height: 720, fps: 24, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.08, time: { seconds: 8 } } }
-  - { command: graphics.newText, params: { text: THE LONG CROSSING, position: [640, 372], fontSize: 64, fontStyle: Medium, duration: { seconds: 8 }, track: 1, time: 0 }, as: title }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, audio: false }, as: footage }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: 0 } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.08, time: 2032128000000 } }
+  - { command: graphics.newText, params: { text: THE LONG CROSSING, position: [640, 372], fontSize: 64, fontStyle: Medium, duration: 2032128000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, layer: 0, props: { name: Title, align: center, tracking: 320, fillColor: { rgb: "#fff6ea" }, shadow: true, shadowColor: { rgb: "#3a1a05" }, shadowOpacity: 0.7, shadowBlur: 50, shadowSize: 8, shadowDistance: 0 } } }
   - { command: graphics.newText, params: { clip: $title.clip, text: A JOURNEY ON FOOT ACROSS THE RED SANDS, position: [640, 422], fontSize: 20 } }
   - { command: graphics.set, params: { clip: $title.clip, layer: 1, props: { name: Tagline, align: center, tracking: 360, fillColor: { rgb: "#fff1dc" }, shadow: true, shadowColor: { rgb: "#3a1a05" }, shadowOpacity: 0.7, shadowBlur: 30, shadowSize: 4, shadowDistance: 0 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 92 }, duration: { seconds: 8 }, track: 2, time: 0 }, as: bars }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1280, height: 92 }, duration: 2032128000000, track: 2, time: 0 }, as: bars }
   - { command: graphics.set, params: { clip: $bars.clip, layer: 0, props: { name: Top Bar, fillColor: { rgb: "#000000" } } } }
   - { command: graphics.newRectangle, params: { clip: $bars.clip, frame: { x: 0, y: 628, width: 1280, height: 92 } } }
   - { command: graphics.set, params: { clip: $bars.clip, layer: 1, props: { name: Bottom Bar, fillColor: { rgb: "#000000" } } } }
-  - { command: effect.setParam, params: { clip: $bars.clip, effect: 3, param: position, value: [640, -46], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $bars.clip, effect: 3, param: position, value: [640, 46], time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $bars.clip, effect: 4, param: position, value: [640, 766], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $bars.clip, effect: 4, param: position, value: [640, 674], time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 2.5 } } }
+  - { command: effect.setParam, params: { clip: $bars.clip, effect: 3, param: position, value: [640, -46], time: 0 } }
+  - { command: effect.setParam, params: { clip: $bars.clip, effect: 3, param: position, value: [640, 46], time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $bars.clip, effect: 4, param: position, value: [640, 766], time: 0 } }
+  - { command: effect.setParam, params: { clip: $bars.clip, effect: 4, param: position, value: [640, 674], time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: 635040000000 } }
   - { command: graphics.list, params: { clip: $title.clip }, as: list }
 thumbnail: { at: 4 }
 preview: { from: 0, to: 3, fps: 10, max: 400 }

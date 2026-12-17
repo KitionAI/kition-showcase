@@ -262,7 +262,7 @@ composition, lit by one big soft key and a lilac world.
 - command: camera.set
   params:
     object: Camera
-    lens: 48
+    lens: 0.048
 - command: edit.deselectAll
 - command: view.overlays
   params:

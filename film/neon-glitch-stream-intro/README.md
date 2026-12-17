@@ -11,7 +11,7 @@ A starting-soon screen for a live stream, with neon footage torn by a digital gl
 
 | | |
 |---|---|
-| Document | [neon-glitch-stream-intro.kfilm](neon-glitch-stream-intro.kfilm) (24 KB) |
+| Document | [neon-glitch-stream-intro.kfilm](neon-glitch-stream-intro.kfilm) (25 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 10.0 s; 3 video clips; 6 effects; 1 animated effect |
 | Features | `film.effects.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 15 commands in 189 ms |
@@ -50,8 +50,7 @@ so the title snaps into focus.
   params:
     item: 10
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: neon
 - command: effect.apply
@@ -89,8 +88,7 @@ so the title snaps into focus.
       - 960
       - 580
     fontSize: 180
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: title
@@ -114,16 +112,14 @@ so the title snaps into focus.
     effect: rgbSplit
     param: amount
     value: 60
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: rgbSplit
     param: amount
     value: 12
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.apply
   params:
     clips:
@@ -136,8 +132,7 @@ so the title snaps into focus.
       - 960
       - 690
     fontSize: 40
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 2
     time: 0
   as: subtitle

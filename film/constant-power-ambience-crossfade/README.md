@@ -52,8 +52,7 @@ pictures. The frame shown is the middle of both transitions.
     item: 5
     track: V1
     audioTrack: A1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 762048000000
     duration: 1524096000000
   as: sea
@@ -62,8 +61,7 @@ pictures. The frame shown is the middle of both transitions.
     item: 9
     track: V1
     audioTrack: A1
-    time:
-      seconds: 6
+    time: 1524096000000
     sourceIn: 254016000000
     duration: 1524096000000
   as: forest
@@ -72,15 +70,13 @@ pictures. The frame shown is the middle of both transitions.
     clip: $forest.clips.0
     edge: in
     effect: crossDissolve
-    duration:
-      frames: 24
+    duration: 254016000000
   as: dissolve
 - command: sequence.applyAudioTransition
   params:
     clip: $forest.clips.1
     effect: constantPower
-    duration:
-      frames: 24
+    duration: 254016000000
   as: crossfade
 - command: graphics.newText
   params:
@@ -89,8 +85,7 @@ pictures. The frame shown is the middle of both transitions.
       - 120
       - 940
     fontSize: 44
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 1
     time: 0
   as: label

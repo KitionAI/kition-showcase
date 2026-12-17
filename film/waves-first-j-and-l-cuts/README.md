@@ -60,8 +60,7 @@ of its neighbours.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 254016000000
     duration: 1270080000000
   as: city
@@ -69,8 +68,7 @@ of its neighbours.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 5
+    time: 1270080000000
     sourceIn: 762048000000
     duration: 1270080000000
   as: ocean
@@ -78,8 +76,7 @@ of its neighbours.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 10
+    time: 2540160000000
     sourceIn: 254016000000
     duration: 1270080000000
   as: forest
@@ -93,8 +90,7 @@ of its neighbours.
       - 640
       - 196
     fontSize: 64
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 1397088000000
   as: title
@@ -112,15 +108,13 @@ of its neighbours.
   params:
     left: $city.clips.1
     right: $ocean.clips.1
-    delta:
-      frames: -24
+    delta: -254016000000
   as: jcut
 - command: timeline.roll
   params:
     left: $ocean.clips.1
     right: $forest.clips.1
-    delta:
-      frames: 24
+    delta: 254016000000
   as: lcut
 ```
 

@@ -107,10 +107,10 @@ state and one hides its hint — all through `instance.setProperties`.
     props:
       layout: horizontal
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 10
       fill:
         rgb: "#FFFFFF"
@@ -181,10 +181,10 @@ state and one hides its hint — all through `instance.setProperties`.
     props:
       layout: horizontal
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 10
       fill:
         rgb: "#FFFFFF"
@@ -255,10 +255,10 @@ state and one hides its hint — all through `instance.setProperties`.
     props:
       layout: horizontal
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 10
       fill:
         rgb: "#FEF2F2"
@@ -330,10 +330,10 @@ state and one hides its hint — all through `instance.setProperties`.
     props:
       layout: horizontal
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 10
       fill:
         rgb: "#F1F5F9"
@@ -484,8 +484,8 @@ state and one hides its hint — all through `instance.setProperties`.
             rgb: "#0F172A"
             alpha: 0.078
           offset:
-            - 0
-            - 16
+            x: 0
+            y: 16
           radius: 40
   as: form
 - command: text.add
@@ -587,10 +587,10 @@ state and one hides its hint — all through `instance.setProperties`.
       layout: horizontal
       mainAlign: center
       padding:
-        - 13
-        - 20
-        - 13
-        - 20
+        top: 13
+        right: 20
+        bottom: 13
+        left: 20
       cornerRadius: 10
       fill:
         rgb: "#2563EB"

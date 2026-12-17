@@ -104,7 +104,7 @@ with the sample.
     style: Numbered Point
     paragraph:
       indentLeft: 18
-      indentFirst: -18
+      indentFirstLine: -18
       tabs:
         - pos: 18
           align: left

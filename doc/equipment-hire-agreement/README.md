@@ -138,7 +138,7 @@ without borders. Set in Caladea and Carlito, loaded with the sample.
     style: Article Item
     paragraph:
       indentLeft: 22
-      indentFirst: -22
+      indentFirstLine: -22
       tabs:
         - pos: 22
           align: left

@@ -11,7 +11,7 @@ Black bars crop a 16:9 frame to 2.39:1 for a widescreen film title over the dune
 
 | | |
 |---|---|
-| Document | [cinematic-letterbox-title.kfilm](cinematic-letterbox-title.kfilm) (23 KB) |
+| Document | [cinematic-letterbox-title.kfilm](cinematic-letterbox-title.kfilm) (24 KB) |
 | Contents | 1280 × 720 @ 24 fps; 15.0 s; 3 video clips; 4 effects; 4 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes` |
 | Built by | `kition-film`: 19 commands in 42 ms |
@@ -55,8 +55,7 @@ over the dunes while the footage pushes in slowly.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: effect.setParam
@@ -65,16 +64,14 @@ over the dunes while the footage pushes in slowly.
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
     value: 1.08
-    time:
-      seconds: 8
+    time: 2032128000000
 - command: graphics.newText
   params:
     text: THE LONG CROSSING
@@ -83,8 +80,7 @@ over the dunes while the footage pushes in slowly.
       - 372
     fontSize: 64
     fontStyle: Medium
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: title
@@ -137,8 +133,7 @@ over the dunes while the footage pushes in slowly.
       y: 0
       width: 1280
       height: 92
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 2
     time: 0
   as: bars
@@ -174,8 +169,7 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - -46
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -184,8 +178,7 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 46
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -194,8 +187,7 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 766
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $bars.clip
@@ -204,24 +196,21 @@ over the dunes while the footage pushes in slowly.
     value:
       - 640
       - 674
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 2.5
+    time: 635040000000
 - command: graphics.list
   params:
     clip: $title.clip

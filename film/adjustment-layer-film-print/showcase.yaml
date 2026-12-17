@@ -15,26 +15,26 @@ document: { name: adjustment-layer-film-print.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Summer Reel, width: 1920, height: 1080, fps: 24, video: 5, audio: 1 } }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: sea }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, duration: 2540160000000, audio: false }, as: sea }
   - { command: effect.apply, params: { clips: [$sea.clips.0], effect: crop } }
   - { command: effect.setParam, params: { clip: $sea.clips.0, effect: crop, param: left, value: 33.33 } }
   - { command: effect.setParam, params: { clip: $sea.clips.0, effect: crop, param: right, value: 33.33 } }
   - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [320, 540] } }
-  - { command: timeline.place, params: { item: 8, track: V2, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: dunes }
+  - { command: timeline.place, params: { item: 8, track: V2, time: 0, duration: 2540160000000, audio: false }, as: dunes }
   - { command: effect.apply, params: { clips: [$dunes.clips.0], effect: crop } }
   - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: crop, param: left, value: 33.33 } }
   - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: crop, param: right, value: 33.33 } }
-  - { command: timeline.place, params: { item: 9, track: V3, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: forest }
+  - { command: timeline.place, params: { item: 9, track: V3, time: 0, duration: 2540160000000, audio: false }, as: forest }
   - { command: effect.apply, params: { clips: [$forest.clips.0], effect: crop } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: crop, param: left, value: 33.33 } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: crop, param: right, value: 33.33 } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: position, value: [1600, 540] } }
-  - { command: item.newAdjustmentLayer, params: { duration: { seconds: 10 } }, as: adjustment }
-  - { command: timeline.place, params: { item: $adjustment.item, track: V4, time: { seconds: 0 } }, as: layer }
+  - { command: item.newAdjustmentLayer, params: { duration: 2540160000000 }, as: adjustment }
+  - { command: timeline.place, params: { item: $adjustment.item, track: V4, time: 0 }, as: layer }
   - { command: color.applyPreset, params: { name: Faded Print, clips: [$layer.clips.0] } }
   - { command: effect.apply, params: { clips: [$layer.clips.0], effect: vignette } }
   - { command: effect.setParam, params: { clip: $layer.clips.0, effect: vignette, param: amount, value: -55 } }
-  - { command: graphics.newText, params: { text: SUMMER REEL, position: [960, 1000], fontSize: 64, duration: { seconds: 10 }, track: 4, time: 0 }, as: title }
+  - { command: graphics.newText, params: { text: SUMMER REEL, position: [960, 1000], fontSize: 64, duration: 2540160000000, track: 4, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 400, fillColor: { rgb: "#fff4e0" }, shadow: true } } }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 3, fps: 8, max: 400 }

@@ -62,10 +62,10 @@ are Bricolage Grotesque, everything else Inter.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 24
-        - 96
-        - 24
-        - 96
+        top: 24
+        right: 96
+        bottom: 24
+        left: 96
       fill: none
       sizingH: fill
       sizingV: hug
@@ -175,10 +175,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 10
-        - 18
-        - 10
-        - 18
+        top: 10
+        right: 18
+        bottom: 10
+        left: 18
       cornerRadius: 999
       fill:
         rgb: "#1C1917"
@@ -207,10 +207,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 64
       crossAlign: center
       padding:
-        - 56
-        - 96
-        - 72
-        - 96
+        top: 56
+        right: 96
+        bottom: 72
+        left: 96
       fill: none
       sizingH: fill
       sizingV: hug
@@ -235,10 +235,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 6
-        - 12
-        - 6
-        - 12
+        top: 6
+        right: 12
+        bottom: 6
+        left: 12
       cornerRadius: 999
       fill:
         rgb: "#FFEDD5"
@@ -310,10 +310,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 16
-        - 26
-        - 16
-        - 26
+        top: 16
+        right: 26
+        bottom: 16
+        left: 26
       cornerRadius: 999
       fill:
         rgb: "#C2410C"
@@ -325,8 +325,8 @@ are Bricolage Grotesque, everything else Inter.
             rgb: "#C2410C"
             alpha: 0.251
           offset:
-            - 0
-            - 8
+            x: 0
+            y: 8
           radius: 20
   as: heroPrimary
 - command: text.add
@@ -349,10 +349,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 16
-        - 26
-        - 16
-        - 26
+        top: 16
+        right: 26
+        bottom: 16
+        left: 26
       cornerRadius: 999
       fill:
         rgb: "#FFFFFF"
@@ -398,8 +398,8 @@ are Bricolage Grotesque, everything else Inter.
             rgb: "#1C1917"
             alpha: 0.122
           offset:
-            - 0
-            - 24
+            x: 0
+            y: 24
           radius: 48
   as: mock
 - command: node.add
@@ -411,10 +411,10 @@ are Bricolage Grotesque, everything else Inter.
       layout: horizontal
       gap: 8
       padding:
-        - 14
-        - 16
-        - 14
-        - 16
+        top: 14
+        right: 16
+        bottom: 14
+        left: 16
       fills:
         - kind: linearGradient
           stops:
@@ -488,10 +488,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 12
       crossAlign: center
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 12
       fill:
         rgb: "#FAFAF9"
@@ -506,10 +506,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 6
       fill:
         rgb: "#16A34A"
@@ -550,10 +550,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 12
       crossAlign: center
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 12
       fill:
         rgb: "#FAFAF9"
@@ -568,10 +568,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 6
       fill:
         rgb: "#2563EB"
@@ -612,10 +612,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 12
       crossAlign: center
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 12
       fill:
         rgb: "#FAFAF9"
@@ -630,10 +630,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 6
       fill:
         rgb: "#DC2626"
@@ -674,10 +674,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 12
       crossAlign: center
       padding:
-        - 12
-        - 14
-        - 12
-        - 14
+        top: 12
+        right: 14
+        bottom: 12
+        left: 14
       cornerRadius: 12
       fill:
         rgb: "#FAFAF9"
@@ -692,10 +692,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 6
       fill:
         rgb: "#16A34A"
@@ -736,10 +736,10 @@ are Bricolage Grotesque, everything else Inter.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 28
-        - 96
-        - 28
-        - 96
+        top: 28
+        right: 96
+        bottom: 28
+        left: 96
       fill:
         rgb: "#F5F5F4"
       sizingH: fill
@@ -826,10 +826,10 @@ are Bricolage Grotesque, everything else Inter.
       layout: vertical
       gap: 40
       padding:
-        - 88
-        - 96
-        - 88
-        - 96
+        top: 88
+        right: 96
+        bottom: 88
+        left: 96
       fill: none
       sizingH: fill
       sizingV: hug
@@ -1037,10 +1037,10 @@ are Bricolage Grotesque, everything else Inter.
       gap: 20
       crossAlign: center
       padding:
-        - 72
-        - 96
-        - 72
-        - 96
+        top: 72
+        right: 96
+        bottom: 72
+        left: 96
       fill:
         rgb: "#1C1917"
       sizingH: fill
@@ -1067,10 +1067,10 @@ are Bricolage Grotesque, everything else Inter.
     props:
       layout: horizontal
       padding:
-        - 16
-        - 28
-        - 16
-        - 28
+        top: 16
+        right: 28
+        bottom: 16
+        left: 28
       cornerRadius: 999
       fill:
         rgb: "#C2410C"

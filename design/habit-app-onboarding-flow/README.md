@@ -92,10 +92,10 @@ first screen the starting point of the "Onboarding" flow.
     height: 70
     props:
       cornerRadius:
-        - 6
-        - 6
-        - 18
-        - 18
+        topLeft: 6
+        topRight: 6
+        bottomRight: 18
+        bottomLeft: 18
       fill:
         rgb: "#C2410C"
 - command: node.add
@@ -223,10 +223,10 @@ first screen the starting point of the "Onboarding" flow.
     props:
       layout: horizontal
       padding:
-        - 14
-        - 26
-        - 14
-        - 26
+        top: 14
+        right: 26
+        bottom: 14
+        left: 26
       cornerRadius: 999
       fill:
         rgb: "#111827"
@@ -529,10 +529,10 @@ first screen the starting point of the "Onboarding" flow.
     props:
       layout: horizontal
       padding:
-        - 14
-        - 26
-        - 14
-        - 26
+        top: 14
+        right: 26
+        bottom: 14
+        left: 26
       cornerRadius: 999
       fill:
         rgb: "#111827"
@@ -626,8 +626,8 @@ first screen the starting point of the "Onboarding" flow.
             rgb: "#14532D"
             alpha: 0.149
           offset:
-            - 0
-            - 8
+            x: 0
+            y: 8
           radius: 20
 - command: node.add
   params:
@@ -778,10 +778,10 @@ first screen the starting point of the "Onboarding" flow.
     props:
       layout: horizontal
       padding:
-        - 14
-        - 26
-        - 14
-        - 26
+        top: 14
+        right: 26
+        bottom: 14
+        left: 26
       cornerRadius: 999
       fill:
         rgb: "#111827"

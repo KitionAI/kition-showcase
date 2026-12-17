@@ -53,15 +53,13 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
   params:
     item: 13
     track: V1
-    time:
-      seconds: 0
+    time: 0
   as: leader
 - command: timeline.place
   params:
     item: 6
     track: V1
-    time:
-      seconds: 8
+    time: 2032128000000
     audio: false
   as: footage
 - command: graphics.newText
@@ -72,8 +70,7 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
       - 690
     fontSize: 22
     fontStyle: Bold
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: slug
@@ -99,11 +96,9 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
       - 386
     fontSize: 64
     fontStyle: Bold
-    duration:
-      seconds: 5
+    duration: 1270080000000
     track: 1
-    time:
-      frames: 192
+    time: 2032128000000
   as: title
 - command: graphics.set
   params:
@@ -120,16 +115,14 @@ the aurora there: the frame-accurate hand-off a projectionist or a festival scre
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 8
+    time: 2032128000000
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 9
+    time: 2286144000000
 ```
 
 </details>

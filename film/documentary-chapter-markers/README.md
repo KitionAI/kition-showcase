@@ -56,8 +56,7 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 508032000000
     duration: 1016064000000
   as: sea
@@ -65,8 +64,7 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: sand
@@ -74,8 +72,7 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 8
+    time: 2032128000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: trees
@@ -83,8 +80,7 @@ review. The thumbnail is the opening title over the first act.
   params:
     item: 6
     track: V1
-    time:
-      seconds: 12
+    time: 3048192000000
     sourceIn: 762048000000
     duration: 1016064000000
   as: sky
@@ -95,8 +91,7 @@ review. The thumbnail is the opening title over the first act.
       - 640
       - 540
     fontSize: 30
-    duration:
-      seconds: 3.5
+    duration: 889056000000
     track: 1
     time: 0
   as: title
@@ -129,62 +124,53 @@ review. The thumbnail is the opening title over the first act.
       shadow: true
 - command: marker.addChapter
   params:
-    time:
-      seconds: 0
+    time: 0
     name: 1. Sea
     color: forest
   as: ch1
 - command: marker.addChapter
   params:
-    time:
-      seconds: 4
+    time: 1016064000000
     name: 2. Sand
     color: forest
   as: ch2
 - command: marker.addChapter
   params:
-    time:
-      seconds: 8
+    time: 2032128000000
     name: 3. Trees
     color: forest
   as: ch3
 - command: marker.addChapter
   params:
-    time:
-      seconds: 12
+    time: 3048192000000
     name: 4. Sky
     color: forest
   as: ch4
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 1.5
+    time: 381024000000
     name: Title too long
     comment: Hold the title one second less
     color: mango
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 5
+    time: 1270080000000
     name: Horizon tilt
     comment: Level the dunes shot
     color: rose
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 9
+    time: 2286144000000
     name: Wind noise
     comment: Replace with room tone from the location
     color: cerulean
 - command: marker.addRange
   params:
-    time:
-      seconds: 10
-    duration:
-      seconds: 3
+    time: 2540160000000
+    duration: 762048000000
     name: Needs music
     comment: Swell into the aurora
     color: purple
@@ -192,8 +178,7 @@ review. The thumbnail is the opening title over the first act.
 - command: marker.markIn
   params:
     target: program
-    time:
-      seconds: 0
+    time: 0
 - command: marker.markOut
   params:
     target: program

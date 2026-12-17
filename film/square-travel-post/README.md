@@ -11,7 +11,7 @@ A 1:1 feed video for a desert travel diary, with an inset frame, title and carou
 
 | | |
 |---|---|
-| Document | [square-travel-post.kfilm](square-travel-post.kfilm) (28 KB) |
+| Document | [square-travel-post.kfilm](square-travel-post.kfilm) (30 KB) |
 | Contents | 1080 × 1080 @ 30 fps; 15.0 s; 2 video clips; 7 effects; 2 animated effects |
 | Features | `film.graphics.titles`, `film.clip.properties` |
 | Built by | `kition-film`: 22 commands in 552 ms |
@@ -54,8 +54,7 @@ first one solid, telling the viewer there is more to swipe.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -69,8 +68,7 @@ first one solid, telling the viewer there is more to swipe.
       y: 50
       width: 980
       height: 980
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: post
@@ -205,32 +203,28 @@ first one solid, telling the viewer there is more to swipe.
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
     value: 1.1
-    time:
-      seconds: 10
+    time: 2540160000000
 - command: effect.setParam
   params:
     clip: $post.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $post.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: graphics.list
   params:
     clip: $post.clip

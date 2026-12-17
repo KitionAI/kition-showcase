@@ -368,7 +368,7 @@ for dunes, lit by a low orange sun and a blue sky.
 - command: camera.set
   params:
     object: Camera
-    lens: 32
+    lens: 0.032
 - command: edit.deselectAll
 - command: view.overlays
   params:

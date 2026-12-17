@@ -172,7 +172,7 @@ it; a big area key, a warm rim behind and a dim blue world shape the metal.
 - command: camera.set
   params:
     object: Camera
-    lens: 45
+    lens: 0.045
 - command: edit.deselectAll
 - command: view.overlays
   params:

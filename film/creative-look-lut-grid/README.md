@@ -9,7 +9,7 @@ The same desert shot four times in a 2×2 grid, each with a different built-in c
 
 | | |
 |---|---|
-| Document | [creative-look-lut-grid.kfilm](creative-look-lut-grid.kfilm) (37 KB) |
+| Document | [creative-look-lut-grid.kfilm](creative-look-lut-grid.kfilm) (39 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 10.0 s; 5 video clips; 8 effects |
 | Features | `film.color.grade`, `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 29 commands in 477 ms |
@@ -52,8 +52,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: q1
@@ -84,8 +83,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V2
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: q2
@@ -116,8 +114,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V3
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: q3
@@ -148,8 +145,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
   params:
     item: 8
     track: V4
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: q4
@@ -183,8 +179,7 @@ Film, Cool Blue, Bleach Bypass and Night. One graphic clip holds the four labels
       - 30
       - 495
     fontSize: 30
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 4
     time: 0
   as: labels

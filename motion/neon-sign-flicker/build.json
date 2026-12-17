@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "neon-sign-flicker.kmotion",
-    "bytes": 22490,
-    "sha256": "665d53e77eca1d50240775d3f1e3f6c5999c5a66a4c12314466a3bc55e603790"
+    "bytes": 23340,
+    "sha256": "c94bf29acba4c38e7525f2987cd70c309c7c7f57e0a6d69dd5d28b3204c89ca5"
   },
   "thumbnail": {
     "file": "thumb.png",

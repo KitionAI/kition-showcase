@@ -27,7 +27,7 @@ with depth of field focused on the white bishop finishes the still life.
 
 - `inspect.objects`: `{"count":25,"any":{"name":"Black Queen","material":{"exists":true},"modifiers":[{"kind":"screw","angle":360,"steps":48}]}}`
 - `inspect.materials`: `{"count":5,"any":{"name":"Ebony"}}`
-- `inspect.objects.0`: `{"name":"Camera","camera":{"dof":{"enabled":true},"lens":45}}`
+- `inspect.objects.0`: `{"name":"Camera","camera":{"dof":{"enabled":true},"lens":0.045}}`
 - diagnostics: none (the kit's check finds nothing wrong)
 - the saved document opens again; the thumbnail matches `thumb.png` within the `render` tolerance
 
@@ -1797,7 +1797,7 @@ with depth of field focused on the white bishop finishes the still life.
 - command: camera.set
   params:
     object: Camera
-    lens: 45
+    lens: 0.045
     dof:
       enabled: true
       focusObject: White Bishop

@@ -91,8 +91,8 @@ steps:
   - { command: text.select, params: { story: $tableFrame.story, anchor: 0, focus: $tableText.length } }
   - { command: style.paragraph.apply, params: { name: Table Text } }
   - { command: table.convertFromText, params: { columnSeparator: tab } }
-  - { command: style.cell.add, params: { name: Head Cell, fill: Harbour Blue, insets: [6, 6, 6, 6], paragraphStyle: Table Head } }
-  - { command: style.cell.add, params: { name: Body Cell, insets: [6, 6, 6, 6], stroke: { width: 0.5, color: Slate, tint: 0.3 } } }
+  - { command: style.cell.add, params: { name: Head Cell, fill: Harbour Blue, insets: { top: 6, left: 6, bottom: 6, right: 6 }, paragraphStyle: Table Head } }
+  - { command: style.cell.add, params: { name: Body Cell, insets: { top: 6, left: 6, bottom: 6, right: 6 }, stroke: { width: 0.5, color: Slate, tint: 0.3 } } }
   - { command: style.table.add, params: { name: Five Year, header: Head Cell, body: Body Cell, border: { width: 0.5, color: Slate }, altRows: { first: 1, firstColor: Mist, next: 1, nextColor: "[Paper]" } } }
   - { command: table.options, params: { headerRows: 1 } }
   - { command: style.table.apply, params: { name: Five Year } }

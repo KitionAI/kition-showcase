@@ -134,7 +134,7 @@ steps:
   - { command: world.set, params: { color: "#3a4150", strength: 0.35 } }
   - { command: object.transform, params: { objects: [Camera], location: [2.4, -6.2, 2.3] } }
   - { command: object.lookAt, params: { object: Camera, target: [-0.1, 0.3, 0.2] } }
-  - { command: camera.set, params: { object: Camera, lens: 45, dof: { enabled: true, focusObject: White Bishop, fStop: 2.8 } } }
+  - { command: camera.set, params: { object: Camera, lens: 0.045, dof: { enabled: true, focusObject: White Bishop, fStop: 2.8 } } }
   - { command: edit.deselectAll }
   - { command: view.overlays, params: { on: false } }
   - { command: view.camera }
@@ -147,6 +147,6 @@ expected:
     values:
       objects: { count: 25, any: { name: Black Queen, material: { exists: true }, modifiers: [{ kind: screw, angle: 360, steps: 48 }] } }
       materials: { count: 5, any: { name: Ebony } }
-      objects.0: { name: Camera, camera: { dof: { enabled: true }, lens: 45 } }
+      objects.0: { name: Camera, camera: { dof: { enabled: true }, lens: 0.045 } }
 diagnostics: []
 since: "2026-11-09"

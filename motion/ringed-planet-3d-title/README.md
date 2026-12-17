@@ -11,7 +11,7 @@ A lit 3D planet and its tilted ring turn slowly beside a science-documentary tit
 
 | | |
 |---|---|
-| Document | [ringed-planet-3d-title.kmotion](ringed-planet-3d-title.kmotion) (18 KB) |
+| Document | [ringed-planet-3d-title.kmotion](ringed-planet-3d-title.kmotion) (19 KB) |
 | Contents | 6 s at 30 fps; 7 layers; 1 animated layer |
 | Features | `motion.view.3d`, `motion.camera.lights`, `motion.layer.basics`, `motion.keys.basics`, `motion.text.animate`, `motion.layer.styles` |
 | Built by | `kition-motion`: 18 commands in 83 ms |
@@ -42,8 +42,7 @@ title rises in with Blur Slide.
 - command: comp.settings
   params:
     name: Outer Worlds
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -136,15 +135,13 @@ title rises in with Blur Slide.
   params:
     layer: $planet.layer
     path: transform/rotationY
-    time:
-      seconds: 0
+    time: 0
     value: 0
 - command: prop.addKey
   params:
     layer: $planet.layer
     path: transform/rotationY
-    time:
-      seconds: 6
+    time: 1524096000000
     value: 40
 - command: layer.newLight
   params:
@@ -188,8 +185,7 @@ title rises in with Blur Slide.
   params:
     layer: $title.layer
     preset: blurSlide
-    start:
-      seconds: 0.5
+    start: 127008000000
 - command: layer.newText
   params:
     text: EPISODE ONE  ·  THE GAS GIANTS
@@ -209,8 +205,7 @@ title rises in with Blur Slide.
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 1.1
+    start: 279417600000
 - command: layer.style.add
   params:
     layers:

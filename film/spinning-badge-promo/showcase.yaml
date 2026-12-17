@@ -16,9 +16,9 @@ steps:
   # The new document opens with one empty 1920 × 1080 sequence: name it and give it a fourth track.
   - { command: sequence.settings, params: { name: Episode Promo, fps: 30 } }
   - { command: sequence.addTracks, params: { video: 1 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#16213e" }, duration: { seconds: 8 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newText, params: { text: EPISODE 12, position: [180, 470], fontSize: 56, duration: { seconds: 8 }, track: 1, time: 0 }, as: copy }
+  - { command: item.newColorMatte, params: { color: { rgb: "#16213e" }, duration: 2032128000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newText, params: { text: EPISODE 12, position: [180, 470], fontSize: 56, duration: 2032128000000, track: 1, time: 0 }, as: copy }
   - { command: graphics.set, params: { clip: $copy.clip, props: { fontStyle: Bold, tracking: 300, fillColor: { rgb: "#ffc93c" } } } }
   - { command: graphics.newText, params: { clip: $copy.clip, text: The Quiet Hours, position: [180, 600], fontSize: 120 } }
   - { command: graphics.set, params: { clip: $copy.clip, props: { fontStyle: Bold, fillColor: { rgb: "#ffffff" } } } }
@@ -26,22 +26,22 @@ steps:
   - { command: graphics.set, params: { clip: $copy.clip, props: { fillColor: { rgb: "#aab4d4" } } } }
   # A 16-point starburst around the frame centre: 32 vertices (frame pixels) alternating between
   # radius 235 and 200. Without a position the layer sits at the centre of its points.
-  - { command: graphics.newShape, params: { shape: path, points: [[960, 305], [999, 343.8], [1049.9, 322.9], [1071.1, 373.7], [1126.2, 373.8], [1126.3, 428.9], [1177.1, 450.1], [1156.2, 501], [1195, 540], [1156.2, 579], [1177.1, 629.9], [1126.3, 651.1], [1126.2, 706.2], [1071.1, 706.3], [1049.9, 757.1], [999, 736.2], [960, 775], [921, 736.2], [870.1, 757.1], [848.9, 706.3], [793.8, 706.2], [793.7, 651.1], [742.9, 629.9], [763.8, 579], [725, 540], [763.8, 501], [742.9, 450.1], [793.7, 428.9], [793.8, 373.8], [848.9, 373.7], [870.1, 322.9], [921, 343.8]], duration: { seconds: 8 }, track: 2, time: 0 }, as: badge }
+  - { command: graphics.newShape, params: { shape: path, points: [[960, 305], [999, 343.8], [1049.9, 322.9], [1071.1, 373.7], [1126.2, 373.8], [1126.3, 428.9], [1177.1, 450.1], [1156.2, 501], [1195, 540], [1156.2, 579], [1177.1, 629.9], [1126.3, 651.1], [1126.2, 706.2], [1071.1, 706.3], [1049.9, 757.1], [999, 736.2], [960, 775], [921, 736.2], [870.1, 757.1], [848.9, 706.3], [793.8, 706.2], [793.7, 651.1], [742.9, 629.9], [763.8, 579], [725, 540], [763.8, 501], [742.9, 450.1], [793.7, 428.9], [793.8, 373.8], [848.9, 373.7], [870.1, 322.9], [921, 343.8]], duration: 2032128000000, track: 2, time: 0 }, as: badge }
   - { command: graphics.set, params: { clip: $badge.clip, props: { fillColor: { rgb: "#ffc93c" }, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 8 } } }
   - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: position, value: [1440, 540] } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 360, time: { seconds: 8 } } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1.18, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1, time: { seconds: 0.6 } } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: rotation, value: 360, time: 2032128000000 } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1.18, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $badge.clip, effect: motion, param: scale, value: 1, time: 152409600000 } }
   - { command: effect.setInterpolation, params: { clip: $badge.clip, effect: motion, param: scale, mediaTime: 101606400000, interpolation: autoBezier } }
   - { command: effect.setInterpolation, params: { clip: $badge.clip, effect: motion, param: scale, mediaTime: 152409600000, interpolation: easeIn } }
-  - { command: graphics.newText, params: { text: NEW, position: [960, 580], fontSize: 120, duration: { seconds: 8 }, track: 3, time: 0 }, as: label }
+  - { command: graphics.newText, params: { text: NEW, position: [960, 580], fontSize: 120, duration: 2032128000000, track: 3, time: 0 }, as: label }
   - { command: graphics.set, params: { clip: $label.clip, props: { fontStyle: Bold, align: center, tracking: 60, fillColor: { rgb: "#16213e" } } } }
   - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: position, value: [1440, 540] } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1.18, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1, time: { seconds: 0.6 } } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1.18, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $label.clip, effect: motion, param: scale, value: 1, time: 152409600000 } }
   - { command: effect.setInterpolation, params: { clip: $label.clip, effect: motion, param: scale, mediaTime: 101606400000, interpolation: autoBezier } }
   - { command: effect.setInterpolation, params: { clip: $label.clip, effect: motion, param: scale, mediaTime: 152409600000, interpolation: easeIn } }
 thumbnail: { at: 1.2 }

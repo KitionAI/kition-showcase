@@ -26,7 +26,7 @@ steps:
   - { command: style.set, params: { style: Subtitle, marks: { fontSize: 10, color: { rgb: "#6E6E6E" } }, paragraph: { align: center, spaceAfter: 14 } } }
   - { command: style.set, params: { style: Heading 1, marks: { fontSize: 13, bold: true, color: { rgb: "#144678" } }, paragraph: { align: left, spaceBefore: 12, spaceAfter: 4 } } }
   - { command: style.add, params: { name: Numbered Point, basedOn: Normal } }
-  - { command: style.set, params: { style: Numbered Point, paragraph: { indentLeft: 18, indentFirst: -18, tabs: [{ pos: 18, align: left }] } } }
+  - { command: style.set, params: { style: Numbered Point, paragraph: { indentLeft: 18, indentFirstLine: -18, tabs: [{ pos: 18, align: left }] } } }
   - { command: style.add, params: { name: Table Text, basedOn: Normal } }
   - { command: style.set, params: { style: Table Text, marks: { fontSize: 10.5 }, paragraph: { spaceAfter: 0, lineSpacing: 1 } } }
   # Running header

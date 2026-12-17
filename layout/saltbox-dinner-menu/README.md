@@ -9,7 +9,7 @@ A two-column restaurant menu in one story — section heads, dishes with right-t
 
 | | |
 |---|---|
-| Document | [saltbox-dinner-menu.klayout](saltbox-dinner-menu.klayout) (6 KB) |
+| Document | [saltbox-dinner-menu.klayout](saltbox-dinner-menu.klayout) (7 KB) |
 | Contents | 1 page; 3 stories; 5 paragraph styles |
 | Features | `layout.type.styles`, `layout.type.format`, `layout.text.frames`, `layout.object.fill-stroke`, `layout.color.swatches` |
 | Built by | `kition-layout`: 73 commands in 789 ms |

@@ -20,7 +20,7 @@ steps:
   - { command: node.set, params: { ids: [$initial.selection.0], props: { name: "Onboarding 1", fill: { rgb: "#FFFFFF" }, clip: true } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Illustration, x: 20, y: 60, width: 350, height: 400, props: { fill: { rgb: "#FFF4E6" }, cornerRadius: 32, clip: true } }, as: ill0 }
   - { command: node.add, params: { kind: ellipse, parent: $ill0.id, name: Sun, x: 95, y: 70, width: 160, height: 160, props: { fill: { rgb: "#FF8A3D" } } } }
-  - { command: node.add, params: { kind: rectangle, parent: $ill0.id, name: Pot, x: 135, y: 250, width: 80, height: 70, props: { cornerRadius: [6, 6, 18, 18], fill: { rgb: "#C2410C" } } } }
+  - { command: node.add, params: { kind: rectangle, parent: $ill0.id, name: Pot, x: 135, y: 250, width: 80, height: 70, props: { cornerRadius: { topLeft: 6, topRight: 6, bottomRight: 18, bottomLeft: 18 }, fill: { rgb: "#C2410C" } } } }
   - { command: node.add, params: { kind: vector, parent: $ill0.id, name: Sprout, x: 150, y: 170, path: "M25 80 C25 50 25 30 25 10 M25 40 C10 40 0 28 0 14 C14 14 25 24 25 40 M25 30 C40 30 50 18 50 4 C36 4 25 14 25 30", props: { stroke: { rgb: "#166534" }, strokeWeight: 5, strokeCap: round, fill: none } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: Copy, x: 32, y: 500, width: 326, props: { layout: vertical, gap: 12, fill: none, sizingV: hug } }, as: copy0 }
   - { command: text.add, params: { text: "Build tiny habits", x: 0, y: 0, parent: $copy0.id, props: { fontFamily: Inter, fontStyle: Bold, fontSize: 30, letterSpacing: "-2%", fills: [{ rgb: "#111827" }] } } }
@@ -30,7 +30,7 @@ steps:
   - { command: node.add, params: { kind: rectangle, parent: $dots0.id, name: "Dot 1", width: 24, height: 8, props: { cornerRadius: 4, fill: { rgb: "#FF8A3D" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots0.id, name: "Dot 2", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots0.id, name: "Dot 3", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
-  - { command: node.add, params: { kind: frame, parent: $foot0.id, name: "Next Button", props: { layout: horizontal, padding: [14, 26, 14, 26], cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn0 }
+  - { command: node.add, params: { kind: frame, parent: $foot0.id, name: "Next Button", props: { layout: horizontal, padding: { top: 14, right: 26, bottom: 14, left: 26 }, cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn0 }
   - { command: text.add, params: { text: "Next", x: 0, y: 0, parent: $btn0.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 16, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: text.add, params: { text: Skip, x: 320, y: 24, parent: $initial.selection.0, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 15, fills: [{ rgb: "#4B5563" }] } }, as: skip0 }
   - { command: frame.add, params: { x: 470, y: 0, width: 390, height: 844, name: "Onboarding 2", props: { fill: { rgb: "#FFFFFF" }, clip: true } }, as: screen1 }
@@ -52,13 +52,13 @@ steps:
   - { command: node.add, params: { kind: rectangle, parent: $dots1.id, name: "Dot 1", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots1.id, name: "Dot 2", width: 24, height: 8, props: { cornerRadius: 4, fill: { rgb: "#3B82F6" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots1.id, name: "Dot 3", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
-  - { command: node.add, params: { kind: frame, parent: $foot1.id, name: "Next Button", props: { layout: horizontal, padding: [14, 26, 14, 26], cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn1 }
+  - { command: node.add, params: { kind: frame, parent: $foot1.id, name: "Next Button", props: { layout: horizontal, padding: { top: 14, right: 26, bottom: 14, left: 26 }, cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn1 }
   - { command: text.add, params: { text: "Next", x: 0, y: 0, parent: $btn1.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 16, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: text.add, params: { text: Skip, x: 320, y: 24, parent: $screen1.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 15, fills: [{ rgb: "#4B5563" }] } }, as: skip1 }
   - { command: frame.add, params: { x: 940, y: 0, width: 390, height: 844, name: "Onboarding 3", props: { fill: { rgb: "#FFFFFF" }, clip: true } }, as: screen2 }
   - { command: node.add, params: { kind: frame, parent: $screen2.id, name: Illustration, x: 20, y: 60, width: 350, height: 400, props: { fill: { rgb: "#EEFBF3" }, cornerRadius: 32, clip: true } }, as: ill2 }
   - { command: node.add, params: { kind: rectangle, parent: $ill2.id, name: Phone, x: 105, y: 70, width: 140, height: 260, props: { cornerRadius: 28, fill: { rgb: "#FFFFFF" }, stroke: { rgb: "#BBF7D0" }, strokeWeight: 3 } } }
-  - { command: node.add, params: { kind: rectangle, parent: $ill2.id, name: Notification, x: 60, y: 140, width: 230, height: 64, props: { cornerRadius: 16, fill: { rgb: "#FFFFFF" }, effects: [{ kind: dropShadow, color: { rgb: "#14532D", alpha: 0.149 }, offset: [0, 8], radius: 20 }] } } }
+  - { command: node.add, params: { kind: rectangle, parent: $ill2.id, name: Notification, x: 60, y: 140, width: 230, height: 64, props: { cornerRadius: 16, fill: { rgb: "#FFFFFF" }, effects: [{ kind: dropShadow, color: { rgb: "#14532D", alpha: 0.149 }, offset: { x: 0, y: 8 }, radius: 20 }] } } }
   - { command: node.add, params: { kind: ellipse, parent: $ill2.id, name: Badge, x: 76, y: 156, width: 32, height: 32, props: { fill: { rgb: "#22A06B" } } } }
   - { command: text.add, params: { text: "Time for a 2-minute stretch?", x: 120, y: 164, parent: $ill2.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 12, fills: [{ rgb: "#14532D" }] } } }
   - { command: node.add, params: { kind: star, parent: $ill2.id, name: Sparkle, x: 262, y: 100, width: 34, height: 34, props: { pointCount: 4, innerRadius: 0.35, fill: { rgb: "#FACC15" } } } }
@@ -70,7 +70,7 @@ steps:
   - { command: node.add, params: { kind: rectangle, parent: $dots2.id, name: "Dot 1", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots2.id, name: "Dot 2", width: 8, height: 8, props: { cornerRadius: 4, fill: { rgb: "#D1D5DB" } } } }
   - { command: node.add, params: { kind: rectangle, parent: $dots2.id, name: "Dot 3", width: 24, height: 8, props: { cornerRadius: 4, fill: { rgb: "#22A06B" } } } }
-  - { command: node.add, params: { kind: frame, parent: $foot2.id, name: "Get started Button", props: { layout: horizontal, padding: [14, 26, 14, 26], cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn2 }
+  - { command: node.add, params: { kind: frame, parent: $foot2.id, name: "Get started Button", props: { layout: horizontal, padding: { top: 14, right: 26, bottom: 14, left: 26 }, cornerRadius: 999, fill: { rgb: "#111827" }, sizingH: hug, sizingV: hug } }, as: btn2 }
   - { command: text.add, params: { text: "Get started", x: 0, y: 0, parent: $btn2.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 16, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: proto.interaction.add, params: { id: $btn0.id, trigger: { kind: onClick }, action: { kind: navigate, dest: $screen1.id }, transition: { kind: push, direction: left }, duration: 300, easing: easeOut }, as: link1 }
   - { command: proto.interaction.add, params: { id: $btn1.id, trigger: { kind: onClick }, action: { kind: navigate, dest: $screen2.id }, transition: { kind: push, direction: left }, duration: 300, easing: easeOut }, as: link2 }

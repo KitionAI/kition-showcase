@@ -11,7 +11,7 @@ Four quarterly bars grow from the baseline with a small overshoot while their nu
 
 | | |
 |---|---|
-| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (65 KB) |
+| Document | [solar-output-bar-chart.kmotion](solar-output-bar-chart.kmotion) (67 KB) |
 | Contents | 6 s at 30 fps; 16 layers; 12 animated layers |
 | Features | `motion.layer.basics`, `motion.keys.basics`, `motion.keys.properties`, `motion.text.animate`, `motion.shape.paths`, `motion.layer.styles` |
 | Built by | `kition-motion`: 61 commands in 563 ms |
@@ -39,8 +39,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
 - command: comp.settings
   params:
     name: Solar Output Chart
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -143,8 +142,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $title.layer
     preset: blurSlide
-    start:
-      seconds: 0
+    start: 0
 - command: layer.newText
   params:
     text: Gigawatt-hours generated per quarter
@@ -163,8 +161,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0.3
+    start: 76204800000
 - command: layer.newShape
   params:
     kind: rectangle
@@ -200,8 +197,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar0.layer
     path: transform/scale
-    time:
-      seconds: 0.6
+    time: 152409600000
     value:
       - 1
       - 0
@@ -210,8 +206,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar0.layer
     path: transform/scale
-    time:
-      seconds: 1.5
+    time: 381024000000
     value:
       - 1
       - 1
@@ -221,10 +216,8 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $bar0.layer
     path: transform/scale
     preset: settle
-    start:
-      seconds: 0.6
-    end:
-      seconds: 1.5
+    start: 152409600000
+    end: 381024000000
 - command: layer.newText
   params:
     text: "42"
@@ -245,24 +238,20 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 42
-    start:
-      seconds: 0.6
-    duration:
-      seconds: 0.9
+    start: 152409600000
+    duration: 228614400000
   as: count0
 - command: prop.addKey
   params:
     layer: $val0.layer
     path: transform/opacity
-    time:
-      seconds: 0.6
+    time: 152409600000
     value: 0
 - command: prop.addKey
   params:
     layer: $val0.layer
     path: transform/opacity
-    time:
-      seconds: 0.9
+    time: 228614400000
     value: 1
 - command: layer.newText
   params:
@@ -317,8 +306,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar1.layer
     path: transform/scale
-    time:
-      seconds: 0.9
+    time: 228614400000
     value:
       - 1
       - 0
@@ -327,8 +315,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar1.layer
     path: transform/scale
-    time:
-      seconds: 1.8
+    time: 457228800000
     value:
       - 1
       - 1
@@ -338,10 +325,8 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $bar1.layer
     path: transform/scale
     preset: settle
-    start:
-      seconds: 0.9
-    end:
-      seconds: 1.8
+    start: 228614400000
+    end: 457228800000
 - command: layer.newText
   params:
     text: "58"
@@ -362,24 +347,20 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 58
-    start:
-      seconds: 0.9
-    duration:
-      seconds: 0.9
+    start: 228614400000
+    duration: 228614400000
   as: count1
 - command: prop.addKey
   params:
     layer: $val1.layer
     path: transform/opacity
-    time:
-      seconds: 0.9
+    time: 228614400000
     value: 0
 - command: prop.addKey
   params:
     layer: $val1.layer
     path: transform/opacity
-    time:
-      seconds: 1.2
+    time: 304819200000
     value: 1
 - command: layer.newText
   params:
@@ -434,8 +415,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar2.layer
     path: transform/scale
-    time:
-      seconds: 1.2
+    time: 304819200000
     value:
       - 1
       - 0
@@ -444,8 +424,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar2.layer
     path: transform/scale
-    time:
-      seconds: 2.1
+    time: 533433600000
     value:
       - 1
       - 1
@@ -455,10 +434,8 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $bar2.layer
     path: transform/scale
     preset: settle
-    start:
-      seconds: 1.2
-    end:
-      seconds: 2.1
+    start: 304819200000
+    end: 533433600000
 - command: layer.newText
   params:
     text: "71"
@@ -479,24 +456,20 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 71
-    start:
-      seconds: 1.2
-    duration:
-      seconds: 0.9
+    start: 304819200000
+    duration: 228614400000
   as: count2
 - command: prop.addKey
   params:
     layer: $val2.layer
     path: transform/opacity
-    time:
-      seconds: 1.2
+    time: 304819200000
     value: 0
 - command: prop.addKey
   params:
     layer: $val2.layer
     path: transform/opacity
-    time:
-      seconds: 1.5
+    time: 381024000000
     value: 1
 - command: layer.newText
   params:
@@ -551,8 +524,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar3.layer
     path: transform/scale
-    time:
-      seconds: 1.5
+    time: 381024000000
     value:
       - 1
       - 0
@@ -561,8 +533,7 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
   params:
     layer: $bar3.layer
     path: transform/scale
-    time:
-      seconds: 2.4
+    time: 609638400000
     value:
       - 1
       - 1
@@ -572,10 +543,8 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     layer: $bar3.layer
     path: transform/scale
     preset: settle
-    start:
-      seconds: 1.5
-    end:
-      seconds: 2.4
+    start: 381024000000
+    end: 609638400000
 - command: layer.newText
   params:
     text: "93"
@@ -596,24 +565,20 @@ bars (with a short Opacity fade), and the gridlines are five rectangles in one s
     preset: countUp
     from: 0
     to: 93
-    start:
-      seconds: 1.5
-    duration:
-      seconds: 0.9
+    start: 381024000000
+    duration: 228614400000
   as: count3
 - command: prop.addKey
   params:
     layer: $val3.layer
     path: transform/opacity
-    time:
-      seconds: 1.5
+    time: 381024000000
     value: 0
 - command: prop.addKey
   params:
     layer: $val3.layer
     path: transform/opacity
-    time:
-      seconds: 1.8
+    time: 457228800000
     value: 1
 - command: layer.newText
   params:

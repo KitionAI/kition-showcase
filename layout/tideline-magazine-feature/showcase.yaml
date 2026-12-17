@@ -113,7 +113,7 @@ steps:
   - { command: text.select, params: { story: $pull.story, anchor: 0, focus: 1 } }
   - { command: style.paragraph.apply, params: { name: Pull Quote } }
   - { command: text.exitToFrame, params: {} }
-  - { command: object.textWrap, params: { ids: [$pull.id], mode: boundingBox, offset: [12, 0, 12, 0] } }
+  - { command: object.textWrap, params: { ids: [$pull.id], mode: boundingBox, offset: { top: 12, left: 0, bottom: 12, right: 0 } } }
   - { command: frame.add, params: { spread: 1, frame: { x: 1017.33, y: 392, width: 164.67, height: 300 }, text: "Farm facts\n40\nlonglines, 200 m each\n60 t\nof wet kelp a season\n5 months\nfrom seeding to harvest\n3\ncrew on the Wren" }, as: facts }
   - { command: object.fill, params: { ids: [$facts.id], swatch: Sand } }
   - { command: object.textFrameOptions, params: { ids: [$facts.id], inset: 14 } }

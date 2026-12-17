@@ -11,7 +11,7 @@ A music bed that dips 15 dB whenever an interview answer plays, written by Essen
 
 | | |
 |---|---|
-| Document | [music-ducking-under-dialogue.kfilm](music-ducking-under-dialogue.kfilm) (35 KB) |
+| Document | [music-ducking-under-dialogue.kfilm](music-ducking-under-dialogue.kfilm) (36 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 14.0 s; 3 video clips; 3 audio clips; 10 effects; 2 animated effects; 2 transitions |
 | Features | `film.audio.basics`, `film.audio.mixing`, `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 28 commands in 285 ms |
@@ -55,8 +55,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: city
 - command: effect.apply
@@ -85,8 +84,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
   params:
     item: 9
     track: A1
-    time:
-      seconds: 2
+    time: 508032000000
     duration: 762048000000
     video: false
   as: answer1
@@ -94,8 +92,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
   params:
     item: 9
     track: A1
-    time:
-      seconds: 8
+    time: 2032128000000
     duration: 762048000000
     video: false
   as: answer2
@@ -120,8 +117,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
       - 200
       - 220
     fontSize: 72
-    duration:
-      seconds: 14
+    duration: 3556224000000
     track: 1
     time: 0
   as: diagram
@@ -250,8 +246,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
       y: 320
       width: 6
       height: 440
-    duration:
-      seconds: 14
+    duration: 3556224000000
     track: 2
     time: 0
   as: playhead
@@ -269,8 +264,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
     value:
       - 200
       - 715
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $playhead.clip
@@ -279,8 +273,7 @@ The picture is a diagram of exactly that mix over the blurred city, with a movin
     value:
       - 1720
       - 715
-    time:
-      seconds: 14
+    time: 3556224000000
 ```
 
 </details>

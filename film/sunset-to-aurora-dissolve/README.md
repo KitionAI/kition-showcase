@@ -11,7 +11,7 @@ A travel film lets the last light over the ocean melt into the night sky with a 
 
 | | |
 |---|---|
-| Document | [sunset-to-aurora-dissolve.kfilm](sunset-to-aurora-dissolve.kfilm) (15 KB) |
+| Document | [sunset-to-aurora-dissolve.kfilm](sunset-to-aurora-dissolve.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
 | Built by | `kition-film`: 4 commands in 33 ms |
@@ -55,16 +55,14 @@ the dissolve: the sun and its reflection are still visible through the first rib
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 1270080000000
   as: sunset
 - command: timeline.place
   params:
     item: 6
     track: V1
-    time:
-      seconds: 5
+    time: 1270080000000
     sourceIn: 508032000000
     duration: 1270080000000
   as: aurora
@@ -73,8 +71,7 @@ the dissolve: the sun and its reflection are still visible through the first rib
     clip: $aurora.clips.0
     edge: in
     effect: crossDissolve
-    duration:
-      frames: 36
+    duration: 381024000000
   as: dissolve
 ```
 

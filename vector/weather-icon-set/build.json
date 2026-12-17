@@ -12,8 +12,8 @@
   "commands": 99,
   "document": {
     "name": "weather-icon-set.kvector",
-    "bytes": 7805,
-    "sha256": "bf7f5f5c1426c814e2a2decab9bdab8cd74ab0b38c54629592066761657741cb"
+    "bytes": 7953,
+    "sha256": "b3d19b23a73abb884defcebf2f066a703b3a34ab379ec990858a27851b3fe35a"
   },
   "thumbnail": {
     "file": "thumb.png",

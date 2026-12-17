@@ -15,10 +15,10 @@ document: { name: podcast-episode-card.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Slow Hour 42, width: 1280, height: 720, fps: 30, video: 2, audio: 1 }, as: sequence }
-  - { command: item.newColorMatte, params: { color: { rgb: "#10302e" }, duration: { seconds: 8 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 0 }, duration: 2032128000000 }, as: music }
-  - { command: graphics.newRectangle, params: { frame: { x: 170, y: 180, width: 320, height: 320 }, duration: { seconds: 8 }, track: 1, time: 0 }, as: card }
+  - { command: item.newColorMatte, params: { color: { rgb: "#10302e" }, duration: 2032128000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 0, duration: 2032128000000 }, as: music }
+  - { command: graphics.newRectangle, params: { frame: { x: 170, y: 180, width: 320, height: 320 }, duration: 2032128000000, track: 1, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Cover, fillColor: { rgb: "#f2a541" }, cornerRadius: 18, shadow: true, shadowOpacity: 0.45, shadowBlur: 50, shadowDistance: 14, shadowAngle: 90 } } }
   - { command: graphics.newEllipse, params: { clip: $card.clip, frame: { x: 245, y: 215, width: 170, height: 170 } } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Sun, fillColor: { rgb: "#10302e" } } } }
@@ -81,150 +81,150 @@ steps:
   - { command: graphics.newRectangle, params: { clip: $card.clip, frame: { x: 1060, y: 477, width: 12, height: 56 } } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 30, props: { name: Bar 24, fillColor: { rgb: "#f6f1e7" }, cornerRadius: 6, opacity: 0.45 } } }
   # the waveform: each bar's Size is keyframed every 0.4 s, back to its first height at 2 s
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 30, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 104, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 88, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 80, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 120, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 30, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 58, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 76, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 62, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 92, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 96, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 58, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 92, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 50, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 30, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 104, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 88, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 92, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 64, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 110, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 84, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 76, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 62, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 64, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 120, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 64, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 60, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 50, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 30, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 120, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 140, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 128, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 110, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 46, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 40, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 34, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 64, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 60, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 46, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 104, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 98, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 58, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 140, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 128, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 104, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 140, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 56, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 46, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 40, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 34, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 140, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 96, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 120, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 112, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 98, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 58, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 96, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 60, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 96, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 70, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 56, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 46, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 60, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 88, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 80, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 120, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 76, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 62, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 92, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 96, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 70, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 76, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 40, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 30, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 104, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 88, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 80, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 40, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 88, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 84, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 76, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 62, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 92, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 88, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 128, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 60, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 50, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 30, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 104, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 128, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 70, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 128, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 110, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 84, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 76, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 70, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 34, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 64, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 60, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 98, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 58, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 140, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 128, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 110, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 98, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 62, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 46, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 40, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 34, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 64, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 62, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 34, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 112, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 98, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 58, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 140, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 34, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 80, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 70, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 56, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 46, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 40, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 80, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 110, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 80, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 120, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 112, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 98, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 110, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 92, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 96, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 70, time: { seconds: 1.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: { seconds: 1.6 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: { seconds: 2 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 30, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 104, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 88, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 80, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 120, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 10, param: height, value: 30, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 58, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 76, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 62, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 92, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 96, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 11, param: height, value: 58, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 92, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 50, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 30, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 104, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 88, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 12, param: height, value: 92, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 64, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 110, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 84, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 76, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 62, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 13, param: height, value: 64, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 120, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 64, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 60, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 50, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 30, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 14, param: height, value: 120, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 140, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 128, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 110, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 15, param: height, value: 84, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 46, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 40, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 34, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 64, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 60, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 16, param: height, value: 46, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 104, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 98, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 58, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 140, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 128, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 17, param: height, value: 104, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 140, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 56, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 46, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 40, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 34, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 18, param: height, value: 140, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 96, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 120, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 112, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 98, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 58, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 19, param: height, value: 96, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 60, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 96, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 70, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 56, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 46, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 20, param: height, value: 60, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 88, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 80, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 120, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 21, param: height, value: 112, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 76, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 62, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 92, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 96, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 70, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 22, param: height, value: 76, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 40, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 30, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 104, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 88, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 80, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 23, param: height, value: 40, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 88, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 84, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 76, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 62, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 92, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 24, param: height, value: 88, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 128, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 60, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 50, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 30, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 104, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 25, param: height, value: 128, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 70, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 128, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 110, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 84, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 76, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 26, param: height, value: 70, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 34, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 64, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 60, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 27, param: height, value: 50, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 98, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 58, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 140, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 128, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 110, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 28, param: height, value: 98, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 62, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 46, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 40, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 34, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 64, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 29, param: height, value: 62, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 34, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 112, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 98, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 58, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 140, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 30, param: height, value: 34, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 80, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 70, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 56, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 46, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 40, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 31, param: height, value: 80, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 110, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 80, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 120, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 112, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 98, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 32, param: height, value: 110, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 92, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 96, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 70, time: 304819200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: 406425600000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: 33, param: height, value: 56, time: 508032000000 } }
   - { command: graphics.list, params: { clip: $card.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2, fps: 10, max: 400 }

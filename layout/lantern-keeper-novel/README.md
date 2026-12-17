@@ -9,7 +9,7 @@ A trade-paperback novel — cover, frontispiece and a chapter that autoflows acr
 
 | | |
 |---|---|
-| Document | [lantern-keeper-novel.klayout](lantern-keeper-novel.klayout) (11 KB) |
+| Document | [lantern-keeper-novel.klayout](lantern-keeper-novel.klayout) (12 KB) |
 | Contents | 5 pages; 8 stories; 8 paragraph styles |
 | Features | `layout.layout.pages`, `layout.text.threaded-frames`, `layout.type.styles`, `layout.layout.pages-guides`, `layout.object.fill-stroke`, `layout.color.swatches` |
 | Built by | `kition-layout`: 96 commands in 1307 ms |

@@ -13,8 +13,8 @@ document: { name: picture-in-picture-inset.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Inset, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: main }
-  - { command: timeline.place, params: { item: 5, track: V2, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: inset }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: main }
+  - { command: timeline.place, params: { item: 5, track: V2, time: 0, duration: 2540160000000, audio: false }, as: inset }
   - { command: effect.apply, params: { clips: [$inset.clips.0], effect: roundedCrop } }
   - { command: effect.setParam, params: { clip: $inset.clips.0, effect: roundedCrop, param: left, value: 4 } }
   - { command: effect.setParam, params: { clip: $inset.clips.0, effect: roundedCrop, param: top, value: 6 } }
@@ -27,11 +27,11 @@ steps:
   - { command: effect.setParam, params: { clip: $inset.clips.0, effect: dropShadow, param: distance, value: 45 } }
   - { command: effect.setParam, params: { clip: $inset.clips.0, effect: dropShadow, param: softness, value: 30 } }
   - { command: effect.setParam, params: { clip: $inset.clips.0, effect: motion, param: scale, value: 0.38 } }
-  - { command: effect.setParam, params: { clip: $inset.clips.0, effect: motion, param: position, value: [2300, 760], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $inset.clips.0, effect: motion, param: position, value: [1500, 760], time: { seconds: 1 } } }
+  - { command: effect.setParam, params: { clip: $inset.clips.0, effect: motion, param: position, value: [2300, 760], time: 0 } }
+  - { command: effect.setParam, params: { clip: $inset.clips.0, effect: motion, param: position, value: [1500, 760], time: 254016000000 } }
   - { command: effect.setInterpolation, params: { clip: $inset.clips.0, effect: motion, param: position, mediaTime: 0, interpolation: easeOut } }
   - { command: effect.setInterpolation, params: { clip: $inset.clips.0, effect: motion, param: position, mediaTime: 254016000000, interpolation: easeIn } }
-  - { command: graphics.newText, params: { text: "MEANWHILE, ON THE COAST", position: [1500, 540], fontSize: 32, duration: { seconds: 9 }, track: 2, time: { frames: 24 } }, as: label }
+  - { command: graphics.newText, params: { text: "MEANWHILE, ON THE COAST", position: [1500, 540], fontSize: 32, duration: 2286144000000, track: 2, time: 254016000000 }, as: label }
   - { command: graphics.set, params: { clip: $label.clip, props: { fontStyle: Bold, align: center, tracking: 160, fillColor: { rgb: "#ffffff" }, shadow: true } } }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 3, fps: 10, max: 400 }

@@ -37,7 +37,7 @@ steps:
   - { command: format.italic, params: { range: A2 } }
   - { command: style.apply, params: { range: "A4:L4", name: Heading 4 } }
   - { command: format.bold, params: { range: "B4:L4" } }
-  - { command: format.orientation, params: { range: "B4:L4", angle: 60 } }
+  - { command: format.orientation, params: { range: "B4:L4", angle: -60 } }
   - { command: format.wrapText, params: { range: "B4:L4" } }
   - { command: format.fontSize, params: { range: "B4:L4", fontSize: 10 } }
   - { command: format.alignBottom, params: { range: "A4:L4" } }
@@ -73,7 +73,7 @@ steps:
 expected:
   - actual: results
     values:
-      header.style.align.rotation: 60
+      header.style.align.rotation: -60
       header.style.align.wrap: true
       experts.values.0: [3, 3, 2, 1, 3, 3, 2, 3, 3, 2, 25]
       dev.values.0: ["●●●", "●●○", "●●●", "●●○", "●●○"]

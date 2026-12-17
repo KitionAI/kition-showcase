@@ -18,7 +18,7 @@ steps:
   - { command: node.set, params: { ids: [$initial.selection.0], props: { name: Board, fill: { rgb: "#16171C" } } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Rings", x: 70, y: 64, width: 198, height: 242, props: { fill: { rgb: "#000000" }, cornerRadius: 46, clip: true, stroke: { rgb: "#2A2B31" }, strokeWeight: 6, strokeAlign: outside } }, as: w0 }
   - { command: text.add, params: { text: "RINGS", x: 70, y: 340, parent: $initial.selection.0, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 12, fills: [{ rgb: "#8B8D98" }], letterSpacing: "8%", width: 198, textAlign: center } } }
-  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Workout", x: 331, y: 64, width: 198, height: 242, props: { fill: { rgb: "#000000" }, cornerRadius: 46, clip: true, stroke: { rgb: "#2A2B31" }, strokeWeight: 6, strokeAlign: outside, layout: vertical, gap: 2, padding: [22, 18, 18, 18] } }, as: w1 }
+  - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Workout", x: 331, y: 64, width: 198, height: 242, props: { fill: { rgb: "#000000" }, cornerRadius: 46, clip: true, stroke: { rgb: "#2A2B31" }, strokeWeight: 6, strokeAlign: outside, layout: vertical, gap: 2, padding: { top: 22, right: 18, bottom: 18, left: 18 } } }, as: w1 }
   - { command: text.add, params: { text: "WORKOUT", x: 331, y: 340, parent: $initial.selection.0, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 12, fills: [{ rgb: "#8B8D98" }], letterSpacing: "8%", width: 198, textAlign: center } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Pace Alert", x: 592, y: 64, width: 198, height: 242, props: { fill: { rgb: "#000000" }, cornerRadius: 46, clip: true, stroke: { rgb: "#2A2B31" }, strokeWeight: 6, strokeAlign: outside, layout: vertical, gap: 10, crossAlign: center, mainAlign: center, padding: 18 } }, as: w2 }
   - { command: text.add, params: { text: "PACE ALERT", x: 592, y: 340, parent: $initial.selection.0, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 12, fills: [{ rgb: "#8B8D98" }], letterSpacing: "8%", width: 198, textAlign: center } } }
@@ -32,7 +32,7 @@ steps:
   - { command: text.add, params: { text: "Outdoor run", x: 0, y: 0, parent: $w1.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 13, fills: [{ rgb: "#A3FF12" }] } } }
   - { command: text.add, params: { text: "5.42", x: 0, y: 0, parent: $w1.id, props: { fontFamily: Inter, fontStyle: Bold, fontSize: 44, fills: [{ rgb: "#FFFFFF" }], features: { tnum: true }, letterSpacing: "-2%" } } }
   - { command: text.add, params: { text: "KILOMETRES", x: 0, y: 0, parent: $w1.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 11, fills: [{ rgb: "#8B8D98" }], letterSpacing: "6%" } } }
-  - { command: node.add, params: { kind: frame, parent: $w1.id, name: Stats, props: { layout: horizontal, gap: 18, padding: [12, 0, 0, 0], fill: none, sizingH: fill, sizingV: hug } }, as: stats }
+  - { command: node.add, params: { kind: frame, parent: $w1.id, name: Stats, props: { layout: horizontal, gap: 18, padding: { top: 12, right: 0, bottom: 0, left: 0 }, fill: none, sizingH: fill, sizingV: hug } }, as: stats }
   - { command: node.add, params: { kind: frame, parent: $stats.id, name: "TIME", props: { layout: vertical, gap: 0, fill: none, sizingH: hug, sizingV: hug } }, as: s_TIME }
   - { command: text.add, params: { text: "28:14", x: 0, y: 0, parent: $s_TIME.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 22, fills: [{ rgb: "#FFFFFF" }], features: { tnum: true } } } }
   - { command: text.add, params: { text: "TIME", x: 0, y: 0, parent: $s_TIME.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 10, fills: [{ rgb: "#8B8D98" }], letterSpacing: "6%" } } }
@@ -43,7 +43,7 @@ steps:
   - { command: text.add, params: { text: "!", x: 0, y: 0, parent: $badge.id, props: { fontFamily: Inter, fontStyle: Black, fontSize: 24, fills: [{ rgb: "#000000" }] } } }
   - { command: text.add, params: { text: "Pace up", x: 0, y: 0, parent: $w2.id, props: { fontFamily: Inter, fontStyle: Bold, fontSize: 20, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: text.add, params: { text: "You're 18 s/km behind your target", x: 0, y: 0, parent: $w2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 13, fills: [{ rgb: "#C7C8CF" }], width: 150, textAlign: center, textAutoResize: height } } }
-  - { command: node.add, params: { kind: frame, parent: $w2.id, name: Dismiss, props: { layout: horizontal, padding: [8, 22, 8, 22], cornerRadius: 999, fill: { rgb: "#2A2B31" }, sizingH: hug, sizingV: hug } }, as: dismiss }
+  - { command: node.add, params: { kind: frame, parent: $w2.id, name: Dismiss, props: { layout: horizontal, padding: { top: 8, right: 22, bottom: 8, left: 22 }, cornerRadius: 999, fill: { rgb: "#2A2B31" }, sizingH: hug, sizingV: hug } }, as: dismiss }
   - { command: text.add, params: { text: "OK", x: 0, y: 0, parent: $dismiss.id, props: { fontFamily: Inter, fontStyle: Semi Bold, fontSize: 14, fills: [{ rgb: "#FF9F0A" }] } } }
   - { command: node.get, params: { id: $ring1.id }, as: moveRing }
   - { command: node.get, params: { id: $w1.id }, as: workout }

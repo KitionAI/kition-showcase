@@ -15,11 +15,11 @@ document: { name: vertical-reels-promo.kfilm, width: 1080, height: 1920 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Night Market Reel, width: 1080, height: 1920, fps: 30, video: 3, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, audio: false }, as: footage }
   - { command: clip.fillFrame, params: { clips: [$footage.clips.0] } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 1920 }, duration: { seconds: 8 }, track: 1, time: 0 }, as: shade }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 1920 }, duration: 2032128000000, track: 1, time: 0 }, as: shade }
   - { command: graphics.set, params: { clip: $shade.clip, layer: 0, props: { name: Shade, fillColor: { rgb: "#0b0820" }, opacity: 0.45 } } }
-  - { command: graphics.newText, params: { text: THIS FRIDAY, position: [540, 640], fontSize: 44, fontStyle: Bold, duration: { seconds: 8 }, track: 2, time: 0 }, as: copy }
+  - { command: graphics.newText, params: { text: THIS FRIDAY, position: [540, 640], fontSize: 44, fontStyle: Bold, duration: 2032128000000, track: 2, time: 0 }, as: copy }
   - { command: graphics.set, params: { clip: $copy.clip, layer: 0, props: { name: Tag, align: center, tracking: 160, fillColor: { rgb: "#0b0820" }, background: true, backgroundColor: { rgb: "#ffd166" }, backgroundOpacity: 1, backgroundSize: 22, backgroundRadius: 34 } } }
   - { command: graphics.newText, params: { clip: $copy.clip, text: "NIGHT\nMARKET", position: [540, 880], fontSize: 200, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $copy.clip, layer: 1, props: { name: Headline, align: center, leading: -30, fillColor: { rgb: "#ffffff" }, shadow: true, shadowOpacity: 0.5 } } }
@@ -31,10 +31,10 @@ steps:
   - { command: graphics.set, params: { clip: $copy.clip, layer: 4, props: { name: Button, fillColor: { rgb: "#ff4d8d" }, cornerRadius: 48 } } }
   - { command: graphics.newText, params: { clip: $copy.clip, text: SAVE THE DATE, position: [540, 1474], fontSize: 38, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $copy.clip, layer: 5, props: { name: Button Label, align: center, tracking: 80, fillColor: { rgb: "#ffffff" } } } }
-  - { command: effect.setParam, params: { clip: $copy.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $copy.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.4 } } }
-  - { command: effect.setParam, params: { clip: $copy.clip, effect: 4, param: scale, value: 1.25, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $copy.clip, effect: 4, param: scale, value: 1, time: { seconds: 0.6 } } }
+  - { command: effect.setParam, params: { clip: $copy.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $copy.clip, effect: opacity, param: opacity, value: 1, time: 101606400000 } }
+  - { command: effect.setParam, params: { clip: $copy.clip, effect: 4, param: scale, value: 1.25, time: 0 } }
+  - { command: effect.setParam, params: { clip: $copy.clip, effect: 4, param: scale, value: 1, time: 152409600000 } }
   - { command: graphics.list, params: { clip: $copy.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 2, fps: 10, max: 400 }

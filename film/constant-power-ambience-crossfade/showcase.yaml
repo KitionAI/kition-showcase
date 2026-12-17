@@ -15,11 +15,11 @@ document: { name: constant-power-ambience-crossfade.kfilm, width: 1920, height: 
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Coast To Forest, width: 1920, height: 1080, fps: 24, video: 2, audio: 1 } }
-  - { command: timeline.place, params: { item: 5, track: V1, audioTrack: A1, time: { seconds: 0 }, sourceIn: 762048000000, duration: 1524096000000 }, as: sea }
-  - { command: timeline.place, params: { item: 9, track: V1, audioTrack: A1, time: { seconds: 6 }, sourceIn: 254016000000, duration: 1524096000000 }, as: forest }
-  - { command: sequence.applyVideoTransition, params: { clip: $forest.clips.0, edge: in, effect: crossDissolve, duration: { frames: 24 } }, as: dissolve }
-  - { command: sequence.applyAudioTransition, params: { clip: $forest.clips.1, effect: constantPower, duration: { frames: 24 } }, as: crossfade }
-  - { command: graphics.newText, params: { text: "SEA → FOREST", position: [120, 940], fontSize: 44, duration: { seconds: 12 }, track: 1, time: 0 }, as: label }
+  - { command: timeline.place, params: { item: 5, track: V1, audioTrack: A1, time: 0, sourceIn: 762048000000, duration: 1524096000000 }, as: sea }
+  - { command: timeline.place, params: { item: 9, track: V1, audioTrack: A1, time: 1524096000000, sourceIn: 254016000000, duration: 1524096000000 }, as: forest }
+  - { command: sequence.applyVideoTransition, params: { clip: $forest.clips.0, edge: in, effect: crossDissolve, duration: 254016000000 }, as: dissolve }
+  - { command: sequence.applyAudioTransition, params: { clip: $forest.clips.1, effect: constantPower, duration: 254016000000 }, as: crossfade }
+  - { command: graphics.newText, params: { text: "SEA → FOREST", position: [120, 940], fontSize: 44, duration: 3048192000000, track: 1, time: 0 }, as: label }
   - { command: graphics.set, params: { clip: $label.clip, props: { fontStyle: Bold, tracking: 200, fillColor: { rgb: "#ffffff" }, shadow: true } } }
   - { command: graphics.newText, params: { clip: $label.clip, text: ambience crossfade · Constant Power · 24 frames, position: [120, 990], fontSize: 32 } }
   - { command: graphics.set, params: { clip: $label.clip, props: { fillColor: { rgb: "#e9f1ea" }, shadow: true } } }

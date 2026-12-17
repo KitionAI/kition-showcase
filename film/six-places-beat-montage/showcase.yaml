@@ -16,23 +16,23 @@ document: { name: six-places-beat-montage.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Summer Recap, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 0 }, duration: 5080320000000 }, as: score }
-  - { command: marker.add, params: { target: program, time: { seconds: 0 }, name: Bar 1, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 2 }, name: Bar 2, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 4 }, name: Bar 3, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 6 }, name: Bar 4, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 8 }, name: Bar 5, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 10 }, name: Bar 6, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 12 }, name: End, color: rose } }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 762048000000, duration: 508032000000, audio: false }, as: ocean }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 2.08 }, sourceIn: 254016000000, duration: 508032000000, audio: false, snap: markers }, as: desert }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 3.92 }, sourceIn: 508032000000, duration: 508032000000, audio: false, snap: markers }, as: forest }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 6.1 }, sourceIn: 1016064000000, duration: 508032000000, audio: false, snap: markers }, as: city }
-  - { command: timeline.place, params: { item: 10, track: V1, time: { seconds: 7.95 }, duration: 508032000000, audio: false, snap: markers }, as: neon }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 10.05 }, sourceIn: 1016064000000, duration: 508032000000, audio: false, snap: markers }, as: aurora }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 0, duration: 5080320000000 }, as: score }
+  - { command: marker.add, params: { target: program, time: 0, name: Bar 1, color: mango } }
+  - { command: marker.add, params: { target: program, time: 508032000000, name: Bar 2, color: mango } }
+  - { command: marker.add, params: { target: program, time: 1016064000000, name: Bar 3, color: mango } }
+  - { command: marker.add, params: { target: program, time: 1524096000000, name: Bar 4, color: mango } }
+  - { command: marker.add, params: { target: program, time: 2032128000000, name: Bar 5, color: mango } }
+  - { command: marker.add, params: { target: program, time: 2540160000000, name: Bar 6, color: mango } }
+  - { command: marker.add, params: { target: program, time: 3048192000000, name: End, color: rose } }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, sourceIn: 762048000000, duration: 508032000000, audio: false }, as: ocean }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 528353280000, sourceIn: 254016000000, duration: 508032000000, audio: false, snap: markers }, as: desert }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 995742720000, sourceIn: 508032000000, duration: 508032000000, audio: false, snap: markers }, as: forest }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 1549497600000, sourceIn: 1016064000000, duration: 508032000000, audio: false, snap: markers }, as: city }
+  - { command: timeline.place, params: { item: 10, track: V1, time: 2019427200000, duration: 508032000000, audio: false, snap: markers }, as: neon }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 2552860800000, sourceIn: 1016064000000, duration: 508032000000, audio: false, snap: markers }, as: aurora }
   - { command: timeline.razor, params: { time: 3048192000000, track: A1 }, as: cut }
   - { command: edit.delete, params: { clips: $cut.clips } }
-  - { command: graphics.newText, params: { text: ONE SUMMER, position: [640, 328], fontSize: 36, duration: { seconds: 2 }, track: 1, time: 2540160000000 }, as: card }
+  - { command: graphics.newText, params: { text: ONE SUMMER, position: [640, 328], fontSize: 36, duration: 508032000000, track: 1, time: 2540160000000 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { fontStyle: Bold, align: center, tracking: 500, fillColor: { rgb: "#9ff3d9" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: Six Places, position: [640, 425], fontSize: 104 }, as: headline }
   - { command: graphics.set, params: { clip: $card.clip, layer: $headline.layer, props: { fontStyle: Bold, align: center, fillColor: { rgb: "#ffffff" }, shadow: true } } }

@@ -57,8 +57,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 508032000000
     duration: 1016064000000
   as: ocean
@@ -66,8 +65,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: dunes
@@ -75,8 +73,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 10
+    time: 2540160000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: forest
@@ -84,8 +81,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 10
     track: V2
-    time:
-      seconds: 10.5
+    time: 2667168000000
     duration: 762048000000
     audio: false
   as: altTake
@@ -97,8 +93,7 @@ hole and under the disabled take, where only the forest on Video 1 shows.
   params:
     item: 11
     track: A2
-    time:
-      seconds: 0
+    time: 0
     duration: 3556224000000
   as: guide
 - command: timeline.setTrack
@@ -110,18 +105,15 @@ hole and under the disabled take, where only the forest on Video 1 shows.
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 8
-    duration:
-      seconds: 2
+    time: 2032128000000
+    duration: 508032000000
     name: Pickup shot
     comment: Wide of the dunes at dusk goes here
     color: rose
 - command: marker.add
   params:
     target: program
-    time:
-      seconds: 10.5
+    time: 2667168000000
     name: Alt take?
     comment: Director to choose between forest and neon
     color: yellow

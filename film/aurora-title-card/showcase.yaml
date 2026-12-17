@@ -14,13 +14,13 @@ document: { name: aurora-title-card.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Title Card, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.12, time: { seconds: 4 } } }
-  - { command: graphics.newText, params: { text: NORTHERN LIGHTS, position: [640, 380], fontSize: 96, duration: { seconds: 4 }, track: 1, time: 0 }, as: title }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 0, audio: false }, as: footage }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: 0 } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.12, time: 1016064000000 } }
+  - { command: graphics.newText, params: { text: NORTHERN LIGHTS, position: [640, 380], fontSize: 96, duration: 1016064000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 120, fillColor: { rgb: "#f2f7ff" }, shadow: true } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 1 } } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: 254016000000 } }
 thumbnail: { at: 2 }
 preview: { from: 0, to: 3, fps: 10, max: 400 }
 expected:

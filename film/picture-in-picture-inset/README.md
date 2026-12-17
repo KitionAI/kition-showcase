@@ -11,7 +11,7 @@ A second shot slides into the corner as a rounded, bordered inset with a soft dr
 
 | | |
 |---|---|
-| Document | [picture-in-picture-inset.kfilm](picture-in-picture-inset.kfilm) (18 KB) |
+| Document | [picture-in-picture-inset.kfilm](picture-in-picture-inset.kfilm) (19 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 3 video clips; 3 effects; 1 animated effect |
 | Features | `film.effects.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 21 commands in 220 ms |
@@ -50,16 +50,14 @@ from the right edge in the first second with an ease-out. A small label names th
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: main
 - command: timeline.place
   params:
     item: 5
     track: V2
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
     audio: false
   as: inset
@@ -141,8 +139,7 @@ from the right edge in the first second with an ease-out. A small label names th
     value:
       - 2300
       - 760
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $inset.clips.0
@@ -151,8 +148,7 @@ from the right edge in the first second with an ease-out. A small label names th
     value:
       - 1500
       - 760
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setInterpolation
   params:
     clip: $inset.clips.0
@@ -174,11 +170,9 @@ from the right edge in the first second with an ease-out. A small label names th
       - 1500
       - 540
     fontSize: 32
-    duration:
-      seconds: 9
+    duration: 2286144000000
     track: 2
-    time:
-      frames: 24
+    time: 254016000000
   as: label
 - command: graphics.set
   params:

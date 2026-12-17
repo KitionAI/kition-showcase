@@ -17,7 +17,7 @@ steps:
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 140, y: 110, width: 1120, height: 780 }, radii: 20, fill: { rgb: "#1b1e2b" }, name: Window }, as: window }
   - { command: layer.layerStyle.dropShadow, params: { layer: $window.layer, color: { rgb: "#1a0b3d" }, opacity: 0.55, distance: 30, size: 60, angle: -100 } }
   - { command: layer.layerStyle.stroke, params: { layer: $window.layer, width: 1, position: inside, color: { rgb: "#3a3f58" } }, as: windowStroke }
-  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 140, y: 110, width: 1120, height: 64 }, radii: [20, 20, 0, 0], fill: { rgb: "#232738" }, name: Title Bar } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 140, y: 110, width: 1120, height: 64 }, radii: { topLeft: 20, topRight: 20, bottomRight: 0, bottomLeft: 0 }, fill: { rgb: "#232738" }, name: Title Bar } }
   - { command: shape.add, params: { kind: ellipse, frame: { x: 172, y: 134, width: 16, height: 16 }, fill: { rgb: "#ff6b6b" }, name: Dot Close } }
   - { command: shape.add, params: { kind: ellipse, frame: { x: 200, y: 134, width: 16, height: 16 }, fill: { rgb: "#ffd166" }, name: Dot Minimise } }
   - { command: shape.add, params: { kind: ellipse, frame: { x: 228, y: 134, width: 16, height: 16 }, fill: { rgb: "#4cd18a" }, name: Dot Zoom } }

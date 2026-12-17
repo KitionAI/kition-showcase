@@ -102,10 +102,10 @@ a colour emoji from Noto Color Emoji, set in the same line as the Inter text.
       width: 600
       height: 760
     radii:
-      - 300
-      - 300
-      - 28
-      - 28
+      topLeft: 300
+      topRight: 300
+      bottomRight: 28
+      bottomLeft: 28
     fill:
       gradient:
         stops:

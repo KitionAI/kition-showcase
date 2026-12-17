@@ -84,10 +84,10 @@ shadow on a gradient fill layer.
       width: 1120
       height: 64
     radii:
-      - 20
-      - 20
-      - 0
-      - 0
+      topLeft: 20
+      topRight: 20
+      bottomRight: 0
+      bottomLeft: 0
     fill:
       rgb: "#232738"
     name: Title Bar

@@ -51,8 +51,7 @@ a little past the middle of the sweep.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 0
     duration: 1016064000000
   as: outgoing
@@ -60,8 +59,7 @@ a little past the middle of the sweep.
   params:
     item: 6
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: incoming
@@ -70,8 +68,7 @@ a little past the middle of the sweep.
     clip: $incoming.clips.0
     edge: in
     effect: clockWipe
-    duration:
-      frames: 48
+    duration: 508032000000
     params:
       borderWidth: 4
       borderColor:

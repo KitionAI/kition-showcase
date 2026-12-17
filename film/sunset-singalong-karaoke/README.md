@@ -53,8 +53,7 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 508032000000
     duration: 2032128000000
     audio: false
@@ -63,13 +62,12 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
   params:
     item: 11
     track: A1
-    time:
-      seconds: 0
+    time: 0
     duration: 2032128000000
   as: song
 - command: caption.newTrack
   params:
-    format: Subtitle
+    format: subtitle
     name: Lyrics
     language: en
   as: lyrics
@@ -92,70 +90,46 @@ exported .vtt keeps the timing. The thumbnail lands on the third word of the sec
     track: $lyrics.track
     words:
       - text: Hold
-        start:
-          seconds: 0.5
-        end:
-          seconds: 0.9
+        start: 127008000000
+        end: 228614400000
       - text: on
-        start:
-          seconds: 0.9
-        end:
-          seconds: 1.2
+        start: 228614400000
+        end: 304819200000
       - text: to
-        start:
-          seconds: 1.2
-        end:
-          seconds: 1.4
+        start: 304819200000
+        end: 355622400000
       - text: the
-        start:
-          seconds: 1.4
-        end:
-          seconds: 1.6
+        start: 355622400000
+        end: 406425600000
       - text: golden
-        start:
-          seconds: 1.6
-        end:
-          seconds: 2.3
+        start: 406425600000
+        end: 584236800000
       - text: light
-        start:
-          seconds: 2.3
-        end:
-          seconds: 3.4
+        start: 584236800000
+        end: 863654400000
   as: line1
 - command: caption.add
   params:
     track: $lyrics.track
     words:
       - text: We
-        start:
-          seconds: 3.75
-        end:
-          seconds: 4
+        start: 952560000000
+        end: 1016064000000
       - text: were
-        start:
-          seconds: 4
-        end:
-          seconds: 4.3
+        start: 1016064000000
+        end: 1092268800000
       - text: never
-        start:
-          seconds: 4.3
-        end:
-          seconds: 4.9
+        start: 1092268800000
+        end: 1244678400000
       - text: meant
-        start:
-          seconds: 4.9
-        end:
-          seconds: 5.4
+        start: 1244678400000
+        end: 1371686400000
       - text: to
-        start:
-          seconds: 5.4
-        end:
-          seconds: 5.6
+        start: 1371686400000
+        end: 1422489600000
       - text: stay
-        start:
-          seconds: 5.6
-        end:
-          seconds: 6.8
+        start: 1422489600000
+        end: 1727308800000
   as: line2
 - command: caption.list
   params:

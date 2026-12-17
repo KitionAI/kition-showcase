@@ -11,7 +11,7 @@ A looping liquid-colour background for a website hero, with a calm headline set 
 
 | | |
 |---|---|
-| Document | [liquid-gradient-hero-loop.kmotion](liquid-gradient-hero-loop.kmotion) (23 KB) |
+| Document | [liquid-gradient-hero-loop.kmotion](liquid-gradient-hero-loop.kmotion) (24 KB) |
 | Contents | 8 s at 30 fps; 5 layers; 3 animated layers |
 | Features | `motion.effect.apply`, `motion.keys.properties`, `motion.text.animate`, `motion.layer.styles`, `motion.layer.basics` |
 | Built by | `kition-motion`: 24 commands in 355 ms |
@@ -39,8 +39,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
 - command: comp.settings
   params:
     name: Hero Loop
-    duration:
-      seconds: 8
+    duration: 2032128000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -72,8 +71,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point1
-    time:
-      seconds: 0
+    time: 0
     value:
       - 160
       - 120
@@ -81,8 +79,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point1
-    time:
-      seconds: 8
+    time: 2032128000000
     value:
       - 520
       - 260
@@ -90,8 +87,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point2
-    time:
-      seconds: 0
+    time: 0
     value:
       - 1150
       - 110
@@ -99,8 +95,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $liquid.layer
     path: effects/#1/positionsColors/point2
-    time:
-      seconds: 8
+    time: 2032128000000
     value:
       - 880
       - 330
@@ -172,8 +167,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $head.layer
     preset: blurSlide
-    start:
-      seconds: 0.3
+    start: 76204800000
   as: headIn
 - command: layer.newText
   params:
@@ -193,8 +187,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
     layer: $sub.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0.9
+    start: 228614400000
 - command: layer.newShape
   params:
     kind: roundedRectangle
@@ -221,15 +214,13 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layer: $btn.layer
     path: transform/opacity
-    time:
-      seconds: 1.4
+    time: 355622400000
     value: 0
 - command: prop.addKey
   params:
     layer: $btn.layer
     path: transform/opacity
-    time:
-      seconds: 1.8
+    time: 457228800000
     value: 1
 - command: layer.newText
   params:
@@ -252,8 +243,7 @@ vignette keeps the edges dark. The headline and button arrive with Blur Slide.
   params:
     layers:
       - $cta.layer
-    startTime:
-      seconds: 1.5
+    startTime: 381024000000
 ```
 
 </details>

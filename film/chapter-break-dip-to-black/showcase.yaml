@@ -15,17 +15,17 @@ document: { name: chapter-break-dip-to-black.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Part Two, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, duration: 1524096000000 }, as: city }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 6 }, sourceIn: 508032000000, duration: 1524096000000 }, as: desert }
-  - { command: sequence.applyVideoTransition, params: { clip: $desert.clips.0, edge: in, effect: dipToBlack, duration: { frames: 48 } }, as: dip }
-  - { command: graphics.newText, params: { text: PART TWO, position: [640, 318], fontSize: 30, duration: { seconds: 4.5 }, track: 1, time: 1397088000000 }, as: card }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, duration: 1524096000000 }, as: city }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 1524096000000, sourceIn: 508032000000, duration: 1524096000000 }, as: desert }
+  - { command: sequence.applyVideoTransition, params: { clip: $desert.clips.0, edge: in, effect: dipToBlack, duration: 508032000000 }, as: dip }
+  - { command: graphics.newText, params: { text: PART TWO, position: [640, 318], fontSize: 30, duration: 1143072000000, track: 1, time: 1397088000000 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { fontStyle: Bold, align: center, tracking: 400, fillColor: { rgb: "#e8d3b0" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: The Dunes, position: [640, 410], fontSize: 92 }, as: headline }
   - { command: graphics.set, params: { clip: $card.clip, layer: $headline.layer, props: { fontStyle: Bold, align: center, tracking: 20, fillColor: { rgb: "#fffaf0" }, shadow: true } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 5.5 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 6.2 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 9.4 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 10 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 1397088000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 1574899200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 2387750400000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 2540160000000 } }
 thumbnail: { at: 6.2 }
 preview: { from: 4.5, to: 8, fps: 10, max: 400 }
 expected:

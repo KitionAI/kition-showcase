@@ -11,7 +11,7 @@ A podcast clip card with a pulsing waveform and a caption whose words light up a
 
 | | |
 |---|---|
-| Document | [podcast-audiogram-captions.kmotion](podcast-audiogram-captions.kmotion) (49 KB) |
+| Document | [podcast-audiogram-captions.kmotion](podcast-audiogram-captions.kmotion) (51 KB) |
 | Contents | 6 s at 30 fps; 8 layers; 1 animated layer |
 | Features | `motion.text.animate`, `motion.keys.properties`, `motion.shape.paths`, `motion.layer.styles`, `motion.layer.basics` |
 | Built by | `kition-motion`: 55 commands in 1027 ms |
@@ -40,8 +40,7 @@ with a drop shadow.
 - command: comp.settings
   params:
     name: Audiogram
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -124,14 +123,12 @@ with a drop shadow.
   params:
     layer: $c1.layer
     preset: letterpress
-    start:
-      seconds: 0
+    start: 0
 - command: layer.applyTextPreset
   params:
     layer: $c2.layer
     preset: letterpress
-    start:
-      seconds: 0.2
+    start: 50803200000
 - command: shape.newShape
   params:
     name: Waveform
@@ -468,8 +465,7 @@ with a drop shadow.
     layer: $ep.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0.2
+    start: 50803200000
 - command: layer.newText
   params:
     text: The best ideas start as small, stubborn questions.
@@ -506,15 +502,13 @@ with a drop shadow.
   params:
     layer: $cap.layer
     path: text/animators/animator/selectors/rangeSelector/end
-    time:
-      seconds: 0.5
+    time: 127008000000
     value: 0
 - command: prop.addKey
   params:
     layer: $cap.layer
     path: text/animators/animator/selectors/rangeSelector/end
-    time:
-      seconds: 4.5
+    time: 1143072000000
     value: 1
 - command: layer.newShape
   params:

@@ -11,7 +11,7 @@ A name plate slides in over a soft bokeh backdrop, then the name and role rise i
 
 | | |
 |---|---|
-| Document | [reef-interview-lower-third.kmotion](reef-interview-lower-third.kmotion) (26 KB) |
+| Document | [reef-interview-lower-third.kmotion](reef-interview-lower-third.kmotion) (28 KB) |
 | Contents | 6 s at 30 fps; 9 layers; 2 animated layers |
 | Features | `motion.layer.basics`, `motion.keys.basics`, `motion.text.animate`, `motion.layer.styles`, `motion.effect.apply` |
 | Built by | `kition-motion`: 23 commands in 373 ms |
@@ -43,8 +43,7 @@ bokeh discs and a vignette.
 - command: comp.settings
   params:
     name: Lower Third
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -187,8 +186,7 @@ bokeh discs and a vignette.
   params:
     layer: $plate.layer
     path: transform/position
-    time:
-      seconds: 0.3
+    time: 76204800000
     value:
       - -380
       - 585
@@ -197,8 +195,7 @@ bokeh discs and a vignette.
   params:
     layer: $plate.layer
     path: transform/position
-    time:
-      seconds: 1
+    time: 254016000000
     value:
       - 460
       - 585
@@ -208,16 +205,13 @@ bokeh discs and a vignette.
     layer: $plate.layer
     path: transform/position
     preset: snappy
-    start:
-      seconds: 0.3
-    end:
-      seconds: 1
+    start: 76204800000
+    end: 254016000000
 - command: prop.addKey
   params:
     layer: $accent.layer
     path: transform/position
-    time:
-      seconds: 0.2
+    time: 50803200000
     value:
       - -20
       - 585
@@ -226,8 +220,7 @@ bokeh discs and a vignette.
   params:
     layer: $accent.layer
     path: transform/position
-    time:
-      seconds: 0.8
+    time: 203212800000
     value:
       - 107
       - 585
@@ -237,10 +230,8 @@ bokeh discs and a vignette.
     layer: $accent.layer
     path: transform/position
     preset: snappy
-    start:
-      seconds: 0.2
-    end:
-      seconds: 0.8
+    start: 50803200000
+    end: 203212800000
 - command: layer.newText
   params:
     text: Amara Osei
@@ -273,16 +264,14 @@ bokeh discs and a vignette.
   params:
     layer: $name.layer
     preset: blurSlide
-    start:
-      seconds: 0.7
+    start: 177811200000
   as: nameIn
 - command: layer.applyTextPreset
   params:
     layer: $role.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0.9
+    start: 228614400000
   as: roleIn
 ```
 

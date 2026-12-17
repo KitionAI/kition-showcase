@@ -13,9 +13,9 @@ document: { name: dusk-clock-wipe.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Hours Pass, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, sourceIn: 0, duration: 1016064000000 }, as: outgoing }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 4 }, sourceIn: 254016000000, duration: 1016064000000 }, as: incoming }
-  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: clockWipe, duration: { frames: 48 }, params: { borderWidth: 4, borderColor: { rgb: "#fff1c9" } } }, as: transition }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, sourceIn: 0, duration: 1016064000000 }, as: outgoing }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 1016064000000, sourceIn: 254016000000, duration: 1016064000000 }, as: incoming }
+  - { command: sequence.applyVideoTransition, params: { clip: $incoming.clips.0, edge: in, effect: clockWipe, duration: 508032000000, params: { borderWidth: 4, borderColor: { rgb: "#fff1c9" } } }, as: transition }
 thumbnail: { at: 4.2 }
 preview: { from: 2.5, to: 6, fps: 10, max: 400 }
 expected:

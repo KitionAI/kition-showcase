@@ -14,36 +14,36 @@ document: { name: radio-theme-volume-fades.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Night Shift Ident, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, duration: 3048192000000, audio: false }, as: sky }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 0, duration: 3048192000000, audio: false }, as: sky }
   - { command: effect.apply, params: { clips: [$sky.clips.0], effect: color } }
   - { command: effect.setParam, params: { clip: $sky.clips.0, effect: color, param: exposure, value: -0.8 } }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 0 }, duration: 3048192000000, video: false }, as: theme }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 0, duration: 3048192000000, video: false }, as: theme }
   - { command: clip.audioGain, params: { clips: [$theme.clips.0], mode: set, gain: -3 } }
-  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -40, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -6, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -6, time: { seconds: 9 } } }
-  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -40, time: { seconds: 12 } } }
+  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -40, time: 0 } }
+  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -6, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -6, time: 2286144000000 } }
+  - { command: effect.setParam, params: { clip: $theme.clips.0, effect: volume, param: level, value: -40, time: 3048192000000 } }
   - { command: effect.setInterpolation, params: { clip: $theme.clips.0, effect: volume, param: level, mediaTime: 508032000000, interpolation: easeIn } }
   - { command: effect.setInterpolation, params: { clip: $theme.clips.0, effect: volume, param: level, mediaTime: 2286144000000, interpolation: easeOut } }
-  - { command: graphics.newText, params: { text: NIGHT SHIFT, position: [960, 520], fontSize: 150, duration: { seconds: 12 }, track: 1, time: 0 }, as: ident }
+  - { command: graphics.newText, params: { text: NIGHT SHIFT, position: [960, 520], fontSize: 150, duration: 3048192000000, track: 1, time: 0 }, as: ident }
   - { command: graphics.set, params: { clip: $ident.clip, props: { fontStyle: Bold, align: center, tracking: 260, fillColor: { rgb: "#ffffff" }, shadow: true } } }
   - { command: graphics.newText, params: { clip: $ident.clip, text: RADIO · AFTER MIDNIGHT · 94.6, position: [960, 610], fontSize: 40 } }
   - { command: graphics.set, params: { clip: $ident.clip, props: { align: center, tracking: 400, fillColor: { rgb: "#8ff0c8" } } } }
-  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 2 } } }
-  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 9 } } }
-  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 12 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 897, width: 1200, height: 6 }, duration: { seconds: 12 }, track: 2, time: 0 }, as: rail }
+  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 1, time: 508032000000 } }
+  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 1, time: 2286144000000 } }
+  - { command: effect.setParam, params: { clip: $ident.clip, effect: opacity, param: opacity, value: 0, time: 3048192000000 } }
+  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 897, width: 1200, height: 6 }, duration: 3048192000000, track: 2, time: 0 }, as: rail }
   - { command: graphics.set, params: { clip: $rail.clip, props: { fillColor: { rgb: "#ffffff" }, opacity: 0.3 } } }
   # The progress bar grows from its left end: Motion's anchor and position sit on that end.
   - { command: sequence.addTracks, params: { video: 1 } }
-  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 897, width: 1200, height: 6 }, duration: { seconds: 12 }, track: 3, time: 0 }, as: progress }
+  - { command: graphics.newRectangle, params: { frame: { x: 360, y: 897, width: 1200, height: 6 }, duration: 3048192000000, track: 3, time: 0 }, as: progress }
   - { command: graphics.set, params: { clip: $progress.clip, props: { fillColor: { rgb: "#8ff0c8" } } } }
   - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: origin, value: [360, 900] } }
   - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: position, value: [360, 900] } }
   - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: uniformScale, value: false } }
-  - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: scaleWidth, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: scaleWidth, value: 1, time: { seconds: 12 } } }
+  - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: scaleWidth, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $progress.clip, effect: motion, param: scaleWidth, value: 1, time: 3048192000000 } }
 thumbnail: { at: 4 }
 preview: { from: 0, to: 12, fps: 4, max: 400 }
 expected:

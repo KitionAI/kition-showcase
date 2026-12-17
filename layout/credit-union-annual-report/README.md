@@ -515,19 +515,19 @@ and a short teal separator rule. The surplus split is four frames, one sized wit
     name: Head Cell
     fill: Harbour Blue
     insets:
-      - 6
-      - 6
-      - 6
-      - 6
+      top: 6
+      left: 6
+      bottom: 6
+      right: 6
     paragraphStyle: Table Head
 - command: style.cell.add
   params:
     name: Body Cell
     insets:
-      - 6
-      - 6
-      - 6
-      - 6
+      top: 6
+      left: 6
+      bottom: 6
+      right: 6
     stroke:
       width: 0.5
       color: Slate

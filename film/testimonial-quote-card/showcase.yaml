@@ -14,9 +14,9 @@ document: { name: testimonial-quote-card.kfilm, width: 1280, height: 720 }
 fonts: [lora/Lora-Variable.ttf]
 steps:
   - { command: sequence.settings, params: { name: Testimonial, width: 1280, height: 720, fps: 24 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#e9dccb" }, duration: { seconds: 6 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 260, y: 135, width: 760, height: 450 }, duration: { seconds: 6 }, track: 1, time: 0 }, as: card }
+  - { command: item.newColorMatte, params: { color: { rgb: "#e9dccb" }, duration: 1524096000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newRectangle, params: { frame: { x: 260, y: 135, width: 760, height: 450 }, duration: 1524096000000, track: 1, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, layer: 0, props: { name: Card, fillColor: { rgb: "#fffaf3" }, cornerRadius: 24, shadow: true, shadowColor: { rgb: "#6b4a2b" }, shadowOpacity: 0.35, shadowBlur: 60, shadowDistance: 18, shadowAngle: 90 } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: "“", position: [318, 330], fontSize: 220, fontFamily: Lora } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 1, props: { name: Mark, fillColor: { rgb: "#d9623b" } } } }
@@ -28,10 +28,10 @@ steps:
   - { command: graphics.set, params: { clip: $card.clip, layer: 4, props: { name: Name, fillColor: { rgb: "#2b2420" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: EDITOR  ·  BRIGHTWATER DOCS, position: [378, 552], fontSize: 17 } }
   - { command: graphics.set, params: { clip: $card.clip, layer: 5, props: { name: Role, tracking: 160, fillColor: { rgb: "#8a7563" } } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: motion, param: position, value: [640, 390], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: motion, param: position, value: [640, 360], time: { seconds: 0.7 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.7 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: motion, param: position, value: [640, 390], time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: motion, param: position, value: [640, 360], time: 177811200000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 177811200000 } }
   - { command: graphics.list, params: { clip: $card.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 1.5, fps: 12, max: 400 }

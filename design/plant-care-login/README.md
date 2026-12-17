@@ -91,10 +91,10 @@ flow as ordinary children of the screen.
       fill: none
       layout: vertical
       padding:
-        - 104
-        - 24
-        - 36
-        - 24
+        top: 104
+        right: 24
+        bottom: 36
+        left: 24
       gap: 32
       sizingV: hug
   as: content
@@ -205,10 +205,10 @@ flow as ordinary children of the screen.
     props:
       layout: horizontal
       padding:
-        - 15
-        - 16
-        - 15
-        - 16
+        top: 15
+        right: 16
+        bottom: 15
+        left: 16
       fill:
         rgb: "#FFFFFF"
       stroke:
@@ -262,10 +262,10 @@ flow as ordinary children of the screen.
     props:
       layout: horizontal
       padding:
-        - 15
-        - 16
-        - 15
-        - 16
+        top: 15
+        right: 16
+        bottom: 15
+        left: 16
       mainAlign: spaceBetween
       fill:
         rgb: "#FFFFFF"
@@ -335,10 +335,10 @@ flow as ordinary children of the screen.
     props:
       layout: horizontal
       padding:
-        - 16
-        - 24
-        - 16
-        - 24
+        top: 16
+        right: 24
+        bottom: 16
+        left: 24
       mainAlign: center
       fill:
         rgb: "#1E6B4F"
@@ -351,8 +351,8 @@ flow as ordinary children of the screen.
             rgb: "#1E6B4F"
             alpha: 0.251
           offset:
-            - 0
-            - 6
+            x: 0
+            y: 6
           radius: 16
   as: primary
 - command: text.add
@@ -388,10 +388,10 @@ flow as ordinary children of the screen.
       layout: horizontal
       gap: 10
       padding:
-        - 15
-        - 24
-        - 15
-        - 24
+        top: 15
+        right: 24
+        bottom: 15
+        left: 24
       mainAlign: center
       crossAlign: center
       fill:
@@ -461,10 +461,10 @@ flow as ordinary children of the screen.
       fill: none
       layout: horizontal
       padding:
-        - 16
-        - 28
-        - 0
-        - 32
+        top: 16
+        right: 28
+        bottom: 0
+        left: 32
       mainAlign: spaceBetween
       sizingV: fixed
   as: status

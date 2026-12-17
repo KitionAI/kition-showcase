@@ -171,7 +171,7 @@ path-traced viewport through the scene camera.
 - command: camera.set
   params:
     object: Camera
-    lens: 38
+    lens: 0.038
 - command: object.addLight
   params:
     name: Softbox Key

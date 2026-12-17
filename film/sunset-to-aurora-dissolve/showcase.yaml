@@ -15,9 +15,9 @@ document: { name: sunset-to-aurora-dissolve.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Evening to Night, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, duration: 1270080000000 }, as: sunset }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 5 }, sourceIn: 508032000000, duration: 1270080000000 }, as: aurora }
-  - { command: sequence.applyVideoTransition, params: { clip: $aurora.clips.0, edge: in, effect: crossDissolve, duration: { frames: 36 } }, as: dissolve }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, duration: 1270080000000 }, as: sunset }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 1270080000000, sourceIn: 508032000000, duration: 1270080000000 }, as: aurora }
+  - { command: sequence.applyVideoTransition, params: { clip: $aurora.clips.0, edge: in, effect: crossDissolve, duration: 381024000000 }, as: dissolve }
 thumbnail: { at: 5 }
 preview: { from: 3.5, to: 6.5, fps: 10, max: 400 }
 expected:

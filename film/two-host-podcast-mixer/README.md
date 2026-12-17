@@ -9,7 +9,7 @@ A video podcast's audio mix set in the track mixer, with the two hosts panned ap
 
 | | |
 |---|---|
-| Document | [two-host-podcast-mixer.kfilm](two-host-podcast-mixer.kfilm) (38 KB) |
+| Document | [two-host-podcast-mixer.kfilm](two-host-podcast-mixer.kfilm) (40 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 10.0 s; 2 video clips; 3 audio clips; 10 effects |
 | Features | `film.audio.mixing`, `film.audio.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 36 commands in 1148 ms |
@@ -54,8 +54,7 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 9
     track: A1
-    time:
-      seconds: 0
+    time: 0
     video: false
     duration: 2540160000000
   as: host
@@ -63,8 +62,7 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 7
     track: A2
-    time:
-      seconds: 0
+    time: 0
     video: false
     duration: 2540160000000
   as: guest
@@ -72,8 +70,7 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     item: 11
     track: A3
-    time:
-      seconds: 0
+    time: 0
     video: false
     duration: 2540160000000
   as: music
@@ -129,15 +126,13 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
   params:
     color:
       rgb: "#1f1b2e"
-    duration:
-      seconds: 10
+    duration: 2540160000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newText
   params:
     text: THE LONG TABLE · EPISODE 31
@@ -145,8 +140,7 @@ in for the voices. The card on screen mirrors the mix: who sits on which side, a
       - 960
       - 170
     fontSize: 52
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: card

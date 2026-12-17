@@ -11,7 +11,7 @@ A late-night radio show's theme rises in over two seconds and sinks out over thr
 
 | | |
 |---|---|
-| Document | [radio-theme-volume-fades.kfilm](radio-theme-volume-fades.kfilm) (27 KB) |
+| Document | [radio-theme-volume-fades.kfilm](radio-theme-volume-fades.kfilm) (28 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 4 video clips; 1 audio clip; 5 effects; 3 animated effects |
 | Features | `film.audio.basics`, `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 30 commands in 686 ms |
@@ -50,8 +50,7 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     item: 6
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 3048192000000
     audio: false
   as: sky
@@ -70,8 +69,7 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
   params:
     item: 11
     track: A1
-    time:
-      seconds: 0
+    time: 0
     duration: 3048192000000
     video: false
   as: theme
@@ -87,32 +85,28 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     effect: volume
     param: level
     value: -40
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -6
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -6
-    time:
-      seconds: 9
+    time: 2286144000000
 - command: effect.setParam
   params:
     clip: $theme.clips.0
     effect: volume
     param: level
     value: -40
-    time:
-      seconds: 12
+    time: 3048192000000
 - command: effect.setInterpolation
   params:
     clip: $theme.clips.0
@@ -134,8 +128,7 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
       - 960
       - 520
     fontSize: 150
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 1
     time: 0
   as: ident
@@ -171,32 +164,28 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 9
+    time: 2286144000000
 - command: effect.setParam
   params:
     clip: $ident.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 12
+    time: 3048192000000
 - command: graphics.newRectangle
   params:
     frame:
@@ -204,8 +193,7 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
       y: 897
       width: 1200
       height: 6
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 2
     time: 0
   as: rail
@@ -226,8 +214,7 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
       y: 897
       width: 1200
       height: 6
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 3
     time: 0
   as: progress
@@ -265,16 +252,14 @@ crossfade. The ident on V2 fades with the music, and a progress bar shows where 
     effect: motion
     param: scaleWidth
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $progress.clip
     effect: motion
     param: scaleWidth
     value: 1
-    time:
-      seconds: 12
+    time: 3048192000000
 ```
 
 </details>

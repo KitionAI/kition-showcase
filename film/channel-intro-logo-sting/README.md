@@ -11,7 +11,7 @@ A hexagon mark spins into place and a wordmark tightens its tracking for a chann
 
 | | |
 |---|---|
-| Document | [channel-intro-logo-sting.kfilm](channel-intro-logo-sting.kfilm) (26 KB) |
+| Document | [channel-intro-logo-sting.kfilm](channel-intro-logo-sting.kfilm) (27 KB) |
 | Contents | 1280 × 720 @ 30 fps; 10.0 s; 2 video clips; 6 effects; 5 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes` |
 | Built by | `kition-film`: 31 commands in 939 ms |
@@ -56,8 +56,7 @@ letterspace move, before the strapline fades in. The neon footage shows through 
   params:
     item: 10
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
@@ -67,8 +66,7 @@ letterspace move, before the strapline fades in. The neon footage shows through 
       y: 0
       width: 1280
       height: 720
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 0
   as: sting
@@ -179,128 +177,112 @@ letterspace move, before the strapline fades in. The neon footage shows through 
     effect: 4
     param: rotation
     value: -180
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: rotation
     value: 0
-    time:
-      seconds: 0.9
+    time: 228614400000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: scale
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 4
     param: scale
     value: 1
-    time:
-      seconds: 0.9
+    time: 228614400000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: rotation
     value: 210
-    time:
-      seconds: 0.2
+    time: 50803200000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: rotation
     value: 30
-    time:
-      seconds: 1.1
+    time: 279417600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: scale
     value: 0
-    time:
-      seconds: 0.2
+    time: 50803200000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 1.1
+    time: 279417600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 6
     param: scale
     value: 0
-    time:
-      seconds: 0.9
+    time: 228614400000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 6
     param: scale
     value: 1
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: tracking
     value: 900
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: tracking
     value: 120
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: opacity
     value: 0
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 7
     param: opacity
     value: 1
-    time:
-      seconds: 1.1
+    time: 279417600000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 8
     param: opacity
     value: 0
-    time:
-      seconds: 1.4
+    time: 355622400000
 - command: effect.setParam
   params:
     clip: $sting.clip
     effect: 8
     param: opacity
     value: 1
-    time:
-      seconds: 1.9
+    time: 482630400000
 - command: graphics.list
   params:
     clip: $sting.clip

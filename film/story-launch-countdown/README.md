@@ -11,7 +11,7 @@ A 9:16 story counts down three, two, one with Source Text keyframes before a pro
 
 | | |
 |---|---|
-| Document | [story-launch-countdown.kfilm](story-launch-countdown.kfilm) (29 KB) |
+| Document | [story-launch-countdown.kfilm](story-launch-countdown.kfilm) (31 KB) |
 | Contents | 1080 × 1920 @ 30 fps; 10.0 s; 2 video clips; 7 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.effects.keyframes`, `film.clip.properties` |
 | Built by | `kition-film`: 34 commands in 1058 ms |
@@ -57,8 +57,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
   params:
     item: 10
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: clip.fillFrame
@@ -72,8 +71,7 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
       y: 0
       width: 1080
       height: 1920
-    duration:
-      seconds: 5
+    duration: 1270080000000
     track: 1
     time: 0
   as: story
@@ -212,128 +210,112 @@ footage is filled to the tall frame and pushed back under a deep violet shade.
     effect: 6
     param: text
     value: "3"
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: "2"
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: "1"
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 6
     param: text
     value: ""
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: opacity
     value: 0
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: opacity
     value: 1
-    time:
-      seconds: 3.1
+    time: 787449600000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: scale
     value: 1.4
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 7
     param: scale
     value: 1
-    time:
-      seconds: 3.3
+    time: 838252800000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1.12
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 0.3
+    time: 76204800000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1.12
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 1.3
+    time: 330220800000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1.12
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 2.3
+    time: 584236800000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1.25
-    time:
-      seconds: 3
+    time: 762048000000
 - command: effect.setParam
   params:
     clip: $story.clip
     effect: 5
     param: scale
     value: 1
-    time:
-      seconds: 3.3
+    time: 838252800000
 - command: graphics.list
   params:
     clip: $story.clip

@@ -16,18 +16,18 @@ document: { name: teaser-insert-and-overwrite.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Teaser v2, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, duration: 1016064000000 }, as: ocean }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 4 }, duration: 1016064000000 }, as: dunes }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 8 }, duration: 1016064000000 }, as: city }
-  - { command: source.open, params: { item: 9 } }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, duration: 1016064000000 }, as: ocean }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 1016064000000, duration: 1016064000000 }, as: dunes }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 2032128000000, duration: 1016064000000 }, as: city }
+  - { command: source.open, params: { id: 9 } }
   - { command: marker.markIn, params: { target: source, time: 254016000000 } }
   - { command: marker.markOut, params: { target: source, time: 751464000000 } }
-  - { command: playhead.set, params: { time: { seconds: 4 } } }
+  - { command: playhead.set, params: { time: 1016064000000 } }
   - { command: source.insert, as: inserted }
-  - { command: source.open, params: { item: 10 } }
+  - { command: source.open, params: { id: 10 } }
   - { command: marker.markIn, params: { target: source, time: 0 } }
   - { command: marker.markOut, params: { target: source, time: 497448000000 } }
-  - { command: playhead.set, params: { time: { seconds: 12 } } }
+  - { command: playhead.set, params: { time: 3048192000000 } }
   - { command: source.overwrite, as: overwritten }
 thumbnail: { at: 13 }
 preview: { from: 2, to: 14, fps: 4, max: 400 }

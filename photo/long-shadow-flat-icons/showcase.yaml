@@ -27,7 +27,7 @@ steps:
   - { command: layer.setProps, params: { layer: $s1.layer, opacity: 0.45, blend: multiply, clipped: true } }
   - { command: layer.layerStyle.gradientOverlay, params: { layer: $s1.layer, from: { rgb: "#3a3a3a" }, to: { rgb: "#ffffff" }, angle: 45, style: linear, scale: 1 } }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 492, y: 262, width: 116, height: 116 }, radii: 10, fill: { rgb: "#ffffff" }, name: Calendar Glyph }, as: g1 }
-  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 492, y: 262, width: 116, height: 30 }, radii: [10, 10, 0, 0], fill: { rgb: "#1f6f66" }, name: Calendar Header } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 492, y: 262, width: 116, height: 30 }, radii: { topLeft: 10, topRight: 10, bottomRight: 0, bottomLeft: 0 }, fill: { rgb: "#1f6f66" }, name: Calendar Header } }
   - { command: text.add, params: { x: 550, y: 364, text: "14", fontFamily: Inter, fontSize: 50, weight: 600, color: { rgb: "#2bb3a3" }, align: center, name: Calendar Date } }
   - { command: text.add, params: { x: 550, y: 510, text: Calendar, fontFamily: Inter, fontSize: 24, weight: 500, color: { rgb: "#5a544c" }, align: center, name: Calendar Label } }
   - { command: shape.add, params: { kind: ellipse, frame: { x: 730, y: 200, width: 240, height: 240 }, fill: { rgb: "#5b6cff" }, name: Video Circle }, as: c2 }

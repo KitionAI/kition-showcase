@@ -11,7 +11,7 @@ A festival recap groups four synced cameras into one multicam clip and live-cuts
 
 | | |
 |---|---|
-| Document | [four-camera-angle-cut.kfilm](four-camera-angle-cut.kfilm) (27 KB) |
+| Document | [four-camera-angle-cut.kfilm](four-camera-angle-cut.kfilm) (28 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 5 video clips; 1 audio clip |
 | Features | `film.multicam.edit`, `film.clip.properties` |
 | Built by | `kition-film`: 10 commands in 347 ms |
@@ -70,8 +70,7 @@ same multicam clip, each showing its own angle. The thumbnail is on camera 3.
   params:
     item: $multicam.sequence
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
   as: cams
 - command: multicam.switchAngle

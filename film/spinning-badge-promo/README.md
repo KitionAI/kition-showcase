@@ -11,7 +11,7 @@ A podcast promo where a starburst badge pops in with an overshoot and keeps turn
 
 | | |
 |---|---|
-| Document | [spinning-badge-promo.kfilm](spinning-badge-promo.kfilm) (12 KB) |
+| Document | [spinning-badge-promo.kfilm](spinning-badge-promo.kfilm) (13 KB) |
 | Contents | 1920 × 1080 @ 30 fps; 8.0 s; 4 video clips; 5 effects; 2 animated effects |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics`, `film.file.new-items` |
 | Built by | `kition-film`: 28 commands in 372 ms |
@@ -53,15 +53,13 @@ pops with the badge but stays upright.
   params:
     color:
       rgb: "#16213e"
-    duration:
-      seconds: 8
+    duration: 2032128000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newText
   params:
     text: EPISODE 12
@@ -69,8 +67,7 @@ pops with the badge but stays upright.
       - 180
       - 470
     fontSize: 56
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: copy
@@ -179,8 +176,7 @@ pops with the badge but stays upright.
         - 322.9
       - - 921
         - 343.8
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 2
     time: 0
   as: badge
@@ -208,40 +204,35 @@ pops with the badge but stays upright.
     effect: motion
     param: rotation
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: rotation
     value: 360
-    time:
-      seconds: 8
+    time: 2032128000000
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
     value: 1.18
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $badge.clip
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: effect.setInterpolation
   params:
     clip: $badge.clip
@@ -263,8 +254,7 @@ pops with the badge but stays upright.
       - 960
       - 580
     fontSize: 120
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 3
     time: 0
   as: label
@@ -291,24 +281,21 @@ pops with the badge but stays upright.
     effect: motion
     param: scale
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $label.clip
     effect: motion
     param: scale
     value: 1.18
-    time:
-      seconds: 0.4
+    time: 101606400000
 - command: effect.setParam
   params:
     clip: $label.clip
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: effect.setInterpolation
   params:
     clip: $label.clip

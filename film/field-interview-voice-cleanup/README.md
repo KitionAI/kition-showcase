@@ -9,7 +9,7 @@ An outdoor interview's sound tagged as Dialogue and cleaned with Essential Sound
 
 | | |
 |---|---|
-| Document | [field-interview-voice-cleanup.kfilm](field-interview-voice-cleanup.kfilm) (47 KB) |
+| Document | [field-interview-voice-cleanup.kfilm](field-interview-voice-cleanup.kfilm) (49 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 2 video clips; 1 audio clip; 13 effects |
 | Features | `film.audio.basics`, `film.audio.mixing`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 33 commands in 6401 ms |
@@ -52,8 +52,7 @@ EQ. The panel on screen lists the chain.
     item: 9
     track: V1
     audioTrack: A1
-    time:
-      seconds: 0
+    time: 0
   as: interview
 - command: audioMixing.setType
   params:
@@ -94,8 +93,7 @@ EQ. The panel on screen lists the chain.
       y: 220
       width: 640
       height: 640
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 1
     time: 0
   as: panel

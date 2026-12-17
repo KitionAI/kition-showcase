@@ -15,7 +15,7 @@ document: { name: dark-mode-settings.kdesign, width: 390, height: 844 }
 fonts: [inter/Inter-Variable.ttf]
 steps:
   - { command: edit.selectAll, params: {}, as: initial }
-  - { command: node.set, params: { ids: [$initial.selection.0], props: { name: Settings, fill: { rgb: "#0B0B0F" }, layout: vertical, gap: 22, padding: [60, 16, 32, 16] } } }
+  - { command: node.set, params: { ids: [$initial.selection.0], props: { name: Settings, fill: { rgb: "#0B0B0F" }, layout: vertical, gap: 22, padding: { top: 60, right: 16, bottom: 32, left: 16 } } } }
   # Toggle component set, kept to the right of the screen.
   - { command: node.add, params: { kind: component, name: "State=On", x: 440, y: 92, props: { layout: horizontal, padding: 2, mainAlign: max, crossAlign: center, cornerRadius: 999, fill: { rgb: "#30D158" }, width: 51, height: 31, sizingH: fixed, sizingV: fixed } }, as: on }
   - { command: node.add, params: { kind: ellipse, parent: $on.id, name: Knob, width: 27, height: 27, props: { fill: { rgb: "#FFFFFF" } } } }
@@ -36,37 +36,37 @@ steps:
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Notifications Group", props: { layout: vertical, gap: 6, fill: none, sizingH: fill, sizingV: hug } }, as: g0 }
   - { command: text.add, params: { text: "NOTIFICATIONS", x: 0, y: 0, parent: $g0.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 12, fills: [{ rgb: "#8E8E93" }], letterSpacing: "4%" } } }
   - { command: node.add, params: { kind: frame, parent: $g0.id, name: "Notifications List", props: { layout: vertical, gap: 0, cornerRadius: 14, clip: true, fill: { rgb: "#1C1C1E" }, sizingH: fill, sizingV: hug } }, as: l0 }
-  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Allow notifications", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: [0, 0, 1, 0], strokeWeight: 1 } }, as: r0_0 }
+  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Allow notifications", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: { top: 0, right: 0, bottom: 1, left: 0 }, strokeWeight: 1 } }, as: r0_0 }
   - { command: text.add, params: { text: "Allow notifications", x: 0, y: 0, parent: $r0_0.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r0_0.id }, as: t0 }
-  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Sounds", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: [0, 0, 1, 0], strokeWeight: 1 } }, as: r0_1 }
+  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Sounds", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: { top: 0, right: 0, bottom: 1, left: 0 }, strokeWeight: 1 } }, as: r0_1 }
   - { command: text.add, params: { text: "Sounds", x: 0, y: 0, parent: $r0_1.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r0_1.id }, as: t1 }
-  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Show previews", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r0_2 }
+  - { command: node.add, params: { kind: frame, parent: $l0.id, name: "Show previews", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r0_2 }
   - { command: text.add, params: { text: "Show previews", x: 0, y: 0, parent: $r0_2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r0_2.id }, as: t2 }
   - { command: instance.setProperties, params: { ids: [$t2.id], properties: { State: "Off" } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Appearance Group", props: { layout: vertical, gap: 6, fill: none, sizingH: fill, sizingV: hug } }, as: g1 }
   - { command: text.add, params: { text: "APPEARANCE", x: 0, y: 0, parent: $g1.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 12, fills: [{ rgb: "#8E8E93" }], letterSpacing: "4%" } } }
   - { command: node.add, params: { kind: frame, parent: $g1.id, name: "Appearance List", props: { layout: vertical, gap: 0, cornerRadius: 14, clip: true, fill: { rgb: "#1C1C1E" }, sizingH: fill, sizingV: hug } }, as: l1 }
-  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Dark mode", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: [0, 0, 1, 0], strokeWeight: 1 } }, as: r1_0 }
+  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Dark mode", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: { top: 0, right: 0, bottom: 1, left: 0 }, strokeWeight: 1 } }, as: r1_0 }
   - { command: text.add, params: { text: "Dark mode", x: 0, y: 0, parent: $r1_0.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r1_0.id }, as: t3 }
-  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Match system", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: [0, 0, 1, 0], strokeWeight: 1 } }, as: r1_1 }
+  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Match system", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: { top: 0, right: 0, bottom: 1, left: 0 }, strokeWeight: 1 } }, as: r1_1 }
   - { command: text.add, params: { text: "Match system", x: 0, y: 0, parent: $r1_1.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r1_1.id }, as: t4 }
   - { command: instance.setProperties, params: { ids: [$t4.id], properties: { State: "Off" } } }
-  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Text size", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r1_2 }
+  - { command: node.add, params: { kind: frame, parent: $l1.id, name: "Text size", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r1_2 }
   - { command: text.add, params: { text: "Text size", x: 0, y: 0, parent: $r1_2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: text.add, params: { text: "Large  ›", x: 0, y: 0, parent: $r1_2.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#8E8E93" }] } } }
   - { command: node.add, params: { kind: frame, parent: $initial.selection.0, name: "Privacy Group", props: { layout: vertical, gap: 6, fill: none, sizingH: fill, sizingV: hug } }, as: g2 }
   - { command: text.add, params: { text: "PRIVACY", x: 0, y: 0, parent: $g2.id, props: { fontFamily: Inter, fontStyle: Medium, fontSize: 12, fills: [{ rgb: "#8E8E93" }], letterSpacing: "4%" } } }
   - { command: node.add, params: { kind: frame, parent: $g2.id, name: "Privacy List", props: { layout: vertical, gap: 0, cornerRadius: 14, clip: true, fill: { rgb: "#1C1C1E" }, sizingH: fill, sizingV: hug } }, as: l2 }
-  - { command: node.add, params: { kind: frame, parent: $l2.id, name: "Share usage data", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: [0, 0, 1, 0], strokeWeight: 1 } }, as: r2_0 }
+  - { command: node.add, params: { kind: frame, parent: $l2.id, name: "Share usage data", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52, stroke: { rgb: "#2C2C2E" }, strokeSides: { top: 0, right: 0, bottom: 1, left: 0 }, strokeWeight: 1 } }, as: r2_0 }
   - { command: text.add, params: { text: "Share usage data", x: 0, y: 0, parent: $r2_0.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r2_0.id }, as: t5 }
   - { command: instance.setProperties, params: { ids: [$t5.id], properties: { State: "Off" } } }
-  - { command: node.add, params: { kind: frame, parent: $l2.id, name: "Face unlock", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: [12, 16, 12, 16], fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r2_1 }
+  - { command: node.add, params: { kind: frame, parent: $l2.id, name: "Face unlock", props: { layout: horizontal, mainAlign: spaceBetween, crossAlign: center, padding: { top: 12, right: 16, bottom: 12, left: 16 }, fill: none, sizingH: fill, sizingV: hug, minHeight: 52 } }, as: r2_1 }
   - { command: text.add, params: { text: "Face unlock", x: 0, y: 0, parent: $r2_1.id, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 17, fills: [{ rgb: "#FFFFFF" }] } } }
   - { command: instance.add, params: { component: $toggle.id, parent: $r2_1.id }, as: t6 }
   - { command: text.add, params: { text: "Version 4.2.0", x: 0, y: 0, parent: $initial.selection.0, width: 358, props: { fontFamily: Inter, fontStyle: Regular, fontSize: 13, textAlign: center, fills: [{ rgb: "#8E8E93" }], sizingH: fill } } }

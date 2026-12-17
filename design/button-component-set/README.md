@@ -99,10 +99,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -143,10 +143,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -187,10 +187,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -232,10 +232,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -279,10 +279,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -326,10 +326,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -374,10 +374,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -417,10 +417,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -461,10 +461,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
     props:
       layout: horizontal
       padding:
-        - 12
-        - 22
-        - 12
-        - 22
+        top: 12
+        right: 22
+        bottom: 12
+        left: 22
       gap: 8
       cornerRadius: 10
       sizingH: hug
@@ -559,8 +559,8 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
             rgb: "#111827"
             alpha: 0.122
           offset:
-            - 0
-            - 12
+            x: 0
+            y: 12
           radius: 32
   as: dialog
 - command: text.add
@@ -604,10 +604,10 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
       sizingH: fill
       sizingV: hug
       padding:
-        - 8
-        - 0
-        - 0
-        - 0
+        top: 8
+        right: 0
+        bottom: 0
+        left: 0
   as: dialogActions
 - command: instance.add
   params:
@@ -667,8 +667,8 @@ them to the Ghost or Secondary type and the Disabled state, and their labels are
             rgb: "#111827"
             alpha: 0.102
           offset:
-            - 0
-            - 6
+            x: 0
+            y: 6
           radius: 18
   as: toolbar
 - command: instance.add

@@ -12,7 +12,7 @@ description: |
   speeds and colours, and the badge pops in with the `pop` curve before the number letterpresses in.
 document: { name: milestone-confetti-burst.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Milestone, duration: { seconds: 4 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Milestone, duration: 1016064000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Backdrop, color: { rgb: "#0f1430" } }, as: bg }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: Gradient Ramp, params: { shape: radialRamp, start: [640, 330], end: [640, 1050], startColor: { rgb: "#2b3a8c" }, endColor: { rgb: "#060818" } } } }
   # rays
@@ -21,11 +21,11 @@ steps:
   - { command: prop.set, params: { layer: $rays.layer, path: contents/repeater/copies, value: 16 } }
   - { command: prop.set, params: { layer: $rays.layer, path: contents/repeater/transform/position, value: [0, 0] } }
   - { command: prop.set, params: { layer: $rays.layer, path: contents/repeater/transform/rotation, value: 22.5 } }
-  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/position, time: { seconds: 0.3 }, value: [0, -150] } }
-  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/position, time: { seconds: 1.3 }, value: [0, -240] } }
-  - { command: keyframe.applyEase, params: { layer: $rays.layer, path: contents/group/transform/position, preset: snappy, start: { seconds: 0.3 }, end: { seconds: 1.3 } } }
-  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/scale, time: { seconds: 0.3 }, value: [1, 1.6] } }
-  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/scale, time: { seconds: 1.3 }, value: [0.6, 0] } }
+  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/position, time: 76204800000, value: [0, -150] } }
+  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/position, time: 330220800000, value: [0, -240] } }
+  - { command: keyframe.applyEase, params: { layer: $rays.layer, path: contents/group/transform/position, preset: snappy, start: 76204800000, end: 330220800000 } }
+  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/scale, time: 76204800000, value: [1, 1.6] } }
+  - { command: prop.addKey, params: { layer: $rays.layer, path: contents/group/transform/scale, time: 330220800000, value: [0.6, 0] } }
   # dot rings
   - { command: layer.newShape, params: { kind: ellipse, name: Pink Dots, size: [18, 18], fill: { rgb: "#ff6fae" }, position: [640, 330] }, as: dots }
   - { command: layer.addShapeItem, params: { layer: $dots.layer, kind: repeater } }
@@ -33,32 +33,32 @@ steps:
   - { command: prop.set, params: { layer: $dots.layer, path: contents/repeater/transform/position, value: [0, 0] } }
   - { command: prop.set, params: { layer: $dots.layer, path: contents/repeater/transform/rotation, value: 30 } }
   - { command: prop.set, params: { layer: $dots.layer, path: transform/rotation, value: 15 } }
-  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/position, time: { seconds: 0.4 }, value: [0, -160] } }
-  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/position, time: { seconds: 1.6 }, value: [0, -280] } }
-  - { command: keyframe.applyEase, params: { layer: $dots.layer, path: contents/group/transform/position, preset: snappy, start: { seconds: 0.4 }, end: { seconds: 1.6 } } }
-  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/scale, time: { seconds: 1 }, value: [1, 1] } }
-  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/scale, time: { seconds: 1.8 }, value: [0, 0] } }
+  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/position, time: 101606400000, value: [0, -160] } }
+  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/position, time: 406425600000, value: [0, -280] } }
+  - { command: keyframe.applyEase, params: { layer: $dots.layer, path: contents/group/transform/position, preset: snappy, start: 101606400000, end: 406425600000 } }
+  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/scale, time: 254016000000, value: [1, 1] } }
+  - { command: prop.addKey, params: { layer: $dots.layer, path: contents/group/transform/scale, time: 457228800000, value: [0, 0] } }
   - { command: layer.newShape, params: { kind: ellipse, name: Mint Dots, size: [12, 12], fill: { rgb: "#6ff2d2" }, position: [640, 330] }, as: mint }
   - { command: layer.addShapeItem, params: { layer: $mint.layer, kind: repeater } }
   - { command: prop.set, params: { layer: $mint.layer, path: contents/repeater/copies, value: 24 } }
   - { command: prop.set, params: { layer: $mint.layer, path: contents/repeater/transform/position, value: [0, 0] } }
   - { command: prop.set, params: { layer: $mint.layer, path: contents/repeater/transform/rotation, value: 15 } }
-  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/position, time: { seconds: 0.5 }, value: [0, -170] } }
-  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/position, time: { seconds: 2 }, value: [0, -360] } }
-  - { command: keyframe.applyEase, params: { layer: $mint.layer, path: contents/group/transform/position, preset: out, start: { seconds: 0.5 }, end: { seconds: 2 } } }
-  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/scale, time: { seconds: 1.2 }, value: [1, 1] } }
-  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/scale, time: { seconds: 2 }, value: [0, 0] } }
+  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/position, time: 127008000000, value: [0, -170] } }
+  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/position, time: 508032000000, value: [0, -360] } }
+  - { command: keyframe.applyEase, params: { layer: $mint.layer, path: contents/group/transform/position, preset: out, start: 127008000000, end: 508032000000 } }
+  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/scale, time: 304819200000, value: [1, 1] } }
+  - { command: prop.addKey, params: { layer: $mint.layer, path: contents/group/transform/scale, time: 508032000000, value: [0, 0] } }
   - { command: layer.style.add, params: { layers: [$rays.layer, $dots.layer, $mint.layer], style: outerGlow, params: { color: { rgb: "#ffffff" }, opacity: 0.4, size: 14 } } }
   # badge
   - { command: layer.newShape, params: { kind: ellipse, name: Badge, size: [300, 300], fillGradient: [{ rgb: "#ffe7a3" }, { rgb: "#f5a524" }], fillAngle: 90, position: [640, 330] }, as: badge }
-  - { command: prop.addKey, params: { layer: $badge.layer, path: transform/scale, time: { seconds: 0.1 }, value: [0, 0, 1] } }
-  - { command: prop.addKey, params: { layer: $badge.layer, path: transform/scale, time: { seconds: 0.6 }, value: [1, 1, 1] } }
-  - { command: keyframe.applyEase, params: { layer: $badge.layer, path: transform/scale, preset: pop, start: { seconds: 0.1 }, end: { seconds: 0.6 } } }
+  - { command: prop.addKey, params: { layer: $badge.layer, path: transform/scale, time: 25401600000, value: [0, 0, 1] } }
+  - { command: prop.addKey, params: { layer: $badge.layer, path: transform/scale, time: 152409600000, value: [1, 1, 1] } }
+  - { command: keyframe.applyEase, params: { layer: $badge.layer, path: transform/scale, preset: pop, start: 25401600000, end: 152409600000 } }
   - { command: layer.style.add, params: { layers: [$badge.layer], style: outerGlow, params: { color: { rgb: "#ffc44d" }, opacity: 0.75, size: 50 } } }
   - { command: layer.newText, params: { text: "100K", position: [640, 362], fontSize: 104, fontFamily: Inter, style: Bold, fill: { rgb: "#3b2300" }, justify: center }, as: num }
-  - { command: layer.applyTextPreset, params: { layer: $num.layer, preset: letterpress, start: { seconds: 0.4 } } }
+  - { command: layer.applyTextPreset, params: { layer: $num.layer, preset: letterpress, start: 101606400000 } }
   - { command: layer.newText, params: { text: LISTENERS  ·  THANK YOU, position: [640, 676], fontSize: 28, fontFamily: Inter, style: Bold, fill: { rgb: "#ffe7a3" }, justify: center, tracking: 300 }, as: thanks }
-  - { command: layer.applyTextPreset, params: { layer: $thanks.layer, preset: blurSlide, variant: subtitle, start: { seconds: 0.3 } } }
+  - { command: layer.applyTextPreset, params: { layer: $thanks.layer, preset: blurSlide, variant: subtitle, start: 76204800000 } }
 thumbnail: { at: 1.0 }
 preview: { from: 0, to: 2.5, fps: 10, max: 400 }
 expected:

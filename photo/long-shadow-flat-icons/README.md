@@ -267,10 +267,10 @@ the angle and the length stay editable.
       width: 116
       height: 30
     radii:
-      - 10
-      - 10
-      - 0
-      - 0
+      topLeft: 10
+      topRight: 10
+      bottomRight: 0
+      bottomLeft: 0
     fill:
       rgb: "#1f6f66"
     name: Calendar Header

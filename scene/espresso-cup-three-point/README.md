@@ -270,7 +270,7 @@ Solidify; the handle is part of a torus and the coffee a dark, glossy disc.
 - command: camera.set
   params:
     object: Camera
-    lens: 55
+    lens: 0.055
 - command: edit.deselectAll
 - command: view.overlays
   params:

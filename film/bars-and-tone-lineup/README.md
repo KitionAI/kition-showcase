@@ -9,7 +9,7 @@ A delivery master's head build of colour bars with a 1 kHz reference tone at −
 
 | | |
 |---|---|
-| Document | [bars-and-tone-lineup.kfilm](bars-and-tone-lineup.kfilm) (10 KB) |
+| Document | [bars-and-tone-lineup.kfilm](bars-and-tone-lineup.kfilm) (11 KB) |
 | Contents | 1920 × 1080 @ 25 fps; 15.0 s; 3 video clips; 2 audio clips; 4 effects |
 | Features | `film.audio.basics`, `film.file.new-items`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 15 commands in 241 ms |
@@ -45,15 +45,13 @@ programme and the audio layout.
     fps: 25
 - command: item.newBarsAndTone
   params:
-    duration:
-      seconds: 10
+    duration: 2540160000000
   as: bars
 - command: timeline.place
   params:
     item: $bars.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
   as: lineup
 - command: clip.audioGain
   params:
@@ -72,8 +70,7 @@ programme and the audio layout.
   params:
     item: $leader.item
     track: V1
-    time:
-      seconds: 10
+    time: 2540160000000
   as: countdown
 - command: graphics.newRectangle
   params:
@@ -82,8 +79,7 @@ programme and the audio layout.
       y: 410
       width: 980
       height: 300
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
     time: 0
   as: ident

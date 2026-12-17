@@ -16,23 +16,23 @@ document: { name: documentary-chapter-markers.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Four Landscapes Review, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 508032000000, duration: 1016064000000 }, as: sea }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 4 }, sourceIn: 254016000000, duration: 1016064000000 }, as: sand }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 8 }, sourceIn: 254016000000, duration: 1016064000000 }, as: trees }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 12 }, sourceIn: 762048000000, duration: 1016064000000 }, as: sky }
-  - { command: graphics.newText, params: { text: A FILM IN FOUR ACTS, position: [640, 540], fontSize: 30, duration: { seconds: 3.5 }, track: 1, time: 0 }, as: title }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, sourceIn: 508032000000, duration: 1016064000000 }, as: sea }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 1016064000000, sourceIn: 254016000000, duration: 1016064000000 }, as: sand }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 2032128000000, sourceIn: 254016000000, duration: 1016064000000 }, as: trees }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 3048192000000, sourceIn: 762048000000, duration: 1016064000000 }, as: sky }
+  - { command: graphics.newText, params: { text: A FILM IN FOUR ACTS, position: [640, 540], fontSize: 30, duration: 889056000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { align: center, tracking: 500, fillColor: { rgb: "#ffe2c4" } } } }
   - { command: graphics.newText, params: { clip: $title.clip, text: Four Landscapes, position: [640, 636], fontSize: 96 }, as: headline }
   - { command: graphics.set, params: { clip: $title.clip, layer: $headline.layer, props: { fontStyle: Bold, align: center, fillColor: { rgb: "#ffffff" }, shadow: true } } }
-  - { command: marker.addChapter, params: { time: { seconds: 0 }, name: "1. Sea", color: forest }, as: ch1 }
-  - { command: marker.addChapter, params: { time: { seconds: 4 }, name: "2. Sand", color: forest }, as: ch2 }
-  - { command: marker.addChapter, params: { time: { seconds: 8 }, name: "3. Trees", color: forest }, as: ch3 }
-  - { command: marker.addChapter, params: { time: { seconds: 12 }, name: "4. Sky", color: forest }, as: ch4 }
-  - { command: marker.add, params: { target: program, time: { seconds: 1.5 }, name: Title too long, comment: Hold the title one second less, color: mango } }
-  - { command: marker.add, params: { target: program, time: { seconds: 5 }, name: Horizon tilt, comment: Level the dunes shot, color: rose } }
-  - { command: marker.add, params: { target: program, time: { seconds: 9 }, name: Wind noise, comment: Replace with room tone from the location, color: cerulean } }
-  - { command: marker.addRange, params: { time: { seconds: 10 }, duration: { seconds: 3 }, name: Needs music, comment: Swell into the aurora, color: purple }, as: music }
-  - { command: marker.markIn, params: { target: program, time: { seconds: 0 } } }
+  - { command: marker.addChapter, params: { time: 0, name: "1. Sea", color: forest }, as: ch1 }
+  - { command: marker.addChapter, params: { time: 1016064000000, name: "2. Sand", color: forest }, as: ch2 }
+  - { command: marker.addChapter, params: { time: 2032128000000, name: "3. Trees", color: forest }, as: ch3 }
+  - { command: marker.addChapter, params: { time: 3048192000000, name: "4. Sky", color: forest }, as: ch4 }
+  - { command: marker.add, params: { target: program, time: 381024000000, name: Title too long, comment: Hold the title one second less, color: mango } }
+  - { command: marker.add, params: { target: program, time: 1270080000000, name: Horizon tilt, comment: Level the dunes shot, color: rose } }
+  - { command: marker.add, params: { target: program, time: 2286144000000, name: Wind noise, comment: Replace with room tone from the location, color: cerulean } }
+  - { command: marker.addRange, params: { time: 2540160000000, duration: 762048000000, name: Needs music, comment: Swell into the aurora, color: purple }, as: music }
+  - { command: marker.markIn, params: { target: program, time: 0 } }
   - { command: marker.markOut, params: { target: program, frame: 287 } }
 thumbnail: { at: 2 }
 preview: { from: 0, to: 16, fps: 3, max: 400 }

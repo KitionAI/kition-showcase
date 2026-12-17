@@ -11,7 +11,7 @@ A misty forest turned into a grainy black-and-white film frame with extra contra
 
 | | |
 |---|---|
-| Document | [black-white-film-look.kfilm](black-white-film-look.kfilm) (21 KB) |
+| Document | [black-white-film-look.kfilm](black-white-film-look.kfilm) (22 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 12.0 s; 2 video clips; 7 effects |
 | Features | `film.effects.basics`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 16 commands in 191 ms |
@@ -52,8 +52,7 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: forest
 - command: effect.apply
@@ -107,8 +106,7 @@ card is set in Lora, a serif from kition-fonts, in the spirit of an old picture'
       y: 370
       width: 1100
       height: 300
-    duration:
-      seconds: 12
+    duration: 3048192000000
     track: 1
     time: 0
   as: title

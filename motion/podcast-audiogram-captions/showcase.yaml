@@ -13,15 +13,15 @@ description: |
   with a drop shadow.
 document: { name: podcast-audiogram-captions.kmotion, width: 1280, height: 720 }
 steps:
-  - { command: comp.settings, params: { name: Audiogram, duration: { seconds: 6 }, frameRate: 30 } }
+  - { command: comp.settings, params: { name: Audiogram, duration: 1524096000000, frameRate: 30 } }
   - { command: layer.newSolid, params: { name: Backdrop, color: { rgb: "#13111c" } }, as: bg }
   - { command: effect.apply, params: { layers: [$bg.layer], effect: Gradient Ramp, params: { shape: radialRamp, start: [500, 260], end: [640, 1150], startColor: { rgb: "#2b2342" }, endColor: { rgb: "#08070d" } } } }
   - { command: layer.newShape, params: { kind: roundedRectangle, name: Cover Art, size: [260, 260], fillGradient: [{ rgb: "#ff8a5c" }, { rgb: "#c2338f" }], fillAngle: 135, position: [260, 300] }, as: cover }
   - { command: layer.style.add, params: { layers: [$cover.layer], style: dropShadow, params: { opacity: 0.6, size: 36, distance: 14 } } }
   - { command: layer.newText, params: { text: SMALL, name: Cover Line 1, position: [260, 300], fontSize: 66, fontFamily: Inter, style: Bold, fill: { rgb: "#ffffff" }, justify: center, tracking: 40 }, as: c1 }
   - { command: layer.newText, params: { text: QUESTIONS, name: Cover Line 2, position: [260, 344], fontSize: 34, fontFamily: Inter, style: Bold, fill: { rgb: "#ffe3d6" }, justify: center, tracking: 60 }, as: c2 }
-  - { command: layer.applyTextPreset, params: { layer: $c1.layer, preset: letterpress, start: { seconds: 0 } } }
-  - { command: layer.applyTextPreset, params: { layer: $c2.layer, preset: letterpress, start: { seconds: 0.2 } } }
+  - { command: layer.applyTextPreset, params: { layer: $c1.layer, preset: letterpress, start: 0 } }
+  - { command: layer.applyTextPreset, params: { layer: $c2.layer, preset: letterpress, start: 50803200000 } }
   - { command: shape.newShape, params: { name: Waveform, kind: roundedRectangle, size: [14, 60], position: [539, 300], fill: { rgb: "#ffd166" } }, as: wave }
   - { command: shape.newShape, params: { layer: $wave.layer, kind: roundedRectangle, size: [14, 90], position: [565, 300], fill: { rgb: "#ffd166" } } }
   - { command: shape.newShape, params: { layer: $wave.layer, kind: roundedRectangle, size: [14, 130], position: [591, 300], fill: { rgb: "#ffd166" } } }
@@ -60,13 +60,13 @@ steps:
   - { command: prop.setExpression, params: { layer: $wave.layer, path: "contents/group#18/transform/scale", expression: "s = 35 + 65 * Math.abs(Math.sin(time * 4 + 30.6)); [100, s]" } }
   - { command: layer.style.add, params: { layers: [$wave.layer], style: outerGlow, params: { color: { rgb: "#ffb347" }, opacity: 0.55, size: 22 } } }
   - { command: layer.newText, params: { text: EPISODE 31  ·  THE CURIOUS ENGINEER, position: [530, 170], fontSize: 22, fontFamily: Inter, style: Bold, fill: { rgb: "#a99bd6" }, justify: left, tracking: 200 }, as: ep }
-  - { command: layer.applyTextPreset, params: { layer: $ep.layer, preset: blurSlide, variant: subtitle, start: { seconds: 0.2 } } }
+  - { command: layer.applyTextPreset, params: { layer: $ep.layer, preset: blurSlide, variant: subtitle, start: 50803200000 } }
   - { command: layer.newText, params: { text: "The best ideas start as small, stubborn questions.", name: Caption, position: [640, 560], fontSize: 40, fontFamily: Inter, style: Bold, fill: { rgb: "#8d86a6" }, justify: center }, as: cap }
   - { command: layer.addTextAnimator, params: { layer: $cap.layer, properties: [fillColor], name: Spoken Words }, as: spoken }
   - { command: prop.set, params: { layer: $cap.layer, path: text/animators/animator/properties/fillColor, value: { rgb: "#ffffff" } } }
   - { command: prop.set, params: { layer: $cap.layer, path: text/animators/animator/selectors/rangeSelector/advanced/basedOn, value: words } }
-  - { command: prop.addKey, params: { layer: $cap.layer, path: text/animators/animator/selectors/rangeSelector/end, time: { seconds: 0.5 }, value: 0 } }
-  - { command: prop.addKey, params: { layer: $cap.layer, path: text/animators/animator/selectors/rangeSelector/end, time: { seconds: 4.5 }, value: 1 } }
+  - { command: prop.addKey, params: { layer: $cap.layer, path: text/animators/animator/selectors/rangeSelector/end, time: 127008000000, value: 0 } }
+  - { command: prop.addKey, params: { layer: $cap.layer, path: text/animators/animator/selectors/rangeSelector/end, time: 1143072000000, value: 1 } }
   - { command: layer.newShape, params: { kind: roundedRectangle, name: Caption Underline, size: [120, 6], fill: { rgb: "#ffd166" }, position: [640, 600] }, as: line }
 thumbnail: { at: 2.6 }
 preview: { from: 0, to: 4.5, fps: 10, max: 400 }

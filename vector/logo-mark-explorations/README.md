@@ -9,7 +9,7 @@ Four original logo marks on a presentation sheet, each built with a different Pa
 
 | | |
 |---|---|
-| Document | [logo-mark-explorations.kvector](logo-mark-explorations.kvector) (7 KB) |
+| Document | [logo-mark-explorations.kvector](logo-mark-explorations.kvector) (8 KB) |
 | Contents | 1 artboard; 3 layers; 35 objects |
 | Features | `vector.object.pathfinder`, `vector.shape.primitives`, `vector.object.transform`, `vector.paint.fill-stroke`, `vector.text.edit` |
 | Built by | `kition-vector`: 79 commands in 59 ms |

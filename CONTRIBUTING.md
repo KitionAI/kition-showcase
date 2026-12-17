@@ -31,8 +31,8 @@ document: { name: aurora-title-card.kfilm, width: 1280, height: 720 }
 fonts: [droid-sans-fallback/DroidSansFallbackFull.ttf]   # optional: files under ../kition-fonts/fonts
 prelude: demo-footage               # optional: steps the kit defines in tools/kits.mjs
 steps:                              # the kit's engine commands, in order
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.12, time: { seconds: 4 } } }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 0, audio: false }, as: footage }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.12, time: 1016064000000 } }
 thumbnail: { at: 2 }                # film: the second to show; optional `max` (640) and `steps`
 preview: { from: 0, to: 3, fps: 10, max: 400 }   # film only: the animated preview
 expected:                           # checks on the result (at least one; see below)
@@ -89,8 +89,9 @@ catalogue with every command's parameters:
 
 ### Film
 
-- Times are `time: { seconds: n }` (or `{ frames: n }`, or a plain number of ticks: 254 016 000 000
-  per second); lengths are `duration: { seconds: n }` or `{ frames: n }` the same way.
+- Times and lengths are whole ticks, 254 016 000 000 per second (`time: 1016064000000` is 4 s,
+  `duration: 508032000000` is 2 s; one frame at 24 fps is 10 584 000 000); `{ seconds: n }` and
+  `{ frames: n }` are refused.
 - `prelude: demo-footage` brings the kit's procedural footage: items **5** Ocean_Sunset (18 s),
   **6** Aurora_Timelapse (16 s), **7** City_Night_Drive (14 s), **8** Desert_Dunes (15 s),
   **9** Misty_Forest (12 s), **10** Neon_Loop (10 s), all with sound; **11** Ambient_Score.wav
@@ -112,7 +113,7 @@ catalogue with every command's parameters:
 - Effects and parameters are camelCase ids (`effect: gaussianBlur`, `param: scaleWidth`); a choice
   takes its option's name (`param: blend, value: screen`). Motion's `scale` and Opacity's `opacity`
   are ratios: 1 is 100 %. Colours are `{ rgb: "#RRGGBB" }`; marker colours are label words
-  (`color: rose`, `mango`, `forest`, `cerulean`), and markers take `time: { seconds: n }`. In the
+  (`color: rose`, `mango`, `forest`, `cerulean`), and markers take `time` in ticks like every film time. In the
   inspection, parameter values are JSON, choices read back as `{ option: Screen }`, keyframes list
   `{ time, value, interpolation }` (times in ticks, `interpolation` such as `easeIn` or `hold`), and
   the frame rate is `sequence.settings.frameRate: { num, den }`.
@@ -165,6 +166,15 @@ catalogue with every command's parameters:
 
 - Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`.
   Build an HTML page with `file.setSource { source }`.
+- Motion times and lengths are ticks (254 016 000 000 per second; 1.5 s is `381024000000`), not
+  `{ seconds: n }`. Scene's camera `lens`, `sensor` and `sensorHeight` are metres (`lens: 0.05` is a
+  50 mm lens), keyed lens values too. Design's `padding` and `strokeSides` are a number or
+  `{ top, right, bottom, left }`, `cornerRadius` a number or `{ topLeft, topRight, bottomRight,
+  bottomLeft }`, and an effect's `offset` is `{ x, y }`; arrays are refused. Photo's `radii` is a
+  number or `{ topLeft, topRight, bottomRight, bottomLeft }`.
+- Doc's paragraph properties (`paragraph.set` `props`, `style.set` `paragraph`) name the first-line
+  indent `indentFirstLine`; `image.insert` takes `altText`; `table.properties` reads and refuses
+  `cell.columnSpan`; `field.insertDocProperty` takes `name` in lower case (`title`, `author`, …).
 - `fonts:` works for every kit but CAD and Scene, which draw only their bundled fonts and refuse a
   sample that names `fonts:`. A sample's `fonts:` replace its kit's defaults: PDF gets Arimo, Tinos,
   Cousine and Droid Sans Fallback; Photo gets Inter's variable font (its built-in Inter has no

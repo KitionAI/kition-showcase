@@ -846,10 +846,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 211.2
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     fill:
       rgb: "#eb6834"
     name: Bars Last Year
@@ -863,10 +863,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 231.733
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -878,10 +878,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 246.4
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -893,10 +893,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 237.6
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -908,10 +908,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 281.6
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -923,10 +923,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 264
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -938,10 +938,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 299.2
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -953,10 +953,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 316.8
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsLastYear.layer
     operation: combine
 - command: shape.add
@@ -968,10 +968,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 237.6
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     fill:
       rgb: "#2a78d6"
     name: Bars This Year
@@ -985,10 +985,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 275.733
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1000,10 +1000,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 258.133
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1015,10 +1015,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 310.933
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1030,10 +1030,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 328.533
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1045,10 +1045,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 296.267
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1060,10 +1060,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 363.733
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: shape.add
@@ -1075,10 +1075,10 @@ arrow and number with a range style, and the cards share a faint Drop Shadow.
       width: 30
       height: 398.933
     radii:
-      - 4
-      - 4
-      - 0
-      - 0
+      topLeft: 4
+      topRight: 4
+      bottomRight: 0
+      bottomLeft: 0
     addTo: $BarsThisYear.layer
     operation: combine
 - command: text.add

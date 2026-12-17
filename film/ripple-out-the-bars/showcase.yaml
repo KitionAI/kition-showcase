@@ -16,10 +16,10 @@ document: { name: ripple-out-the-bars.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Assembly Cleanup, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 0 }, sourceIn: 508032000000, duration: 1016064000000 }, as: ocean }
-  - { command: timeline.place, params: { item: 12, track: V1, time: { seconds: 4 }, duration: 508032000000 }, as: bars }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 6 }, sourceIn: 254016000000, duration: 1016064000000 }, as: dunes }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 11 }, sourceIn: 508032000000, duration: 1016064000000 }, as: city }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 0, sourceIn: 508032000000, duration: 1016064000000 }, as: ocean }
+  - { command: timeline.place, params: { item: 12, track: V1, time: 1016064000000, duration: 508032000000 }, as: bars }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 1524096000000, sourceIn: 254016000000, duration: 1016064000000 }, as: dunes }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 2794176000000, sourceIn: 508032000000, duration: 1016064000000 }, as: city }
   - { command: edit.rippleDelete, params: { clips: [$bars.clips.0] }, as: rippled }
   - { command: sequence.closeGap, params: { track: V1, time: 2159136000000 }, as: closed }
 thumbnail: { at: 4.5 }

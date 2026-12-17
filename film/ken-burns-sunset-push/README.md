@@ -11,7 +11,7 @@ A slow eased push-in that drifts the sun to the centre of frame, the Ken Burns m
 
 | | |
 |---|---|
-| Document | [ken-burns-sunset-push.kfilm](ken-burns-sunset-push.kfilm) (19 KB) |
+| Document | [ken-burns-sunset-push.kfilm](ken-burns-sunset-push.kfilm) (20 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 18.0 s; 2 video clips; 2 effects; 2 animated effects |
 | Features | `film.effects.keyframes`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 16 commands in 345 ms |
@@ -50,8 +50,7 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: sea
 - command: effect.setParam
@@ -60,16 +59,14 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
     effect: motion
     param: scale
     value: 1.5
-    time:
-      seconds: 6
+    time: 1524096000000
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -78,8 +75,7 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     value:
       - 960
       - 540
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $sea.clips.0
@@ -88,8 +84,7 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     value:
       - 950
       - 640
-    time:
-      seconds: 6
+    time: 1524096000000
 - command: effect.setInterpolation
   params:
     clip: $sea.clips.0
@@ -125,11 +120,9 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
       - 960
       - 860
     fontSize: 40
-    duration:
-      seconds: 10
+    duration: 2540160000000
     track: 1
-    time:
-      frames: 24
+    time: 254016000000
   as: card
 - command: graphics.set
   params:
@@ -163,16 +156,14 @@ and settles softly instead of at a constant speed. A chapter card fades in over 
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 2
+    time: 508032000000
 ```
 
 </details>

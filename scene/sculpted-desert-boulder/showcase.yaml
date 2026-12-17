@@ -45,7 +45,7 @@ steps:
   - { command: world.set, params: { color: "#8fb6e0", strength: 0.7 } }
   - { command: object.transform, params: { objects: [Camera], location: [3.2, -6.0, 1.2] } }
   - { command: object.lookAt, params: { object: Camera, target: [-0.6, 0.5, 0.9] } }
-  - { command: camera.set, params: { object: Camera, lens: 32 } }
+  - { command: camera.set, params: { object: Camera, lens: 0.032 } }
   - { command: edit.deselectAll }
   - { command: view.overlays, params: { on: false } }
   - { command: view.camera }

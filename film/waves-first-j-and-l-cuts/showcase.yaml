@@ -16,14 +16,14 @@ document: { name: waves-first-j-and-l-cuts.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Coastal Short, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, sourceIn: 254016000000, duration: 1270080000000 }, as: city }
-  - { command: timeline.place, params: { item: 5, track: V1, time: { seconds: 5 }, sourceIn: 762048000000, duration: 1270080000000 }, as: ocean }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 10 }, sourceIn: 254016000000, duration: 1270080000000 }, as: forest }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, sourceIn: 254016000000, duration: 1270080000000 }, as: city }
+  - { command: timeline.place, params: { item: 5, track: V1, time: 1270080000000, sourceIn: 762048000000, duration: 1270080000000 }, as: ocean }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 2540160000000, sourceIn: 254016000000, duration: 1270080000000 }, as: forest }
   - { command: sequence.addTracks, params: { video: 1 } }
-  - { command: graphics.newText, params: { text: LOW TIDE, position: [640, 196], fontSize: 64, duration: { seconds: 4 }, track: 1, time: 1397088000000 }, as: title }
+  - { command: graphics.newText, params: { text: LOW TIDE, position: [640, 196], fontSize: 64, duration: 1016064000000, track: 1, time: 1397088000000 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 600, fillColor: { rgb: "#fff4e6" }, shadow: true } } }
-  - { command: timeline.roll, params: { left: $city.clips.1, right: $ocean.clips.1, delta: { frames: -24 } }, as: jcut }
-  - { command: timeline.roll, params: { left: $ocean.clips.1, right: $forest.clips.1, delta: { frames: 24 } }, as: lcut }
+  - { command: timeline.roll, params: { left: $city.clips.1, right: $ocean.clips.1, delta: -254016000000 }, as: jcut }
+  - { command: timeline.roll, params: { left: $ocean.clips.1, right: $forest.clips.1, delta: 254016000000 }, as: lcut }
 thumbnail: { at: 7.5 }
 preview: { from: 3, to: 12, fps: 5, max: 400 }
 expected:

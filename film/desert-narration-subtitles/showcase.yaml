@@ -15,13 +15,13 @@ document: { name: desert-narration-subtitles.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Sand Sea, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, duration: 3048192000000 }, as: dunes }
-  - { command: caption.newTrack, params: { format: Subtitle, name: English, language: en }, as: track }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, duration: 3048192000000 }, as: dunes }
+  - { command: caption.newTrack, params: { format: subtitle, name: English, language: en }, as: track }
   - { command: caption.setStyle, params: { track: C1, fontSize: 46, color: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#000000", alpha: 0.702 }, margin: 0.09, lineSpacing: 1.3 } }
-  - { command: caption.add, params: { text: "Nothing out here stands still for long.", time: { seconds: 0.5 }, duration: { seconds: 2.5 } } }
-  - { command: caption.add, params: { text: "The wind moves each dune a few metres a year,", time: { seconds: 3.375 }, duration: { seconds: 2.75 } } }
-  - { command: caption.add, params: { text: "grain by grain, from one face to the other.", time: { seconds: 6.25 }, duration: { seconds: 2.625 } } }
-  - { command: caption.add, params: { text: "By morning, last night's tracks are gone.", time: { seconds: 9.25 }, duration: { seconds: 2.5 } } }
+  - { command: caption.add, params: { text: "Nothing out here stands still for long.", time: 127008000000, duration: 635040000000 } }
+  - { command: caption.add, params: { text: "The wind moves each dune a few metres a year,", time: 857304000000, duration: 698544000000 } }
+  - { command: caption.add, params: { text: "grain by grain, from one face to the other.", time: 1587600000000, duration: 666792000000 } }
+  - { command: caption.add, params: { text: "By morning, last night's tracks are gone.", time: 2349648000000, duration: 635040000000 } }
   - { command: caption.list, params: { track: C1 }, as: list }
 thumbnail: { at: 4.5 }
 preview: { from: 0, to: 12, fps: 4, max: 400 }

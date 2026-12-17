@@ -12,8 +12,8 @@
   "commands": 80,
   "document": {
     "name": "saltmarsh-bay-trail-map.kvector",
-    "bytes": 6648,
-    "sha256": "8bcfb14f94d398ce6a6e9464c3fed8e0e0848c782d3a8ae83071bf4dc00241ef"
+    "bytes": 6787,
+    "sha256": "faaddd6528262f1326279a84dce25edf9714d4a84895ab9f3a74021eebe9480e"
   },
   "thumbnail": {
     "file": "thumb.png",

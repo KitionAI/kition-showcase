@@ -15,9 +15,9 @@ document: { name: two-host-podcast-mixer.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: The Long Table 31, width: 1920, height: 1080, fps: 30, video: 2, audio: 3 } }
-  - { command: timeline.place, params: { item: 9, track: A1, time: { seconds: 0 }, video: false, duration: 2540160000000 }, as: host }
-  - { command: timeline.place, params: { item: 7, track: A2, time: { seconds: 0 }, video: false, duration: 2540160000000 }, as: guest }
-  - { command: timeline.place, params: { item: 11, track: A3, time: { seconds: 0 }, video: false, duration: 2540160000000 }, as: music }
+  - { command: timeline.place, params: { item: 9, track: A1, time: 0, video: false, duration: 2540160000000 }, as: host }
+  - { command: timeline.place, params: { item: 7, track: A2, time: 0, video: false, duration: 2540160000000 }, as: guest }
+  - { command: timeline.place, params: { item: 11, track: A3, time: 0, video: false, duration: 2540160000000 }, as: music }
   - { command: mixer.setStrip, params: { strip: A1, name: Host, volume: -1, pan: -0.35 } }
   - { command: mixer.setStrip, params: { strip: A2, name: Guest, volume: 1.5, pan: 0.35 } }
   - { command: mixer.setStrip, params: { strip: A3, name: Music, volume: -14 } }
@@ -28,9 +28,9 @@ steps:
   - { command: mixer.addInsert, params: { strip: Mix, effect: hardLimiter }, as: limiter }
   - { command: mixer.setInsert, params: { strip: Mix, slot: 0, params: { max: -1, boost: 2 } } }
   - { command: mixer.inspect, as: mixer }
-  - { command: item.newColorMatte, params: { color: { rgb: "#1f1b2e" }, duration: { seconds: 10 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newText, params: { text: THE LONG TABLE · EPISODE 31, position: [960, 170], fontSize: 52, duration: { seconds: 10 }, track: 1, time: 0 }, as: card }
+  - { command: item.newColorMatte, params: { color: { rgb: "#1f1b2e" }, duration: 2540160000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newText, params: { text: THE LONG TABLE · EPISODE 31, position: [960, 170], fontSize: 52, duration: 2540160000000, track: 1, time: 0 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { fontStyle: Bold, align: center, tracking: 220, fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newRectangle, params: { clip: $card.clip, frame: { x: 240, y: 330, width: 640, height: 420 } } }
   - { command: graphics.set, params: { clip: $card.clip, props: { fillColor: { rgb: "#f2c14e" }, cornerRadius: 36 } } }

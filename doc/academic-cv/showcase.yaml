@@ -23,7 +23,7 @@ steps:
   - { command: style.set, params: { style: Normal, marks: { fontSize: 11 }, paragraph: { spaceAfter: 4, lineSpacing: 1.08 } } }
   - { command: style.set, params: { style: Heading 1, marks: { fontSize: 12, bold: true, caps: small, spacing: 0.5, color: { rgb: "#5C1A1B" } }, paragraph: { spaceBefore: 16, spaceAfter: 6, borders: { bottom: { style: single, width: 0.5, color: { rgb: "#5C1A1B" }, space: 1 } } } } }
   - { command: style.add, params: { name: Dated Entry, basedOn: Normal } }
-  - { command: style.set, params: { style: Dated Entry, paragraph: { indentLeft: 90, indentFirst: -90, spaceAfter: 4, tabs: [{ pos: 90, align: left, leader: none }] } } }
+  - { command: style.set, params: { style: Dated Entry, paragraph: { indentLeft: 90, indentFirstLine: -90, spaceAfter: 4, tabs: [{ pos: 90, align: left, leader: none }] } } }
   - { command: style.add, params: { name: Grant Entry, basedOn: Dated Entry } }
   - { command: style.set, params: { style: Grant Entry, paragraph: { tabs: [{ pos: 90, align: left, leader: none }, { pos: 468, align: right, leader: dot }] } } }
   - { command: style.add, params: { name: CV Name, basedOn: Normal } }

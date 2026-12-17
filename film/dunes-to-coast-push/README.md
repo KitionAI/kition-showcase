@@ -11,7 +11,7 @@ A travel vlog pushes the desert out of frame to the left as the coastline slides
 
 | | |
 |---|---|
-| Document | [dunes-to-coast-push.kfilm](dunes-to-coast-push.kfilm) (15 KB) |
+| Document | [dunes-to-coast-push.kfilm](dunes-to-coast-push.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
 | Built by | `kition-film`: 4 commands in 135 ms |
@@ -53,8 +53,7 @@ in the middle of the frame.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 254016000000
     duration: 1016064000000
   as: outgoing
@@ -62,8 +61,7 @@ in the middle of the frame.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 762048000000
     duration: 1016064000000
   as: incoming
@@ -72,8 +70,7 @@ in the middle of the frame.
     clip: $incoming.clips.0
     edge: in
     effect: push
-    duration:
-      frames: 18
+    duration: 190512000000
     params:
       direction: fromEast
       motionBlur: 25

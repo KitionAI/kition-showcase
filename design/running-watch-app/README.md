@@ -104,10 +104,10 @@ document's frame, with captions under each screen.
       layout: vertical
       gap: 2
       padding:
-        - 22
-        - 18
-        - 18
-        - 18
+        top: 22
+        right: 18
+        bottom: 18
+        left: 18
   as: w1
 - command: text.add
   params:
@@ -314,10 +314,10 @@ document's frame, with captions under each screen.
       layout: horizontal
       gap: 18
       padding:
-        - 12
-        - 0
-        - 0
-        - 0
+        top: 12
+        right: 0
+        bottom: 0
+        left: 0
       fill: none
       sizingH: fill
       sizingV: hug
@@ -462,10 +462,10 @@ document's frame, with captions under each screen.
     props:
       layout: horizontal
       padding:
-        - 8
-        - 22
-        - 8
-        - 22
+        top: 8
+        right: 22
+        bottom: 8
+        left: 22
       cornerRadius: 999
       fill:
         rgb: "#2A2B31"

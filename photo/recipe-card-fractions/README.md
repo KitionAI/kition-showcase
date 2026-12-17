@@ -71,10 +71,10 @@ of shapes with a soft drop shadow.
       width: 380
       height: 780
     radii:
-      - 0
-      - 18
-      - 18
-      - 0
+      topLeft: 0
+      topRight: 18
+      bottomRight: 18
+      bottomLeft: 0
     fill:
       rgb: "#f4dcc4"
     name: Art Panel

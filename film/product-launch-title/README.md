@@ -52,15 +52,13 @@ turn, each from its own layer keyframes.
   params:
     color:
       rgb: "#05070d"
-    duration:
-      seconds: 6
+    duration: 1524096000000
   as: matte
 - command: timeline.place
   params:
     item: $matte.item
     track: V1
-    time:
-      seconds: 0
+    time: 0
 - command: graphics.newEllipse
   params:
     frame:
@@ -68,8 +66,7 @@ turn, each from its own layer keyframes.
       y: 70
       width: 540
       height: 540
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 0
   as: reveal
@@ -193,32 +190,28 @@ turn, each from its own layer keyframes.
     effect: 3
     param: scale
     value: 0.7
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 3
     param: scale
     value: 1
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 3
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 3
     param: opacity
     value: 1
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setInterpolation
   params:
     clip: $reveal.clip
@@ -232,96 +225,84 @@ turn, each from its own layer keyframes.
     effect: 4
     param: scale
     value: 0.5
-    time:
-      seconds: 0.2
+    time: 50803200000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 4
     param: scale
     value: 1
-    time:
-      seconds: 1.4
+    time: 355622400000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 5
     param: opacity
     value: 0
-    time:
-      seconds: 0.8
+    time: 203212800000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 5
     param: opacity
     value: 1
-    time:
-      seconds: 1.3
+    time: 330220800000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 6
     param: opacity
     value: 0
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 6
     param: opacity
     value: 1
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 6
     param: scale
     value: 1.12
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 6
     param: scale
     value: 1
-    time:
-      seconds: 1.6
+    time: 406425600000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 7
     param: opacity
     value: 0
-    time:
-      seconds: 1.5
+    time: 381024000000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 7
     param: opacity
     value: 1
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 8
     param: opacity
     value: 0
-    time:
-      seconds: 2
+    time: 508032000000
 - command: effect.setParam
   params:
     clip: $reveal.clip
     effect: 8
     param: opacity
     value: 1
-    time:
-      seconds: 2.5
+    time: 635040000000
 - command: graphics.list
   params:
     clip: $reveal.clip

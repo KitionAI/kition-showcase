@@ -11,7 +11,7 @@ An event title rises letter by letter over layered ink mountains and a pale risi
 
 | | |
 |---|---|
-| Document | [mountain-tea-gathering-title.kmotion](mountain-tea-gathering-title.kmotion) (24 KB) |
+| Document | [mountain-tea-gathering-title.kmotion](mountain-tea-gathering-title.kmotion) (25 KB) |
 | Contents | 6 s at 30 fps; 7 layers; 5 animated layers |
 | Features | `motion.text.animate`, `motion.shape.paths`, `motion.keys.basics`, `motion.layer.styles`, `motion.layer.basics` |
 | Built by | `kition-motion`: 20 commands in 393 ms |
@@ -43,8 +43,7 @@ the date line follows with Tracking In.
 - command: comp.settings
   params:
     name: Mountain Tea
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -88,8 +87,7 @@ the date line follows with Tracking In.
   params:
     layer: $sun.layer
     path: transform/position
-    time:
-      seconds: 0
+    time: 0
     value:
       - 880
       - 400
@@ -98,8 +96,7 @@ the date line follows with Tracking In.
   params:
     layer: $sun.layer
     path: transform/position
-    time:
-      seconds: 6
+    time: 1524096000000
     value:
       - 880
       - 300
@@ -207,8 +204,7 @@ the date line follows with Tracking In.
   params:
     layer: $far.layer
     path: transform/position
-    time:
-      seconds: 0
+    time: 0
     value:
       - 640
       - 360
@@ -217,8 +213,7 @@ the date line follows with Tracking In.
   params:
     layer: $far.layer
     path: transform/position
-    time:
-      seconds: 6
+    time: 1524096000000
     value:
       - 620
       - 360
@@ -227,8 +222,7 @@ the date line follows with Tracking In.
   params:
     layer: $mid.layer
     path: transform/position
-    time:
-      seconds: 0
+    time: 0
     value:
       - 640
       - 360
@@ -237,8 +231,7 @@ the date line follows with Tracking In.
   params:
     layer: $mid.layer
     path: transform/position
-    time:
-      seconds: 6
+    time: 1524096000000
     value:
       - 590
       - 360
@@ -247,8 +240,7 @@ the date line follows with Tracking In.
   params:
     layer: $near.layer
     path: transform/position
-    time:
-      seconds: 0
+    time: 0
     value:
       - 640
       - 360
@@ -257,8 +249,7 @@ the date line follows with Tracking In.
   params:
     layer: $near.layer
     path: transform/position
-    time:
-      seconds: 6
+    time: 1524096000000
     value:
       - 540
       - 360
@@ -291,8 +282,7 @@ the date line follows with Tracking In.
     layer: $title.layer
     preset: blurSlide
     by: characters
-    start:
-      seconds: 0.4
+    start: 101606400000
   as: titleIn
 - command: layer.newText
   params:
@@ -312,8 +302,7 @@ the date line follows with Tracking In.
   params:
     layer: $sub.layer
     preset: trackingIn
-    start:
-      seconds: 1.6
+    start: 406425600000
 ```
 
 </details>

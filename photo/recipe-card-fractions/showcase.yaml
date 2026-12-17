@@ -16,7 +16,7 @@ steps:
   - { command: layer.newFillLayer.solidColor, params: { color: { rgb: "#e9e1d3" } }, as: table }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 60, y: 60, width: 1080, height: 780 }, radii: 18, fill: { rgb: "#fffaf1" }, name: Card }, as: card }
   - { command: layer.layerStyle.dropShadow, params: { layer: $card.layer, color: { rgb: "#6b5a43" }, opacity: 0.25, distance: 10, size: 30, angle: -110 } }
-  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 760, y: 60, width: 380, height: 780 }, radii: [0, 18, 18, 0], fill: { rgb: "#f4dcc4" }, name: Art Panel } }
+  - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 760, y: 60, width: 380, height: 780 }, radii: { topLeft: 0, topRight: 18, bottomRight: 18, bottomLeft: 0 }, fill: { rgb: "#f4dcc4" }, name: Art Panel } }
   - { command: shape.add, params: { kind: roundedRectangle, frame: { x: 60, y: 60, width: 1080, height: 780 }, radii: 18, fill: null, stroke: { width: 2, paint: { rgb: "#e2d3bd" }, align: inside }, name: Card Edge } }
   - { command: shape.add, params: { kind: ellipse, frame: { x: 800, y: 280, width: 300, height: 300 }, fill: { rgb: "#ecebe7" }, name: Plate }, as: plate }
   - { command: layer.layerStyle.dropShadow, params: { layer: $plate.layer, color: { rgb: "#8a5a3a" }, opacity: 0.3, distance: 8, size: 20, angle: -110 } }

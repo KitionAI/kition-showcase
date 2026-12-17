@@ -11,7 +11,7 @@ A short poem in two stanzas, a tracked heading and a red seal sit on a paper car
 
 | | |
 |---|---|
-| Document | [forest-poem-title-card.kfilm](forest-poem-title-card.kfilm) (27 KB) |
+| Document | [forest-poem-title-card.kfilm](forest-poem-title-card.kfilm) (28 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 6 effects; 1 animated effect |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.text.add-font` |
 | Built by | `kition-film`: 17 commands in 298 ms |
@@ -57,8 +57,7 @@ The whole card fades in over the first 1.2 seconds.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
@@ -68,8 +67,7 @@ The whole card fades in over the first 1.2 seconds.
       y: 110
       width: 420
       height: 500
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: verse
@@ -186,16 +184,14 @@ The whole card fades in over the first 1.2 seconds.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $verse.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 1.2
+    time: 304819200000
 - command: graphics.list
   params:
     clip: $verse.clip

@@ -11,7 +11,7 @@ A road-trip film jumps from the aurora night to the next morning in the dunes th
 
 | | |
 |---|---|
-| Document | [night-to-day-dip-to-white.kfilm](night-to-day-dip-to-white.kfilm) (15 KB) |
+| Document | [night-to-day-dip-to-white.kfilm](night-to-day-dip-to-white.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 8.0 s; 2 video clips; 2 audio clips; 1 transition |
 | Features | `film.transitions.basics`, `film.timeline.basics` |
 | Built by | `kition-film`: 4 commands in 40 ms |
@@ -50,8 +50,7 @@ with the morning dunes still coming up out of the white.
   params:
     item: 6
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 762048000000
     duration: 1016064000000
   as: night
@@ -59,8 +58,7 @@ with the morning dunes still coming up out of the white.
   params:
     item: 8
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 254016000000
     duration: 1016064000000
   as: morning
@@ -69,8 +67,7 @@ with the morning dunes still coming up out of the white.
     clip: $morning.clips.0
     edge: in
     effect: dipToWhite
-    duration:
-      frames: 20
+    duration: 211680000000
   as: flash
 ```
 

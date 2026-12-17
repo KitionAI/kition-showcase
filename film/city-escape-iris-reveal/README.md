@@ -52,8 +52,7 @@ porthole in the city. The thumbnail is the middle of the iris.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     sourceIn: 0
     duration: 1016064000000
   as: outgoing
@@ -61,8 +60,7 @@ porthole in the city. The thumbnail is the middle of the iris.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     sourceIn: 508032000000
     duration: 1016064000000
   as: incoming
@@ -71,8 +69,7 @@ porthole in the city. The thumbnail is the middle of the iris.
     clip: $incoming.clips.0
     edge: in
     effect: irisRound
-    duration:
-      frames: 30
+    duration: 317520000000
     params:
       borderWidth: 6
       borderColor:

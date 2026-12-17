@@ -15,13 +15,13 @@ document: { name: technical-slate.kfilm, width: 1280, height: 720 }
 fonts: [jetbrains-mono/JetBrainsMono-Variable.ttf]
 steps:
   - { command: sequence.settings, params: { name: Delivery Master, width: 1280, height: 720, fps: 25 }, as: sequence }
-  - { command: item.newBarsAndTone, params: { duration: { seconds: 5 } }, as: bars }
-  - { command: item.newColorMatte, params: { color: { rgb: "#0e0f12" }, duration: { seconds: 5 } }, as: matte }
-  - { command: timeline.place, params: { item: $bars.item, track: V1, time: { seconds: 0 } }, as: barsClip }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 5 } }, as: card }
-  - { command: graphics.newText, params: { text: "SMPTE BARS  ·  1 kHz TONE @ -20 dBFS", position: [640, 52], fontSize: 24, fontFamily: JetBrains Mono, duration: { seconds: 5 }, track: 1, time: 0 }, as: label }
+  - { command: item.newBarsAndTone, params: { duration: 1270080000000 }, as: bars }
+  - { command: item.newColorMatte, params: { color: { rgb: "#0e0f12" }, duration: 1270080000000 }, as: matte }
+  - { command: timeline.place, params: { item: $bars.item, track: V1, time: 0 }, as: barsClip }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 1270080000000 }, as: card }
+  - { command: graphics.newText, params: { text: "SMPTE BARS  ·  1 kHz TONE @ -20 dBFS", position: [640, 52], fontSize: 24, fontFamily: JetBrains Mono, duration: 1270080000000, track: 1, time: 0 }, as: label }
   - { command: graphics.set, params: { clip: $label.clip, layer: 0, props: { align: center, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#000000" }, backgroundOpacity: 0.8, backgroundSize: 12 } } }
-  - { command: graphics.newText, params: { text: DELIVERY SLATE, position: [160, 170], fontSize: 44, fontStyle: Bold, duration: { seconds: 5 }, track: 1, time: 1270080000000 }, as: slate }
+  - { command: graphics.newText, params: { text: DELIVERY SLATE, position: [160, 170], fontSize: 44, fontStyle: Bold, duration: 1270080000000, track: 1, time: 1270080000000 }, as: slate }
   - { command: graphics.set, params: { clip: $slate.clip, layer: 0, props: { name: Heading, tracking: 160, fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newRectangle, params: { clip: $slate.clip, frame: { x: 160, y: 200.5, width: 960, height: 3 } } }
   - { command: graphics.set, params: { clip: $slate.clip, layer: 1, props: { name: Rule, fillColor: { rgb: "#e8b339" } } } }

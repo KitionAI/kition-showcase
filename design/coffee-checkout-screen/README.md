@@ -62,10 +62,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       layout: vertical
       gap: 14
       padding:
-        - 50
-        - 20
-        - 20
-        - 20
+        top: 50
+        right: 20
+        bottom: 20
+        left: 20
       fill: none
       sizingV: hug
   as: content
@@ -127,10 +127,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       layout: vertical
       gap: 0
       padding:
-        - 4
-        - 16
-        - 4
-        - 16
+        top: 4
+        right: 16
+        bottom: 4
+        left: 16
       cornerRadius: 18
       fill:
         rgb: "#FFFFFF"
@@ -147,20 +147,20 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 0
-        - 11
-        - 0
+        top: 11
+        right: 0
+        bottom: 11
+        left: 0
       fill: none
       sizingH: fill
       sizingV: hug
       stroke:
         rgb: "#F0E8E0"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: row0
 - command: node.add
@@ -234,10 +234,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 10
       crossAlign: center
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#F3ECE4"
@@ -302,20 +302,20 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 0
-        - 11
-        - 0
+        top: 11
+        right: 0
+        bottom: 11
+        left: 0
       fill: none
       sizingH: fill
       sizingV: hug
       stroke:
         rgb: "#F0E8E0"
       strokeSides:
-        - 0
-        - 0
-        - 1
-        - 0
+        top: 0
+        right: 0
+        bottom: 1
+        left: 0
       strokeWeight: 1
   as: row1
 - command: node.add
@@ -389,10 +389,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 10
       crossAlign: center
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#F3ECE4"
@@ -457,10 +457,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 12
       crossAlign: center
       padding:
-        - 11
-        - 0
-        - 11
-        - 0
+        top: 11
+        right: 0
+        bottom: 11
+        left: 0
       fill: none
       sizingH: fill
       sizingV: hug
@@ -536,10 +536,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       gap: 10
       crossAlign: center
       padding:
-        - 3
-        - 8
-        - 3
-        - 8
+        top: 3
+        right: 8
+        bottom: 3
+        left: 8
       cornerRadius: 999
       fill:
         rgb: "#F3ECE4"
@@ -604,10 +604,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 14
-        - 16
-        - 14
-        - 16
+        top: 14
+        right: 16
+        bottom: 14
+        left: 16
       cornerRadius: 14
       fill:
         rgb: "#FFFFFF"
@@ -654,10 +654,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       layout: vertical
       gap: 8
       padding:
-        - 4
-        - 4
-        - 4
-        - 4
+        top: 4
+        right: 4
+        bottom: 4
+        left: 4
       fill: none
       sizingH: fill
       sizingV: hug
@@ -832,8 +832,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
             rgb: "#8A5A1A"
             alpha: 0.4
           offset:
-            - 0
-            - 1
+            x: 0
+            y: 1
           radius: 2
 - command: node.add
   params:
@@ -917,10 +917,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
     props:
       layout: horizontal
       padding:
-        - 16
-        - 20
-        - 30
-        - 20
+        top: 16
+        right: 20
+        bottom: 30
+        left: 20
       fill:
         rgb: "#FFFFFF"
       effects:
@@ -929,8 +929,8 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
             rgb: "#2B1D14"
             alpha: 0.102
           offset:
-            - 0
-            - -4
+            x: 0
+            y: -4
           radius: 16
   as: payBar
 - command: node.add
@@ -943,10 +943,10 @@ with `bool.subtract`, and its chip is a rounded rectangle with an inner shadow.
       mainAlign: spaceBetween
       crossAlign: center
       padding:
-        - 16
-        - 22
-        - 16
-        - 22
+        top: 16
+        right: 22
+        bottom: 16
+        left: 22
       cornerRadius: 16
       fill:
         rgb: "#2B1D14"

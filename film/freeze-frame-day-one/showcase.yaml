@@ -14,9 +14,9 @@ document: { name: freeze-frame-day-one.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Day One, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, sourceIn: 254016000000, duration: 1524096000000 }, as: drive }
-  - { command: clip.insertFrameHoldSegment, params: { clip: $drive.clips.0, time: 635040000000, duration: { seconds: 2 } }, as: hold }
-  - { command: graphics.newShape, params: { shape: rectangle, frame: { x: 0, y: 460, width: 1280, height: 260 }, duration: { seconds: 2 }, track: 1, time: 635040000000 }, as: card }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, sourceIn: 254016000000, duration: 1524096000000 }, as: drive }
+  - { command: clip.insertFrameHoldSegment, params: { clip: $drive.clips.0, time: 635040000000, duration: 508032000000 }, as: hold }
+  - { command: graphics.newShape, params: { shape: rectangle, frame: { x: 0, y: 460, width: 1280, height: 260 }, duration: 508032000000, track: 1, time: 635040000000 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, layer: $card.layer, props: { fillColor: { rgb: "#0b0716" }, opacity: 0.92 } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: DAY ONE, position: [96, 560], fontSize: 40 }, as: kicker }
   - { command: graphics.set, params: { clip: $card.clip, layer: $kicker.layer, props: { fontStyle: Bold, tracking: 400, fillColor: { rgb: "#ffd166" } } } }

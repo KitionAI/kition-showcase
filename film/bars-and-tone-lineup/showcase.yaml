@@ -14,13 +14,13 @@ description: |
 document: { name: bars-and-tone-lineup.kfilm, width: 1920, height: 1080 }
 steps:
   - { command: sequence.settings, params: { name: Harbour Lights TX Master, fps: 25 } }
-  - { command: item.newBarsAndTone, params: { duration: { seconds: 10 } }, as: bars }
-  - { command: timeline.place, params: { item: $bars.item, track: V1, time: { seconds: 0 } }, as: lineup }
+  - { command: item.newBarsAndTone, params: { duration: 2540160000000 }, as: bars }
+  - { command: timeline.place, params: { item: $bars.item, track: V1, time: 0 }, as: lineup }
   - { command: clip.audioGain, params: { clips: [$lineup.clips.1], mode: normalizeMax, peak: -20 } }
   - { command: clip.audioPeak, params: { clips: [$lineup.clips.1] }, as: tone }
   - { command: item.newCountingLeader, as: leader }
-  - { command: timeline.place, params: { item: $leader.item, track: V1, time: { seconds: 10 } }, as: countdown }
-  - { command: graphics.newRectangle, params: { frame: { x: 470, y: 410, width: 980, height: 300 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: ident }
+  - { command: timeline.place, params: { item: $leader.item, track: V1, time: 2540160000000 }, as: countdown }
+  - { command: graphics.newRectangle, params: { frame: { x: 470, y: 410, width: 980, height: 300 }, duration: 2540160000000, track: 1, time: 0 }, as: ident }
   - { command: graphics.set, params: { clip: $ident.clip, props: { fillColor: { rgb: "#000000" }, opacity: 0.96, stroke: true, strokeColor: { rgb: "#ffffff" }, strokeWidth: 4, strokeType: inner } } }
   - { command: graphics.newText, params: { clip: $ident.clip, text: HARBOUR LIGHTS · EPISODE 2, position: [960, 520], fontSize: 52 } }
   - { command: graphics.set, params: { clip: $ident.clip, props: { fontStyle: Bold, align: center, tracking: 120, fillColor: { rgb: "#ffffff" } } } }

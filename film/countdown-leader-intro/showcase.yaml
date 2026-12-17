@@ -14,14 +14,14 @@ document: { name: countdown-leader-intro.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Screener Reel 1, width: 1280, height: 720, fps: 24, video: 2, audio: 2 }, as: sequence }
-  - { command: timeline.place, params: { item: 13, track: V1, time: { seconds: 0 } }, as: leader }
-  - { command: timeline.place, params: { item: 6, track: V1, time: { seconds: 8 }, audio: false }, as: footage }
-  - { command: graphics.newText, params: { text: REEL 1  ·  SCREENER, position: [1240, 690], fontSize: 22, fontStyle: Bold, duration: { seconds: 8 }, track: 1, time: 0 }, as: slug }
+  - { command: timeline.place, params: { item: 13, track: V1, time: 0 }, as: leader }
+  - { command: timeline.place, params: { item: 6, track: V1, time: 2032128000000, audio: false }, as: footage }
+  - { command: graphics.newText, params: { text: REEL 1  ·  SCREENER, position: [1240, 690], fontSize: 22, fontStyle: Bold, duration: 2032128000000, track: 1, time: 0 }, as: slug }
   - { command: graphics.set, params: { clip: $slug.clip, layer: 0, props: { align: right, tracking: 200, fillColor: { rgb: "#ffffff" }, background: true, backgroundColor: { rgb: "#111111" }, backgroundOpacity: 0.7, backgroundSize: 10 } } }
-  - { command: graphics.newText, params: { text: UNDER A POLAR SKY, position: [640, 386], fontSize: 64, fontStyle: Bold, duration: { seconds: 5 }, track: 1, time: { frames: 192 } }, as: title }
+  - { command: graphics.newText, params: { text: UNDER A POLAR SKY, position: [640, 386], fontSize: 64, fontStyle: Bold, duration: 1270080000000, track: 1, time: 2032128000000 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, layer: 0, props: { align: center, tracking: 240, fillColor: { rgb: "#eef6ff" } } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 8 } } }
-  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 9 } } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, time: 2032128000000 } }
+  - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, time: 2286144000000 } }
 thumbnail: { at: 3.5 }
 preview: { from: 5, to: 9.5, fps: 8, max: 400 }
 expected:

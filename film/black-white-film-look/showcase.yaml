@@ -14,7 +14,7 @@ fonts: [lora/Lora-Variable.ttf]
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Hollow Woods, width: 1920, height: 1080, fps: 24, video: 2, audio: 1 } }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: forest }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: forest }
   - { command: effect.apply, params: { clips: [$forest.clips.0], effect: blackWhite } }
   - { command: effect.apply, params: { clips: [$forest.clips.0], effect: brightnessContrast } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: brightnessContrast, param: contrast, value: 25 } }
@@ -23,7 +23,7 @@ steps:
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: noise, param: color, value: false } }
   - { command: effect.apply, params: { clips: [$forest.clips.0], effect: vignette } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: vignette, param: amount, value: -45 } }
-  - { command: graphics.newRectangle, params: { frame: { x: 410, y: 370, width: 1100, height: 300 }, duration: { seconds: 12 }, track: 1, time: 0 }, as: title }
+  - { command: graphics.newRectangle, params: { frame: { x: 410, y: 370, width: 1100, height: 300 }, duration: 3048192000000, track: 1, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fillColor: { rgb: "#0d0d0d" }, opacity: 0.78 } } }
   - { command: graphics.newText, params: { clip: $title.clip, text: THE HOLLOW WOODS, position: [960, 530], fontSize: 120, fontFamily: Lora } }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 60, fillColor: { rgb: "#f4f1ea" } } } }

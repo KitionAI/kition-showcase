@@ -52,13 +52,12 @@ track shares it. Captions are burned into the render, so the thumbnail shows the
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 3048192000000
   as: dunes
 - command: caption.newTrack
   params:
-    format: Subtitle
+    format: subtitle
     name: English
     language: en
   as: track
@@ -77,31 +76,23 @@ track shares it. Captions are burned into the render, so the thumbnail shows the
 - command: caption.add
   params:
     text: Nothing out here stands still for long.
-    time:
-      seconds: 0.5
-    duration:
-      seconds: 2.5
+    time: 127008000000
+    duration: 635040000000
 - command: caption.add
   params:
     text: The wind moves each dune a few metres a year,
-    time:
-      seconds: 3.375
-    duration:
-      seconds: 2.75
+    time: 857304000000
+    duration: 698544000000
 - command: caption.add
   params:
     text: grain by grain, from one face to the other.
-    time:
-      seconds: 6.25
-    duration:
-      seconds: 2.625
+    time: 1587600000000
+    duration: 666792000000
 - command: caption.add
   params:
     text: By morning, last night's tracks are gone.
-    time:
-      seconds: 9.25
-    duration:
-      seconds: 2.5
+    time: 2349648000000
+    duration: 635040000000
 - command: caption.list
   params:
     track: C1

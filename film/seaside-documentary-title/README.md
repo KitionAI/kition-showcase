@@ -11,7 +11,7 @@ A two-line documentary title, a serif name over a tracked credit line, sits over
 
 | | |
 |---|---|
-| Document | [seaside-documentary-title.kfilm](seaside-documentary-title.kfilm) (20 KB) |
+| Document | [seaside-documentary-title.kfilm](seaside-documentary-title.kfilm) (21 KB) |
 | Contents | 1280 × 720 @ 24 fps; 18.0 s; 2 video clips; 3 effects; 1 animated effect |
 | Features | `film.graphics.text-basics`, `film.text.add-font` |
 | Built by | `kition-film`: 11 commands in 97 ms |
@@ -53,8 +53,7 @@ a second and a half.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: graphics.newText
@@ -66,8 +65,7 @@ a second and a half.
     fontSize: 80
     fontFamily: Lora
     fontStyle: Medium
-    duration:
-      seconds: 8
+    duration: 2032128000000
     track: 1
     time: 0
   as: title
@@ -122,16 +120,14 @@ a second and a half.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 1.5
+    time: 381024000000
 - command: graphics.list
   params:
     clip: $title.clip

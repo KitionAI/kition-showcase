@@ -12,7 +12,7 @@ A twin-reel tape recorder on a dark studio stage, with a 384-frame animation tha
 | Document | [flux-recorder.kscene](flux-recorder.kscene) (56 KB) |
 | Contents | 193 meshes; 20 materials; 7 lights |
 | Features | `scene.mesh.smooth-by-angle`, `scene.material.basics`, `scene.curve.text-lattice`, `scene.animation.keyframes`, `scene.animation.timeline`, `scene.render.fast-dof`, `scene.render.ambient-occlusion`, `scene.render.lights-world`, `scene.viewport.rendered` |
-| Built by | `kition-scene`: 1944 commands in 41550 ms |
+| Built by | `kition-scene`: 1944 commands in 27836 ms |
 
 ## About
 
@@ -306,10 +306,10 @@ thumbnail is rendered, at frame 340, when the camera has pulled back to show the
 - command: camera.set
   params:
     object: Product camera
-    lens: 49
+    lens: 0.049
     clipStart: 0.1
     clipEnd: 100
-    sensor: 36
+    sensor: 0.036
 - command: object.addLight
   params:
     name: Softbox

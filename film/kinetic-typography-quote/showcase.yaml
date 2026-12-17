@@ -14,9 +14,9 @@ description: |
 document: { name: kinetic-typography-quote.kfilm, width: 1280, height: 720 }
 steps:
   - { command: sequence.settings, params: { name: Manifesto, width: 1280, height: 720, fps: 24 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#1b1f3b" }, duration: { seconds: 6 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newText, params: { text: MAKE IT SIMPLE., position: [640, 270], fontSize: 96, fontStyle: Bold, duration: { seconds: 6 }, track: 1, time: 0 }, as: quote }
+  - { command: item.newColorMatte, params: { color: { rgb: "#1b1f3b" }, duration: 1524096000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newText, params: { text: MAKE IT SIMPLE., position: [640, 270], fontSize: 96, fontStyle: Bold, duration: 1524096000000, track: 1, time: 0 }, as: quote }
   - { command: graphics.set, params: { clip: $quote.clip, layer: 0, props: { name: Line 1, align: center, fillColor: { rgb: "#f5f3ff" } } } }
   - { command: graphics.newText, params: { clip: $quote.clip, text: MAKE IT HONEST., position: [640, 390], fontSize: 96, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $quote.clip, layer: 1, props: { name: Line 2, align: center, fillColor: { rgb: "#f5f3ff" } } } }
@@ -25,20 +25,20 @@ steps:
   - { command: graphics.newRectangle, params: { clip: $quote.clip, frame: { x: 580, y: 587, width: 120, height: 6 } } }
   - { command: graphics.set, params: { clip: $quote.clip, layer: 3, props: { name: Underline, fillColor: { rgb: "#ff5a5f" }, uniformScale: false } } }
   # each line: opacity 0 -> 100 and scale 160 -> 100 over 0.3 s, 0.6 s apart
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: opacity, value: 0, time: { seconds: 0.2 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: opacity, value: 1, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: scale, value: 1.6, time: { seconds: 0.2 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: scale, value: 1, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: opacity, value: 0, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: opacity, value: 1, time: { seconds: 1.1 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: scale, value: 1.6, time: { seconds: 0.8 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: scale, value: 1, time: { seconds: 1.1 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: opacity, value: 0, time: { seconds: 1.4 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: opacity, value: 1, time: { seconds: 1.7 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: scale, value: 1.6, time: { seconds: 1.4 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: scale, value: 1, time: { seconds: 1.7 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 6, param: scaleWidth, value: 0, time: { seconds: 1.8 } } }
-  - { command: effect.setParam, params: { clip: $quote.clip, effect: 6, param: scaleWidth, value: 1, time: { seconds: 2.2 } } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: opacity, value: 0, time: 50803200000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: opacity, value: 1, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: scale, value: 1.6, time: 50803200000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 3, param: scale, value: 1, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: opacity, value: 0, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: opacity, value: 1, time: 279417600000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: scale, value: 1.6, time: 203212800000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 4, param: scale, value: 1, time: 279417600000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: opacity, value: 0, time: 355622400000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: opacity, value: 1, time: 431827200000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: scale, value: 1.6, time: 355622400000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 5, param: scale, value: 1, time: 431827200000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 6, param: scaleWidth, value: 0, time: 457228800000 } }
+  - { command: effect.setParam, params: { clip: $quote.clip, effect: 6, param: scaleWidth, value: 1, time: 558835200000 } }
   - { command: effect.setInterpolation, params: { clip: $quote.clip, effect: 3, param: scale, mediaTime: 127008000000, interpolation: easeIn } }
   - { command: effect.setInterpolation, params: { clip: $quote.clip, effect: 4, param: scale, mediaTime: 279417600000, interpolation: easeIn } }
   - { command: effect.setInterpolation, params: { clip: $quote.clip, effect: 5, param: scale, mediaTime: 431827200000, interpolation: easeIn } }

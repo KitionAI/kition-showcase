@@ -11,7 +11,7 @@ A three-second countdown for a live stream, each number punching in while a glow
 
 | | |
 |---|---|
-| Document | [livestream-countdown-ring.kmotion](livestream-countdown-ring.kmotion) (36 KB) |
+| Document | [livestream-countdown-ring.kmotion](livestream-countdown-ring.kmotion) (38 KB) |
 | Contents | 4.5 s at 30 fps; 9 layers; 5 animated layers |
 | Features | `motion.shape.paths`, `motion.keys.basics`, `motion.layer.basics`, `motion.layer.styles`, `motion.text.animate` |
 | Built by | `kition-motion`: 44 commands in 183 ms |
@@ -38,8 +38,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
 - command: comp.settings
   params:
     name: Countdown
-    duration:
-      seconds: 4.5
+    duration: 1143072000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -104,52 +103,44 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 0
+    time: 0
     value: 1
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 0.97
+    time: 246395520000
     value: 0
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 1
+    time: 254016000000
     value: 1
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 1.97
+    time: 500411520000
     value: 0
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 2
+    time: 508032000000
     value: 1
 - command: prop.addKey
   params:
     layer: $ring.layer
     path: contents/trimPaths/end
-    time:
-      seconds: 2.97
+    time: 754427520000
     value: 0
 - command: layer.timing
   params:
     layers:
       - $ring.layer
-    inPoint:
-      seconds: 0
-    outPoint:
-      seconds: 3
+    inPoint: 0
+    outPoint: 762048000000
 - command: layer.style.add
   params:
     layers:
@@ -178,16 +169,13 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layers:
       - $n3.layer
-    inPoint:
-      seconds: 0
-    outPoint:
-      seconds: 1
+    inPoint: 0
+    outPoint: 254016000000
 - command: prop.addKey
   params:
     layer: $n3.layer
     path: transform/scale
-    time:
-      seconds: 0
+    time: 0
     value:
       - 1.4
       - 1.4
@@ -197,8 +185,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n3.layer
     path: transform/scale
-    time:
-      seconds: 0.4
+    time: 101606400000
     value:
       - 1
       - 1
@@ -208,16 +195,14 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n3.layer
     path: transform/opacity
-    time:
-      seconds: 0
+    time: 0
     value: 0
     timeBase: comp
 - command: prop.addKey
   params:
     layer: $n3.layer
     path: transform/opacity
-    time:
-      seconds: 0.2
+    time: 50803200000
     value: 1
     timeBase: comp
 - command: layer.newText
@@ -238,16 +223,13 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layers:
       - $n2.layer
-    inPoint:
-      seconds: 1
-    outPoint:
-      seconds: 2
+    inPoint: 254016000000
+    outPoint: 508032000000
 - command: prop.addKey
   params:
     layer: $n2.layer
     path: transform/scale
-    time:
-      seconds: 1
+    time: 254016000000
     value:
       - 1.4
       - 1.4
@@ -257,8 +239,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n2.layer
     path: transform/scale
-    time:
-      seconds: 1.4
+    time: 355622400000
     value:
       - 1
       - 1
@@ -268,16 +249,14 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n2.layer
     path: transform/opacity
-    time:
-      seconds: 1
+    time: 254016000000
     value: 0
     timeBase: comp
 - command: prop.addKey
   params:
     layer: $n2.layer
     path: transform/opacity
-    time:
-      seconds: 1.2
+    time: 304819200000
     value: 1
     timeBase: comp
 - command: layer.newText
@@ -298,16 +277,13 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layers:
       - $n1.layer
-    inPoint:
-      seconds: 2
-    outPoint:
-      seconds: 3
+    inPoint: 508032000000
+    outPoint: 762048000000
 - command: prop.addKey
   params:
     layer: $n1.layer
     path: transform/scale
-    time:
-      seconds: 2
+    time: 508032000000
     value:
       - 1.4
       - 1.4
@@ -317,8 +293,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n1.layer
     path: transform/scale
-    time:
-      seconds: 2.4
+    time: 609638400000
     value:
       - 1
       - 1
@@ -328,16 +303,14 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $n1.layer
     path: transform/opacity
-    time:
-      seconds: 2
+    time: 508032000000
     value: 0
     timeBase: comp
 - command: prop.addKey
   params:
     layer: $n1.layer
     path: transform/opacity
-    time:
-      seconds: 2.2
+    time: 558835200000
     value: 1
     timeBase: comp
 - command: layer.style.add
@@ -368,16 +341,13 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layers:
       - $badge.layer
-    inPoint:
-      seconds: 3
-    outPoint:
-      seconds: 4.5
+    inPoint: 762048000000
+    outPoint: 1143072000000
 - command: prop.addKey
   params:
     layer: $badge.layer
     path: transform/scale
-    time:
-      seconds: 3
+    time: 762048000000
     value:
       - 0
       - 0
@@ -387,8 +357,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layer: $badge.layer
     path: transform/scale
-    time:
-      seconds: 3.4
+    time: 863654400000
     value:
       - 1
       - 1
@@ -399,10 +368,8 @@ ring sits underneath as the track, and the LIVE badge closes the count.
     layer: $badge.layer
     path: transform/scale
     preset: pop
-    start:
-      seconds: 3
-    end:
-      seconds: 3.4
+    start: 762048000000
+    end: 863654400000
 - command: layer.style.add
   params:
     layers:
@@ -431,16 +398,13 @@ ring sits underneath as the track, and the LIVE badge closes the count.
   params:
     layers:
       - $live.layer
-    inPoint:
-      seconds: 3.1
-    outPoint:
-      seconds: 4.5
+    inPoint: 787449600000
+    outPoint: 1143072000000
 - command: layer.applyTextPreset
   params:
     layer: $live.layer
     preset: letterpress
-    start:
-      seconds: 3.1
+    start: 787449600000
 - command: layer.newText
   params:
     text: THE STUDIO SESSIONS  ·  EPISODE 14
@@ -460,8 +424,7 @@ ring sits underneath as the track, and the LIVE badge closes the count.
     layer: $show.layer
     preset: blurSlide
     variant: subtitle
-    start:
-      seconds: 0
+    start: 0
 ```
 
 </details>

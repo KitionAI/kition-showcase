@@ -23,7 +23,7 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 
 ## Checks
 
-- `results.header.style.align.rotation`: `60`
+- `results.header.style.align.rotation`: `-60`
 - `results.header.style.align.wrap`: `true`
 - `results.experts.values.0`: `[3,3,2,1,3,3,2,3,3,2,25]`
 - `results.dev.values.0`: `["●●●","●●○","●●●","●●○","●●○"]`
@@ -230,7 +230,7 @@ person and per skill, and a rule marks any skill with fewer than two experts in 
 - command: format.orientation
   params:
     range: B4:L4
-    angle: 60
+    angle: -60
 - command: format.wrapText
   params:
     range: B4:L4

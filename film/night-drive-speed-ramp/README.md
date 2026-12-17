@@ -11,7 +11,7 @@ A car-culture reel cuts one long night drive into three pieces and runs them at 
 
 | | |
 |---|---|
-| Document | [night-drive-speed-ramp.kfilm](night-drive-speed-ramp.kfilm) (16 KB) |
+| Document | [night-drive-speed-ramp.kfilm](night-drive-speed-ramp.kfilm) (17 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 3 video clips; 3 audio clips |
 | Features | `film.timeline.basics`, `film.clip.properties` |
 | Built by | `kition-film`: 6 commands in 213 ms |
@@ -56,8 +56,7 @@ section.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 2286144000000
   as: drive
 - command: timeline.razor

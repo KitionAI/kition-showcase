@@ -14,9 +14,9 @@ document: { name: square-travel-post.kfilm, width: 1080, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Dune Diary Post, width: 1080, height: 1080, fps: 30, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 8, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
+  - { command: timeline.place, params: { item: 8, track: V1, time: 0, audio: false }, as: footage }
   - { command: clip.fillFrame, params: { clips: [$footage.clips.0] } }
-  - { command: graphics.newRectangle, params: { frame: { x: 50, y: 50, width: 980, height: 980 }, duration: { seconds: 10 }, track: 1, time: 0 }, as: post }
+  - { command: graphics.newRectangle, params: { frame: { x: 50, y: 50, width: 980, height: 980 }, duration: 2540160000000, track: 1, time: 0 }, as: post }
   - { command: graphics.set, params: { clip: $post.clip, layer: 0, props: { name: Frame, fill: false, stroke: true, strokeColor: { rgb: "#fffaf0" }, strokeWidth: 4, strokeType: center } } }
   - { command: graphics.newText, params: { clip: $post.clip, text: TRAVEL DIARY  ·  DAY 02, position: [540, 200], fontSize: 30, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $post.clip, layer: 1, props: { name: Kicker, align: center, tracking: 260, fillColor: { rgb: "#fffaf0" } } } }
@@ -30,10 +30,10 @@ steps:
   - { command: graphics.set, params: { clip: $post.clip, layer: 5, props: { name: Dot 2, fillColor: { rgb: "#3b2414" }, opacity: 0.35 } } }
   - { command: graphics.newEllipse, params: { clip: $post.clip, frame: { x: 563, y: 978, width: 14, height: 14 } } }
   - { command: graphics.set, params: { clip: $post.clip, layer: 6, props: { name: Dot 3, fillColor: { rgb: "#3b2414" }, opacity: 0.35 } } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.1, time: { seconds: 10 } } }
-  - { command: effect.setParam, params: { clip: $post.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $post.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.8 } } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1, time: 0 } }
+  - { command: effect.setParam, params: { clip: $footage.clips.0, effect: motion, param: scale, value: 1.1, time: 2540160000000 } }
+  - { command: effect.setParam, params: { clip: $post.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $post.clip, effect: opacity, param: opacity, value: 1, time: 203212800000 } }
   - { command: graphics.list, params: { clip: $post.clip }, as: list }
 thumbnail: { at: 3 }
 preview: { from: 0, to: 3, fps: 10, max: 400 }

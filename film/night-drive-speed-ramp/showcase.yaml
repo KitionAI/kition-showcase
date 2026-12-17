@@ -15,7 +15,7 @@ document: { name: night-drive-speed-ramp.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Night Drive Reel, width: 1280, height: 720, fps: 24, video: 1, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 7, track: V1, time: { seconds: 0 }, duration: 2286144000000 }, as: drive }
+  - { command: timeline.place, params: { item: 7, track: V1, time: 0, duration: 2286144000000 }, as: drive }
   # each razor answers the right-hand pieces it made (video, then its linked audio)
   - { command: timeline.razor, params: { time: 762048000000 }, as: cut1 }
   - { command: timeline.razor, params: { time: 1524096000000 }, as: cut2 }

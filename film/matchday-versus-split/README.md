@@ -58,8 +58,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
       y: 0
       width: 1280
       height: 720
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 0
     time: 0
   as: card
@@ -209,8 +208,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - -760
       - 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -219,8 +217,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 0
       - 0
-    time:
-      seconds: 0.6
+    time: 152409600000
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -229,8 +226,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - -460
       - 300
-    time:
-      seconds: 0.1
+    time: 25401600000
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -239,8 +235,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 300
       - 300
-    time:
-      seconds: 0.7
+    time: 177811200000
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -249,8 +244,7 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 1500
       - 300
-    time:
-      seconds: 0.1
+    time: 25401600000
 - command: effect.setParam
   params:
     clip: $card.clip
@@ -259,48 +253,42 @@ in, the names fly in from the edges and the VS pops past 100 % before it settles
     value:
       - 990
       - 300
-    time:
-      seconds: 0.7
+    time: 177811200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
     value: 0
-    time:
-      seconds: 0.7
+    time: 177811200000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
     value: 1.3
-    time:
-      seconds: 0.9
+    time: 228614400000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 7
     param: scale
     value: 1
-    time:
-      seconds: 1.05
+    time: 266716800000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 8
     param: opacity
     value: 0
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $card.clip
     effect: 8
     param: opacity
     value: 1
-    time:
-      seconds: 1.4
+    time: 355622400000
 - command: graphics.list
   params:
     clip: $card.clip

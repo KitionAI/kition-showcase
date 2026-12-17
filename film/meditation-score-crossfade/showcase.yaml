@@ -14,16 +14,16 @@ document: { name: meditation-score-crossfade.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Evening Session, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: forest }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 0 }, duration: 2540160000000 }, as: bedA }
-  - { command: timeline.place, params: { item: 11, track: A1, time: { seconds: 10 }, sourceIn: 10160640000000, duration: 508032000000 }, as: bedB }
-  - { command: sequence.applyAudioTransition, params: { clip: $bedB.clips.0, effect: constantPower, duration: { frames: 48 } }, as: crossfade }
-  - { command: graphics.newText, params: { text: Part Two, position: [640, 330], fontSize: 34, duration: { seconds: 3 }, track: 1, time: 2286144000000 }, as: card }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: forest }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 0, duration: 2540160000000 }, as: bedA }
+  - { command: timeline.place, params: { item: 11, track: A1, time: 2540160000000, sourceIn: 10160640000000, duration: 508032000000 }, as: bedB }
+  - { command: sequence.applyAudioTransition, params: { clip: $bedB.clips.0, effect: constantPower, duration: 508032000000 }, as: crossfade }
+  - { command: graphics.newText, params: { text: Part Two, position: [640, 330], fontSize: 34, duration: 762048000000, track: 1, time: 2286144000000 }, as: card }
   - { command: graphics.set, params: { clip: $card.clip, props: { align: center, tracking: 300, fillColor: { rgb: "#eef3ee" } } } }
   - { command: graphics.newText, params: { clip: $card.clip, text: Letting Go, position: [640, 420], fontSize: 88 }, as: headline }
   - { command: graphics.set, params: { clip: $card.clip, layer: $headline.layer, props: { fontStyle: Bold, align: center, fillColor: { rgb: "#ffffff" }, shadow: true } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 9 } } }
-  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 10 } } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 0, time: 2286144000000 } }
+  - { command: effect.setParam, params: { clip: $card.clip, effect: opacity, param: opacity, value: 1, time: 2540160000000 } }
 thumbnail: { at: 10.5 }
 preview: { from: 8.5, to: 11.5, fps: 10, max: 400 }
 expected:

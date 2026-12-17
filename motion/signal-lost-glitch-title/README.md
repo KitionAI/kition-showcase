@@ -40,8 +40,7 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
 - command: comp.settings
   params:
     name: Signal Lost
-    duration:
-      seconds: 5
+    duration: 1270080000000
     frameRate: 30
 - command: layer.newSolid
   params:
@@ -135,8 +134,7 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
   as: sub
 - command: time.set
   params:
-    time:
-      seconds: 1.5
+    time: 381024000000
 - command: layer.applyTextPreset
   params:
     layer: $sub.layer
@@ -158,57 +156,49 @@ cyan outer glow plus a hard red drop shadow give the chromatic fringe.
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 0
+    time: 0
     value: 0.8
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 0.3
+    time: 76204800000
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 2.2
+    time: 558835200000
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 2.3
+    time: 584236800000
     value: 0.35
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 2.5
+    time: 635040000000
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 3.6
+    time: 914457600000
     value: 0
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 3.7
+    time: 939859200000
     value: 0.6
 - command: prop.addKey
   params:
     layer: $glitch.layer
     path: effects/#1/masterAmplitude
-    time:
-      seconds: 3.9
+    time: 990662400000
     value: 0
 - command: effect.apply
   params:

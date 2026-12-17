@@ -51,8 +51,7 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
   params:
     item: 6
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: effect.setParam
@@ -61,16 +60,14 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
     effect: motion
     param: scale
     value: 1
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $footage.clips.0
     effect: motion
     param: scale
     value: 1.12
-    time:
-      seconds: 4
+    time: 1016064000000
 - command: graphics.newText
   params:
     text: NORTHERN LIGHTS
@@ -78,8 +75,7 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
       - 640
       - 380
     fontSize: 96
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 0
   as: title
@@ -99,16 +95,14 @@ Motion scale goes from 100 to 112 over four seconds: two keyframed parameters on
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $title.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 1
+    time: 254016000000
 ```
 
 </details>

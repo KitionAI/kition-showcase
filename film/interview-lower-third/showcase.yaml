@@ -14,8 +14,8 @@ document: { name: interview-lower-third.kfilm, width: 1280, height: 720 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Interview, width: 1280, height: 720, fps: 24, video: 2, audio: 1 }, as: sequence }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: footage }
-  - { command: graphics.newRectangle, params: { frame: { x: 80, y: 534, width: 520, height: 112 }, duration: { seconds: 6 }, track: 1, time: 0 }, as: plate }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: footage }
+  - { command: graphics.newRectangle, params: { frame: { x: 80, y: 534, width: 520, height: 112 }, duration: 1524096000000, track: 1, time: 0 }, as: plate }
   - { command: graphics.set, params: { clip: $plate.clip, layer: 0, props: { name: Plate, fillColor: { rgb: "#14202b" }, opacity: 0.88 } } }
   - { command: graphics.newRectangle, params: { clip: $plate.clip, frame: { x: 80, y: 534, width: 8, height: 112 } } }
   - { command: graphics.set, params: { clip: $plate.clip, layer: 1, props: { name: Accent, fillColor: { rgb: "#f2a93b" } } } }
@@ -23,14 +23,14 @@ steps:
   - { command: graphics.set, params: { clip: $plate.clip, layer: 2, props: { fillColor: { rgb: "#ffffff" } } } }
   - { command: graphics.newText, params: { clip: $plate.clip, text: FIELD ECOLOGIST  ·  HIGHLAND SURVEY, position: [110, 625], fontSize: 19 } }
   - { command: graphics.set, params: { clip: $plate.clip, layer: 3, props: { fillColor: { rgb: "#f2a93b" }, tracking: 80 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: motion, param: position, value: [520, 360], time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: motion, param: position, value: [640, 360], time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: 6, param: opacity, value: 0, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: 6, param: opacity, value: 1, time: { seconds: 1 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 1, time: { seconds: 5.5 } } }
-  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 0, time: { seconds: 6 } } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: motion, param: position, value: [520, 360], time: 0 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: motion, param: position, value: [640, 360], time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 1, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: 6, param: opacity, value: 0, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: 6, param: opacity, value: 1, time: 254016000000 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 1, time: 1397088000000 } }
+  - { command: effect.setParam, params: { clip: $plate.clip, effect: opacity, param: opacity, value: 0, time: 1524096000000 } }
   - { command: graphics.list, params: { clip: $plate.clip }, as: list }
 thumbnail: { at: 2 }
 preview: { from: 0, to: 2.5, fps: 10, max: 400 }

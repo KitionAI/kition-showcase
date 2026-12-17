@@ -14,14 +14,14 @@ document: { name: double-exposure-screen-blend.kfilm, width: 1920, height: 1080 
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Lights Over The Woods, width: 1920, height: 1080, fps: 24, video: 3, audio: 1 } }
-  - { command: timeline.place, params: { item: 9, track: V1, time: { seconds: 0 }, audio: false }, as: forest }
+  - { command: timeline.place, params: { item: 9, track: V1, time: 0, audio: false }, as: forest }
   - { command: effect.apply, params: { clips: [$forest.clips.0], effect: brightnessContrast } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: brightnessContrast, param: brightness, value: -20 } }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: brightnessContrast, param: contrast, value: 30 } }
-  - { command: timeline.place, params: { item: 6, track: V2, time: { seconds: 0 }, duration: 3048192000000, audio: false }, as: aurora }
+  - { command: timeline.place, params: { item: 6, track: V2, time: 0, duration: 3048192000000, audio: false }, as: aurora }
   - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: opacity, param: blend, value: screen } }
   - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: opacity, param: opacity, value: 0.85 } }
-  - { command: graphics.newText, params: { text: WHERE THE LIGHTS LIVE, position: [960, 860], fontSize: 96, duration: { seconds: 12 }, track: 2, time: 0 }, as: title }
+  - { command: graphics.newText, params: { text: WHERE THE LIGHTS LIVE, position: [960, 860], fontSize: 96, duration: 3048192000000, track: 2, time: 0 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 220, fillColor: { rgb: "#f2fbf7" }, shadow: true } } }
   - { command: graphics.newText, params: { clip: $title.clip, text: A FILM ABOUT THE LONG NIGHT, position: [960, 930], fontSize: 34 } }
   - { command: graphics.set, params: { clip: $title.clip, props: { align: center, tracking: 400, fillColor: { rgb: "#a9f0d1" }, shadow: true } } }

@@ -15,29 +15,29 @@ document: { name: four-up-video-wall.kfilm, width: 1920, height: 1080 }
 prelude: demo-footage
 steps:
   - { command: sequence.new, params: { name: Year In Places, width: 1920, height: 1080, fps: 24, video: 6, audio: 1 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#101418" }, duration: { seconds: 10 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: timeline.place, params: { item: 5, track: V2, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: sea }
+  - { command: item.newColorMatte, params: { color: { rgb: "#101418" }, duration: 2540160000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: timeline.place, params: { item: 5, track: V2, time: 0, duration: 2540160000000, audio: false }, as: sea }
   - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: position, value: [480, 270] } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 0.485, time: { seconds: 0.75 } } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $sea.clips.0, effect: motion, param: scale, value: 0.485, time: 190512000000 } }
   - { command: effect.setInterpolation, params: { clip: $sea.clips.0, effect: motion, param: scale, mediaTime: 0, interpolation: easeOut } }
-  - { command: timeline.place, params: { item: 6, track: V3, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: aurora }
+  - { command: timeline.place, params: { item: 6, track: V3, time: 0, duration: 2540160000000, audio: false }, as: aurora }
   - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: motion, param: position, value: [1440, 270] } }
-  - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: motion, param: scale, value: 0, time: { seconds: 0.25 } } }
-  - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: motion, param: scale, value: 0.485, time: { seconds: 1 } } }
+  - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: motion, param: scale, value: 0, time: 63504000000 } }
+  - { command: effect.setParam, params: { clip: $aurora.clips.0, effect: motion, param: scale, value: 0.485, time: 254016000000 } }
   - { command: effect.setInterpolation, params: { clip: $aurora.clips.0, effect: motion, param: scale, mediaTime: 63504000000, interpolation: easeOut } }
-  - { command: timeline.place, params: { item: 8, track: V4, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: dunes }
+  - { command: timeline.place, params: { item: 8, track: V4, time: 0, duration: 2540160000000, audio: false }, as: dunes }
   - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: motion, param: position, value: [480, 810] } }
-  - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: motion, param: scale, value: 0, time: { seconds: 0.5 } } }
-  - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: motion, param: scale, value: 0.485, time: { seconds: 1.25 } } }
+  - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: motion, param: scale, value: 0, time: 127008000000 } }
+  - { command: effect.setParam, params: { clip: $dunes.clips.0, effect: motion, param: scale, value: 0.485, time: 317520000000 } }
   - { command: effect.setInterpolation, params: { clip: $dunes.clips.0, effect: motion, param: scale, mediaTime: 127008000000, interpolation: easeOut } }
-  - { command: timeline.place, params: { item: 9, track: V5, time: { seconds: 0 }, duration: 2540160000000, audio: false }, as: forest }
+  - { command: timeline.place, params: { item: 9, track: V5, time: 0, duration: 2540160000000, audio: false }, as: forest }
   - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: position, value: [1440, 810] } }
-  - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: scale, value: 0, time: { seconds: 0.75 } } }
-  - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: scale, value: 0.485, time: { seconds: 1.5 } } }
+  - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: scale, value: 0, time: 190512000000 } }
+  - { command: effect.setParam, params: { clip: $forest.clips.0, effect: motion, param: scale, value: 0.485, time: 381024000000 } }
   - { command: effect.setInterpolation, params: { clip: $forest.clips.0, effect: motion, param: scale, mediaTime: 190512000000, interpolation: easeOut } }
-  - { command: graphics.newText, params: { text: ONE YEAR · FOUR PLACES, position: [960, 556], fontSize: 44, duration: { seconds: 8.75 }, track: 5, time: { frames: 30 } }, as: title }
+  - { command: graphics.newText, params: { text: ONE YEAR · FOUR PLACES, position: [960, 556], fontSize: 44, duration: 2222640000000, track: 5, time: 317520000000 }, as: title }
   - { command: graphics.set, params: { clip: $title.clip, props: { fontStyle: Bold, align: center, tracking: 250, fillColor: { rgb: "#101418" }, background: true, backgroundColor: { rgb: "#ffffff" }, backgroundOpacity: 1, backgroundSize: 24, backgroundRadius: 8 } } }
   - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 0, frame: 30 } }
   - { command: effect.setParam, params: { clip: $title.clip, effect: opacity, param: opacity, value: 1, frame: 42 } }

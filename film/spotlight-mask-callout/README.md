@@ -11,7 +11,7 @@ A documentary explainer dims and desaturates the frame and keeps one feathered c
 
 | | |
 |---|---|
-| Document | [spotlight-mask-callout.kfilm](spotlight-mask-callout.kfilm) (23 KB) |
+| Document | [spotlight-mask-callout.kfilm](spotlight-mask-callout.kfilm) (24 KB) |
 | Contents | 1920 × 1080 @ 24 fps; 15.0 s; 3 video clips; 3 effects |
 | Features | `film.effects.basics`, `film.color.grade`, `film.graphics.text-basics` |
 | Built by | `kition-film`: 13 commands in 94 ms |
@@ -51,8 +51,7 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     item: 8
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: dimmed
 - command: effect.apply
@@ -76,8 +75,7 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
   params:
     item: 8
     track: V2
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: lit
 - command: mask.add
@@ -108,8 +106,7 @@ the eye goes straight to the sun; a two-line caption explains what we are lookin
       - 1380
       - 660
     fontSize: 46
-    duration:
-      seconds: 15
+    duration: 3810240000000
     track: 2
     time: 0
   as: caption

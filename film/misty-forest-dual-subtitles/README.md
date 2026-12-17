@@ -11,7 +11,7 @@ A forest travelogue carries English subtitles with a Spanish translation underne
 
 | | |
 |---|---|
-| Document | [misty-forest-dual-subtitles.kfilm](misty-forest-dual-subtitles.kfilm) (15 KB) |
+| Document | [misty-forest-dual-subtitles.kfilm](misty-forest-dual-subtitles.kfilm) (16 KB) |
 | Contents | 1280 × 720 @ 24 fps; 10.0 s; 1 video clip; 1 audio clip |
 | Features | `film.captions.edit`, `film.text.add-font` |
 | Built by | `kition-film`: 13 commands in 243 ms |
@@ -57,13 +57,12 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 2540160000000
   as: forest
 - command: caption.newTrack
   params:
-    format: Subtitle
+    format: subtitle
     name: English
     language: en
   as: en
@@ -83,29 +82,23 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
   params:
     track: $en.track
     text: Morning. The mist has not lifted yet.
-    time:
-      seconds: 0.5
-    duration:
-      seconds: 3
+    time: 127008000000
+    duration: 762048000000
 - command: caption.add
   params:
     track: $en.track
     text: These trees have stood here for three hundred years.
-    time:
-      seconds: 4
-    duration:
-      seconds: 2.75
+    time: 1016064000000
+    duration: 698544000000
 - command: caption.add
   params:
     track: $en.track
     text: Walk slowly, and listen to the forest.
-    time:
-      seconds: 7.25
-    duration:
-      seconds: 2.5
+    time: 1841616000000
+    duration: 635040000000
 - command: caption.newTrack
   params:
-    format: Subtitle
+    format: subtitle
     name: Español
     language: es
   as: es
@@ -124,26 +117,20 @@ outlines alone keep the lines readable over the pale mist. Lora comes in through
   params:
     track: $es.track
     text: Amanece. La niebla aún no se ha levantado.
-    time:
-      seconds: 0.5
-    duration:
-      seconds: 3
+    time: 127008000000
+    duration: 762048000000
 - command: caption.add
   params:
     track: $es.track
     text: Estos árboles llevan trescientos años aquí.
-    time:
-      seconds: 4
-    duration:
-      seconds: 2.75
+    time: 1016064000000
+    duration: 698544000000
 - command: caption.add
   params:
     track: $es.track
     text: Camina despacio y escucha el bosque.
-    time:
-      seconds: 7.25
-    duration:
-      seconds: 2.5
+    time: 1841616000000
+    duration: 635040000000
 - command: caption.list
   as: list
 ```

@@ -37,7 +37,7 @@ steps:
   - { command: style.add, params: { name: Section Heading, basedOn: Notice Body } }
   - { command: style.set, params: { style: Section Heading, marks: { bold: true }, paragraph: { spaceBefore: 6, keepWithNext: true } } }
   - { command: style.add, params: { name: Sub Item, basedOn: Notice Body } }
-  - { command: style.set, params: { style: Sub Item, paragraph: { indentLeft: 24, indentFirst: -24, tabs: [{ pos: 24, align: left }] } } }
+  - { command: style.set, params: { style: Sub Item, paragraph: { indentLeft: 24, indentFirstLine: -24, tabs: [{ pos: 24, align: left }] } } }
   # Page number in the footer as "– 1 –"
   - { command: footer.insert, params: { text: "" }, as: footer }
   - { command: format.alignCenter }

@@ -23,19 +23,19 @@ steps:
   - { command: theme.fonts, params: { heading: Lora, body: Caladea } }
   - { command: page.margins, params: { top: 54, bottom: 54, left: 60, right: 60 } }
   - { command: page.hyphenation, as: hyphenation }
-  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 0, indentFirst: 14, lineSpacing: 1.12 } } }
+  - { command: style.set, params: { style: Normal, marks: { fontSize: 10.5 }, paragraph: { align: justify, spaceBefore: 0, spaceAfter: 0, indentFirstLine: 14, lineSpacing: 1.12 } } }
   - { command: style.add, params: { name: Section Tag, basedOn: Normal } }
-  - { command: style.set, params: { style: Section Tag, marks: { fontFamily: Inter, fontSize: 8, bold: true, caps: all, spacing: 2, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 8 } } }
+  - { command: style.set, params: { style: Section Tag, marks: { fontFamily: Inter, fontSize: 8, bold: true, caps: all, spacing: 2, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirstLine: 0, spaceAfter: 8 } } }
   - { command: style.add, params: { name: Headline, basedOn: Normal } }
-  - { command: style.set, params: { style: Headline, marks: { fontFamily: Lora, fontSize: 44, bold: true, color: { rgb: "#1C1C1C" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: 0.95 } } }
+  - { command: style.set, params: { style: Headline, marks: { fontFamily: Lora, fontSize: 44, bold: true, color: { rgb: "#1C1C1C" } }, paragraph: { align: left, indentFirstLine: 0, spaceAfter: 10, lineSpacing: 0.95 } } }
   - { command: style.add, params: { name: Standfirst, basedOn: Normal } }
-  - { command: style.set, params: { style: Standfirst, marks: { fontFamily: Lora, fontSize: 15, italic: true, color: { rgb: "#464646" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 10, lineSpacing: 1.15 } } }
+  - { command: style.set, params: { style: Standfirst, marks: { fontFamily: Lora, fontSize: 15, italic: true, color: { rgb: "#464646" } }, paragraph: { align: left, indentFirstLine: 0, spaceAfter: 10, lineSpacing: 1.15 } } }
   - { command: style.add, params: { name: Byline, basedOn: Normal } }
-  - { command: style.set, params: { style: Byline, marks: { fontFamily: Inter, fontSize: 8.5, caps: all, spacing: 1, color: { rgb: "#6E6E6E" } }, paragraph: { align: left, indentFirst: 0, spaceAfter: 16 } } }
+  - { command: style.set, params: { style: Byline, marks: { fontFamily: Inter, fontSize: 8.5, caps: all, spacing: 1, color: { rgb: "#6E6E6E" } }, paragraph: { align: left, indentFirstLine: 0, spaceAfter: 16 } } }
   - { command: style.add, params: { name: Crosshead, basedOn: Normal } }
-  - { command: style.set, params: { style: Crosshead, marks: { fontFamily: Lora, fontSize: 12, bold: true, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirst: 0, spaceBefore: 10, spaceAfter: 4, keepWithNext: true } } }
+  - { command: style.set, params: { style: Crosshead, marks: { fontFamily: Lora, fontSize: 12, bold: true, color: { rgb: "#B03A2E" } }, paragraph: { align: left, indentFirstLine: 0, spaceBefore: 10, spaceAfter: 4, keepWithNext: true } } }
   - { command: style.add, params: { name: First Paragraph, basedOn: Normal } }
-  - { command: style.set, params: { style: First Paragraph, paragraph: { indentFirst: 0 } } }
+  - { command: style.set, params: { style: First Paragraph, paragraph: { indentFirstLine: 0 } } }
   - { command: paragraph.style, params: { style: Section Tag } }
   - { command: text.insert, params: { text: "Waterways · Long read" } }
   - { command: text.newParagraph }

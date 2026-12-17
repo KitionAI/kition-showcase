@@ -11,7 +11,7 @@ A name and role lower third with an accent bar slides in over documentary footag
 
 | | |
 |---|---|
-| Document | [interview-lower-third.kfilm](interview-lower-third.kfilm) (23 KB) |
+| Document | [interview-lower-third.kfilm](interview-lower-third.kfilm) (24 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 2 video clips; 4 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.effects.keyframes` |
 | Built by | `kition-film`: 19 commands in 118 ms |
@@ -55,8 +55,7 @@ keyframes so it follows half a second later. It fades out again at the end of th
   params:
     item: 9
     track: V1
-    time:
-      seconds: 0
+    time: 0
     audio: false
   as: footage
 - command: graphics.newRectangle
@@ -66,8 +65,7 @@ keyframes so it follows half a second later. It fades out again at the end of th
       y: 534
       width: 520
       height: 112
-    duration:
-      seconds: 6
+    duration: 1524096000000
     track: 1
     time: 0
   as: plate
@@ -136,8 +134,7 @@ keyframes so it follows half a second later. It fades out again at the end of th
     value:
       - 520
       - 360
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $plate.clip
@@ -146,56 +143,49 @@ keyframes so it follows half a second later. It fades out again at the end of th
     value:
       - 640
       - 360
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0
+    time: 0
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: 6
     param: opacity
     value: 0
-    time:
-      seconds: 0.5
+    time: 127008000000
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: 6
     param: opacity
     value: 1
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 5.5
+    time: 1397088000000
 - command: effect.setParam
   params:
     clip: $plate.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 6
+    time: 1524096000000
 - command: graphics.list
   params:
     clip: $plate.clip

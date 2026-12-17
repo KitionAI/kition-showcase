@@ -14,9 +14,9 @@ description: |
 document: { name: portrait-recipe-feed.kfilm, width: 1080, height: 1350 }
 steps:
   - { command: sequence.settings, params: { name: Miso Soup 4x5, width: 1080, height: 1350, fps: 30 } }
-  - { command: item.newColorMatte, params: { color: { rgb: "#f6efe3" }, duration: { seconds: 8 } }, as: matte }
-  - { command: timeline.place, params: { item: $matte.item, track: V1, time: { seconds: 0 } } }
-  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 460 }, duration: { seconds: 8 }, track: 1, time: 0 }, as: recipe }
+  - { command: item.newColorMatte, params: { color: { rgb: "#f6efe3" }, duration: 2032128000000 }, as: matte }
+  - { command: timeline.place, params: { item: $matte.item, track: V1, time: 0 } }
+  - { command: graphics.newRectangle, params: { frame: { x: 0, y: 0, width: 1080, height: 460 }, duration: 2032128000000, track: 1, time: 0 }, as: recipe }
   - { command: graphics.set, params: { clip: $recipe.clip, layer: 0, props: { name: Header, fillColor: { rgb: "#2f4a3a" } } } }
   - { command: graphics.newText, params: { clip: $recipe.clip, text: WEEKNIGHT KITCHEN  ·  NO. 18, position: [90, 150], fontSize: 26, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $recipe.clip, layer: 1, props: { name: Series, tracking: 220, fillColor: { rgb: "#f2c46d" } } } }
@@ -33,8 +33,8 @@ steps:
   - { command: graphics.set, params: { clip: $recipe.clip, layer: 4, props: { name: Track, fillColor: { rgb: "#e1d6c4" }, cornerRadius: 6 } } }
   - { command: graphics.newRectangle, params: { clip: $recipe.clip, frame: { x: -360, y: 1194, width: 900, height: 12 } } }
   - { command: graphics.set, params: { clip: $recipe.clip, layer: 5, props: { name: Progress, fillColor: { rgb: "#d9623b" }, cornerRadius: 6, origin: [-450, 0], uniformScale: false } } }
-  - { command: effect.setParam, params: { clip: $recipe.clip, effect: 8, param: scaleWidth, value: 0, time: { seconds: 0 } } }
-  - { command: effect.setParam, params: { clip: $recipe.clip, effect: 8, param: scaleWidth, value: 1, time: { seconds: 8 } } }
+  - { command: effect.setParam, params: { clip: $recipe.clip, effect: 8, param: scaleWidth, value: 0, time: 0 } }
+  - { command: effect.setParam, params: { clip: $recipe.clip, effect: 8, param: scaleWidth, value: 1, time: 2032128000000 } }
   - { command: graphics.newText, params: { clip: $recipe.clip, text: SERVES 2   ·   10 MIN   ·   VEGAN, position: [90, 1270], fontSize: 26, fontStyle: Bold } }
   - { command: graphics.set, params: { clip: $recipe.clip, layer: 6, props: { name: Facts, tracking: 160, fillColor: { rgb: "#7b6f5f" } } } }
   - { command: graphics.list, params: { clip: $recipe.clip }, as: list }

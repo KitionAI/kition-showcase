@@ -12,8 +12,8 @@
   "commands": 1944,
   "document": {
     "name": "flux-recorder.kscene",
-    "bytes": 57288,
-    "sha256": "29c5b6b9f43167f26768493fb087587c37aecaf9a700b9b9a639be558c7658b7"
+    "bytes": 57658,
+    "sha256": "0dbdcb08585135f2c3171a0b795c07a4558937792fc4c7a6ced701773a03fdf5"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,7 +21,7 @@
       640,
       360
     ],
-    "sha256": "2c13feb8f118354a19fb4e2f81dff2da9847270cd1b309ab4948f0eedf933052"
+    "sha256": "b9060ac07b05ba75c355fc3dfedefe0a955deb21226dee0b519273dd7f9c5abe"
   },
   "preview": null,
   "diagnostics": [
@@ -83,5 +83,5 @@
       }
     }
   ],
-  "built_ms": 41550
+  "built_ms": 27836
 }

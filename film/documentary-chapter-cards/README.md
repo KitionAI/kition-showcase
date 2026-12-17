@@ -11,7 +11,7 @@ Three chapters of a travel documentary, each opening with a numbered chapter car
 
 | | |
 |---|---|
-| Document | [documentary-chapter-cards.kfilm](documentary-chapter-cards.kfilm) (44 KB) |
+| Document | [documentary-chapter-cards.kfilm](documentary-chapter-cards.kfilm) (46 KB) |
 | Contents | 1280 × 720 @ 24 fps; 12.0 s; 6 video clips; 12 effects; 3 animated effects |
 | Features | `film.graphics.titles`, `film.graphics.text-basics`, `film.timeline.basics` |
 | Built by | `kition-film`: 41 commands in 938 ms |
@@ -58,8 +58,7 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 5
     track: V1
-    time:
-      seconds: 0
+    time: 0
     duration: 1016064000000
     audio: false
   as: shot1
@@ -67,8 +66,7 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 9
     track: V1
-    time:
-      seconds: 4
+    time: 1016064000000
     duration: 1016064000000
     audio: false
   as: shot2
@@ -76,8 +74,7 @@ fades out before the next one, so the cuts stay clean.
   params:
     item: 7
     track: V1
-    time:
-      seconds: 8
+    time: 2032128000000
     duration: 1016064000000
     audio: false
   as: shot3
@@ -89,8 +86,7 @@ fades out before the next one, so the cuts stay clean.
       - 470
     fontSize: 220
     fontStyle: Bold
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 0
   as: card1
@@ -169,32 +165,28 @@ fades out before the next one, so the cuts stay clean.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 0.3
+    time: 76204800000
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 1
+    time: 254016000000
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 3.2
+    time: 812851200000
 - command: effect.setParam
   params:
     clip: $card1.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 3.8
+    time: 965260800000
 - command: graphics.newText
   params:
     text: "02"
@@ -203,8 +195,7 @@ fades out before the next one, so the cuts stay clean.
       - 470
     fontSize: 220
     fontStyle: Bold
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 1016064000000
   as: card2
@@ -283,32 +274,28 @@ fades out before the next one, so the cuts stay clean.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 4.3
+    time: 1092268800000
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 5
+    time: 1270080000000
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 7.2
+    time: 1828915200000
 - command: effect.setParam
   params:
     clip: $card2.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 7.8
+    time: 1981324800000
 - command: graphics.newText
   params:
     text: "03"
@@ -317,8 +304,7 @@ fades out before the next one, so the cuts stay clean.
       - 470
     fontSize: 220
     fontStyle: Bold
-    duration:
-      seconds: 4
+    duration: 1016064000000
     track: 1
     time: 2032128000000
   as: card3
@@ -397,32 +383,28 @@ fades out before the next one, so the cuts stay clean.
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 8.3
+    time: 2108332800000
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 9
+    time: 2286144000000
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
     value: 1
-    time:
-      seconds: 11.2
+    time: 2844979200000
 - command: effect.setParam
   params:
     clip: $card3.clip
     effect: opacity
     param: opacity
     value: 0
-    time:
-      seconds: 11.8
+    time: 2997388800000
 - command: graphics.list
   params:
     clip: $card2.clip

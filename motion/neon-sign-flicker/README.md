@@ -11,7 +11,7 @@ A late-night café sign buzzes to life, its tubes flickering before they hold a 
 
 | | |
 |---|---|
-| Document | [neon-sign-flicker.kmotion](neon-sign-flicker.kmotion) (22 KB) |
+| Document | [neon-sign-flicker.kmotion](neon-sign-flicker.kmotion) (23 KB) |
 | Contents | 6 s at 30 fps; 4 layers; 2 animated layers |
 | Features | `motion.layer.basics`, `motion.layer.styles`, `motion.effect.apply`, `motion.keys.properties` |
 | Built by | `kition-motion`: 16 commands in 945 ms |
@@ -42,8 +42,7 @@ is an expression on each layer's Opacity: it stutters for the first second and a
 - command: comp.settings
   params:
     name: Night Owl Sign
-    duration:
-      seconds: 6
+    duration: 1524096000000
     frameRate: 30
     background:
       rgb: "#07050c"
@@ -178,8 +177,7 @@ is an expression on each layer's Opacity: it stutters for the first second and a
   params:
     layer: $sub.layer
     preset: trackingIn
-    start:
-      seconds: 1.2
+    start: 304819200000
   as: tracking
 - command: prop.addKey
   params:
@@ -189,8 +187,7 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - 0.96
       - 0.96
       - 1
-    time:
-      seconds: 0
+    time: 0
 - command: prop.addKey
   params:
     layer: $title.layer
@@ -199,8 +196,7 @@ is an expression on each layer's Opacity: it stutters for the first second and a
       - 1
       - 1
       - 1
-    time:
-      seconds: 6
+    time: 1524096000000
 ```
 
 </details>
