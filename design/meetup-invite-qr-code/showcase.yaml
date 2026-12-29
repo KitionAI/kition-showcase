@@ -7,8 +7,8 @@ tags: [invitation, event, auto-layout, qr-code]
 features: [design.layout, design.text, design.layers]
 description: |
   Each talk is a row in a column. The rows are frames that hug their words, so another talk or a
-  longer title moves what is below it and nothing overlaps. The QR code is a layer of the design,
-  made from the address it leads to.
+  longer title moves the rows below it and the program never overlaps itself. The QR code is a
+  layer of the design, made from the address it leads to.
 document: { name: meetup-invite-qr-code.kdesign, width: 1080, height: 1350 }
 steps:
   - { command: page.set, params: { id: "page:page", fill: { color: { rgb: "#EDE7FF" } } } }

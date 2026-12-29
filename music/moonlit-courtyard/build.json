@@ -12,8 +12,8 @@
   "commands": 28,
   "document": {
     "name": "moonlit-courtyard.kmusic",
-    "bytes": 5971,
-    "sha256": "8845890fd54c208810012dd62c7c0d0a4c0dea7dab0c9a7366d51fdf15207cf2"
+    "bytes": 5891,
+    "sha256": "6f7d34fc1f37a487dca5e37c1c4178d560d03403344010227d3e5f62f7ed407a"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,15 +21,16 @@
       768,
       336
     ],
-    "sha256": "7cfa810a2145311718b75fbc8214abdfdeff4f2633e65288a2bcba5c0efd41f9"
+    "sha256": "4774cfcc571367f402d1b678acc6072eb9585c1824bce478288cc09a0c9c53e2"
   },
   "preview": null,
   "sound": {
     "file": "sound.mp3",
     "seconds": 46.2,
-    "bytes": 925122,
+    "bytes": 924480,
+    "sha256": "57eb7c3082401fb5715643212136ba00a260c8afeec00aac52541540afc13fb8",
     "loudness": -15
   },
   "diagnostics": [],
-  "built_ms": 5
+  "built_ms": 49
 }

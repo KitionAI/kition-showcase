@@ -12,7 +12,7 @@ A concert poster whose picture is nine tiles of quarter circles, with the names 
 | Document | [jazz-night-poster.kdesign](jazz-night-poster.kdesign) (2 KB) |
 | Contents | 1080 × 1440 px; 1 page; 5 brand colors |
 | Features | `design.layers`, `design.text`, `design.brand` |
-| Built by | `kition-design`: 34 commands in 112 ms |
+| Built by | `kition-design`: 34 commands in 197 ms |
 
 ## About
 
@@ -417,7 +417,7 @@ colors carry the poster, and the words keep to one typeface in three sizes.
   params:
     parent: page:page
     name: Facts
-    text: Friday 14 November, 20:00, Pier 9
+    text: Friday 6 November, 20:00, Pier 9
     fontFamily: Bricolage Grotesque
     fontWeight: 700
     fontSize: 42

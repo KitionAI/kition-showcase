@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "podcast-intro.kmusic",
-    "bytes": 4717,
-    "sha256": "051d5354fa0aea4adddd1eb12251bfbbe04c2e9dca1aa3c93d801743c61d97a0"
+    "bytes": 4736,
+    "sha256": "8cae24fa659d5a7f3c26f0849368a16f270b535cda739205f57c34fc8da6c16e"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,15 +21,16 @@
       768,
       432
     ],
-    "sha256": "980aa82ea280bb56e249516dde394e6ce2f847c83fcacc47b92b9c28bb007bad"
+    "sha256": "85f1d4df01a360786b7e14e303ce40d30ded4892b50ff41af4d0238cc9028e91"
   },
   "preview": null,
   "sound": {
     "file": "sound.mp3",
     "seconds": 14.1,
-    "bytes": 284288,
+    "bytes": 284160,
+    "sha256": "04b359c145a2ed40c81045169005854fdf7054556e5380ad5f790f0962539677",
     "loudness": -15
   },
   "diagnostics": [],
-  "built_ms": 5
+  "built_ms": 8
 }

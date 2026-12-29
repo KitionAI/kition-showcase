@@ -12,13 +12,13 @@ An invitation to an evening of talks: the program is a frame that lays itself ou
 | Document | [meetup-invite-qr-code.kdesign](meetup-invite-qr-code.kdesign) (2 KB) |
 | Contents | 1080 × 1350 px; 1 page |
 | Features | `design.layout`, `design.text`, `design.layers` |
-| Built by | `kition-design`: 23 commands in 112 ms |
+| Built by | `kition-design`: 23 commands in 192 ms |
 
 ## About
 
 Each talk is a row in a column. The rows are frames that hug their words, so another talk or a
-longer title moves what is below it and nothing overlaps. The QR code is a layer of the design,
-made from the address it leads to.
+longer title moves the rows below it and the program never overlaps itself. The QR code is a
+layer of the design, made from the address it leads to.
 
 ## Checks
 

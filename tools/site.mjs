@@ -199,7 +199,7 @@ function relatedOf(s, own) {
 async function main() {
   // The header's GitHub badge: the star count at build time (tools/site/github.mjs).
   const stars = await githubStarsAtBuild();
-  const loaded = loadSamples().filter((sample) => sample.build);
+  const loaded = loadSamples().filter((sample) => sample.build && !KITS[sample.kit].retired);
   fs.rmSync(OUT, { recursive: true, force: true });
 
   const kits = Object.entries(KITS)

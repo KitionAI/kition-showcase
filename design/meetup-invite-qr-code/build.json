@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "meetup-invite-qr-code.kdesign",
-    "bytes": 2088,
-    "sha256": "e041c8cf2630da5da50caf4ff93435c2a773dba67ef15241c5c3d3c3f189c020"
+    "bytes": 2090,
+    "sha256": "0a829d8d54c6d595a30ed3331c5803c462681a093355d6ff918ab64dfa1f5707"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 112
+  "built_ms": 192
 }

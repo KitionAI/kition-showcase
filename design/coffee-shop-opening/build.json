@@ -12,8 +12,8 @@
   "commands": 17,
   "document": {
     "name": "coffee-shop-opening.kdesign",
-    "bytes": 1888,
-    "sha256": "a9bcf70560e8e06dc59626e4f52020f2cd5c535d92ad9c7304d0a1710cb2805d"
+    "bytes": 1879,
+    "sha256": "8b29f282e4d39cf5dd92da3924929bfe82860056d7b925164ada4a1388061054"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 109
+  "built_ms": 206
 }

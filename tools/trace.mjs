@@ -33,7 +33,7 @@ import os from "node:os";
 import path from "node:path";
 import { PNG } from "pngjs";
 
-import { buildRunner, git, prelude, run, runner } from "./build.mjs";
+import { buildEnv, buildRunner, git, prelude, run, runner } from "./build.mjs";
 import { FONTS, KITION_ROOT, KITS, ROOT } from "./kits.mjs";
 import { loadSamples } from "./samples.mjs";
 import { pickHero } from "./site/lib.mjs";
@@ -107,7 +107,6 @@ function makeRenderer(sample, work) {
   const kit = KITS[sample.kit];
   const thumbnail = sample.thumbnail ?? {};
   const seek = thumbnail.at === undefined || !kit.seek ? [] : [{ command: kit.seek, params: { [kit.seekParam ?? "seconds"]: kit.seekValue ? kit.seekValue(thumbnail.at) : thumbnail.at } }];
-  const epoch = String(Math.floor(Date.parse(`${sample.since}T00:00:00Z`) / 1000));
   const before = prelude(sample);
   const pending = [];
   const render = (upto, options = {}) => {
@@ -137,7 +136,7 @@ function makeRenderer(sample, work) {
     };
     const requestFile = path.join(work, `request-${upto}.json`);
     fs.writeFileSync(requestFile, JSON.stringify(request));
-    const report = await run(runner(sample.kit), requestFile, { SOURCE_DATE_EPOCH: epoch, KITION_REPRODUCIBLE_IDS: epoch, ...kit.env });
+    const report = await run(runner(sample.kit), requestFile, buildEnv(sample));
     if (report.error) throw new Error(`render after ${upto} steps: ${report.error}`);
     fs.rmSync(request.save, { force: true });
     if (areas) {

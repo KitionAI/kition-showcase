@@ -14,7 +14,7 @@ export default {
       lead: 'Finish one page, then make the others from it.',
       items: [
         'Pages of any size, with presets for posts, stories, covers, link pictures, print and screens',
-        'Another size: choose as many as you need, and each is made from the page you are on',
+        'Another size: choose as many as you need, and each is made from the first page',
         'Words and colors follow the first page until you change them on another',
         'A size with less room can leave layers out',
         'Every page in one file, in the order you want',
@@ -57,14 +57,14 @@ export default {
       lead: 'Bring in what you have, and write what the place needs.',
       items: [
         'Open an .svg and save it as the same .svg: only what you changed is written anew',
-        'Import SVG as layers you can change; PDF, AI, PNG, JPG, WebP and GIF come in as pictures',
+        'Import SVG as layers you can change, up to 5,000 of them; PDF, AI, PNG, JPG, WebP and GIF come in as pictures',
         'Export PNG, JPEG, SVG or PDF, one page or all of them',
         'The editor, the agent’s preview and the exported file are drawn by one engine with the same fonts',
       ],
     },
   ],
   formats: [
-    { ext: 'kdesign', open: true, save: true, note: 'The native format: pages, layers, pictures, brand colors and text styles in one file.' },
+    { ext: 'kdesign', open: true, save: true, note: 'The native format: pages, layers, brand colors and text styles. The workspace keeps the pictures; File › Send a Copy… puts them with the design in one file for someone else.' },
     { ext: 'svg', open: true, save: true, note: 'Opens as one page and saves over itself, with only the elements you changed written anew. A design with more pages is a .kdesign file. Also exported, and imported into a design as layers.' },
     { ext: 'png', open: false, save: true, imports: true, note: 'Exports a page as a picture. Can be placed in a design.' },
     { ext: 'jpg', open: false, save: true, imports: true, note: 'Exports a page as a picture. Can be placed in a design.' },
@@ -120,11 +120,11 @@ export default {
     },
     {
       q: 'Can it open my SVG files?',
-      a: 'Yes. An .svg opens as one page and saves as the same .svg; only the elements you changed are written anew. What has a mask, a filter or a pattern is shown as a picture of itself when it is imported into a design.',
+      a: 'Yes. An .svg opens as one page and saves as the same .svg; only the elements you changed are written anew. When it is imported into a design, what has a mask, a filter or a pattern becomes a picture of itself, some words become shapes, and a picture the .svg only links to is left out. A drawing of more than 5,000 layers comes in as one picture.',
     },
     {
       q: 'Which sizes can I make?',
-      a: 'Any. There are presets such as 1080 × 1440 for a portrait post or poster, 1080 × 1080 for a square post, 1080 × 1920 for a story and 1200 × 630 for the picture of a link.',
+      a: 'Any. There are presets such as 1080 × 1440 for a portrait post, 1240 × 1754 for a poster, 1080 × 1080 for a square post, 1080 × 1920 for a story and 1200 × 630 for the picture of a link.',
     },
     {
       q: 'How much does it cost?',

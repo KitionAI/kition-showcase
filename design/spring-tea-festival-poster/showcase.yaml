@@ -9,7 +9,7 @@ featured: true
 description: |
   The large character is a text like any other, in the brush face the kit brings, so it can be
   changed and stays sharp at any size. The hills are four paths, each lighter the further away it
-  is, and the red seal is a square with two characters in it.
+  is, and the red seal is a frame that hugs the two characters in it.
 document: { name: spring-tea-festival-poster.kdesign, width: 1080, height: 1440 }
 steps:
   - { command: page.set, params: { id: "page:page", fill: { gradient: { angle: 90, stops: [{ position: 0, color: { rgb: "#F7F3E3" } }, { position: 0.55, color: { rgb: "#E3EBCF" } }, { position: 1, color: { rgb: "#BFD3A6" } }] } } } }

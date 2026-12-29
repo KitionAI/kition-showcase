@@ -12,8 +12,8 @@
   "commands": 23,
   "document": {
     "name": "quiet-morning-waltz.kmusic",
-    "bytes": 6185,
-    "sha256": "444bbe57add772f801cb340f5e61eb8af3ab2b0065a35b22ef29bdd1f77d7f67"
+    "bytes": 6119,
+    "sha256": "6541d52dd329cc59f2f15ddae3d418e0d20e5a0d9053cc43083293b18c8060b6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,15 +21,16 @@
       768,
       336
     ],
-    "sha256": "7a96140974c2d464747e4d49fdd60bb131a9963d172cf42bc8e1c5edf6799028"
+    "sha256": "4fc5d266cf968cc190f9a354ef07fba1768d85dc92be6a3819830c3b85c31d86"
   },
   "preview": null,
   "sound": {
     "file": "sound.mp3",
     "seconds": 33.4,
-    "bytes": 668288,
+    "bytes": 668640,
+    "sha256": "fe2734ae2e15c9507d0ebd4337c7521ee1f1797a758e1c87ce4cfc0af511f922",
     "loudness": -15
   },
   "diagnostics": [],
-  "built_ms": 5
+  "built_ms": 9
 }

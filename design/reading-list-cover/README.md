@@ -12,7 +12,7 @@ The picture of an article about books: a shelf of ten spines, with the title in 
 | Document | [reading-list-cover.kdesign](reading-list-cover.kdesign) (2 KB) |
 | Contents | 1200 × 630 px; 1 page |
 | Features | `design.layers`, `design.text` |
-| Built by | `kition-design`: 36 commands in 114 ms |
+| Built by | `kition-design`: 36 commands in 187 ms |
 
 ## About
 

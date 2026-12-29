@@ -13,7 +13,7 @@ A piano waltz in D for a calm opening scene, joined by a string section for its 
 | Contents | 0:31; 16 bars; 3 tracks; 3 patterns |
 | Sound | [sound.mp3](sound.mp3) (653 KB), 33.4 s at -15 LUFS, rendered by Kition Music |
 | Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound` |
-| Built by | `kition-music`: 23 commands in 5 ms |
+| Built by | `kition-music`: 23 commands in 9 ms |
 
 ## About
 

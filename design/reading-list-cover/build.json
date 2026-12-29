@@ -12,8 +12,8 @@
   "commands": 36,
   "document": {
     "name": "reading-list-cover.kdesign",
-    "bytes": 2380,
-    "sha256": "6719852d213d0b6bf3a3ef118c7c1ba95adb5b528285d3495522738f4f5a694b"
+    "bytes": 2394,
+    "sha256": "d4c84a292547a7809bdc3cc07c76db733fb0854b5bce3d9647687a37f292dc5b"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 114
+  "built_ms": 187
 }

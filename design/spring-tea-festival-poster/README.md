@@ -12,13 +12,13 @@ A Chinese poster for the spring tea harvest: one brushed character over four ran
 | Document | [spring-tea-festival-poster.kdesign](spring-tea-festival-poster.kdesign) (2 KB) |
 | Contents | 1080 × 1440 px; 1 page |
 | Features | `design.text`, `design.layers` |
-| Built by | `kition-design`: 16 commands in 110 ms |
+| Built by | `kition-design`: 16 commands in 220 ms |
 
 ## About
 
 The large character is a text like any other, in the brush face the kit brings, so it can be
 changed and stays sharp at any size. The hills are four paths, each lighter the further away it
-is, and the red seal is a square with two characters in it.
+is, and the red seal is a frame that hugs the two characters in it.
 
 ## Checks
 

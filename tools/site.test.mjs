@@ -383,6 +383,8 @@ test("sampleFiles: thumbnail, preview when animated, showcase.yaml always, the d
   assert.deepEqual(sampleFiles(still, { documents: false }), ["thumb.png", "showcase.yaml"]);
   const animated = { preview: { from: 0, to: 3 }, build: { document: { name: "a.kfilm" } } };
   assert.deepEqual(sampleFiles(animated), ["thumb.png", "preview.webp", "showcase.yaml", "a.kfilm"]);
+  const song = { build: { document: { name: "a.kmusic" }, sound: { file: "sound.mp3" } } };
+  assert.deepEqual(sampleFiles(song), ["thumb.png", "sound.mp3", "showcase.yaml", "a.kmusic"]);
 });
 
 test("sampleFiles: a real sample's showcase.yaml is copied byte for byte", () => {

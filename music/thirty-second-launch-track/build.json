@@ -12,8 +12,8 @@
   "commands": 41,
   "document": {
     "name": "thirty-second-launch-track.kmusic",
-    "bytes": 8705,
-    "sha256": "0cbc6800a147787d2dfe76cfc7fdceaae3fabefeb3bffa78f46362a94e37b9f2"
+    "bytes": 8802,
+    "sha256": "19f003f3375ed86826008609e1123dd95c220543626a058d55cfac3738d1a57d"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,13 +21,14 @@
       1056,
       528
     ],
-    "sha256": "29710cca082cb034bc82f0a3d82ebbdb009d9473d34a68438807f887d4aab00d"
+    "sha256": "0f3f2253a16b27ca96add6526ab15d335bff9b87dd2fde5636fe77867023b2a4"
   },
   "preview": null,
   "sound": {
     "file": "sound.mp3",
     "seconds": 31.7,
-    "bytes": 635236,
+    "bytes": 636000,
+    "sha256": "1e6b6c222797166f82e63bb901303f172a12279791ced28bcac817e1459c17d7",
     "loudness": -15
   },
   "diagnostics": [],

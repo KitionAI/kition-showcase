@@ -6,7 +6,7 @@ export default {
   verb: 'Compose.',
   commands: 49,
   pitch:
-    'Write songs and backing tracks as notes you can still change: sections, tracks, patterns and clips, played by instruments that come with the kit. Tell a song how long the video is and it repeats or drops whole phrases to end on time. Your AI writes in the same file: chords, a bass line, a beat, and where each plays.',
+    'Write songs and backing tracks as notes you can still change: sections, tracks, patterns and clips, played by instruments that come with the kit. Tell a song how long the video is and it repeats or drops whole phrases to get there. Your AI writes in the same file: chords, a bass line, a beat, and where each plays.',
   forWho: 'People who need music for a video, a game or a podcast, and anyone who sketches songs.',
   features: [
     {
@@ -61,14 +61,14 @@ export default {
     },
   ],
   formats: [
-    { ext: 'kmusic', open: true, save: true, note: 'The native format: tempo, sections, tracks, patterns, clips and recordings in one file.' },
+    { ext: 'kmusic', open: true, save: true, note: 'The native format: tempo, sections, tracks, patterns and clips. The workspace keeps the recordings; File › Send a Copy… puts them with the song in one file for someone else.' },
     { ext: 'wav', open: false, save: true, imports: true, note: 'Exports the song as it sounds, or a file for each track or submix. WAV files can be placed on a track.' },
     { ext: 'mid', open: false, save: true, imports: true, note: 'Exports the notes, with each track’s volume and pan; effects and automation are not in it. MIDI files are imported with tempos, time signatures, key and markers.' },
   ],
   prompts: [
     {
       ask: 'Write a calm 30-second track with piano, soft strings and a light beat.',
-      does: 'Adds the tracks with `track.add`, writes the chords, the line and the beat as patterns with `pattern.add`, places them with `clip.add` and sets the length with `song.fit`.',
+      does: 'Adds the tracks with `track.add`, writes the chords, the line and the beat as patterns with `pattern.add`, places them with `clip.add`, names the sections with `section.add` and sets the length with `song.fit`.',
     },
     {
       ask: 'The video is 42 seconds now. Make the music fit.',
@@ -83,8 +83,8 @@ export default {
       does: 'Measures loudness, peaks and balance with `song.measure` and changes the levels with `track.set` when they are off.',
     },
     {
-      ask: 'Give me every instrument as its own file.',
-      does: 'Exports the song with `music_export` as WAV files, one for each track or submix.',
+      ask: 'Give me the tracks as separate files.',
+      does: 'Exports the song with `music_export` as WAV files, one for each track or submix that plays into the master: tracks in one submix come as one file.',
     },
   ],
   agentChecks: [

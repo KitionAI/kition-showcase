@@ -12,7 +12,7 @@ A square cover for a radio podcast: a mast on the horizon, its signal as rings, 
 | Document | [podcast-cover.kdesign](podcast-cover.kdesign) (2 KB) |
 | Contents | 1400 × 1400 px; 1 page |
 | Features | `design.layers`, `design.text`, `design.picture` |
-| Built by | `kition-design`: 16 commands in 109 ms |
+| Built by | `kition-design`: 16 commands in 166 ms |
 
 ## About
 

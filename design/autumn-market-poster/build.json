@@ -12,8 +12,8 @@
   "commands": 37,
   "document": {
     "name": "autumn-market-poster.kdesign",
-    "bytes": 4962,
-    "sha256": "81671ad1b198844587827005c781c30c2de476e7cdaf1d83db71178c06089ac6"
+    "bytes": 4932,
+    "sha256": "8a93265e29b8cd1e9507528b88365bc0c025fde5bdf772979b8e697e249203d0"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 125
+  "built_ms": 265
 }

@@ -3,7 +3,7 @@
 
 [Music](../README.md) › [Video Tracks](../README.md#video-tracks) · `video` `upbeat` `song-fit` `guitar`
 
-An upbeat backing track for a product video, made exactly thirty seconds long with song.fit.
+An upbeat backing track for a product video, arranged to thirty seconds with song.fit; the last hit rings out after them.
 
 ![Thirty-Second Launch Track](thumb.png)
 
@@ -11,7 +11,7 @@ An upbeat backing track for a product video, made exactly thirty seconds long wi
 |---|---|
 | Document | [thirty-second-launch-track.kmusic](thirty-second-launch-track.kmusic) (9 KB) |
 | Contents | 0:30; 16 bars; 5 tracks; 9 patterns |
-| Sound | [sound.mp3](sound.mp3) (620 KB), 31.7 s at -15 LUFS, rendered by Kition Music |
+| Sound | [sound.mp3](sound.mp3) (621 KB), 31.7 s at -15 LUFS, rendered by Kition Music |
 | Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound`, `music.fit` |
 | Built by | `kition-music`: 41 commands in 6 ms |
 
@@ -19,8 +19,8 @@ An upbeat backing track for a product video, made exactly thirty seconds long wi
 
 D, A, B minor and G at 124 beats a minute, built up track by track: guitar and tambourine, then
 the kit and the bass, then piano chords and a plucked hook. The song came out a second long, so
-song.fit brings it to thirty seconds with a small change of the tempo, and the last hit lands
-there.
+song.fit brings its last bar to end at thirty seconds with a small change of the tempo. The
+sound file runs on for the two seconds the last hit takes to ring out.
 
 ## Checks
 

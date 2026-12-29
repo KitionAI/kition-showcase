@@ -7,8 +7,9 @@
 //   node tools/build.mjs                 build every sample, then the galleries
 //   node tools/build.mjs photo/poster    build the samples whose id starts with these
 //   node tools/build.mjs --check         build into a temporary folder and compare with what is
-//                                        committed: thumbnails within the `render` tolerance and
-//                                        every `expected` check; nothing in the repository changes
+//                                        committed: thumbnails within the `render` tolerance, every
+//                                        `expected` check, and a song's length and loudness; nothing
+//                                        in the repository changes
 //   --no-cargo                           use the kits' examples as built
 //   --jobs N                             samples built at once (default 4)
 
@@ -92,6 +93,14 @@ export function prelude(sample) {
   return sample.prelude ? KITS[sample.kit].preludes?.[sample.prelude] ?? [] : [];
 }
 
+// What a runner's environment fixes for a sample, so its document's bytes are the same on every
+// build: the saved times come from the sample's date, and the document's ids from a seed of its own
+// (its id and date), so no two samples are the same document.
+export function buildEnv(sample) {
+  const seed = crypto.createHash("sha256").update(`${sample.kit}/${sample.slug} ${sample.since}`).digest("hex").slice(0, 15);
+  return { SOURCE_DATE_EPOCH: String(Math.floor(Date.parse(`${sample.since}T00:00:00Z`) / 1000)), KITION_REPRODUCIBLE_IDS: BigInt(`0x${seed}`).toString(), ...KITS[sample.kit].env };
+}
+
 function request(sample, out, work) {
   const kit = KITS[sample.kit];
   const thumbnail = sample.thumbnail ?? {};
@@ -116,20 +125,51 @@ function encodePreview(sample, work, out) {
   execFileSync("img2webp", ["-loop", "0", "-lossy", "-q", String(sample.preview.quality ?? 70), "-d", String(delay), ...frames, "-o", path.join(out, "preview.webp")], { stdio: "ignore" });
 }
 
-// The song as the engine rendered it, as an MP3 without tags.
+// The song as the engine rendered it, as an MP3 without tags: no title, no chapters, no encoder's
+// name. It is made in the work folder first, so a failed encoding leaves the sample's file as it was.
 function encodeSound(work, out) {
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(work, "sound.wav"), "-map_metadata", "-1", "-codec:a", "libmp3lame", "-b:a", "160k", path.join(out, "sound.mp3")], { stdio: "ignore" });
+  const file = path.join(work, "sound.mp3");
+  const plain = ["-map_metadata", "-1", "-map_chapters", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", "-id3v2_version", "0", "-write_id3v1", "0"];
+  try {
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(work, "sound.wav"), "-map", "0:a", ...plain, "-codec:a", "libmp3lame", "-b:a", "160k", file], { stdio: ["ignore", "ignore", "pipe"] });
+  } catch (error) {
+    throw new Error(`sound: ffmpeg: ${error.code === "ENOENT" ? "not installed" : String(error.stderr).trim() || error.message}`);
+  }
+  fs.copyFileSync(file, path.join(out, "sound.mp3"));
 }
 
-async function buildSample(sample, { check, kitInfo }) {
+// How a rebuilt song differs from the committed one. The bytes of an MP3 depend on the encoder's
+// version, so the rebuilt sound is compared by its length and loudness, and the committed file
+// with the hash its build recorded.
+export function soundProblems(before, now, file) {
+  if (!now) return before ? ["build.json has a sound, the build makes none"] : [];
+  if (!before) return ["build.json has no sound: build the sample again"];
+  if (!fs.existsSync(file)) return [`${before.file} is missing`];
+  const problems = [];
+  if (sha256(file) !== before.sha256) problems.push(`${before.file} is not the file its build made`);
+  if (Math.abs(before.seconds - now.seconds) > 0.1) problems.push(`sound: ${before.seconds} s → ${now.seconds} s`);
+  if (Math.abs(before.loudness - now.loudness) > 0.2) problems.push(`sound: ${before.loudness} LUFS → ${now.loudness} LUFS`);
+  return problems;
+}
+
+// One sample that fails does not stop the others: what went wrong is its problem in the report.
+async function buildSample(sample, options) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), `showcase-${sample.slug}-`));
+  try {
+    return await buildIn(work, sample, options);
+  } catch (error) {
+    return { sample, problems: [error.message] };
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+}
+
+async function buildIn(work, sample, { check, kitInfo }) {
   const out = check ? path.join(work, "out") : sample.dir;
   fs.mkdirSync(out, { recursive: true });
   const requestFile = path.join(work, "request.json");
   fs.writeFileSync(requestFile, JSON.stringify(request(sample, out, work), null, 2));
-  // Saved times come from the sample's date, so a document's bytes are the same on every build.
-  const epoch = String(Math.floor(Date.parse(`${sample.since}T00:00:00Z`) / 1000));
-  const report = await run(runner(sample.kit), requestFile, { SOURCE_DATE_EPOCH: epoch, KITION_REPRODUCIBLE_IDS: epoch, ...KITS[sample.kit].env });
+  const report = await run(runner(sample.kit), requestFile, buildEnv(sample));
   if (report.error) return { sample, problems: [`build: ${report.error}`] };
 
   const inspect = JSON.parse(fs.readFileSync(path.join(work, "inspect.json"), "utf8"));
@@ -147,7 +187,7 @@ async function buildSample(sample, { check, kitInfo }) {
     document: { name: sample.document.name, bytes: fs.statSync(documentFile).size, sha256: sha256(documentFile) },
     thumbnail: { file: "thumb.png", size: report.renders[0].size, sha256: sha256(path.join(out, "thumb.png")) },
     preview: sample.preview ? { file: "preview.webp", frames: report.frames, bytes: fs.statSync(path.join(out, "preview.webp")).size } : null,
-    ...(KITS[sample.kit].sound ? { sound: { file: "sound.mp3", seconds: Math.round((report.sound.measured.duration / 254016000000) * 10) / 10, bytes: fs.statSync(path.join(out, "sound.mp3")).size, loudness: report.sound.measured.loudness } } : {}),
+    ...(KITS[sample.kit].sound ? { sound: { file: "sound.mp3", seconds: Math.round((report.sound.measured.duration / 254016000000) * 10) / 10, bytes: fs.statSync(path.join(out, "sound.mp3")).size, sha256: sha256(path.join(out, "sound.mp3")), loudness: report.sound.measured.loudness } } : {}),
     diagnostics: report.diagnostics,
     built_ms: report.built_ms,
   };
@@ -160,12 +200,12 @@ async function buildSample(sample, { check, kitInfo }) {
       if (!compared.ok) problems.push(`thumbnail differs: ${compared.problems.join(", ")}`);
       const before = JSON.parse(fs.readFileSync(committed, "utf8"));
       if (before.stats !== build.stats) problems.push(`stats changed: "${before.stats}" → "${build.stats}"`);
+      problems.push(...soundProblems(before.sound, build.sound, path.join(sample.dir, "sound.mp3")));
     }
   } else {
     fs.writeFileSync(path.join(sample.dir, "build.json"), `${JSON.stringify(build, null, 2)}\n`);
     fs.writeFileSync(path.join(sample.dir, "README.md"), renderSampleReadme(sample, build));
   }
-  fs.rmSync(work, { recursive: true, force: true });
   return { sample, build, problems };
 }
 

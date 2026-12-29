@@ -13,13 +13,13 @@ A slow pentatonic piece for zither and flute, with a held string chord and room 
 | Contents | 0:45; 12 bars; 3 tracks; 5 patterns |
 | Sound | [sound.mp3](sound.mp3) (903 KB), 46.2 s at -15 LUFS, rendered by Kition Music |
 | Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound` |
-| Built by | `kition-music`: 28 commands in 5 ms |
+| Built by | `kition-music`: 28 commands in 49 ms |
 
 ## About
 
 Five notes, D E F sharp A and B, and nothing outside them. The zither rolls each chord from low
-to high and answers the flute where it takes a breath. The strings hold two notes the whole
-time, and the tempo eases off at the end.
+to high and answers the flute where it takes a breath. The strings come in at the
+third bar and hold two notes to the end, where the tempo eases off.
 
 ## Checks
 

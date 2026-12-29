@@ -12,8 +12,8 @@
   "commands": 33,
   "document": {
     "name": "night-drive-synthwave.kmusic",
-    "bytes": 8249,
-    "sha256": "4024fd2985750ce9fad117f37773b0dfaa332a1c6cab8fc014c9077ca294729f"
+    "bytes": 8250,
+    "sha256": "3a41f05de82b825afcf3651e06d43a1da527f8150045ed7b5f1bfe599c661e85"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -26,10 +26,11 @@
   "preview": null,
   "sound": {
     "file": "sound.mp3",
-    "seconds": 40.4,
-    "bytes": 810402,
+    "seconds": 40.5,
+    "bytes": 811680,
+    "sha256": "e8c01f68b8d59688dbb2e3165be6ab4dc00f06e4c918b625f3c25ae57ce7da4a",
     "loudness": -15
   },
   "diagnostics": [],
-  "built_ms": 5
+  "built_ms": 8
 }

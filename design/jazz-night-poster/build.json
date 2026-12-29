@@ -12,8 +12,8 @@
   "commands": 34,
   "document": {
     "name": "jazz-night-poster.kdesign",
-    "bytes": 2309,
-    "sha256": "d5ad7e3511c440a4f22ae39d9dc9690d126911cfd9ccbd1d60aac9264cca3f2e"
+    "bytes": 2315,
+    "sha256": "ebcc8edea23940e2fab48d014604cada9eb5571bcc682fa75647b4819d8badc2"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -21,9 +21,9 @@
       480,
       640
     ],
-    "sha256": "0ca094457330eee8bb7dd805645e7fecd4005915b511fd420b8051273eebfead"
+    "sha256": "d92d795813cc5660ca972149367bab3351e86590fc8f09cf0c221d3acd88cfff"
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 112
+  "built_ms": 197
 }

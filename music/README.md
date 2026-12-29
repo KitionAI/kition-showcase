@@ -3,7 +3,7 @@
 
 Songs and backing tracks: sections, tracks, instruments, patterns of notes, effects, automation and an exact length. Saved as .kmusic. Every sample is built from `showcase.yaml` by the kit's own commands and drawn by its own engine (`kition-music`).
 
-**6 samples** · 4 categories · 10 features of `kition-music/features.yaml` · [all kits](../README.md)
+**6 samples** · 4 categories · 9 features of `kition-music/features.yaml` · [all kits](../README.md)
 
 [Beats](#beats) (1) · [Electronic](#electronic) (1) · [Film Cues](#film-cues) (2) · [Video Tracks](#video-tracks) (2)
 
@@ -81,7 +81,7 @@ Songs and backing tracks: sections, tracks, instruments, patterns of notes, effe
 <a href="thirty-second-launch-track/"><img src="thirty-second-launch-track/thumb.png" alt="Thirty-Second Launch Track" width="100%"></a><br>
 <sub>Music · ♪ sound</sub><br>
 <b><a href="thirty-second-launch-track/">Thirty-Second Launch Track</a></b><br>
-<sub>An upbeat backing track for a product video, made exactly thirty seconds long with song.fit.</sub><br>
+<sub>An upbeat backing track for a product video, arranged to thirty seconds with song.fit; the last hit rings out after them.</sub><br>
 <sub><i>0:30; 16 bars; 5 tracks; 9 patterns</i></sub><br>
 <code>video</code> <code>upbeat</code> <code>song-fit</code> <code>guitar</code>
 </td>

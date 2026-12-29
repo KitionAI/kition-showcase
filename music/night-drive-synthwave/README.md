@@ -11,9 +11,9 @@ A synthwave loop with a pulsing bass whose filter opens over sixteen bars, wide 
 |---|---|
 | Document | [night-drive-synthwave.kmusic](night-drive-synthwave.kmusic) (8 KB) |
 | Contents | 0:37; 16 bars; 5 tracks; 5 patterns |
-| Sound | [sound.mp3](sound.mp3) (791 KB), 40.4 s at -15 LUFS, rendered by Kition Music |
+| Sound | [sound.mp3](sound.mp3) (793 KB), 40.5 s at -15 LUFS, rendered by Kition Music |
 | Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.automation`, `music.notes`, `music.clips`, `music.sound` |
-| Built by | `kition-music`: 33 commands in 5 ms |
+| Built by | `kition-music`: 33 commands in 8 ms |
 
 ## About
 

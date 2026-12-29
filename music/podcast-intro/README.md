@@ -13,7 +13,7 @@ Fourteen seconds that open a talk show: a walking bass, brushed drums, a three-n
 | Contents | 0:14; 6 bars; 4 tracks; 7 patterns |
 | Sound | [sound.mp3](sound.mp3) (278 KB), 14.1 s at -15 LUFS, rendered by Kition Music |
 | Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound` |
-| Built by | `kition-music`: 33 commands in 5 ms |
+| Built by | `kition-music`: 33 commands in 8 ms |
 
 ## About
 

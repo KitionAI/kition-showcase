@@ -241,6 +241,7 @@ export function sampleFiles(sample, { documents = true } = {}) {
   return [
     "thumb.png",
     ...(sample.preview ? ["preview.webp"] : []),
+    ...(sample.build.sound ? [sample.build.sound.file] : []),
     "showcase.yaml",
     ...(documents ? [sample.build.document.name] : []),
   ];

@@ -12,8 +12,8 @@
   "commands": 16,
   "document": {
     "name": "spring-tea-festival-poster.kdesign",
-    "bytes": 2088,
-    "sha256": "8104c3d7a55a38dd9571d772b9a821dc0116ce269d31f806a50fb2a9fa106e20"
+    "bytes": 2086,
+    "sha256": "b47eedabd86c3a7106d21e304c773d6e343702fd45077b72fb0f64ac668236b6"
   },
   "thumbnail": {
     "file": "thumb.png",
@@ -25,5 +25,5 @@
   },
   "preview": null,
   "diagnostics": [],
-  "built_ms": 110
+  "built_ms": 220
 }

@@ -75,7 +75,10 @@ function kitReadme(kit, samples) {
   ].join("\n");
 }
 
-export function rootReadme(all) {
+export function rootReadme(samples) {
+  // A kit Kition no longer has keeps its folder and its own README; it is not one of the kits here.
+  const all = samples.filter((sample) => !KITS[sample.kit].retired);
+  const retired = Object.keys(KITS).filter((kit) => KITS[kit].retired && samples.some((sample) => sample.kit === kit));
   const built = Object.keys(KITS).filter((kit) => all.some((sample) => sample.kit === kit));
   const kits = [...built].sort(byKitOrder);
   const featured = built.flatMap((kit) => all.filter((sample) => sample.kit === kit && sample.featured)).slice(0, 9);
@@ -103,6 +106,7 @@ export function rootReadme(all) {
     "|---|---|---:|---:|---|",
     ...table,
     "",
+    ...(retired.length ? [`${retired.map((kit) => `[${kit}/](${kit}/)`).join(" and ")} hold the samples of ${retired.map((kit) => KITS[kit].title).join(" and ")}, two earlier kits. [Design](design/) makes what they made.`, ""] : []),
     ...(featured.length ? ["## Featured", "", grid(featured, ROOT), ""] : []),
     "## Build and test",
     "",

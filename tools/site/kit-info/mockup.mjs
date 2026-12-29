@@ -103,8 +103,8 @@ export default {
       save: true,
       note: 'Exports layers as SVG. SVG files can also be imported into a design as editable shapes and text.',
     },
-    { ext: 'png', open: false, save: true, note: 'Exports layers or pages at 1x, 2x, 3x or any scale. PNG and JPG images can be placed in a design.' },
-    { ext: 'jpg', open: false, save: true, note: 'Exports layers or pages as JPEG at any scale.' },
+    { ext: 'png', open: false, save: true, note: 'Exports layers or pages at 1x, 2x, 3x or a scale of your own, up to 33 million pixels: a larger picture is scaled down. PNG and JPG images can be placed in a design.' },
+    { ext: 'jpg', open: false, save: true, note: 'Exports layers or pages as JPEG, at the same sizes as PNG.' },
     { ext: 'pdf', open: false, save: true, note: 'Exports frames as PDF, with optional bleed, crop marks, bleed marks and CMYK color.' },
   ],
   prompts: [

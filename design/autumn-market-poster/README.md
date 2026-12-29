@@ -12,7 +12,7 @@ A market poster with a striped awning, and the same design as a square post and 
 | Document | [autumn-market-poster.kdesign](autumn-market-poster.kdesign) (5 KB) |
 | Contents | 1080 × 1440 px; 3 pages; 6 brand colors; 3 text styles |
 | Features | `design.brand`, `design.text`, `design.layout`, `design.sizes` |
-| Built by | `kition-design`: 37 commands in 125 ms |
+| Built by | `kition-design`: 37 commands in 265 ms |
 
 ## About
 

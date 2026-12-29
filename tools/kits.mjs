@@ -153,7 +153,7 @@ export const KITS = {
     defaultFonts: ["inter/Inter-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     stats: (i) => [plural(i.tables?.length ?? 0, "table"), i.dashboards?.length && plural(i.dashboards.length, "dashboard")].filter(Boolean).join("; "),
     tagline: "Relational tables: typed fields, linked records, views, filters, sorts and grouping. Saved as .ktable." },
-  vector: { repo: "kition-vector", package: "kition-vector-kit", title: "Vector", extensions: [".kvector"],
+  vector: { retired: true, repo: "kition-vector", package: "kition-vector-kit", title: "Vector", extensions: [".kvector"],
     stats: (i) => [plural(i.artboards?.length ?? 1, "artboard"), plural(i.layers?.length ?? 0, "layer"), plural(Array.isArray(i.objects) ? i.objects.length : i.objects ?? 0, "object")].join("; "),
     tagline: "Vector illustration: paths, shapes, gradients, strokes, type and artboards. Saved as .kvector." },
   cad: { repo: "kition-cad", package: "kition-cad-kit", title: "CAD", extensions: [".dxf"],
@@ -164,7 +164,7 @@ export const KITS = {
     // The faces the editor hands the view (kition-note-fonts CHECKOUT_FILES); a sample's fonts: replace them.
     defaultFonts: ["inter/Inter-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     tagline: "Markdown notes, Obsidian-flavoured: headings, lists, tasks, tables, callouts, links and code. Saved as .md." },
-  layout: { repo: "kition-layout", package: "kition-layout-kit", title: "Layout", extensions: [".klayout"],
+  layout: { retired: true, repo: "kition-layout", package: "kition-layout-kit", title: "Layout", extensions: [".klayout"],
     stats: (i) => [plural(i.pageCount ?? 1, "page"), plural(i.stories?.length ?? 0, "story", "stories"), plural(i.paragraphStyles?.length ?? 0, "paragraph style")].join("; "),
     tagline: "Page layout: frames, text flow, master pages, styles, colour swatches and grids. Saved as .klayout." },
   mockup: { repo: "kition-mockup", package: "kition-mockup-kit", title: "Mockup", extensions: [".kmockup"],

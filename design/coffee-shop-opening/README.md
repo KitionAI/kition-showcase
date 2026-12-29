@@ -12,7 +12,7 @@ A square post for the first day of a coffee shop: a cup seen from above, drawn w
 | Document | [coffee-shop-opening.kdesign](coffee-shop-opening.kdesign) (2 KB) |
 | Contents | 1080 × 1080 px; 1 page; 5 brand colors |
 | Features | `design.layers`, `design.text`, `design.brand` |
-| Built by | `kition-design`: 17 commands in 109 ms |
+| Built by | `kition-design`: 17 commands in 206 ms |
 
 ## About
 

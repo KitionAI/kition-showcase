@@ -11,8 +11,8 @@ A slow lo-fi loop for studying: electric piano ninths, a soft kit behind the bea
 |---|---|
 | Document | [rainy-window-lofi.kmusic](rainy-window-lofi.kmusic) (5 KB) |
 | Contents | 0:52; 16 bars; 4 tracks; 4 patterns |
-| Sound | [sound.mp3](sound.mp3) (1.0 MB), 53.8 s at -15 LUFS, rendered by Kition Music |
-| Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound`, `music.objects` |
+| Sound | [sound.mp3](sound.mp3) (1.0 MB), 53.8 s at -15.2 LUFS, rendered by Kition Music |
+| Features | `music.song`, `music.sections`, `music.tracks`, `music.sounds`, `music.notes`, `music.clips`, `music.sound` |
 | Built by | `kition-music`: 28 commands in 5 ms |
 
 ## About
