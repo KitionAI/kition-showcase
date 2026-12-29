@@ -9,7 +9,7 @@ A 1440 × 900 desktop dashboard — sidebar navigation, KPI cards that share the
 
 | | |
 |---|---|
-| Document | [sales-analytics-dashboard.kmockup](sales-analytics-dashboard.kmockup) (17 KB) |
+| Document | [sales-analytics-dashboard.kmockup](sales-analytics-dashboard.kmockup) (16 KB) |
 | Contents | 1 page; 134 layers; 1440 × 900 design |
 | Features | `mockup.layout.auto`, `mockup.layout.auto-row`, `mockup.object.frames-shapes-text`, `mockup.shape.primitives`, `mockup.paint.fill-stroke`, `mockup.text.format` |
 | Built by | `kition-mockup`: 139 commands in 1808 ms |
