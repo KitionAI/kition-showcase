@@ -23,7 +23,7 @@ function card(sample, from) {
   return [
     `<td width="${Math.floor(100 / COLUMNS)}%" valign="top">`,
     image,
-    `<sub>${KITS[sample.kit].title}${sample.preview ? " · ▶ animated" : ""}</sub><br>`,
+    `<sub>${KITS[sample.kit].title}${sample.preview ? " · ▶ animated" : ""}${sample.build?.sound ? " · ♪ sound" : ""}</sub><br>`,
     `<b><a href="${link}/">${escape(sample.title)}</a></b><br>`,
     `<sub>${escape(sample.summary)}</sub><br>`,
     sample.build ? `<sub><i>${escape(sample.build.stats)}</i></sub><br>` : "",
@@ -163,6 +163,7 @@ export function renderSampleReadme(sample, build) {
     "|---|---|",
     `| Document | [${build.document.name}](${build.document.name}) (${kb(build.document.bytes)}) |`,
     `| Contents | ${build.stats} |`,
+    ...(build.sound ? [`| Sound | [${build.sound.file}](${build.sound.file}) (${kb(build.sound.bytes)}), ${build.sound.seconds} s at ${build.sound.loudness} LUFS, rendered by Kition ${kit.title} |`] : []),
     `| Features | ${sample.features.map((feature) => `\`${feature}\``).join(", ")} |`,
     `| Built by | \`${build.kit.repo}\`${build.kit.dirty ? " (uncommitted changes)" : ""}: ${build.commands} commands in ${build.built_ms} ms |`,
     "",

@@ -1,0 +1,35 @@
+{
+  "id": "music/quiet-morning-waltz",
+  "kit": {
+    "repo": "kition-music",
+    "dirty": false
+  },
+  "size": [
+    768,
+    168
+  ],
+  "stats": "0:31; 16 bars; 3 tracks; 3 patterns",
+  "commands": 23,
+  "document": {
+    "name": "quiet-morning-waltz.kmusic",
+    "bytes": 6185,
+    "sha256": "444bbe57add772f801cb340f5e61eb8af3ab2b0065a35b22ef29bdd1f77d7f67"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      768,
+      336
+    ],
+    "sha256": "7a96140974c2d464747e4d49fdd60bb131a9963d172cf42bc8e1c5edf6799028"
+  },
+  "preview": null,
+  "sound": {
+    "file": "sound.mp3",
+    "seconds": 33.4,
+    "bytes": 668288,
+    "loudness": -15
+  },
+  "diagnostics": [],
+  "built_ms": 5
+}

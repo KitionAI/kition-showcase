@@ -23,7 +23,7 @@ import YAML from "yaml";
 import { KITS, ROOT } from "./kits.mjs";
 
 // The site lists the kits in the order of the kition.ai home page (its kit row), not the README order.
-const SITE_KIT_ORDER = ["motion", "film", "photo", "slide", "vector", "layout", "mockup", "scene", "board", "cad", "sheet", "table", "pdf", "doc", "note", "html"];
+const SITE_KIT_ORDER = ["motion", "film", "photo", "design", "slide", "vector", "layout", "mockup", "music", "scene", "board", "cad", "sheet", "table", "pdf", "doc", "note", "html"];
 const byKitOrder = (a, b) => SITE_KIT_ORDER.indexOf(a) - SITE_KIT_ORDER.indexOf(b);
 import { loadSamples } from "./samples.mjs";
 import {
@@ -61,6 +61,8 @@ const LOOK = {
   vector: { color: "#a6d64a", word: "Artwork." },
   layout: { color: "#f57bbd", word: "Layouts." },
   mockup: { color: "#02da96", word: "Screens." },
+  design: { color: "#f9a8d4", word: "Posters." },
+  music: { color: "#5eead4", word: "Songs." },
   film: { color: "#a3a7b8", word: "Films." },
   motion: { color: "#d27cf0", word: "Titles." },
   cad: { color: "#8eabc8", word: "Plans." },

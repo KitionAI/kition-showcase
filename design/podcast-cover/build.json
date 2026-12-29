@@ -1,0 +1,29 @@
+{
+  "id": "design/podcast-cover",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1400,
+    1400
+  ],
+  "stats": "1400 × 1400 px; 1 page",
+  "commands": 16,
+  "document": {
+    "name": "podcast-cover.kdesign",
+    "bytes": 1841,
+    "sha256": "0a41a1e9414ff599d627092cf02a3a22328fcd6e34e2020d5ad379d82244e7dc"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      640
+    ],
+    "sha256": "4e1d852ac7a2685c30e8f5a4877438b77a3115a58f8239261f82f59cc516e46f"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 109
+}

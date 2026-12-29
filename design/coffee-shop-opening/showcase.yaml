@@ -1,0 +1,41 @@
+format: 1
+id: design/coffee-shop-opening
+title: Coffee Shop Opening Post
+summary: "A square post for the first day of a coffee shop: a cup seen from above, drawn with circles and shadows."
+category: Social Posts
+tags: [social-post, food, shadows, brand-colors]
+features: [design.layers, design.text, design.brand]
+description: |
+  The cup is five ellipses with gradients and soft shadows and a heart for the milk. Everything
+  that is the shop's own color is a swatch, so the next post for the shop starts from the same
+  five.
+document: { name: coffee-shop-opening.kdesign, width: 1080, height: 1080 }
+steps:
+  # The shop's colors
+  - { command: swatch.add, params: { name: Oat, color: { rgb: "#F1E0CC" } }, as: oat }
+  - { command: swatch.add, params: { name: Espresso, color: { rgb: "#3A2118" } }, as: espresso }
+  - { command: swatch.add, params: { name: Terracotta, color: { rgb: "#C4532F" } }, as: terracotta }
+  - { command: swatch.add, params: { name: Milk, color: { rgb: "#FFF3E0" } }, as: milk }
+  - { command: swatch.add, params: { name: Caramel, color: { rgb: "#D9A574" } }, as: caramel }
+  - { command: page.set, params: { id: "page:page", fillSwatch: $oat.id } }
+  # The table
+  - { command: shape.add, params: { parent: "page:page", name: Table, geometry: { preset: ellipse }, fillSwatch: $terracotta.id, ignoredChecks: [design.outside-page], frame: { x: 440, y: 372, width: 1000, height: 1000 } } }
+  # Saucer and cup
+  - { command: shape.add, params: { parent: "page:page", name: Saucer, geometry: { preset: ellipse }, fill: { gradient: { angle: 60, stops: [{ position: 0, color: { rgb: "#FFFDF9" } }, { position: 1, color: { rgb: "#E9DCCB" } }] } }, effects: { shadow: { color: { rgb: "#3A2118", alpha: 0.45 }, blur: 50, distance: 26, angle: 60 } }, frame: { x: 440, y: 440, width: 580, height: 580 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Saucer rim, geometry: { preset: ellipse }, fill: { none: true }, strokeSwatch: $oat.id, stroke: { width: 5 }, frame: { x: 490, y: 490, width: 480, height: 480 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Handle, fill: { color: { rgb: "#FFFDF9" } }, corners: { topLeft: 33, topRight: 33, bottomRight: 33, bottomLeft: 33 }, rotation: -32, effects: { shadow: { color: { rgb: "#3A2118", alpha: 0.3 }, blur: 16, distance: 8, angle: 60 } }, frame: { x: 872, y: 566, width: 146, height: 66 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Cup, geometry: { preset: ellipse }, fill: { color: { rgb: "#FFFDF9" } }, effects: { shadow: { color: { rgb: "#3A2118", alpha: 0.38 }, blur: 30, distance: 14, angle: 60 } }, frame: { x: 550, y: 550, width: 360, height: 360 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Coffee, geometry: { preset: ellipse }, fill: { gradient: { angle: 60, stops: [{ position: 0, color: { rgb: "#8A4F2D" } }, { position: 1, color: { rgb: "#5A2D19" } }] } }, frame: { x: 576, y: 576, width: 308, height: 308 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Milk, geometry: { preset: ellipse }, fillSwatch: $caramel.id, opacity: 0.85, frame: { x: 618, y: 618, width: 224, height: 224 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Heart, geometry: { preset: heart }, fillSwatch: $milk.id, rotation: -12, frame: { x: 652, y: 656, width: 156, height: 148 } } }
+  # The news
+  - { command: text.add, params: { parent: "page:page", name: Title, text: "Now\npouring", fontFamily: Bricolage Grotesque, fontWeight: 800, fontSize: 188, lineSpacing: 0.92, letterSpacing: -0.035, colorSwatch: $espresso.id, frame: { x: 72, y: 64 } } }
+  - { command: text.add, params: { parent: "page:page", name: Where, text: "Mill Lane 12\nfrom Monday, 7:30", fontFamily: Bricolage Grotesque, fontWeight: 600, fontSize: 44, lineSpacing: 1.3, colorSwatch: $espresso.id, frame: { x: 72, y: 452 } } }
+  - { command: text.add, params: { parent: "page:page", name: Name, text: "Finch & Oak", fontFamily: Lora, fontWeight: 700, fontSize: 52, colorSwatch: $terracotta.id, frame: { x: 72, y: 952 } } }
+expected:
+  - actual: inspect
+    values:
+      pages.0.size: { width: 1080, height: 1080 }
+      swatches: { count: 5 }
+diagnostics: []
+since: "2026-12-28"

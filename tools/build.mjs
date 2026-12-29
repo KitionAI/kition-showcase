@@ -1,6 +1,7 @@
 // Builds the showcase samples: each `<kit>/<slug>/showcase.yaml` runs through its kit's
 // `showcase` example (the kit's own commands and renderer), which writes the document, the
-// thumbnail and, for kits with time, the frames of an animated preview. Then the sample's
+// thumbnail and, for kits with time, the frames of an animated preview; a song is also rendered as
+// it sounds (`sound.mp3`). Then the sample's
 // `expected` checks run, and `build.json` and the sample's README are written.
 //
 //   node tools/build.mjs                 build every sample, then the galleries
@@ -104,6 +105,7 @@ function request(sample, out, work) {
     frames: sample.preview
       ? { dir: path.join(work, "frames"), seek: kit.seek, param: kit.seekParam ?? "seconds", from: sample.preview.from ?? 0, to: sample.preview.to, fps: sample.preview.fps ?? 10, max: sample.preview.max ?? 400 }
       : null,
+    sound: kit.sound ? path.join(work, "sound.wav") : null,
     inspect: path.join(work, "inspect.json"),
   };
 }
@@ -112,6 +114,11 @@ function encodePreview(sample, work, out) {
   const frames = fs.readdirSync(path.join(work, "frames")).filter((name) => name.endsWith(".png")).sort().map((name) => path.join(work, "frames", name));
   const delay = Math.round(1000 / (sample.preview.fps ?? 10));
   execFileSync("img2webp", ["-loop", "0", "-lossy", "-q", String(sample.preview.quality ?? 70), "-d", String(delay), ...frames, "-o", path.join(out, "preview.webp")], { stdio: "ignore" });
+}
+
+// The song as the engine rendered it, as an MP3 without tags.
+function encodeSound(work, out) {
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(work, "sound.wav"), "-map_metadata", "-1", "-codec:a", "libmp3lame", "-b:a", "160k", path.join(out, "sound.mp3")], { stdio: "ignore" });
 }
 
 async function buildSample(sample, { check, kitInfo }) {
@@ -127,6 +134,7 @@ async function buildSample(sample, { check, kitInfo }) {
 
   const inspect = JSON.parse(fs.readFileSync(path.join(work, "inspect.json"), "utf8"));
   if (sample.preview) encodePreview(sample, work, out);
+  if (KITS[sample.kit].sound) encodeSound(work, out);
   const problems = checkExpected(sample, { report, inspect });
 
   const documentFile = path.join(out, sample.document.name);
@@ -139,6 +147,7 @@ async function buildSample(sample, { check, kitInfo }) {
     document: { name: sample.document.name, bytes: fs.statSync(documentFile).size, sha256: sha256(documentFile) },
     thumbnail: { file: "thumb.png", size: report.renders[0].size, sha256: sha256(path.join(out, "thumb.png")) },
     preview: sample.preview ? { file: "preview.webp", frames: report.frames, bytes: fs.statSync(path.join(out, "preview.webp")).size } : null,
+    ...(KITS[sample.kit].sound ? { sound: { file: "sound.mp3", seconds: Math.round((report.sound.measured.duration / 254016000000) * 10) / 10, bytes: fs.statSync(path.join(out, "sound.mp3")).size, loudness: report.sound.measured.loudness } } : {}),
     diagnostics: report.diagnostics,
     built_ms: report.built_ms,
   };

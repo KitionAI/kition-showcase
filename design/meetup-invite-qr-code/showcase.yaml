@@ -1,0 +1,47 @@
+format: 1
+id: design/meetup-invite-qr-code
+title: Meetup Invite with QR Code
+summary: "An invitation to an evening of talks: the program is a frame that lays itself out, the QR code leads to the sign-up."
+category: Social Posts
+tags: [invitation, event, auto-layout, qr-code]
+features: [design.layout, design.text, design.layers]
+description: |
+  Each talk is a row in a column. The rows are frames that hug their words, so another talk or a
+  longer title moves what is below it and nothing overlaps. The QR code is a layer of the design,
+  made from the address it leads to.
+document: { name: meetup-invite-qr-code.kdesign, width: 1080, height: 1350 }
+steps:
+  - { command: page.set, params: { id: "page:page", fill: { color: { rgb: "#EDE7FF" } } } }
+  # Paper shapes
+  - { command: shape.add, params: { parent: "page:page", name: Violet, geometry: { preset: ellipse }, fill: { color: { rgb: "#6A3DF0" } }, ignoredChecks: [design.outside-page], frame: { x: 640, y: -210, width: 660, height: 660 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Lime, geometry: { preset: ellipse }, fill: { color: { rgb: "#C9F25C" } }, ignoredChecks: [design.outside-page], frame: { x: 838, y: 214, width: 250, height: 250 } } }
+  # The heading
+  - { command: text.add, params: { parent: "page:page", name: Title, text: "Small\ntools\nnight", fontFamily: Bricolage Grotesque, fontWeight: 800, fontSize: 164, lineSpacing: 0.9, letterSpacing: -0.035, color: { rgb: "#1D1147" }, frame: { x: 68, y: 70 } } }
+  # The program
+  - { command: frame.add, params: { parent: "page:page", name: Program, frame: { x: 68, y: 552, width: 944 }, layout: { direction: vertical, gap: 18 } }, as: program }
+  - { command: frame.add, params: { parent: $program.id, name: Talk 1, sizing: { horizontal: fill, vertical: hug }, fill: { color: { rgb: "#FFFFFF" } }, corners: { topLeft: 28, topRight: 28, bottomRight: 28, bottomLeft: 28 }, layout: { direction: horizontal, gap: 36, align: center, padding: { left: 36, top: 26, right: 36, bottom: 26 } } }, as: talk1 }
+  - { command: text.add, params: { parent: $talk1.id, name: Time, text: "19:00", fontFamily: JetBrains Mono, fontWeight: 700, fontSize: 42, color: { rgb: "#6A3DF0" } } }
+  - { command: frame.add, params: { parent: $talk1.id, name: Words, sizing: { horizontal: fill, vertical: hug }, layout: { direction: vertical, gap: 2 } }, as: words1 }
+  - { command: text.add, params: { parent: $words1.id, name: Topic, text: A calendar that fits on a card, fontFamily: Bricolage Grotesque, fontWeight: 700, fontSize: 44, lineSpacing: 1.2, color: { rgb: "#1D1147" }, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: text.add, params: { parent: $words1.id, name: Speaker, text: Mira Oyelaran, fontFamily: Bricolage Grotesque, fontWeight: 500, fontSize: 36, lineSpacing: 1.25, color: { rgb: "#5B5285" }, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: frame.add, params: { parent: $program.id, name: Talk 2, sizing: { horizontal: fill, vertical: hug }, fill: { color: { rgb: "#FFFFFF" } }, corners: { topLeft: 28, topRight: 28, bottomRight: 28, bottomLeft: 28 }, layout: { direction: horizontal, gap: 36, align: center, padding: { left: 36, top: 26, right: 36, bottom: 26 } } }, as: talk2 }
+  - { command: text.add, params: { parent: $talk2.id, name: Time, text: "19:40", fontFamily: JetBrains Mono, fontWeight: 700, fontSize: 42, color: { rgb: "#6A3DF0" } } }
+  - { command: frame.add, params: { parent: $talk2.id, name: Words, sizing: { horizontal: fill, vertical: hug }, layout: { direction: vertical, gap: 2 } }, as: words2 }
+  - { command: text.add, params: { parent: $words2.id, name: Topic, text: Printing maps at home, fontFamily: Bricolage Grotesque, fontWeight: 700, fontSize: 44, lineSpacing: 1.2, color: { rgb: "#1D1147" }, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: text.add, params: { parent: $words2.id, name: Speaker, text: Jonas Vik, fontFamily: Bricolage Grotesque, fontWeight: 500, fontSize: 36, lineSpacing: 1.25, color: { rgb: "#5B5285" }, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: frame.add, params: { parent: $program.id, name: Talk 3, sizing: { horizontal: fill, vertical: hug }, fill: { color: { rgb: "#FFFFFF" } }, corners: { topLeft: 28, topRight: 28, bottomRight: 28, bottomLeft: 28 }, layout: { direction: horizontal, gap: 36, align: center, padding: { left: 36, top: 26, right: 36, bottom: 26 } } }, as: talk3 }
+  - { command: text.add, params: { parent: $talk3.id, name: Time, text: "20:20", fontFamily: JetBrains Mono, fontWeight: 700, fontSize: 42, color: { rgb: "#6A3DF0" } } }
+  - { command: frame.add, params: { parent: $talk3.id, name: Words, sizing: { horizontal: fill, vertical: hug }, layout: { direction: vertical, gap: 2 } }, as: words3 }
+  - { command: text.add, params: { parent: $words3.id, name: Topic, text: "One button, forty uses", fontFamily: Bricolage Grotesque, fontWeight: 700, fontSize: 44, lineSpacing: 1.2, color: { rgb: "#1D1147" }, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: text.add, params: { parent: $words3.id, name: Speaker, text: Ana Teles, fontFamily: Bricolage Grotesque, fontWeight: 500, fontSize: 36, lineSpacing: 1.25, color: { rgb: "#5B5285" }, sizing: { horizontal: fill, vertical: hug } } }
+  # The sign-up
+  - { command: code.add, params: { parent: "page:page", name: Sign-up, text: "https://example.com/small-tools-night", frame: { x: 68, y: 1088, width: 204 }, corners: { topLeft: 20, topRight: 20, bottomRight: 20, bottomLeft: 20 } } }
+  - { command: text.add, params: { parent: "page:page", name: Where, text: "Thursday 5 March, doors 18:30\nThe Print Room, 4 Quay Street", fontFamily: Bricolage Grotesque, fontWeight: 700, fontSize: 42, lineSpacing: 1.35, color: { rgb: "#1D1147" }, frame: { x: 312, y: 1088 } } }
+  - { command: text.add, params: { parent: "page:page", name: How, text: "Free, 60 seats. Scan to save yours.", fontFamily: Bricolage Grotesque, fontWeight: 500, fontSize: 36, color: { rgb: "#5B5285" }, frame: { x: 312, y: 1228 } } }
+expected:
+  - actual: inspect
+    values:
+      pages.0.size: { width: 1080, height: 1350 }
+      pages.0.layers: { any: { name: Sign-up } }
+diagnostics: []
+since: "2026-12-28"

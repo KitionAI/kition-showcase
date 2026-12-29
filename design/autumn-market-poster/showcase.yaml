@@ -1,0 +1,69 @@
+format: 1
+id: design/autumn-market-poster
+title: Autumn Market Poster
+summary: A market poster with a striped awning, and the same design as a square post and a story that follow it.
+category: Posters
+tags: [poster, event, brand-colors, sizes, qr-code]
+features: [design.brand, design.text, design.layout, design.sizes]
+featured: true
+description: |
+  The poster is built from six brand colors and three text styles, so changing one of them changes
+  every page. The awning is one row of shapes, the facts and the QR code sit in frames that lay
+  out what is in them. page.adapt makes the square post and the story from the finished poster:
+  their words and colors follow it, and only places and sizes are their own.
+document: { name: autumn-market-poster.kdesign, width: 1080, height: 1440 }
+steps:
+  # Brand colors
+  - { command: swatch.add, params: { name: Paper, color: { rgb: "#F7EFE0" } }, as: paper }
+  - { command: swatch.add, params: { name: Ink, color: { rgb: "#20302A" } }, as: ink }
+  - { command: swatch.add, params: { name: Leaf, color: { rgb: "#1F5C45" } }, as: leaf }
+  - { command: swatch.add, params: { name: Pumpkin, color: { rgb: "#E8702A" } }, as: pumpkin }
+  - { command: swatch.add, params: { name: Wheat, color: { rgb: "#F3B94B" } }, as: wheat }
+  - { command: swatch.add, params: { name: Berry, color: { rgb: "#C63B2B" } }, as: berry }
+  # Text styles
+  - { command: style.add, params: { name: Heading, fontFamily: Bricolage Grotesque, fontWeight: 800, fontSize: 236, lineSpacing: 0.92, letterSpacing: -0.03, colorSwatch: $leaf.id }, as: heading }
+  - { command: style.add, params: { name: Lead, fontFamily: Bricolage Grotesque, fontWeight: 500, fontSize: 50, lineSpacing: 1.25, colorSwatch: $ink.id }, as: lead }
+  - { command: style.add, params: { name: Small, fontFamily: Inter, fontWeight: 500, fontSize: 40, lineSpacing: 1.4, colorSwatch: $paper.id }, as: small }
+  - { command: page.set, params: { id: "page:page", fillSwatch: $paper.id } }
+  - { command: page.rename, params: { id: "page:page", name: Poster } }
+  # The awning
+  - { command: frame.add, params: { parent: "page:page", name: Awning, frame: { x: 0, y: 0, width: 1080, height: 236 }, effects: { shadow: { color: { rgb: "#20302A", alpha: 0.22 }, blur: 24, distance: 10, angle: 90 } } }, as: awning }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 1, fillSwatch: $pumpkin.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 0, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 2, fillSwatch: $wheat.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 120, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 3, fillSwatch: $pumpkin.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 240, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 4, fillSwatch: $wheat.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 360, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 5, fillSwatch: $pumpkin.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 480, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 6, fillSwatch: $wheat.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 600, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 7, fillSwatch: $pumpkin.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 720, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 8, fillSwatch: $wheat.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 840, y: 0, width: 120, height: 236 } } }
+  - { command: shape.add, params: { parent: $awning.id, name: Stripe 9, fillSwatch: $pumpkin.id, corners: { topLeft: 0, topRight: 0, bottomRight: 60, bottomLeft: 60 }, frame: { x: 960, y: 0, width: 120, height: 236 } } }
+  # The heading
+  - { command: text.add, params: { parent: "page:page", name: Title, text: "Autumn\nMarket", textStyle: $heading.id, frame: { x: 76, y: 318 } } }
+  - { command: text.add, params: { parent: "page:page", name: Lead, text: "Cheese, cider and sourdough\nfrom forty makers nearby", textStyle: $lead.id, frame: { x: 76, y: 784 } } }
+  # Apples and a pumpkin
+  - { command: shape.add, params: { parent: "page:page", name: Pumpkin left, geometry: { preset: ellipse }, fillSwatch: $pumpkin.id, frame: { x: 612, y: 900, width: 190, height: 190 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Pumpkin right, geometry: { preset: ellipse }, fillSwatch: $pumpkin.id, frame: { x: 752, y: 900, width: 190, height: 190 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Pumpkin middle, geometry: { preset: ellipse }, fillSwatch: $wheat.id, opacity: 0.55, frame: { x: 686, y: 884, width: 184, height: 212 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Stem, geometry: { preset: roundRect }, fillSwatch: $leaf.id, rotation: 12, frame: { x: 766, y: 846, width: 26, height: 58 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Apple, geometry: { preset: ellipse }, fillSwatch: $berry.id, frame: { x: 888, y: 956, width: 132, height: 132 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Apple leaf, geometry: { preset: ellipse }, fillSwatch: $leaf.id, rotation: -28, frame: { x: 950, y: 926, width: 54, height: 28 } } }
+  # When and where
+  - { command: frame.add, params: { parent: "page:page", name: Facts, frame: { x: 76, y: 1086, width: 928 }, fillSwatch: $leaf.id, corners: { topLeft: 36, topRight: 36, bottomRight: 36, bottomLeft: 36 }, layout: { direction: horizontal, gap: 40, align: center, distribute: spaceBetween, padding: { left: 52, top: 46, right: 46, bottom: 46 } } }, as: facts }
+  - { command: frame.add, params: { parent: $facts.id, name: Time and place, sizing: { horizontal: fill, vertical: hug }, layout: { direction: vertical, gap: 10 } }, as: lines }
+  - { command: text.add, params: { parent: $lines.id, name: Date, text: Saturday 10 October, textStyle: $small.id, fontWeight: 700, fontSize: 52, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: text.add, params: { parent: $lines.id, name: Hours, text: "10:00 to 18:00, free entry", textStyle: $small.id, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: text.add, params: { parent: $lines.id, name: Place, text: "Old Wharf, warehouse 3", textStyle: $small.id, sizing: { horizontal: fill, vertical: hug } } }
+  - { command: code.add, params: { parent: $facts.id, name: Map, text: "https://example.com/autumn-market", frame: { width: 188 }, corners: { topLeft: 16, topRight: 16, bottomRight: 16, bottomLeft: 16 } } }
+  # The same design as a square post and a story
+  - { command: page.adapt, params: { id: "page:page", width: 1080, height: 1080, name: Square post }, as: square }
+  - { command: page.adapt, params: { id: "page:page", width: 1080, height: 1920, name: Story }, as: story }
+expected:
+  - actual: inspect
+    values:
+      pages: { count: 3 }
+      pages.1.source: "page:page"
+      pages.2.source: "page:page"
+      swatches: { count: 6 }
+      textStyles: { count: 3 }
+diagnostics: []
+since: "2026-12-28"

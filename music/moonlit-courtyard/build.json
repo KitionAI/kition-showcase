@@ -1,0 +1,35 @@
+{
+  "id": "music/moonlit-courtyard",
+  "kit": {
+    "repo": "kition-music",
+    "dirty": false
+  },
+  "size": [
+    768,
+    168
+  ],
+  "stats": "0:45; 12 bars; 3 tracks; 5 patterns",
+  "commands": 28,
+  "document": {
+    "name": "moonlit-courtyard.kmusic",
+    "bytes": 5971,
+    "sha256": "8845890fd54c208810012dd62c7c0d0a4c0dea7dab0c9a7366d51fdf15207cf2"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      768,
+      336
+    ],
+    "sha256": "7cfa810a2145311718b75fbc8214abdfdeff4f2633e65288a2bcba5c0efd41f9"
+  },
+  "preview": null,
+  "sound": {
+    "file": "sound.mp3",
+    "seconds": 46.2,
+    "bytes": 925122,
+    "loudness": -15
+  },
+  "diagnostics": [],
+  "built_ms": 5
+}

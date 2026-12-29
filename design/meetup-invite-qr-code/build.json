@@ -1,0 +1,29 @@
+{
+  "id": "design/meetup-invite-qr-code",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1080,
+    1350
+  ],
+  "stats": "1080 × 1350 px; 1 page",
+  "commands": 23,
+  "document": {
+    "name": "meetup-invite-qr-code.kdesign",
+    "bytes": 2088,
+    "sha256": "e041c8cf2630da5da50caf4ff93435c2a773dba67ef15241c5c3d3c3f189c020"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      512,
+      640
+    ],
+    "sha256": "9e2ff82ddafa39a21c201c667fc6e55a7f720160419c1932c7924bd41b5bad27"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 112
+}

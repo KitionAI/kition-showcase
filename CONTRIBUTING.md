@@ -9,6 +9,7 @@ else in the folder is made by `node tools/build.mjs <kit>/<slug>` and committed 
 | `<document.name>` | The document the kit saved (`.kfilm`, `.psd`, …); the build also checks that it opens again |
 | `thumb.png` | The kit's own render, at most 640 px on the long side (the frame at `thumbnail.at` for film) |
 | `preview.webp` | Kits with time: an animated preview of frames the kit rendered |
+| `sound.mp3` | Music: the song as the kit rendered it (`ffmpeg` makes the MP3) |
 | `build.json` | What was built: the kit repository, size, contents line, checksums, timings |
 | `README.md` | The sample's page (generated; never edit it) |
 
@@ -162,6 +163,25 @@ catalogue with every command's parameters:
 - Slide categories: **Pitch Decks**, **Business Reports**, **Education**, **Layouts & Themes**,
   **Charts & Tables**, **Animations & Transitions**, **Events & Marketing**.
 
+### Design
+
+- The first page is `page:page`; `document.width` and `height` are its size. A document's picture is its
+  first page, so pages made with `page.adapt` are in the file and not in the thumbnail.
+- An outline of your own is `geometry: { paths: [{ width, height, d, filled: true, stroked: false }] }`:
+  without `filled` it is not drawn.
+- The fonts are those the kit brings; it reads them from its own checkout and `../kition-resources`.
+- The kit's check is strict about contrast, small letters and layers a few pixels out of line: mend what
+  it says, or name the code in the layer's `ignoredChecks` when it is meant.
+
+### Music
+
+- Times and lengths are 10 080 to a quarter note (a bar of 4/4 is `40320`); `song.fit` takes ticks,
+  254 016 000 000 a second.
+- The build measures the song: `report.sound.measured.loudness` should be about -15 LUFS. Balance the
+  tracks by what `song.measure` answers for each, then set the limiter's `inputGain` on `track:master`.
+- `thumbnail.area` picks the bars the picture shows, 16 pixels to a quarter note and 48 to a track under
+  a strip of 24; about twice as wide as high looks best. `max` may be twice the area.
+
 ### PDF, Note, HTML, Board, Table, CAD, Vector, Layout, Mockup, Motion and Scene
 
 - Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`.
@@ -193,7 +213,9 @@ catalogue with every command's parameters:
   - CAD: **Floor Plans**, **Mechanical Parts**, **Site & Landscape**, **Schematics**, **Dimensions & Annotation**
   - Vector: **Illustration**, **Icons & Logos**, **Lettering**, **Patterns**, **Infographics**
   - Layout: **Magazines & Books**, **Brochures & Flyers**, **Posters**, **Stationery**, **Reports**
-  - Design: **Mobile Apps**, **Web Pages**, **Components & Variants**, **Dashboards**, **Prototypes**
+  - Design: **Posters**, **Covers**, **Social Posts**
+  - Music: **Beats**, **Film Cues**, **Video Tracks**, **Electronic**
+  - Mockup: **Mobile Apps**, **Web Pages**, **Components & Variants**, **Dashboards**, **Prototypes**
   - Motion: **Titles & Typography**, **Shape Animation**, **Visual Effects**, **Lower Thirds**, **Logo Reveals**
   - Scene: **Product Renders**, **Architecture & Interiors**, **Sculpting & Characters**, **Abstract & Motion**, **Materials & Lighting**
 

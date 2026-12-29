@@ -1,0 +1,29 @@
+{
+  "id": "design/spring-tea-festival-poster",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1080,
+    1440
+  ],
+  "stats": "1080 × 1440 px; 1 page",
+  "commands": 16,
+  "document": {
+    "name": "spring-tea-festival-poster.kdesign",
+    "bytes": 2088,
+    "sha256": "8104c3d7a55a38dd9571d772b9a821dc0116ce269d31f806a50fb2a9fa106e20"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      480,
+      640
+    ],
+    "sha256": "4c17282d2b5dee790d84a2dc78bd32479eb5120f794801e106593c48e0f87e58"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 110
+}

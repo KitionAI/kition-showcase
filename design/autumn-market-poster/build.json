@@ -1,0 +1,29 @@
+{
+  "id": "design/autumn-market-poster",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1080,
+    1440
+  ],
+  "stats": "1080 × 1440 px; 3 pages; 6 brand colors; 3 text styles",
+  "commands": 37,
+  "document": {
+    "name": "autumn-market-poster.kdesign",
+    "bytes": 4962,
+    "sha256": "81671ad1b198844587827005c781c30c2de476e7cdaf1d83db71178c06089ac6"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      480,
+      640
+    ],
+    "sha256": "6577c8a0c47106c38ed0d963d96e636a0cd7c2e6128291455335fb58fd4bc970"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 125
+}

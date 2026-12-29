@@ -1,0 +1,35 @@
+{
+  "id": "music/night-drive-synthwave",
+  "kit": {
+    "repo": "kition-music",
+    "dirty": false
+  },
+  "size": [
+    1024,
+    264
+  ],
+  "stats": "0:37; 16 bars; 5 tracks; 5 patterns",
+  "commands": 33,
+  "document": {
+    "name": "night-drive-synthwave.kmusic",
+    "bytes": 8249,
+    "sha256": "4024fd2985750ce9fad117f37773b0dfaa332a1c6cab8fc014c9077ca294729f"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      1056,
+      512
+    ],
+    "sha256": "4a7eacfbc41a6f30383c2fb2ab5f217d7a79e035e71f0ed4f5c0eeea7a511eae"
+  },
+  "preview": null,
+  "sound": {
+    "file": "sound.mp3",
+    "seconds": 40.4,
+    "bytes": 810402,
+    "loudness": -15
+  },
+  "diagnostics": [],
+  "built_ms": 5
+}

@@ -1,0 +1,41 @@
+format: 1
+id: design/spring-tea-festival-poster
+title: Spring Tea Festival Poster
+summary: "A Chinese poster for the spring tea harvest: one brushed character over four ranges of hills in the mist."
+category: Posters
+tags: [poster, chinese, brush-lettering, landscape]
+features: [design.text, design.layers]
+featured: true
+description: |
+  The large character is a text like any other, in the brush face the kit brings, so it can be
+  changed and stays sharp at any size. The hills are four paths, each lighter the further away it
+  is, and the red seal is a square with two characters in it.
+document: { name: spring-tea-festival-poster.kdesign, width: 1080, height: 1440 }
+steps:
+  - { command: page.set, params: { id: "page:page", fill: { gradient: { angle: 90, stops: [{ position: 0, color: { rgb: "#F7F3E3" } }, { position: 0.55, color: { rgb: "#E3EBCF" } }, { position: 1, color: { rgb: "#BFD3A6" } }] } } } }
+  # The sun
+  - { command: shape.add, params: { parent: "page:page", name: Sun, geometry: { preset: ellipse }, fill: { color: { rgb: "#E4572E" } }, opacity: 0.92, frame: { x: 726, y: 112, width: 210, height: 210 } } }
+  # Four ranges of hills
+  - { command: shape.add, params: { parent: "page:page", name: Hills 1, geometry: { paths: [{ width: 1080, height: 680, d: M0 210 C120 120 210 60 330 110 C450 160 520 40 660 20 C800 0 900 130 1080 90 L1080 680 L0 680 Z, filled: true, stroked: false }] }, fill: { color: { rgb: "#C3D6AC" } }, frame: { x: 0, y: 760, width: 1080, height: 680 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Hills 2, geometry: { paths: [{ width: 1080, height: 560, d: M0 90 C160 20 260 130 400 150 C560 170 640 60 780 70 C920 80 980 160 1080 140 L1080 560 L0 560 Z, filled: true, stroked: false }] }, fill: { color: { rgb: "#93B783" } }, frame: { x: 0, y: 880, width: 1080, height: 560 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Hills 3, geometry: { paths: [{ width: 1080, height: 440, d: M0 130 C140 150 240 40 380 40 C540 40 600 160 760 150 C900 140 980 50 1080 30 L1080 440 L0 440 Z, filled: true, stroked: false }] }, fill: { color: { rgb: "#5C8F5E" } }, frame: { x: 0, y: 1000, width: 1080, height: 440 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Hills 4, geometry: { paths: [{ width: 1080, height: 310, d: M0 40 C180 0 320 90 480 100 C660 110 800 20 1080 80 L1080 310 L0 310 Z, filled: true, stroked: false }] }, fill: { color: { rgb: "#2F6243" } }, frame: { x: 0, y: 1130, width: 1080, height: 310 } } }
+  # Rows of tea
+  - { command: shape.add, params: { parent: "page:page", name: Row 1, geometry: { paths: [{ width: 1080, height: 60, d: M0 40 C180 0 320 50 480 56 C660 60 800 0 1080 34, filled: false, stroked: true }] }, fill: { none: true }, stroke: { color: { rgb: "#5C8F5E" }, width: 4 }, opacity: 0.45, frame: { x: 0, y: 1200, width: 1080, height: 60 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Row 2, geometry: { paths: [{ width: 1080, height: 60, d: M0 40 C180 0 320 50 480 56 C660 60 800 0 1080 34, filled: false, stroked: true }] }, fill: { none: true }, stroke: { color: { rgb: "#5C8F5E" }, width: 4 }, opacity: 0.45, frame: { x: 0, y: 1250, width: 1080, height: 60 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Row 3, geometry: { paths: [{ width: 1080, height: 60, d: M0 40 C180 0 320 50 480 56 C660 60 800 0 1080 34, filled: false, stroked: true }] }, fill: { none: true }, stroke: { color: { rgb: "#5C8F5E" }, width: 4 }, opacity: 0.45, frame: { x: 0, y: 1300, width: 1080, height: 60 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Row 4, geometry: { paths: [{ width: 1080, height: 60, d: M0 40 C180 0 320 50 480 56 C660 60 800 0 1080 34, filled: false, stroked: true }] }, fill: { none: true }, stroke: { color: { rgb: "#5C8F5E" }, width: 4 }, opacity: 0.45, frame: { x: 0, y: 1350, width: 1080, height: 60 } } }
+  - { command: shape.add, params: { parent: "page:page", name: Row 5, geometry: { paths: [{ width: 1080, height: 60, d: M0 40 C180 0 320 50 480 56 C660 60 800 0 1080 34, filled: false, stroked: true }] }, fill: { none: true }, stroke: { color: { rgb: "#5C8F5E" }, width: 4 }, opacity: 0.45, frame: { x: 0, y: 1400, width: 1080, height: 60 } } }
+  # The character
+  - { command: text.add, params: { parent: "page:page", name: Tea, text: "茶", fontFamily: Ma Shan Zheng, fontSize: 640, lineSpacing: 1.0, color: { rgb: "#1E3B2A" }, frame: { x: 110, y: 150 } } }
+  # Seal and words
+  - { command: frame.add, params: { parent: "page:page", name: Seal, frame: { x: 806, y: 620 }, fill: { color: { rgb: "#C2331F" } }, corners: { topLeft: 14, topRight: 14, bottomRight: 14, bottomLeft: 14 }, layout: { direction: vertical, gap: 0, align: center, padding: { left: 18, top: 14, right: 18, bottom: 14 } } }, as: seal }
+  - { command: text.add, params: { parent: $seal.id, name: Seal words, text: "春\n采", fontFamily: Ma Shan Zheng, fontSize: 78, lineSpacing: 1.02, color: { rgb: "#FFF6E6" } } }
+  - { command: text.add, params: { parent: "page:page", name: Title, text: "云岭春茶节", fontFamily: Screen Sans SC, fontWeight: 700, fontSize: 84, letterSpacing: 0.06, color: { rgb: "#FFFFFF" }, frame: { x: 84, y: 1218 } } }
+  - { command: text.add, params: { parent: "page:page", name: Facts, text: "4 月 5 日至 7 日，云岭茶园，采茶、制茶、试饮", fontFamily: Screen Sans SC, fontSize: 38, color: { rgb: "#FFFFFF" }, frame: { x: 84, y: 1326 } } }
+expected:
+  - actual: inspect
+    values:
+      pages.0.layers: { any: { name: Tea, text: "茶" } }
+diagnostics: []
+since: "2026-12-28"

@@ -1,0 +1,35 @@
+{
+  "id": "music/podcast-intro",
+  "kit": {
+    "repo": "kition-music",
+    "dirty": false
+  },
+  "size": [
+    384,
+    216
+  ],
+  "stats": "0:14; 6 bars; 4 tracks; 7 patterns",
+  "commands": 33,
+  "document": {
+    "name": "podcast-intro.kmusic",
+    "bytes": 4717,
+    "sha256": "051d5354fa0aea4adddd1eb12251bfbbe04c2e9dca1aa3c93d801743c61d97a0"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      768,
+      432
+    ],
+    "sha256": "980aa82ea280bb56e249516dde394e6ce2f847c83fcacc47b92b9c28bb007bad"
+  },
+  "preview": null,
+  "sound": {
+    "file": "sound.mp3",
+    "seconds": 14.1,
+    "bytes": 284288,
+    "loudness": -15
+  },
+  "diagnostics": [],
+  "built_ms": 5
+}

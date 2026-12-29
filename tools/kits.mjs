@@ -24,7 +24,7 @@ function filmItems(tracks) {
 }
 
 // The order every list of all kits follows: Office, Design, Media, Engineering.
-export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "vector", "layout", "mockup", "film", "motion", "cad", "scene"];
+export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "design", "vector", "layout", "mockup", "film", "motion", "music", "cad", "scene"];
 export const byKitOrder = (a, b) => KIT_ORDER.indexOf(a) - KIT_ORDER.indexOf(b);
 
 export const KITS = {
@@ -170,6 +170,20 @@ export const KITS = {
   mockup: { repo: "kition-mockup", package: "kition-mockup-kit", title: "Mockup", extensions: [".kmockup"],
     stats: (i) => [plural(i.pages?.length ?? 1, "page"), plural(Array.isArray(i.layers) ? i.layers.length : i.layers ?? 0, "layer"), i.contentArea && `${Math.round(i.contentArea.width)} × ${Math.round(i.contentArea.height)} design`].filter(Boolean).join("; "),
     tagline: "Interface design and prototyping: frames, auto layout, components, variants and constraints. Saved as .kmockup." },
+  design: { repo: "kition-design", package: "kition-design-kit", title: "Design", extensions: [".kdesign", ".svg"],
+    // The runner reads the fonts the kit brings from the kit's own checkout.
+    env: { KITION_KIT_ROOT: path.join(KITION_ROOT, "kition-design") },
+    stats: (i) => [`${i.pages?.[0]?.size?.width} × ${i.pages?.[0]?.size?.height} px`, plural(i.pages?.length ?? 1, "page"), i.swatches?.length && plural(i.swatches.length, "brand color"), i.textStyles?.length && plural(i.textStyles.length, "text style")].filter(Boolean).join("; "),
+    tagline: "Posters, covers, social posts and banners: brand colors, text styles, layouts, QR codes, and other sizes that follow the first. Saved as .kdesign." },
+  music: { repo: "kition-music", package: "kition-music-kit", title: "Music", extensions: [".kmusic"],
+    // A song is heard: the build writes sound.mp3 beside its picture.
+    sound: true,
+    stats(i) {
+      const seconds = Math.round((i.duration ?? 0) / 254016000000);
+      const played = (i.tracks ?? []).filter((track) => track.kind === "instrument" || track.kind === "audio").length;
+      return [`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`, plural(i.bars ?? 0, "bar"), plural(played, "track"), plural(i.patterns?.length ?? 0, "pattern")].join("; ");
+    },
+    tagline: "Songs and backing tracks: sections, tracks, instruments, patterns of notes, effects, automation and an exact length. Saved as .kmusic." },
   html: { repo: "kition-html", package: "kition-html-kit", title: "HTML", extensions: [".html"],
     // The faces a host adds (add_font) beside the bundled Inter: serif, monospace, Chinese and emoji; a sample's fonts: replace them.
     defaultFonts: ["lora/Lora-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],

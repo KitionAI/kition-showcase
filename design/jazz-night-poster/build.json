@@ -1,0 +1,29 @@
+{
+  "id": "design/jazz-night-poster",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1080,
+    1440
+  ],
+  "stats": "1080 × 1440 px; 1 page; 5 brand colors",
+  "commands": 34,
+  "document": {
+    "name": "jazz-night-poster.kdesign",
+    "bytes": 2309,
+    "sha256": "d5ad7e3511c440a4f22ae39d9dc9690d126911cfd9ccbd1d60aac9264cca3f2e"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      480,
+      640
+    ],
+    "sha256": "0ca094457330eee8bb7dd805645e7fecd4005915b511fd420b8051273eebfead"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 112
+}

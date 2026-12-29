@@ -21,11 +21,13 @@
 import board from "./board.mjs";
 import cad from "./cad.mjs";
 import mockup from "./mockup.mjs";
+import design from "./design.mjs";
 import doc from "./doc.mjs";
 import film from "./film.mjs";
 import html from "./html.mjs";
 import layout from "./layout.mjs";
 import motion from "./motion.mjs";
+import music from "./music.mjs";
 import note from "./note.mjs";
 import pdf from "./pdf.mjs";
 import photo from "./photo.mjs";
@@ -39,4 +41,4 @@ import vector from "./vector.mjs";
 // day. Recount them all together and move this date with them.
 export const COMMANDS_AS_OF = "2026-10-30";
 
-export const KIT_INFO = { board, cad, doc, film, html, layout, mockup, motion, note, pdf, photo, scene, sheet, slide, table, vector };
+export const KIT_INFO = { board, cad, design, doc, film, html, layout, mockup, motion, music, note, pdf, photo, scene, sheet, slide, table, vector };

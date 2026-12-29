@@ -1,0 +1,29 @@
+{
+  "id": "design/reading-list-cover",
+  "kit": {
+    "repo": "kition-design",
+    "dirty": false
+  },
+  "size": [
+    1200,
+    630
+  ],
+  "stats": "1200 × 630 px; 1 page",
+  "commands": 36,
+  "document": {
+    "name": "reading-list-cover.kdesign",
+    "bytes": 2380,
+    "sha256": "6719852d213d0b6bf3a3ef118c7c1ba95adb5b528285d3495522738f4f5a694b"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      336
+    ],
+    "sha256": "60e9f08e22fe1cf1bee2dc79287d538dc3272a39200464ff32620db611329ac4"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 114
+}

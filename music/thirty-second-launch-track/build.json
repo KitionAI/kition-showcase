@@ -1,0 +1,35 @@
+{
+  "id": "music/thirty-second-launch-track",
+  "kit": {
+    "repo": "kition-music",
+    "dirty": false
+  },
+  "size": [
+    1024,
+    264
+  ],
+  "stats": "0:30; 16 bars; 5 tracks; 9 patterns",
+  "commands": 41,
+  "document": {
+    "name": "thirty-second-launch-track.kmusic",
+    "bytes": 8705,
+    "sha256": "0cbc6800a147787d2dfe76cfc7fdceaae3fabefeb3bffa78f46362a94e37b9f2"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      1056,
+      528
+    ],
+    "sha256": "29710cca082cb034bc82f0a3d82ebbdb009d9473d34a68438807f887d4aab00d"
+  },
+  "preview": null,
+  "sound": {
+    "file": "sound.mp3",
+    "seconds": 31.7,
+    "bytes": 635236,
+    "loudness": -15
+  },
+  "diagnostics": [],
+  "built_ms": 6
+}
