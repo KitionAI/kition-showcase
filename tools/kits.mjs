@@ -24,7 +24,7 @@ function filmItems(tracks) {
 }
 
 // The order every list of all kits follows: Office, Design, Media, Engineering.
-export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "vector", "layout", "design", "film", "motion", "cad", "scene"];
+export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "vector", "layout", "mockup", "film", "motion", "cad", "scene"];
 export const byKitOrder = (a, b) => KIT_ORDER.indexOf(a) - KIT_ORDER.indexOf(b);
 
 export const KITS = {
@@ -167,9 +167,9 @@ export const KITS = {
   layout: { repo: "kition-layout", package: "kition-layout-kit", title: "Layout", extensions: [".klayout"],
     stats: (i) => [plural(i.pageCount ?? 1, "page"), plural(i.stories?.length ?? 0, "story", "stories"), plural(i.paragraphStyles?.length ?? 0, "paragraph style")].join("; "),
     tagline: "Page layout: frames, text flow, master pages, styles, colour swatches and grids. Saved as .klayout." },
-  design: { repo: "kition-design", package: "kition-design-kit", title: "Design", extensions: [".kdesign"],
+  mockup: { repo: "kition-mockup", package: "kition-mockup-kit", title: "Mockup", extensions: [".kmockup"],
     stats: (i) => [plural(i.pages?.length ?? 1, "page"), plural(Array.isArray(i.layers) ? i.layers.length : i.layers ?? 0, "layer"), i.contentArea && `${Math.round(i.contentArea.width)} × ${Math.round(i.contentArea.height)} design`].filter(Boolean).join("; "),
-    tagline: "Interface design and prototyping: frames, auto layout, components, variants and constraints. Saved as .kdesign." },
+    tagline: "Interface design and prototyping: frames, auto layout, components, variants and constraints. Saved as .kmockup." },
   html: { repo: "kition-html", package: "kition-html-kit", title: "HTML", extensions: [".html"],
     // The faces a host adds (add_font) beside the bundled Inter: serif, monospace, Chinese and emoji; a sample's fonts: replace them.
     defaultFonts: ["lora/Lora-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],

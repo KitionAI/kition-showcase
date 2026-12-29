@@ -1,0 +1,29 @@
+{
+  "id": "mockup/habit-app-onboarding-flow",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    2000
+  ],
+  "stats": "1 page; 55 layers; 1330 × 844 design",
+  "commands": 64,
+  "document": {
+    "name": "habit-app-onboarding-flow.kmockup",
+    "bytes": 7168,
+    "sha256": "042857e1fd981a23faa07bbe7d11c8426358dc614484d36d2076107ea9801ac1"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      406
+    ],
+    "sha256": "9277636f274478e0ccf7ade5ac8df8bf0b1cb79eb3d4b00a22d14c6bb35d0b9d"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 100
+}

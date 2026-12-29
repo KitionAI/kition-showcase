@@ -1,0 +1,29 @@
+{
+  "id": "mockup/running-watch-app",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    2000,
+    2000
+  ],
+  "stats": "1 page; 30 layers; 860 × 420 design",
+  "commands": 34,
+  "document": {
+    "name": "running-watch-app.kmockup",
+    "bytes": 4553,
+    "sha256": "5e5915cb14b6280e08a8cb9f42c60a1eb79a8ea20152ef3030f8ca37efbecbd7"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      313
+    ],
+    "sha256": "83a82c241bff75f2343aa7d1d145455002c41ecf2ab2bf036683f4c18ba5874b"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 50
+}

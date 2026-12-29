@@ -1,0 +1,29 @@
+{
+  "id": "mockup/sales-analytics-dashboard",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    2000
+  ],
+  "stats": "1 page; 134 layers; 1440 × 900 design",
+  "commands": 139,
+  "document": {
+    "name": "sales-analytics-dashboard.kmockup",
+    "bytes": 16971,
+    "sha256": "6855e60e0c74ab34f5a13e8f0607db7d3e2625a60471297a85bce756234ef7c9"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      400
+    ],
+    "sha256": "dc21dc363b572f42768ea0c011b1036da532fd8551d576cd8f46a45041d34ac1"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 1808
+}

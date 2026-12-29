@@ -1,0 +1,29 @@
+{
+  "id": "mockup/saas-landing-page",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    3000
+  ],
+  "stats": "1 page; 73 layers; 1440 × 1435 design",
+  "commands": 77,
+  "document": {
+    "name": "saas-landing-page.kmockup",
+    "bytes": 10520,
+    "sha256": "bd57d43e60ab8da136420f3c43c42052e21316ca42e09718499409501f179d9c"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      638
+    ],
+    "sha256": "52913e4e584bc3cb38f151421d170c693dedc52babb1d480283a4ebea4f920a2"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 358
+}

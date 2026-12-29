@@ -1,0 +1,29 @@
+{
+  "id": "mockup/coffee-checkout-screen",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    2000,
+    2000
+  ],
+  "stats": "1 page; 67 layers; 390 × 844 design",
+  "commands": 71,
+  "document": {
+    "name": "coffee-checkout-screen.kmockup",
+    "bytes": 8560,
+    "sha256": "3d37c328988caa5a458129c754d5649cecc829003992af5ae419c5cd142cd421"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      296,
+      640
+    ],
+    "sha256": "89cd6ad98e20a6c5327aef33a2cd1ae042a440104e5d4ba816a1ebb9d4298f3a"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 210
+}

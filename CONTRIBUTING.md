@@ -162,13 +162,13 @@ catalogue with every command's parameters:
 - Slide categories: **Pitch Decks**, **Business Reports**, **Education**, **Layouts & Themes**,
   **Charts & Tables**, **Animations & Transitions**, **Events & Marketing**.
 
-### PDF, Note, HTML, Board, Table, CAD, Vector, Layout, Design, Motion and Scene
+### PDF, Note, HTML, Board, Table, CAD, Vector, Layout, Mockup, Motion and Scene
 
 - Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`.
   Build an HTML page with `file.setSource { source }`.
 - Motion times and lengths are ticks (254 016 000 000 per second; 1.5 s is `381024000000`), not
   `{ seconds: n }`. Scene's camera `lens`, `sensor` and `sensorHeight` are metres (`lens: 0.05` is a
-  50 mm lens), keyed lens values too. Design's `padding` and `strokeSides` are a number or
+  50 mm lens), keyed lens values too. Mockup's `padding` and `strokeSides` are a number or
   `{ top, right, bottom, left }`, `cornerRadius` a number or `{ topLeft, topRight, bottomRight,
   bottomLeft }`, and an effect's `offset` is `{ x, y }`; arrays are refused. Photo's `radii` is a
   number or `{ topLeft, topRight, bottomRight, bottomLeft }`.

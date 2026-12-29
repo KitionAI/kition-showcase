@@ -1,0 +1,29 @@
+{
+  "id": "mockup/dark-mode-settings",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    2000,
+    2000
+  ],
+  "stats": "1 page; 56 layers; 588 × 844 design",
+  "commands": 58,
+  "document": {
+    "name": "dark-mode-settings.kmockup",
+    "bytes": 6945,
+    "sha256": "0c66c05da66397b2c45f4da31bc7be813f20de91bf9f13362eb38ea533898f5f"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      446,
+      640
+    ],
+    "sha256": "e8e523a11367e975479a3a0ff446443a6cdbac03d2a640dc3d3c5a6349e042f0"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 25
+}

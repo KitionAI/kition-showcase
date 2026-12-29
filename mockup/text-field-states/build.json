@@ -1,0 +1,29 @@
+{
+  "id": "mockup/text-field-states",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    2000
+  ],
+  "stats": "1 page; 48 layers; 1000 × 700 design",
+  "commands": 57,
+  "document": {
+    "name": "text-field-states.kmockup",
+    "bytes": 6522,
+    "sha256": "a9536d173846710aca6faeaca93bed1ecf7a71fbc09d9ad95a10ba64e749e09e"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      448
+    ],
+    "sha256": "b39de43d4846675653cb876ff02c2186a34e18f2236830044450977dd258d305"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 209
+}

@@ -1,0 +1,29 @@
+{
+  "id": "mockup/plant-care-login",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    2000,
+    2000
+  ],
+  "stats": "1 page; 32 layers; 390 × 844 design",
+  "commands": 37,
+  "document": {
+    "name": "plant-care-login.kmockup",
+    "bytes": 4969,
+    "sha256": "5281dcd411b75fd68600ce0436d5931476cecbd69daf6acaa6497fa2abdb26b4"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      296,
+      640
+    ],
+    "sha256": "69032b4f9a27bebefcf990a067a99ce39dade1ac7e431475a79af733998636ea"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 17
+}

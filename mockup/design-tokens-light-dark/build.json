@@ -1,0 +1,29 @@
+{
+  "id": "mockup/design-tokens-light-dark",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    2000
+  ],
+  "stats": "1 page; 60 layers; 1200 × 690 design",
+  "commands": 110,
+  "document": {
+    "name": "design-tokens-light-dark.kmockup",
+    "bytes": 8990,
+    "sha256": "22d054d7ed1740ad516c380051c1e9eeab6093d082229570c7d8e3839617ea27"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      368
+    ],
+    "sha256": "99a1b6f840bf927bc4f1b48fbaa4f321cfb8c5e1495185a162258a478552082a"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 261
+}

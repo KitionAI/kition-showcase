@@ -1,0 +1,29 @@
+{
+  "id": "mockup/button-component-set",
+  "kit": {
+    "repo": "kition-mockup",
+    "dirty": false
+  },
+  "size": [
+    3000,
+    2000
+  ],
+  "stats": "1 page; 51 layers; 1060 × 470 design",
+  "commands": 60,
+  "document": {
+    "name": "button-component-set.kmockup",
+    "bytes": 6594,
+    "sha256": "111dfbbbaa91a24ba44a71830d382e0a022d422cba8173094af58e0bbe084034"
+  },
+  "thumbnail": {
+    "file": "thumb.png",
+    "size": [
+      640,
+      284
+    ],
+    "sha256": "a7d70a1fae0022dbbd4adf1e11f763fb9893ff94e31d7167e2a418eccd22a699"
+  },
+  "preview": null,
+  "diagnostics": [],
+  "built_ms": 15
+}
