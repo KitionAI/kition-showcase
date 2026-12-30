@@ -182,7 +182,7 @@ catalogue with every command's parameters:
 - `thumbnail.area` picks the bars the picture shows, 16 pixels to a quarter note and 48 to a track under
   a strip of 24; about twice as wide as high looks best. `max` may be twice the area.
 
-### PDF, Note, HTML, Board, Table, CAD, Vector, Layout, Mockup, Motion and Scene
+### PDF, Note, HTML, Board, Table, CAD, Mockup, Motion and Scene
 
 - Print each kit's catalogue with `../kition-<kit>/target/release/examples/showcase --commands`.
   Build an HTML page with `file.setSource { source }`.
@@ -211,8 +211,6 @@ catalogue with every command's parameters:
   - Board: **Brainstorming**, **Diagrams & Flows**, **Mind Maps**, **Planning**, **Retrospectives**
   - Table: **CRM & Sales**, **Projects & Tasks**, **Inventory**, **Content Calendars**, **Databases**
   - CAD: **Floor Plans**, **Mechanical Parts**, **Site & Landscape**, **Schematics**, **Dimensions & Annotation**
-  - Vector: **Illustration**, **Icons & Logos**, **Lettering**, **Patterns**, **Infographics**
-  - Layout: **Magazines & Books**, **Brochures & Flyers**, **Posters**, **Stationery**, **Reports**
   - Design: **Posters**, **Covers**, **Social Posts**
   - Music: **Beats**, **Film Cues**, **Video Tracks**, **Electronic**
   - Mockup: **Mobile Apps**, **Web Pages**, **Components & Variants**, **Dashboards**, **Prototypes**

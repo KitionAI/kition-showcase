@@ -24,7 +24,7 @@ function filmItems(tracks) {
 }
 
 // The order every list of all kits follows: Office, Design, Media, Engineering.
-export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "design", "vector", "layout", "mockup", "film", "motion", "music", "cad", "scene"];
+export const KIT_ORDER = ["note", "table", "board", "doc", "sheet", "slide", "pdf", "html", "photo", "design", "mockup", "film", "motion", "music", "cad", "scene"];
 export const byKitOrder = (a, b) => KIT_ORDER.indexOf(a) - KIT_ORDER.indexOf(b);
 
 export const KITS = {
@@ -153,9 +153,6 @@ export const KITS = {
     defaultFonts: ["inter/Inter-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     stats: (i) => [plural(i.tables?.length ?? 0, "table"), i.dashboards?.length && plural(i.dashboards.length, "dashboard")].filter(Boolean).join("; "),
     tagline: "Relational tables: typed fields, linked records, views, filters, sorts and grouping. Saved as .ktable." },
-  vector: { retired: true, repo: "kition-vector", package: "kition-vector-kit", title: "Vector", extensions: [".kvector"],
-    stats: (i) => [plural(i.artboards?.length ?? 1, "artboard"), plural(i.layers?.length ?? 0, "layer"), plural(Array.isArray(i.objects) ? i.objects.length : i.objects ?? 0, "object")].join("; "),
-    tagline: "Vector illustration: paths, shapes, gradients, strokes, type and artboards. Saved as .kvector." },
   cad: { repo: "kition-cad", package: "kition-cad-kit", title: "CAD", extensions: [".dxf"],
     stats: (i) => [plural(Array.isArray(i.entities) ? i.entities.length : i.entities ?? 0, "object"), plural(i.layers?.length ?? 0, "layer")].join("; "),
     tagline: "2D drafting: lines, arcs, polylines, hatches, dimensions, layers and blocks. Saved as DXF." },
@@ -164,9 +161,6 @@ export const KITS = {
     // The faces the editor hands the view (kition-note-fonts CHECKOUT_FILES); a sample's fonts: replace them.
     defaultFonts: ["inter/Inter-Variable.ttf", "jetbrains-mono/JetBrainsMono-Variable.ttf", "droid-sans-fallback/DroidSansFallbackFull.ttf", "noto-color-emoji/Noto-COLRv1.ttf"],
     tagline: "Markdown notes, Obsidian-flavoured: headings, lists, tasks, tables, callouts, links and code. Saved as .md." },
-  layout: { retired: true, repo: "kition-layout", package: "kition-layout-kit", title: "Layout", extensions: [".klayout"],
-    stats: (i) => [plural(i.pageCount ?? 1, "page"), plural(i.stories?.length ?? 0, "story", "stories"), plural(i.paragraphStyles?.length ?? 0, "paragraph style")].join("; "),
-    tagline: "Page layout: frames, text flow, master pages, styles, colour swatches and grids. Saved as .klayout." },
   mockup: { repo: "kition-mockup", package: "kition-mockup-kit", title: "Mockup", extensions: [".kmockup"],
     stats: (i) => [plural(i.pages?.length ?? 1, "page"), plural(Array.isArray(i.layers) ? i.layers.length : i.layers ?? 0, "layer"), i.contentArea && `${Math.round(i.contentArea.width)} × ${Math.round(i.contentArea.height)} design`].filter(Boolean).join("; "),
     tagline: "Interface design and prototyping: frames, auto layout, components, variants and constraints. Saved as .kmockup." },

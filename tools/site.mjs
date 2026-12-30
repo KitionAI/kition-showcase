@@ -23,7 +23,7 @@ import YAML from "yaml";
 import { KITS, ROOT } from "./kits.mjs";
 
 // The site lists the kits in the order of the kition.ai home page (its kit row), not the README order.
-const SITE_KIT_ORDER = ["motion", "film", "photo", "design", "slide", "vector", "layout", "mockup", "music", "scene", "board", "cad", "sheet", "table", "pdf", "doc", "note", "html"];
+const SITE_KIT_ORDER = ["motion", "film", "photo", "design", "slide", "mockup", "music", "scene", "board", "cad", "sheet", "table", "pdf", "doc", "note", "html"];
 const byKitOrder = (a, b) => SITE_KIT_ORDER.indexOf(a) - SITE_KIT_ORDER.indexOf(b);
 import { loadSamples } from "./samples.mjs";
 import {
@@ -58,8 +58,6 @@ const LOOK = {
   pdf: { color: "#ff7a6b", word: "PDFs." },
   html: { color: "#ff986b", word: "Pages." },
   photo: { color: "#4ccbf0", word: "Posters." },
-  vector: { color: "#a6d64a", word: "Artwork." },
-  layout: { color: "#f57bbd", word: "Layouts." },
   mockup: { color: "#02da96", word: "Screens." },
   design: { color: "#f9a8d4", word: "Posters." },
   music: { color: "#5eead4", word: "Songs." },
@@ -199,7 +197,7 @@ function relatedOf(s, own) {
 async function main() {
   // The header's GitHub badge: the star count at build time (tools/site/github.mjs).
   const stars = await githubStarsAtBuild();
-  const loaded = loadSamples().filter((sample) => sample.build && !KITS[sample.kit].retired);
+  const loaded = loadSamples().filter((sample) => sample.build);
   fs.rmSync(OUT, { recursive: true, force: true });
 
   const kits = Object.entries(KITS)

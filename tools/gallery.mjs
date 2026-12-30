@@ -76,17 +76,14 @@ function kitReadme(kit, samples) {
 }
 
 export function rootReadme(samples) {
-  // A kit Kition no longer has keeps its folder and its own README; it is not one of the kits here.
-  const all = samples.filter((sample) => !KITS[sample.kit].retired);
-  const retired = Object.keys(KITS).filter((kit) => KITS[kit].retired && samples.some((sample) => sample.kit === kit));
-  const built = Object.keys(KITS).filter((kit) => all.some((sample) => sample.kit === kit));
+  const built = Object.keys(KITS).filter((kit) => samples.some((sample) => sample.kit === kit));
   const kits = [...built].sort(byKitOrder);
-  const featured = built.flatMap((kit) => all.filter((sample) => sample.kit === kit && sample.featured)).slice(0, 9);
+  const featured = built.flatMap((kit) => samples.filter((sample) => sample.kit === kit && sample.featured)).slice(0, 9);
   const table = kits.map((kit) => {
-    const samples = all.filter((sample) => sample.kit === kit);
-    const cover = samples.find((sample) => sample.featured && sample.build) ?? samples.find((sample) => sample.build);
+    const own = samples.filter((sample) => sample.kit === kit);
+    const cover = own.find((sample) => sample.featured && sample.build) ?? own.find((sample) => sample.build);
     const image = cover ? `<a href="${kit}/"><img src="${kit}/${cover.slug}/thumb.png" width="200"></a>` : "";
-    return `| ${image} | **[${KITS[kit].title}](${kit}/)** | ${samples.length} | ${byCategory(samples).length} | ${KITS[kit].tagline} |`;
+    return `| ${image} | **[${KITS[kit].title}](${kit}/)** | ${own.length} | ${byCategory(own).length} | ${KITS[kit].tagline} |`;
   });
   return [
     GENERATED,
@@ -100,13 +97,12 @@ export function rootReadme(samples) {
     "",
     "The samples double as tests: `node tools/build.mjs --check` rebuilds every sample against the kits' current code and fails when a thumbnail moves beyond the render tolerance or a check fails.",
     "",
-    `**${all.length} samples** in ${kits.length} kits.` + " The same gallery as a static website for https://kition.ai/showcase, a page per kit (its samples, and an Info tab on what the kit does) and per sample (search, filters, downloads): `node tools/site.mjs` builds it into `dist/`.",
+    `**${samples.length} samples** in ${kits.length} kits.` + " The same gallery as a static website for https://kition.ai/showcase, a page per kit (its samples, and an Info tab on what the kit does) and per sample (search, filters, downloads): `node tools/site.mjs` builds it into `dist/`.",
     "",
     "| | Kit | Samples | Categories | |",
     "|---|---|---:|---:|---|",
     ...table,
     "",
-    ...(retired.length ? [`${retired.map((kit) => `[${kit}/](${kit}/)`).join(" and ")} hold the samples of ${retired.map((kit) => KITS[kit].title).join(" and ")}, two earlier kits. [Design](design/) makes what they made.`, ""] : []),
     ...(featured.length ? ["## Featured", "", grid(featured, ROOT), ""] : []),
     "## Build and test",
     "",

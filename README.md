@@ -30,8 +30,6 @@ The samples double as tests: `node tools/build.mjs --check` rebuilds every sampl
 | <a href="cad/"><img src="cad/house-lighting-circuit-schematic/thumb.png" width="200"></a> | **[CAD](cad/)** | 11 | 5 | 2D drafting: lines, arcs, polylines, hatches, dimensions, layers and blocks. Saved as DXF. |
 | <a href="scene/"><img src="scene/flux-recorder/thumb.png" width="200"></a> | **[Scene](scene/)** | 13 | 5 | 3D scenes: primitives, modifiers, sculpting, curves, text, materials, lights and cameras. Saved as .kscene. |
 
-[vector/](vector/) and [layout/](layout/) hold the samples of Vector and Layout, two earlier kits. [Design](design/) makes what they made.
-
 ## Featured
 
 <table>
